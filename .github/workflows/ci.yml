@@ -1,0 +1,35 @@
+# Confere cada push e pull request no main: tipos, lint, testes e build.
+# Roda no Windows porque o app é só pra Windows (e os importadores vão ler arquivos do Windows).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Só cancela run velho em pull request: no main, cada commit precisa do seu resultado (a tag sai em cima dele).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  conferir:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

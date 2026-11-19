@@ -1,0 +1,13 @@
+# Texto sempre com LF no repositório e no checkout (também no runner Windows do CI).
+* text=auto eol=lf
+
+# Arquivos reais de amostra dos importadores: os bytes têm de ficar iguais ao que o programa gravou
+# (BOM, UTF-16, CRLF ou LF). Nada de conversão.
+**/fixtures/** -text
+
+# Binários
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ico binary
