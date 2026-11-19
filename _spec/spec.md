@@ -1,7 +1,10 @@
-# Benchmaxxing 0.3.0 (v1.2): spec
+# Benchmaxxing: spec (atual: 0.5.1)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
+
+A base é a da 0.3.0 (v1.2). Cada versão seguinte entra numa seção própria no fim (`# v0.4.0`, `# v0.5.0`,
+`# v0.5.1`) e vale por cima do que vem antes. As linhas da base que ficaram velhas foram corrigidas no lugar.
 
 ## O que é
 App de desktop (Electron, depois) que compara rodadas de benchmark do PC (antes × depois), guarda o
@@ -23,7 +26,7 @@ FPS em jogos. Público: quem monta e mexe no próprio PC (pasta térmica, SSD, B
   (v1.1: Bungee e Rubik saem do projeto e do `package.json`.)
 - Gráficos em SVG feito à mão (são poucos e simples). Sem biblioteca de gráfico.
 - Scripts: `dev`, `build`, `typecheck` (`tsc --noEmit`), `lint` (ESLint com regras padrão de
-  React + TS).
+  React + TS) e, desde a v0.5.1, `test` (Vitest uma vez) e `test:watch`.
 
 ## Arquitetura
 ```
@@ -39,15 +42,16 @@ src/
   platform/plataforma.ts       # interface Plataforma
   platform/navegador.ts        # implementação do navegador (arrastar arquivo, sem rodar programa)
 ```
-`Plataforma` (assíncrona): `lerArquivo(arquivo)`, `podeRodarPrograma(): boolean` (navegador =
-false), `lerSpecsDoPc(): Promise<Specs | null>` (navegador = null → usa exemplo),
-`salvarRodada(r)`, `listarRodadas()`. No navegador, salvar/listar ficam em memória (pode usar
-`localStorage` com try/catch).
+`Plataforma` (assíncrona), 7 métodos desde a v0.4.0: `lerArquivo(arquivo)`, `podeRodarPrograma(): boolean`
+(navegador = false), `lerSpecsDoPc(): Promise<Specs | null>` (navegador = null → usa exemplo),
+`salvarRodada(r)`, `listarRodadas()`, `lerPerfil(): Promise<Perfil | null>` e `salvarPerfil(p)`. No navegador,
+rodadas e perfil ficam no `localStorage` com try/catch e memória como reserva. O que falta nela pro Electron está
+na seção `# v0.5.1`.
 
 ### Tipos (`domain/tipos.ts`)
 - `Peca = { tipo: 'cpu'|'gpu'|'armazenamento'|'ram'|'fonte'|'placa'; nome: string; detalhes: Record<string,string> }`
 - `Specs = { cpu, gpu, placa, fonte (watts, certificacao), ram (gb, mhz, modulos, ddr: 'DDR4'), armazenamento[] (nome, tipo: 'NVMe'|'SATA SSD'|'HD', gb) }`
-- `ResultadoBench = { bench: 'cinebench2024'|'cpuz'|'furmark2'|'crystaldiskmark'|'hwinfo'|'cyberpunk'; origem: 'importado'|'digitado'; valores: Record<string, number>; arquivo?: string }`
+- `ResultadoBench = { bench: 'cinebench2024'|'cpuz'|'furmark2'|'crystaldiskmark'|'hwinfo'; origem: 'importado'|'digitado'; valores: Record<string, number>; arquivo?: string }` (o `'cyberpunk'` saiu na v0.4.0: virou jogo acompanhado, em `MedicaoJogo`)
 - `Rodada = { id, data (ISO), nome, condicoes: Condicoes, resultados: ResultadoBench[], completa: boolean }`
 - `Condicoes = { gabineteFechado, planoEnergia, versaoDriverGpu, perfilBios, ambienteC?: number, programasFechados }`
 - `NotaPeca = { tipo, nota: number (0..10000), peso: number, explicacao: string }`
@@ -220,13 +224,13 @@ Três passos em sequência na mesma tela (passo atual destacado; os outros resum
 2. **Bateria.** Lista na ordem: HWiNFO (log de sensores, iniciar antes de tudo; importar CSV),
    Cinebench 2024 (multi e single; "o app roda sozinho na versão de desktop", no navegador:
    digitar), CPU-Z bench (importar TXT ou digitar single/multi), FurMark 2 (importar CSV),
-   CrystalDiskMark (importar TXT), Cyberpunk 2077 (opcional, **fora da nota**, importar
-   summary.json; usado pra conferir o FPS estimado). Cada item: nome, o que mede, estado
+   CrystalDiskMark (importar TXT). (O Cyberpunk 2077 saiu da bateria na v0.4.0 e virou jogo
+   acompanhado: ver `# v0.4.0` > Jogos acompanhados.) Cada item: nome, o que mede, estado
    (pendente / importado / digitado), uma área de soltar arquivo ("Solte o arquivo aqui ou
    clique pra escolher") e o botão "Digitar resultado" que abre um formulário com os campos do
    programa (Cinebench: pontos multi, pontos single; CPU-Z: single, multi; FurMark 2: pontos,
-   FPS médio; CrystalDiskMark: leitura e escrita sequencial e 4K em MB/s; Cyberpunk: FPS médio,
-   mínimo, preset, resolução). Na v1, soltar arquivo só marca como "importado (exemplo)".
+   FPS médio; CrystalDiskMark: leitura e escrita sequencial e 4K em MB/s). Na v1, soltar arquivo
+   só marca como "importado (exemplo)".
 3. **Concluir.** Resumo do que foi feito; se faltar teste: o mesmo aviso de nota afetada; botão
    "Calcular nota" leva pra aba Nota.
 
@@ -552,3 +556,62 @@ Decisões do usuário, na ordem:
 - 1ª versão: a água passava por azul-escuro, azul e ciano (`--agua-1/2/3`, 1,6 s cada) antes de assentar no
   verde-água, e sem GPU ficava `--brand` chapado. Corrigido pelo usuário: sem troca de cor, e água parada no lugar do
   chapado.
+
+---
+
+# v0.5.1: arrumar a casa antes do Electron (2026-11-19, PC de casa)
+Sem tela nova nem mudança visível no app. Entra: o spec, o README e a pesquisa corrigidos com o que foi conferido
+em 2026-11-19, o Vitest com os primeiros testes das funções puras e o CI no GitHub. O mapa completo da 1.0.0 está na
+nota do vault (`20 Projetos/Benchmaxxing.md` > "Mapa da 1.0.0").
+
+## Testes e CI
+- `npm test` roda o Vitest uma vez (`vitest run`); `npm run test:watch` deixa rodando. Ambiente `node` (as funções
+  testadas não usam DOM). Os testes ficam ao lado do arquivo, em `*.test.ts`: por enquanto em `src/domain/`, nas
+  funções puras de `src/components/` e no `migrarPerfil` de `src/platform/navegador.ts`.
+- `.gitattributes`: texto com LF no repo e no checkout (também no runner Windows) e as pastas `fixtures/` sem
+  conversão nenhuma, pra amostra real dos importadores manter os bytes (BOM, UTF-16, CRLF ou LF).
+- O Vitest lê o `vite.config.ts` (mesmo `define` do `__VERSAO__` e mesmo alias).
+- `.github/workflows/ci.yml`: em todo push e pull request no `main`, num runner Windows (o app é só Windows), roda
+  `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` e `npm run build`.
+- Daqui pra frente, todo importador entra com testes que usam os arquivos reais de amostra como fixtures, limpos de
+  dados pessoais (nome de usuário em caminho, número de série).
+
+## Fatos conferidos pra 0.6.0 em diante (valem por cima do checklist antigo do vault)
+- **Forge 8.0.1** (29/09/2026): o template `vite-typescript` não existe mais. Comando do projeto modelo:
+  `npx create-electron-app@latest modelo --template=vite --typescript`. Copiar dele `forge.config.mts`,
+  `vite.main.config.mts`, `vite.preload.config.mts`, `main.ts`, `preload.ts` e `declarations.d.ts` (ele referencia
+  `@electron-forge/plugin-vite/forge-vite-env` e declara `MAIN_WINDOW_VITE_DEV_SERVER_URL` e `MAIN_WINDOW_VITE_NAME`,
+  que o `main.ts` usa; sem ele o typecheck quebra). O `main` do `package.json` vira `.vite/build/main.cjs` e o
+  preload sai como `preload.cjs` (combina com o `"type": "module"` daqui).
+  - O `renderer` do `forge.config.mts` aponta pro `vite.config.ts` atual, no lugar do `vite.renderer.config.mts`
+    do modelo (que não entra, nem o `renderer.ts` e o `index.html` dele).
+  - `main.ts`, `preload.ts` e `declarations.d.ts` vão numa pasta própria (ex.: `electron/`), com tsconfig próprio
+    (tipos do Node, sem DOM) e globals do Node no ESLint: em `src/` o `main.ts` cairia ao lado do `src/main.tsx` do
+    React e seria checado com a lib DOM.
+  - Não copiar oxlint/oxfmt nem as makers squirrel/deb/rpm, e tirar o `electron-squirrel-startup` do main.
+  - O plugin Vite é estável na 8 e aceita o Vite 8. Versões exatas: `electron` 45.4.1 e `@electron-forge/*` 8.0.1.
+- **SQLite:** com o plugin Vite, só a pasta `.vite` vai pro pacote (sem `node_modules`), e o rebuild do Forge tenta
+  compilar o better-sqlite3 13 (pede Python e VS Build Tools). Se ficar o better-sqlite3: `packagerConfig.ignore`
+  próprio que mantenha `/node_modules/better-sqlite3` e `rebuildConfig: { onlyModules: [] }`. Alternativa sem módulo
+  nativo: `node:sqlite` do Electron 45 (Node 24.22.3, estágio RC). A escolha é do usuário; testar no app empacotado.
+- **App empacotado:** `base: './'` no Vite e ícones do `index.html` com caminho relativo (hoje `/favicon-16.png`
+  quebra no `file://`); CSP no `index.html` que deixe passar o WebGL do `LogoAgua`; com `sandbox`, o `File` não tem
+  `.path`: o preload expõe `webUtils.getPathForFile`.
+- **HWiNFO:** o CSV real (HWiNFO 8.60, Windows pt-BR) sai em UTF-8 com BOM, LF, vírgula como separador e ponto
+  decimal. Data `DD.MM.AAAA`, segundos às vezes com 1 dígito (`21:32:9.780`), vírgula sobrando no fim da linha,
+  nomes de coluna repetidos (2 discos) e um rodapé com o cabeçalho repetido e uma linha de grupos ("Sistema: …",
+  "CPU [#0]: …"). Detectar codificação (BOM), separador e decimal pelo próprio arquivo, nunca pela região do Windows.
+- **Cyberpunk:** a pasta do benchmark traz `summary.json` (média, mínimo e máximo, mais `cpuName`, `gpuName`,
+  driver e memória) e `frames.csv` (tempo de cada quadro, que dá o 1% e o 0,1% low). O cabeçalho do `frames.csv` tem
+  7 nomes e as linhas 6 valores: ler por posição (coluna 2 = tempo do quadro em ms). Pasta de benchmark vazia existe e
+  deve ser ignorada. Qual "mínimo" vale (o `minFps` do summary ou o pior quadro do CSV) é decisão do usuário.
+- **Cinebench:** a Maxon só oferece o Cinebench 2026 (lançado em 29/12/2025), e as notas dele não se comparam com as
+  do 2024. Até o usuário decidir qual fica na bateria, o código continua com `cinebench2024`.
+- **Plataforma pro Electron:** `lerArquivo` precisa saber qual bench é e devolver valores; faltam rodar o Cinebench
+  (com progresso e cancelamento), copiar os originais pra pasta da rodada, abrir e excluir rodada, e ler a base de
+  peças e as builds. `lerSpecsDoPc` deveria devolver as specs sem a fonte (o PC não sabe os watts).
+- **Telas:** Nota, Comparar, FPS estimado, Ranking, Meu PC, BuscaPeca, BoasVindas, JogosRodada, EscolhaJogos e
+  Rodadas importam `data/exemplo.ts`; Nova rodada lê o exemplo por `data/derivados.ts`. A `Plataforma` hoje só é
+  usada pra perfil (`App.tsx`), specs do PC (BoasVindas), `podeRodarPrograma` e `lerArquivo` (Nova rodada) e
+  `listarRodadas` (Rodadas, que ainda tira `testesFaltando` do exemplo). O "Calcular nota" não chama `salvarRodada`.
+  Isso entra na 0.7.0.

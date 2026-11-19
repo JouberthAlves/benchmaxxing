@@ -14,6 +14,22 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.5.1] - 2026-11-19
+
+Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
+
+### Adicionado
+- Testes automáticos com o Vitest (`npm test`): 53 testes das contas que já existem (nota geral, FPS estimado, iniciais, formatação de números e datas, números digitados, peças, jogos acompanhados e leitura do perfil salvo).
+- CI no GitHub: cada envio ao `main` roda os tipos, o lint, os testes e o build num Windows.
+- `.gitattributes`: texto sempre com LF, e as amostras reais dos importadores (pastas `fixtures/`) guardadas byte a byte.
+
+### Corrigido
+- O spec, o README e a pesquisa dos formatos estavam desatualizados:
+  - o comando do Electron Forge 8 mudou (`--template=vite --typescript`);
+  - o log do HWiNFO sai em UTF-8 com BOM e ponto decimal, e não em ANSI (como dizia a pesquisa) nem com vírgula decimal (como dizia o README);
+  - a Maxon agora só oferece o Cinebench 2026;
+  - o spec ainda listava o Cyberpunk como teste da bateria e a `Plataforma` com 5 métodos (são 7).
+
 ## [0.5.0] - 2026-11-19
 
 ### Mudado
@@ -97,7 +113,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.2.0...v0.3.0

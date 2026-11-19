@@ -69,21 +69,24 @@ Feito:
 - [x] Boas-vindas na primeira abertura: iniciais em 3 caixas, peças do PC e jogos (logo com o nome em máscara de água)
 - [x] Jogos acompanhados: FPS médio, 1% low, 0,1% low e mínimo por rodada, no Comparar e no FPS estimado
 - [x] Perfil salvo no navegador (no app de desktop vai pro SQLite)
+- [x] Testes automáticos (Vitest) das funções puras e CI no GitHub (typecheck, lint, testes e build no Windows)
 
 App de desktop:
 
-- [ ] Empacotar com Electron (janela, instalador, ícone `.ico`)
+- [ ] Empacotar com Electron Forge 8 (janela, `.zip` ou instalador a decidir, ícone `.ico`)
+- [ ] Banco SQLite local (better-sqlite3 ou o `node:sqlite` do Electron, a decidir)
 - [ ] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos)
 - [ ] Salvar cada rodada numa pasta, com os arquivos originais copiados e um resumo
-- [ ] Rodar o Cinebench 2024 pela linha de comando
+- [ ] Rodar o Cinebench pela linha de comando (a Maxon agora só oferece o 2026, que não se compara com o 2024: a decidir)
 
 Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
 
-- [ ] HWiNFO: log de sensores em CSV (ANSI, vírgula decimal no Windows em pt-BR)
+- [ ] HWiNFO: log de sensores em CSV (o 8.60 em Windows pt-BR sai em UTF-8 com BOM e ponto decimal; detectar pelo arquivo)
 - [ ] CPU-Z: TXT do teste de benchmark
 - [ ] FurMark 2: CSV de pontuação
 - [ ] CrystalDiskMark: TXT (UTF-16)
-- [ ] Cyberpunk 2077: `summary.json` (fora da nota; confere o FPS estimado)
+- [ ] Cyberpunk 2077: `summary.json` e `frames.csv` (jogo acompanhado, fora da nota; confere o FPS estimado)
+- [ ] Jogos acompanhados: CapFrameX (JSON/CSV) e PresentMon (CSV)
 - [ ] Arrastar o arquivo de verdade na área de soltar
 
 Base de dados e nota:
@@ -117,7 +120,7 @@ Todos os programas são gratuitos.
 | CPU-Z | CPU (multi e single) | TXT ou digitado |
 | FurMark 2 | GPU | CSV |
 | CrystalDiskMark | Leitura e escrita do disco | TXT |
-| Cyberpunk 2077 (opcional) | FPS real num jogo | `summary.json`; fica fora da nota |
+| Cyberpunk 2077 (jogo acompanhado, opcional) | FPS real num jogo | `summary.json` e `frames.csv`; fica fora da nota |
 
 O 3DMark ficou de fora: a versão grátis não salva o resultado em arquivo.
 
@@ -151,6 +154,7 @@ npm run dev          # http://localhost:5173
 npm run build        # checa os tipos e gera dist/
 npm run typecheck
 npm run lint
+npm test             # roda os testes uma vez (npm run test:watch deixa rodando)
 ```
 
 ```text
@@ -176,8 +180,9 @@ Para lançar uma versão nova:
 
 1. Mover o que está em "Não lançado" no `CHANGELOG.md` para uma seção nova, com o número e a data.
 2. Subir o número com `npm version minor --no-git-tag-version` (ou `patch`).
-3. Fazer o commit e criar a tag: `git tag -a v0.4.0 -m "v0.4.0: ..."`.
-4. Enviar o commit e a tag: `git push && git push --tags`.
+3. Rodar `npm run typecheck`, `npm run lint`, `npm test` e `npm run build` e fazer o commit.
+4. Enviar o commit (`git push`) e esperar o CI ficar verde no GitHub.
+5. Criar a tag no commit que passou e enviar: `git tag -a v0.4.0 -m "v0.4.0: ..."` e `git push --tags`.
 
 ## Tecnologia
 
