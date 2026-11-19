@@ -14,6 +14,19 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.5.0] - 2026-11-19
+
+### Mudado
+- O nome na boas-vindas deixou o efeito Shuffle e ganhou uma máscara de água: luz de piscina desenhada por um shader WebGL próprio, só dentro do "maxx" e das lâminas do ícone. A água é sempre verde-água, a cor do app: mexe por uns 3 segundos, desacelera e para. "Bench" e "ing" ficam brancos.
+- O logo no topo da coluna das abas também ganhou a água, do mesmo jeito.
+- O ícone perdeu o quadrado de fundo: ficam só as lâminas.
+- O ícone do app e o da aba do navegador agora são as lâminas com a água parada.
+- Sem placa de vídeo, ou com o movimento reduzido ligado, aparece direto a água já parada, igual ao fim da animação (nunca a cor lisa).
+- O logo animado do README virou a versão com água, nos temas escuro e claro.
+
+### Removido
+- A GSAP e o componente Shuffle do React Bits, junto com as entradas deles no `THIRD_PARTY_NOTICES.md`.
+
 ## [0.4.0] - 2026-11-19
 
 ### Adicionado
@@ -84,7 +97,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.1.0...v0.2.0

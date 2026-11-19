@@ -17,8 +17,8 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // O Vite 8 tira os comentários legais quando minifica (comments.legal = !minify). A licença
-        // da GSAP proíbe remover os avisos (/*! @license … gsap.com/standard-license */): ficam no bundle.
+        // O Vite 8 tira os comentários legais quando minifica (comments.legal = !minify). Os avisos de
+        // licença das bibliotecas (/*! @license … */) ficam no bundle (ver THIRD_PARTY_NOTICES.md).
         comments: { legal: true },
       },
     },

@@ -346,6 +346,8 @@ cortado subindo (rodada 2), o mesmo código do gráfico. Arquivos prontos (não 
   (instalador, site, tema claro no futuro).
 - `public/favicon.svg`: troca sozinho entre as duas por `prefers-color-scheme`.
 - Apagar `src/assets/benchmaxxing-icon.svg` (o antigo) e trocar o import em `App.tsx`.
+- **Substituído na v0.5.0:** o app usa o logo com água (`components/LogoAgua.tsx`), o ícone ficou sem o quadrado, os
+  SVGs de `src/assets/` e o `public/favicon.svg` saíram. Ver a seção v0.5.0, no fim.
 
 ## Movimento dos componentes (v1.2, pedido do usuário em 2026-11-19)
 Regra do vault: toda interface sai com movimento planejado. Só `transform` e `opacity` (fundo e
@@ -489,3 +491,64 @@ shadcn e regras de movimento continuam os da 0.3.0.
 - Nada de hex fora de `tokens.css` (o SVG do logo é exceção); `prefers-reduced-motion` desliga tudo, inclusive o Shuffle e
   o Dialog.
 - Sem rolagem lateral de 960 a 1920 px, inclusive na boas-vindas.
+
+
+---
+
+# v0.5.0: logo com água no nome e no ícone (pedidos do usuário, 2026-11-19)
+O Shuffle foi reprovado ("ficou muito ruim"). No lugar dele entra uma **máscara de água**: luz de piscina (cáusticas)
+desenhada por um shader WebGL próprio, só dentro do "maxx" e das duas lâminas do ícone. Referência: seção "Máscara de
+água no maxx e no ícone" de `docs/boas-vindas.html`.
+
+Decisões do usuário, na ordem:
+1. "Assentando" quer dizer a água mexer e parar. **Sem troca de cor** ("eu pedi sem troca de cor"): a água é sempre
+   `--brand`, do começo ao fim. Os tons azuis e os tokens `--agua-*` saíram.
+2. "A logo se tem GPU fica a mesma dentro do app": o topo da coluna das abas também usa o logo com água.
+3. "Tira o BG do ícone": as lâminas sem o quadrado de fundo, em todo lugar.
+4. "O ícone do app pode ser a versão com água, mas parada": favicon e ícone do app são as lâminas com a água parada.
+5. "Sem GPU não fica a cor pastel, fica a imagem da água parada": sem aceleração (e com movimento reduzido), nunca
+   `--brand` chapado.
+
+## O que entra
+- Componente `src/components/LogoAgua.tsx` (sai de `screens/BoasVindas/`, porque o app inteiro usa). Um `<canvas>` com
+  as lâminas e o nome juntos: "Bench" e "ing" em `--fg`, "maxx" e as lâminas com a água. `role="img"` e
+  `aria-label="Benchmaxxing"`. Dois tamanhos:
+  - `grande`, no passo 1 da boas-vindas: lâminas de 104 px, nome em Barlow 600 de 80 px, até 820 px;
+  - `barra`, no topo da coluna das abas (no lugar do `<img>` do ícone e do texto): lâminas de 26 px, nome de 15 px,
+    encostado à esquerda.
+  O canvas tem o tamanho do desenho e quem centraliza é o contêiner (`.bv-agua`): assim a água fica presa às letras
+  quando a janela muda de largura. O CSS do canvas sai dos pixels do aparelho (nítido com DPR 1,25), e a altura já
+  fica reservada antes da fonte, com a escala estimada pela largura.
+  Cada tamanho tem a escala da água (células de cáustica por altura do canvas: 5,5 no grande, 1,6 na barra) e o
+  "piso", o brilho do vale da água (0,55 no grande, 0,85 na barra, pra o "maxx" pequeno ler sobre o `--chrome`).
+- **Máscara:** canvas 2D fora da tela, com R = água, G = branco e B = lâmina baixa (água 0,72 mais escura), vira
+  textura. Lâminas na geometria de `docs/logo/benchmaxxing-icon-escuro.svg` (14°, lâmina baixa com contorno de 10 e
+  listras de 6 em passo de 14, lâmina alta cheia). O texto é medido depois de `document.fonts.load`.
+- **Tempo:** a água mexe 3,2 s, desacelera até parar em 1,5 s (ease-out) e o canvas não redesenha mais. Toca uma vez
+  por montagem: na boas-vindas, uma vez por abertura (voltar ao passo 1 mostra a água parada); na barra, uma vez ao
+  abrir o app. Depois de parar, ligar e desligar o movimento reduzido não toca de novo.
+- **Água parada** (movimento reduzido, sem WebGL acelerado, shader que não compila, contexto perdido ou já tocada): o
+  quadro final do shader (t = 3,7 s), calculado no processador num canvas 2D, pixel a pixel, só onde há água. É a mesma
+  conta do shader, então sai igual ao quadro em que a GPU para e segue o tema (a cor vem de `--brand`). Uma imagem pronta
+  não serviria: não acompanharia os temas futuros.
+- **Desempenho e limpeza:** pausa fora da tela e com a aba oculta; no unmount, cancela o rAF, apaga buffer, textura,
+  programa e shaders e chama `loseContext()`. A textura só é refeita quando o layout muda: largura do contêiner (no
+  quadro seguinte, pra não dar o aviso de laço do `ResizeObserver`) ou DPR (`matchMedia` da resolução, assinada de novo
+  a cada troca). `highp` quando a GPU tem. Em dev, o log do shader que não compila vai pro console.
+- **Robustez:** `useLayoutEffect`, pra o canvas reservar a altura antes da 1ª pintura (o conteúdo não pula). Token de
+  cor que falta ou que o canvas não lê cai na cor do texto, nunca em preto.
+- **Ícone sem fundo:** os SVGs de `docs/logo/benchmaxxing-icon-{escuro,claro}.svg` perdem o quadrado
+  (escuro = lâminas verde-água pra fundo escuro, claro = lâminas `#0B1F1C` pra fundo claro). Os de `src/assets/` saem
+  (o app não usa mais).
+- **Ícone do app:** `docs/logo/benchmaxxing-icon-agua-{1024,512,256}.png`, as lâminas com a água parada, sem fundo,
+  com as mesmas contas do app (piso 0,75). Favicon: `public/favicon-16.png`, `favicon-32.png` e `icone-192.png` no
+  `index.html`, no lugar do `favicon.svg`.
+- **Remover:** `Shuffle.tsx`, `LogoNome.tsx`, `gsap` e `@gsap/react`, o CSS do `.bv-nome`, o do `.logo-icone`,
+  `.logo-nome` e `.logo-maxx`, e as entradas da GSAP e do React Bits no `THIRD_PARTY_NOTICES.md`.
+- README: o logo animado vira a versão com água (`.github/readme/logo-agua-{dark,light}.webp`, só verde-água).
+- `package.json` → `0.5.0`.
+
+## Histórico da v0.5.0
+- 1ª versão: a água passava por azul-escuro, azul e ciano (`--agua-1/2/3`, 1,6 s cada) antes de assentar no
+  verde-água, e sem GPU ficava `--brand` chapado. Corrigido pelo usuário: sem troca de cor, e água parada no lugar do
+  chapado.

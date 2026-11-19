@@ -85,6 +85,25 @@ td.r,th.r{text-align:right}
 .nome .strip span{display:inline-block;flex:none;text-align:center;overflow:hidden}
 .nome .rise{display:inline-block}
 @media (prefers-reduced-motion:reduce){.nome *{animation:none!important;transition:none!important}}
+/* água */
+.agua-palco{display:flex;justify-content:center;padding:18px 0;min-width:0}
+#agua{display:block;width:min(900px,100%);height:auto;aspect-ratio:900/170}
+.agua-loop{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.agua-tom{font-size:13px}
+.rep2{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--fg);background:transparent;border:1px solid var(--ctl);border-radius:4px;padding:4px 12px;cursor:pointer}
+/* rodada 2 */
+.nome2{font-weight:600;font-size:clamp(34px,6vw,68px);letter-spacing:-.01em;line-height:1.15;display:inline-flex;white-space:nowrap}
+.mx{position:relative;display:inline-block}
+.mx-lis{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:repeating-linear-gradient(135deg,var(--brand) 0 3px,transparent 3px 8px);-webkit-text-stroke:1.5px var(--brand)}
+.mx-cheio{position:absolute;inset:0;color:var(--brand-hi);clip-path:inset(0 0 0 0)}
+.mx-pecas{display:inline-flex}
+.mx-pecas .mx-lis{position:absolute;inset:0}
+.mx-pecas .pc{position:relative;color:var(--c);clip-path:inset(0 0 0 0)}
+.st{width:min(640px,70vw);height:auto;overflow:visible}
+.st-txt{font-family:var(--ui);font-weight:600;font-size:80px;letter-spacing:-.8px}
+.st-contorno{fill:none;stroke:var(--brand);stroke-width:1.4}
+.st-cheio{fill:var(--fg)}
+.st-cheio .st-m{fill:var(--brand-hi)}
 .mark{position:absolute;font-size:12px;color:#161616;background:var(--brand-hi);padding:2px 8px;border-radius:3px;font-weight:600}
 </style>
 
@@ -171,6 +190,46 @@ td.r,th.r{text-align:right}
         <div class="demo-head"><b>3 · Split Text (subida)</b><button type="button" class="rep">Repetir</button></div>
         <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="d3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#d3)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg><span class="nome" data-text="Benchmaxxing"></span></div>
         <p>As letras sobem de trás de uma linha, uma depois da outra. É o mais calmo e limpo dos três, mas é também o mais comum. Usa GSAP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ÁGUA ===================== -->
+  <section id="secao-agua">
+    <h2>Máscara de água no “maxx” e no ícone <small>sua ideia</small></h2>
+    <p>Um shader próprio desenha luz de água (cáusticas) só dentro do “maxx” e das duas lâminas do ícone. Não é foto: é gerado na hora, então fica nítido em qualquer tamanho. Na abertura, a água passa por tons de azul (azul-escuro, azul, ciano) e assenta no verde-água, que é a cor fixa do app e do ícone. “Bench” e “ing” ficam brancos. Com o movimento reduzido ligado, ou sem placa de vídeo, aparece direto o quadro final, parado.</p>
+    <p><b>Mudou no app (v0.5.0, pedido do usuário):</b> sem troca de cor. A água é só verde-água, mexe e para. Sem placa de vídeo aparece a água parada, nunca o verde chapado. O logo da coluna das abas também tem a água, e o ícone ficou sem fundo. Esta prévia guarda a primeira versão, com os tons.</p>
+    <div class="demo agua-demo">
+      <div class="demo-head"><b>Prévia ao vivo</b><button type="button" class="rep" id="agua-rep">Repetir</button><label class="agua-loop"><input type="checkbox" id="agua-loop"> ficar trocando de cor (sem assentar)</label></div>
+      <div class="agua-palco"><canvas id="agua" aria-label="Benchmaxxing" role="img"></canvas></div>
+      <p id="agua-tom" class="agua-tom">tom: —</p>
+    </div>
+  </section>
+
+  <!-- ===================== NOME, RODADA 2 ===================== -->
+  <section id="nome-2">
+    <h2>Nome animado, rodada 2: máscara no “maxx” ou Stroke Text</h2>
+    <p>O Shuffle saiu. A máscara no “maxx” não precisa de foto de fora: a “imagem” que aparece dentro das letras é feita com o desenho do próprio app. As listras são a rodada 1 do gráfico e do logo; o verde-água cheio é a rodada 2, e as cores fixas são as das peças. Assim o nome conta a mesma história do app: o PC subindo até o máximo. As três opções rodam de verdade, e “Repetir” toca de novo.</p>
+    <div class="demos">
+      <div class="demo" data-fx2="medidor">
+        <div class="demo-head"><b>1 · Máscara medidor</b> <small>recomendo</small><button type="button" class="rep2">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="e1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#e1)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg>
+          <span class="nome2"><span class="ok2">Bench</span><span class="mx"><span class="mx-lis">maxx</span><span class="mx-cheio">maxx</span></span><span class="ok2">ing</span></span></div>
+        <p>“maxx” aparece primeiro listrado, como a rodada 1 do gráfico, e um nível verde-água cheio sobe de baixo até o topo das letras, como um medidor batendo no máximo. É o mesmo antes × depois do logo e das barras. “Bench” e “ing” só aparecem.</p>
+      </div>
+      <div class="demo" data-fx2="pecas">
+        <div class="demo-head"><b>2 · Máscara das peças</b><button type="button" class="rep2">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="e2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#e2)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg>
+          <span class="nome2"><span class="ok2">Bench</span><span class="mx mx-pecas"><span class="mx-lis">maxx</span><span class="pc" style="--c:var(--cpu)">m</span><span class="pc" style="--c:var(--gpu)">a</span><span class="pc" style="--c:var(--ssd)">x</span><span class="pc" style="--c:var(--ram)">x</span></span><span class="ok2">ing</span></span></div>
+        <p>Cada letra de “maxx” é uma barra do gráfico, com a cor fixa de uma peça (CPU, GPU, SSD e RAM), e enche de baixo pra cima em alturas e tempos diferentes, como as barras crescendo no Ranking, até as quatro chegarem ao topo. É a mais colorida e a mais “placar”.</p>
+      </div>
+      <div class="demo" data-fx2="stroke">
+        <div class="demo-head"><b>3 · Stroke Text (React Bits)</b><button type="button" class="rep2">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="e3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#e3)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg>
+          <svg class="st" viewBox="0 0 640 90" role="img" aria-label="Benchmaxxing"><defs><clipPath id="stw"><rect class="st-wipe" x="0" y="0" width="640" height="90"/></clipPath></defs>
+            <text class="st-txt st-contorno" x="0" y="72">Bench<tspan class="st-m">maxx</tspan>ing</text>
+            <g clip-path="url(#stw)"><text class="st-txt st-cheio" x="0" y="72">Bench<tspan class="st-m">maxx</tspan>ing</text></g></svg></div>
+        <p>O contorno das letras se desenha em verde-água e depois o nome enche da esquerda pra direita (“maxx” em verde-água, o resto em branco). É o componente pronto do React Bits, mais sóbrio e técnico, com cara de desenho de bancada.</p>
       </div>
     </div>
   </section>
@@ -344,8 +403,149 @@ function tocar(demo) {
   logo(stage);
   setTimeout(() => FX[demo.dataset.fx](stage.querySelector('.nome')), reduz ? 0 : 260);
 }
+/* ---- Máscara de água: shader de cáusticas recortado pelo "maxx" e pelas lâminas ---- */
+(function agua() {
+  const cv = document.getElementById('agua');
+  const W = 900, H = 170, DPR = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * DPR; cv.height = H * DPR;
+  /* máscara: R = água (lâminas e "maxx"), G = branco (Bench, ing) */
+  const m = document.createElement('canvas'); m.width = cv.width; m.height = cv.height;
+  const mc = m.getContext('2d');
+  function desenharMascara(ctx = mc, corAgua = 'rgb(255,0,0)', corBranco = 'rgb(0,255,0)') {
+    const mc = ctx;
+    mc.setTransform(DPR, 0, 0, DPR, 0, 0);
+    mc.clearRect(0, 0, W, H);
+    /* lâminas do ícone (mesma geometria do SVG, escala 0,62) */
+    mc.save(); mc.translate(14, 6); mc.scale(0.62, 0.62);
+    mc.translate(124, 120); mc.transform(1, 0, -Math.tan(14 * Math.PI / 180), 1, 0, 0); mc.translate(-128, -128);
+    mc.fillStyle = corAgua;
+    mc.fillRect(128, 92, 68, 118); mc.beginPath(); mc.moveTo(128, 92); mc.lineTo(196, 40); mc.lineTo(196, 92); mc.closePath(); mc.fill();
+    mc.lineWidth = 10; mc.strokeStyle = corAgua; mc.strokeRect(63, 137, 44, 68);
+    for (let k = -4; k < 10; k++) { mc.save(); mc.beginPath(); mc.rect(58, 132, 54, 78); mc.clip(); mc.translate(58 + k * 14, 132); mc.rotate(Math.PI / 4); mc.fillRect(0, -40, 6, 160); mc.restore(); }
+    mc.restore();
+    /* nome */
+    mc.font = '600 104px Barlow, sans-serif'; mc.textBaseline = 'alphabetic';
+    let x = 196; const y = 124;
+    const partes = [['Bench', corBranco], ['maxx', corAgua], ['ing', corBranco]];
+    for (const [t, c] of partes) { mc.fillStyle = c; mc.fillText(t, x, y); x += mc.measureText(t).width - 1; }
+  }
+  const forcar = location.search.includes('forcar-gl'); /* só pros prints em máquina sem GPU */
+  const gl = cv.getContext('webgl', { premultipliedAlpha: false, failIfMajorPerformanceCaveat: !forcar });
+  const tomEl = document.getElementById('agua-tom');
+  /* tons: azul-escuro → azul → ciano → verde-água (a cor fixa do app) */
+  const TONS = [[0.12, 0.31, 0.85], [0.18, 0.61, 0.95], [0.25, 0.83, 0.76], [0.12, 0.72, 0.66]];
+  const NOMES = ['azul-escuro', 'azul', 'ciano', 'verde-água #1FB8A8 (cor fixa)'];
+  if (!gl) {
+    /* sem placa de vídeo: o quadro final, parado, em verde-água chapado */
+    document.fonts.load('600 104px Barlow').then(() => desenharMascara(cv.getContext('2d'), '#1FB8A8', '#F2F2F2'));
+    tomEl.textContent = 'Sem aceleração de vídeo neste computador: aparece o quadro final, parado (é o que o app faz nesse caso).';
+    window.__aguaTempo = () => {};
+    return;
+  }
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;varying vec2 v;uniform sampler2D m;uniform float t;uniform vec3 cor;uniform vec2 r;
+  float caustica(vec2 q){
+    vec2 p=q; float c=0.;
+    for(int i=0;i<4;i++){
+      float fi=float(i);
+      p+=vec2(sin(p.y*1.7+t*0.9+fi*1.3),cos(p.x*1.5-t*0.7+fi*2.1))*0.55;
+      c+=0.09/abs(sin(p.x*1.1+fi)*sin(p.y*0.9-fi)+0.03);
+    }
+    return c/4.;
+  }
+  void main(){
+    vec4 k=texture2D(m,vec2(v.x,1.-v.y));
+    vec2 q=v*r/r.y*5.5;
+    float c=clamp(caustica(q),0.,1.6);
+    vec3 fundo=cor*0.55;
+    vec3 agua=mix(fundo,cor,smoothstep(0.15,0.7,c));
+    agua=mix(agua,vec3(0.85,1.,0.97),smoothstep(0.95,1.5,c)*0.75);
+    vec3 col=agua*k.r+vec3(0.949)*k.g;
+    float a=max(k.r,k.g);
+    gl_FragColor=vec4(col,a);
+  }`;
+  function sh(tipo, src) { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture();
+  function subirMascara() { desenharMascara(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m); }
+  const uT = gl.getUniformLocation(pr, 't'), uC = gl.getUniformLocation(pr, 'cor'), uR = gl.getUniformLocation(pr, 'r');
+  gl.uniform2f(uR, W, H);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const DUR_TOM = 1600; /* tempo em cada tom */
+  let inicio = performance.now(), visivel = true, raf = 0;
+  const lerp = (a, b, f) => a.map((x, i) => x + (b[i] - x) * f);
+  const suave = (f) => f * f * (3 - 2 * f);
+  function tomEm(ms, loop) {
+    const total = DUR_TOM * (TONS.length - 1);
+    let u = loop ? (ms % (DUR_TOM * TONS.length)) / DUR_TOM : Math.min(ms, total) / DUR_TOM;
+    const i = Math.floor(u) % TONS.length, j = loop ? (i + 1) % TONS.length : Math.min(i + 1, TONS.length - 1);
+    return { cor: lerp(TONS[i], TONS[j], suave(u - Math.floor(u))), nome: NOMES[Math.min(Math.round(u) % TONS.length, TONS.length - 1)] };
+  }
+  function quadro(agora) {
+    const ms = agora - inicio;
+    const loop = document.getElementById('agua-loop').checked;
+    const { cor, nome } = tomEm(ms, loop);
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uT, reduz ? 2.0 : ms / 1000); gl.uniform3fv(uC, reduz ? TONS[TONS.length - 1] : cor);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    tomEl.textContent = 'tom: ' + (reduz ? NOMES[NOMES.length - 1] + ' (movimento reduzido: parado)' : nome);
+    if (!reduz && visivel) raf = requestAnimationFrame(quadro);
+  }
+  new IntersectionObserver((es) => { visivel = es[0].isIntersecting; if (visivel && !reduz) { cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro); } }).observe(cv);
+  document.getElementById('agua-rep').addEventListener('click', () => { inicio = performance.now(); });
+  document.fonts.load('600 104px Barlow').then(() => { subirMascara(); raf = requestAnimationFrame(quadro); });
+  window.__aguaTempo = (ms) => { inicio = performance.now() - ms; }; /* para os prints */
+})();
+
+/* ---- Rodada 2: máscara medidor, máscara das peças e Stroke Text ---- */
+function surgir(stage) {
+  stage.querySelectorAll('.ok2').forEach((e) => { if (!reduz) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, easing: 'ease-out', fill: 'backwards' }); });
+}
+function medidor(stage) {
+  surgir(stage);
+  const lis = stage.querySelector('.mx-lis'), cheio = stage.querySelector('.mx-cheio');
+  if (reduz) return;
+  lis.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 250, easing: 'ease-out', fill: 'backwards' });
+  /* o nível sobe de baixo pra cima, passa um pouco e assenta, como ponteiro de medidor */
+  cheio.animate([
+    { clipPath: 'inset(100% 0 0 0)' },
+    { clipPath: 'inset(-6% 0 0 0)', offset: 0.82 },
+    { clipPath: 'inset(0 0 0 0)' }
+  ], { duration: 1100, delay: 650, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
+}
+function pecas(stage) {
+  surgir(stage);
+  const lis = stage.querySelector('.mx-lis');
+  if (reduz) return;
+  lis.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }], { duration: 2000, delay: 250, fill: 'both' });
+  const altura = [62, 78, 88, 70]; /* cada barra para numa altura e depois todas vão ao topo */
+  stage.querySelectorAll('.pc').forEach((pc, i) => {
+    pc.animate([
+      { clipPath: 'inset(100% 0 0 0)' },
+      { clipPath: `inset(${100 - altura[i]}% 0 0 0)`, offset: 0.5 },
+      { clipPath: `inset(${100 - altura[i]}% 0 0 0)`, offset: 0.65 },
+      { clipPath: 'inset(0 0 0 0)' }
+    ], { duration: 1500, delay: 600 + i * 90, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
+  });
+}
+function stroke(stage) {
+  const c = stage.querySelector('.st-contorno'), w = stage.querySelector('.st-wipe');
+  if (reduz) { c.style.strokeDasharray = 'none'; return; }
+  c.style.strokeDasharray = '700'; /* comprimento maior que o de cada letra */
+  c.animate([{ strokeDashoffset: 700 }, { strokeDashoffset: 0 }], { duration: 1600, delay: 200, easing: 'cubic-bezier(0.25,0.46,0.45,0.94)', fill: 'both' }); /* power2.out */
+  w.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: 1400, easing: 'cubic-bezier(0.25,0.46,0.45,0.94)', fill: 'both' });
+  w.style.transformOrigin = '0 0';
+}
+const FX2 = { medidor, pecas, stroke };
+function tocar2(demo) { const st = demo.querySelector('.demo-stage'); logo(st); FX2[demo.dataset.fx2](st); }
 document.fonts.ready.then(() => {
-  document.querySelectorAll('.demo').forEach(d => {
+  document.querySelectorAll('[data-fx2]').forEach((d) => { tocar2(d); d.querySelector('.rep2').addEventListener('click', () => tocar2(d)); });
+});
+
+document.fonts.ready.then(() => {
+  document.querySelectorAll('.demo[data-fx]').forEach(d => {
     tocar(d);
     d.querySelector('.rep').addEventListener('click', () => tocar(d));
   });

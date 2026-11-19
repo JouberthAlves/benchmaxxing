@@ -3,9 +3,9 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/logo-light.webp">
-  <img src=".github/readme/logo-dark.webp" alt="Benchmaxxing" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo-agua-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/logo-agua-light.webp">
+  <img src=".github/readme/logo-agua-dark.webp" alt="Benchmaxxing" width="420">
 </picture>
 
 <br><br>
@@ -13,7 +13,7 @@
 **Mexeu no PC? Prove no placar.**<br>
 Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num ranking.
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.4.0_beta-1fb8a8?style=flat-square" alt="Versão 0.4.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-em_breve-202020?style=flat-square&logo=electron" alt="Electron em breve"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.5.0_beta-1fb8a8?style=flat-square" alt="Versão 0.5.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-em_breve-202020?style=flat-square&logo=electron" alt="Electron em breve"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
 [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
@@ -64,9 +64,9 @@ Feito:
 - [x] Interface com as 7 abas (Ranking, Nota, Nova rodada, Comparar, FPS estimado, Meu PC, Rodadas) e dados de exemplo
 - [x] Cores e fontes da família das ferramentas de hardware (cinza neutro, verde-água de marca, cor fixa por peça)
 - [x] Controles do shadcn/ui com animação (select, checkbox, radio, botões, campos)
-- [x] Logo "Degrau de ganho" nas versões clara e escura
+- [x] Logo "Degrau de ganho" sem fundo, com a água no nome, na coluna das abas e no ícone do app
 - [x] Lista de programas e dos formatos que cada um exporta
-- [x] Boas-vindas na primeira abertura: iniciais em 3 caixas, peças do PC e jogos (logo com o nome em Shuffle)
+- [x] Boas-vindas na primeira abertura: iniciais em 3 caixas, peças do PC e jogos (logo com o nome em máscara de água)
 - [x] Jogos acompanhados: FPS médio, 1% low, 0,1% low e mínimo por rodada, no Comparar e no FPS estimado
 - [x] Perfil salvo no navegador (no app de desktop vai pro SQLite)
 
@@ -188,7 +188,7 @@ Vite 8 · React 19 · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui (Radix
 - O visual foi tirado das ferramentas que quem mexe no PC já usa: OCCT, AMD Adrenalin, NVIDIA app, Cinebench, 3DMark e o software dos dinamômetros. A pesquisa está em [`docs/pesquisa-interfaces-sintese.md`](docs/pesquisa-interfaces-sintese.md).
 - Componentes de [shadcn/ui](https://ui.shadcn.com) (MIT) sobre [Radix](https://www.radix-ui.com) (MIT).
 - Fontes [Barlow](https://fonts.google.com/specimen/Barlow) (OFL).
-- Nome animado com o [Shuffle](https://reactbits.dev/text-animations/shuffle) do React Bits (MIT + Commons Clause), sobre a [GSAP](https://gsap.com) (licença própria, gratuita: https://gsap.com/standard-license).
+- Logo com máscara de água (cáusticas) feita por um shader WebGL próprio, sem imagem e sem biblioteca de animação. Sem placa de vídeo, a mesma conta roda no processador e mostra a água parada.
 - Lista completa das bibliotecas de terceiros e das licenças: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Licença

@@ -4,7 +4,6 @@
       <rect width="6" height="14" fill="#1FB8A8"/>
     </pattern>
   </defs>
-  <rect width="256" height="256" rx="22" fill="#202020"/>
   <g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)">
     <path d="M58 132 H112 V210 H58 Z" fill="url(#rodada1-escuro)"/>
     <path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/>

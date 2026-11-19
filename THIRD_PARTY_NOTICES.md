@@ -5,25 +5,6 @@ sua licença. Os dados de cada item vêm do `package.json` e do arquivo de licen
 na versão instalada. Os avisos de licença que vêm dentro do código (`/*! @license … */`) ficam no bundle: o
 `vite.config.ts` liga `build.rolldownOptions.output.comments.legal`.
 
-## GSAP e @gsap/react
-
-- **Pacotes:** `gsap` 3.15.1 (com os plugins `SplitText` e `ScrollTrigger`) e `@gsap/react` 2.1.2
-- **Autor:** GreenSock (Jack Doyle, jack@greensock.com). "Copyright 2008-2026, GreenSock. All rights reserved."
-- **Licença:** Standard "no charge" license (licença padrão sem custo da GSAP). Não é uma licença de código aberto: o uso
-  segue os termos em https://gsap.com/standard-license, e os avisos de licença no código não podem ser removidos.
-- **Onde está:** `node_modules/gsap/package.json` (`"license": "Standard 'no charge' license: https://gsap.com/standard-license."`)
-  e `node_modules/@gsap/react/package.json` (`"license": "SEE LICENSE AT https://gsap.com/standard-license"`).
-- **Links:** https://gsap.com · https://github.com/greensock/GSAP · https://github.com/greensock/react
-
-## React Bits: Shuffle
-
-- **Arquivo:** `src/components/Shuffle.tsx` (fonte copiado pelo registro do shadcn, não é pacote do npm)
-- **Autor:** David Haz. "Copyright (c) 2026 David Haz"
-- **Licença:** MIT + Commons Clause License Condition v1.0. Pode usar como parte de um app, site ou produto, inclusive
-  comercial; não pode vender, sublicenciar nem redistribuir o componente em si (sozinho, em pacote ou portado). O texto
-  completo está no topo de `src/components/Shuffle.tsx`.
-- **Links:** https://reactbits.dev · https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
-
 ## input-otp
 
 - **Pacote:** `input-otp` 1.5.0

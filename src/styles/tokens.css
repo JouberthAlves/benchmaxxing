@@ -182,28 +182,19 @@ p {
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
   padding: 2px 4px 18px;
   min-width: 0;
 }
 
-.logo-icone {
-  display: block;
-  flex: none;
-  width: 30px;
-  height: 30px;
-}
-
-.logo-nome {
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
+/* Logo com água (components/LogoAgua.tsx, tamanho "barra"): as lâminas e o nome num canvas só. */
+.logo-agua {
+  flex: 1;
   min-width: 0;
 }
 
-.logo-maxx {
-  color: var(--brand-hi);
+.logo-agua-canvas {
+  display: block;
+  max-width: 100%;
 }
 
 .abas {

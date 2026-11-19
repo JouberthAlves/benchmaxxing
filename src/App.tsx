@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ErroTela } from './components/ErroTela';
+import { LogoAgua } from './components/LogoAgua';
 import { usePrefereMenosMovimento } from './components/movimento';
 import { perfilExemplo } from './data/exemplo';
 import type { Perfil } from './domain/tipos';
@@ -14,9 +15,8 @@ import { Nota } from './screens/Nota/Nota';
 import { NovaRodada } from './screens/NovaRodada/NovaRodada';
 import { Ranking } from './screens/Ranking/Ranking';
 import { Rodadas } from './screens/Rodadas/Rodadas';
-import iconeLogo from './assets/benchmaxxing-icon-escuro.svg';
 
-/** A boas-vindas (e o GSAP do Shuffle) só carrega quando aparece: o resto do app não paga por ela. */
+/** A boas-vindas só carrega quando aparece: o resto do app não paga por ela. */
 const BoasVindas = lazy(() => import('./screens/BoasVindas/BoasVindas').then((m) => ({ default: m.BoasVindas })));
 
 const ABAS: { id: Aba; rotulo: string }[] = [
@@ -225,10 +225,7 @@ export function App() {
           <div className={reduzido ? 'app sem-movimento' : 'app'}>
             <nav className="abas-coluna" aria-label="Benchmaxxing">
               <div className="logo">
-                <img className="logo-icone" src={iconeLogo} alt="" width={30} height={30} />
-                <span className="logo-nome">
-                  Bench<span className="logo-maxx">maxx</span>ing
-                </span>
+                <LogoAgua tamanho="barra" />
               </div>
               <div className="abas" role="tablist" aria-orientation="vertical" aria-label="Telas">
                 {ABAS.map((a, i) => {

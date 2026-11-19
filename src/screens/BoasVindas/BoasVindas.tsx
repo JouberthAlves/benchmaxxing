@@ -30,7 +30,7 @@ import {
 import type { Armazenamento, JogoAcompanhado, Peca, Perfil, Specs, SpecsPerfil, TipoPeca } from '../../domain/tipos';
 import { usePlataforma } from '../../platform/plataforma';
 import { BuscaPeca } from '../MeuPc/BuscaPeca';
-import { LogoNome } from './LogoNome';
+import { LogoAgua } from '../../components/LogoAgua';
 import '../MeuPc/MeuPc.css';
 import './BoasVindas.css';
 
@@ -118,6 +118,8 @@ export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
   const [passo, setPasso] = useState<Passo>(1);
   const [r, setR] = useState<Rascunho>(() => rascunhoDe(perfil, preenchida));
   const [lidasDoPc, setLidasDoPc] = useState<boolean | null>(null);
+  // A água do logo toca uma vez por abertura: voltando ao passo 1, ela já aparece assentada.
+  const [logoTocado, setLogoTocado] = useState(false);
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primeiraVez = useRef(true);
 
@@ -183,8 +185,12 @@ export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
             <Passo1
               id={id}
               iniciais={r.iniciais}
+              animarLogo={!logoTocado}
               aoMudar={(iniciais) => setR((v) => ({ ...v, iniciais }))}
-              aoContinuar={() => setPasso(2)}
+              aoContinuar={() => {
+                setLogoTocado(true);
+                setPasso(2);
+              }}
               aoSair={aoSair}
             />
           ) : passo === 2 ? (
@@ -219,12 +225,14 @@ export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
 function Passo1({
   id,
   iniciais,
+  animarLogo,
   aoMudar,
   aoContinuar,
   aoSair,
 }: {
   id: string;
   iniciais: string;
+  animarLogo: boolean;
   aoMudar: (v: string) => void;
   aoContinuar: () => void;
   aoSair?: () => void;
@@ -239,7 +247,7 @@ function Passo1({
 
   return (
     <form className="bv-p1" onSubmit={enviar} noValidate>
-      <LogoNome />
+      <LogoAgua animar={animarLogo} />
       <h1 className="bv-titulo">Bem-vindo ao Benchmaxxing</h1>
       <Label className="bv-sub" htmlFor={idOtp}>
         Digite as suas iniciais. É assim que o seu PC aparece no placar.
