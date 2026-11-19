@@ -1,0 +1,174 @@
+.ranking-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-areas:
+    'pontuacao iniciais'
+    'placar grafico';
+  gap: 16px;
+  /* Painéis de alturas diferentes: nada de esticar o menor. */
+  align-items: start;
+}
+
+.ranking-grade > * {
+  min-width: 0;
+}
+
+.ranking-pontuacao {
+  grid-area: pontuacao;
+  text-align: center;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.ranking-iniciais {
+  grid-area: iniciais;
+}
+
+.ranking-placar {
+  grid-area: placar;
+}
+
+.ranking-grafico {
+  grid-area: grafico;
+}
+
+@media (max-width: 1099px) {
+  .ranking-grade {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'pontuacao'
+      'iniciais'
+      'placar'
+      'grafico';
+  }
+}
+
+/* Faixa da pontuação */
+.pontuacao-rotulo {
+  font-family: var(--fonte-placar);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.pontuacao-numero {
+  margin: 4px 0 2px;
+  color: var(--hi);
+  font-size: clamp(3.5rem, 6.4vw, 7rem);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.pontuacao-posicao {
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.pontuacao-posicao-num {
+  color: var(--acc);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Iniciais */
+.iniciais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.iniciais-titulo {
+  color: var(--acc);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.iniciais-campo {
+  position: relative;
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--raio-controle);
+  max-width: 100%;
+}
+
+.iniciais-campo:hover {
+  background: var(--bg);
+}
+
+.iniciais-campo:focus-within {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* O input de verdade fica por cima do visual, invisível mas focável e clicável. */
+.iniciais-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  cursor: text;
+}
+
+.iniciais-input:focus-visible {
+  outline: none;
+}
+
+.iniciais-letras {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.18em;
+  font-family: var(--fonte-placar);
+  font-size: clamp(3rem, 4.6vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--fg);
+}
+
+.iniciais-slot {
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+}
+
+.iniciais-slot--fim {
+  min-width: 0.7ch;
+}
+
+.iniciais-cursor {
+  color: var(--acc);
+  animation: cursor-piscar 1s steps(1, end) infinite;
+}
+
+/* Estado base visível; some só na segunda metade do ciclo. */
+@keyframes cursor-piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.iniciais-dica {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.iniciais-msg {
+  min-height: 1.2em;
+  font-size: 0.8125rem;
+  color: var(--acc);
+}
+
+.ranking-dica {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

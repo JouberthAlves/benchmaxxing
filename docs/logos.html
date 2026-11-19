@@ -1,0 +1,143 @@
+<title>Benchmaxxing: opções de logo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Layout: 3 opções empilhadas; cada uma mostra o ícone grande, a assinatura horizontal, os tamanhos pequenos (barra de tarefas, aba) e o ícone no fundo do app. Página só escura, na paleta Oficina à noite. */
+:root{
+  color-scheme:dark;
+  --bg:#12151B; --panel:#1A1F27; --line:#2A303A; --fg:#E8E4D8; --muted:#9AA0AA;
+  --hi:#F2C230; --hi-fg:#14161B; --acc:#6FA8DC; --r1:#D2483E; --r2:#4C7BE0;
+  --disp:"Bungee","Arial Black",Impact,sans-serif; --text:"Rubik",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:48px}
+h1{margin:0 0 6px;font-size:26px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.opt{display:grid;gap:16px;border-top:1px solid var(--line);padding-top:28px}
+.opt h2{margin:0;font-size:21px}
+.opt p{margin:0;color:var(--muted);max-width:72ch}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;place-items:center;gap:10px;min-width:0}
+.tile small{color:var(--muted);font-size:12px}
+.big svg{width:168px;height:168px}
+.lock{display:flex;align-items:center;gap:14px}
+.lock svg{width:56px;height:56px;flex:none}
+.word{font-family:var(--text);font-weight:700;font-size:30px;letter-spacing:-.01em;line-height:1}
+.word.d{font-family:var(--disp);font-weight:400;font-size:28px;letter-spacing:.01em}
+.word b{color:var(--hi);font-weight:inherit}
+.sizes{display:flex;gap:16px;align-items:end}
+.sizes div{display:grid;justify-items:center;gap:6px}
+.light{background:#E8E4D8;border-color:#C9C3B4}
+.light .word{color:#14161B}
+.light small{color:#5b5f66}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Benchmaxxing: 3 opções de logo</h1>
+    <p class="lead">Cada uma em ícone (o do app no Windows e na janela), assinatura com o nome e nos tamanhos pequenos de verdade (48, 32 e 16 px), que é onde logo de app costuma quebrar. Cores da paleta Oficina à noite. Desenho em SVG, sem custo de crédito; a escolhida vira os arquivos finais do ícone.</p>
+  </header>
+
+  <section class="opt" style="border-top:0;padding-top:0">
+    <h2>A maximalista: 3 caminhos (Magnific, GPT 2)</h2>
+    <p>Versão grande da logo A pra tela de abertura, "Sobre", topo do README e instalador. O ícone pequeno (barra de tarefas, favicon) continua sendo o símbolo simples, mais abaixo.</p>
+    <div class="row">
+      <div class="tile"><img src="logo/max-adesivo.png" alt="Logo A maximalista, adesivo de oficina" width="320" height="320" style="max-width:100%;height:auto;border-radius:6px"><small>1 · Adesivo de oficina</small></div>
+      <div class="tile"><img src="logo/max-mostrador.png" alt="Logo A maximalista, mostrador completo" width="320" height="320" style="max-width:100%;height:auto;border-radius:6px"><small>2 · Mostrador completo</small></div>
+      <div class="tile"><img src="logo/max-letreiro.png" alt="Logo A maximalista, letreiro de fliperama" width="320" height="320" style="max-width:100%;height:auto;border-radius:6px"><small>3 · Letreiro de fliperama</small></div>
+    </div>
+  </section>
+
+  <section class="opt" style="border-top:0;padding-top:0">
+    <h2>Versões acabadas (Magnific, GPT 2)</h2>
+    <p>A escolhida (A · Ponteiro) e a C (gráfico), geradas como ícone acabado. Servem pra ver a ideia pronta; o ícone do app continua sendo o SVG, que fica nítido em 16 px.</p>
+    <div class="row">
+      <div class="tile"><img src="logo/magnific-ponteiro.png" alt="Logo A, ponteiro no máximo, versão acabada" width="320" height="320" style="max-width:100%;height:auto;border-radius:6px"><small>A · Ponteiro (escolhida)</small></div>
+      <div class="tile"><img src="logo/magnific-grafico.png" alt="Logo C, gráfico rodada 1 × 2, versão acabada" width="320" height="320" style="max-width:100%;height:auto;border-radius:6px"><small>C · Gráfico</small></div>
+    </div>
+  </section>
+
+  <!-- símbolos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- A: ponteiro do dyno -->
+      <symbol id="a" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#F2C230"/>
+        <path d="M12 43 A20 20 0 0 1 52 43" fill="none" stroke="#14161B" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#14161B" stroke-width="2.5" stroke-linecap="round">
+          <line x1="16.5" y1="30" x2="19.5" y2="32"/><line x1="32" y1="19" x2="32" y2="22.5"/><line x1="47.5" y1="30" x2="44.5" y2="32"/>
+        </g>
+        <line x1="32" y1="43" x2="47" y2="27" stroke="#D2483E" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="32" cy="43" r="5.5" fill="#14161B"/>
+      </symbol>
+      <!-- B: iniciais de fliperama -->
+      <symbol id="b" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#1A1F27"/>
+        <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2A303A" stroke-width="3"/>
+        <!-- B em blocos -->
+        <g fill="#F2C230">
+          <rect x="15" y="13" width="9" height="34"/>
+          <rect x="24" y="13" width="15" height="8"/>
+          <rect x="24" y="26" width="15" height="8"/>
+          <rect x="24" y="39" width="17" height="8"/>
+          <rect x="39" y="16" width="7" height="15"/>
+          <rect x="41" y="31" width="7" height="13"/>
+        </g>
+        <rect x="15" y="51" width="34" height="4.5" fill="#6FA8DC"/>
+      </symbol>
+      <!-- C: curva do dyno, duas rodadas -->
+      <symbol id="c" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#1A1F27"/>
+        <path d="M11 50 L53 50" stroke="#2A303A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 47 C22 45 27 34 34 29 S46 24 50 23" fill="none" stroke="#D2483E" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M12 47 C21 43 25 26 33 19 S45 13 50 12" fill="none" stroke="#4C7BE0" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="50" cy="12" r="5.5" fill="#F2C230"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <section class="opt">
+    <h2>A · Ponteiro no máximo</h2>
+    <p>O mostrador do dinamômetro com o ponteiro vermelho batendo no fim da escala, sobre o amarelo do placar. Diz "medir" e "chegar no máximo" (o "maxxing" do nome) num símbolo só. É a mais fácil de reconhecer em 16 px.</p>
+    <div class="row">
+      <div class="tile big"><svg role="img" aria-label="Logo A"><use href="#a"/></svg></div>
+      <div class="tile"><div class="lock"><svg aria-hidden="true"><use href="#a"/></svg><span class="word">Bench<b>maxx</b>ing</span></div><small>assinatura</small></div>
+      <div class="tile"><div class="sizes">
+        <div><svg width="48" height="48"><use href="#a"/></svg><small>48</small></div>
+        <div><svg width="32" height="32"><use href="#a"/></svg><small>32</small></div>
+        <div><svg width="16" height="16"><use href="#a"/></svg><small>16</small></div></div><small>tamanhos reais</small></div>
+      <div class="tile light"><div class="lock"><svg aria-hidden="true"><use href="#a"/></svg><span class="word">Bench<b style="color:#B8860B">maxx</b>ing</span></div><small>sobre fundo claro</small></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <h2>B · Inicial de fliperama</h2>
+    <p>Um "B" montado em blocos, como letra de placar de fliperama, com o cursor azul embaixo: o mesmo das iniciais que o usuário digita no ranking. Puxa mais pro lado da competição; a assinatura usa a fonte do placar (Bungee) com o "XX" em amarelo.</p>
+    <div class="row">
+      <div class="tile big"><svg role="img" aria-label="Logo B"><use href="#b"/></svg></div>
+      <div class="tile"><div class="lock"><svg aria-hidden="true"><use href="#b"/></svg><span class="word d">BENCHMA<b>XX</b>ING</span></div><small>assinatura</small></div>
+      <div class="tile"><div class="sizes">
+        <div><svg width="48" height="48"><use href="#b"/></svg><small>48</small></div>
+        <div><svg width="32" height="32"><use href="#b"/></svg><small>32</small></div>
+        <div><svg width="16" height="16"><use href="#b"/></svg><small>16</small></div></div><small>tamanhos reais</small></div>
+      <div class="tile light"><div class="lock"><svg aria-hidden="true"><use href="#b"/></svg><span class="word d">BENCHMA<b style="color:#B8860B">XX</b>ING</span></div><small>sobre fundo claro</small></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <h2>C · Rodada 2 passou a 1</h2>
+    <p>As duas curvas da folha do dyno: a vermelha (rodada 1) e a azul (rodada 2) subindo mais alto, com o ponto amarelo do recorde no topo. É o antes × depois, que é o coração do app. Em 16 px as curvas viram dois traços: lê, mas é a mais fina das três.</p>
+    <div class="row">
+      <div class="tile big"><svg role="img" aria-label="Logo C"><use href="#c"/></svg></div>
+      <div class="tile"><div class="lock"><svg aria-hidden="true"><use href="#c"/></svg><span class="word">Bench<b>maxx</b>ing</span></div><small>assinatura</small></div>
+      <div class="tile"><div class="sizes">
+        <div><svg width="48" height="48"><use href="#c"/></svg><small>48</small></div>
+        <div><svg width="32" height="32"><use href="#c"/></svg><small>32</small></div>
+        <div><svg width="16" height="16"><use href="#c"/></svg><small>16</small></div></div><small>tamanhos reais</small></div>
+      <div class="tile light"><div class="lock"><svg aria-hidden="true"><use href="#c"/></svg><span class="word">Bench<b style="color:#B8860B">maxx</b>ing</span></div><small>sobre fundo claro</small></div>
+    </div>
+  </section>
+</div>

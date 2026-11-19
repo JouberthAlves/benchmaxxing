@@ -1,0 +1,122 @@
+.grafico {
+  margin: 0;
+  min-width: 0;
+}
+
+.grafico-area {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.grafico-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+}
+
+.legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.legenda-amostra {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.legenda-amostra--linha {
+  height: 3px;
+  width: 18px;
+}
+
+.legenda-amostra--r1 {
+  background: var(--r1);
+}
+
+.legenda-amostra--r2 {
+  background: var(--r2);
+}
+
+.grafico-fio {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.grafico-rotulo {
+  fill: var(--muted);
+  font-family: var(--fonte);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: barra-crescer-y 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.barra--r1 {
+  fill: var(--r1);
+}
+
+.barra--r2 {
+  fill: var(--r2);
+}
+
+/* Só o ponto de partida: o tamanho final é o do próprio elemento. */
+@keyframes barra-crescer-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.faixa {
+  fill: var(--bg);
+  opacity: 0.55;
+}
+
+.faixa--par {
+  fill: var(--line);
+  opacity: 0.5;
+}
+
+.linha {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.linha--r1 {
+  stroke: var(--r1);
+}
+
+.linha--r2 {
+  stroke: var(--r2);
+}
+
+.grafico-nota {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra {
+    animation: none;
+  }
+}

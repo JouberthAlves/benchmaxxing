@@ -1,0 +1,85 @@
+.rodadas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rodada {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.rodada:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rodada-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rodada-texto {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rodada-nome {
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.rodada-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.875rem;
+}
+
+.rodada-falta {
+  font-size: 0.8125rem;
+}
+
+.rodada-condicoes {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.rodada-nota {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+}
+
+.rodada-nota-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rodada-nota-rotulo {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.rodada-comparar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+}

@@ -1,0 +1,32 @@
+import { createContext, useContext } from 'react';
+import type { Rodada, Specs } from '../domain/tipos';
+
+/** O que a plataforma devolve ao receber um arquivo de resultado. */
+export interface ArquivoLido {
+  nome: string;
+  tamanhoBytes: number;
+  /** true quando a leitura não é de verdade (v1 no navegador). */
+  exemplo: boolean;
+}
+
+/**
+ * Tudo que a interface precisa do "mundo de fora". Nesta v1 só existe a implementação do
+ * navegador; a de desktop (Electron) entra depois sem mexer nas telas.
+ */
+export interface Plataforma {
+  lerArquivo(arquivo: File): Promise<ArquivoLido>;
+  /** Pode rodar os benchs sozinho (desktop) ou não (navegador). */
+  podeRodarPrograma(): boolean;
+  /** Specs lidas do PC; null quando não dá pra ler (navegador usa o exemplo). */
+  lerSpecsDoPc(): Promise<Specs | null>;
+  salvarRodada(rodada: Rodada): Promise<void>;
+  listarRodadas(): Promise<Rodada[]>;
+}
+
+export const PlataformaContexto = createContext<Plataforma | null>(null);
+
+export function usePlataforma(): Plataforma {
+  const p = useContext(PlataformaContexto);
+  if (!p) throw new Error('PlataformaContexto sem valor');
+  return p;
+}

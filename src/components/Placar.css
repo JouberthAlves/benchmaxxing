@@ -1,0 +1,194 @@
+.placar {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.placar-col-pos {
+  width: 4.5rem;
+}
+
+.placar-col-pts {
+  width: 7rem;
+}
+
+.placar thead th {
+  padding: 0 12px 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.placar thead th.placar-pts {
+  text-align: right;
+}
+
+.placar-linha > td,
+.placar-linha > th {
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.placar-pos {
+  font-family: var(--fonte-placar);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--acc);
+}
+
+.placar-nome {
+  text-align: left;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.placar-pts {
+  text-align: right;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.placar-botao {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.placar-linha:has(.placar-botao) {
+  cursor: pointer;
+}
+
+.placar-linha:has(.placar-botao):hover > td,
+.placar-linha:has(.placar-botao):hover > th {
+  background: var(--bg);
+}
+
+.placar-botao[aria-expanded='true'] {
+  color: var(--acc);
+}
+
+/* Sua linha: amarelo chapado, texto escuro. */
+.placar-linha--seu {
+  position: relative;
+  z-index: 1;
+}
+
+.placar-linha--seu > td,
+.placar-linha--seu > th {
+  background: var(--hi);
+  color: var(--hi-fg);
+  border-top-color: var(--hi);
+}
+
+.placar-linha--seu .placar-pos {
+  color: var(--hi-fg);
+}
+
+/* Detalhe da build (aberto por clique) */
+.placar-detalhe > td {
+  padding: 4px 12px 14px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.detalhe {
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.detalhe-ref {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--acc);
+  border-radius: 3px;
+  color: var(--acc);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.detalhe-pecas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 8px 20px;
+  margin: 0 0 12px;
+}
+
+.detalhe-peca {
+  min-width: 0;
+}
+
+.detalhe-peca dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.detalhe-peca dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detalhe-subtitulo {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.detalhe-fontes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.875rem;
+}
+
+.detalhe-fontes li {
+  overflow-wrap: anywhere;
+}
+
+/* Entrada da sua linha: da última posição até a dela, depois da pontuação (~950 ms). */
+.placar--entrando .placar-linha--seu {
+  animation: placar-subir 450ms cubic-bezier(0.2, 0.7, 0.2, 1) 950ms backwards;
+}
+
+.placar--entrando .placar-linha--empurrada {
+  animation: placar-descer 450ms cubic-bezier(0.2, 0.7, 0.2, 1) 950ms backwards;
+}
+
+/* Só o ponto de partida: o fim é a posição normal da linha. */
+@keyframes placar-subir {
+  from {
+    transform: translateY(calc(var(--saltos, 0) * 100%));
+  }
+}
+
+@keyframes placar-descer {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placar--entrando .placar-linha--seu,
+  .placar--entrando .placar-linha--empurrada {
+    animation: none;
+  }
+}

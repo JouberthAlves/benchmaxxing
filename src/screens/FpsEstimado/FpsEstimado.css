@@ -1,0 +1,29 @@
+.fps-seletor {
+  width: min(100%, 20rem);
+}
+
+.fps-col-jogo {
+  width: 40%;
+}
+
+.fps-jogo {
+  display: block;
+  font-weight: 500;
+}
+
+.fps-preset {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.fps-celula {
+  font-variant-numeric: tabular-nums;
+}
+
+.fps-nota {
+  max-width: 60rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,125 @@
+.nota-cab-grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-width: 0;
+}
+
+.nota-cab-valor {
+  min-width: 0;
+}
+
+.nota-cab-titulo {
+  font-size: 1.25rem;
+}
+
+.nota-cab-numero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 6px;
+}
+
+.nota-cab-odometro {
+  color: var(--hi);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+.nota-cab-de {
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.nota-cab-seletor {
+  width: min(100%, 22rem);
+  margin-right: 70px;
+}
+
+@media (max-width: 1099px) {
+  .nota-cab-seletor {
+    margin-right: 0;
+  }
+}
+
+.nota-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nota-item {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 5.5rem 4.75rem;
+  grid-template-areas:
+    'nome barra num peso'
+    'expl expl expl expl';
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.nota-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.nota-item-nome {
+  grid-area: nome;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nota-item-tipo {
+  font-weight: 700;
+}
+
+.nota-item-modelo {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.nota-item .barra-h {
+  grid-area: barra;
+}
+
+.nota-item-num {
+  grid-area: num;
+  font-family: var(--fonte-placar);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.nota-item-peso {
+  grid-area: peso;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nota-item-expl {
+  grid-area: expl;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.nota-formula {
+  margin-bottom: 12px;
+}
+
+.nota-pesos {
+  margin-bottom: 12px;
+}
+
+.nota-provisorio {
+  color: var(--aviso);
+  font-weight: 500;
+}

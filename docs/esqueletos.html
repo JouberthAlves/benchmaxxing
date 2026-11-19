@@ -1,0 +1,202 @@
+<title>Benchmaxxing: esqueletos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: três direções empilhadas; cada uma = janela do app em blocos cinza + abas + amostras de cor. Só as amostras têm cor. */
+:root{
+  --bg:#f4f5f6; --fg:#1c1f23; --muted:#6a7079; --line:#c9ccd1;
+  --g1:#e3e5e8; --g2:#d2d5da; --g3:#b9bdc4; --g4:#9da2aa; --ink:#4a4f57;
+  --card:#ffffff;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191c; --fg:#e8eaed; --muted:#9aa0a8; --line:#3a3e44;
+  --g1:#24272b; --g2:#2e3237; --g3:#3c4147; --g4:#545a62; --ink:#c4c8ce; --card:#1e2124; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191c; --fg:#e8eaed; --muted:#9aa0a8; --line:#3a3e44;
+  --g1:#24272b; --g2:#2e3237; --g3:#3c4147; --g4:#545a62; --ink:#c4c8ce; --card:#1e2124; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:56px}
+header.top h1{font-size:28px;margin:0 0 6px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);max-width:70ch}
+.brief{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.brief span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--ink)}
+section.dir{display:grid;gap:16px}
+.dir-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.dir-head h2{margin:0;font-size:22px}
+.dir-head .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.why{margin:0;color:var(--ink);max-width:75ch}
+/* janela */
+.win{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;background:var(--g1);border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--g3);display:block}
+.bar b{margin-left:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.scr{aspect-ratio:16/10;max-width:100%;position:relative;padding:14px;display:grid;gap:10px}
+.blk{background:var(--g1);border:1px dashed var(--g4);border-radius:4px;position:relative;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8px 10px;gap:4px;color:var(--ink);font-size:12px;overflow:hidden}
+.blk.solid{background:var(--g2);border-style:solid;border-color:var(--g3)}
+.blk .t{font-weight:700;font-size:12.5px;color:var(--fg)}
+.big{font-family:var(--mono);font-weight:800;color:var(--fg);line-height:1}
+.ln{height:6px;border-radius:3px;background:var(--g3);width:var(--w,80%)}
+.wild{position:absolute;right:6px;top:6px;font-size:10.5px;font-weight:700;background:var(--fg);color:var(--bg);padding:2px 7px;border-radius:3px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs span{font-size:11px;padding:3px 8px;border:1px solid var(--g4);border-radius:3px;color:var(--ink);background:var(--g1)}
+.tabs span.on{background:var(--g3);color:var(--fg);font-weight:700}
+.row{display:flex;gap:8px;align-items:center;width:100%}
+.row .ln{flex:1}
+svg.curve{width:100%;height:100%}
+svg.curve path{fill:none;stroke-width:2.2}
+/* rodapé da direção */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);min-width:0}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw div{display:grid;gap:4px;font-size:11.5px;color:var(--ink)}
+.sw div i{display:block;width:56px;height:40px;border-radius:4px;border:1px solid var(--line)}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order span{font-size:12px;background:var(--g1);border:1px solid var(--g3);border-radius:3px;padding:2px 8px}
+.box p{margin:0;font-size:13.5px;color:var(--ink)}
+.mock{margin:0;display:grid;gap:6px}.mock img{width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}.mock figcaption{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.scr{aspect-ratio:auto;min-height:520px}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Benchmaxxing: 3 direções em esqueleto</h1>
+  <p>Mesma tela nas três: o resultado depois de uma rodada (nota do PC + posição no ranking). Cinza de propósito: o que muda é a composição. A única cor é a faixa de amostras de cada direção. Embaixo de cada esqueleto, o mockup colorido gerado no Magnific: ele inventa detalhes, julgue a direção, não o pixel.</p>
+  <div class="brief"><span>Objeto: folha de dinamômetro</span><span>Emoção: competição</span><span>Colisão: dyno × fliperama</span><span>Nunca: gamer RGB, SaaS genérico, UserBenchmark</span></div>
+</header>
+
+<!-- A -->
+<section class="dir">
+  <div class="dir-head"><h2>A · Folha de Bancada</h2><span class="tag">o resultado é a folha que sai do dyno</span></div>
+  <p class="why">A tela inteira é a folha impressa: a curva antes × depois ocupa o centro como no papel do dinamômetro, e a nota vem carimbada no canto, como a oficina carimba o resultado. O fliperama entra só no ranking, embaixo da folha.</p>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><b>Benchmaxxing</b></div>
+    <div class="scr" style="grid-template-columns:1fr 1fr 1fr 0.9fr;grid-template-rows:auto 1.6fr 1fr">
+      <div style="grid-column:1/-1" class="tabs"><span>Rodadas</span><span>Nova rodada</span><span>Comparar</span><span>Meu PC</span><span class="on">Nota</span><span>Ranking</span><span>FPS estimado</span></div>
+      <div class="blk solid" style="grid-column:1/4">
+        <span class="t">Curva por teste: rodada 1 × rodada 2</span>
+        <svg class="curve" viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M0 120 C60 110 90 70 150 60 S260 40 400 35" stroke="var(--g4)"/><path d="M0 125 C60 100 100 55 160 45 S270 22 400 18" stroke="var(--ink)" stroke-dasharray="6 4"/></svg>
+        <div class="row"><span>CPU</span><div class="ln"></div><span>GPU</span><div class="ln"></div><span>SSD</span><div class="ln"></div><span>Temp.</span></div>
+      </div>
+      <div class="blk" style="grid-column:4;align-items:center;text-align:center">
+        <span class="wild">curinga</span>
+        <span class="t">Carimbo da nota</span>
+        <span class="big" style="font-size:42px">7.482</span>
+        <span>de 10.000 · +6,1% vs rodada 1</span>
+        <span>"MEDIDO EM BANCADA · 19/11"</span>
+      </div>
+      <div class="blk" style="grid-column:1/3">
+        <span class="t">Nota por peça (linha da folha)</span>
+        <div class="row">CPU <div class="ln" style="--w:70%"></div> 8.120</div>
+        <div class="row">GPU <div class="ln" style="--w:55%"></div> 6.940</div>
+        <div class="row">SSD <div class="ln" style="--w:85%"></div> 9.010</div>
+        <div class="row">Fonte · RAM · Placa <div class="ln" style="--w:40%"></div></div>
+      </div>
+      <div class="blk" style="grid-column:3/5">
+        <span class="t">Ranking (faixa de fliperama, 5 linhas em volta da sua)</span>
+        <div class="row">07 · Build Médio+ <div class="ln"></div> 7.910</div>
+        <div class="row"><b>08 · SEU PC</b> <div class="ln" style="--w:90%"></div> <b>7.482</b></div>
+        <div class="row">09 · Build Médio <div class="ln"></div> 6.880</div>
+      </div>
+    </div></div>
+  <figure class="mock"><img src="mockups/a.png" alt="Mockup colorido A (Magnific, GPT 2)" loading="lazy"><figcaption>Mockup colorido A (Magnific, GPT 2)</figcaption></figure>
+  <div class="meta">
+    <div class="box"><h3>Cores (da folha do dyno)</h3><div class="sw">
+      <div><i style="background:#F2F4F1"></i>papel</div><div><i style="background:#9BB8C2"></i>grade da folha</div><div><i style="background:#C7372F"></i>curva antes</div><div><i style="background:#1F4FA8"></i>curva depois</div></div></div>
+    <div class="box"><h3>Fontes</h3><p>Archivo Expanded (títulos, número da nota) + Archivo (texto) + Martian Mono só nos números da folha.</p></div>
+    <div class="box"><h3>Abas (ordem)</h3><div class="order"><span>Rodadas</span><span>Nova rodada</span><span>Comparar</span><span>Meu PC</span><span>Nota</span><span>Ranking</span><span>FPS estimado</span></div><p style="margin-top:8px">Abas como as divisórias de uma pasta de oficina, em cima.</p></div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="dir">
+  <div class="dir-head"><h2>B · High Score</h2><span class="tag">o ranking é a tela principal</span></div>
+  <p class="why">A competição na cara: a tela abre no placar, com a sua linha entrando no meio das 15 builds e as iniciais que você digita, como no fliperama. A folha do dyno vira o "replay" pequeno do lado, que explica de onde saiu a pontuação.</p>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><b>Benchmaxxing</b></div>
+    <div class="scr" style="grid-template-columns:150px 1.5fr 1fr;grid-template-rows:auto 1fr 1fr">
+      <div class="blk" style="grid-row:1/4;justify-content:flex-start;gap:10px">
+        <span class="t">Abas (coluna)</span>
+        <span>Rodadas</span><span>Nova rodada</span><span>Comparar</span><span>Meu PC</span><span>Nota</span><span><b>Ranking ◂</b></span><span>FPS estimado</span>
+      </div>
+      <div class="blk" style="grid-column:2/4;flex-direction:row;align-items:center;justify-content:space-between">
+        <span class="t">PONTUAÇÃO</span><span class="big" style="font-size:46px">07.482</span><span>posição 8 de 16</span>
+      </div>
+      <div class="blk solid" style="grid-column:2;grid-row:2/4;justify-content:flex-start;gap:7px">
+        <span class="t">Placar: 15 builds + o seu PC</span>
+        <div class="row">01 · Topo absoluto <div class="ln"></div> 10.000</div>
+        <div class="row">02 · Entusiasta <div class="ln"></div> 9.120</div>
+        <div class="row">… <div class="ln" style="--w:30%"></div></div>
+        <div class="row">07 · Médio+ <div class="ln"></div> 7.910</div>
+        <div class="row" style="outline:2px solid var(--fg);outline-offset:2px"><b>08 · JBA · seu PC</b> <div class="ln"></div> <b>7.482</b></div>
+        <div class="row">09 · Médio <div class="ln"></div> 6.880</div>
+        <div class="row">… <div class="ln" style="--w:30%"></div></div>
+        <div class="row">16 · Entrada <div class="ln"></div> 1.940</div>
+        <span class="wild">curinga</span>
+      </div>
+      <div class="blk" style="grid-column:3;grid-row:2">
+        <span class="t">"DIGITE SUAS INICIAIS"</span>
+        <span class="big" style="font-size:30px">J B A</span>
+        <span>aparece quando o seu PC entra no placar</span>
+      </div>
+      <div class="blk" style="grid-column:3;grid-row:3">
+        <span class="t">Replay: a folha do dyno</span>
+        <svg class="curve" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 70 C40 60 70 30 200 20" stroke="var(--ink)"/></svg>
+        <span>nota por peça · o que mais puxou a nota</span>
+      </div>
+    </div></div>
+  <figure class="mock"><img src="mockups/b.png" alt="Mockup colorido B (Magnific, GPT 2)" loading="lazy"><figcaption>Mockup colorido B (Magnific, GPT 2)</figcaption></figure>
+  <div class="meta">
+    <div class="box"><h3>Cores (gabinete de fliperama, sem neon)</h3><div class="sw">
+      <div><i style="background:#11162A"></i>tela</div><div><i style="background:#F2C230"></i>amarelo placar</div><div><i style="background:#43B3C7"></i>ciano</div><div><i style="background:#E8E4D8"></i>texto</div></div></div>
+    <div class="box"><h3>Fontes</h3><p>Bungee só no placar e na pontuação + Rubik no resto. Sem brilho: o placar se destaca por tamanho e cor chapada.</p></div>
+    <div class="box"><h3>Abas (ordem)</h3><div class="order"><span>Ranking</span><span>Nota</span><span>Nova rodada</span><span>Comparar</span><span>FPS estimado</span><span>Meu PC</span><span>Rodadas</span></div><p style="margin-top:8px">Coluna à esquerda; o app abre no Ranking.</p></div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="dir">
+  <div class="dir-head"><h2>C · Rolo de Impressão</h2><span class="tag">o resultado sai impresso, linha a linha</span></div>
+  <p class="why">A bancada aberta com a impressora do dyno: à esquerda o seu PC peça por peça, à direita um rolo de papel que imprime cada teste quando o arquivo é importado e termina com a nota e a posição. O fliperama aparece no fim do rolo, como um bilhete de high score.</p>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><b>Benchmaxxing</b></div>
+    <div class="scr" style="grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr 1fr 1fr">
+      <div style="grid-column:1/-1" class="tabs"><span>Rodadas</span><span>Nova rodada</span><span>Comparar</span><span>Meu PC</span><span class="on">Nota</span><span>Ranking</span><span>FPS estimado</span></div>
+      <div class="blk" style="grid-row:2/4">
+        <span class="t">Seu PC na bancada (peça por peça)</span>
+        <div class="row">CPU · Ryzen 7 5700X <div class="ln" style="--w:70%"></div> 8.120</div>
+        <div class="row">GPU · RX 9060 XT 16 GB <div class="ln" style="--w:55%"></div> 6.940</div>
+        <div class="row">SSD · NV3 1 TB NVMe <div class="ln" style="--w:85%"></div> 9.010</div>
+        <div class="row">RAM · 2×16 GB DDR4 3200 <div class="ln" style="--w:60%"></div> 6.300</div>
+        <div class="row">Fonte · 600 W, folga 38% <div class="ln" style="--w:65%"></div> 7.100</div>
+        <div class="row">Placa · B550M <div class="ln" style="--w:58%"></div> 6.700</div>
+        <div class="row">Temperatura <div class="ln" style="--w:72%"></div> 7.600</div>
+      </div>
+      <div class="blk solid" style="grid-column:2;grid-row:2/5;justify-content:flex-start;gap:6px">
+        <span class="wild">curinga</span>
+        <span class="t">Rolo: imprime cada teste ao importar</span>
+        <div class="row">Cinebench 2024 multi <div class="ln"></div></div>
+        <div class="row">CPU-Z bench <div class="ln"></div></div>
+        <div class="row">FurMark 2 <div class="ln"></div></div>
+        <div class="row">CrystalDiskMark <div class="ln"></div></div>
+        <div class="row">HWiNFO: pico de temp. <div class="ln"></div></div>
+        <div class="row">- - - - - - - - - - - - - -</div>
+        <span class="big" style="font-size:36px">7.482</span>
+        <span>bilhete de high score: posição 8 de 16</span>
+      </div>
+      <div class="blk" style="grid-column:1;grid-row:4">
+        <span class="t">Antes × depois desta rodada</span>
+        <div class="row">rodada 1 <div class="ln" style="--w:60%"></div> 7.051</div>
+        <div class="row">rodada 2 <div class="ln" style="--w:66%"></div> 7.482</div>
+      </div>
+    </div></div>
+  <figure class="mock"><img src="mockups/c.png" alt="Mockup colorido C (Magnific, GPT 2)" loading="lazy"><figcaption>Mockup colorido C (Magnific, GPT 2)</figcaption></figure>
+  <div class="meta">
+    <div class="box"><h3>Cores (bancada + papel térmico)</h3><div class="sw">
+      <div><i style="background:#2B2F34"></i>bancada</div><div><i style="background:#ECEEEC"></i>papel térmico</div><div><i style="background:#26344D"></i>tinta</div><div><i style="background:#D99A2B"></i>âmbar kapton</div></div></div>
+    <div class="box"><h3>Fontes</h3><p>Big Shoulders Display (títulos, nota) + Libre Franklin (texto) + Spline Sans Mono só no rolo.</p></div>
+    <div class="box"><h3>Abas (ordem)</h3><div class="order"><span>Rodadas</span><span>Nova rodada</span><span>Comparar</span><span>Meu PC</span><span>Nota</span><span>Ranking</span><span>FPS estimado</span></div><p style="margin-top:8px">Faixa de abas em cima; o rolo fica fixo à direita em Nova rodada e Nota.</p></div>
+  </div>
+</section>
+</div>

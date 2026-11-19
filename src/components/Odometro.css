@@ -1,0 +1,60 @@
+.odometro {
+  display: inline-block;
+  font-family: var(--fonte-placar);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.odometro-visual {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.odometro-col,
+.odometro-sep {
+  display: inline-block;
+  height: 1.15em;
+  line-height: 1.15em;
+  overflow: hidden;
+}
+
+.odometro-col {
+  /* ch = largura do "0" na própria Bungee */
+  width: 1.04ch;
+  text-align: center;
+}
+
+.odometro-sep {
+  text-align: center;
+}
+
+.odometro-fita {
+  display: block;
+  will-change: transform;
+  animation-name: odometro-rolar;
+  animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1);
+  animation-iteration-count: 1;
+}
+
+.odometro-dig {
+  display: block;
+  height: 1.15em;
+}
+
+/* Só o ponto de partida: o fim é o transform do próprio elemento (estado final sempre visível). */
+@keyframes odometro-rolar {
+  from {
+    transform: translateY(0);
+  }
+}
+
+.odometro--parado .odometro-fita {
+  animation: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometro-fita {
+    animation: none;
+  }
+}
