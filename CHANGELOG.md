@@ -14,6 +14,9 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+### Mudado
+- O logo do README agora é animado: as lâminas sobem e o nome entra com o efeito Shuffle, tocando uma vez só. Tem uma versão pro tema escuro e outra pro claro do GitHub (WebP animado).
+
 ## [0.3.0] - 2026-11-19
 
 ### Adicionado

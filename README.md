@@ -3,9 +3,9 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/logo-light.png">
-  <img src=".github/readme/logo-dark.png" alt="Benchmaxxing" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/logo-light.webp">
+  <img src=".github/readme/logo-dark.webp" alt="Benchmaxxing" width="420">
 </picture>
 
 <br><br>
