@@ -11,8 +11,16 @@
   margin-bottom: 0;
 }
 
-.passo--atual {
-  border-color: var(--acc);
+/* Passo atual: fio de 3 px --brand à esquerda (o painel não tem borda). */
+.passo--atual::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: var(--raio-painel) 0 0 var(--raio-painel);
+  background: var(--brand);
 }
 
 .passo--atual .painel-cab {
@@ -80,7 +88,7 @@
 
 .passo-alerta {
   color: var(--aviso);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.25rem;
   letter-spacing: 0.03em;
 }
@@ -188,12 +196,12 @@
 
 .soltar:hover,
 .soltar--sobre {
-  border-color: var(--acc);
+  border-color: var(--brand);
   border-style: solid;
 }
 
 .soltar:has(input:focus-visible) {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 

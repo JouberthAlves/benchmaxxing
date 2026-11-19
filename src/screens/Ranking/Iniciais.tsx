@@ -42,7 +42,7 @@ export function Iniciais({ valor, aoConfirmar }: Props) {
 
   return (
     <div className="iniciais">
-      <label className="iniciais-titulo" htmlFor={id}>
+      <label className="iniciais-titulo rotulo-caps" htmlFor={id}>
         Digite suas iniciais
       </label>
       <div className="iniciais-campo">

@@ -62,7 +62,13 @@ export function FpsEstimado() {
                     const f = faixas.find((x) => x.jogo === j.jogo && x.resolucao === r);
                     return (
                       <td key={r} className="direita fps-celula">
-                        {f ? `${fmt(f.min)}–${fmt(f.max)} FPS` : '—'}
+                        {f ? (
+                          <>
+                            {fmt(f.min)}–{fmt(f.max)} <span className="unidade-tab">FPS</span>
+                          </>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                     );
                   })}

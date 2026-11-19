@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
-import { NumeroFixo } from '../../components/NumeroFixo';
+import { estiloCorPeca } from '../../components/corPeca';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
 import { rodadaPorId } from '../../data/derivados';
@@ -57,15 +57,18 @@ export function Nota({ rodadaInicial }: Props) {
         <Painel titulo="Nota por peça" exemplo>
           <ul className="nota-lista">
             {itens.map((n) => (
-              <li key={n.tipo} className="nota-item">
+              <li key={n.tipo} className="nota-item" style={estiloCorPeca(n.tipo)}>
                 <div className="nota-item-nome">
-                  <span className="nota-item-tipo">{ROTULO_NOTA[n.tipo]}</span>
+                  <span className="nota-item-cab">
+                    <span className="marca-peca" aria-hidden="true" />
+                    <span className="nota-item-tipo">{ROTULO_NOTA[n.tipo]}</span>
+                  </span>
                   <span className="nota-item-modelo">{modelosSeuPc[n.tipo]}</span>
                 </div>
                 <div className="barra-h" aria-hidden="true">
                   <div className="barra-h-cheia" style={{ width: `${(n.nota / NOTA_MAXIMA) * 100}%` }} />
                 </div>
-                <span className="nota-item-num"><NumeroFixo texto={fmt(n.nota)} /></span>
+                <span className="nota-item-num">{fmt(n.nota)}</span>
                 <span className="nota-item-peso">peso {n.peso}%</span>
                 <p className="nota-item-expl">{n.explicacao}</p>
               </li>

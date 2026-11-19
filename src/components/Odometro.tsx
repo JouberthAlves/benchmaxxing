@@ -9,7 +9,7 @@ const DURACAO_MIN_MS = 520;
 const DURACAO_MAX_MS = 900;
 
 interface Props {
-  /** Texto já formatado, ex.: "07.482" ou "7.482". */
+  /** Texto já formatado, ex.: "7.482". */
   texto: string;
   /** O que o leitor de tela diz (o visual é escondido dele). */
   rotulo: string;

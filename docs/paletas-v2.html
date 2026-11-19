@@ -1,0 +1,286 @@
+<meta charset="utf-8">
+<title>Benchmaxxing paletas v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,300..700&family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Archivo:wdth,wght@62..125,400..700&family=Azeret+Mono:wght@400;500;600&display=swap">
+<style>
+/* Página de escolha: a tela B (Ranking) do app, 1280×800, em 3 famílias de cor e fonte tiradas das ferramentas do nicho.
+   Tema único escuro de propósito: o app só existe escuro. */
+:root{
+  color-scheme:dark;
+  --page:#141415; --page-2:#1d1d1f; --page-fg:#e9e9eb; --page-muted:#a2a2a8; --page-line:#2e2e32;
+  --ui:"Saira", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--page-fg);font-family:var(--ui);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:56px}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 8px;line-height:1.2;text-wrap:balance;font-weight:600}
+.lead{margin:0;color:var(--page-muted);max-width:78ch}
+.lead + .lead{margin-top:8px}
+.ctl{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--page-muted)}
+.ctl input{accent-color:#9d9da3;width:16px;height:16px}
+.opt{display:grid;gap:16px;min-width:0}
+.opt-head{display:grid;gap:4px}
+.opt-head h2{margin:0;font-size:22px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.opt-head h2 small{font-size:13px;font-weight:500;color:#141415;background:#d6d6da;padding:1px 8px;border-radius:3px}
+.opt-head p{margin:0;color:var(--page-muted);max-width:90ch}
+.stage{position:relative;width:100%;aspect-ratio:1280/800;overflow:hidden;border:1px solid var(--page-line);border-radius:6px;background:#000}
+.stage.real{aspect-ratio:auto;height:800px;overflow:auto}
+.stage .app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--s,1))}
+.stage.real .app{position:relative;transform:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;min-width:0}
+.facts h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--page-muted);letter-spacing:.04em;text-transform:uppercase}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.sw div{display:grid;gap:2px;font-size:12px;color:var(--page-muted);min-width:0}
+.sw i{display:block;height:28px;border-radius:3px;border:1px solid var(--page-line)}
+.sw b{color:var(--page-fg);font-weight:500;font-size:12.5px}
+.facts ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--page-fg)}
+.facts li{max-width:60ch}
+.facts .mudo{color:var(--page-muted)}
+.rec{border-left:3px solid #d6d6da;padding-left:14px}
+footer{color:var(--page-muted);font-size:13.5px;max-width:90ch}
+
+/* ================================================================ */
+/* A TELA DO APP (comum às 3). Cada opção só troca tokens e detalhes. */
+/* ================================================================ */
+.app{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.45;display:grid;grid-template-columns:168px minmax(0,1fr);font-variant-numeric:tabular-nums;overflow:hidden}
+.app *{box-sizing:border-box}
+.nav{background:var(--chrome);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:8px;padding:2px 4px 18px}
+.logo svg{width:30px;height:30px;flex:none}
+.logo span{font-family:var(--f-ui);font-weight:600;font-size:14px;letter-spacing:-.005em}
+.logo em{font-style:normal;color:var(--brand)}
+.aba{position:relative;padding:9px 12px 9px 14px;border-radius:var(--r-ctl);color:var(--muted);font-size:15px}
+.aba.on{color:var(--fg);background:var(--sel);font-weight:500}
+.aba.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--brand);border-radius:1px}
+.area{padding:20px;min-width:0}
+.grade{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--gap);align-items:start;background:var(--gap-bg)}
+.pn{position:relative;background:var(--panel);border:var(--pn-border);border-radius:var(--r-pn);padding:16px;min-width:0}
+.selo{position:absolute;top:10px;right:10px;font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 6px;border-radius:2px;line-height:1.3}
+.pn-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pn-tit{font-family:var(--f-ui);font-weight:600;font-size:16px}
+.pn-tit::before{content:none}
+.cap{font-family:var(--f-cap);font-size:12px;font-weight:600;letter-spacing:var(--cap-track);text-transform:uppercase;color:var(--muted)}
+
+/* Pontuação */
+.score{text-align:center;padding:18px 16px 20px}
+.score .cap{font-size:13px}
+.num-wrap{position:relative;display:inline-block;margin:6px 0 4px}
+.score .num{font-family:var(--f-num);font-weight:var(--num-w);font-size:104px;line-height:1;letter-spacing:var(--num-track);color:var(--score-c);font-variation-settings:var(--num-var);position:relative}
+.score .ghost{position:absolute;inset:0;text-align:left;white-space:nowrap;font-family:var(--f-num);font-weight:var(--num-w);font-size:104px;line-height:1;letter-spacing:var(--num-track);color:var(--fg);opacity:.06;display:var(--ghost,none)}
+.score .num .z{opacity:.22}
+.app[data-opt="c"] .grade{align-items:stretch}
+.score .uni{font-family:var(--f-ui);font-size:30px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+.score .pos{font-size:20px;font-weight:500;color:var(--muted)}
+.score .pos b{color:var(--fg);font-weight:600;font-size:26px;font-family:var(--f-num)}
+.faixa{display:var(--faixa,none);margin:14px auto 2px;max-width:560px}
+.faixa .trilho{position:relative;height:3px;background:var(--line)}
+.faixa .ench{position:absolute;left:0;top:0;bottom:0;width:74.82%;background:var(--brand)}
+.faixa .marcas{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px;font-size:11.5px;color:var(--muted);font-family:var(--f-cap);font-weight:600;letter-spacing:var(--cap-track);text-transform:uppercase}
+.faixa .marcas span{text-align:left;border-left:1px solid var(--line);padding-left:6px}
+.faixa .marcas span.aqui{color:var(--fg)}
+.delta{display:var(--delta,none);margin-top:8px;font-size:15px;color:var(--muted)}
+.delta b{color:var(--ok);font-weight:600}
+
+/* Iniciais */
+.ini{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 16px 22px}
+.ini .letras{font-family:var(--f-num);font-weight:var(--ini-w);font-size:68px;line-height:1.1;letter-spacing:.18em;font-variation-settings:var(--num-var)}
+.ini .letras u{text-decoration:none;color:var(--brand)}
+.ini .dica{font-size:13px;color:var(--muted)}
+
+/* Placar */
+.placar{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.placar th{font-family:var(--f-cap);font-size:12px;font-weight:600;letter-spacing:var(--cap-track);text-transform:uppercase;color:var(--muted);text-align:left;padding:7px 12px;background:var(--th-bg)}
+.placar th:last-child,.placar td:last-child{text-align:right}
+.placar td{padding:7px 12px;border-top:1px solid var(--row-line);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.placar tr:nth-child(even) td{background:var(--zebra)}
+.placar .p{font-family:var(--f-num);font-weight:500;color:var(--pos-c);font-variation-settings:var(--num-var)}
+.placar .n{font-weight:500;text-transform:var(--nome-case);letter-spacing:var(--nome-track)}
+.placar .s{font-family:var(--f-num);font-weight:500;font-variation-settings:var(--num-var)}
+.placar tr.eu td{background:var(--brand);color:var(--brand-fg);border-top-color:var(--brand)}
+.placar tr.eu .p{color:var(--brand-fg)}
+.med{display:none}
+.app[data-med] .placar tr:nth-child(-n+3) .med{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;color:#17130a;font-family:var(--f-num)}
+.app[data-med] .placar tr:nth-child(1) .med{background:var(--ouro)}
+.app[data-med] .placar tr:nth-child(2) .med{background:var(--prata)}
+.app[data-med] .placar tr:nth-child(3) .med{background:var(--bronze)}
+.app[data-med] .placar tr:nth-child(-n+3) .pt{display:none}
+.prop{display:var(--prop,none);position:absolute;left:0;top:3px;bottom:3px;background:var(--prop-c);border-radius:2px;z-index:0}
+.placar td > span:not(.prop){position:relative;z-index:1}
+.placar tr.eu .prop{display:none}
+.app[data-eu-suave] .placar tr.eu td{background:var(--eu-bg);color:var(--fg);border-top-color:var(--eu-bg)}
+.app[data-eu-suave] .placar tr.eu td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.app[data-eu-suave] .placar tr.eu .p,.app[data-eu-suave] .placar tr.eu .s{color:var(--eu-hi);font-weight:600}
+.app[data-eu-suave] .placar tr.eu .n{font-weight:600}
+
+/* Gráfico */
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.leg b{color:var(--fg);font-weight:600;font-family:var(--f-num);font-variation-settings:var(--num-var)}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--f-ui)}
+.chart .vt{font-family:var(--f-num)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Benchmaxxing: a tela B em 3 famílias de cor e fonte</h1>
+    <p class="lead">É a mesma tela de Ranking da v1, em 1280×800, com o layout igual: pontuação e iniciais em cima, placar e barras rodada 1 × 2 embaixo. O que muda são as cores, as fontes e alguns detalhes. As três opções saíram das ferramentas que quem mexe no PC já usa (OCCT, AMD Adrenalin, NVIDIA app, iCUE e o software dos dinamômetros): cinza neutro em 3 degraus, uma cor de marca só para o item ativo, a seleção e a sua linha, e o número grande com a unidade pequena. A metáfora dyno × fliperama ficou nos detalhes (medalhas, faixa de nível, mostrador de 7 segmentos), não na cor nem na fonte.</p>
+    <p class="lead">Na v1, o fundo navy, o amarelo, o azul e o vermelho disputavam o mesmo peso, e a Bungee lia como fonte de jogo. Aqui não há nada disso.</p>
+    <label class="ctl"><input type="checkbox" id="real"> Ver em tamanho real (1:1, rola para o lado)</label>
+  </header>
+  <div id="opts"></div>
+  <footer>Dados de exemplo. A animação do placar da v1 (pontuação rolando, a sua linha subindo da 16ª para a 8ª, o cursor das iniciais piscando) continua igual nas três; aqui a tela aparece parada no estado final.</footer>
+</div>
+
+<template id="tpl">
+  <section class="opt">
+    <div class="opt-head"><h2></h2><p class="por"></p></div>
+    <div class="stage"><div class="app"></div></div>
+    <div class="facts">
+      <div><h3>Cores e função</h3><div class="sw"></div></div>
+      <div><h3>Fontes</h3><ul class="fontes"></ul></div>
+      <div><h3>Detalhes desta opção</h3><ul class="det"></ul></div>
+    </div>
+  </section>
+</template>
+
+<script>
+const BUILDS=[["TOPO ABSOLUTO",10000],["ENTUSIASTA",9120],["ALTO+",8870],["ALTO",8540],["ALTO−",8210],["MÉDIO++",8020],["MÉDIO+",7910],["JBA · SEU PC",7482,1],["MÉDIO",6880],["MÉDIO−",6240],["CUSTO-BENEFÍCIO",5710],["ENTRADA+",4980],["ENTRADA",4120],["BÁSICO+",3300],["BÁSICO",2600],["ENTRADA ANTIGA",1940]];
+const PECAS=[["CPU",7650,8120],["GPU",6510,6940],["SSD",8800,9010],["RAM",6100,6300],["Temp.",6900,7600]];
+const fmt=n=>n.toLocaleString("pt-BR");
+
+const OPTS=[
+ {id:"br", nome:"B refinada · Painel de Peças", tag:"escolhida", ref:"AMD Adrenalin + NVIDIA app",
+  por:"É a B com as cores mais firmes. As cores das peças agora são vivas, como no Adrenalin, que usa cor saturada em fundo cinza, e não tons pastel. A rodada 1 não é mais a cor desbotada: virou a mesma cor em listras com contorno, que nos gráficos de benchmark é o jeito comum de marcar a base. Em cima de cada par de barras aparece quanto aquela peça mudou. A sua linha no placar deixou de ser um bloco verde-água chapado: o fundo é verde-água escuro, com um fio de 3 px à esquerda e a posição e a nota em verde-água.",
+  t:{bg:"#202020",panel:"#282828",chrome:"#303030",sel:"#3A3A3A",line:"#3A3A3A","row-line":"#333333",zebra:"transparent","th-bg":"transparent",
+     fg:"#F2F2F2",muted:"#A6A6A6",brand:"#1FB8A8","brand-fg":"#04201C","score-c":"#F2F2F2","pos-c":"#A6A6A6",
+     antes:"#8C8C8C",depois:"#1FB8A8",ok:"#5CC27A",ouro:"#D9A82E",prata:"#AEB4BB",bronze:"#BA7A42","prop-c":"#2E2E2E",
+     "f-ui":'"Barlow", "Segoe UI", sans-serif',"f-cap":'"Barlow Semi Condensed", "Barlow", sans-serif',"f-num":'"Barlow", "Segoe UI", sans-serif',
+     "num-w":"300","ini-w":"300","num-var":"normal","num-track":"-0.01em","cap-track":"0.03em","nome-case":"none","nome-track":"0",
+     "r-ctl":"4px","r-pn":"4px","pn-border":"0","gap":"16px","gap-bg":"transparent",delta:"block",prop:"block",
+     "eu-bg":"#163B37","eu-hi":"#3FD3C2"},
+  partes:{CPU:"#F07A2A",GPU:"#EB3B55",SSD:"#E8B511",RAM:"#8E5CF7","Temp.":"#2F9CF2"}, hatch:true, euSuave:true,
+  iconBg:"#1FB8A8", iconInk:"#202020", needle:"#202020",
+  sw:[["#202020","Fundo",""],["#282828","Painel",""],["#303030","Coluna",""],["#F2F2F2","Texto",""],["#1FB8A8","Marca","aba ativa, fio da sua linha"],["#163B37","Sua linha","fundo"],["#F07A2A","CPU","cor fixa da peça"],["#EB3B55","GPU",""],["#E8B511","SSD",""],["#8E5CF7","RAM",""],["#2F9CF2","Temperatura",""]],
+  fontes:["<b>Barlow</b> 300 nos números grandes e 400/500 no texto, como na B.","<b>Barlow Semi Condensed</b> 600 nos rótulos curtos em caixa alta."],
+  det:["Cores das peças saturadas, sem tom pastel.","Rodada 1: listras de 45° com contorno na cor da peça. Rodada 2: cor cheia.","Quanto cada peça mudou aparece em cima do par de barras, em verde quando melhorou.","Sua linha: verde-água escuro, fio de 3 px, posição e nota em verde-água claro e o nome em branco.","Nada de degradê nem brilho: a profundidade vem das listras e do contraste entre o tom escuro e o claro."]},
+
+ {id:"a", nome:"A · Bancada de Teste", tag:"recomendada", ref:"OCCT",
+  por:"Segue a gramática do OCCT: cinza grafite neutro em degraus, uma cor só (laranja de dinamômetro) e a barra fina de 3 px embaixo do número, como nos sensores do OCCT. Das três, é a que mais parece ferramenta de bancada, e o ranking com medalhas traz o lado fliperama.",
+  t:{bg:"#1C1C1E",panel:"#252528",chrome:"#2E2E31",sel:"#38383C",line:"#3A3A3F","row-line":"#303034",zebra:"#29292C","th-bg":"#2E2E31",
+     fg:"#ECECEE",muted:"#A0A0A6",brand:"#FF6A1F","brand-fg":"#1A0C04","score-c":"#ECECEE","pos-c":"#A0A0A6",
+     antes:"#8C9198",depois:"#3AAEE8",ok:"#4CB860",ouro:"#D9A82E",prata:"#AEB4BB",bronze:"#BA7A42",
+     "f-ui":'"Saira", "Segoe UI", sans-serif',"f-cap":'"Saira", "Segoe UI", sans-serif',"f-num":'"Saira", "Segoe UI", sans-serif',
+     "num-w":"600","ini-w":"600","num-var":'"wdth" 112',"num-track":"-0.01em","cap-track":"0.04em","nome-case":"uppercase","nome-track":"0.01em",
+     "r-ctl":"2px","r-pn":"2px","pn-border":"0","gap":"16px","gap-bg":"transparent",faixa:"block"},
+  med:true, iconBg:"#FF6A1F", iconInk:"#1C1C1E", needle:"#1C1C1E",
+  sw:[["#1C1C1E","Fundo","área principal"],["#252528","Painel","2º degrau"],["#2E2E31","Coluna","3º degrau: abas e cabeçalho"],["#ECECEE","Texto",""],["#A0A0A6","Texto apagado",""],["#FF6A1F","Marca","aba ativa, sua linha, barra"],["#8C9198","Rodada 1","antes"],["#3AAEE8","Rodada 2","depois"]],
+  fontes:["<b>Saira</b> em tudo. A fonte do OCCT é quadrada, de terminal reto, e a Saira é dessa família. A voz muda pelo eixo de largura: número em 112%, texto em 100%.","Peso 600 no número grande, nunca 800: é instrumento, não letreiro."],
+  det:["Barra de 3 px sob a pontuação, dividida em Entrada / Médio / Alto / Entusiasta, com o trecho onde você está aceso.","Ouro, prata e bronze nas 3 primeiras posições do placar.","Cantos de 2 px, painéis sem borda (a profundidade vem do cinza), sem sombra.","Cabeçalho do placar e coluna das abas no 3º degrau de cinza."]},
+
+ {id:"b", nome:"B · Painel de Peças", ref:"AMD Adrenalin + NVIDIA app",
+  por:"É o visual dos apps de driver: cinza #202020 em degraus, números grandes em peso leve e uma cor fixa por peça (CPU, GPU, SSD, RAM, temperatura), que se repete em todo o app. A marca é um verde-água próprio, nem o vermelho da AMD nem o verde da NVIDIA. Das três, é a mais calma.",
+  t:{bg:"#202020",panel:"#282828",chrome:"#303030",sel:"#3A3A3A",line:"#3A3A3A","row-line":"#333333",zebra:"transparent","th-bg":"transparent",
+     fg:"#F2F2F2",muted:"#A6A6A6",brand:"#22B3A4","brand-fg":"#04201C","score-c":"#F2F2F2","pos-c":"#A6A6A6",
+     antes:"#8C8C8C",depois:"#22B3A4",ok:"#5CC27A",ouro:"#D9A82E",prata:"#AEB4BB",bronze:"#BA7A42","prop-c":"#2F2F2F",
+     "f-ui":'"Barlow", "Segoe UI", sans-serif',"f-cap":'"Barlow Semi Condensed", "Barlow", sans-serif',"f-num":'"Barlow", "Segoe UI", sans-serif',
+     "num-w":"300","ini-w":"300","num-var":"normal","num-track":"-0.01em","cap-track":"0.03em","nome-case":"none","nome-track":"0",
+     "r-ctl":"4px","r-pn":"4px","pn-border":"0","gap":"16px","gap-bg":"transparent",delta:"block",prop:"block"},
+  partes:{CPU:"#E8803A",GPU:"#E2566B",SSD:"#D8B13A",RAM:"#9479E0","Temp.":"#4A9FE0"},
+  iconBg:"#22B3A4", iconInk:"#202020", needle:"#202020",
+  sw:[["#202020","Fundo",""],["#282828","Painel",""],["#303030","Coluna",""],["#F2F2F2","Texto",""],["#22B3A4","Marca","aba ativa, sua linha"],["#E8803A","CPU","cor fixa da peça"],["#E2566B","GPU",""],["#D8B13A","SSD",""],["#9479E0","RAM",""],["#4A9FE0","Temperatura",""]],
+  fontes:["<b>Barlow</b> 300 nos números grandes (o Adrenalin usa número leve) e 400/500 no texto. É do mesmo jeito DIN da fonte da NVIDIA.","<b>Barlow Semi Condensed</b> 600 nos rótulos curtos em caixa alta."],
+  det:["Cada peça tem uma cor fixa. Nas barras, a rodada 1 é a cor clara e a rodada 2 é a cor cheia.","Embaixo da pontuação, a frase do Procyon: “+6,1% acima da rodada 1”.","No placar, uma faixa discreta atrás de cada build, do tamanho da nota (como o ranking do Cinebench).","Nomes das builds em caixa normal, cantos de 4 px."]},
+
+ {id:"c", nome:"C · Monitor de Dinamômetro", ref:"Dynapack / Mustang + iCUE",
+  por:"Tem a cara do monitor da bancada de dinamômetro: cinza quase preto, tudo em branco e cinza, e o número medido em fonte mono com os segmentos apagados atrás, como um mostrador de 7 segmentos. A única cor é o amarelo do ícone (o iCUE usa amarelo assim, sobre cinza neutro), então o ícone fica exatamente como está. A rodada 1 é cinza e a 2 é branca, como a curva de referência e a curva atual numa folha de dyno.",
+  t:{bg:"#18181A",panel:"#212124",chrome:"#1C1C1F",sel:"#2C2C30",line:"#333338","row-line":"#2B2B2F",zebra:"transparent","th-bg":"transparent",
+     fg:"#E6E6E8",muted:"#9A9AA1",brand:"#F2C230","brand-fg":"#17140A","score-c":"#F2F2F3","pos-c":"#9A9AA1",
+     antes:"#6E727A",depois:"#E6E6E8",ok:"#5CC27A",ouro:"#D9A82E",prata:"#AEB4BB",bronze:"#BA7A42",
+     "f-ui":'"Archivo", "Segoe UI", sans-serif',"f-cap":'"Archivo", "Segoe UI", sans-serif',"f-num":'"Azeret Mono", ui-monospace, monospace',
+     "num-w":"500","ini-w":"500","num-var":"normal","num-track":"-0.02em","cap-track":"0.05em","nome-case":"uppercase","nome-track":"0.02em",
+     "r-ctl":"0px","r-pn":"0px","pn-border":"0","gap":"1px","gap-bg":"#333338",ghost:"block"},
+  med:true, iconBg:"#F2C230", iconInk:"#14161B", needle:"#D2483E",
+  sw:[["#18181A","Fundo",""],["#212124","Painel",""],["#333338","Fio","o vão de 1 px entre painéis"],["#E6E6E8","Texto / rodada 2","curva atual"],["#6E727A","Rodada 1","curva de referência"],["#F2C230","Marca","aba ativa, sua linha (igual ao ícone)"]],
+  fontes:["<b>Azeret Mono</b> só no valor medido: pontuação, posição, notas do placar e iniciais. Os bancos de dinamômetro mostram as leituras em mono.","<b>Archivo</b> no resto. Os rótulos curtos usam a largura 85%, com cara de etiqueta de painel."],
+  det:["Atrás da pontuação, “88.888” bem apagado, como os segmentos apagados de um mostrador de dyno.","Painéis colados por um vão de 1 px, sem borda nem canto: é uma superfície só, cortada (técnica do tema Console do hallmark).","Medalhas nas 3 primeiras posições, que é o único lugar com cor além do amarelo.","Cantos retos."]},
+];
+
+function icon(o){return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="${o.iconBg}"/><path d="M12 43 A20 20 0 0 1 52 43" fill="none" stroke="${o.iconInk}" stroke-width="6" stroke-linecap="round"/><g stroke="${o.iconInk}" stroke-width="2.5" stroke-linecap="round"><line x1="16.5" y1="30" x2="19.5" y2="32"/><line x1="32" y1="19" x2="32" y2="22.5"/><line x1="47.5" y1="30" x2="44.5" y2="32"/></g><line x1="32" y1="43" x2="47" y2="27" stroke="${o.needle}" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="43" r="5.5" fill="${o.iconInk}"/></svg>`}
+
+function chart(o){
+  const W=440,H=250,L=46,B=30,T=10,R=8,max=10000,ch=H-B-T,gw=(W-L-R)/PECAS.length,bw=gw*0.3;
+  let s="";
+  [0,2500,5000,7500,10000].forEach(v=>{const y=T+ch-(v/max)*ch;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    s+=`<text class="vt" x="${L-7}" y="${y+4}" font-size="11" text-anchor="end" fill="var(--muted)">${fmt(v)}</text>`;});
+  let defs="";
+  PECAS.forEach(([k,a,b],i)=>{const x=L+i*gw+gw*0.18;
+    const ha=(a/max)*ch,hb=(b/max)*ch;
+    let ca="var(--antes)",cb="var(--depois)",oa=1;
+    if(o.partes){ca=o.partes[k];cb=o.partes[k];oa=.38}
+    if(o.hatch){const pid=`h-${o.id}-${i}`;
+      defs+=`<pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${ca}" fill-opacity=".14"/><rect width="2.2" height="6" fill="${ca}"/></pattern>`;
+      s+=`<rect x="${x+.75}" y="${T+ch-ha+.75}" width="${bw-1.5}" height="${ha-.75}" fill="url(#${pid})" stroke="${ca}" stroke-width="1.5"/>`;
+      const d=((b-a)/a*100);
+      s+=`<text class="vt" x="${x+bw+1.5}" y="${T+ch-Math.max(ha,hb)-6}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ok)">+${d.toLocaleString("pt-BR",{maximumFractionDigits:1})}%</text>`;
+    } else
+    s+=`<rect x="${x}" y="${T+ch-ha}" width="${bw}" height="${ha}" fill="${ca}" fill-opacity="${oa}"/>`;
+    s+=`<rect x="${x+bw+3}" y="${T+ch-hb}" width="${bw}" height="${hb}" fill="${cb}"/>`;
+    s+=`<text x="${x+bw+1.5}" y="${H-10}" font-size="12.5" text-anchor="middle" fill="var(--fg)">${k}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Nota por peça, rodada 1 contra rodada 2"><defs>${defs}</defs>${s}</svg>`;
+}
+
+function legenda(o){
+  if(o.hatch) return `<span><i style="background:repeating-linear-gradient(45deg,var(--muted) 0 2px,transparent 2px 5px);outline:1.5px solid var(--muted);outline-offset:-1.5px"></i>Rodada 1 · <b>7.051</b></span><span><i style="background:var(--fg)"></i>Rodada 2 · <b>7.482</b></span><span>cor = peça</span>`;
+  if(o.partes) return `<span><i style="background:var(--fg);opacity:.38"></i>Rodada 1 · <b>7.051</b></span><span><i style="background:var(--fg)"></i>Rodada 2 · <b>7.482</b></span><span>cor = peça</span>`;
+  return `<span><i style="background:var(--antes)"></i>Rodada 1 · <b>7.051</b></span><span><i style="background:var(--depois)"></i>Rodada 2 · <b>7.482</b></span>`;
+}
+
+function app(o){
+  const rows=BUILDS.map(([n,s,eu],i)=>`<tr${eu?' class="eu"':''}><td class="p"><span class="med">${i+1}</span><span class="pt">${String(i+1).padStart(2,"0")}</span></td><td class="n"><span>${o.partes?(eu?"JBA · seu PC":n.charAt(0)+n.slice(1).toLowerCase()):n}</span>${o.t.prop?`<span class="prop" style="width:${(s/10000*100).toFixed(1)}%"></span>`:""}</td><td class="s"><span>${fmt(s)}</span></td></tr>`).join("");
+  return `
+  <nav class="nav"><div class="logo">${icon(o)}<span>Bench<em>maxx</em>ing</span></div>
+    ${["Ranking","Nota","Nova rodada","Comparar","FPS estimado","Meu PC","Rodadas"].map((a,i)=>`<div class="aba${i?"":" on"}">${a}</div>`).join("")}</nav>
+  <main class="area"><div class="grade">
+    <section class="pn score"><span class="selo">EXEMPLO</span>
+      <div class="cap">Pontuação</div>
+      <div class="num-wrap"><span class="ghost" aria-hidden="true">88.888</span><span class="num">${o.t.ghost?'<span class="z">0</span>':''}7.482</span><span class="uni">pts</span></div>
+      <div class="pos">posição <b>8</b> de 16</div>
+      <div class="faixa"><div class="trilho"><div class="ench"></div></div><div class="marcas"><span>Entrada</span><span class="aqui">Médio</span><span>Alto</span><span>Entusiasta</span></div></div>
+      <div class="delta"><b>+6,1%</b> acima da rodada 1</div>
+    </section>
+    <section class="pn ini"><div class="cap">Digite suas iniciais</div><div class="letras">JBA<u>_</u></div><div class="dica">aparece quando o seu PC entra no placar</div></section>
+    <section class="pn"><div class="pn-cab"><span class="pn-tit">Placar</span><span class="selo" style="position:static">EXEMPLO</span></div>
+      <table class="placar"><colgroup><col style="width:4.5rem"><col><col style="width:7rem"></colgroup>
+      <thead><tr><th>Pos.</th><th>Build</th><th>Pontuação</th></tr></thead><tbody>${rows}</tbody></table></section>
+    <section class="pn chart"><div class="pn-cab"><span class="pn-tit">Rodada 1 × Rodada 2</span><span class="selo" style="position:static">EXEMPLO</span></div>
+      <div class="leg">${legenda(o)}</div>${chart(o)}</section>
+  </div></main>`;
+}
+
+const host=document.getElementById("opts"),tpl=document.getElementById("tpl");
+OPTS.forEach(o=>{
+  const n=tpl.content.cloneNode(true);
+  n.querySelector("h2").innerHTML=`${o.nome}${o.tag?` <small>${o.tag}</small>`:""} <span style="font-size:14px;font-weight:400;color:var(--page-muted)">perto de: ${o.ref}</span>`;
+  n.querySelector(".por").textContent=o.por;
+  if(o.tag) n.querySelector(".opt-head").classList.add("rec");
+  const a=n.querySelector(".app");
+  Object.entries(o.t).forEach(([k,v])=>a.style.setProperty("--"+k,v));
+  if(o.med) a.setAttribute("data-med","");
+  if(o.euSuave) a.setAttribute("data-eu-suave","");
+  a.dataset.opt=o.id;
+  a.innerHTML=app(o);
+  n.querySelector(".sw").innerHTML=o.sw.map(([c,t,d])=>`<div><i style="background:${c}"></i><b>${t}</b>${c}${d?` · ${d}`:""}</div>`).join("");
+  n.querySelector(".fontes").innerHTML=o.fontes.map(f=>`<li>${f}</li>`).join("");
+  n.querySelector(".det").innerHTML=o.det.map(f=>`<li>${f}</li>`).join("");
+  host.appendChild(n);
+});
+
+function fit(){document.querySelectorAll(".stage").forEach(s=>{s.style.setProperty("--s",s.clientWidth/1280)})}
+new ResizeObserver(fit).observe(document.body);fit();
+document.getElementById("real").addEventListener("change",e=>{document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("real",e.target.checked));fit()});
+</script>

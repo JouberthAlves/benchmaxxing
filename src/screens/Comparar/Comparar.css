@@ -23,19 +23,8 @@
 
 .comparar-cab-cor {
   display: inline-block;
-  width: 10px;
-  height: 10px;
   margin-right: 6px;
-  border-radius: 2px;
-  vertical-align: baseline;
-}
-
-.comparar-cab-cor--r1 {
-  background: var(--r1);
-}
-
-.comparar-cab-cor--r2 {
-  background: var(--r2);
+  vertical-align: -1px;
 }
 
 .comparar-dica {
@@ -47,7 +36,7 @@
 
 .comparar-total th,
 .comparar-total td {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .comparar-nota {

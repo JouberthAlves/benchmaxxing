@@ -4,7 +4,8 @@ import './graficos.css';
 
 export interface SerieTemperatura {
   rotulo: string;
-  cor: 'r1' | 'r2';
+  /** Rodada 1 (base) = linha tracejada em --muted; rodada 2 = linha cheia em --peca-temp. */
+  estilo: 'tracejada' | 'cheia';
   valores: readonly number[];
 }
 
@@ -57,11 +58,13 @@ export function GraficoTemperatura({ series, faixas, duracaoMin }: Props) {
   return (
     <figure className="grafico">
       <div className="legenda">
-        {series.map((s) => (
-          <span key={s.cor} className="legenda-item">
-            <span className={`legenda-amostra legenda-amostra--linha legenda-amostra--${s.cor}`} aria-hidden="true" />
+        {series.map((s, k) => (
+          <span key={k} className="legenda-item">
+            <svg className="legenda-linha" width={20} height={8} viewBox="0 0 20 8" aria-hidden="true" focusable="false">
+              <line className={`linha linha--${s.estilo}`} x1={1} x2={19} y1={4} y2={4} />
+            </svg>
             <span>
-              {s.rotulo} · pico <strong className="num">{fmt(Math.max(...s.valores))} °C</strong>
+              {s.rotulo} · pico <strong className="num">{s.valores.length ? `${fmt(Math.max(...s.valores))} °C` : "—"}</strong>
             </span>
           </span>
         ))}
@@ -122,8 +125,8 @@ export function GraficoTemperatura({ series, faixas, duracaoMin }: Props) {
               {m === duracaoMin ? `${m} min` : String(m)}
             </text>
           ))}
-          {series.map((s) => (
-            <path key={s.cor} className={`linha linha--${s.cor}`} d={caminho(s.valores)} />
+          {series.map((s, k) => (
+            <path key={k} className={`linha linha--${s.estilo}`} d={caminho(s.valores)} />
           ))}
         </svg>
       </div>

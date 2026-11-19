@@ -1,27 +1,48 @@
-/* Paleta "Oficina à noite". App só escuro. */
-:root {
+/*
+ * Paleta v1.1 "B refinada · Painel de Peças". App só escuro.
+ * Toda cor do app vive só aqui. Um tema novo = um bloco [data-tema='x'] trocando estes tokens.
+ */
+:root,
+[data-tema='padrao'] {
   color-scheme: dark;
 
-  --bg: #12151b;
-  --panel: #1a1f27;
-  --line: #2a303a;
-  /* borda de campo: 3:1 sobre painel e fundo (WCAG 1.4.11) */
-  --line-controle: #6a7280;
-  --fg: #e8e4d8;
-  --muted: #9aa0aa;
-  --hi: #f2c230; /* placar, pontuação, sua linha, aba ativa (só isso) */
-  --hi-fg: #14161b;
-  --acc: #6fa8dc; /* número da posição, destaques secundários */
-  --r1: #d2483e; /* rodada 1 / antes */
-  --r2: #4c7be0; /* rodada 2 / depois */
-  --ok: #5fb37a;
+  --bg: #202020; /* fundo do app (área da tela) */
+  --panel: #282828; /* painéis */
+  --chrome: #303030; /* coluna das abas */
+  --sel: #3a3a3a; /* aba ativa, item selecionado/hover */
+  --line: #3a3a3a; /* fios entre linhas, grade dos gráficos */
+  /* borda de campo e de botão secundário: 3:1 sobre painel e fundo (WCAG 1.4.11) */
+  --line-controle: #767676;
+  --fg: #f2f2f2;
+  --muted: #a6a6a6;
+  /* verde-água da marca: fio da aba ativa e da sua linha, botão primário, foco, cursor, ação. Só isso. */
+  --brand: #1fb8a8;
+  --brand-fg: #04201c; /* texto sobre --brand */
+  --brand-hi: #3fd3c2; /* texto em verde-água sobre fundo escuro */
+  --eu-bg: #163b37; /* fundo da sua linha */
+  --prop: #2e2e2e; /* faixa proporcional atrás do nome no placar */
+
+  /* Cor fixa de cada peça (o mapeamento peça → token fica em components/corPeca.ts) */
+  --peca-cpu: #f07a2a;
+  --peca-gpu: #eb3b55;
+  --peca-ssd: #e8b511;
+  --peca-ram: #8e5cf7;
+  --peca-temp: #2f9cf2;
+  --peca-outra: #a6a6a6;
+
+  /* Semânticas */
+  --ok: #5cc27a;
   --aviso: #e0a43a;
-  --erro: #e0605a;
+  --erro: #f06a5f;
 
-  --fonte: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fonte-placar: 'Bungee', 'Rubik', system-ui, sans-serif;
+  --fonte: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  /* Números grandes: a mesma Barlow em peso 300 (500 nos números de tabela). */
+  --fonte-num: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  /* Só nos rótulos curtos em caixa alta. */
+  --fonte-rotulo: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  --rotulo-espaco: 0.03em;
 
-  --raio-painel: 6px;
+  --raio-painel: 4px;
   --raio-controle: 4px;
 
   --esp-1: 4px;
@@ -51,6 +72,7 @@ body {
   color: var(--fg);
   font-family: var(--fonte);
   font-size: 15px;
+  font-weight: 400;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -61,9 +83,14 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 p {
@@ -79,7 +106,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -96,11 +123,31 @@ textarea {
 }
 
 .num {
+  font-family: var(--fonte-num);
   font-variant-numeric: tabular-nums;
 }
 
 .mudo {
   color: var(--muted);
+}
+
+/* Rótulo curto em caixa alta (cabeçalho de placar, "PONTUAÇÃO", "DIGITE SUAS INICIAIS", selo). */
+.rotulo-caps {
+  font-family: var(--fonte-rotulo);
+  font-weight: 600;
+  letter-spacing: var(--rotulo-espaco);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Unidade pequena depois de um número grande: "7.482 pts", "74 °C". */
+.unidade {
+  margin-left: 0.25em;
+  color: var(--muted);
+  font-family: var(--fonte);
+  font-size: 0.3em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 /* ---------------------------------------------------------------- */
@@ -121,6 +168,7 @@ textarea {
   overflow-y: auto;
   border-right: 1px solid var(--line);
   padding: 14px 10px;
+  background: var(--chrome);
 }
 
 .logo {
@@ -139,15 +187,15 @@ textarea {
 }
 
 .logo-nome {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.875rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   white-space: nowrap;
   min-width: 0;
 }
 
 .logo-maxx {
-  color: var(--hi);
+  color: var(--brand-hi);
 }
 
 .abas {
@@ -175,7 +223,7 @@ textarea {
 }
 
 .aba[aria-selected='true'] {
-  background: var(--panel);
+  background: var(--sel);
   color: var(--fg);
   font-weight: 500;
 }
@@ -187,8 +235,8 @@ textarea {
   top: 6px;
   bottom: 6px;
   width: 3px;
-  border-radius: 2px;
-  background: var(--hi);
+  border-radius: 1px;
+  background: var(--brand);
 }
 
 .area-tela {
@@ -259,12 +307,13 @@ textarea {
   }
 }
 
+/* Painel sem borda: --panel sobre --bg já separa. */
 .painel {
   position: relative;
   min-width: 0;
   padding: var(--esp-4);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--raio-painel);
 }
 
@@ -279,6 +328,7 @@ textarea {
 
 .painel-titulo {
   font-size: 1rem;
+  font-weight: 600;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -303,14 +353,14 @@ textarea {
 .selo {
   display: inline-block;
   flex: none;
-  padding: 2px 6px;
+  padding: 1px 6px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   color: var(--muted);
-  font-family: var(--fonte);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: var(--rotulo-espaco);
   line-height: 1.3;
 }
 
@@ -325,17 +375,17 @@ textarea {
 
 .aviso-titulo {
   color: var(--aviso);
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 2px;
 }
 
 .aviso--info {
   border-color: var(--line);
-  border-left-color: var(--acc);
+  border-left-color: var(--muted);
 }
 
 .aviso--info .aviso-titulo {
-  color: var(--acc);
+  color: var(--fg);
 }
 
 .aviso-texto {
@@ -373,7 +423,7 @@ textarea {
   gap: 6px;
   min-height: 34px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-controle);
   border-radius: var(--raio-controle);
   background: var(--bg);
   color: var(--fg);
@@ -382,18 +432,20 @@ textarea {
   text-align: center;
 }
 
-.botao:hover {
-  border-color: var(--muted);
+.botao:hover:not(:disabled) {
+  background: var(--sel);
 }
 
 .botao--primario {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--hi-fg);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-fg);
+  font-weight: 600;
 }
 
 .botao--primario:hover {
-  border-color: var(--fg);
+  background: var(--brand-hi);
+  border-color: var(--brand-hi);
 }
 
 .botao--pequeno {
@@ -469,7 +521,7 @@ textarea {
 
 input[type='checkbox'],
 input[type='radio'] {
-  accent-color: var(--acc);
+  accent-color: var(--brand);
   width: 16px;
   height: 16px;
   margin: 0;
@@ -495,6 +547,11 @@ input[type='radio'] {
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
+}
+
+.tabela td {
+  font-family: var(--fonte-num);
+  font-weight: 500;
 }
 
 .tabela thead th {
@@ -524,19 +581,18 @@ input[type='radio'] {
   color: var(--aviso);
 }
 
-/* Barra horizontal de nota (0 a 10.000) */
+/* Barra horizontal de nota (0 a 10.000): cheia na cor da peça (--cor-peca), trilho --line. */
 .barra-h {
-  height: 10px;
+  height: 8px;
   min-width: 0;
   border-radius: 2px;
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: var(--line);
   overflow: hidden;
 }
 
 .barra-h-cheia {
   height: 100%;
-  background: var(--acc);
+  background: var(--cor-peca, var(--brand));
   transform-origin: left center;
   animation: barra-crescer-x 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -545,6 +601,16 @@ input[type='radio'] {
   from {
     transform: scaleX(0);
   }
+}
+
+/* Quadradinho na cor da peça antes do nome. */
+.marca-peca {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cor-peca, var(--peca-outra));
 }
 
 /* Grupo de opções em botões (seletor de exemplo) */
@@ -570,7 +636,7 @@ input[type='radio'] {
 .segmentos {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-controle);
   border-radius: var(--raio-controle);
   min-width: 0;
 }
@@ -584,12 +650,17 @@ input[type='radio'] {
   font-size: 0.875rem;
 }
 
+.segmento:hover:not(:has(input:checked)) {
+  background: var(--bg);
+}
+
 .segmento:has(input:checked) {
-  background: var(--line);
+  background: var(--sel);
+  font-weight: 500;
 }
 
 .segmento:has(input:focus-visible) {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
@@ -610,14 +681,9 @@ input[type='radio'] {
   }
 }
 
-/* Números em Bungee com dígitos de largura fixa (ver NumeroFixo.tsx) */
-.numero-fixo {
-  display: inline-flex;
-  white-space: nowrap;
-}
-
-.numero-fixo-dig {
-  display: inline-block;
-  width: 1.04ch;
-  text-align: center;
+/* Unidade depois de número em tabela: pequena e apagada ("842 pts", "110–135 FPS"). */
+.unidade-tab {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
 }

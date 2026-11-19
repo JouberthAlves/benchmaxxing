@@ -1,8 +1,9 @@
 /** Contas feitas em cima dos dados de exemplo (usadas por mais de uma tela). */
-import type { SerieBarras } from '../components/BarrasRodadas';
+import type { EstiloRodada } from '../components/AmostraRodada';
+import type { CategoriaBarras, SerieBarras } from '../components/BarrasRodadas';
 import type { LinhaPlacar } from '../components/Placar';
 import { calcularNotaGeral } from '../domain/nota';
-import type { IdBench, Rodada, TipoNota } from '../domain/tipos';
+import type { IdBench, Rodada } from '../domain/tipos';
 import { buildsExemplo, ID_RODADA_ATUAL, ID_SEU_PC, notasPorRodada, rodadasExemplo } from './exemplo';
 
 export function notaDaRodada(id: string): number | null {
@@ -17,7 +18,7 @@ export function notaAtualSeuPc(): number {
 /** As 15 builds mais o seu PC, da maior para a menor pontuação. */
 export function linhasPlacar(): LinhaPlacar[] {
   const linhas: LinhaPlacar[] = buildsExemplo.map((b) => ({ id: b.id, nome: b.nome, nota: b.nota, build: b }));
-  linhas.push({ id: ID_SEU_PC, nome: 'SEU PC', nota: notaAtualSeuPc() });
+  linhas.push({ id: ID_SEU_PC, nome: 'Seu PC', nota: notaAtualSeuPc() });
   return linhas.sort((a, b) => b.nota - a.nota);
 }
 
@@ -36,7 +37,7 @@ export function valorBench(r: Rodada, bench: IdBench, chave: string): number | n
 }
 
 /** Categorias das barras por peça (Ranking e Comparar). */
-export const CATEGORIAS_BARRAS: readonly { tipo: TipoNota; rotulo: string }[] = [
+export const CATEGORIAS_BARRAS: readonly CategoriaBarras[] = [
   { tipo: 'cpu', rotulo: 'CPU' },
   { tipo: 'gpu', rotulo: 'GPU' },
   { tipo: 'armazenamento', rotulo: 'SSD' },
@@ -44,11 +45,11 @@ export const CATEGORIAS_BARRAS: readonly { tipo: TipoNota; rotulo: string }[] = 
   { tipo: 'temperatura', rotulo: 'Temp.' },
 ];
 
-export function serieBarras(r: Rodada, cor: 'r1' | 'r2'): SerieBarras {
+export function serieBarras(r: Rodada, estilo: EstiloRodada): SerieBarras {
   const notas = notasPorRodada[r.id] ?? [];
   return {
     rotulo: nomeCurto(r),
-    cor,
+    estilo,
     total: notaDaRodada(r.id) ?? 0,
     valores: CATEGORIAS_BARRAS.map((c) => notas.find((n) => n.tipo === c.tipo)?.nota ?? 0),
   };

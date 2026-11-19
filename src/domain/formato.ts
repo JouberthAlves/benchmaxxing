@@ -13,12 +13,6 @@ export function fmtPct(v: number): string {
   return `${arredondado > 0 ? '+' : '−'}${umaCasa.format(Math.abs(arredondado))}%`;
 }
 
-/** Placar de fliperama: 5 dígitos com zero à esquerda. 7482 → "07.482" */
-export function fmtPlacar(n: number): string {
-  const s = String(Math.max(0, Math.round(n))).padStart(5, '0');
-  return `${s.slice(0, -3)}.${s.slice(-3)}`;
-}
-
 /** "2026-11-16" → "16/11" */
 export function fmtData(iso: string): string {
   const [, mes, dia] = iso.split('-');

@@ -1,4 +1,4 @@
-# Benchmaxxing v1: spec
+# Benchmaxxing v1.1: spec
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -20,8 +20,9 @@ FPS em jogos. Público: quem monta e mexe no próprio PC (pasta térmica, SSD, B
 - Vite + React 18 + TypeScript (strict). CSS puro com variáveis (um `tokens.css` + CSS por tela,
   ou CSS Modules). **Sem** biblioteca de UI, sem Tailwind, sem biblioteca de ícones (nada de
   Lucide/Feather/Heroicons).
-- Fontes locais via `@fontsource/bungee` e `@fontsource/rubik` (400, 500, 700), pra funcionar
-  offline no Electron depois.
+- Fontes locais via `@fontsource/barlow` (300, 400, 500, 600) e
+  `@fontsource/barlow-semi-condensed` (500, 600), pra funcionar offline no Electron depois.
+  (v1.1: Bungee e Rubik saem do projeto e do `package.json`.)
 - Gráficos em SVG feito à mão (são poucos e simples). Sem biblioteca de gráfico.
 - Scripts: `dev`, `build`, `typecheck` (`tsc --noEmit`), `lint` (ESLint com regras padrão de
   React + TS).
@@ -60,27 +61,107 @@ Nota geral = soma de (peso × nota da peça) ÷ soma dos pesos, arredondada, de 
 Pesos **provisórios** (mostrar na tela que são provisórios): CPU 25, GPU 30, armazenamento 10,
 RAM 10, fonte 5, placa-mãe 5, temperatura 15. Função pura, com os pesos exportados.
 
-## Tokens (paleta "Oficina à noite", escolhida pelo usuário)
+## Tokens (v1.1: "B refinada · Painel de Peças", escolhida pelo usuário em 2026-11-19)
+A paleta "Oficina à noite" (navy + amarelo + Bungee) foi reprovada: "cara de IA". A v1.1 troca
+**só cor, fonte e alguns detalhes**; o layout de todas as telas fica igual ao da v1. Referência
+visual: a primeira opção ("B refinada") de `docs/paletas-v2.html` (abrir o arquivo e ler o código:
+é a tela de Ranking pronta em HTML). Família visual: AMD Adrenalin e NVIDIA app (cinza neutro em
+3 degraus, uma cor de marca, cor fixa por peça, número grande leve com unidade pequena).
+
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#12151B` | fundo do app |
-| `--panel` | `#1A1F27` | painéis |
-| `--line` | `#2A303A` | fios e bordas |
-| `--fg` | `#E8E4D8` | texto |
-| `--muted` | `#9AA0AA` | texto secundário |
-| `--hi` | `#F2C230` | placar, pontuação, sua linha, aba ativa (só isso) |
-| `--hi-fg` | `#14161B` | texto sobre o amarelo |
-| `--acc` | `#6FA8DC` | número da posição, destaques secundários |
-| `--r1` | `#D2483E` | rodada 1 / "antes" |
-| `--r2` | `#4C7BE0` | rodada 2 / "depois" |
-| `--ok` `--aviso` `--erro` | `#5FB37A` `#E0A43A` `#E0605A` | estado (semântico, não é acento) |
+| `--bg` | `#202020` | fundo do app (área da tela) |
+| `--panel` | `#282828` | painéis |
+| `--chrome` | `#303030` | coluna das abas (fundo) |
+| `--sel` | `#3A3A3A` | fundo da aba ativa e de item selecionado/hover |
+| `--line` | `#3A3A3A` | fios entre linhas, grade dos gráficos |
+| `--line-controle` | `#767676` | borda de campo e de botão secundário (≥ 3:1 sobre `--panel` e `--bg`) |
+| `--fg` | `#F2F2F2` | texto |
+| `--muted` | `#A6A6A6` | texto secundário, rótulos, números de posição do placar |
+| `--brand` | `#1FB8A8` | verde-água da marca: fio da aba ativa, fio da sua linha, botão primário, anel de foco, cursor das iniciais, link/ação. **Só isso.** |
+| `--brand-fg` | `#04201C` | texto sobre `--brand` (botão primário) |
+| `--brand-hi` | `#3FD3C2` | texto em verde-água sobre fundo escuro (posição e nota da sua linha, valor selecionado) |
+| `--eu-bg` | `#163B37` | fundo da sua linha ("seu PC") no placar e em listas de build |
+| `--prop` | `#2E2E2E` | faixa proporcional atrás do nome de cada build no placar |
+| `--peca-cpu` | `#F07A2A` | cor fixa da CPU |
+| `--peca-gpu` | `#EB3B55` | cor fixa da GPU |
+| `--peca-ssd` | `#E8B511` | cor fixa do armazenamento |
+| `--peca-ram` | `#8E5CF7` | cor fixa da RAM |
+| `--peca-temp` | `#2F9CF2` | cor fixa da temperatura |
+| `--peca-outra` | `#A6A6A6` | fonte, placa-mãe e qualquer peça sem cor própria |
+| `--ok` | `#5CC27A` | melhorou / completa (semântico) |
+| `--aviso` | `#E0A43A` | aviso (semântico) |
+| `--erro` | `#F06A5F` | piorou / erro (semântico) |
 
-- App só escuro (é a direção), mas declarar `color-scheme: dark`.
-- Fontes: **Bungee** só no placar (posições, nomes no placar), na pontuação grande e no número de
-  nota de cada peça. **Rubik** em todo o resto. `font-variant-numeric: tabular-nums` em todo número.
-- Raio 6 px em painel, 4 px em controle. **Sem sombra**, sem degradê, sem brilho/glow, sem neon,
-  sem emoji, sem ícone de biblioteca. Destaque por tamanho e cor chapada.
-- Números no formato pt-BR (`7.482`, `+6,1%`).
+- **Temas no futuro** (pedido do usuário): toda cor vive **só** em `styles/tokens.css`, declarada
+  em `:root, [data-tema='padrao']`. Nenhum componente tem hex literal (nem SVG: usar
+  `var(--…)` em `fill`/`stroke`). Um tema novo = um bloco `[data-tema='x']` trocando tokens.
+  Não fazer seletor de tema agora.
+- Sem `--hi`, `--acc`, `--r1`, `--r2` e `--fonte-placar`: remover e trocar todos os usos.
+- **Sem pastel chapado:** cores de peça saturadas, sem opacidade baixa como "versão clara".
+- App só escuro; `color-scheme: dark`.
+
+### Fontes
+- `--fonte`: `'Barlow', 'Segoe UI', system-ui, sans-serif` em todo o texto (400 normal, 500
+  ênfase, 600 títulos de painel).
+- `--fonte-num`: a mesma Barlow, peso **300**, nos números grandes (pontuação, nota geral, nota
+  de cada peça na aba Nota, iniciais) e 500 nos números de tabela. `tabular-nums` em todo número.
+- `--fonte-rotulo`: `'Barlow Semi Condensed', 'Barlow', sans-serif` 600, só nos rótulos curtos em
+  caixa alta (cabeçalho de tabela, "PONTUAÇÃO", "DIGITE SUAS INICIAIS", selo EXEMPLO), com
+  `letter-spacing: 0.03em` (exceção declarada: é o padrão do nicho, overlay do Adrenalin e da
+  NVIDIA).
+- Número grande sempre com **unidade pequena** em `--muted` logo depois quando houver unidade:
+  "7.482 **pts**", "74 **°C**", "62 **FPS**". Unidade ~30% do tamanho do número, peso 500.
+- O odômetro (pontuação rolando) continua, agora em Barlow 300; os dígitos continuam em células
+  de largura fixa.
+
+### Forma
+- Raio 4 px em painel e controle. Painel **sem borda** (`--panel` sobre `--bg` já separa).
+  Sem sombra, sem degradê, sem brilho, sem neon, sem emoji, sem ícone de biblioteca.
+- Logo: o mesmo desenho de `docs/logo/benchmaxxing-icon.svg`, com o quadrado em `--brand` e o arco,
+  marcas, ponteiro e eixo em `#202020` (cópia em `src/assets/`, favicon igual). O arquivo em
+  `docs/logo/` não muda. "maxx" do nome em `--brand-hi`.
+
+## O que muda em cada tela (v1.1)
+Layout, textos e comportamento continuam os da v1, abaixo. Só isto muda. **Onde as seções da v1
+abaixo citarem Bungee, Rubik, `--hi`, `--hi-fg`, `--acc`, `--r1`, `--r2`, amarelo, "07.482" com
+zero à esquerda ou nome em caixa alta no placar, vale esta seção v1.1.**
+- **Casca:** coluna das abas com fundo `--chrome`; aba ativa com fundo `--sel`, texto `--fg` 500 e
+  fio de 3 px `--brand` à esquerda.
+- **Ranking · pontuação:** rótulo "PONTUAÇÃO" (`--fonte-rotulo`, `--muted`); número "7.482" (sem
+  zero à esquerda) em Barlow 300, `--fg`, ~104 px + "pts" pequeno; "posição **8** de 16" (o 8 em
+  `--fg` 600, maior); embaixo, linha nova: "**+6,1%** acima da rodada 1" (o número em `--ok`;
+  se piorou, "−x% abaixo da rodada 1" em `--erro`), calculada das rodadas de exemplo.
+- **Ranking · iniciais:** letras em Barlow 300 ~68 px, `--fg`; cursor `_` em `--brand`; título em
+  `--fonte-rotulo` `--muted`.
+- **Placar:** posição em `--muted` (Barlow 500); nome em caixa normal ("Topo absoluto",
+  "Custo-benefício"), 500; nota à direita, 500. Atrás do nome de cada build, a faixa
+  proporcional `--prop` (largura = nota/10.000 da célula do nome, raio 2 px, altura da linha menos
+  6 px), como o ranking do Cinebench. **Sua linha:** fundo `--eu-bg`, fio interno de 3 px
+  `--brand` à esquerda, posição e nota em `--brand-hi` 600, nome "JBA · seu PC" em `--fg` 600,
+  sem faixa proporcional. Build aberta (expandida): nome em `--brand-hi`.
+- **Barras rodada 1 × rodada 2** (Ranking, Comparar e onde mais aparecerem): cada peça na sua
+  cor fixa. **Rodada 1 = listras a 45°** (faixa de 2,2 px a cada 6 px, `<pattern>` SVG com id
+  único por instância, ex. `useId`) com fundo da mesma cor a 14% e contorno de 1,5 px na cor da
+  peça; **rodada 2 = cor cheia**. Em cima de cada par, a variação em % ("+6,1%", Barlow 600,
+  11,5 px), `--ok` se melhorou, `--erro` se piorou (temperatura: menor é melhor, e a nota de
+  temperatura já está em 0–10.000, então maior = melhor nas barras). Legenda: amostra listrada
+  "Rodada 1 · 7.051", amostra cheia "Rodada 2 · 7.482" e "cor = peça". Eixo e grade em `--line`,
+  rótulos em `--muted`.
+- **Gráfico de temperatura (Comparar):** rodada 1 = linha **tracejada** (5 3) 1,5 px em `--muted`;
+  rodada 2 = linha cheia 2 px em `--peca-temp`. Faixas de fundo dos testes em `--panel`/`--bg`
+  alternados, nome do teste em `--muted`.
+- **Nota:** nota geral em Barlow 300 + "de 10.000" pequeno; cada peça com um quadradinho de 10 px
+  na cor da peça antes do nome, barra 0–10.000 **na cor da peça** (cheia, trilho `--line`), número
+  em Barlow 300. Aviso de nota afetada em `--aviso`, como na v1.
+- **Comparar:** tabela com diferença em `--ok`/`--erro`; seletores com borda `--line-controle`.
+- **Nova rodada, Meu PC, Rodadas, FPS estimado:** só a troca de tokens e fontes (botão primário
+  `--brand` com texto `--brand-fg`; passo atual marcado com fio `--brand`; etiquetas de estado em
+  `--ok`/`--aviso`/`--muted`). Unidade depois de número em tabela ("842 pts", "110–135 FPS") em `--muted`, 0,85em. Rodada 1 listrada entra só com opacidade (escala deformaria as listras).
+- Foco visível: anel 2 px `--brand`.
+- **Movimento:** igual à v1 (odômetro, sua linha subindo da 16ª para a 8ª, cursor piscando, barras
+  crescendo, troca de aba seca), só `transform`/`opacity`, tudo parado com
+  `prefers-reduced-motion`. As listras não se movem.
 
 ## Casca
 - Coluna de abas à esquerda (~168 px), nesta ordem: **Ranking, Nota, Nova rodada, Comparar, FPS

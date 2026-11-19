@@ -1,8 +1,9 @@
 import { Fragment, useState, type AnimationEvent, type CSSProperties } from 'react';
 import { fmt, fmtPosicao } from '../domain/formato';
+import { NOTA_MAXIMA } from '../domain/nota';
 import type { Build, TipoPeca } from '../domain/tipos';
+import { estiloCorPeca } from './corPeca';
 import { usePrefereMenosMovimento } from './movimento';
-import { NumeroFixo } from './NumeroFixo';
 import './Placar.css';
 
 export interface LinhaPlacar {
@@ -83,8 +84,15 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
                 onAnimationEnd={seu ? aoEntrar : undefined}
                 onClick={l.build ? () => setAberta(estaAberta ? null : l.id) : undefined}
               >
-                <td className="placar-pos"><NumeroFixo texto={fmtPosicao(i + 1)} /></td>
+                <td className="placar-pos">{fmtPosicao(i + 1)}</td>
                 <th scope="row" className="placar-nome">
+                  {seu ? null : (
+                    <span
+                      className="placar-prop"
+                      style={{ width: `${(Math.min(NOTA_MAXIMA, Math.max(0, l.nota)) / NOTA_MAXIMA) * 100}%` }}
+                      aria-hidden="true"
+                    />
+                  )}
                   {l.build ? (
                     <button
                       type="button"
@@ -95,7 +103,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
                       {l.nome}
                     </button>
                   ) : (
-                    <span>{seu ? `${iniciais} · SEU PC` : l.nome}</span>
+                    <span className="placar-nome-texto">{seu ? `${iniciais} · seu PC` : l.nome}</span>
                   )}
                 </th>
                 <td className="placar-pts">{fmt(l.nota)}</td>
@@ -123,7 +131,10 @@ function Detalhe({ build }: { build: Build }) {
       <dl className="detalhe-pecas">
         {pecas.map((p) => (
           <div key={`${p.tipo}-${p.nome}`} className="detalhe-peca">
-            <dt>{ROTULO_PECA[p.tipo]}</dt>
+            <dt>
+              <span className="marca-peca" style={estiloCorPeca(p.tipo)} aria-hidden="true" />
+              {ROTULO_PECA[p.tipo]}
+            </dt>
             <dd>{p.nome}</dd>
           </div>
         ))}

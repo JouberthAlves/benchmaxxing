@@ -1,17 +1,37 @@
-import { BarrasRodadas } from '../../components/BarrasRodadas';
+import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
 import { Placar } from '../../components/Placar';
-import { CATEGORIAS_BARRAS, linhasPlacar, notaAtualSeuPc, rodadaPorId, serieBarras } from '../../data/derivados';
+import {
+  CATEGORIAS_BARRAS,
+  linhasPlacar,
+  notaAtualSeuPc,
+  notaDaRodada,
+  rodadaPorId,
+  serieBarras,
+} from '../../data/derivados';
 import { ID_SEU_PC } from '../../data/exemplo';
-import { fmt, fmtPlacar } from '../../domain/formato';
-import type { SerieBarras } from '../../components/BarrasRodadas';
+import { fmt, fmtPct } from '../../domain/formato';
 import { Iniciais } from './Iniciais';
 import './Ranking.css';
 
 interface Props {
   iniciais: string;
   aoConfirmarIniciais: (iniciais: string) => void;
+}
+
+/** "+6,1% acima da rodada 1" (ou "−x% abaixo"), da nota atual sobre a nota da rodada 1. */
+function VariacaoRodada1({ atual, base }: { atual: number; base: number | null }) {
+  if (base === null || base === 0) return null;
+  const pct = ((atual - base) / base) * 100;
+  const arred = Math.round(pct * 10) / 10;
+  if (arred === 0) return <p className="pontuacao-variacao">igual à rodada 1</p>;
+  const subiu = arred > 0;
+  return (
+    <p className="pontuacao-variacao">
+      <strong className={subiu ? 'cor-ok' : 'cor-erro'}>{fmtPct(pct)}</strong> {subiu ? 'acima' : 'abaixo'} da rodada 1
+    </p>
+  );
 }
 
 export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
@@ -21,21 +41,25 @@ export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
   const r1 = rodadaPorId('r1');
   const r2 = rodadaPorId('r2');
   const series: SerieBarras[] = [];
-  if (r1) series.push(serieBarras(r1, 'r1'));
-  if (r2) series.push(serieBarras(r2, 'r2'));
+  if (r1) series.push(serieBarras(r1, r2 ? 'listrada' : 'cheia'));
+  if (r2) series.push(serieBarras(r2, 'cheia'));
 
   return (
     <div className="tela">
       <h1 className="sr-only">Ranking</h1>
       <div className="ranking-grade">
         <Painel exemplo rotulo="Pontuação" className="ranking-pontuacao">
-          <p className="pontuacao-rotulo">Pontuação</p>
+          <p className="pontuacao-rotulo rotulo-caps">Pontuação</p>
           <p className="pontuacao-numero">
-            <Odometro texto={fmtPlacar(nota)} rotulo={`${fmt(nota)} de 10.000`} />
+            <Odometro texto={fmt(nota)} rotulo={`${fmt(nota)} pontos de 10.000`} />
+            <span className="unidade" aria-hidden="true">
+              pts
+            </span>
           </p>
           <p className="pontuacao-posicao">
             posição <span className="pontuacao-posicao-num">{posicao}</span> de {linhas.length}
           </p>
+          <VariacaoRodada1 atual={nota} base={r1 ? notaDaRodada(r1.id) : null} />
         </Painel>
 
         <Painel rotulo="Iniciais" className="ranking-iniciais">
@@ -49,7 +73,7 @@ export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
 
         <Painel titulo="Rodada 1 × Rodada 2" exemplo className="ranking-grafico">
           <BarrasRodadas
-            categorias={CATEGORIAS_BARRAS.map((c) => c.rotulo)}
+            categorias={CATEGORIAS_BARRAS}
             series={series}
             descricao="Nota por peça na rodada 1 e na rodada 2, de 0 a 10.000"
           />

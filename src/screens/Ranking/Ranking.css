@@ -45,30 +45,51 @@
 
 /* Faixa da pontuação */
 .pontuacao-rotulo {
-  font-family: var(--fonte-placar);
-  font-size: 1.125rem;
+  font-size: 0.8125rem;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
+/* Número em Barlow 300 (~104 px) + "pts" pequeno. */
 .pontuacao-numero {
-  margin: 4px 0 2px;
-  color: var(--hi);
-  font-size: clamp(3.5rem, 6.4vw, 7rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 6px 0 4px;
+  color: var(--fg);
+  font-size: 6.5rem;
   line-height: 1;
+  letter-spacing: -0.01em;
   overflow: hidden;
 }
 
+/*
+ * O odômetro esconde o que passa da célula (overflow), então a linha de base dele é a borda de baixo
+ * da célula (1,15em de altura, base do dígito ~0,175em acima). Sobe o "pts" até a base dos dígitos.
+ */
+.pontuacao-numero .unidade {
+  margin-left: 8px;
+  margin-bottom: 0.48em;
+  line-height: 1;
+}
+
 .pontuacao-posicao {
-  font-size: 1.375rem;
+  color: var(--muted);
+  font-size: 1.25rem;
   font-weight: 500;
 }
 
 .pontuacao-posicao-num {
-  color: var(--acc);
-  font-size: 1.75rem;
-  font-weight: 700;
+  color: var(--fg);
+  font-family: var(--fonte-num);
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.pontuacao-variacao {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 /* Iniciais */
@@ -82,11 +103,7 @@
 }
 
 .iniciais-titulo {
-  color: var(--acc);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   text-wrap: balance;
 }
 
@@ -99,11 +116,11 @@
 }
 
 .iniciais-campo:hover {
-  background: var(--bg);
+  background: var(--sel);
 }
 
 .iniciais-campo:focus-within {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -128,8 +145,9 @@
   display: inline-flex;
   align-items: flex-end;
   gap: 0.18em;
-  font-family: var(--fonte-placar);
-  font-size: clamp(3rem, 4.6vw, 4.5rem);
+  font-family: var(--fonte-num);
+  font-weight: 300;
+  font-size: 4.25rem;
   line-height: 1.1;
   color: var(--fg);
 }
@@ -145,7 +163,7 @@
 }
 
 .iniciais-cursor {
-  color: var(--acc);
+  color: var(--brand);
   animation: cursor-piscar 1s steps(1, end) infinite;
 }
 
@@ -164,7 +182,7 @@
 .iniciais-msg {
   min-height: 1.2em;
   font-size: 0.8125rem;
-  color: var(--acc);
+  color: var(--fg);
 }
 
 .ranking-dica {

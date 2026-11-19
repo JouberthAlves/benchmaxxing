@@ -304,7 +304,7 @@ function montar(d: DefBuild): Build {
 export const buildsExemplo: Build[] = [
   montar({
     id: 'topo',
-    nome: 'TOPO ABSOLUTO',
+    nome: 'Topo absoluto',
     faixa: 'topo',
     nota: 10000,
     referencia: true,
@@ -316,7 +316,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'entusiasta',
-    nome: 'ENTUSIASTA',
+    nome: 'Entusiasta',
     faixa: 'entusiasta',
     nota: 9120,
     cpu: 'Ryzen 7 5800X3D',
@@ -327,7 +327,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'alto-mais',
-    nome: 'ALTO+',
+    nome: 'Alto+',
     faixa: 'alto',
     nota: 8870,
     cpu: 'Core i7-12700K',
@@ -338,7 +338,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'alto',
-    nome: 'ALTO',
+    nome: 'Alto',
     faixa: 'alto',
     nota: 8540,
     cpu: 'Core i5-13600K',
@@ -349,7 +349,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'alto-menos',
-    nome: 'ALTO−',
+    nome: 'Alto−',
     faixa: 'alto',
     nota: 8210,
     cpu: 'Ryzen 5 5600X3D',
@@ -360,7 +360,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'medio-mais-mais',
-    nome: 'MÉDIO++',
+    nome: 'Médio++',
     faixa: 'médio',
     nota: 8020,
     cpu: 'Core i5-12600K',
@@ -371,7 +371,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'medio-mais',
-    nome: 'MÉDIO+',
+    nome: 'Médio+',
     faixa: 'médio',
     nota: 7910,
     cpu: 'Ryzen 7 5700X3D',
@@ -382,7 +382,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'medio',
-    nome: 'MÉDIO',
+    nome: 'Médio',
     faixa: 'médio',
     nota: 6880,
     cpu: 'Ryzen 5 5600',
@@ -393,7 +393,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'medio-menos',
-    nome: 'MÉDIO−',
+    nome: 'Médio−',
     faixa: 'médio',
     nota: 6240,
     cpu: 'Core i5-12400F',
@@ -404,7 +404,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'custo-beneficio',
-    nome: 'CUSTO-BENEFÍCIO',
+    nome: 'Custo-benefício',
     faixa: 'médio',
     nota: 5710,
     cpu: 'Ryzen 5 5500',
@@ -415,7 +415,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'entrada-mais',
-    nome: 'ENTRADA+',
+    nome: 'Entrada+',
     faixa: 'entrada',
     nota: 4980,
     cpu: 'Core i3-12100F',
@@ -426,7 +426,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'entrada',
-    nome: 'ENTRADA',
+    nome: 'Entrada',
     faixa: 'entrada',
     nota: 4120,
     cpu: 'Ryzen 5 3600',
@@ -437,7 +437,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'basico-mais',
-    nome: 'BÁSICO+',
+    nome: 'Básico+',
     faixa: 'entrada',
     nota: 3300,
     cpu: 'Ryzen 5 5600G',
@@ -448,7 +448,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'basico',
-    nome: 'BÁSICO',
+    nome: 'Básico',
     faixa: 'entrada',
     nota: 2600,
     cpu: 'Ryzen 3 3200G',
@@ -459,7 +459,7 @@ export const buildsExemplo: Build[] = [
   }),
   montar({
     id: 'entrada-antiga',
-    nome: 'ENTRADA ANTIGA',
+    nome: 'Entrada antiga',
     faixa: 'entrada',
     nota: 1940,
     cpu: 'Core i3-6100',

@@ -1,6 +1,7 @@
 .odometro {
   display: inline-block;
-  font-family: var(--fonte-placar);
+  font-family: var(--fonte-num);
+  font-weight: 300;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -19,8 +20,8 @@
 }
 
 .odometro-col {
-  /* ch = largura do "0" na própria Bungee */
-  width: 1.04ch;
+  /* Células de largura fixa: 0,53em = largura do dígito tabular da Barlow 300 (o ch mede o "0" proporcional). */
+  width: 0.53em;
   text-align: center;
 }
 

@@ -64,8 +64,9 @@
 }
 
 .rodada-nota-num {
+  font-family: var(--fonte-num);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.1;
 }
 

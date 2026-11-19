@@ -15,23 +15,29 @@
   font-size: 1.25rem;
 }
 
+/* Mesmo truque da pontuação do Ranking: a base do odômetro é a borda de baixo da célula. */
 .nota-cab-numero {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
+  align-items: flex-end;
+  gap: 4px 12px;
   margin-top: 6px;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1;
 }
 
 .nota-cab-odometro {
-  color: var(--hi);
-  font-size: clamp(3rem, 5vw, 4.5rem);
+  color: var(--fg);
+  font-size: 1em;
+  letter-spacing: -0.01em;
 }
 
 .nota-cab-de {
+  margin-bottom: 0.6em;
   color: var(--muted);
-  font-size: 1.125rem;
+  font-size: 0.25em;
   font-weight: 500;
+  line-height: 1;
 }
 
 .nota-cab-seletor {
@@ -75,12 +81,20 @@
   min-width: 0;
 }
 
+.nota-item-cab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .nota-item-tipo {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .nota-item-modelo {
   color: var(--muted);
+  padding-left: 18px;
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
@@ -91,10 +105,12 @@
 
 .nota-item-num {
   grid-area: num;
-  font-family: var(--fonte-placar);
-  font-size: 1.25rem;
+  font-family: var(--fonte-num);
+  font-size: 1.5rem;
+  font-weight: 300;
   line-height: 1.2;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .nota-item-peso {

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { AmostraRodada } from '../../components/AmostraRodada';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
 import { GraficoTemperatura, type SerieTemperatura } from '../../components/GraficoTemperatura';
@@ -46,9 +47,15 @@ const LINHAS: readonly LinhaComparacao[] = [
   { rotulo: 'Nota geral', unidade: '', valor: (r) => notaDaRodada(r.id) },
 ];
 
-function mostrar(v: number | null, unidade: string): string {
+function mostrar(v: number | null, unidade: string): ReactNode {
   if (v === null) return '—';
-  return unidade ? `${fmt(v)} ${unidade}` : fmt(v);
+  return unidade ? (
+    <>
+      {fmt(v)} <span className="unidade-tab">{unidade}</span>
+    </>
+  ) : (
+    fmt(v)
+  );
 }
 
 function Diferenca({ a, b, menorMelhor }: { a: number | null; b: number | null; menorMelhor?: boolean }) {
@@ -87,12 +94,12 @@ export function Comparar({ inicialA, inicialB }: Props) {
   const rotuloRodada = (r: Rodada) => `${nomeCurto(r)} (${fmtData(r.data)})`;
 
   const series: SerieBarras[] = [];
-  if (a) series.push(serieBarras(a, 'r1'));
-  if (b) series.push(serieBarras(b, 'r2'));
+  if (a) series.push(serieBarras(a, b ? 'listrada' : 'cheia'));
+  if (b) series.push(serieBarras(b, 'cheia'));
 
   const temperaturas: SerieTemperatura[] = [];
-  if (a) temperaturas.push({ rotulo: nomeCurto(a), cor: 'r1', valores: temperaturaPorRodada[a.id] ?? [] });
-  if (b) temperaturas.push({ rotulo: nomeCurto(b), cor: 'r2', valores: temperaturaPorRodada[b.id] ?? [] });
+  if (a) temperaturas.push({ rotulo: nomeCurto(a), estilo: b ? 'tracejada' : 'cheia', valores: temperaturaPorRodada[a.id] ?? [] });
+  if (b) temperaturas.push({ rotulo: nomeCurto(b), estilo: 'cheia', valores: temperaturaPorRodada[b.id] ?? [] });
 
   return (
     <div className="tela">
@@ -139,12 +146,12 @@ export function Comparar({ inicialA, inicialB }: Props) {
                     <tr>
                       <th scope="col">Teste</th>
                       <th scope="col" className="direita">
-                        <span className="comparar-cab-cor comparar-cab-cor--r1" aria-hidden="true" />
+                        <span className="comparar-cab-cor"><AmostraRodada estilo={b ? 'listrada' : 'cheia'} tamanho={10} /></span>
                         {rotuloRodada(a)}
                       </th>
                       {b ? (
                         <th scope="col" className="direita">
-                          <span className="comparar-cab-cor comparar-cab-cor--r2" aria-hidden="true" />
+                          <span className="comparar-cab-cor"><AmostraRodada estilo="cheia" tamanho={10} /></span>
                           {rotuloRodada(b)}
                         </th>
                       ) : null}
@@ -185,7 +192,7 @@ export function Comparar({ inicialA, inicialB }: Props) {
 
             <Painel titulo="Nota por peça" exemplo>
               <BarrasRodadas
-                categorias={CATEGORIAS_BARRAS.map((c) => c.rotulo)}
+                categorias={CATEGORIAS_BARRAS}
                 series={series}
                 descricao="Nota por peça das rodadas escolhidas, de 0 a 10.000"
               />
