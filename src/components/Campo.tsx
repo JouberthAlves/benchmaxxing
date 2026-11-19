@@ -1,4 +1,7 @@
 import { useId, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { contarDigitos, limparNumero, MAX_DIGITOS, MAX_TEXTO } from './numeroDigitado';
 
 interface Base {
@@ -18,9 +21,9 @@ function Moldura({
 }: Base & { id: string; children: ReactNode }) {
   return (
     <div className={['campo', className].filter(Boolean).join(' ')}>
-      <label className="campo-rotulo" htmlFor={id}>
+      <Label className="campo-rotulo" htmlFor={id} id={`${id}-rotulo`}>
         {rotulo}
-      </label>
+      </Label>
       {children}
       {dica ? (
         <p className="campo-dica" id={`${id}-dica`}>
@@ -81,7 +84,7 @@ export function CampoNumero({ valor, aoMudar, unidade, ...base }: CampoNumeroPro
   return (
     <Moldura id={id} {...base}>
       <div className="campo-controle">
-        <input
+        <Input
           id={id}
           className="campo-input campo-input--numero"
           type="text"
@@ -112,7 +115,7 @@ export function CampoTexto({ valor, aoMudar, placeholder, tipo = 'text', autoFoc
   const id = useId();
   return (
     <Moldura id={id} {...base}>
-      <input
+      <Input
         id={id}
         autoFocus={autoFocus}
         className="campo-input"
@@ -129,6 +132,7 @@ export function CampoTexto({ valor, aoMudar, placeholder, tipo = 'text', autoFoc
   );
 }
 
+/** O Radix não aceita `value=""` num item: quem precisa de "nenhuma" usa um valor sentinela. */
 interface Opcao {
   valor: string;
   rotulo: string;
@@ -144,20 +148,23 @@ export function CampoSelect({ valor, aoMudar, opcoes, ...base }: CampoSelectProp
   const id = useId();
   return (
     <Moldura id={id} {...base}>
-      <select
-        id={id}
-        className="campo-input campo-select"
-        value={valor}
-        onChange={(e) => aoMudar(e.target.value)}
-        aria-invalid={base.erro ? true : undefined}
-        aria-describedby={descritoPor(id, base.dica, base.erro)}
-      >
-        {opcoes.map((o) => (
-          <option key={o.valor} value={o.valor}>
-            {o.rotulo}
-          </option>
-        ))}
-      </select>
+      <Select value={valor} onValueChange={(v) => v && aoMudar(v)}>
+        <SelectTrigger
+          id={id}
+          className="campo-input campo-select"
+          aria-invalid={base.erro ? true : undefined}
+          aria-describedby={descritoPor(id, base.dica, base.erro)}
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent aria-labelledby={`${id}-rotulo`}>
+          {opcoes.map((o) => (
+            <SelectItem key={o.valor} value={o.valor}>
+              {o.rotulo}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Moldura>
   );
 }

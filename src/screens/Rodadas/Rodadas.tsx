@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { Painel } from '../../components/Painel';
 import { nomeCurto, notaDaRodada } from '../../data/derivados';
 import { testesFaltando } from '../../data/exemplo';
@@ -49,9 +50,9 @@ export function Rodadas() {
           <h1 className="tela-titulo">Rodadas</h1>
           <p className="tela-sub">O histórico de todas as rodadas de benchmark do seu PC.</p>
         </div>
-        <button type="button" className="botao botao--primario" onClick={() => irPara('nova-rodada')}>
+        <Button type="button" onClick={() => irPara('nova-rodada')}>
           Nova rodada
-        </button>
+        </Button>
       </div>
 
       <Painel titulo="Histórico" exemplo>
@@ -88,32 +89,34 @@ export function Rodadas() {
                     </p>
                   </div>
                   <div className="botoes">
-                    <button
+                    <Button
                       type="button"
-                      className="botao botao--pequeno"
+                      variant="outline"
+                      size="sm"
                       onClick={() => irPara('nota', { rodadaId: r.id })}
                     >
                       Ver nota
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
-                      className="botao botao--pequeno"
+                      variant="outline"
+                      size="sm"
                       aria-expanded={comparando === r.id}
                       aria-controls={comparando === r.id ? idOpcoes : undefined}
                       onClick={() => setComparando(comparando === r.id ? null : r.id)}
                       disabled={outras.length === 0}
                     >
                       Comparar com…
-                    </button>
+                    </Button>
                   </div>
                   {comparando === r.id ? (
                     <div className="rodada-comparar" id={idOpcoes}>
                       <p className="mudo">Comparar {nomeCurto(r).toLowerCase()} com:</p>
                       <div className="botoes">
                         {outras.map((o) => (
-                          <button key={o.id} type="button" className="botao botao--pequeno" onClick={() => comparar(r, o)}>
+                          <Button key={o.id} type="button" variant="outline" size="sm" onClick={() => comparar(r, o)}>
                             {o.nome}
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </div>

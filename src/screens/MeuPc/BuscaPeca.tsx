@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { CampoTexto } from '../../components/Campo';
 import { basePecas, type PecaBase } from '../../data/exemplo';
 import type { TipoPeca } from '../../domain/tipos';
@@ -63,9 +64,9 @@ export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, aoEscolher }: Props
             <ListaPecas pecas={similares} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
           ) : (
             <div className="botoes">
-              <button type="button" className="botao botao--pequeno" onClick={() => setVerSimilares(true)}>
+              <Button type="button" variant="outline" size="sm" onClick={() => setVerSimilares(true)}>
                 Sim, mostrar similares
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -93,15 +94,16 @@ function ListaPecas({
               <span className="busca-item-nome">{p.nome}</span>
               <span className="busca-item-detalhe">{p.detalhe}</span>
             </span>
-            <button
+            <Button
               type="button"
-              className="botao botao--pequeno"
+              variant="outline"
+              size="sm"
               disabled={ehAtual}
               onClick={() => aoEscolher(p)}
               aria-label={ehAtual ? `${p.nome}: peça atual` : `Usar ${p.nome}`}
             >
               {ehAtual ? 'Atual' : 'Usar esta'}
-            </button>
+            </Button>
           </li>
         );
       })}

@@ -90,6 +90,8 @@
   color: inherit;
   cursor: pointer;
   overflow-wrap: anywhere;
+  border-radius: 0;
+  user-select: auto;
 }
 
 .placar-linha:has(.placar-botao) {
@@ -149,6 +151,15 @@
 .detalhe {
   padding-top: 8px;
   min-width: 0;
+  /* A área da build aberta entra com fade e 4 px (sem animar a altura). */
+  animation: detalhe-entrar 160ms var(--curva);
+}
+
+@keyframes detalhe-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .detalhe-ref {
@@ -195,6 +206,8 @@
 .detalhe-fontes {
   margin: 0;
   padding-left: 18px;
+  /* O preflight do Tailwind tira o marcador; aqui ele volta. */
+  list-style: disc;
   font-size: 0.875rem;
 }
 

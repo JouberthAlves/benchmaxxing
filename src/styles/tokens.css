@@ -35,6 +35,12 @@
   --aviso: #e0a43a;
   --erro: #f06a5f;
 
+  /* Sombra da lista aberta do Select (único elemento que flutua sobre o conteúdo). */
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.4);
+
+  /* Curva de todo movimento de componente (v1.2). */
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
   --fonte: 'Barlow', 'Segoe UI', system-ui, sans-serif;
   /* Números grandes: a mesma Barlow em peso 300 (500 nos números de tabela). */
   --fonte-num: 'Barlow', 'Segoe UI', system-ui, sans-serif;
@@ -97,18 +103,7 @@ p {
   margin: 0;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
+/* font/color: inherit dos controles vem do preflight; o anel de foco fica no @layer base de index.css. */
 
 .sr-only {
   position: absolute !important;
@@ -169,6 +164,16 @@ textarea {
   border-right: 1px solid var(--line);
   padding: 14px 10px;
   background: var(--chrome);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Versão no pé da coluna das abas. */
+.versao {
+  margin-top: auto;
+  padding: 12px 4px 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .logo {
@@ -216,6 +221,9 @@ textarea {
   font-size: 0.9375rem;
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color 120ms var(--curva),
+    color 120ms var(--curva);
 }
 
 .aba:hover {
@@ -237,6 +245,15 @@ textarea {
   width: 3px;
   border-radius: 1px;
   background: var(--brand);
+  animation: fio-aba-entrar 140ms var(--curva);
+}
+
+/* O fio da aba ativa entra com fade e scaleY 0,4 → 1. A troca de tela continua seca. */
+@keyframes fio-aba-entrar {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
 }
 
 .area-tela {
@@ -415,45 +432,7 @@ textarea {
   color: var(--muted);
 }
 
-/* Botões */
-.botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 6px 14px;
-  border: 1px solid var(--line-controle);
-  border-radius: var(--raio-controle);
-  background: var(--bg);
-  color: var(--fg);
-  font-weight: 500;
-  cursor: pointer;
-  text-align: center;
-}
-
-.botao:hover:not(:disabled) {
-  background: var(--sel);
-}
-
-.botao--primario {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-fg);
-  font-weight: 600;
-}
-
-.botao--primario:hover {
-  background: var(--brand-hi);
-  border-color: var(--brand-hi);
-}
-
-.botao--pequeno {
-  min-height: 28px;
-  padding: 3px 10px;
-  font-size: 0.875rem;
-}
-
+/* Botões: o visual (primário, secundário, pequeno) vive em components/ui/button.tsx. */
 .botoes {
   display: flex;
   flex-wrap: wrap;
@@ -480,25 +459,7 @@ textarea {
   min-width: 0;
 }
 
-.campo-input {
-  width: 100%;
-  min-width: 0;
-  min-height: 34px;
-  padding: 6px 10px;
-  border: 1px solid var(--line-controle);
-  border-radius: var(--raio-controle);
-  background: var(--bg);
-  color: var(--fg);
-}
-
-.campo-input:hover {
-  border-color: var(--muted);
-}
-
-.campo-input[aria-invalid='true'] {
-  border-color: var(--erro);
-}
-
+/* O visual do campo vive em components/ui/input.tsx e select.tsx; .campo-input é só gancho das telas. */
 .campo-input--numero {
   font-variant-numeric: tabular-nums;
 }
@@ -517,15 +478,15 @@ textarea {
 .campo-erro {
   color: var(--erro);
   font-size: 0.8125rem;
+  animation: erro-entrar 140ms var(--curva);
 }
 
-input[type='checkbox'],
-input[type='radio'] {
-  accent-color: var(--brand);
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  flex: none;
+/* A mensagem de erro entra com fade e translateY de -2 px. */
+@keyframes erro-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
 }
 
 /* Tabelas */
@@ -625,15 +586,14 @@ input[type='radio'] {
   min-width: 0;
 }
 
-.seletor legend {
-  float: left;
-  padding: 0;
+.seletor-rotulo {
   margin-right: 8px;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
 .segmentos {
+  gap: 0;
   display: inline-flex;
   flex-wrap: wrap;
   border: 1px solid var(--line-controle);
@@ -641,6 +601,7 @@ input[type='radio'] {
   min-width: 0;
 }
 
+/* Cada segmento é um Label com um RadioGroupItem (components/ui/radio-group.tsx) dentro. */
 .segmento {
   display: inline-flex;
   align-items: center;
@@ -648,20 +609,28 @@ input[type='radio'] {
   padding: 6px 12px;
   cursor: pointer;
   font-size: 0.875rem;
+  font-weight: 400;
+  /* O fundo do selecionado entra e sai com fade de 150 ms. */
+  transition: background-color 150ms var(--curva);
 }
 
-.segmento:hover:not(:has(input:checked)) {
+.segmento:hover:not(:has([data-state='checked'])) {
   background: var(--bg);
 }
 
-.segmento:has(input:checked) {
+.segmento:has([data-state='checked']) {
   background: var(--sel);
   font-weight: 500;
 }
 
-.segmento:has(input:focus-visible) {
+/* Foco no segmento inteiro, como na v1.1 (e não só no círculo). */
+.segmento:has(:focus-visible) {
   outline: 2px solid var(--brand);
   outline-offset: -2px;
+}
+
+.segmento [data-slot='radio-group-item']:focus-visible {
+  outline: none;
 }
 
 /* Sem movimento: lido no JS (classe na raiz) e no CSS. Nada rola nem desliza. */

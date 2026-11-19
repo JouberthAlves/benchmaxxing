@@ -134,11 +134,11 @@
   font-size: 0.8125rem;
 }
 
-.busca-item .botao {
+.busca-item [data-slot='button'] {
   flex: none;
 }
 
-.busca-item .botao:disabled {
+.busca-item [data-slot='button']:disabled {
   cursor: default;
   color: var(--muted);
   border-color: var(--line);

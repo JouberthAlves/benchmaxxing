@@ -6,6 +6,7 @@ import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/600.css';
+import './index.css';
 import './styles/tokens.css';
 import { App } from './App';
 

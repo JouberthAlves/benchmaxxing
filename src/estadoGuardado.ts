@@ -7,8 +7,13 @@ import { useCallback, useState, type SetStateAction } from 'react';
  */
 const guardado = new Map<string, unknown>();
 
-export function useEstadoGuardado<T>(chave: string, inicial: T | (() => T)) {
+export function useEstadoGuardado<T>(chave: string, inicial: T | (() => T), forcado?: T) {
   const [valor, setValor] = useState<T>(() => {
+    // Valor vindo de uma navegação (ex.: "Comparar com…") vence o guardado e passa a ser o guardado.
+    if (forcado !== undefined) {
+      guardado.set(chave, forcado);
+      return forcado;
+    }
     if (guardado.has(chave)) return guardado.get(chave) as T;
     return typeof inicial === 'function' ? (inicial as () => T)() : inicial;
   });

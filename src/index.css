@@ -1,0 +1,192 @@
+/*
+ * Tailwind v4 + shadcn/ui (v1.2). Nenhuma cor aqui: as variáveis do shadcn só apontam para os
+ * tokens v1.1 de styles/tokens.css (onde toda cor do app vive). App só escuro, sem classe .dark.
+ */
+@import 'tailwindcss' source('.');
+
+@theme inline {
+  --font-sans: var(--fonte);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  /*
+   * O app já usa --muted como cor de texto secundário (cinza). Para não colidir, o fundo
+   * "muted" do shadcn aponta direto para --bg (o hover do segmento na v1.1) e o texto
+   * "muted-foreground" para o --muted do app.
+   */
+  --color-muted: var(--bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Verde-água claro: hover do botão primário e check do item marcado no Select. */
+  --color-brand-hi: var(--brand-hi);
+
+  /* Raio 4 px em todo controle (rounded-md/lg/xl); 2 px só nos itens da lista. */
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --ease-app: var(--curva);
+}
+
+:root,
+[data-tema] {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--panel);
+  --card-foreground: var(--fg);
+  --popover: var(--panel);
+  --popover-foreground: var(--fg);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-fg);
+  --secondary: var(--sel);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--muted);
+  --accent: var(--sel);
+  --accent-foreground: var(--fg);
+  --destructive: var(--erro);
+  --border: var(--line);
+  --input: var(--line-controle);
+  --ring: var(--brand);
+  --radius: var(--raio-controle);
+}
+
+/*
+ * Base em camada: o preflight do Tailwind vem antes e as classes utilitárias dos componentes
+ * vencem estas regras. O CSS das telas (tokens.css e os .css de cada tela) fica fora de camada
+ * e, por isso, vence os dois: o layout da v1.1 não muda.
+ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Anel de foco da v1.1 em tudo: 2 px --brand. Componentes que não querem usam outline-hidden. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Movimento dos componentes (v1.2)                                  */
+/* Só transform e opacity (fundo e borda com transição de cor).      */
+/* Com prefers-reduced-motion tudo fica instantâneo (ver tokens.css).*/
+/* ---------------------------------------------------------------- */
+
+@keyframes lista-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lista-dy, -4px)) scale(0.96);
+  }
+}
+
+@keyframes lista-fechar {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes surgir-escala {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes check-desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Select: a lista abre do lado do gatilho (fade + escala 0,96 → 1 + 4 px) e fecha com fade. */
+[data-slot='select-content'] {
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+[data-slot='select-content'][data-side='top'] {
+  --lista-dy: 4px;
+}
+
+[data-slot='select-content'][data-state='open'] {
+  animation: lista-abrir 140ms var(--curva);
+}
+
+[data-slot='select-content'][data-state='closed'] {
+  animation: lista-fechar 100ms var(--curva) forwards;
+}
+
+/* Chevron gira 180° com a lista aberta. */
+[data-slot='select-icone'] {
+  transition: transform 160ms var(--curva);
+}
+
+[data-slot='select-trigger'][data-state='open'] [data-slot='select-icone'] {
+  transform: rotate(180deg);
+}
+
+/* Check do item marcado entra com fade e escala 0,6 → 1. */
+[data-slot='select-item-check'] {
+  animation: surgir-escala 140ms var(--curva);
+}
+
+/* Checkbox: o check se desenha ao marcar e some com fade ao desmarcar. */
+[data-slot='checkbox-indicator'][data-state='checked'] path {
+  stroke-dasharray: 1;
+  animation: check-desenhar 180ms var(--curva);
+}
+
+[data-slot='checkbox-indicator'][data-state='unchecked'] {
+  animation: sumir 100ms var(--curva) forwards;
+}
+
+/* Radio: a bolinha cresce de scale(0) a 1 com fade e some com fade (150 ms). */
+@keyframes bolinha-entrar {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+[data-slot='radio-group-indicator'][data-state='checked'] {
+  animation: bolinha-entrar 150ms var(--curva);
+}
+
+[data-slot='radio-group-indicator'][data-state='unchecked'] {
+  animation: sumir 150ms var(--curva) forwards;
+}
+
+/* Segmento: o texto troca de peso sem mudar a largura (reserva a largura do 500). */
+.segmento-texto {
+  display: inline-grid;
+}
+
+.segmento-texto::after {
+  content: attr(data-texto);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 500;
+  user-select: none;
+  pointer-events: none;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useEstadoGuardado } from '../../estadoGuardado';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
+import { Button } from '@/components/ui/button';
 import { Painel } from '../../components/Painel';
 import { CERTIFICACOES, specsExemplo, type PecaBase } from '../../data/exemplo';
 import { fmt } from '../../domain/formato';
@@ -120,15 +121,16 @@ export function MeuPc() {
                       </span>
                       <span className="meupc-detalhe">{detalhe}</span>
                     </span>
-                    <button
+                    <Button
                       type="button"
-                      className="botao botao--pequeno"
+                      variant="outline"
+                      size="sm"
                       aria-expanded={aberta === item.chave}
                       aria-controls={aberta === item.chave ? idBusca : undefined}
                       onClick={() => setAberta(aberta === item.chave ? null : item.chave)}
                     >
                       Trocar peça
-                    </button>
+                    </Button>
                   </div>
                   {aberta === item.chave ? (
                     <BuscaPeca
@@ -150,15 +152,16 @@ export function MeuPc() {
                   <span className="meupc-nome">{nomeFonte}</span>
                   <span className="meupc-detalhe">Edite os watts e a certificação se não bater com a sua.</span>
                 </span>
-                <button
+                <Button
                   type="button"
-                  className="botao botao--pequeno"
+                  variant="outline"
+                  size="sm"
                   aria-expanded={aberta === 'fonte'}
                   aria-controls={aberta === 'fonte' ? 'busca-fonte' : undefined}
                   onClick={() => setAberta(aberta === 'fonte' ? null : 'fonte')}
                 >
                   Trocar peça
-                </button>
+                </Button>
               </div>
               <div className="meupc-fonte-campos">
                 <CampoNumero rotulo="Watts" unidade="W" valor={watts} aoMudar={setWatts} />

@@ -164,6 +164,10 @@
 
 .iniciais-cursor {
   color: var(--brand);
+}
+
+/* Pisca só enquanto o campo está em foco: parado, o cursor fica aceso (sem loop eterno). */
+.iniciais-campo:focus-within .iniciais-cursor {
   animation: cursor-piscar 1s steps(1, end) infinite;
 }
 

@@ -1,57 +1,191 @@
-# Benchmaxxing
+<div align="center">
 
-App de desktop que compara as rodadas de benchmark do seu PC (antes × depois de uma mudança, como pasta térmica, SSD, BIOS ou driver), guarda o histórico, dá uma nota de 0 a 10.000 para cada peça e para o PC, coloca o seu PC num ranking de builds prontas e estima o FPS em jogos.
+<br>
 
-## Beta
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/logo-light.png">
+  <img src=".github/readme/logo-dark.png" alt="Benchmaxxing" width="420">
+</picture>
 
-**Esta é uma versão beta.** A versão atual é só a interface, rodando no navegador, com dados de exemplo. Os dados marcados como **EXEMPLO** não são medições. Nada é medido de verdade ainda.
+<br><br>
+
+**Mexeu no PC? Prove no placar.**<br>
+Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num ranking.
+
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.3.0_beta-1fb8a8?style=flat-square" alt="Versão 0.3.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-em_breve-202020?style=flat-square&logo=electron" alt="Electron em breve"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+
+[Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
+
+</div>
+
+---
+
+Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita, mostra o que mudou em %, dá uma nota de 0 a 10.000 para cada peça e para o PC inteiro, coloca o seu PC entre 15 builds de referência e estima o FPS nos jogos mais jogados.
+
+> **Beta.** Hoje é a interface rodando no navegador, com **dados de exemplo** (tudo que aparece marcado como EXEMPLO). Nada é medido de verdade ainda: os importadores e o app de desktop estão em [Próximos passos](#próximos-passos).
+
+<img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
 ## O que ele faz
 
-- Rodadas e histórico: registra cada rodada de benchmark com as condições em que foi feita.
-- Comparação de 1 ou 2 rodadas, com diferença em % e gráfico de temperatura.
-- Nota por peça (CPU, GPU, armazenamento, RAM, fonte, placa-mãe e temperatura), com a conta à mostra.
-- Ranking com 15 builds de referência. Na escala, 10.000 é a melhor build do mundo hoje.
-- FPS estimado em faixas por resolução (1080p, 1440p e 4K) em Fortnite, Cyberpunk 2077, PUBG, Warzone, CS2, Minecraft e Death Stranding.
-- Aviso de rodada inválida: um checklist antes de rodar, porque gabinete aberto, plano de energia, driver e BIOS mudam o resultado.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/readme/nota.webp" alt="Aba Nota: a nota geral e a nota de cada peça com barra na cor da peça, o peso de cada uma e a conta à mostra" width="100%"><br>
+      <b>Nota por peça</b><br><sub>CPU, GPU, armazenamento, RAM, fonte, placa-mãe e temperatura, cada uma com o peso e a explicação da nota.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/readme/comparar.webp" alt="Aba Comparar: tabela antes × depois com a diferença em %, barras por peça e o gráfico de temperatura da CPU ao longo da bateria" width="100%"><br>
+      <b>Antes × depois</b><br><sub>Escolha 1 ou 2 rodadas: tabela com a diferença em %, barras por peça e a temperatura ao longo de toda a bateria.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/readme/nova-rodada.webp" alt="Aba Nova rodada: o checklist antes de rodar (gabinete, plano de energia, driver, BIOS, temperatura ambiente, programas abertos) com o aviso ISSO PODE AFETAR O SEU TESTE" width="100%"><br>
+      <b>Rodada válida</b><br><sub>Antes de rodar, um checklist compara as condições com a rodada anterior, porque gabinete aberto ou driver novo mudam o resultado.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <b>E mais</b><br>
+      <ul>
+        <li><b>Ranking</b> com 15 builds de referência. Na escala, 10.000 é a melhor build do mundo hoje.</li>
+        <li><b>FPS estimado</b> em faixas, em 1080p, 1440p e 4K: Fortnite, Cyberpunk 2077, PUBG, Warzone, CS2, Minecraft e Death Stranding.</li>
+        <li><b>Histórico</b> de todas as rodadas, cada uma com as condições e a nota.</li>
+        <li><b>Meu PC</b> com as peças e a troca por uma similar quando a sua não está na base.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+## Próximos passos
+
+Feito:
+
+- [x] Interface com as 7 abas (Ranking, Nota, Nova rodada, Comparar, FPS estimado, Meu PC, Rodadas) e dados de exemplo
+- [x] Cores e fontes da família das ferramentas de hardware (cinza neutro, verde-água de marca, cor fixa por peça)
+- [x] Controles do shadcn/ui com animação (select, checkbox, radio, botões, campos)
+- [x] Logo "Degrau de ganho" nas versões clara e escura
+- [x] Lista de programas e dos formatos que cada um exporta
+
+App de desktop:
+
+- [ ] Empacotar com Electron (janela, instalador, ícone `.ico`)
+- [ ] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos)
+- [ ] Salvar cada rodada numa pasta, com os arquivos originais copiados e um resumo
+- [ ] Rodar o Cinebench 2024 pela linha de comando
+
+Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
+
+- [ ] HWiNFO: log de sensores em CSV (ANSI, vírgula decimal no Windows em pt-BR)
+- [ ] CPU-Z: TXT do teste de benchmark
+- [ ] FurMark 2: CSV de pontuação
+- [ ] CrystalDiskMark: TXT (UTF-16)
+- [ ] Cyberpunk 2077: `summary.json` (fora da nota; confere o FPS estimado)
+- [ ] Arrastar o arquivo de verdade na área de soltar
+
+Base de dados e nota:
+
+- [ ] Base de peças (só DDR4 por enquanto)
+- [ ] As 15 builds com nota tirada de médias públicas (pelo menos 3 fontes, mediana, fontes guardadas)
+- [ ] Definir a build de menor pontuação da escala
+- [ ] Pesos definitivos da nota (hoje são provisórios)
+- [ ] "Procurar uma peça com desempenho parecido" quando a sua não está na base
+- [ ] FPS estimado com dados de vídeos e reviews, calibrado pelo Cyberpunk medido
+
+Depois:
+
+- [ ] Temas: um seletor com o mesmo layout e outras cores (todas as cores já ficam em `src/styles/tokens.css`)
+- [ ] Suporte a DDR5
+- [ ] Letreiro do logo desenhado letra por letra
+
+Verificação que falta:
+
+- [ ] Detector do Impeccable na página servida
+- [ ] Teste no Electron e com leitor de tela
 
 ## Bateria de testes
 
-Todos os programas são gratuitos:
+Todos os programas são gratuitos.
 
-- HWiNFO: log de temperatura e sensores.
-- Cinebench 2024.
-- CPU-Z (teste de benchmark).
-- FurMark 2.
-- CrystalDiskMark.
-- Cyberpunk 2077 (opcional): fica fora da nota e serve para conferir o FPS estimado.
+| Programa | Mede | Como entra no app |
+|---|---|---|
+| HWiNFO | Temperatura e sensores durante a bateria toda | Log em CSV |
+| Cinebench 2024 | CPU (multi e single) | Linha de comando no app de desktop; no navegador, digitado |
+| CPU-Z | CPU (multi e single) | TXT ou digitado |
+| FurMark 2 | GPU | CSV |
+| CrystalDiskMark | Leitura e escrita do disco | TXT |
+| Cyberpunk 2077 (opcional) | FPS real num jogo | `summary.json`; fica fora da nota |
 
-O app vai importar os arquivos que cada programa exporta. Os resultados de programas que não salvam arquivo podem ser digitados.
+O 3DMark ficou de fora: a versão grátis não salva o resultado em arquivo.
 
-## Planos futuros
+## Como a nota funciona
 
-- Virar app de desktop com Electron.
-- Importar de verdade os arquivos de cada programa.
-- Rodar o Cinebench sozinho.
-- Ler as peças do PC automaticamente.
-- Montar a base de peças e as 15 builds com notas tiradas de resultados públicos.
-- Estimar FPS com dados reais de vídeos e reviews.
-- Suporte a DDR5 (hoje só DDR4).
-- Pesos da nota definitivos (hoje são provisórios).
+Cada peça recebe uma nota de 0 a 10.000. A nota geral é a média ponderada:
+
+```text
+nota geral = soma(peso × nota da peça) ÷ soma dos pesos
+```
+
+| Peça | Peso (provisório) | De onde vem a nota |
+|---|---|---|
+| CPU | 25% | Cinebench 2024 e CPU-Z |
+| GPU | 30% | FurMark 2 |
+| Armazenamento | 10% | CrystalDiskMark, NVMe × SATA |
+| RAM | 10% | Quantidade, frequência e dual channel |
+| Fonte | 5% | Folga de potência e certificação 80 Plus |
+| Placa-mãe | 5% | PCIe, M.2 e chipset |
+| Temperatura | 15% | Picos no log do HWiNFO |
+
+A nota só vale com a bateria inteira. Se faltar um teste, o app avisa que a nota sai afetada.
 
 ## Como rodar
 
 Precisa do Node.js.
 
-```
+```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
+npm run build        # checa os tipos e gera dist/
+npm run typecheck
+npm run lint
 ```
+
+```text
+src/App.tsx               a casca: coluna de abas e área da tela
+src/screens/              uma pasta por aba
+src/components/           placar, odômetro, barras, gráfico de temperatura
+src/components/ui/        componentes do shadcn/ui, no tema do app
+src/styles/tokens.css     todas as cores, fontes e medidas
+src/data/exemplo.ts       os dados de exemplo
+src/domain/               tipos, cálculo da nota e do FPS
+src/platform/             a ponte com o sistema (hoje navegador; depois Electron)
+docs/                     pesquisa de interfaces, paletas e logos
+_spec/spec.md             o spec que guia o código
+```
+
+## Versões
+
+O app segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Enquanto for beta, fica em `0.x`: o número do meio sobe quando entra coisa nova e o último, quando é só correção. A `1.0.0` sai quando ele medir de verdade (app de desktop, importadores e a base de peças).
+
+O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md). Cada versão tem uma tag no git (`v0.3.0`), e o número aparece no pé da coluna de abas do app.
+
+Para lançar uma versão nova:
+
+1. Mover o que está em "Não lançado" no `CHANGELOG.md` para uma seção nova, com o número e a data.
+2. Subir o número com `npm version minor --no-git-tag-version` (ou `patch`).
+3. Fazer o commit e criar a tag: `git tag -a v0.4.0 -m "v0.4.0: ..."`.
+4. Enviar o commit e a tag: `git push && git push --tags`.
 
 ## Tecnologia
 
-Vite, React e TypeScript. Electron nos planos.
+Vite 8 · React 19 · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui (Radix) · Barlow e Barlow Semi Condensed (Fontsource, offline) · gráficos em SVG feito à mão · Electron em breve.
+
+## Créditos
+
+- O visual foi tirado das ferramentas que quem mexe no PC já usa: OCCT, AMD Adrenalin, NVIDIA app, Cinebench, 3DMark e o software dos dinamômetros. A pesquisa está em [`docs/pesquisa-interfaces-sintese.md`](docs/pesquisa-interfaces-sintese.md).
+- Componentes de [shadcn/ui](https://ui.shadcn.com) (MIT) sobre [Radix](https://www.radix-ui.com) (MIT).
+- Fontes [Barlow](https://fonts.google.com/specimen/Barlow) (OFL).
 
 ## Licença
 
-MIT. Veja o arquivo [LICENSE](LICENSE).
+[MIT](LICENSE).

@@ -1,0 +1,151 @@
+<meta charset="utf-8">
+<title>Benchmaxxing logos v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,700;1,800&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+/* Página de escolha do logo: 3 símbolos desenhados à mão (SVG), cada um no ícone grande, nos tamanhos de verdade (64/32/16), na coluna do app e no letreiro. Tema único escuro: o app só existe escuro. */
+:root{
+  color-scheme:dark;
+  --bg:#202020; --panel:#282828; --chrome:#303030; --line:#3A3A3A; --fg:#F2F2F2; --muted:#A6A6A6;
+  --brand:#1FB8A8; --brand-hi:#3FD3C2; --ink:#0B1F1C; --ghost:#333333;
+  --ui:"Barlow","Segoe UI",system-ui,sans-serif; --cap:"Barlow Semi Condensed","Barlow",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:#161616;color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:52px}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 8px;line-height:1.2;font-weight:600;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:80ch}
+.lead+.lead{margin-top:8px}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.ref figure{margin:0;background:var(--panel);border-radius:4px;padding:12px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.ref b{color:var(--fg);font-weight:600}
+.opt{display:grid;gap:18px;min-width:0}
+.opt h2{margin:0;font-size:22px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.opt h2 small{font-size:13px;font-weight:600;color:var(--ink);background:var(--brand);padding:1px 8px;border-radius:3px}
+.opt p{margin:0;color:var(--muted);max-width:86ch}
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.board{grid-template-columns:1fr}}
+.tile-row{display:flex;gap:16px;flex-wrap:wrap}
+.big{width:min(220px,42vw);aspect-ratio:1;display:block}
+.cell{background:var(--panel);border-radius:4px;padding:16px;display:grid;gap:14px;min-width:0}
+.cap{font-family:var(--cap);font-weight:600;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.sizes{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.sizes div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:8px;background:var(--chrome);padding:12px 14px;border-radius:4px;width:max-content;max-width:100%}
+.nav span{font-weight:600;font-size:14px}
+.nav em{font-style:normal;color:var(--brand-hi)}
+.word{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0}
+.word .wm{font-family:var(--ui);font-style:italic;font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:.01em;line-height:1}
+.word .wm em{font-style:italic;color:var(--brand)}
+.taskbar{display:flex;gap:6px;background:#111;padding:6px 10px;border-radius:4px;width:max-content}
+.taskbar i{width:24px;height:24px;display:block;border-radius:3px;background:#2a2a2a}
+ul{margin:0;padding-left:18px;display:grid;gap:4px}
+footer{color:var(--muted);font-size:13.5px;max-width:86ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Benchmaxxing: 3 caminhos de logo</h1>
+    <p class="lead">Estes símbolos saíram do que as logos das ferramentas de hardware têm em comum. A letra ou forma é desenhada à mão, só com retas. Os cantos são chanfrados a 45°, o desenho tem a inclinação de itálico (10 a 15°) e o peso é pesado. Há uma cor só, chapada, e a silhueta se reconhece em 16 px. É o caso do “O” do OCCT, da seta da AMD, das lâminas do 3DMark e do “D” da Dynojet.</p>
+    <p class="lead">O logo atual (mostrador com ponteiro dentro de um quadrado arredondado) caiu no mesmo lugar do ícone do Cinebench, que também é um mostrador com ponteiro, num verde-água parecido. Por isso nenhum dos três caminhos usa círculo nem mostrador.</p>
+    <div class="ref">
+      <figure><b>OCCT</b>Letra de retas, itálico, dois cantos chanfrados, branco sobre vermelho chapado.</figure>
+      <figure><b>AMD / Radeon</b>Seta a 45° dentro de um quadrado com o canto cortado.</figure>
+      <figure><b>3DMark</b>Três lâminas em cunha saindo de um ponto. Laranja.</figure>
+      <figure><b>Dynojet</b>“D” em itálico pesado, partido em dois blocos.</figure>
+      <figure><b>HWiNFO</b>Letras “hw” feitas de barras de medição.</figure>
+      <figure><b>Cinebench</b>Mostrador com ponteiro num hexágono. É o mesmo conceito do nosso logo atual.</figure>
+    </div>
+  </header>
+  <div id="opts"></div>
+  <footer>Os símbolos estão em SVG, desenhados aqui, sem custo. Escolhido o caminho, eu acerto o desenho fino (espessuras, ângulos e o letreiro desenhado letra por letra, em vez da Barlow itálica usada aqui) e gero o ícone do Windows e o favicon. Se você quiser também uma versão maximalista acabada no Magnific, eu digo o custo antes.</footer>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const skew=(d)=>`translate(128 128) skewX(-${d}) translate(-128 -128)`;
+
+/* ---------- 1 · B de bancada ---------- */
+function simB(fg){
+  return `<g transform="${skew(12)}"><path fill-rule="evenodd" fill="${fg}" d="
+    M60 46 H168 L190 68 V108 L176 124 L202 146 V186 L180 210 H60 Z
+    M96 78 H148 L160 90 V96 L150 106 H96 Z
+    M96 146 H164 L176 158 V166 L164 178 H96 Z"/></g>`;
+}
+
+/* ---------- 2 · Placar segmentado ---------- */
+function bar(x1,y1,x2,y2,t,g){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,h=t/2;
+  const px=x1+ux*g,py=y1+uy*g,qx=x2-ux*g,qy=y2-uy*g;
+  const p=[[px,py],[px+ux*h+nx*h,py+uy*h+ny*h],[qx-ux*h+nx*h,qy-uy*h+ny*h],[qx,qy],[qx-ux*h-nx*h,qy-uy*h-ny*h],[px+ux*h-nx*h,py+uy*h-ny*h]];
+  return p.map(a=>a.map(v=>v.toFixed(1)).join(",")).join(" ");
+}
+function simSeg(on,off){
+  /* Grade de display de 14 segmentos. O "B" padrão desses displays: barra de cima e de baixo, haste no centro, as duas metades da direita e o meio da direita. O resto fica apagado. */
+  const L=66,R=190,T=40,M=128,B=216,C=128,t=24,g=5;
+  const lit=[[L,T,C,T],[C,T,R,T],[L,B,C,B],[C,B,R,B],[R,T,R,M],[R,M,R,B],[C,T,C,M],[C,M,C,B],[C,M,R,M]];
+  const off1=[[L,T,L,M],[L,M,L,B],[L,M,C,M]];
+  const diag=[[L,T,C,M],[R,T,C,M],[L,B,C,M],[R,B,C,M]];
+  let s=`<g transform="${skew(8)}">`;
+  off1.forEach(a=>s+=`<polygon points="${bar(...a,t,g)}" fill="${off}"/>`);
+  diag.forEach(a=>s+=`<polygon points="${bar(...a,t*.62,24)}" fill="${off}"/>`);
+  lit.forEach(a=>s+=`<polygon points="${bar(...a,t,g)}" fill="${on}"/>`);
+  return s+`</g>`;
+}
+
+/* ---------- 3 · Degrau de ganho ---------- */
+let pid=0;
+function simDeg(fg,bgTile){
+  const id="hx"+(pid++);
+  return `<defs><pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="${fg}"/></pattern></defs>
+  <g transform="translate(-4 -8) ${skew(14)}">
+    <path d="M58 132 H112 V210 H58 Z" fill="url(#${id})"/>
+    <path d="M58 132 H112 V210 H58 Z" fill="none" stroke="${fg}" stroke-width="10" stroke-linejoin="miter"/>
+    <path d="M128 92 L196 40 V210 H128 Z" fill="${fg}"/>
+  </g>`;
+}
+
+const OPTS=[
+ {n:"1 · B de bancada", tag:"recomendada",
+  p:"Um “B” desenhado só com retas, em itálico de 12° e com os cantos de fora chanfrados, na mesma família da letra do OCCT e do “D” da Dynojet. O vão de baixo é mais comprido que o de cima: é o depois maior que o antes, escondido dentro da letra. Em 16 px continua um B pesado e inclinado, que ninguém confunde com o Cinebench.",
+  sim:(fg)=>simB(fg), dark:{tile:"#1FB8A8",fg:"#FFFFFF"}, alt:{tile:"#202020",fg:"#1FB8A8"},
+  det:["Ícone principal: B branco sobre quadrado verde-água chapado (como o OCCT: cor de borda a borda).","No fundo escuro do app: B verde-água sobre #202020.","O letreiro usa o mesmo itálico e “MAXX” em verde-água."]},
+ {n:"2 · Placar segmentado",
+  p:"Um “B” montado com os segmentos de um mostrador de placar: barras de ponta em losango separadas por frestas. Os segmentos que o B não usa ficam apagados no fundo, como num display de 14 segmentos de fliperama ou de bancada de dinamômetro. É o lado placar do briefing, e o mesmo desenho pode virar a fonte da pontuação no futuro.",
+  sim:(fg,tile)=>simSeg(fg,tile==="#1FB8A8"?"#26A396":"#2E2E2E"), dark:{tile:"#202020",fg:"#1FB8A8"}, alt:{tile:"#1FB8A8",fg:"#0B1F1C"},
+  det:["Ícone principal: segmentos acesos em verde-água sobre #202020, os apagados em #2E2E2E.","Tem mais detalhe que a 1: em 16 px as frestas somem e fica um B cheio.","O letreiro pode usar segmentos só no “XX”."]},
+ {n:"3 · Degrau de ganho",
+  p:"Duas lâminas inclinadas: a baixa, listrada e com contorno, é a rodada 1; a alta, cheia e com o topo cortado subindo, é a rodada 2. É o mesmo código do gráfico do app (listrado = antes, cheio = depois), virando um degrau que sobe. Lembra uma seta de ganho sem desenhar seta.",
+  sim:(fg)=>simDeg(fg), dark:{tile:"#202020",fg:"#1FB8A8"}, alt:{tile:"#1FB8A8",fg:"#0B1F1C"},
+  det:["Ícone principal: verde-água sobre #202020.","Liga o logo ao gráfico do app: quem usa reconhece o listrado × cheio.","Em 16 px as listras viram um bloco mais claro; o degrau continua legível.","Risco: de longe, pode lembrar o ícone de sinal do celular ou de wi-fi."]},
+];
+
+function icon(o,tile,fg,size,rx=22){
+  return `<svg viewBox="0 0 256 256" width="${size}" height="${size}" role="img" aria-label="${o.n}"><rect width="256" height="256" rx="${rx}" fill="${tile}"/>${o.sim(fg,tile)}</svg>`;
+}
+
+const host=document.getElementById("opts");
+OPTS.forEach(o=>{
+  const d=o.dark,a=o.alt;
+  const s=document.createElement("section");s.className="opt";
+  s.innerHTML=`<h2>${o.n}${o.tag?` <small>${o.tag}</small>`:""}</h2><p>${o.p}</p>
+  <div class="board">
+    <div class="cell"><span class="cap">Ícone do app</span>
+      <div class="tile-row"><div class="big">${icon(o,d.tile,d.fg,"100%")}</div><div class="big">${icon(o,a.tile,a.fg,"100%")}</div></div></div>
+    <div class="cell"><span class="cap">Tamanhos reais</span>
+      <div class="sizes">${[64,32,16].map(z=>`<div>${icon(o,d.tile,d.fg,z,z<=16?3:22)}${z} px</div>`).join("")}</div>
+      <span class="cap">Na coluna do app</span>
+      <div class="nav">${icon(o,d.tile,d.fg,30)}<span>Bench<em>maxx</em>ing</span></div>
+      <span class="cap">Barra de tarefas</span>
+      <div class="taskbar"><i></i><i></i>${icon(o,d.tile,d.fg,24,4)}<i></i></div>
+      <span class="cap">Letreiro</span>
+      <div class="word">${icon(o,d.tile,d.fg,44)}<span class="wm">BENCH<em>MAXX</em>ING</span></div>
+      <ul>${o.det.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+  </div>`;
+  host.appendChild(s);
+});
+</script>

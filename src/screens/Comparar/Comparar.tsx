@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
+import { useEstadoGuardado } from '../../estadoGuardado';
 import { AmostraRodada } from '../../components/AmostraRodada';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
@@ -72,19 +73,26 @@ function Diferenca({ a, b, menorMelhor }: { a: number | null; b: number | null; 
   );
 }
 
-const NENHUMA = '';
+/** "nenhuma" no 2º seletor: o Radix não aceita value="" em item, então vai um valor sentinela. */
+const NENHUMA = 'nenhuma';
 
 export function Comparar({ inicialA, inicialB }: Props) {
-  const [idA, setIdA] = useState(rodadaPorId(inicialA) ? (inicialA as string) : 'r1');
-  const [idB, setIdB] = useState<string>(() => {
-    if (inicialB === null) return NENHUMA;
-    if (inicialB && rodadaPorId(inicialB) && inicialB !== idA) return inicialB;
-    if (inicialA) return NENHUMA;
-    return 'r2';
-  });
+  const veioDeNavegacao = inicialA !== undefined || inicialB !== undefined;
+  const forcadoA = rodadaPorId(inicialA) ? (inicialA as string) : veioDeNavegacao ? 'r1' : undefined;
+  const [idA, setIdA] = useEstadoGuardado<string>('comparar.a', 'r1', forcadoA);
+  const forcadoB = !veioDeNavegacao
+    ? undefined
+    : inicialB === null
+      ? NENHUMA
+      : inicialB && rodadaPorId(inicialB) && inicialB !== idA
+        ? inicialB
+        : inicialA
+          ? NENHUMA
+          : 'r2';
+  const [idB, setIdB] = useEstadoGuardado<string>('comparar.b', 'r2', forcadoB);
 
   const a = rodadaPorId(idA);
-  const b = idB ? rodadaPorId(idB) : undefined;
+  const b = idB !== NENHUMA ? rodadaPorId(idB) : undefined;
 
   function mudarA(novo: string) {
     setIdA(novo);

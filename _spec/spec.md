@@ -1,4 +1,4 @@
-# Benchmaxxing v1.1: spec
+# Benchmaxxing 0.3.0 (v1.2): spec
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -17,9 +17,7 @@ FPS em jogos. Público: quem monta e mexe no próprio PC (pasta térmica, SSD, B
   `Plataforma` (ver Arquitetura); nesta v1 só existe a implementação do navegador.
 
 ## Stack
-- Vite + React 18 + TypeScript (strict). CSS puro com variáveis (um `tokens.css` + CSS por tela,
-  ou CSS Modules). **Sem** biblioteca de UI, sem Tailwind, sem biblioteca de ícones (nada de
-  Lucide/Feather/Heroicons).
+- Vite + React 19 + TypeScript (strict). CSS com variáveis (`tokens.css`) **+ Tailwind v4 + shadcn/ui** (v1.2): todo controle de formulário e botão vem do shadcn (ver seção "Componentes (v1.2)"). Sem biblioteca de ícones nem de gráfico.
 - Fontes locais via `@fontsource/barlow` (300, 400, 500, 600) e
   `@fontsource/barlow-semi-condensed` (500, 600), pra funcionar offline no Electron depois.
   (v1.1: Bungee e Rubik saem do projeto e do `package.json`.)
@@ -118,9 +116,7 @@ visual: a primeira opção ("B refinada") de `docs/paletas-v2.html` (abrir o arq
 ### Forma
 - Raio 4 px em painel e controle. Painel **sem borda** (`--panel` sobre `--bg` já separa).
   Sem sombra, sem degradê, sem brilho, sem neon, sem emoji, sem ícone de biblioteca.
-- Logo: o mesmo desenho de `docs/logo/benchmaxxing-icon.svg`, com o quadrado em `--brand` e o arco,
-  marcas, ponteiro e eixo em `#202020` (cópia em `src/assets/`, favicon igual). O arquivo em
-  `docs/logo/` não muda. "maxx" do nome em `--brand-hi`.
+- Logo: ver a seção "Logo (v1.2)" (Degrau de ganho). "maxx" do nome em `--brand-hi`.
 
 ## O que muda em cada tela (v1.1)
 Layout, textos e comportamento continuam os da v1, abaixo. Só isto muda. **Onde as seções da v1
@@ -235,7 +231,7 @@ Três passos em sequência na mesma tela (passo atual destacado; os outros resum
    "Calcular nota" leva pra aba Nota.
 
 Campos: número só aceita dígitos e vírgula (bloquear letra ao digitar e ao colar), limite de 7
-dígitos; texto com `maxLength` 60; preset e resolução como `<select>`.
+dígitos; texto com `maxLength` 60; preset e resolução no `Select` do shadcn.
 
 ### 4. Comparar
 - Topo: escolher **1 ou 2 rodadas** (dois seletores; o segundo tem "nenhuma"). Com 1 rodada a tela
@@ -299,3 +295,94 @@ dígitos; texto com `maxLength` 60; preset e resolução como `<select>`.
 Não sobe servidor, não abre navegador, não tira print (a revisão é de outro). Só `npm install`,
 `npm run typecheck`, `npm run lint` e `npm run build`, e conferência de caminhos. Entrega com os
 três passando e um resumo do que fez.
+
+## Componentes (v1.2: shadcn/ui, pedido do usuário em 2026-11-19)
+Regra do vault ([[Capacidades]]): componentes de biblioteca (shadcn) em vez de HTML puro. O select
+nativo foi reprovado pelo usuário. **Layout, textos, tokens de cor e fontes da v1.1 continuam
+iguais**; só os controles trocam de implementação.
+- **Instalação** (doc oficial do shadcn para Vite, conferida no Context7): React e React DOM 19 (+
+  `@types` 19; os componentes atuais do shadcn não usam `forwardRef`), `tailwindcss` +
+  `@tailwindcss/vite` no `vite.config.ts`, alias `@` → `./src` no `vite.config.ts` e nos
+  `tsconfig`, `npx shadcn@latest init` (base Radix, CSS variables) e `npx shadcn@latest add` dos
+  componentes usados. O `cn` fica em `src/lib/utils.ts`; os componentes em `src/components/ui/`.
+- **Tema do shadcn = tokens do app.** As variáveis do shadcn (`--background`, `--foreground`,
+  `--card`, `--popover`, `--primary`, `--primary-foreground`, `--secondary`, `--muted`,
+  `--muted-foreground`, `--accent`, `--accent-foreground`, `--destructive`, `--border`, `--input`,
+  `--ring`, `--radius`) apontam para os tokens v1.1: fundo `--bg`, card e popover `--panel`,
+  primary `--brand` com texto `--brand-fg`, accent (item em hover ou selecionado na lista) `--sel`,
+  border `--line`, input `--line-controle`, ring `--brand`, destructive `--erro`, radius 4 px.
+  Nada de cor nova; o tema escuro é o único (classe `dark` fixa ou valores direto no `:root`).
+  A fonte continua Barlow.
+- **Preflight do Tailwind não pode mudar o visual das telas:** conferir que títulos, margens,
+  listas, tabelas e botões continuam como na v1.1 (o reset do Tailwind zera margens e estilos de
+  `button`/`h1`). Se algo mudar, ajustar no CSS do app, não trocar o layout.
+- **Trocas:**
+  - todo `<select>` → `Select` (Comparar: as 2 rodadas; Nota: rodada; FPS: configuração; Meu PC:
+    certificação; Nova rodada: preset e resolução do Cyberpunk; onde mais houver). O "nenhuma" do
+    2º seletor do Comparar continua existindo.
+  - `<input type="checkbox">` → `Checkbox` (checklist da Nova rodada).
+  - radios (seletor "primeira rodada / rodada seguinte") → `ToggleGroup` (tipo single) ou
+    `RadioGroup`, com o visual do segmento da v1.1.
+  - `<input>` de texto e número → `Input`, mantendo **toda** a validação atual (só dígitos e
+    vírgula, colar filtrado, `maxLength`, limite de 7 dígitos, contadores).
+  - `<button>` → `Button` (variantes: `default` = primário `--brand`; `outline` = secundário;
+    `ghost` onde for botão de texto). As abas da coluna podem continuar como estão (são
+    `role=tab` com navegação por setas) ou virar `Tabs` do shadcn, desde que o visual da v1.1
+    fique igual.
+  - rótulos de campo → `Label`.
+  - O campo das iniciais (input invisível por cima das letras grandes) continua como está: é um
+    visual próprio, não um campo comum.
+- Lista aberta do `Select` (`SelectContent`): fundo `--panel`, borda `--line`, item em hover
+  `--sel`, item marcado com o check em `--brand-hi`; sem sombra grande (no máximo a sombra padrão
+  do shadcn reduzida a `0 4px 12px rgb(0 0 0 / .4)`, porque a lista flutua sobre o conteúdo).
+- Acessibilidade: o Radix já dá teclado e leitor de tela; manter rótulos ligados (`htmlFor`/`id`).
+
+## Logo (v1.2: "Degrau de ganho", escolhido pelo usuário em 2026-11-19)
+Duas lâminas inclinadas a 14°: a baixa listrada com contorno (rodada 1) e a alta cheia com o topo
+cortado subindo (rodada 2), o mesmo código do gráfico. Arquivos prontos (não redesenhar):
+- `src/assets/benchmaxxing-icon-escuro.svg`: quadrado `#202020`, lâminas `#1FB8A8`. **É o que
+  aparece no app** (coluna das abas), porque o app é escuro.
+- `src/assets/benchmaxxing-icon-claro.svg`: quadrado `#1FB8A8`, lâminas `#0B1F1C`, para fundo claro
+  (instalador, site, tema claro no futuro).
+- `public/favicon.svg`: troca sozinho entre as duas por `prefers-color-scheme`.
+- Apagar `src/assets/benchmaxxing-icon.svg` (o antigo) e trocar o import em `App.tsx`.
+
+## Movimento dos componentes (v1.2, pedido do usuário em 2026-11-19)
+Regra do vault: toda interface sai com movimento planejado. Só `transform` e `opacity` (fundo e
+borda podem ter transição de cor), curto, curva `cubic-bezier(0.2, 0.7, 0.2, 1)` (token `--curva`).
+Com `prefers-reduced-motion: reduce`, tudo instantâneo (regra global de `tokens.css`, que também
+pega a lista do Select, que abre num portal fora da casca). As animações que já existiam
+(odômetro, linha subindo, barras, cursor) continuam iguais.
+- **Select:** a lista abre com fade, escala 0,96 → 1 e `translateY` de 4 px a partir do lado do
+  gatilho (`transform-origin` = `--radix-select-content-transform-origin`), 140 ms; fecha com fade
+  em 100 ms (`data-state=open/closed`, keyframes próprios em `index.css`). O chevron gira 180° com a
+  lista aberta (160 ms). O fundo do item tem transição de 120 ms. O check do item marcado entra
+  com fade e escala 0,6 → 1.
+- **Checkbox:** o fundo `--brand` entra com transição de cor de 120 ms; o check se desenha
+  (`stroke-dasharray`/`stroke-dashoffset` no path do SVG inline, `pathLength` 1) em 180 ms; ao
+  desmarcar, o check some com fade em 100 ms; no `:active`, a caixa vai a `scale(0.92)`.
+- **RadioGroup** (primeira rodada / rodada seguinte, com o visual do segmento da v1.1): o fundo do
+  segmento selecionado entra e sai com transição de 150 ms; a bolinha cresce de `scale(0)` a 1 com
+  fade e some com fade (150 ms); o texto troca de peso (400 → 500) sem mudar de largura (a largura
+  do 500 fica reservada por um `::after` invisível).
+- **Button:** fundo e borda com transição de 120 ms; no `:active`, `scale(0.97)` em 80 ms; o
+  primário fica `--brand-hi` no hover.
+- **Input:** borda e anel de foco com transição de 120 ms; a mensagem de erro (`.campo-erro`) entra
+  com fade e `translateY` de -2 px.
+- **Abas da coluna:** o fio de 3 px da aba ativa entra com fade e `scaleY` 0,4 → 1 em 140 ms; fundo e
+  cor da aba com transição de 120 ms. A troca de tela continua seca.
+- **Placar:** a área da build aberta entra com fade e `translateY` de -4 px em 160 ms (sem animar a
+  altura).
+
+## Cuidados (0.3.0)
+- **Ícones do shadcn:** o `components.json` diz `iconLibrary: "lucide"` porque o CLI não tem opção
+  sem biblioteca. Depois de todo `npx shadcn@latest add`, trocar os ícones pelos de
+  `src/components/ui/icones.tsx` e conferir que `lucide-react` não entrou no `package.json` nem no lock.
+- **Foco no teclado:** item do Select com anel `--brand` no `:focus-visible` (o fundo `--sel` sozinho
+  dá 1,3:1).
+- **Estado entre abas:** as escolhas de rodada (Comparar, Nota) e de configuração (FPS) ficam em
+  `useEstadoGuardado`; o valor que vem de uma navegação ("Comparar com…", "Ver nota") vence o guardado.
+- **Tailwind lê só `src/`** (`@import 'tailwindcss' source('.')` em `src/index.css`).
+- **Temas futuros:** o atributo `data-tema` vai no `<html>`, porque a lista do Select abre num portal
+  fora de `.app`.
+- **Versão:** `package.json` → `__VERSAO__` (define do Vite) → pé da coluna das abas.

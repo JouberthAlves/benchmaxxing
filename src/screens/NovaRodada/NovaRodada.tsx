@@ -1,5 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId, type ReactNode } from 'react';
 import { useEstadoGuardado } from '../../estadoGuardado';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Aviso } from '../../components/Aviso';
 import { CampoTexto } from '../../components/Campo';
 import { Painel } from '../../components/Painel';
@@ -35,6 +39,7 @@ function estadosIniciais(): Record<IdBench, EstadoItem> {
 export function NovaRodada() {
   const plataforma = usePlataforma();
   const irPara = useIrPara();
+  const idCenario = useId();
   const [cenario, setCenario] = useEstadoGuardado<Cenario>('nova.cenario', 'seguinte');
   const [passo, setPasso] = useEstadoGuardado<Passo>('nova.passo', 1);
   const [conferidos, setConferidos] = useEstadoGuardado<Record<string, boolean>>('nova.conferidos', {});
@@ -109,9 +114,9 @@ export function NovaRodada() {
         className={atual ? 'passo passo--atual' : 'passo'}
         acoes={
           atual ? null : (
-            <button type="button" className="botao botao--pequeno" onClick={() => setPasso(p)}>
+            <Button type="button" variant="outline" size="sm" onClick={() => setPasso(p)}>
               Abrir passo
-            </button>
+            </Button>
           )
         }
       >
@@ -127,31 +132,33 @@ export function NovaRodada() {
           <h1 className="tela-titulo">Nova rodada</h1>
           <p className="tela-sub">Três passos: conferir, rodar a bateria e concluir.</p>
         </div>
-        <fieldset className="seletor">
-          <legend>Exemplo</legend>
-          <div className="segmentos">
-            <label className="segmento">
-              <input
-                type="radio"
-                name="cenario"
-                value="primeira"
-                checked={cenario === 'primeira'}
-                onChange={() => setCenario('primeira')}
-              />
-              primeira rodada
-            </label>
-            <label className="segmento">
-              <input
-                type="radio"
-                name="cenario"
-                value="seguinte"
-                checked={cenario === 'seguinte'}
-                onChange={() => setCenario('seguinte')}
-              />
-              rodada seguinte
-            </label>
-          </div>
-        </fieldset>
+        <div className="seletor">
+          <span className="seletor-rotulo" id={idCenario}>
+            Exemplo
+          </span>
+          <RadioGroup
+            className="segmentos"
+            orientation="horizontal"
+            aria-labelledby={idCenario}
+            value={cenario}
+            onValueChange={(v) => {
+              if (v === 'primeira' || v === 'seguinte') setCenario(v);
+            }}
+          >
+            <Label className="segmento" htmlFor={`${idCenario}-primeira`}>
+              <RadioGroupItem id={`${idCenario}-primeira`} value="primeira" />
+              <span className="segmento-texto" data-texto="primeira rodada">
+                primeira rodada
+              </span>
+            </Label>
+            <Label className="segmento" htmlFor={`${idCenario}-seguinte`}>
+              <RadioGroupItem id={`${idCenario}-seguinte`} value="seguinte" />
+              <span className="segmento-texto" data-texto="rodada seguinte">
+                rodada seguinte
+              </span>
+            </Label>
+          </RadioGroup>
+        </div>
       </div>
 
       <ol className="passos">
@@ -175,14 +182,16 @@ export function NovaRodada() {
                   <ul className="checklist">
                     {checklist.map((c) => (
                       <li key={c.id}>
-                        <label className="checklist-item">
-                          <input
-                            type="checkbox"
+                        <div className="checklist-item">
+                          <Checkbox
+                            id={`${idCenario}-${c.id}`}
                             checked={Boolean(conferidos[c.id])}
-                            onChange={(e) => setConferidos((v) => ({ ...v, [c.id]: e.target.checked }))}
+                            onCheckedChange={(marcado) => setConferidos((v) => ({ ...v, [c.id]: marcado === true }))}
                           />
-                          <span>{c.texto}</span>
-                        </label>
+                          <Label htmlFor={`${idCenario}-${c.id}`} className="checklist-texto">
+                            {c.texto}
+                          </Label>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -190,9 +199,9 @@ export function NovaRodada() {
                 </>
               )}
               <div className="botoes">
-                <button type="button" className="botao botao--primario" onClick={() => setPasso(2)}>
+                <Button type="button" onClick={() => setPasso(2)}>
                   Continuar para a bateria
-                </button>
+                </Button>
               </div>
             </div>,
             cenario === 'seguinte',
@@ -221,12 +230,12 @@ export function NovaRodada() {
                 ))}
               </ul>
               <div className="botoes">
-                <button type="button" className="botao" onClick={() => setPasso(1)}>
+                <Button type="button" variant="outline" onClick={() => setPasso(1)}>
                   Voltar
-                </button>
-                <button type="button" className="botao botao--primario" onClick={() => setPasso(3)}>
+                </Button>
+                <Button type="button" onClick={() => setPasso(3)}>
                   Continuar para concluir
-                </button>
+                </Button>
               </div>
             </div>,
           )}
@@ -281,12 +290,12 @@ export function NovaRodada() {
                 </Aviso>
               ) : null}
               <div className="botoes">
-                <button type="button" className="botao" onClick={() => setPasso(2)}>
+                <Button type="button" variant="outline" onClick={() => setPasso(2)}>
                   Voltar
-                </button>
-                <button type="button" className="botao botao--primario" onClick={() => irPara('nota')}>
+                </Button>
+                <Button type="button" onClick={() => irPara('nota')}>
                   Calcular nota
-                </button>
+                </Button>
               </div>
             </div>,
           )}

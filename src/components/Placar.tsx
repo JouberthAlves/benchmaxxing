@@ -1,4 +1,5 @@
 import { Fragment, useState, type AnimationEvent, type CSSProperties } from 'react';
+import { Button } from '@/components/ui/button';
 import { fmt, fmtPosicao } from '../domain/formato';
 import { NOTA_MAXIMA } from '../domain/nota';
 import type { Build, TipoPeca } from '../domain/tipos';
@@ -94,14 +95,16 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
                     />
                   )}
                   {l.build ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="texto"
                       className="placar-botao"
                       aria-expanded={estaAberta}
                       aria-controls={estaAberta ? idDetalhe : undefined}
                     >
                       {l.nome}
-                    </button>
+                    </Button>
                   ) : (
                     <span className="placar-nome-texto">{seu ? `${iniciais} · seu PC` : l.nome}</span>
                   )}

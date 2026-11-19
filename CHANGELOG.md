@@ -1,0 +1,64 @@
+# Changelog
+
+Todas as mudanças que importam no Benchmaxxing ficam aqui, da mais nova para a mais velha.
+
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/):
+
+- **MAJOR** (`1.0.0`, `2.0.0`): mudança que quebra o que já existia, por exemplo um formato de rodada salva que a versão anterior não lê.
+- **MINOR** (`0.3.0`, `0.4.0`): coisa nova que não quebra nada (tela, importador, recurso).
+- **PATCH** (`0.3.1`): só correção.
+
+Enquanto o app for beta, a versão fica em `0.x`. A `1.0.0` sai quando ele medir de verdade: app de desktop no Electron, importadores dos programas da bateria e a base de peças com as notas reais.
+
+Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e aparece no app.
+
+## [Não lançado]
+
+## [0.3.0] - 2026-11-19
+
+### Adicionado
+- Componentes do [shadcn/ui](https://ui.shadcn.com) (Radix) no lugar dos controles em HTML puro: Select, Checkbox, RadioGroup, Input, Button e Label, no tema do app.
+- Animação nos componentes:
+  - a lista do select abre com fade e escala, e a seta gira;
+  - o checkbox desenha o check;
+  - o radio faz fade da bolinha;
+  - o botão encolhe ao clicar;
+  - o foco e as mensagens de erro entram suaves;
+  - o fio da aba ativa entra animado;
+  - a build aberta no placar entra com fade.
+
+  Tudo fica parado com o movimento reduzido.
+- Logo novo "Degrau de ganho": a rodada 1 listrada e a rodada 2 cheia, mais alta. Tem uma versão escura (a do app) e uma clara, e o favicon troca entre as duas conforme o tema do sistema.
+- O número da versão aparece no app.
+- README novo, com prints, checklist dos próximos passos e como a nota funciona.
+- Este changelog.
+
+### Mudado
+- React 18 → 19, mais o Tailwind CSS v4 (os componentes atuais do shadcn pedem os dois).
+
+## [0.2.0] - 2026-11-19
+
+### Mudado
+- Cores e fontes refeitas a partir das ferramentas que quem mexe no PC usa (OCCT, AMD Adrenalin, NVIDIA app):
+  - cinza neutro em 3 degraus e verde-água só no item ativo e na sua linha;
+  - cor fixa por peça;
+  - rodada 1 listrada × rodada 2 cheia, com a variação em % em cima de cada par;
+  - Barlow no lugar de Bungee e Rubik.
+- Pontuação sem zero à esquerda e com a unidade pequena ("7.482 pts"), mais a linha "+6,1% acima da rodada 1".
+- Placar com nomes em caixa normal, uma faixa do tamanho da nota atrás de cada build e a sua linha destacada.
+- Todas as cores ficam em `src/styles/tokens.css`, preparando os temas.
+
+### Adicionado
+- A pesquisa das interfaces de ferramentas de hardware (`docs/pesquisa-interfaces-sintese.md`) e a página das paletas (`docs/paletas-v2.html`).
+
+## [0.1.0] - 2026-11-19
+
+### Adicionado
+- Primeira versão da interface, no navegador, com dados de exemplo e 7 abas: Ranking, Nota, Nova rodada, Comparar, FPS estimado, Meu PC e Rodadas.
+- Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
+- Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
+
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/JouberthAlves/benchmaxxing/releases/tag/v0.1.0

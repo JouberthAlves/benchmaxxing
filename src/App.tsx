@@ -10,7 +10,7 @@ import { Nota } from './screens/Nota/Nota';
 import { NovaRodada } from './screens/NovaRodada/NovaRodada';
 import { Ranking } from './screens/Ranking/Ranking';
 import { Rodadas } from './screens/Rodadas/Rodadas';
-import iconeLogo from './assets/benchmaxxing-icon.svg';
+import iconeLogo from './assets/benchmaxxing-icon-escuro.svg';
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'ranking', rotulo: 'Ranking' },
@@ -146,6 +146,7 @@ export function App() {
                 );
               })}
             </div>
+            <p className="versao">v{__VERSAO__} · beta</p>
           </nav>
           <main className="area-tela">
             <div

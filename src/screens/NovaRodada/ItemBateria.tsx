@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react';
 import { lerNumero } from '../../domain/formato';
+import { Button } from '@/components/ui/button';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import type { ItemBateria } from './bateria';
 
@@ -56,15 +57,15 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
         ) : (
           <p className="bench-sem-importar">{notaSemImportar}</p>
         )}
-        <button
+        <Button
           type="button"
-          className="botao"
+          variant="outline"
           aria-expanded={aberto}
           aria-controls={aberto ? idForm : undefined}
           onClick={() => setAberto((a) => !a)}
         >
           Digitar resultado
-        </button>
+        </Button>
       </div>
 
       {aberto ? (
@@ -193,12 +194,10 @@ function FormularioBench({
         </p>
       ) : null}
       <div className="botoes">
-        <button type="submit" className="botao botao--primario">
-          Salvar resultado
-        </button>
-        <button type="button" className="botao" onClick={aoCancelar}>
+        <Button type="submit">Salvar resultado</Button>
+        <Button type="button" variant="outline" onClick={aoCancelar}>
           Cancelar
-        </button>
+        </Button>
       </div>
     </form>
   );

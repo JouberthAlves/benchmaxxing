@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEstadoGuardado } from '../../estadoGuardado';
 import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
 import { estiloCorPeca } from '../../components/corPeca';
@@ -15,7 +15,11 @@ interface Props {
 }
 
 export function Nota({ rodadaInicial }: Props) {
-  const [rodadaId, setRodadaId] = useState(rodadaPorId(rodadaInicial) ? (rodadaInicial as string) : ID_RODADA_ATUAL);
+  const [rodadaId, setRodadaId] = useEstadoGuardado<string>(
+    'nota.rodada',
+    ID_RODADA_ATUAL,
+    rodadaPorId(rodadaInicial) ? (rodadaInicial as string) : undefined,
+  );
   const rodada = rodadaPorId(rodadaId);
   const notas = notasPorRodada[rodadaId] ?? [];
   const geral = calcularNotaGeral(notas);

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Benchmaxxing">
+  <defs>
+    <pattern id="rodada1-claro" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="14" fill="#0B1F1C"/>
+    </pattern>
+  </defs>
+  <rect width="256" height="256" rx="22" fill="#1FB8A8"/>
+  <g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)">
+    <path d="M58 132 H112 V210 H58 Z" fill="url(#rodada1-claro)"/>
+    <path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#0B1F1C" stroke-width="10"/>
+    <path d="M128 92 L196 40 V210 H128 Z" fill="#0B1F1C"/>
+  </g>
+</svg>

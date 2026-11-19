@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEstadoGuardado } from '../../estadoGuardado';
 import { CampoSelect } from '../../components/Campo';
 import { Painel } from '../../components/Painel';
 import { notaAtualSeuPc } from '../../data/derivados';
@@ -8,7 +8,7 @@ import { estimarFaixas, RESOLUCOES } from '../../domain/fps';
 import './FpsEstimado.css';
 
 export function FpsEstimado() {
-  const [configId, setConfigId] = useState(ID_SEU_PC);
+  const [configId, setConfigId] = useEstadoGuardado<string>('fps.config', ID_SEU_PC);
   const faixas = estimarFaixas(jogosFps, fatorFps[configId] ?? 1);
   const build = buildsExemplo.find((b) => b.id === configId);
   const nomeConfig = build ? build.nome : 'Seu PC';

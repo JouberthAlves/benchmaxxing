@@ -74,15 +74,18 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  cursor: pointer;
   min-width: 0;
 }
 
-.checklist-item input {
+.checklist-item [data-slot='checkbox'] {
   margin-top: 3px;
 }
 
-.checklist-item span {
+/* O Label do shadcn é 500; o texto do checklist continua 400, como na v1.1. */
+.checklist-texto {
+  min-width: 0;
+  font-weight: 400;
+  cursor: pointer;
   overflow-wrap: anywhere;
 }
 
@@ -165,7 +168,7 @@
   min-width: 0;
 }
 
-.bench-acoes > .botao {
+.bench-acoes > [data-slot='button'] {
   flex: none;
 }
 
