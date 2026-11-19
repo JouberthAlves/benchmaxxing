@@ -1,20 +1,9 @@
 import { useId, useState, type KeyboardEvent } from 'react';
+import { limparIniciais, TOTAL_INICIAIS as TOTAL } from '../../domain/iniciais';
 
 interface Props {
   valor: string;
   aoConfirmar: (iniciais: string) => void;
-}
-
-const TOTAL = 3;
-
-/** Só A–Z, maiúsculas, no máximo 3 (acentos viram a letra sem acento). */
-function limpar(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toUpperCase()
-    .replace(/[^A-Z]/g, '')
-    .slice(0, TOTAL);
 }
 
 /** Campo de verdade com visual de fliperama: 3 letras grandes e cursor "_" piscando. */
@@ -56,7 +45,7 @@ export function Iniciais({ valor, aoConfirmar }: Props) {
           spellCheck={false}
           aria-describedby={`${id}-dica ${id}-msg`}
           onChange={(e) => {
-            setTexto(limpar(e.target.value));
+            setTexto(limparIniciais(e.target.value));
             setMensagem('');
           }}
           onKeyDown={aoTeclar}

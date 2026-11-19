@@ -54,3 +54,11 @@ export function serieBarras(r: Rodada, estilo: EstiloRodada): SerieBarras {
     valores: CATEGORIAS_BARRAS.map((c) => notas.find((n) => n.tipo === c.tipo)?.nota ?? 0),
   };
 }
+
+/**
+ * A base da comparação: a rodada completa mais recente (por data). Nos exemplos, a Rodada 2 (a
+ * Rodada 3 está incompleta). Usada no passo 1 da Nova rodada e na Conferência do FPS estimado.
+ */
+export function rodadaBase(rodadas: readonly Rodada[] = rodadasExemplo): Rodada | undefined {
+  return [...rodadas].filter((r) => r.completa).sort((a, b) => b.data.localeCompare(a.data))[0];
+}

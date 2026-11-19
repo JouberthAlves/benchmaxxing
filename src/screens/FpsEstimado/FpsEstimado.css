@@ -27,3 +27,25 @@
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+/* Conferência (v0.4.0): uma linha por jogo acompanhado medido na rodada atual. */
+.fps-conferencia-sub {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.fps-conferencia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fps-conferencia li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.fps-conferencia li:first-child {
+  border-top: 0;
+}

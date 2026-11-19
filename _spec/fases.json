@@ -54,5 +54,21 @@
   {
     "etapa": "entrega",
     "inicio": "2026-11-19T18:21:01.503Z"
+  },
+  {
+    "etapa": "especificacao",
+    "inicio": "2026-11-19T18:43:01.985Z"
+  },
+  {
+    "etapa": "codigo",
+    "inicio": "2026-11-19T18:44:34.723Z"
+  },
+  {
+    "etapa": "revisao",
+    "inicio": "2026-11-19T19:29:38.976Z"
+  },
+  {
+    "etapa": "entrega",
+    "inicio": "2026-11-19T20:08:10.406Z"
   }
 ]

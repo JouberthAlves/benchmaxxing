@@ -100,7 +100,7 @@ function ListaPecas({
               size="sm"
               disabled={ehAtual}
               onClick={() => aoEscolher(p)}
-              aria-label={ehAtual ? `${p.nome}: peça atual` : `Usar ${p.nome}`}
+              aria-label={ehAtual ? `Atual: ${p.nome}` : `Usar esta: ${p.nome}`}
             >
               {ehAtual ? 'Atual' : 'Usar esta'}
             </Button>

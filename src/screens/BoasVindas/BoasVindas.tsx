@@ -1,0 +1,582 @@
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type Dispatch,
+  type FormEvent,
+  type RefObject,
+  type SetStateAction,
+} from 'react';
+import { REGEXP_ONLY_CHARS } from 'input-otp';
+import { Button } from '@/components/ui/button';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
+import { Label } from '@/components/ui/label';
+import { CampoNumero, CampoSelect } from '../../components/Campo';
+import { Selo } from '../../components/Selo';
+import { EscolhaJogos } from '../../components/jogos/EscolhaJogos';
+import { CERTIFICACOES, specsExemplo, type PecaBase } from '../../data/exemplo';
+import { limparIniciais } from '../../domain/iniciais';
+import {
+  chaveDisco,
+  comPecaDaBase,
+  detalhePeca,
+  detalheRam,
+  ERRO_WATTS,
+  lerWatts,
+  nomeFonte,
+  nomeRam,
+} from '../../domain/pecas';
+import type { Armazenamento, JogoAcompanhado, Peca, Perfil, Specs, SpecsPerfil, TipoPeca } from '../../domain/tipos';
+import { usePlataforma } from '../../platform/plataforma';
+import { BuscaPeca } from '../MeuPc/BuscaPeca';
+import { LogoNome } from './LogoNome';
+import '../MeuPc/MeuPc.css';
+import './BoasVindas.css';
+
+type Passo = 1 | 2 | 3;
+
+const TITULOS: Record<Passo, string> = {
+  1: 'Suas iniciais',
+  2: 'Seu PC',
+  3: 'Jogos (opcional)',
+};
+
+/** Peças durante a boas-vindas: tudo pode estar vazio até "Continuar". */
+interface Rascunho {
+  iniciais: string;
+  cpu: Peca | null;
+  gpu: Peca | null;
+  placa: Peca | null;
+  ram: SpecsPerfil['ram'] | null;
+  /** Um ou mais discos; null = linha ainda sem disco escolhido. */
+  armazenamento: (Armazenamento | null)[];
+  watts: string;
+  certificacao: string;
+  jogos: JogoAcompanhado[];
+  specsDeExemplo: boolean;
+}
+
+function rascunhoDe(perfil: Perfil, preenchida: boolean): Rascunho {
+  if (!preenchida) {
+    return {
+      iniciais: '',
+      cpu: null,
+      gpu: null,
+      placa: null,
+      ram: null,
+      armazenamento: [null],
+      watts: '',
+      certificacao: '80 Plus',
+      // Primeiro acesso: os chips começam todos desligados (o perfil de exemplo não conta).
+      jogos: [],
+      specsDeExemplo: false,
+    };
+  }
+  const s = perfil.specs;
+  return {
+    iniciais: perfil.iniciais,
+    cpu: s.cpu,
+    gpu: s.gpu,
+    placa: s.placa,
+    ram: s.ram,
+    armazenamento: s.armazenamento.length ? s.armazenamento : [null],
+    watts: s.fonte ? String(s.fonte.watts) : '',
+    certificacao: s.fonte?.certificacao ?? '80 Plus',
+    jogos: perfil.jogos,
+    specsDeExemplo: Boolean(perfil.specsDeExemplo),
+  };
+}
+
+function comSpecs(r: Rascunho, s: Specs, deExemplo: boolean): Rascunho {
+  return {
+    ...r,
+    cpu: s.cpu,
+    gpu: s.gpu,
+    placa: s.placa,
+    ram: s.ram,
+    armazenamento: s.armazenamento.length ? s.armazenamento : [null],
+    watts: String(s.fonte.watts),
+    certificacao: s.fonte.certificacao,
+    specsDeExemplo: deExemplo,
+  };
+}
+
+interface Props {
+  perfil: Perfil;
+  /** Reaberta pelo Meu PC ou por ?boas-vindas com perfil já salvo: vem preenchida. */
+  preenchida: boolean;
+  aoConcluir: (perfil: Perfil) => void;
+  /** Só quando reaberta: volta ao app sem gravar. */
+  aoSair?: () => void;
+}
+
+/** Boas-vindas em 3 passos, tela cheia, sem a coluna de abas. Não é diálogo: Esc não fecha. */
+export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
+  const plataforma = usePlataforma();
+  const id = useId();
+  const [passo, setPasso] = useState<Passo>(1);
+  const [r, setR] = useState<Rascunho>(() => rascunhoDe(perfil, preenchida));
+  const [lidasDoPc, setLidasDoPc] = useState<boolean | null>(null);
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  const primeiraVez = useRef(true);
+
+  // Desktop: as peças vêm lidas sozinhas. Navegador: null, a lista começa vazia.
+  useEffect(() => {
+    let vivo = true;
+    void plataforma.lerSpecsDoPc().then((lidas) => {
+      if (!vivo) return;
+      setLidasDoPc(lidas !== null);
+      if (lidas && !preenchida) setR((atual) => comSpecs(atual, lidas, false));
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [plataforma, preenchida]);
+
+  // Troca de passo: o foco vai para o título do passo novo (não no primeiro, que foca as caixas).
+  useEffect(() => {
+    if (primeiraVez.current) {
+      primeiraVez.current = false;
+      return;
+    }
+    tituloRef.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [passo]);
+
+  function concluir(jogos: JogoAcompanhado[]) {
+    if (!r.cpu || !r.gpu || !r.ram) return;
+    const watts = lerWatts(r.watts);
+    if (watts === 'invalido') return;
+    aoConcluir({
+      iniciais: r.iniciais,
+      specs: {
+        cpu: r.cpu,
+        gpu: r.gpu,
+        placa: r.placa,
+        ram: r.ram,
+        armazenamento: r.armazenamento.filter((d): d is Armazenamento => d !== null),
+        fonte: watts === null ? null : { watts, certificacao: r.certificacao },
+      },
+      jogos,
+      boasVindasConcluida: true,
+      specsDeExemplo: r.specsDeExemplo,
+    });
+  }
+
+  return (
+    <main className="bv">
+      <div className="bv-coluna">
+        <div className="bv-progresso" aria-hidden="true">
+          {([1, 2, 3] as const).map((p) => (
+            <span key={p} className="bv-seg">
+              <span className="bv-seg-cheio" data-cheio={p <= passo} />
+            </span>
+          ))}
+        </div>
+        <p className="bv-passo-rotulo rotulo-caps">
+          Passo {passo} de 3 · {TITULOS[passo]}
+        </p>
+
+        <div key={passo} className="bv-passo">
+          {passo === 1 ? (
+            <Passo1
+              id={id}
+              iniciais={r.iniciais}
+              aoMudar={(iniciais) => setR((v) => ({ ...v, iniciais }))}
+              aoContinuar={() => setPasso(2)}
+              aoSair={aoSair}
+            />
+          ) : passo === 2 ? (
+            <Passo2
+              tituloRef={tituloRef}
+              r={r}
+              setR={setR}
+              podeUsarExemplo={lidasDoPc === false}
+              aoVoltar={() => setPasso(1)}
+              aoContinuar={() => setPasso(3)}
+            />
+          ) : (
+            <Passo3
+              tituloRef={tituloRef}
+              jogos={r.jogos}
+              aoMudar={(jogos) => setR((v) => ({ ...v, jogos }))}
+              aoVoltar={() => setPasso(2)}
+              aoPular={() => concluir(preenchida ? perfil.jogos : [])}
+              aoConcluir={() => concluir(r.jogos)}
+            />
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Passo 1 · Suas iniciais                                             */
+/* ------------------------------------------------------------------ */
+
+function Passo1({
+  id,
+  iniciais,
+  aoMudar,
+  aoContinuar,
+  aoSair,
+}: {
+  id: string;
+  iniciais: string;
+  aoMudar: (v: string) => void;
+  aoContinuar: () => void;
+  aoSair?: () => void;
+}) {
+  const idOtp = `${id}-iniciais`;
+  const completo = iniciais.length === 3;
+
+  function enviar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (completo) aoContinuar();
+  }
+
+  return (
+    <form className="bv-p1" onSubmit={enviar} noValidate>
+      <LogoNome />
+      <h1 className="bv-titulo">Bem-vindo ao Benchmaxxing</h1>
+      <Label className="bv-sub" htmlFor={idOtp}>
+        Digite as suas iniciais. É assim que o seu PC aparece no placar.
+      </Label>
+      <InputOTP
+        id={idOtp}
+        maxLength={3}
+        pattern={REGEXP_ONLY_CHARS}
+        value={iniciais}
+        onChange={(v) => aoMudar(limparIniciais(v))}
+        pasteTransformer={limparIniciais}
+        inputMode="text"
+        autoCapitalize="characters"
+        autoComplete="off"
+        autoFocus
+        aria-describedby={`${idOtp}-dica`}
+        containerClassName="bv-otp"
+      >
+        {/* As caixas são só visuais: quem tem o rótulo e o valor é o input real do input-otp. */}
+        <InputOTPGroup className="bv-otp-grupo" aria-hidden="true">
+          <InputOTPSlot index={0} className="bv-otp-caixa" />
+          <InputOTPSlot index={1} className="bv-otp-caixa" />
+          <InputOTPSlot index={2} className="bv-otp-caixa" />
+        </InputOTPGroup>
+      </InputOTP>
+      <p className="bv-dica" id={`${idOtp}-dica`} aria-live="polite">
+        {completo ? `Iniciais: ${iniciais}.` : '3 letras, de A a Z.'}
+      </p>
+      <div className={aoSair ? 'bv-botoes' : 'bv-botoes bv-botoes--centro'}>
+        {aoSair ? (
+          <Button type="button" variant="ghost" onClick={aoSair}>
+            Voltar ao app
+          </Button>
+        ) : null}
+        <Button type="submit" disabled={!completo}>
+          Continuar
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Passo 2 · Seu PC                                                    */
+/* ------------------------------------------------------------------ */
+
+interface Linha {
+  chave: string;
+  tipo: TipoPeca;
+  rotulo: string;
+  nome: string | null;
+  detalhe: string;
+  /** Placa-mãe pode ficar pra depois. */
+  opcional?: boolean;
+}
+
+function Passo2({
+  tituloRef,
+  r,
+  setR,
+  podeUsarExemplo,
+  aoVoltar,
+  aoContinuar,
+}: {
+  tituloRef: RefObject<HTMLHeadingElement | null>;
+  r: Rascunho;
+  setR: Dispatch<SetStateAction<Rascunho>>;
+  podeUsarExemplo: boolean;
+  aoVoltar: () => void;
+  aoContinuar: () => void;
+}) {
+  const [aberta, setAberta] = useState<string | null>(null);
+
+  const linhas: Linha[] = [
+    { chave: 'cpu', tipo: 'cpu', rotulo: 'CPU', nome: r.cpu?.nome ?? null, detalhe: r.cpu ? detalhePeca(r.cpu) : '' },
+    { chave: 'gpu', tipo: 'gpu', rotulo: 'GPU', nome: r.gpu?.nome ?? null, detalhe: r.gpu ? detalhePeca(r.gpu) : '' },
+    {
+      chave: 'placa',
+      tipo: 'placa',
+      rotulo: 'Placa-mãe',
+      nome: r.placa?.nome ?? null,
+      detalhe: r.placa ? detalhePeca(r.placa) : '',
+      opcional: true,
+    },
+    {
+      chave: 'ram',
+      tipo: 'ram',
+      rotulo: 'RAM',
+      nome: r.ram ? nomeRam(r.ram) : null,
+      detalhe: r.ram ? detalheRam(r.ram) : '',
+    },
+    ...r.armazenamento.map((d, i) => ({
+      chave: chaveDisco(i),
+      tipo: 'armazenamento' as const,
+      rotulo: r.armazenamento.length > 1 ? `Armazenamento ${i + 1}` : 'Armazenamento',
+      nome: d?.nome ?? null,
+      detalhe: d?.tipo ?? '',
+    })),
+  ];
+
+  const faltando = [
+    !r.cpu ? 'CPU' : null,
+    !r.gpu ? 'GPU' : null,
+    !r.ram ? 'RAM' : null,
+    r.armazenamento.every((d) => d === null) ? 'um disco' : null,
+  ].filter((x): x is string => x !== null);
+  const watts = lerWatts(r.watts);
+  const wattsInvalidos = watts === 'invalido';
+
+  /** Qualquer mudança nas peças tira o selo EXEMPLO: o PC já não é o de exemplo. */
+  function mudarPecas(mudar: (v: Rascunho) => Rascunho) {
+    setR((v) => ({ ...mudar(v), specsDeExemplo: false }));
+  }
+
+  function escolher(chave: string, p: PecaBase) {
+    mudarPecas((v) =>
+      chave === 'fonte'
+        ? { ...v, watts: p.watts ? String(p.watts) : v.watts, certificacao: p.certificacao ?? v.certificacao }
+        : comPecaDaBase(v, chave, p),
+    );
+    setAberta(null);
+  }
+
+  const textoFonte = typeof watts === 'number' ? nomeFonte({ watts, certificacao: r.certificacao }) : 'Não sei';
+
+  return (
+    <div className="bv-p2">
+      <h1 className="bv-titulo" ref={tituloRef} tabIndex={-1}>
+        Confira as peças do seu PC
+      </h1>
+      {podeUsarExemplo ? (
+        <div className="bv-exemplo">
+          <p className="mudo">
+            No navegador o app não lê as peças sozinho: escolha cada uma na base ou use o PC de exemplo.
+          </p>
+          <Button type="button" variant="outline" onClick={() => setR((v) => comSpecs(v, specsExemplo, true))}>
+            Usar o PC de exemplo
+          </Button>
+        </div>
+      ) : null}
+
+      <div className="bv-cartao">
+        {r.specsDeExemplo ? (
+          <div className="bv-cartao-selo">
+            <Selo />
+          </div>
+        ) : null}
+        <ul className="meupc-lista">
+          {linhas.map((l) => {
+            const idBusca = `bv-busca-${l.chave}`;
+            const ehDisco = l.chave.startsWith('disco-');
+            return (
+              <li key={l.chave} className="meupc-item">
+                <div className="meupc-linha">
+                  <span className="meupc-rotulo">{l.rotulo}</span>
+                  <span className="meupc-peca">
+                    {l.nome ? (
+                      <>
+                        <span className="meupc-nome">{l.nome}</span>
+                        {l.detalhe ? <span className="meupc-detalhe">{l.detalhe}</span> : null}
+                      </>
+                    ) : (
+                      <span className="meupc-detalhe">
+                        {l.opcional ? 'Não sei: pode ficar pra depois.' : 'Ainda não escolhida.'}
+                      </span>
+                    )}
+                  </span>
+                  <span className="bv-linha-acoes">
+                    {ehDisco && r.armazenamento.length > 1 ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`Tirar ${l.rotulo.toLowerCase()}`}
+                        onClick={() => {
+                          const i = Number(l.chave.replace('disco-', ''));
+                          mudarPecas((v) => ({ ...v, armazenamento: v.armazenamento.filter((_, j) => j !== i) }));
+                          setAberta(null);
+                        }}
+                      >
+                        Tirar
+                      </Button>
+                    ) : null}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      aria-expanded={aberta === l.chave}
+                      aria-controls={aberta === l.chave ? idBusca : undefined}
+                      aria-label={`${l.nome ? 'Trocar' : 'Escolher'}: ${l.rotulo}`}
+                      onClick={() => setAberta(aberta === l.chave ? null : l.chave)}
+                    >
+                      {l.nome ? 'Trocar' : 'Escolher'}
+                    </Button>
+                  </span>
+                </div>
+                {aberta === l.chave ? (
+                  <BuscaPeca
+                    id={idBusca}
+                    tipo={l.tipo}
+                    rotuloTipo={l.rotulo.replace(/ \d+$/, '')}
+                    nomeAtual={l.nome ?? ''}
+                    aoEscolher={(p) => escolher(l.chave, p)}
+                  />
+                ) : null}
+              </li>
+            );
+          })}
+
+          <li className="meupc-item">
+            <div className="bv-adicionar">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  const i = r.armazenamento.length;
+                  mudarPecas((v) => ({ ...v, armazenamento: [...v.armazenamento, null] }));
+                  setAberta(chaveDisco(i));
+                }}
+              >
+                + Adicionar disco
+              </Button>
+            </div>
+          </li>
+
+          <li className="meupc-item">
+            <div className="meupc-linha">
+              <span className="meupc-rotulo">Fonte</span>
+              <span className="meupc-peca">
+                <span className="meupc-nome">{textoFonte}</span>
+                <span className="meupc-detalhe">A fonte não dá pra ler sozinha: confira. Pode ficar pra depois.</span>
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                aria-expanded={aberta === 'fonte'}
+                aria-controls={aberta === 'fonte' ? 'bv-busca-fonte' : undefined}
+                aria-label="Editar: Fonte"
+                onClick={() => setAberta(aberta === 'fonte' ? null : 'fonte')}
+              >
+                Editar
+              </Button>
+            </div>
+            <div className="meupc-fonte-campos">
+              <CampoNumero
+                rotulo="Watts"
+                unidade="W"
+                valor={r.watts}
+                aoMudar={(texto) => mudarPecas((v) => ({ ...v, watts: texto }))}
+                dica="Deixe vazio se não souber."
+                erro={wattsInvalidos ? ERRO_WATTS : undefined}
+                erroAlerta
+              />
+              <CampoSelect
+                rotulo="Certificação"
+                valor={r.certificacao}
+                aoMudar={(certificacao) => mudarPecas((v) => ({ ...v, certificacao }))}
+                opcoes={CERTIFICACOES.map((c) => ({ valor: c, rotulo: c }))}
+              />
+            </div>
+            {aberta === 'fonte' ? (
+              <BuscaPeca
+                id="bv-busca-fonte"
+                tipo="fonte"
+                rotuloTipo="Fonte"
+                nomeAtual={typeof watts === 'number' ? textoFonte : ''}
+                aoEscolher={(p) => escolher('fonte', p)}
+              />
+            ) : null}
+          </li>
+        </ul>
+      </div>
+
+      <p className="bv-dica" aria-live="polite">
+        {faltando.length > 0
+          ? `Para continuar, escolha: ${faltando.join(', ')}. Placa-mãe e fonte podem ficar pra depois.`
+          : wattsInvalidos
+            ? 'Para continuar, corrija os watts da fonte ou deixe o campo vazio.'
+            : 'Tudo certo. Placa-mãe e fonte podem ficar pra depois.'}
+      </p>
+      <div className="bv-botoes">
+        <Button type="button" variant="ghost" onClick={aoVoltar}>
+          Voltar
+        </Button>
+        <Button type="button" disabled={faltando.length > 0 || wattsInvalidos} onClick={aoContinuar}>
+          Continuar
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Passo 3 · Jogos (opcional)                                          */
+/* ------------------------------------------------------------------ */
+
+function Passo3({
+  tituloRef,
+  jogos,
+  aoMudar,
+  aoVoltar,
+  aoPular,
+  aoConcluir,
+}: {
+  tituloRef: RefObject<HTMLHeadingElement | null>;
+  jogos: JogoAcompanhado[];
+  aoMudar: (jogos: JogoAcompanhado[]) => void;
+  aoVoltar: () => void;
+  aoPular: () => void;
+  aoConcluir: () => void;
+}) {
+  return (
+    <div className="bv-p3">
+      <h1 className="bv-titulo" ref={tituloRef} tabIndex={-1}>
+        Quais jogos você quer acompanhar?
+      </h1>
+      <p className="bv-sub">
+        Em cada rodada você anota o FPS médio, o 1% low, o 0,1% low e o mínimo de cada um. Os jogos ficam fora da nota.
+      </p>
+      <div className="bv-cartao">
+        <EscolhaJogos jogos={jogos} aoMudar={aoMudar} />
+      </div>
+      <div className="bv-botoes">
+        <Button type="button" variant="ghost" onClick={aoVoltar}>
+          Voltar
+        </Button>
+        <span className="bv-botoes-fim">
+          <Button type="button" variant="ghost" onClick={aoPular}>
+            Pular
+          </Button>
+          <Button type="button" onClick={aoConcluir}>
+            Concluir
+          </Button>
+        </span>
+      </div>
+    </div>
+  );
+}

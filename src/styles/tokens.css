@@ -38,6 +38,9 @@
   /* Sombra da lista aberta do Select (único elemento que flutua sobre o conteúdo). */
   --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.4);
 
+  /* Véu atrás do Dialog (v0.4.0): escurece o app sem cor nova. */
+  --veu: rgb(0 0 0 / 0.6);
+
   /* Curva de todo movimento de componente (v1.2). */
   --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -655,4 +658,10 @@ p {
   color: var(--muted);
   font-size: 0.85em;
   font-weight: 400;
+}
+
+/* Enquanto o perfil é lido (v0.4.0): um instante, sem animação. */
+.app-carregando {
+  padding: 20px;
+  color: var(--muted);
 }

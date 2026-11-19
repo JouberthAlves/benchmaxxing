@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Rodada, Specs } from '../domain/tipos';
+import type { Perfil, Rodada, Specs } from '../domain/tipos';
 
 /** O que a plataforma devolve ao receber um arquivo de resultado. */
 export interface ArquivoLido {
@@ -21,6 +21,9 @@ export interface Plataforma {
   lerSpecsDoPc(): Promise<Specs | null>;
   salvarRodada(rodada: Rodada): Promise<void>;
   listarRodadas(): Promise<Rodada[]>;
+  /** Perfil do usuário (iniciais, peças, jogos); null antes da primeira boas-vindas. */
+  lerPerfil(): Promise<Perfil | null>;
+  salvarPerfil(perfil: Perfil): Promise<void>;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

@@ -1,0 +1,353 @@
+<meta charset="utf-8">
+<title>Benchmaxxing boas-vindas e jogos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+/* Esqueletos das telas novas, já nas cores do app (tema único escuro, como o app).
+   Layout: cada opção é a janela do app em 1280×800, reduzida para caber; abaixo, o porquê e o fluxo. */
+:root{
+  color-scheme:dark;
+  --bg:#202020; --panel:#282828; --chrome:#303030; --sel:#3A3A3A; --line:#3A3A3A; --ctl:#767676;
+  --fg:#F2F2F2; --muted:#A6A6A6; --brand:#1FB8A8; --brand-hi:#3FD3C2; --brand-fg:#04201C; --eu-bg:#163B37;
+  --ok:#5CC27A; --erro:#F06A5F; --cpu:#F07A2A; --gpu:#EB3B55; --ssd:#E8B511; --ram:#8E5CF7; --temp:#2F9CF2;
+  --ui:"Barlow","Segoe UI",system-ui,sans-serif; --cap:"Barlow Semi Condensed","Barlow",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:#161616;color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:56px}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 8px;font-weight:600;line-height:1.2;text-wrap:balance}
+h2{font-size:22px;margin:0;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-size:13px;font-weight:600;color:var(--brand-fg);background:var(--brand);padding:1px 8px;border-radius:3px}
+.lead{margin:0;color:var(--muted);max-width:82ch}
+.lead+.lead{margin-top:8px}
+section{display:grid;gap:14px;min-width:0}
+section>p{margin:0;color:var(--muted);max-width:86ch}
+.stage{position:relative;width:100%;aspect-ratio:1280/800;overflow:hidden;border:1px solid #2e2e2e;border-radius:6px;background:#000}
+.win{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--s,1));background:var(--bg);font-family:var(--ui);overflow:hidden}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.flow b{color:var(--fg);font-weight:600;background:var(--panel);padding:4px 10px;border-radius:4px}
+ul.d{margin:0;padding-left:18px;display:grid;gap:4px;max-width:86ch}
+.cap{font-family:var(--cap);font-weight:600;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- peças da janela ---- */
+.center{position:absolute;inset:0;display:grid;place-items:center}
+.card{background:var(--panel);border-radius:4px;padding:28px 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:4px;font-weight:600;font-size:16px}
+.btn.p{background:var(--brand);color:var(--brand-fg)}
+.btn.s{border:1px solid var(--ctl);color:var(--fg)}
+.btn.t{color:var(--muted)}
+.steps{display:flex;gap:6px}
+.steps i{display:block;height:4px;width:72px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--brand)}
+.ini{font-weight:300;font-size:96px;letter-spacing:.2em;line-height:1}
+.ini u{text-decoration:none;color:var(--brand)}
+.row{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.row .k{color:var(--muted)}
+.row .v b{font-weight:600}
+.row .v span{display:block;color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--ctl);font-size:14px}
+.chip.on{background:var(--eu-bg);border-color:var(--brand);color:var(--brand-hi)}
+.tag{font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:3px;padding:0 6px}
+.input{height:40px;border:1px solid var(--ctl);border-radius:4px;background:var(--bg);display:flex;align-items:center;padding:0 12px;color:var(--muted);font-size:15px}
+.nav{position:absolute;left:0;top:0;bottom:0;width:168px;background:var(--chrome);border-right:1px solid var(--line);padding:14px 10px}
+.nav .a{padding:9px 14px;color:var(--muted);font-size:15px;border-radius:4px;position:relative}
+.nav .a.on{background:var(--sel);color:var(--fg);font-weight:500}
+.nav .a.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--brand)}
+.nav .a.novo::after{content:"novo";margin-left:6px;font-size:11px;color:var(--brand-hi)}
+.main{position:absolute;left:168px;right:0;top:0;bottom:0;padding:20px 24px;display:grid;gap:14px;align-content:start}
+.pn{background:var(--panel);border-radius:4px;padding:16px}
+.pn h4{margin:0 0 10px;font-size:16px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-family:var(--cap);font-weight:600;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);font-size:15px}
+td.r,th.r{text-align:right}
+.u{color:var(--muted);font-size:.85em}
+.drop{border:1px dashed var(--ctl);border-radius:4px;padding:10px 14px;color:var(--muted);font-size:14px}
+.ghost{position:absolute;right:-40px;bottom:-60px;font-weight:600;font-size:260px;color:#262626;letter-spacing:-.04em;line-height:1}
+.demos{display:grid;gap:16px}
+.demo{background:var(--bg);border:1px solid #2e2e2e;border-radius:6px;padding:16px 20px;display:grid;gap:10px;min-width:0}
+.demo p{margin:0;color:var(--muted);font-size:14px;max-width:80ch}
+.demo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.demo-head small{font-size:12px;font-weight:600;color:var(--brand-fg);background:var(--brand);padding:1px 8px;border-radius:3px}
+.rep{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--fg);background:transparent;border:1px solid var(--ctl);border-radius:4px;padding:4px 12px;cursor:pointer}
+.rep:hover{background:var(--sel)}
+.rep:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.demo-stage{display:flex;align-items:center;justify-content:center;gap:22px;padding:28px 8px;flex-wrap:wrap;min-height:150px}
+.lg{width:clamp(64px,10vw,104px);height:auto;flex:none}
+.lam2{transform-box:fill-box;transform-origin:50% 100%}
+.nome{font-weight:600;font-size:clamp(34px,6vw,68px);letter-spacing:-.01em;line-height:1.1;display:inline-flex;white-space:nowrap}
+.nome .c{display:inline-block;position:relative;overflow:hidden;vertical-align:top}
+.nome .c.m{color:var(--brand-hi)}
+.nome .strip{display:inline-flex}
+.nome .strip span{display:inline-block;flex:none;text-align:center;overflow:hidden}
+.nome .rise{display:inline-block}
+@media (prefers-reduced-motion:reduce){.nome *{animation:none!important;transition:none!important}}
+.mark{position:absolute;font-size:12px;color:#161616;background:var(--brand-hi);padding:2px 8px;border-radius:3px;font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Benchmaxxing: boas-vindas e jogos acompanhados</h1>
+    <p class="lead">Duas mudanças. A primeira é uma tela de boas-vindas, na primeira vez que o app abre: você cadastra as suas 3 letras e as peças do seu PC. A segunda é um passo novo na Nova rodada: você escolhe os jogos que quer acompanhar e anota, em cada rodada, o FPS médio, o 1% low, o 0,1% low e o mínimo de cada um. Depois o Comparar mostra o antes × depois de cada jogo.</p>
+    <p class="lead">Mantive o layout, as cores e os componentes do app. Abaixo estão 3 jeitos de montar a boas-vindas e uma proposta para os jogos. Os textos com fundo verde são notas minhas, não fazem parte da tela.</p>
+  </header>
+
+  <!-- ===================== A ===================== -->
+  <section>
+    <h2>A · Passo a passo <small>recomendada</small></h2>
+    <p>Três telas curtas, uma decisão por vez, com uma barra de progresso. É o jeito dos apps de driver na primeira abertura (AMD Adrenalin, NVIDIA app). As peças vêm lidas sozinhas no app de desktop, e você só confere e corrige. Os jogos são opcionais e dá pra pular.</p>
+    <div class="flow"><b>1 · Suas iniciais</b> → <b>2 · Seu PC</b> → <b>3 · Jogos (opcional)</b> → <b>Ranking</b></div>
+    <div class="stage"><div class="win">
+      <div class="center"><div style="display:grid;gap:22px;justify-items:center;width:760px">
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="cap">Passo 2 de 3 · Seu PC</div>
+        <div style="font-size:30px;font-weight:600;text-align:center">Confira as peças que achamos no seu PC</div>
+        <div class="card" style="width:760px;padding:8px 24px 16px">
+          <div class="row" style="border-top:0"><span class="k">CPU</span><span class="v"><b>Ryzen 7 5700X</b><span>8 núcleos, 16 threads</span></span><span class="btn s" style="height:32px;font-size:14px">Trocar</span></div>
+          <div class="row"><span class="k">GPU</span><span class="v"><b>RX 9060 XT 16 GB</b><span>16 GB GDDR6</span></span><span class="btn s" style="height:32px;font-size:14px">Trocar</span></div>
+          <div class="row"><span class="k">Placa-mãe</span><span class="v"><b>B550M-A PRO</b><span>AMD B550, PCIe 4.0</span></span><span class="btn s" style="height:32px;font-size:14px">Trocar</span></div>
+          <div class="row"><span class="k">RAM</span><span class="v"><b>2×16 GB DDR4 3200 MHz</b><span>Dual channel</span></span><span class="btn s" style="height:32px;font-size:14px">Trocar</span></div>
+          <div class="row"><span class="k">Armazenamento</span><span class="v"><b>Kingston NV3 1 TB · KODAK X120 PRO 512 GB</b><span>NVMe · SATA SSD</span></span><span class="btn s" style="height:32px;font-size:14px">Trocar</span></div>
+          <div class="row"><span class="k">Fonte</span><span class="v"><b>600 W · 80 Plus</b><span>A fonte não dá pra ler sozinha: confira</span></span><span class="btn s" style="height:32px;font-size:14px">Editar</span></div>
+        </div>
+        <div style="display:flex;gap:12px;width:760px;justify-content:space-between"><span class="btn t">Voltar</span><span class="btn p">Continuar</span></div>
+      </div></div>
+      <span class="mark" style="left:24px;top:24px">Passo 1 é igual ao campo de iniciais do Ranking: 3 letras grandes, cursor piscando</span>
+      <span class="mark" style="left:24px;bottom:24px">No navegador (sem leitura automática): a mesma lista, vazia, com busca na base de peças</span>
+    </div></div>
+  </section>
+
+  <!-- ===================== A · passo 1 ===================== -->
+  <section>
+    <h2>A · Passo 1 com os ajustes <small>escolhida</small></h2>
+    <p>Duas mudanças. Entra uma imagem de boas-vindas em cima, e as 3 letras ficam em 3 caixas separadas, como o código do autenticador: o cursor pula sozinho pra próxima caixa, o Backspace volta, e colar “JBA” preenche as três. É o componente InputOTP do shadcn, com 3 caixas.</p>
+    <div class="stage"><div class="win">
+      <div class="center"><div style="display:grid;gap:20px;justify-items:center;text-align:center;width:820px">
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <div style="width:820px;height:300px;border-radius:4px;background:repeating-linear-gradient(135deg,#262626 0 14px,#2b2b2b 14px 28px);display:grid;place-items:center;color:var(--muted);font-size:16px;border:1px solid var(--line)">Imagem de boas-vindas (ver as 3 opções abaixo)</div>
+        <div style="font-size:30px;font-weight:600">Bem-vindo ao Benchmaxxing</div>
+        <div style="color:var(--muted);font-size:16px;max-width:560px;margin-top:-10px">Digite as suas iniciais. É assim que o seu PC aparece no placar.</div>
+        <div style="display:flex;gap:12px" aria-hidden="true">
+          <div style="width:80px;height:96px;border:1px solid var(--ctl);border-radius:6px;background:var(--panel);display:grid;place-items:center;font-weight:300;font-size:56px">J</div>
+          <div style="width:80px;height:96px;border:1px solid var(--ctl);border-radius:6px;background:var(--panel);display:grid;place-items:center;font-weight:300;font-size:56px">B</div>
+          <div style="width:80px;height:96px;border:2px solid var(--brand);border-radius:6px;background:var(--panel);display:grid;place-items:center;font-weight:300;font-size:56px;position:relative"><span style="width:2px;height:48px;background:var(--brand)"></span></div>
+        </div>
+        <span class="btn p" style="margin-top:4px;opacity:.45">Continuar</span>
+      </div></div>
+      <span class="mark" style="right:24px;top:24px">Caixa ativa com borda verde-água e cursor piscando; “Continuar” só acende com as 3 letras</span>
+      <span class="mark" style="right:24px;bottom:24px">Movimento: a letra entra com uma escala de 0,8 → 1 e a caixa seguinte acende</span>
+    </div></div>
+  </section>
+
+  <!-- ===================== IMAGEM ===================== -->
+  <section>
+    <h2>A imagem de boas-vindas: 3 caminhos</h2>
+    <ul class="d">
+      <li><b>1 · Bancada isométrica (recomendo).</b> Um desenho técnico em perspectiva de um gabinete aberto sobre a bancada, com as peças à mostra e os rolos girando devagar. É feito com a skill <i>anatomy</i>, em SVG, nas cores do app: verde-água e uma cor por peça. É leve e não tem custo, e cada peça pode acender quando você cadastra ela no passo 2.</li>
+      <li><b>2 · Foto gerada no Magnific.</b> Um PC montado na bancada de uma oficina à noite, com a luz verde-água do app (GPT 2.6, 16:9, 2k, qualidade média). Custa <b>135 créditos por imagem</b>, ou 405 pelas 3 variações, de 17.060 (sobram 16.655). Fica mais “foto de capa”, mas é uma imagem pesada dentro do app.</li>
+      <li><b>3 · Logo grande animado.</b> O símbolo do Degrau de ganho em tamanho grande: a lâmina listrada se desenha e a cheia sobe até o topo, uma vez só. É o mais simples, mas repete o logo em vez de mostrar o que o app faz.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== LOGO + NOME ANIMADO ===================== -->
+  <section>
+    <h2>Imagem de boas-vindas: o logo com o nome animado</h2>
+    <p>No lugar da foto, vai o logo grande. As lâminas sobem (a listrada aparece, a cheia cresce até o topo) e o nome entra com um efeito de texto do React Bits, uma vez só. Os três efeitos abaixo rodam de verdade: clique em “Repetir” pra ver de novo. Copiei o tempo e a curva de cada um do site do React Bits; no app entra o componente original, instalado pelo registro do shadcn.</p>
+    <div class="demos">
+      <div class="demo" data-fx="shuffle">
+        <div class="demo-head"><b>1 · Shuffle</b> <small>recomendo</small><button type="button" class="rep">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="d1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#d1)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg><span class="nome" data-text="Benchmaxxing"></span></div>
+        <p>Cada letra passa por outras letras, como um rolo de placar ou de caça-níquel, e para no lugar, em ondas (pares, depois ímpares). Conversa com a pontuação que rola no Ranking. Usa GSAP.</p>
+      </div>
+      <div class="demo" data-fx="flip">
+        <div class="demo-head"><b>2 · Decrypted Text (virada)</b><button type="button" class="rep">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="d2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#d2)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg><span class="nome" data-text="Benchmaxxing"></span></div>
+        <p>As letras viram como as plaquinhas de um painel de aeroporto (split-flap), trocando de caractere até assentar, da esquerda pra direita. Tem cara de painel de bancada. Usa Motion.</p>
+      </div>
+      <div class="demo" data-fx="rise">
+        <div class="demo-head"><b>3 · Split Text (subida)</b><button type="button" class="rep">Repetir</button></div>
+        <div class="demo-stage"><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><pattern id="d3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="14" fill="#1FB8A8"/></pattern></defs><rect width="256" height="256" rx="22" fill="#202020"/><g transform="translate(-4 -8) translate(128 128) skewX(-14) translate(-128 -128)"><g class="lam1"><path d="M58 132 H112 V210 H58 Z" fill="url(#d3)"/><path d="M58 132 H112 V210 H58 Z" fill="none" stroke="#1FB8A8" stroke-width="10"/></g><path class="lam2" d="M128 92 L196 40 V210 H128 Z" fill="#1FB8A8"/></g></svg><span class="nome" data-text="Benchmaxxing"></span></div>
+        <p>As letras sobem de trás de uma linha, uma depois da outra. É o mais calmo e limpo dos três, mas é também o mais comum. Usa GSAP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section>
+    <h2>B · Ficha única</h2>
+    <p>Tudo numa tela só: iniciais em cima, peças no meio e jogos embaixo, como uma ficha de inscrição. É mais rápido pra quem já sabe o que quer, mas mostra muita coisa de uma vez na primeira abertura.</p>
+    <div class="flow"><b>Ficha (iniciais + peças + jogos)</b> → <b>Ranking</b></div>
+    <div class="stage"><div class="win">
+      <div class="center"><div style="display:grid;grid-template-columns:340px 1fr;gap:20px;width:1120px;align-items:start">
+        <div class="card" style="display:grid;gap:14px;justify-items:start">
+          <div class="cap">Bem-vindo ao Benchmaxxing</div>
+          <div style="font-size:26px;font-weight:600;line-height:1.2">Monte a sua ficha antes da primeira rodada</div>
+          <div class="cap" style="margin-top:10px">Suas iniciais</div>
+          <div class="ini" style="font-size:64px">JBA<u>_</u></div>
+          <div style="color:var(--muted);font-size:14px">É assim que o seu PC aparece no placar.</div>
+          <span class="btn p" style="margin-top:12px">Começar</span>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="card" style="padding:12px 22px 14px"><div class="cap" style="padding:6px 0">Peças do PC</div>
+            <div class="row" style="border-top:0"><span class="k">CPU</span><span class="v"><b>Ryzen 7 5700X</b></span><span class="btn s" style="height:30px;font-size:14px">Trocar</span></div>
+            <div class="row"><span class="k">GPU</span><span class="v"><b>RX 9060 XT 16 GB</b></span><span class="btn s" style="height:30px;font-size:14px">Trocar</span></div>
+            <div class="row"><span class="k">RAM</span><span class="v"><b>2×16 GB DDR4 3200</b></span><span class="btn s" style="height:30px;font-size:14px">Trocar</span></div>
+            <div class="row"><span class="k">+ 3 peças</span><span class="v" style="color:var(--muted)">placa-mãe, armazenamento, fonte</span><span></span></div>
+          </div>
+          <div class="card" style="padding:16px 22px"><div class="cap" style="padding-bottom:10px">Jogos que você quer acompanhar (opcional)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip on">Cyberpunk 2077</span><span class="chip on">CS2</span><span class="chip">Fortnite</span><span class="chip">Warzone</span><span class="chip">PUBG</span><span class="chip">Minecraft</span><span class="chip">Death Stranding</span><span class="chip">+ outro jogo</span></div>
+          </div>
+        </div>
+      </div></div>
+    </div></div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section>
+    <h2>C · Novo jogador</h2>
+    <p>O passo a passo da A, mas a abertura vem do fliperama: a tela de “novo jogador” com as iniciais gigantes e o seu PC entrando no fim do placar, na 16ª posição, esperando a primeira rodada. É a mais marcante, e o resto (peças, jogos) segue igual à A.</p>
+    <div class="flow"><b>1 · Novo jogador (iniciais)</b> → <b>2 · Seu PC</b> → <b>3 · Jogos</b> → <b>Ranking</b></div>
+    <div class="stage"><div class="win">
+      <div class="ghost">16º</div>
+      <div class="center"><div style="display:grid;gap:18px;justify-items:center;text-align:center">
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <div class="cap">Novo jogador</div>
+        <div style="font-size:30px;font-weight:600">Digite as suas iniciais pra entrar no placar</div>
+        <div class="ini" style="font-size:140px;margin:10px 0">JBA<u>_</u></div>
+        <div style="color:var(--muted);font-size:16px;max-width:520px">O seu PC entra em 16º, no fim do placar. A primeira rodada de benchmark diz onde ele fica de verdade.</div>
+        <span class="btn p" style="margin-top:8px">Continuar</span>
+      </div></div>
+      <span class="mark" style="right:24px;top:24px">“16º” bem apagado ao fundo, como a marca d’água do OCCT</span>
+    </div></div>
+  </section>
+
+  <!-- ===================== JOGOS ===================== -->
+  <section>
+    <h2>Jogos acompanhados (Nova rodada e Comparar)</h2>
+    <p>A Nova rodada ganha um passo novo, “Jogos”, entre a bateria e a conclusão. Cada jogo acompanhado vira um bloco com FPS médio, 1% low, 0,1% low e mínimo, mais a resolução e o preset (que ficam iguais aos da rodada anterior, porque comparar com outro preset engana). Dá pra digitar ou importar o arquivo do CapFrameX ou do PresentMon, que já calculam esses números para qualquer jogo. Os jogos continuam fora da nota, como você decidiu (“é um jogo, não um bench”).</p>
+    <div class="flow"><b>1 · Antes de rodar</b> → <b>2 · Bateria</b> → <b>3 · Jogos</b> → <b>4 · Concluir</b></div>
+    <div class="stage"><div class="win">
+      <div class="nav"><div style="padding:2px 4px 18px;font-weight:600;font-size:14px">Benchmaxxing</div>
+        <div class="a">Ranking</div><div class="a">Nota</div><div class="a on">Nova rodada</div><div class="a">Comparar</div><div class="a">FPS estimado</div><div class="a">Meu PC</div><div class="a">Rodadas</div></div>
+      <div class="main">
+        <div style="display:flex;justify-content:space-between;align-items:end"><div><div style="font-size:24px;font-weight:600">Nova rodada</div><div style="color:var(--muted)">Passo 3 de 4 · Jogos (fora da nota)</div></div><span class="btn s">+ Acompanhar outro jogo</span></div>
+        <div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Cyberpunk 2077</h4><span style="color:var(--muted);font-size:14px">1080p · Alto · benchmark do jogo</span><span class="tag">importado</span></div>
+          <table style="margin-top:8px"><tr><th>Métrica</th><th class="r">Rodada 2</th><th class="r">Esta rodada</th><th class="r">Diferença</th></tr>
+            <tr><td>FPS médio</td><td class="r">62 <span class="u">FPS</span></td><td class="r">66 <span class="u">FPS</span></td><td class="r" style="color:var(--ok)">+6,5%</td></tr>
+            <tr><td>1% low</td><td class="r">48 <span class="u">FPS</span></td><td class="r">53 <span class="u">FPS</span></td><td class="r" style="color:var(--ok)">+10,4%</td></tr>
+            <tr><td>0,1% low</td><td class="r">39 <span class="u">FPS</span></td><td class="r">44 <span class="u">FPS</span></td><td class="r" style="color:var(--ok)">+12,8%</td></tr>
+            <tr><td>Mínimo</td><td class="r">35 <span class="u">FPS</span></td><td class="r">37 <span class="u">FPS</span></td><td class="r" style="color:var(--ok)">+5,7%</td></tr></table></div>
+        <div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Counter-Strike 2</h4><span style="color:var(--muted);font-size:14px">1080p · Muito alto · mapa de benchmark da comunidade</span><span class="btn s" style="height:30px;font-size:14px">Digitar resultado</span></div>
+          <div class="drop" style="margin-top:10px">Solte o CSV do CapFrameX ou do PresentMon aqui, ou clique pra escolher</div></div>
+      </div>
+      <span class="mark" style="left:190px;bottom:24px">Comparar ganha uma tabela por jogo igual a esta; o FPS estimado mostra “estimado × medido” de cada jogo acompanhado</span>
+    </div></div>
+    <ul class="d">
+      <li><b>Escolher os jogos:</b> lista dos 7 jogos que o app já estima, mais “outro jogo” com nome livre. Dá pra adicionar e tirar jogos na boas-vindas, na Nova rodada e no Meu PC.</li>
+      <li><b>Mesmas condições:</b> resolução, preset e o trecho testado (benchmark do jogo, mapa ou um minuto fixo de jogo) ficam salvos e vêm repetidos na rodada seguinte. Se mudar, o app avisa que a comparação não vale.</li>
+      <li><b>Importar:</b> CapFrameX (JSON/CSV) e PresentMon (CSV) servem pra qualquer jogo; o Cyberpunk continua com o `summary.json` do benchmark dele.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+function fit(){document.querySelectorAll(".stage").forEach(s=>s.style.setProperty("--s",s.clientWidth/1280))}
+new ResizeObserver(fit).observe(document.body);fit();
+
+/* ---- Demos do nome animado (aproximações dos componentes do React Bits; no app entra o original) ---- */
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+const rnd = () => CHARSET[Math.floor(Math.random() * CHARSET.length)];
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'; /* power3.out */
+
+function logo(stage) {
+  if (reduz) return;
+  const l1 = stage.querySelector('.lam1'), l2 = stage.querySelector('.lam2');
+  l1.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'backwards' });
+  l2.animate([{ transform: 'scaleY(0.15)', opacity: 0 }, { transform: 'scaleY(1)', opacity: 1 }], { duration: 520, delay: 160, easing: EASE, fill: 'backwards' });
+}
+
+function letras(nome) {
+  const txt = nome.dataset.text;
+  nome.textContent = '';
+  return [...txt].map((ch, i) => {
+    const c = document.createElement('span');
+    c.className = 'c' + (i >= 5 && i <= 8 ? ' m' : '');
+    c.dataset.ch = ch;
+    nome.appendChild(c);
+    return c;
+  });
+}
+
+function shuffle(nome) {
+  const cs = letras(nome);
+  cs.forEach((c, i) => {
+    const ch = c.dataset.ch;
+    c.textContent = ch;
+    const w = c.getBoundingClientRect().width;
+    c.style.width = w + 'px';
+    c.textContent = '';
+    const strip = document.createElement('span');
+    strip.className = 'strip';
+    const n = 3; /* letras que passam antes da certa */
+    for (let k = 0; k < n; k++) { const s = document.createElement('span'); s.style.width = w + 'px'; s.textContent = rnd(); strip.appendChild(s); }
+    const fim = document.createElement('span'); fim.style.width = w + 'px'; fim.textContent = ch; strip.appendChild(fim);
+    c.appendChild(strip);
+    if (reduz) { strip.style.transform = `translateX(${-n * w}px)`; return; }
+    const atraso = (i % 2) * 120 + Math.floor(i / 2) * 30; /* evenodd + stagger 0,03 s */
+    const a = strip.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-n * w}px)` }], { duration: 350 + n * 60, delay: atraso, easing: EASE, fill: 'both' });
+    a.onfinish = () => { c.textContent = ch; c.style.width = ''; }; /* estado final limpo: só a letra certa */
+  });
+}
+
+function flip(nome) {
+  const cs = letras(nome);
+  cs.forEach((c, i) => {
+    const ch = c.dataset.ch;
+    c.textContent = ch;
+    c.style.width = c.getBoundingClientRect().width + 'px';
+    c.style.textAlign = 'center';
+    c.style.overflow = 'visible';
+    if (reduz) return;
+    let passos = 4 + i; /* assenta da esquerda pra direita */
+    c.textContent = rnd();
+    c.style.opacity = '.35';
+    const t = setInterval(() => {
+      passos--;
+      const ultimo = passos <= 0;
+      c.textContent = ultimo ? ch : rnd();
+      c.style.opacity = ultimo ? '1' : '.6';
+      c.animate([{ transform: 'perspective(4em) rotateX(80deg)', opacity: .3 }, { transform: 'perspective(4em) rotateX(0)', opacity: 1 }], { duration: ultimo ? 420 : 120, easing: ultimo ? 'cubic-bezier(0.34,1.45,0.64,1)' : 'ease-out' });
+      if (ultimo) clearInterval(t);
+    }, 55);
+  });
+}
+
+function rise(nome) {
+  const cs = letras(nome);
+  cs.forEach((c, i) => {
+    const r = document.createElement('span');
+    r.className = 'rise';
+    r.textContent = c.dataset.ch;
+    c.appendChild(r);
+    if (reduz) return;
+    r.animate([{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }], { duration: 1250, delay: 50 + i * 50, easing: EASE, fill: 'both' });
+  });
+}
+
+const FX = { shuffle, flip, rise };
+function tocar(demo) {
+  const stage = demo.querySelector('.demo-stage');
+  logo(stage);
+  setTimeout(() => FX[demo.dataset.fx](stage.querySelector('.nome')), reduz ? 0 : 260);
+}
+document.fonts.ready.then(() => {
+  document.querySelectorAll('.demo').forEach(d => {
+    tocar(d);
+    d.querySelector('.rep').addEventListener('click', () => tocar(d));
+  });
+});
+</script>

@@ -8,6 +8,7 @@ import type {
   FaixaBuild,
   NotaPeca,
   Peca,
+  Perfil,
   Rodada,
   Specs,
   TipoNota,
@@ -15,6 +16,7 @@ import type {
 } from '../domain/tipos';
 import { PESOS } from '../domain/nota';
 import type { JogoFps } from '../domain/fps';
+import { JOGOS_CONHECIDOS, sugerirJogo } from '../domain/jogos';
 
 function peca(tipo: TipoPeca, nome: string, detalhes: Record<string, string> = {}): Peca {
   return { tipo, nome, detalhes };
@@ -36,13 +38,25 @@ export const specsExemplo: Specs = {
   ],
 };
 
+/**
+ * Perfil de exemplo: o PC acima e os 2 jogos acompanhados das rodadas de exemplo. É o perfil que
+ * vale enquanto a boas-vindas não foi concluída (boasVindasConcluida: false abre a boas-vindas).
+ */
+export const perfilExemplo: Perfil = {
+  iniciais: 'JBA',
+  specs: specsExemplo,
+  jogos: [sugerirJogo('Cyberpunk 2077'), sugerirJogo('Counter-Strike 2')],
+  boasVindasConcluida: false,
+  specsDeExemplo: true,
+};
+
 /** Modelo mostrado ao lado de cada item na aba Nota. */
 export const modelosSeuPc: Record<TipoNota, string> = {
   cpu: 'Ryzen 7 5700X',
   gpu: 'RX 9060 XT 16 GB',
   armazenamento: 'Kingston NV3 1 TB',
   ram: '2×16 GB DDR4 3200 MHz',
-  fonte: '600 W, 80 Plus',
+  fonte: '600 W · 80 Plus',
   placa: 'B550M-A PRO',
   temperatura: 'Sensores do HWiNFO',
 };
@@ -68,22 +82,51 @@ export const rodadasExemplo: Rodada[] = [
     condicoes: condicoesBase,
     completa: true,
     resultados: [
-      { bench: 'hwinfo', origem: 'importado', arquivo: 'sensores-rodada1.csv', valores: { tempMaxCpu: 86, tempMaxGpu: 78 } },
+      {
+        bench: 'hwinfo',
+        origem: 'importado',
+        arquivo: 'sensores-rodada1.csv',
+        valores: { tempMaxCpu: 86, tempMaxGpu: 78 },
+      },
       { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } },
       { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada1.txt', valores: { single: 641, multi: 6040 } },
-      { bench: 'furmark2', origem: 'importado', arquivo: 'furmark2-rodada1.csv', valores: { pontos: 8640, fpsMedio: 144 } },
+      {
+        bench: 'furmark2',
+        origem: 'importado',
+        arquivo: 'furmark2-rodada1.csv',
+        valores: { pontos: 8640, fpsMedio: 144 },
+      },
       {
         bench: 'crystaldiskmark',
         origem: 'importado',
         arquivo: 'cdm-rodada1.txt',
         valores: { leituraSeq: 5860, escritaSeq: 3920, leitura4k: 61, escrita4k: 178 },
       },
+    ],
+    jogos: [
       {
-        bench: 'cyberpunk',
+        jogoId: 'cyberpunk-2077',
+        nome: 'Cyberpunk 2077',
         origem: 'importado',
         arquivo: 'summary.json',
-        valores: { fpsMedio: 58, fpsMinimo: 47 },
-        textos: { preset: 'Alto', resolucao: '1080p' },
+        resolucao: '1080p',
+        preset: 'Alto',
+        fpsMedio: 58,
+        low1: 44,
+        low01: 36,
+        minimo: 33,
+      },
+      {
+        jogoId: 'counter-strike-2',
+        nome: 'Counter-Strike 2',
+        origem: 'importado',
+        arquivo: 'capframex-cs2-rodada1.json',
+        resolucao: '1080p',
+        preset: 'Muito alto',
+        fpsMedio: 290,
+        low1: 180,
+        low01: 140,
+        minimo: 120,
       },
     ],
   },
@@ -94,22 +137,51 @@ export const rodadasExemplo: Rodada[] = [
     condicoes: condicoesBase,
     completa: true,
     resultados: [
-      { bench: 'hwinfo', origem: 'importado', arquivo: 'sensores-rodada2.csv', valores: { tempMaxCpu: 74, tempMaxGpu: 75 } },
+      {
+        bench: 'hwinfo',
+        origem: 'importado',
+        arquivo: 'sensores-rodada2.csv',
+        valores: { tempMaxCpu: 74, tempMaxGpu: 75 },
+      },
       { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 888, single: 101 } },
       { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada2.txt', valores: { single: 652, multi: 6310 } },
-      { bench: 'furmark2', origem: 'importado', arquivo: 'furmark2-rodada2.csv', valores: { pontos: 9210, fpsMedio: 153 } },
+      {
+        bench: 'furmark2',
+        origem: 'importado',
+        arquivo: 'furmark2-rodada2.csv',
+        valores: { pontos: 9210, fpsMedio: 153 },
+      },
       {
         bench: 'crystaldiskmark',
         origem: 'importado',
         arquivo: 'cdm-rodada2.txt',
         valores: { leituraSeq: 5990, escritaSeq: 4010, leitura4k: 63, escrita4k: 182 },
       },
+    ],
+    jogos: [
       {
-        bench: 'cyberpunk',
+        jogoId: 'cyberpunk-2077',
+        nome: 'Cyberpunk 2077',
         origem: 'importado',
         arquivo: 'summary.json',
-        valores: { fpsMedio: 62, fpsMinimo: 51 },
-        textos: { preset: 'Alto', resolucao: '1080p' },
+        resolucao: '1080p',
+        preset: 'Alto',
+        fpsMedio: 62,
+        low1: 48,
+        low01: 39,
+        minimo: 35,
+      },
+      {
+        jogoId: 'counter-strike-2',
+        nome: 'Counter-Strike 2',
+        origem: 'importado',
+        arquivo: 'capframex-cs2-rodada2.json',
+        resolucao: '1080p',
+        preset: 'Muito alto',
+        fpsMedio: 305,
+        low1: 195,
+        low01: 150,
+        minimo: 128,
       },
     ],
   },
@@ -120,7 +192,12 @@ export const rodadasExemplo: Rodada[] = [
     condicoes: { ...condicoesBase, versaoDriverGpu: 'Adrenalin 25.11.1', ambienteC: 25 },
     completa: false,
     resultados: [
-      { bench: 'hwinfo', origem: 'importado', arquivo: 'sensores-rodada3.csv', valores: { tempMaxCpu: 75, tempMaxGpu: 71 } },
+      {
+        bench: 'hwinfo',
+        origem: 'importado',
+        arquivo: 'sensores-rodada3.csv',
+        valores: { tempMaxCpu: 75, tempMaxGpu: 71 },
+      },
       { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 884, single: 101 } },
       { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada3.txt', valores: { single: 650, multi: 6290 } },
       {
@@ -129,12 +206,19 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'cdm-rodada3.txt',
         valores: { leituraSeq: 5970, escritaSeq: 3990, leitura4k: 62, escrita4k: 180 },
       },
+    ],
+    jogos: [
       {
-        bench: 'cyberpunk',
+        jogoId: 'cyberpunk-2077',
+        nome: 'Cyberpunk 2077',
         origem: 'importado',
         arquivo: 'summary.json',
-        valores: { fpsMedio: 63, fpsMinimo: 50 },
-        textos: { preset: 'Alto', resolucao: '1080p' },
+        resolucao: '1080p',
+        preset: 'Alto',
+        fpsMedio: 61,
+        low1: 47,
+        low01: 38,
+        minimo: 34,
       },
     ],
   },
@@ -197,9 +281,6 @@ export const notasPorRodada: Record<string, NotaPeca[]> = {
   ),
 };
 
-/** Cyberpunk 2077 medido na rodada atual, para conferir o FPS estimado. */
-export const cyberpunkMedido = { fps: 62, resolucao: '1080p', preset: 'Alto' } as const;
-
 /* ------------------------------------------------------------------ */
 /* Temperatura da CPU ao longo da bateria (log do HWiNFO)              */
 /* ------------------------------------------------------------------ */
@@ -220,7 +301,7 @@ export const faixasBateria: FaixaBateria[] = [
   { nome: 'CPU-Z', inicio: 12, fim: 14 },
   { nome: 'FurMark 2', inicio: 14, fim: 20 },
   { nome: 'CrystalDiskMark', curto: 'CDM', inicio: 20, fim: 24 },
-  { nome: 'Cyberpunk 2077', curto: 'Cyberpunk', inicio: 24, fim: 30 },
+  { nome: 'Jogos acompanhados', curto: 'Jogos', inicio: 24, fim: 30 },
 ];
 
 function geradorAleatorio(semente: number): () => number {
@@ -474,16 +555,21 @@ export const buildsExemplo: Build[] = [
 /* FPS estimado                                                        */
 /* ------------------------------------------------------------------ */
 
-/** Faixas de 1080p para o seu PC (fator 1). */
-export const jogosFps: JogoFps[] = [
-  { jogo: 'Fortnite', preset: 'Épico', base1080: [110, 135], fator1440: 0.74, fator4k: 0.44 },
-  { jogo: 'Cyberpunk 2077', preset: 'Alto', base1080: [55, 70], fator1440: 0.7, fator4k: 0.38 },
-  { jogo: 'PUBG: Battlegrounds', preset: 'Ultra', base1080: [120, 150], fator1440: 0.75, fator4k: 0.45 },
-  { jogo: 'Call of Duty: Warzone', preset: 'Alto', base1080: [105, 130], fator1440: 0.74, fator4k: 0.43 },
-  { jogo: 'Counter-Strike 2', preset: 'Muito alto', base1080: [260, 320], fator1440: 0.8, fator4k: 0.52 },
-  { jogo: 'Minecraft', preset: 'Java, 16 chunks, sem shaders', base1080: [180, 240], fator1440: 0.86, fator4k: 0.6 },
-  { jogo: 'Death Stranding', preset: 'Muito alto', base1080: [95, 115], fator1440: 0.72, fator4k: 0.42 },
-];
+/** Faixas de 1080p para o seu PC (fator 1), por jogo. O preset vem de JOGOS_CONHECIDOS (domain/jogos.ts). */
+const FAIXAS_FPS: Record<string, Omit<JogoFps, 'jogo' | 'preset'>> = {
+  Fortnite: { base1080: [110, 135], fator1440: 0.74, fator4k: 0.44 },
+  'Cyberpunk 2077': { base1080: [55, 70], fator1440: 0.7, fator4k: 0.38 },
+  'PUBG: Battlegrounds': { base1080: [120, 150], fator1440: 0.75, fator4k: 0.45 },
+  'Call of Duty: Warzone': { base1080: [105, 130], fator1440: 0.74, fator4k: 0.43 },
+  'Counter-Strike 2': { base1080: [260, 320], fator1440: 0.8, fator4k: 0.52 },
+  Minecraft: { base1080: [180, 240], fator1440: 0.86, fator4k: 0.6 },
+  'Death Stranding': { base1080: [95, 115], fator1440: 0.72, fator4k: 0.42 },
+};
+
+export const jogosFps: JogoFps[] = JOGOS_CONHECIDOS.flatMap((j) => {
+  const faixa = FAIXAS_FPS[j.nome];
+  return faixa ? [{ jogo: j.nome, preset: j.preset, ...faixa }] : [];
+});
 
 export const ID_SEU_PC = 'seu-pc';
 
@@ -565,11 +651,46 @@ export const basePecas: PecaBase[] = [
   { tipo: 'armazenamento', nome: 'Crucial MX500 1 TB', detalhe: 'SATA SSD', desempenho: 5400 },
   { tipo: 'armazenamento', nome: 'Seagate Barracuda 1 TB', detalhe: 'HD 7200 RPM', desempenho: 1500 },
 
-  { tipo: 'fonte', nome: '500 W, 80 Plus Bronze', detalhe: 'Fonte ATX', desempenho: 6000, watts: 500, certificacao: '80 Plus Bronze' },
-  { tipo: 'fonte', nome: '600 W, 80 Plus', detalhe: 'Fonte ATX', desempenho: 7100, watts: 600, certificacao: '80 Plus' },
-  { tipo: 'fonte', nome: '650 W, 80 Plus Bronze', detalhe: 'Fonte ATX', desempenho: 7600, watts: 650, certificacao: '80 Plus Bronze' },
-  { tipo: 'fonte', nome: '750 W, 80 Plus Gold', detalhe: 'Fonte ATX', desempenho: 8600, watts: 750, certificacao: '80 Plus Gold' },
-  { tipo: 'fonte', nome: '850 W, 80 Plus Gold', detalhe: 'Fonte ATX', desempenho: 9000, watts: 850, certificacao: '80 Plus Gold' },
+  {
+    tipo: 'fonte',
+    nome: '500 W · 80 Plus Bronze',
+    detalhe: 'Fonte ATX',
+    desempenho: 6000,
+    watts: 500,
+    certificacao: '80 Plus Bronze',
+  },
+  {
+    tipo: 'fonte',
+    nome: '600 W · 80 Plus',
+    detalhe: 'Fonte ATX',
+    desempenho: 7100,
+    watts: 600,
+    certificacao: '80 Plus',
+  },
+  {
+    tipo: 'fonte',
+    nome: '650 W · 80 Plus Bronze',
+    detalhe: 'Fonte ATX',
+    desempenho: 7600,
+    watts: 650,
+    certificacao: '80 Plus Bronze',
+  },
+  {
+    tipo: 'fonte',
+    nome: '750 W · 80 Plus Gold',
+    detalhe: 'Fonte ATX',
+    desempenho: 8600,
+    watts: 750,
+    certificacao: '80 Plus Gold',
+  },
+  {
+    tipo: 'fonte',
+    nome: '850 W · 80 Plus Gold',
+    detalhe: 'Fonte ATX',
+    desempenho: 9000,
+    watts: 850,
+    certificacao: '80 Plus Gold',
+  },
 ];
 
 export const CERTIFICACOES = [

@@ -14,8 +14,31 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.4.0] - 2026-11-19
+
+### Adicionado
+- Tela de boas-vindas na primeira abertura, em 3 passos:
+  - suas iniciais em 3 caixas, como um código de autenticador, com o logo e o nome entrando no efeito Shuffle;
+  - as peças do seu PC: no app de desktop vão ser lidas sozinhas; no navegador, você escolhe na base ou usa o PC de exemplo;
+  - os jogos que você quer acompanhar (opcional).
+
+  Dá pra ver a tela de novo pelo Meu PC.
+- Jogos acompanhados:
+  - a Nova rodada ganhou o passo "Jogos (fora da nota)", com FPS médio, 1% low, 0,1% low e mínimo de cada jogo, comparados com a medição anterior;
+  - dá pra digitar os números ou importar o arquivo do CapFrameX, do PresentMon ou o `summary.json` do Cyberpunk;
+  - o app avisa quando a resolução ou o preset mudou e a comparação não vale.
+- O Comparar ganhou a seção "Jogos", e o FPS estimado mostra estimado × medido de cada jogo acompanhado.
+- O Meu PC ganhou a seção "Jogos acompanhados".
+- O perfil (iniciais, peças e jogos) fica salvo no navegador, com uma versão no formato pra migrar no futuro.
+- `THIRD_PARTY_NOTICES.md`, com as bibliotecas de terceiros e as licenças. O build mantém os avisos de licença da GSAP.
+- Uma tela de erro com "Voltar ao Ranking", no lugar da tela em branco.
+
 ### Mudado
 - O logo do README agora é animado: as lâminas sobem e o nome entra com o efeito Shuffle, tocando uma vez só. Tem uma versão pro tema escuro e outra pro claro do GitHub (WebP animado).
+- O Cyberpunk saiu da bateria de testes e virou um jogo acompanhado.
+- A rodada base da comparação passa a ser a rodada completa mais recente.
+- Botão desabilitado com fundo cinza, legível.
+- O campo de watts da fonte aceita de 100 a 2000 W; vazio quer dizer "não sei".
 
 ## [0.3.0] - 2026-11-19
 
@@ -61,7 +84,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/JouberthAlves/benchmaxxing/releases/tag/v0.1.0

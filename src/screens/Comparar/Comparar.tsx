@@ -3,18 +3,17 @@ import { useEstadoGuardado } from '../../estadoGuardado';
 import { AmostraRodada } from '../../components/AmostraRodada';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
+import { Diferenca } from '../../components/Diferenca';
 import { GraficoTemperatura, type SerieTemperatura } from '../../components/GraficoTemperatura';
 import { Painel } from '../../components/Painel';
-import {
-  CATEGORIAS_BARRAS,
-  nomeCurto,
-  notaDaRodada,
-  rodadaPorId,
-  serieBarras,
-  valorBench,
-} from '../../data/derivados';
+import { TabelaJogo } from '../../components/jogos/TabelaJogo';
+import '../../components/jogos/jogos.css';
+import { CATEGORIAS_BARRAS, nomeCurto, notaDaRodada, rodadaPorId, serieBarras, valorBench } from '../../data/derivados';
 import { DURACAO_BATERIA_MIN, faixasBateria, rodadasExemplo, temperaturaPorRodada } from '../../data/exemplo';
-import { fmt, fmtData, fmtPct } from '../../domain/formato';
+import { fmt, fmtData } from '../../domain/formato';
+import { condicaoJogo, JOGOS_CONHECIDOS, idDoJogo, medicaoDe, mesmasCondicoes } from '../../domain/jogos';
+import type { MedicaoJogo } from '../../domain/tipos';
+import { usePerfil } from '../../perfil';
 import type { IdBench, Rodada } from '../../domain/tipos';
 import './Comparar.css';
 
@@ -59,20 +58,6 @@ function mostrar(v: number | null, unidade: string): ReactNode {
   );
 }
 
-function Diferenca({ a, b, menorMelhor }: { a: number | null; b: number | null; menorMelhor?: boolean }) {
-  if (a === null || b === null || a === 0) return <span className="mudo">—</span>;
-  const pct = ((b - a) / a) * 100;
-  const arred = Math.round(pct * 10) / 10;
-  if (arred === 0) return <span className="mudo">{fmtPct(0)}</span>;
-  const melhorou = menorMelhor ? arred < 0 : arred > 0;
-  return (
-    <span className={melhorou ? 'cor-ok' : 'cor-erro'}>
-      {fmtPct(pct)}
-      <span className="sr-only">{melhorou ? ' (melhorou)' : ' (piorou)'}</span>
-    </span>
-  );
-}
-
 /** "nenhuma" no 2º seletor: o Radix não aceita value="" em item, então vai um valor sentinela. */
 const NENHUMA = 'nenhuma';
 
@@ -106,7 +91,12 @@ export function Comparar({ inicialA, inicialB }: Props) {
   if (b) series.push(serieBarras(b, 'cheia'));
 
   const temperaturas: SerieTemperatura[] = [];
-  if (a) temperaturas.push({ rotulo: nomeCurto(a), estilo: b ? 'tracejada' : 'cheia', valores: temperaturaPorRodada[a.id] ?? [] });
+  if (a)
+    temperaturas.push({
+      rotulo: nomeCurto(a),
+      estilo: b ? 'tracejada' : 'cheia',
+      valores: temperaturaPorRodada[a.id] ?? [],
+    });
   if (b) temperaturas.push({ rotulo: nomeCurto(b), estilo: 'cheia', valores: temperaturaPorRodada[b.id] ?? [] });
 
   return (
@@ -154,12 +144,16 @@ export function Comparar({ inicialA, inicialB }: Props) {
                     <tr>
                       <th scope="col">Teste</th>
                       <th scope="col" className="direita">
-                        <span className="comparar-cab-cor"><AmostraRodada estilo={b ? 'listrada' : 'cheia'} tamanho={10} /></span>
+                        <span className="comparar-cab-cor">
+                          <AmostraRodada estilo={b ? 'listrada' : 'cheia'} tamanho={10} />
+                        </span>
                         {rotuloRodada(a)}
                       </th>
                       {b ? (
                         <th scope="col" className="direita">
-                          <span className="comparar-cab-cor"><AmostraRodada estilo="cheia" tamanho={10} /></span>
+                          <span className="comparar-cab-cor">
+                            <AmostraRodada estilo="cheia" tamanho={10} />
+                          </span>
                           {rotuloRodada(b)}
                         </th>
                       ) : null}
@@ -210,8 +204,88 @@ export function Comparar({ inicialA, inicialB }: Props) {
           <Painel titulo="Temperatura da CPU ao longo da bateria" exemplo>
             <GraficoTemperatura series={temperaturas} faixas={faixasBateria} duracaoMin={DURACAO_BATERIA_MIN} />
           </Painel>
+
+          <JogosComparados a={a} b={b} />
         </>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Nome do jogo: do perfil, senão o nome guardado na medição (jogo que deixou de ser acompanhado),
+ * senão o do catálogo. Nunca o id.
+ */
+function nomeDoJogo(
+  id: string,
+  jogosPerfil: readonly { id: string; nome: string }[],
+  medicoes: readonly (MedicaoJogo | undefined)[],
+): string {
+  return (
+    jogosPerfil.find((j) => j.id === id)?.nome ??
+    medicoes.find((m) => m?.nome)?.nome ??
+    JOGOS_CONHECIDOS.find((j) => idDoJogo(j.nome) === id)?.nome ??
+    'Jogo que não é mais acompanhado'
+  );
+}
+
+/** Seção "Jogos" (v0.4.0): uma tabela por jogo medido nas rodadas escolhidas. Fora da nota. */
+function JogosComparados({ a, b }: { a: Rodada; b: Rodada | undefined }) {
+  const { perfil } = usePerfil();
+  const ids: string[] = [];
+  for (const m of [...(a.jogos ?? []), ...(b?.jogos ?? [])]) if (!ids.includes(m.jogoId)) ids.push(m.jogoId);
+  // Na ordem do perfil; os que não são mais acompanhados vão pro fim.
+  const ordem = (id: string) => {
+    const i = perfil.jogos.findIndex((j) => j.id === id);
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  ids.sort((x, y) => ordem(x) - ordem(y));
+
+  return (
+    <Painel titulo="Jogos" exemplo>
+      {ids.length === 0 ? (
+        <p className="mudo">Nenhum jogo medido {b ? 'nessas rodadas' : 'nessa rodada'}.</p>
+      ) : (
+        <ul className="jogos-lista">
+          {ids.map((id, i) => {
+            const ma = medicaoDe(a, id);
+            const mb = b ? medicaoDe(b, id) : undefined;
+            const nome = nomeDoJogo(id, perfil.jogos, [mb, ma]);
+            const condicao = ma ?? mb;
+            const faltou = b ? (!ma ? a : !mb ? b : null) : null;
+            const naoVale = b && ma && mb && !mesmasCondicoes(ma, mb);
+            return (
+              <li key={id} className="jogo-bloco" style={{ animationDelay: `${i * 40}ms` }}>
+                <h3 className="jogo-titulo">
+                  {nome}
+                  {condicao ? <span className="jogo-condicao">{condicaoJogo(condicao)}</span> : null}
+                </h3>
+                <TabelaJogo
+                  legenda={b ? `${nome}: ${a.nome} comparada com ${b.nome}` : `${nome}: ${a.nome}`}
+                  colunas={
+                    b
+                      ? [
+                          { rotulo: nomeCurto(a), valores: ma ?? null },
+                          { rotulo: nomeCurto(b), valores: mb ?? null },
+                        ]
+                      : [{ rotulo: nomeCurto(a), valores: ma ?? null }]
+                  }
+                  diferenca={Boolean(b)}
+                  diferencaNeutra={Boolean(naoVale)}
+                />
+                {faltou ? <p className="mudo jogo-nota">Sem medição na {nomeCurto(faltou)}.</p> : null}
+                {naoVale ? (
+                  <p className="cor-aviso jogo-nota">
+                    A comparação não vale: na {nomeCurto(a)} foi {condicaoJogo(ma)} e na {nomeCurto(b)},{' '}
+                    {condicaoJogo(mb)}.
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="comparar-nota">Os jogos ficam fora da nota.</p>
+    </Painel>
   );
 }

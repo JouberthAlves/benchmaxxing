@@ -190,3 +190,76 @@
   user-select: none;
   pointer-events: none;
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.4.0: Dialog e InputOTP                                         */
+/* ---------------------------------------------------------------- */
+
+/* Dialog: abre com fade e escala 0,96 → 1 (140 ms) e fecha com fade (100 ms). O centro vem da
+   propriedade translate do Tailwind; a escala vai em transform, sem brigar com ela. */
+@keyframes dialogo-abrir {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes veu-abrir {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-slot='dialog-content'][data-state='open'] {
+  animation: dialogo-abrir 140ms var(--curva);
+}
+
+[data-slot='dialog-content'][data-state='closed'] {
+  animation: sumir 100ms var(--curva) forwards;
+}
+
+[data-slot='dialog-overlay'][data-state='open'] {
+  animation: veu-abrir 140ms var(--curva);
+}
+
+[data-slot='dialog-overlay'][data-state='closed'] {
+  animation: sumir 100ms var(--curva) forwards;
+}
+
+/* InputOTP: a letra entra com scale 0,8 → 1 (120 ms); o cursor pisca 1 s com steps(1) só com foco
+   (o input-otp só mostra o cursor na caixa ativa, e só há caixa ativa com foco). */
+@keyframes otp-letra-entrar {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes otp-cursor-piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-slot='input-otp-letra'] {
+  display: inline-block;
+  animation: otp-letra-entrar 120ms var(--curva);
+}
+
+[data-slot='input-otp-cursor'] {
+  animation: otp-cursor-piscar 1s steps(1, end) infinite;
+}
+
+/* Foco no InputOTP: o input real é transparente por cima das caixas. Sem anel em volta do grupo:
+   o foco aparece só na borda --brand da caixa ativa (o input-otp só marca a caixa ativa com foco). */
+[data-slot='input-otp']:focus-visible {
+  outline: none;
+}
+
+/* ErrorBoundary de uma tela (components/ErroTela.tsx): mensagem curta e "Voltar ao Ranking". */
+.erro-tela {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}

@@ -1,13 +1,21 @@
 import type { IdBench } from '../../domain/tipos';
 
+/** O que já foi feito com um teste (ou jogo) nesta rodada. */
+export type Estado = 'pendente' | 'importado' | 'digitado';
+
+export const ROTULO_ESTADO: Record<Estado, string> = {
+  pendente: 'pendente',
+  importado: 'importado (exemplo)',
+  digitado: 'digitado',
+};
+
+/** Campo numérico de "Digitar resultado". */
 export interface CampoBench {
   chave: string;
   rotulo: string;
-  tipo: 'numero' | 'select';
   unidade?: string;
-  opcoes?: readonly string[];
-  /** Opção já escolhida no select. */
-  padrao?: string;
+  /** Explicação curta da métrica (title do rótulo e texto pra leitor de tela). */
+  dica?: string;
 }
 
 export interface ItemBateria {
@@ -16,15 +24,10 @@ export interface ItemBateria {
   mede: string;
   /** Formato do arquivo que dá pra importar; null quando só dá pra digitar. */
   importa: { rotulo: string; aceita: string } | null;
-  /** Fora da nota (Cyberpunk): não conta como teste faltando. */
-  foraDaNota?: boolean;
   campos: readonly CampoBench[];
 }
 
-export const PRESETS_CYBERPUNK = ['Baixo', 'Médio', 'Alto', 'Ultra', 'Ray tracing: baixo', 'Ray tracing: ultra'] as const;
-export const RESOLUCOES_CYBERPUNK = ['1080p', '1440p', '4K'] as const;
-
-/** A bateria, na ordem em que roda. */
+/** A bateria, na ordem em que roda. O Cyberpunk 2077 saiu daqui na v0.4.0: virou um jogo acompanhado. */
 export const BATERIA: readonly ItemBateria[] = [
   {
     id: 'hwinfo',
@@ -32,8 +35,8 @@ export const BATERIA: readonly ItemBateria[] = [
     mede: 'Log de sensores (temperatura, clock e consumo) durante toda a bateria. Inicie antes de tudo.',
     importa: { rotulo: 'CSV', aceita: '.csv' },
     campos: [
-      { chave: 'tempMaxCpu', rotulo: 'Temperatura máx. da CPU', tipo: 'numero', unidade: '°C' },
-      { chave: 'tempMaxGpu', rotulo: 'Temperatura máx. da GPU', tipo: 'numero', unidade: '°C' },
+      { chave: 'tempMaxCpu', rotulo: 'Temperatura máx. da CPU', unidade: '°C' },
+      { chave: 'tempMaxGpu', rotulo: 'Temperatura máx. da GPU', unidade: '°C' },
     ],
   },
   {
@@ -42,8 +45,8 @@ export const BATERIA: readonly ItemBateria[] = [
     mede: 'Desempenho da CPU renderizando, em multi e single.',
     importa: null,
     campos: [
-      { chave: 'multi', rotulo: 'Pontos multi', tipo: 'numero', unidade: 'pts' },
-      { chave: 'single', rotulo: 'Pontos single', tipo: 'numero', unidade: 'pts' },
+      { chave: 'multi', rotulo: 'Pontos multi', unidade: 'pts' },
+      { chave: 'single', rotulo: 'Pontos single', unidade: 'pts' },
     ],
   },
   {
@@ -52,8 +55,8 @@ export const BATERIA: readonly ItemBateria[] = [
     mede: 'Desempenho da CPU em single e multi thread.',
     importa: { rotulo: 'TXT', aceita: '.txt' },
     campos: [
-      { chave: 'single', rotulo: 'Single', tipo: 'numero', unidade: 'pts' },
-      { chave: 'multi', rotulo: 'Multi', tipo: 'numero', unidade: 'pts' },
+      { chave: 'single', rotulo: 'Single', unidade: 'pts' },
+      { chave: 'multi', rotulo: 'Multi', unidade: 'pts' },
     ],
   },
   {
@@ -62,8 +65,8 @@ export const BATERIA: readonly ItemBateria[] = [
     mede: 'Desempenho e temperatura da GPU sob carga pesada.',
     importa: { rotulo: 'CSV', aceita: '.csv' },
     campos: [
-      { chave: 'pontos', rotulo: 'Pontos', tipo: 'numero', unidade: 'pts' },
-      { chave: 'fpsMedio', rotulo: 'FPS médio', tipo: 'numero', unidade: 'FPS' },
+      { chave: 'pontos', rotulo: 'Pontos', unidade: 'pts' },
+      { chave: 'fpsMedio', rotulo: 'FPS médio', unidade: 'FPS' },
     ],
   },
   {
@@ -72,23 +75,10 @@ export const BATERIA: readonly ItemBateria[] = [
     mede: 'Velocidade de leitura e escrita do armazenamento.',
     importa: { rotulo: 'TXT', aceita: '.txt' },
     campos: [
-      { chave: 'leituraSeq', rotulo: 'Leitura sequencial', tipo: 'numero', unidade: 'MB/s' },
-      { chave: 'escritaSeq', rotulo: 'Escrita sequencial', tipo: 'numero', unidade: 'MB/s' },
-      { chave: 'leitura4k', rotulo: 'Leitura 4K', tipo: 'numero', unidade: 'MB/s' },
-      { chave: 'escrita4k', rotulo: 'Escrita 4K', tipo: 'numero', unidade: 'MB/s' },
-    ],
-  },
-  {
-    id: 'cyberpunk',
-    nome: 'Cyberpunk 2077',
-    mede: 'FPS de verdade em jogo. Opcional e fora da nota: serve pra conferir o FPS estimado.',
-    importa: { rotulo: 'summary.json', aceita: '.json' },
-    foraDaNota: true,
-    campos: [
-      { chave: 'fpsMedio', rotulo: 'FPS médio', tipo: 'numero', unidade: 'FPS' },
-      { chave: 'fpsMinimo', rotulo: 'FPS mínimo', tipo: 'numero', unidade: 'FPS' },
-      { chave: 'preset', rotulo: 'Preset', tipo: 'select', opcoes: PRESETS_CYBERPUNK, padrao: 'Alto' },
-      { chave: 'resolucao', rotulo: 'Resolução', tipo: 'select', opcoes: RESOLUCOES_CYBERPUNK, padrao: '1080p' },
+      { chave: 'leituraSeq', rotulo: 'Leitura sequencial', unidade: 'MB/s' },
+      { chave: 'escritaSeq', rotulo: 'Escrita sequencial', unidade: 'MB/s' },
+      { chave: 'leitura4k', rotulo: 'Leitura 4K', unidade: 'MB/s' },
+      { chave: 'escrita4k', rotulo: 'Escrita 4K', unidade: 'MB/s' },
     ],
   },
 ];

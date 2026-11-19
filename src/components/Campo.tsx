@@ -8,6 +8,8 @@ interface Base {
   rotulo: ReactNode;
   dica?: ReactNode;
   erro?: string;
+  /** O erro aparece enquanto a pessoa digita: role="alert", pro leitor de tela anunciar na hora. */
+  erroAlerta?: boolean;
   className?: string;
 }
 
@@ -16,6 +18,7 @@ function Moldura({
   rotulo,
   dica,
   erro,
+  erroAlerta,
   className,
   children,
 }: Base & { id: string; children: ReactNode }) {
@@ -31,7 +34,7 @@ function Moldura({
         </p>
       ) : null}
       {erro ? (
-        <p className="campo-erro" id={`${id}-erro`}>
+        <p className="campo-erro" id={`${id}-erro`} role={erroAlerta ? 'alert' : undefined}>
           {erro}
         </p>
       ) : null}
@@ -109,9 +112,19 @@ interface CampoTextoProps extends Base {
   placeholder?: string;
   tipo?: 'text' | 'search';
   autoFocus?: boolean;
+  /** Limite de caracteres (padrão: 60). */
+  maxLength?: number;
 }
 
-export function CampoTexto({ valor, aoMudar, placeholder, tipo = 'text', autoFocus, ...base }: CampoTextoProps) {
+export function CampoTexto({
+  valor,
+  aoMudar,
+  placeholder,
+  tipo = 'text',
+  autoFocus,
+  maxLength = MAX_TEXTO,
+  ...base
+}: CampoTextoProps) {
   const id = useId();
   return (
     <Moldura id={id} {...base}>
@@ -120,11 +133,11 @@ export function CampoTexto({ valor, aoMudar, placeholder, tipo = 'text', autoFoc
         autoFocus={autoFocus}
         className="campo-input"
         type={tipo}
-        maxLength={MAX_TEXTO}
+        maxLength={maxLength}
         autoComplete="off"
         value={valor}
         placeholder={placeholder}
-        onChange={(e) => aoMudar(e.target.value.slice(0, MAX_TEXTO))}
+        onChange={(e) => aoMudar(e.target.value.slice(0, maxLength))}
         aria-invalid={base.erro ? true : undefined}
         aria-describedby={descritoPor(id, base.dica, base.erro)}
       />

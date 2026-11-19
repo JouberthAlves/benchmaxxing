@@ -1,0 +1,225 @@
+/* Jogos acompanhados (v0.4.0): chips, configuração por jogo, blocos e tabela. */
+
+.escolha-jogos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Chip desligado: borda --line-controle. Ligado: fundo --eu-bg, borda --brand, texto --brand-hi.
+   O chip liga com fade de fundo e borda (120 ms). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 12px;
+  border: 1px solid var(--line-controle);
+  border-radius: 15px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 0.875rem;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+  transition:
+    background-color 120ms var(--curva),
+    border-color 120ms var(--curva),
+    color 120ms var(--curva),
+    scale 80ms var(--curva);
+}
+
+.chip:hover {
+  background: var(--sel);
+}
+
+.chip:active {
+  scale: 0.97;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--eu-bg);
+  border-color: var(--brand);
+  color: var(--brand-hi);
+}
+
+.chip--acao {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.chip--acao:hover {
+  color: var(--fg);
+}
+
+.outro-jogo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.outro-jogo .campo {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.outro-jogo .botoes {
+  padding-top: 21px;
+}
+
+.jogos-config {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jogo-config {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.jogo-config:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.jogo-config-nome {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.jogo-config-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 13rem) minmax(0, 1fr);
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .jogo-config-campos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .jogo-config-trecho {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Blocos de jogo (Nova rodada, Comparar, Meu PC): entram com fade e translateY de 6 px (160 ms),
+   escalonados em 40 ms (o atraso vem no style de cada bloco). */
+.jogo-bloco {
+  animation: jogo-entrar 160ms var(--curva) backwards;
+}
+
+@keyframes jogo-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A etiqueta "importado"/"digitado" entra com fade. */
+.etiqueta-entrar {
+  animation: etiqueta-entrar 160ms var(--curva);
+}
+
+@keyframes etiqueta-entrar {
+  from {
+    opacity: 0;
+  }
+}
+
+.jogo-tabela {
+  max-width: 44rem;
+}
+
+.jogo-col-metrica {
+  width: 30%;
+}
+
+.jogo-condicoes {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 13rem);
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.jogos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jogos-lista > li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.jogos-lista > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.jogo-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jogo-condicao {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.dialogo-jogos .escolha-jogos {
+  max-height: min(60vh, 34rem);
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+
+.jogos-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.jogos-topo > p {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.jogo-nota {
+  font-size: 0.8125rem;
+}

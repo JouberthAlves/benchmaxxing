@@ -386,3 +386,106 @@ pega a lista do Select, que abre num portal fora da casca). As animações que j
 - **Temas futuros:** o atributo `data-tema` vai no `<html>`, porque a lista do Select abre num portal
   fora de `.app`.
 - **Versão:** `package.json` → `__VERSAO__` (define do Vite) → pé da coluna das abas.
+
+
+---
+
+# v0.4.0: boas-vindas e jogos acompanhados (pedido do usuário, 2026-11-19)
+Esqueletos aprovados: `docs/boas-vindas.html`. Vale a opção **A · Passo a passo**, com o "Passo 1 com os ajustes" e o
+efeito **Shuffle** do nome. As opções B e C e os efeitos Decrypted e Split ficam de fora. Visual, tokens, componentes do
+shadcn e regras de movimento continuam os da 0.3.0.
+
+## Perfil (dados do usuário)
+- Tipo novo `Perfil` em `domain/tipos.ts`:
+  - `iniciais` (3 letras A–Z);
+  - `specs` (as peças, no mesmo formato de `Specs`, com `armazenamento[]`);
+  - `jogos` (`JogoAcompanhado[]`);
+  - `boasVindasConcluida: boolean`.
+- `JogoAcompanhado = { id, nome, resolucao: '1080p'|'1440p'|'4K', preset: string, trecho: string }`. O `trecho` diz o que
+  foi medido ("benchmark do jogo", "mapa de benchmark da comunidade", "1 minuto fixo na missão X"), texto com `maxLength` 80.
+- A `Plataforma` ganha `lerPerfil(): Promise<Perfil | null>` e `salvarPerfil(p: Perfil): Promise<void>`. No navegador, o
+  perfil fica no `localStorage`, chave `benchmaxxing.perfil.v1`, com try/catch e memória como reserva. No Electron vai ser
+  o SQLite (depois). Um contexto React (`PerfilContexto`) dá o perfil e `atualizarPerfil` para o app inteiro.
+- As iniciais do Ranking (campo das letras grandes), o Meu PC e a boas-vindas leem e gravam o mesmo perfil. O
+  `useEstadoGuardado` de `meupc.*` some e vira o perfil.
+
+## Boas-vindas (tela cheia, sem a coluna de abas)
+- Aparece quando `boasVindasConcluida` é falso, ou quando a URL tem `?boas-vindas`. Ao concluir, grava o perfil e abre o
+  Ranking. No Meu PC entra o botão "Ver a boas-vindas de novo", que reabre a tela já preenchida com os dados atuais.
+- Barra de progresso de 3 segmentos no topo (o preenchido em `--brand`); "Voltar" (ghost) e "Continuar" (primário). `Esc`
+  não fecha (não é diálogo). Texto, títulos e layout iguais aos esqueletos.
+- **Passo 1 · Suas iniciais:**
+  - em cima, o **logo** (`benchmaxxing-icon-escuro.svg`, ~104 px) e o nome **"Benchmaxxing"** com o componente
+    **Shuffle do React Bits**: `npx shadcn@latest add https://reactbits.dev/r/Shuffle-TS-TW` ou `@react-bits/Shuffle-TS-TW`;
+    se nenhum dos dois funcionar, copiar o fonte TS+TW do repositório `davidhdev/react-bits` (MIT) e citar no topo do arquivo;
+  - o Shuffle roda com `shuffleDirection="right"`, `duration={0.35}`, `animationMode="evenodd"`, `stagger={0.03}`,
+    `shuffleTimes={1}`, `triggerOnce`, `respectReducedMotion` e `triggerOnHover` ligado (repetir ao passar o mouse é
+    resposta ao usuário, não loop);
+  - "maxx" sai em `--brand-hi` dentro da mesma animação, nunca em 3 instâncias separadas. Se o componente não deixar
+    colorir letras, estilizar pelos elementos de letra que ele gera;
+  - o logo entra antes do nome: a lâmina listrada com fade de 300 ms e a cheia com `scaleY` 0,15 → 1 (origem embaixo),
+    520 ms, atraso de 160 ms e curva `cubic-bezier(0.22,1,0.36,1)`; o nome começa 260 ms depois;
+  - embaixo: "Bem-vindo ao Benchmaxxing", a linha "Digite as suas iniciais. É assim que o seu PC aparece no placar." e o
+    **InputOTP do shadcn** (`npx shadcn@latest add input-otp`) com 3 caixas de ~80×96 px, letra Barlow 300 ~56 px, só
+    letras (pattern A–Z, maiúscula automática, colar "jba" vira "JBA"). A caixa ativa tem borda `--brand` e cursor
+    piscando só enquanto está em foco. A letra entra com `scale` 0,8 → 1 (120 ms). "Continuar" fica desabilitado até ter
+    3 letras.
+- **Passo 2 · Seu PC:** "Confira as peças do seu PC".
+  - lista CPU, GPU, placa-mãe, RAM, armazenamento (um ou mais, com "+ Adicionar disco") e fonte (watts + certificação, os
+    mesmos campos e validações do Meu PC);
+  - cada peça tem "Trocar", que abre a busca na base que já existe (`BuscaPeca`);
+  - no Electron, as peças vêm de `lerSpecsDoPc()`. No navegador vem `null`: a lista começa vazia ("Escolher" em cada
+    linha) e há o botão "Usar o PC de exemplo", que preenche com o PC de exemplo e mostra o selo EXEMPLO;
+  - "Continuar" exige CPU, GPU, RAM e um disco; placa-mãe e fonte podem ficar pra depois ("não sei").
+- **Passo 3 · Jogos (opcional):** "Quais jogos você quer acompanhar?".
+  - chips dos 7 jogos que o FPS estimado já conhece (estilo do chip ligado: fundo `--eu-bg`, borda `--brand`, texto
+    `--brand-hi`);
+  - "+ Outro jogo" abre um campo de nome (`maxLength` 60);
+  - cada jogo escolhido mostra resolução e preset (`Select`) e o trecho (`Input`), já sugeridos: 1080p e o preset da
+    tabela de FPS;
+  - botões "Pular" (ghost) e "Concluir" (primário).
+- **Movimento:** troca de passo com fade e `translateX` de 24 px (200 ms, curva do app), o segmento da barra preenchendo
+  com `scaleX` (240 ms) e o chip ligando com fade de fundo e borda (120 ms). Tudo instantâneo com movimento reduzido.
+
+## Jogos acompanhados
+- Os jogos ficam fora da nota (decisão do usuário).
+- **Bateria:** o Cyberpunk sai da lista da bateria e vira um jogo acompanhado, marcado por padrão no perfil de exemplo. O
+  importador dele continua o `summary.json`.
+- **Nova rodada:** passa a ter 4 passos: 1 · Antes de rodar → 2 · Bateria → **3 · Jogos (fora da nota)** → 4 · Concluir.
+  - No passo 3, um bloco por jogo acompanhado: nome; "1080p · Alto · benchmark do jogo" vindo do perfil; o estado
+    (pendente, importado ou digitado); e a tabela Métrica | Rodada anterior | Esta rodada | Diferença, com FPS médio, 1%
+    low, 0,1% low e mínimo. A diferença vai em `--ok` ou `--erro` (maior = melhor); a unidade "FPS" é pequena e apagada.
+  - Entrada: área de soltar "Solte o arquivo do CapFrameX (JSON ou CSV) ou do PresentMon (CSV) aqui, ou clique pra
+    escolher" (no Cyberpunk, também o `summary.json`). No navegador, soltar só marca "importado (exemplo)", como na
+    bateria. Ou "Digitar resultado" com os 4 campos numéricos, com as mesmas validações dos campos de número.
+  - Resolução ou preset diferente da rodada anterior: aviso `--aviso`, "A comparação não vale: na rodada anterior foi
+    1080p · Alto." O `Select` de resolução e preset fica no bloco pra quem quiser mudar.
+  - "+ Acompanhar outro jogo" abre um `Dialog` do shadcn com o mesmo formulário do passo 3 da boas-vindas e grava no
+    perfil. Cada bloco tem "Parar de acompanhar", que pede confirmação no próprio diálogo e não apaga as medições antigas.
+  - Dica de cada métrica no rótulo (`title` e texto pra leitor de tela): "1% low: média do 1% de quadros mais lentos".
+  - Concluir mostra quantos jogos foram medidos; jogo sem medição não bloqueia nada.
+- **Comparar:** seção nova "Jogos", com uma tabela por jogo medido nas duas rodadas, igual à da Nova rodada. Se o jogo só
+  foi medido em uma delas: "Sem medição na Rodada X". Com 1 rodada só, mostra os valores dela.
+- **FPS estimado:** a "Conferência" vira uma lista, uma linha por jogo acompanhado e medido na rodada mais recente:
+  "Cyberpunk 2077 medido: 62 FPS (1080p, Alto). Estimado: 55–70." Jogo fora da tabela de estimativa: "sem estimativa".
+- **Meu PC:** seção "Jogos acompanhados" com a lista, "+ Acompanhar outro jogo" e "Parar de acompanhar"; mais o botão
+  "Ver a boas-vindas de novo".
+- **Dados de exemplo:** rodadas 1, 2 e 3 com Cyberpunk 2077 (1080p · Alto: r1 58/44/36/33, r2 62/48/39/35, r3 61/47/38/34)
+  e Counter-Strike 2 (1080p · Muito alto: r1 290/180/140/120, r2 305/195/150/128; r3 sem medição), na ordem médio / 1% /
+  0,1% / mínimo. O perfil de exemplo acompanha esses dois jogos.
+- `Rodada` ganha `jogos?: MedicaoJogo[]`, com
+  `MedicaoJogo = { jogoId, origem: 'importado'|'digitado', resolucao, preset, fpsMedio, low1, low01, minimo, arquivo? }`.
+- **Movimento:** os blocos de jogo entram com fade e `translateY` de 6 px (160 ms, escalonado em 40 ms); o `Dialog` abre
+  com fade e escala 0,96 → 1 (140 ms); a linha "importado" entra com fade.
+
+## Versão
+- `package.json` → `0.4.0` (MINOR: coisa nova que não quebra nada). O CHANGELOG fica com o orquestrador.
+
+## Cuidados
+- Componentes novos do shadcn (`input-otp`, `dialog` e o que mais entrar): trocar os ícones do Lucide pelos de
+  `ui/icones.tsx` (o X do Dialog vira um SVG próprio) e conferir que `lucide-react` não entrou no `package.json`.
+- O Shuffle usa GSAP (`gsap` e o plugin `SplitText`): instalar as dependências que ele pedir e conferir a licença no
+  `package.json`.
+- Nada de hex fora de `tokens.css` (o SVG do logo é exceção); `prefers-reduced-motion` desliga tudo, inclusive o Shuffle e
+  o Dialog.
+- Sem rolagem lateral de 960 a 1920 px, inclusive na boas-vindas.

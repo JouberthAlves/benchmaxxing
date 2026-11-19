@@ -51,3 +51,12 @@ export function IconeCheck(props: Props) {
     </Base>
   );
 }
+
+/** X do botão de fechar do Dialog (no lugar do XIcon do Lucide). */
+export function IconeFechar(props: Props) {
+  return (
+    <Base {...props}>
+      <path d="M4 4l8 8M12 4l-8 8" />
+    </Base>
+  );
+}

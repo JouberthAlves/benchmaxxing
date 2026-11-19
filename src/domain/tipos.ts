@@ -26,14 +26,13 @@ export interface Specs {
   armazenamento: Armazenamento[];
 }
 
-export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo' | 'cyberpunk';
+/** v0.4.0: o Cyberpunk 2077 saiu da bateria e virou um jogo acompanhado (ver MedicaoJogo). */
+export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo';
 
 export interface ResultadoBench {
   bench: IdBench;
   origem: 'importado' | 'digitado';
   valores: Record<string, number>;
-  /** Valores que não são número (preset e resolução do Cyberpunk). */
-  textos?: Record<string, string>;
   arquivo?: string;
 }
 
@@ -54,6 +53,8 @@ export interface Rodada {
   condicoes: Condicoes;
   resultados: ResultadoBench[];
   completa: boolean;
+  /** Jogos acompanhados medidos nesta rodada (fora da nota). */
+  jogos?: MedicaoJogo[];
 }
 
 export interface NotaPeca {
@@ -85,4 +86,56 @@ export interface FpsFaixa {
   preset: string;
   min: number;
   max: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* v0.4.0: perfil e jogos acompanhados                                 */
+/* ------------------------------------------------------------------ */
+
+/** Jogo que o usuário acompanha de rodada em rodada (fora da nota). */
+export interface JogoAcompanhado {
+  id: string;
+  nome: string;
+  resolucao: Resolucao;
+  preset: string;
+  /** O que foi medido: "benchmark do jogo", "mapa de benchmark da comunidade"… (até 80 caracteres). */
+  trecho: string;
+}
+
+/** FPS de um jogo acompanhado numa rodada. */
+export interface MedicaoJogo {
+  jogoId: string;
+  /** Nome do jogo quando foi medido: o Comparar mostra esse nome mesmo depois de "Parar de acompanhar". */
+  nome: string;
+  origem: 'importado' | 'digitado';
+  resolucao: Resolucao;
+  preset: string;
+  fpsMedio: number;
+  /** 1% low: média do 1% de quadros mais lentos. */
+  low1: number;
+  /** 0,1% low: média do 0,1% de quadros mais lentos. */
+  low01: number;
+  minimo: number;
+  arquivo?: string;
+}
+
+/**
+ * Peças do perfil: o formato de `Specs` (com `armazenamento[]`), mas placa-mãe e fonte podem
+ * ficar pra depois (null = "não sei"), como a boas-vindas permite.
+ */
+export type SpecsPerfil = Omit<Specs, 'placa' | 'fonte'> & {
+  placa: Peca | null;
+  fonte: Specs['fonte'] | null;
+};
+
+export interface Perfil {
+  /** Versão do formato gravado (hoje 1). Perfil sem versão é migrado ao ler (ver migrarPerfil). */
+  versao?: 1;
+  /** 3 letras de A a Z. */
+  iniciais: string;
+  specs: SpecsPerfil;
+  jogos: JogoAcompanhado[];
+  boasVindasConcluida: boolean;
+  /** true quando as peças vieram do PC de exemplo (mostra o selo EXEMPLO). */
+  specsDeExemplo?: boolean;
 }

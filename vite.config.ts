@@ -14,4 +14,13 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // O Vite 8 tira os comentários legais quando minifica (comments.legal = !minify). A licença
+        // da GSAP proíbe remover os avisos (/*! @license … gsap.com/standard-license */): ficam no bundle.
+        comments: { legal: true },
+      },
+    },
+  },
 });

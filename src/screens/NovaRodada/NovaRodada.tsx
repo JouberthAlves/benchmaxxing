@@ -7,22 +7,26 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Aviso } from '../../components/Aviso';
 import { CampoTexto } from '../../components/Campo';
 import { Painel } from '../../components/Painel';
-import { nomeCurto } from '../../data/derivados';
-import { rodadasExemplo } from '../../data/exemplo';
+import { nomeCurto, rodadaBase } from '../../data/derivados';
 import type { IdBench } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
+import { usePerfil } from '../../perfil';
 import { usePlataforma } from '../../platform/plataforma';
-import { BATERIA } from './bateria';
+import { BATERIA, ROTULO_ESTADO } from './bateria';
+import { estadoDoJogo, type EstadoJogo } from './estadoJogo';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
+import { JogosRodada } from './JogosRodada';
+import '../../components/jogos/jogos.css';
 import './NovaRodada.css';
 
 type Cenario = 'primeira' | 'seguinte';
-type Passo = 1 | 2 | 3;
+type Passo = 1 | 2 | 3 | 4;
 
 const TITULOS: Record<Passo, string> = {
   1: 'Antes de rodar',
   2: 'Bateria',
-  3: 'Concluir',
+  3: 'Jogos (fora da nota)',
+  4: 'Concluir',
 };
 
 function estadosIniciais(): Record<IdBench, EstadoItem> {
@@ -32,7 +36,6 @@ function estadosIniciais(): Record<IdBench, EstadoItem> {
     cpuz: { estado: 'pendente' },
     furmark2: { estado: 'pendente' },
     crystaldiskmark: { estado: 'pendente' },
-    cyberpunk: { estado: 'pendente' },
   };
 }
 
@@ -45,6 +48,9 @@ export function NovaRodada() {
   const [conferidos, setConferidos] = useEstadoGuardado<Record<string, boolean>>('nova.conferidos', {});
   const [estados, setEstados] = useEstadoGuardado<Record<IdBench, EstadoItem>>('nova.estados', estadosIniciais);
   const [nome, setNome] = useEstadoGuardado('nova.nome', '');
+  const [estadosJogos, setEstadosJogos] = useEstadoGuardado<Record<string, EstadoJogo>>('nova.jogos', {});
+  const { perfil } = usePerfil();
+  const jogos = perfil.jogos;
 
   // Arquivo solto fora da área de soltar: o navegador abriria o arquivo e sairia do app.
   useEffect(() => {
@@ -57,12 +63,16 @@ export function NovaRodada() {
     };
   }, []);
 
-  const base = rodadasExemplo[0];
+  // A base da comparação: a rodada completa mais recente (a mesma da Conferência do FPS estimado).
+  const base = rodadaBase();
   const cond = base?.condicoes;
   const nomeBase = base ? nomeCurto(base).toLowerCase() : 'rodada anterior';
   const checklist = cond
     ? [
-        { id: 'gabinete', texto: `${cond.gabineteFechado ? 'Gabinete fechado' : 'Gabinete aberto'} (como na ${nomeBase})` },
+        {
+          id: 'gabinete',
+          texto: `${cond.gabineteFechado ? 'Gabinete fechado' : 'Gabinete aberto'} (como na ${nomeBase})`,
+        },
         { id: 'energia', texto: `Mesmo plano de energia (${cond.planoEnergia})` },
         { id: 'driver', texto: `Mesma versão do driver da GPU (${cond.versaoDriverGpu})` },
         { id: 'bios', texto: `Mesmo perfil da BIOS (${cond.perfilBios})` },
@@ -75,10 +85,11 @@ export function NovaRodada() {
     : [];
   const totalConferidos = checklist.filter((c) => conferidos[c.id]).length;
 
-  const daNota = BATERIA.filter((b) => !b.foraDaNota);
+  // A bateria inteira conta para a nota (os jogos ficam fora, no passo 3).
+  const daNota = BATERIA;
   const feitosDaNota = daNota.filter((b) => estados[b.id].estado !== 'pendente');
   const faltandoDaNota = daNota.filter((b) => estados[b.id].estado === 'pendente');
-  const cyberpunkFeito = estados.cyberpunk.estado !== 'pendente';
+  const jogosMedidos = jogos.filter((j) => estadoDoJogo(j, estadosJogos).estado !== 'pendente');
 
   const notaSemImportar = plataforma.podeRodarPrograma()
     ? 'O app roda este teste sozinho.'
@@ -91,7 +102,12 @@ export function NovaRodada() {
         : `${totalConferidos} de ${checklist.length} itens conferidos.`;
     }
     if (p === 2) {
-      return `${feitosDaNota.length} de ${daNota.length} testes da nota feitos${cyberpunkFeito ? ', mais o Cyberpunk 2077' : ''}.`;
+      return `${feitosDaNota.length} de ${daNota.length} testes da nota feitos.`;
+    }
+    if (p === 3) {
+      return jogos.length === 0
+        ? 'Nenhum jogo acompanhado.'
+        : `${jogosMedidos.length} de ${jogos.length} ${jogos.length === 1 ? 'jogo medido' : 'jogos medidos'} (fora da nota).`;
     }
     return 'Resumo, nome da rodada e cálculo da nota.';
   }
@@ -99,7 +115,7 @@ export function NovaRodada() {
   function cabecalho(p: Passo) {
     return (
       <>
-        <span className="passo-num">Passo {p} de 3 · </span>
+        <span className="passo-num">Passo {p} de 4 · </span>
         {TITULOS[p]}
       </>
     );
@@ -130,7 +146,7 @@ export function NovaRodada() {
       <div className="tela-cab">
         <div>
           <h1 className="tela-titulo">Nova rodada</h1>
-          <p className="tela-sub">Três passos: conferir, rodar a bateria e concluir.</p>
+          <p className="tela-sub">Quatro passos: conferir, rodar a bateria, medir os jogos e concluir.</p>
         </div>
         <div className="seletor">
           <span className="seletor-rotulo" id={idCenario}>
@@ -234,7 +250,7 @@ export function NovaRodada() {
                   Voltar
                 </Button>
                 <Button type="button" onClick={() => setPasso(3)}>
-                  Continuar para concluir
+                  Continuar para os jogos
                 </Button>
               </div>
             </div>,
@@ -244,6 +260,41 @@ export function NovaRodada() {
         <li>
           {painelPasso(
             3,
+            <div className="passo-corpo">
+              <JogosRodada
+                jogos={jogos}
+                estados={estadosJogos}
+                aoMudar={(id, e) => setEstadosJogos((v) => ({ ...v, [id]: e }))}
+                aoArquivo={(jogo, arquivo) => {
+                  void plataforma.lerArquivo(arquivo).then((lido) => {
+                    setEstadosJogos((v) => ({
+                      ...v,
+                      [jogo.id]: {
+                        ...estadoDoJogo(jogo, v),
+                        estado: 'importado',
+                        arquivo: lido.nome,
+                        valores: undefined,
+                      },
+                    }));
+                  });
+                }}
+              />
+              <div className="botoes">
+                <Button type="button" variant="outline" onClick={() => setPasso(2)}>
+                  Voltar
+                </Button>
+                <Button type="button" onClick={() => setPasso(4)}>
+                  Continuar para concluir
+                </Button>
+              </div>
+            </div>,
+            true,
+          )}
+        </li>
+
+        <li>
+          {painelPasso(
+            4,
             <div className="passo-corpo">
               <CampoTexto
                 className="concluir-nome"
@@ -266,22 +317,24 @@ export function NovaRodada() {
                     const e = estados[b.id];
                     return (
                       <tr key={b.id}>
-                        <th scope="row">
-                          {b.nome}
-                          {b.foraDaNota ? <span className="mudo"> (fora da nota)</span> : null}
-                        </th>
+                        <th scope="row">{b.nome}</th>
                         <td className={e.estado === 'pendente' ? 'mudo' : 'cor-ok'}>
-                          {e.estado === 'pendente'
-                            ? 'pendente'
-                            : e.estado === 'importado'
-                              ? `importado (exemplo)${e.arquivo ? `: ${e.arquivo}` : ''}`
-                              : 'digitado'}
+                          {ROTULO_ESTADO[e.estado]}
+                          {e.estado === 'importado' && e.arquivo ? `: ${e.arquivo}` : null}
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+              <p className="concluir-jogos">
+                {jogos.length === 0
+                  ? 'Nenhum jogo acompanhado nesta rodada.'
+                  : `Jogos medidos: ${jogosMedidos.length} de ${jogos.length} (fora da nota).`}
+                {jogosMedidos.length > 0 ? (
+                  <span className="mudo"> {jogosMedidos.map((j) => j.nome).join(', ')}.</span>
+                ) : null}
+              </p>
               {faltandoDaNota.length > 0 ? (
                 <Aviso>
                   <strong className="cor-aviso">Sua nota será afetada:</strong> faltam testes da bateria (
@@ -290,7 +343,7 @@ export function NovaRodada() {
                 </Aviso>
               ) : null}
               <div className="botoes">
-                <Button type="button" variant="outline" onClick={() => setPasso(2)}>
+                <Button type="button" variant="outline" onClick={() => setPasso(3)}>
                   Voltar
                 </Button>
                 <Button type="button" onClick={() => irPara('nota')}>

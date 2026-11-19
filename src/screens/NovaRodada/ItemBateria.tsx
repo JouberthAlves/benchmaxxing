@@ -1,10 +1,8 @@
 import { useId, useState, type FormEvent } from 'react';
 import { lerNumero } from '../../domain/formato';
 import { Button } from '@/components/ui/button';
-import { CampoNumero, CampoSelect } from '../../components/Campo';
-import type { ItemBateria } from './bateria';
-
-export type Estado = 'pendente' | 'importado' | 'digitado';
+import { CampoNumero } from '../../components/Campo';
+import { ROTULO_ESTADO, type CampoBench, type Estado, type ItemBateria } from './bateria';
 
 export interface EstadoItem {
   estado: Estado;
@@ -20,12 +18,6 @@ interface Props {
   aoDigitar: (valores: Record<string, string>) => void;
 }
 
-const ROTULO_ESTADO: Record<Estado, string> = {
-  pendente: 'pendente',
-  importado: 'importado (exemplo)',
-  digitado: 'digitado',
-};
-
 export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDigitar }: Props) {
   const idForm = useId();
   const [aberto, setAberto] = useState(false);
@@ -34,10 +26,7 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
     <li className="bench">
       <div className="bench-cab">
         <div className="bench-texto">
-          <h3 className="bench-nome">
-            {item.nome}
-            {item.foraDaNota ? <span className="etiqueta etiqueta--mudo">opcional, fora da nota</span> : null}
-          </h3>
+          <h3 className="bench-nome">{item.nome}</h3>
           <p className="bench-mede">{item.mede}</p>
         </div>
         <p className="bench-estado">
@@ -71,7 +60,8 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
       {aberto ? (
         <FormularioBench
           id={idForm}
-          item={item}
+          nome={item.nome}
+          campos={item.campos}
           iniciais={estado.valores}
           aoSalvar={(v) => {
             aoDigitar(v);
@@ -84,14 +74,17 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
   );
 }
 
-function ZonaSoltar({
+/** Área de soltar arquivo (bateria e jogos acompanhados). No navegador só marca "importado (exemplo)". */
+export function ZonaSoltar({
   rotulo,
   aceita,
   aoArquivo,
+  texto = 'Solte o arquivo aqui ou clique pra escolher',
 }: {
   rotulo: string;
   aceita: string;
   aoArquivo: (arquivo: File) => void;
+  texto?: string;
 }) {
   const id = useId();
   const [sobre, setSobre] = useState(false);
@@ -114,7 +107,7 @@ function ZonaSoltar({
         if (arquivo) aoArquivo(arquivo);
       }}
     >
-      <span>Solte o arquivo aqui ou clique pra escolher</span>
+      <span>{texto}</span>
       <span className="soltar-formato">{rotulo}</span>
       <input
         id={id}
@@ -131,33 +124,42 @@ function ZonaSoltar({
   );
 }
 
-function FormularioBench({
+/**
+ * Formulário de "Digitar resultado": números com a validação de CampoNumero. `conferir` (jogos)
+ * olha os valores enquanto a pessoa digita e, se achar problema, avisa e não deixa salvar.
+ */
+export function FormularioBench({
   id,
-  item,
+  nome,
+  campos,
   iniciais,
   aoSalvar,
   aoCancelar,
+  conferir,
 }: {
   id: string;
-  item: ItemBateria;
+  nome: string;
+  campos: readonly CampoBench[];
   iniciais?: Record<string, string>;
   aoSalvar: (valores: Record<string, string>) => void;
   aoCancelar: () => void;
+  conferir?: (valores: Record<string, number | null>) => string | undefined;
 }) {
   const [valores, setValores] = useState<Record<string, string>>(() => {
     const v: Record<string, string> = {};
-    for (const c of item.campos) {
-      v[c.chave] = iniciais?.[c.chave] ?? (c.tipo === 'select' ? (c.padrao ?? c.opcoes?.[0] ?? '') : '');
-    }
+    for (const c of campos) v[c.chave] = iniciais?.[c.chave] ?? '';
     return v;
   });
   const [tentou, setTentou] = useState(false);
-  const faltando = item.campos.filter((c) => (c.tipo === 'select' ? !valores[c.chave] : lerNumero(valores[c.chave] ?? '') === null));
+  const numeros: Record<string, number | null> = {};
+  for (const c of campos) numeros[c.chave] = lerNumero(valores[c.chave] ?? '');
+  const faltando = campos.filter((c) => numeros[c.chave] === null);
+  const problema = conferir?.(numeros);
 
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTentou(true);
-    if (faltando.length === 0) aoSalvar(valores);
+    if (faltando.length === 0 && !problema) aoSalvar(valores);
   }
 
   function mudar(chave: string, valor: string) {
@@ -165,29 +167,33 @@ function FormularioBench({
   }
 
   return (
-    <form id={id} className="bench-form" onSubmit={enviar} noValidate aria-label={`Resultado do ${item.nome}`}>
+    <form id={id} className="bench-form" onSubmit={enviar} noValidate aria-label={`Resultado do ${nome}`}>
       <div className="bench-form-campos">
-        {item.campos.map((c) =>
-          c.tipo === 'select' ? (
-            <CampoSelect
-              key={c.chave}
-              rotulo={c.rotulo}
-              valor={valores[c.chave] ?? ''}
-              aoMudar={(v) => mudar(c.chave, v)}
-              opcoes={(c.opcoes ?? []).map((o) => ({ valor: o, rotulo: o }))}
-            />
-          ) : (
-            <CampoNumero
-              key={c.chave}
-              rotulo={c.rotulo}
-              unidade={c.unidade}
-              valor={valores[c.chave] ?? ''}
-              aoMudar={(v) => mudar(c.chave, v)}
-              erro={tentou && !valores[c.chave] ? 'Preencha este campo.' : undefined}
-            />
-          ),
-        )}
+        {campos.map((c) => (
+          <CampoNumero
+            key={c.chave}
+            rotulo={
+              c.dica ? (
+                <>
+                  <span title={`${c.rotulo}: ${c.dica}`}>{c.rotulo}</span>
+                  <span className="sr-only">: {c.dica}</span>
+                </>
+              ) : (
+                c.rotulo
+              )
+            }
+            unidade={c.unidade}
+            valor={valores[c.chave] ?? ''}
+            aoMudar={(v) => mudar(c.chave, v)}
+            erro={tentou && !valores[c.chave] ? 'Preencha este campo.' : undefined}
+          />
+        ))}
       </div>
+      {problema ? (
+        <p className="campo-erro" role="alert">
+          {problema}
+        </p>
+      ) : null}
       {tentou && faltando.length > 0 ? (
         <p className="campo-erro" role="alert">
           Faltam {faltando.length} {faltando.length === 1 ? 'campo' : 'campos'} para salvar.

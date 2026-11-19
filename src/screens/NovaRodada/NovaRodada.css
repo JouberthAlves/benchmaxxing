@@ -172,6 +172,13 @@
   flex: none;
 }
 
+/* No bloco de jogo, "Digitar resultado" e "Parar de acompanhar" ficam no topo, sem esticar até a
+   altura da área de soltar arquivo. */
+.jogo-bloco .bench-acoes > [data-slot='button'],
+.jogo-bloco .bench-acoes > [data-slot='dialog-trigger'] {
+  align-self: flex-start;
+}
+
 .bench-sem-importar {
   flex: 1 1 18rem;
   min-width: 0;
