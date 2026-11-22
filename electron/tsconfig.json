@@ -1,0 +1,20 @@
+{
+  // Processo principal e preload do Electron (v0.6.0): tipos do Node, sem DOM. Fica fora do
+  // tsconfig da raiz pra o main.ts daqui não ser checado com a lib DOM ao lado do src/main.tsx.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["**/*.ts", "../forge.config.mts", "../vite.main.config.mts", "../vite.preload.config.mts"]
+}

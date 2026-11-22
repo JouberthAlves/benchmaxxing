@@ -1,0 +1,134 @@
+/**
+ * Banco local do app de desktop (v0.6.0): SQLite pelo `node:sqlite` do Electron, sem módulo nativo.
+ * Sem `import` de 'electron', pra rodar no Vitest (o Node do sistema também tem `node:sqlite`).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
+import type { Peca, Perfil } from '../src/domain/tipos';
+
+/** Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`). */
+const MIGRACOES: readonly string[] = [
+  // 1: o perfil, uma linha só, como JSON no mesmo formato versionado do navegador.
+  `CREATE TABLE perfil (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    dados TEXT NOT NULL,
+    atualizado_em TEXT NOT NULL
+  )`,
+];
+
+/** Versão mais nova do banco que este app conhece. */
+export const VERSAO_BANCO = MIGRACOES.length;
+
+/** Resultado de `migrar`: `banco-mais-novo` = app velho abrindo banco de um app mais novo (não mexe nele). */
+export type ResultadoMigracao =
+  | { estado: 'ok'; versaoAntes: number; versao: number }
+  | { estado: 'banco-mais-novo'; versao: number };
+
+/**
+ * Abre (ou cria) o banco e liga as opções. `:memory:` serve pros testes. Banco de um app mais novo
+ * (`user_version` maior que a conhecida) não troca de modo do diário: trocar pro WAL grava no arquivo.
+ */
+export function abrirBanco(caminho: string): DatabaseSync {
+  if (caminho !== ':memory:') fs.mkdirSync(path.dirname(caminho), { recursive: true });
+  const db = new DatabaseSync(caminho);
+  try {
+    // A espera vem antes do WAL: trocar o modo do diário pede a trava do arquivo.
+    db.exec('PRAGMA busy_timeout = 2000');
+    if (versaoDoBanco(db) <= VERSAO_BANCO) db.exec('PRAGMA journal_mode = WAL');
+    db.exec('PRAGMA foreign_keys = ON');
+  } catch (erro) {
+    db.close();
+    throw erro;
+  }
+  return db;
+}
+
+/** O `node:sqlite` não tem `transaction()`: BEGIN IMMEDIATE … COMMIT, com ROLLBACK se `fn` falhar. */
+export function emTransacao<T>(db: DatabaseSync, fn: () => T): T {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const resultado = fn();
+    db.exec('COMMIT');
+    return resultado;
+  } catch (erro) {
+    if (db.isTransaction) db.exec('ROLLBACK');
+    throw erro;
+  }
+}
+
+export function versaoDoBanco(db: DatabaseSync): number {
+  const linha = db.prepare('PRAGMA user_version').get() as { user_version?: unknown } | undefined;
+  return typeof linha?.user_version === 'number' ? linha.user_version : 0;
+}
+
+/**
+ * Roda as migrações que faltam, cada uma na sua transação, terminando com `PRAGMA user_version = N`.
+ * Banco com versão maior que a conhecida não é tocado.
+ */
+export function migrar(db: DatabaseSync): ResultadoMigracao {
+  const versaoAntes = versaoDoBanco(db);
+  if (versaoAntes > VERSAO_BANCO) return { estado: 'banco-mais-novo', versao: versaoAntes };
+  for (let n = versaoAntes + 1; n <= VERSAO_BANCO; n++) {
+    const sql = MIGRACOES[n - 1];
+    if (sql === undefined) break;
+    emTransacao(db, () => {
+      // Confere de novo dentro da trava: outra abertura pode ter migrado no meio do caminho.
+      if (versaoDoBanco(db) >= n) return;
+      db.exec(sql);
+      db.exec(`PRAGMA user_version = ${n}`);
+    });
+  }
+  return { estado: 'ok', versaoAntes, versao: versaoDoBanco(db) };
+}
+
+/** Perfil gravado, ou null se não há, se o JSON está quebrado ou se não passa no `migrarPerfil`. */
+export function lerPerfil(db: DatabaseSync): Perfil | null {
+  const linha = db.prepare('SELECT dados FROM perfil WHERE id = 1').get() as { dados?: unknown } | undefined;
+  if (typeof linha?.dados !== 'string') return null;
+  try {
+    return migrarPerfil(JSON.parse(linha.dados));
+  } catch {
+    return null;
+  }
+}
+
+/** Teto do perfil gravado, em caracteres do JSON (um perfil de verdade fica em poucos KB). */
+export const LIMITE_PERFIL_BYTES = 256 * 1024;
+
+function limparPeca(peca: Peca): Peca {
+  return { tipo: peca.tipo, nome: peca.nome, detalhes: { ...peca.detalhes } };
+}
+
+/**
+ * Cópia só com os campos do `Perfil`: o `migrarPerfil` confere a forma, mas mantém os campos
+ * desconhecidos, e o que vem do renderer não pode levar extras pro banco. Quem chama já conferiu.
+ */
+export function limparPerfil(perfil: Perfil): Perfil {
+  const { specs } = perfil;
+  return {
+    versao: VERSAO_PERFIL,
+    iniciais: perfil.iniciais,
+    boasVindasConcluida: perfil.boasVindasConcluida,
+    ...(perfil.specsDeExemplo === undefined ? {} : { specsDeExemplo: perfil.specsDeExemplo }),
+    jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
+    specs: {
+      cpu: limparPeca(specs.cpu),
+      gpu: limparPeca(specs.gpu),
+      placa: specs.placa === null ? null : limparPeca(specs.placa),
+      fonte: specs.fonte === null ? null : { watts: specs.fonte.watts, certificacao: specs.fonte.certificacao },
+      ram: { gb: specs.ram.gb, mhz: specs.ram.mhz, modulos: specs.ram.modulos, ddr: specs.ram.ddr },
+      armazenamento: specs.armazenamento.map(({ nome, tipo, gb }) => ({ nome, tipo, gb })),
+    },
+  };
+}
+
+/** Grava o perfil (upsert da linha única), só com os campos do `Perfil`. Quem chama já conferiu com `migrarPerfil`. */
+export function salvarPerfil(db: DatabaseSync, perfil: Perfil): void {
+  const dados = JSON.stringify(limparPerfil(perfil));
+  db.prepare(
+    `INSERT INTO perfil (id, dados, atualizado_em) VALUES (1, ?, ?)
+     ON CONFLICT (id) DO UPDATE SET dados = excluded.dados, atualizado_em = excluded.atualizado_em`,
+  ).run(dados, new Date().toISOString());
+}

@@ -1,4 +1,4 @@
-# Confere cada push e pull request no main: tipos, lint, testes e build.
+# Confere cada push e pull request no main: tipos, lint, testes, build e o empacotamento do Electron.
 # Roda no Windows porque o app é só pra Windows (e os importadores vão ler arquivos do Windows).
 name: CI
 
@@ -33,3 +33,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Confere que o app de desktop empacota (Electron Forge). Não gera o zip nem sobe artefato.
+      - run: npm run package

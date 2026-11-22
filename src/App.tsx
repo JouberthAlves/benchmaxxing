@@ -5,6 +5,7 @@ import { usePrefereMenosMovimento } from './components/movimento';
 import { perfilExemplo } from './data/exemplo';
 import type { Perfil } from './domain/tipos';
 import { NavegacaoContexto, type Aba, type ParametrosNav } from './navegacao';
+import { criarPlataformaElectron } from './platform/electron';
 import { criarPlataformaNavegador } from './platform/navegador';
 import { PerfilContexto, type PerfilValor } from './perfil';
 import { PlataformaContexto } from './platform/plataforma';
@@ -30,7 +31,11 @@ const ABAS: { id: Aba; rotulo: string }[] = [
 ];
 
 export function App() {
-  const plataforma = useMemo(() => criarPlataformaNavegador(), []);
+  // No desktop o preload expõe window.benchmaxxing (perfil no SQLite); no navegador ela não existe.
+  const plataforma = useMemo(
+    () => (window.benchmaxxing ? criarPlataformaElectron(window.benchmaxxing) : criarPlataformaNavegador()),
+    [],
+  );
   const reduzido = usePrefereMenosMovimento();
   const [aba, setAba] = useState<Aba>('ranking');
   const [parametros, setParametros] = useState<ParametrosNav>({});

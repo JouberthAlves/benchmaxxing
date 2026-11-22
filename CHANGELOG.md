@@ -14,6 +14,24 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.6.0] - 2026-11-22
+
+O Benchmaxxing agora também é um app de desktop para Windows. A interface é a mesma e continua com dados de exemplo; a novidade de verdade é o perfil (iniciais, peças e jogos) salvo num banco no próprio PC.
+
+### Adicionado
+- App de desktop com Electron 45, empacotado pelo Electron Forge 8 num `.zip` (`npm run make`), com o ícone das lâminas com água e o nome Benchmaxxing no executável.
+- Banco SQLite local, com o SQLite que já vem no Electron (`node:sqlite`, sem nada para compilar). Fica em `%APPDATA%\Benchmaxxing\dados\benchmaxxing.db`, com migrações numeradas. Por enquanto guarda o perfil.
+- Janela protegida: a página não tem acesso ao sistema, só pede ler e salvar o perfil, e o processo principal confere quem pede e o que chega. Links não abrem janelas novas; endereço `https` vai para o navegador do sistema.
+- Uma instância só: abrir o app de novo traz a janela que já está aberta.
+- Log de diagnóstico em `%APPDATA%\Benchmaxxing\logs\main.log`, sem dados pessoais e com tamanho limitado.
+- Política de segurança de conteúdo (CSP) na página empacotada.
+- O CI também empacota o app de desktop.
+- 22 testes novos (75 no total): banco, migrações, log e a ponte do desktop.
+
+### Mudado
+- A conferência do perfil salvo saiu da parte do navegador e foi para `src/domain/perfil.ts`, para o desktop usar a mesma.
+- Os caminhos da página ficaram relativos (`base: './'`), para o app empacotado achar os arquivos.
+
 ## [0.5.1] - 2026-11-19
 
 Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
@@ -113,7 +131,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.3.0...v0.4.0

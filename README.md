@@ -13,7 +13,7 @@
 **Mexeu no PC? Prove no placar.**<br>
 Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num ranking.
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.5.0_beta-1fb8a8?style=flat-square" alt="Versão 0.5.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-em_breve-202020?style=flat-square&logo=electron" alt="Electron em breve"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.6.0_beta-1fb8a8?style=flat-square" alt="Versão 0.6.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
 [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
@@ -23,7 +23,7 @@ Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe
 
 Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita, mostra o que mudou em %, dá uma nota de 0 a 10.000 para cada peça e para o PC inteiro, coloca o seu PC entre 15 builds de referência e estima o FPS nos jogos mais jogados.
 
-> **Beta.** Hoje é a interface rodando no navegador, com **dados de exemplo** (tudo que aparece marcado como EXEMPLO). Nada é medido de verdade ainda: os importadores e o app de desktop estão em [Próximos passos](#próximos-passos).
+> **Beta.** Hoje é a interface, no navegador ou no app de desktop (Electron), com **dados de exemplo** (tudo que aparece marcado como EXEMPLO). Só o perfil é salvo de verdade (no desktop, num banco SQLite local). Nada é medido ainda: os importadores e a leitura do PC estão em [Próximos passos](#próximos-passos).
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
@@ -73,8 +73,8 @@ Feito:
 
 App de desktop:
 
-- [ ] Empacotar com Electron Forge 8 (janela, `.zip` ou instalador a decidir, ícone `.ico`)
-- [ ] Banco SQLite local (better-sqlite3 ou o `node:sqlite` do Electron, a decidir)
+- [x] Empacotar com Electron Forge 8 (janela, `.zip` com ícone `.ico`; o instalador fica pra depois)
+- [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): por enquanto guarda o perfil
 - [ ] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos)
 - [ ] Salvar cada rodada numa pasta, com os arquivos originais copiados e um resumo
 - [ ] Rodar o Cinebench pela linha de comando (a Maxon agora só oferece o 2026, que não se compara com o 2024: a decidir)
@@ -150,12 +150,18 @@ Precisa do Node.js.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+npm run dev          # http://localhost:5173 (só a interface, no navegador)
+npm start            # app de desktop em desenvolvimento (Electron)
+npm run make         # app de desktop em .zip, em out/make/zip/win32/x64/
 npm run build        # checa os tipos e gera dist/
-npm run typecheck
+npm run typecheck    # o app (src/) e o processo do Electron (electron/)
 npm run lint
 npm test             # roda os testes uma vez (npm run test:watch deixa rodando)
 ```
+
+No desktop, os dados ficam em `%APPDATA%\Benchmaxxing` (banco em `dados\benchmaxxing.db`, log de diagnóstico em
+`logs\main.log`); o `npm start` usa outra pasta, `%APPDATA%\Benchmaxxing-dev`, pra não mexer nos dados do zip. O
+ícone `build/icon.ico` sai de `node scripts/gerar-ico.mjs` (precisa do `ffmpeg` no PATH).
 
 ```text
 src/App.tsx               a casca: coluna de abas e área da tela
@@ -165,7 +171,9 @@ src/components/ui/        componentes do shadcn/ui, no tema do app
 src/styles/tokens.css     todas as cores, fontes e medidas
 src/data/exemplo.ts       os dados de exemplo
 src/domain/               tipos, cálculo da nota e do FPS
-src/platform/             a ponte com o sistema (hoje navegador; depois Electron)
+src/platform/             a ponte com o sistema (navegador ou desktop)
+electron/                 processo principal, preload e banco SQLite do app de desktop
+forge.config.mts          empacotamento (Electron Forge 8, .zip pro Windows)
 docs/                     pesquisa de interfaces, paletas e logos
 _spec/spec.md             o spec que guia o código
 ```
@@ -186,7 +194,7 @@ Para lançar uma versão nova:
 
 ## Tecnologia
 
-Vite 8 · React 19 · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui (Radix) · Barlow e Barlow Semi Condensed (Fontsource, offline) · gráficos em SVG feito à mão · Electron em breve.
+Vite 8 · React 19 · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui (Radix) · Barlow e Barlow Semi Condensed (Fontsource, offline) · gráficos em SVG feito à mão · Electron 45 com Electron Forge 8 · SQLite embutido (`node:sqlite`, sem módulo nativo).
 
 ## Créditos
 

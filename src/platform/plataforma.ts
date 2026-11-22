@@ -10,8 +10,8 @@ export interface ArquivoLido {
 }
 
 /**
- * Tudo que a interface precisa do "mundo de fora". Nesta v1 só existe a implementação do
- * navegador; a de desktop (Electron) entra depois sem mexer nas telas.
+ * Tudo que a interface precisa do "mundo de fora". Duas implementações: a do navegador
+ * (platform/navegador.ts) e a do desktop (platform/electron.ts, v0.6.0), sem mexer nas telas.
  */
 export interface Plataforma {
   lerArquivo(arquivo: File): Promise<ArquivoLido>;

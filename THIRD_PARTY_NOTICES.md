@@ -5,6 +5,18 @@ sua licença. Os dados de cada item vêm do `package.json` e do arquivo de licen
 na versão instalada. Os avisos de licença que vêm dentro do código (`/*! @license … */`) ficam no bundle: o
 `vite.config.ts` liga `build.rolldownOptions.output.comments.legal`.
 
+## Electron (app de desktop)
+
+- **Pacote:** `electron` 45.4.1 (o executável do app de desktop, empacotado pelo Electron Forge 8.0.1)
+- **Autor:** Electron contributors e GitHub Inc. "Copyright (c) Electron contributors", "Copyright (c) 2013-2020
+  GitHub Inc."
+- **Licença:** MIT (`node_modules/electron/LICENSE`)
+- **Links:** https://www.electronjs.org · https://github.com/electron/electron
+- **O que vai junto:** o Electron leva o Chromium, o Node.js (com o SQLite embutido, usado pelo `node:sqlite`) e outras
+  bibliotecas, cada uma com a sua licença. O `.zip` do app traz os textos: `LICENSE` (a do Electron) e
+  `LICENSES.chromium.html` (a do Chromium e de todas as bibliotecas que ele leva), na mesma pasta do
+  `Benchmaxxing.exe`.
+
 ## input-otp
 
 - **Pacote:** `input-otp` 1.5.0

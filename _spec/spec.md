@@ -615,3 +615,139 @@ nota do vault (`20 Projetos/Benchmaxxing.md` > "Mapa da 1.0.0").
   usada pra perfil (`App.tsx`), specs do PC (BoasVindas), `podeRodarPrograma` e `lerArquivo` (Nova rodada) e
   `listarRodadas` (Rodadas, que ainda tira `testesFaltando` do exemplo). O "Calcular nota" não chama `salvarRodada`.
   Isso entra na 0.7.0.
+
+---
+
+# v0.6.0: casca do Electron e banco (2026-11-22, PC de casa)
+Decisões do usuário: **Electron com o `node:sqlite`** (não o better-sqlite3) e entrega em **`.zip`** (o instalador fica
+pra depois). Nenhuma tela muda: o app de desktop mostra a mesma interface, e a única coisa que passa a ser de verdade é
+o **perfil, salvo no SQLite**. Rodadas, arquivos, specs do PC e Cinebench continuam como no navegador (0.7.0 e 0.8.0).
+
+Prova feita antes deste spec (2026-11-22, modelo do Forge 8.0.1 em pasta à parte): no Electron 45.4.1 **empacotado**
+(Node 24.22.3, SQLite 3.54.1), `new DatabaseSync(...)` em `userData/dados/`, `PRAGMA journal_mode = WAL`, migração por
+`PRAGMA user_version` dentro de `BEGIN…COMMIT`, e os dados persistiram entre duas aberturas, com o zip extraído numa
+pasta com acento e espaço. Sem módulo nativo, sem rebuild, sem Python. O zip do modelo deu 151 MB.
+
+## Estrutura
+```
+electron/
+  main.ts            # processo principal (janela, IPC, banco, segurança)
+  preload.ts         # contextBridge: expõe window.benchmaxxing
+  banco.ts           # abrir o banco, migrações, ler/gravar perfil (sem import de 'electron': testável no Vitest)
+  banco.test.ts
+  declarations.d.ts  # /// <reference types="@electron-forge/plugin-vite/forge-vite-env" />
+  tsconfig.json      # tipos do Node, sem DOM; include electron/**/*.ts e o que ele importar de src/domain
+forge.config.mts
+vite.main.config.mts
+vite.preload.config.mts
+build/icon.ico       # gerado por scripts/gerar-ico.mjs (16, 24, 32, 48, 64, 128, 256)
+scripts/gerar-ico.mjs
+src/platform/ponte.ts      # tipo PonteBenchmaxxing (só tipos), usado pelo preload e pelo renderer
+src/platform/electron.ts   # Plataforma do desktop
+src/domain/perfil.ts       # migrarPerfil/ehPerfil saem de navegador.ts e vêm pra cá (main e renderer usam)
+```
+O modelo do Forge 8 (`npx create-electron-app@latest modelo --template=vite --typescript`) é a referência; os arquivos
+dele vão adaptados como abaixo. **Não** entram: `vite.renderer.config.mts`, `src/renderer.ts`, o `index.html` dele,
+oxlint/oxfmt, makers squirrel/deb/rpm, `electron-squirrel-startup`, `plugin-auto-unpack-natives`.
+
+## package.json
+- `"main": ".vite/build/main.cjs"`, `"productName": "Benchmaxxing"`, `"description"` (uma linha em pt-BR), `"author":
+  "JouberthAlves"`. O `name` continua `benchmaxxing`. O `productName` decide a pasta `userData`
+  (`%APPDATA%\Benchmaxxing`): **não mudar depois da 1.0.0** (o usuário perderia o banco).
+- Scripts: `start` (`electron-forge start`), `package` (`electron-forge package`), `make` (`electron-forge make`). O `dev`
+  (Vite no navegador) continua. `typecheck` passa a checar as duas partes: `tsc --noEmit && tsc --noEmit -p electron`.
+- devDependencies com **versões exatas**: `electron` 45.4.1, `@electron-forge/cli`, `plugin-vite`, `maker-zip`,
+  `plugin-fuses` e `shared-types` 8.0.1, `@electron/fuses` 2.1.3. Nada novo em `dependencies` (o main não tem
+  dependência de runtime).
+
+## forge.config.mts
+- `packagerConfig`: `asar: true`, `icon: 'build/icon'` (sem extensão), `executableName: 'Benchmaxxing'`,
+  `appCopyright: 'Copyright (c) 2026 JouberthAlves'`, `win32metadata: { CompanyName: 'JouberthAlves', ProductName:
+  'Benchmaxxing', FileDescription: 'Benchmaxxing' }`.
+- `makers`: só `new MakerZIP({}, ['win32'])`.
+- `VitePlugin`: build `electron/main.ts` (`vite.main.config.mts`, target main) e `electron/preload.ts`
+  (`vite.preload.config.mts`, target preload); renderer `[{ name: 'main_window', config: 'vite.config.ts' }]`.
+- `FusesPlugin` igual ao modelo (RunAsNode off, cookie encryption on, NODE_OPTIONS off, inspect off, asar integrity on,
+  OnlyLoadAppFromAsar on).
+
+## Renderer (vite.config.ts e index.html)
+- `base: './'` no `vite.config.ts` (o `file://` do app empacotado não acha `/assets/...`). O `npm run dev` e o build do
+  navegador continuam funcionando.
+- Ícones do `index.html` com caminho relativo (`./favicon-16.png` etc.).
+- **CSP só no build**: um plugin pequeno no `vite.config.ts` (`apply: 'build'`, `transformIndexHtml`) põe no `<head>`:
+  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'
+  data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`. No dev fica sem CSP (o HMR do
+  Vite usa websocket). O `LogoAgua` (WebGL e canvas 2D) e as fontes do Fontsource precisam funcionar com ela.
+
+## Processo principal (electron/main.ts)
+- `app.requestSingleInstanceLock()`: sem a trava, `app.quit()`. Na `second-instance`, restaura e foca a janela.
+- `app.setAppUserModelId('io.github.jouberthalves.benchmaxxing')`.
+- `Menu.setApplicationMenu(null)`.
+- Janela: 1280×800, `minWidth` 960, `minHeight` 640, `backgroundColor` `#202020` (o `--bg` do `tokens.css`, sem piscar
+  branco), `title: 'Benchmaxxing'`, `show: false` e mostra no `ready-to-show`. `webPreferences`: `contextIsolation:
+  true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, `preload` = `preload.cjs` ao lado do main.
+- Navegação: `setWindowOpenHandler` → `deny` (link `https:` abre no navegador do sistema com `shell.openExternal`, outros
+  esquemas são ignorados); `will-navigate` bloqueia tudo que não for a própria página.
+- DevTools só quando `!app.isPackaged`.
+- Banco: abre no `app.whenReady`, antes da janela. Fecha no `will-quit`. Se abrir o banco falhar, a janela abre do
+  mesmo jeito e o perfil fica só em memória (o renderer não pode travar); o erro vai pro log.
+- **Log de diagnóstico** em `userData/logs/main.log` (texto, uma linha por evento, com data ISO; sem dados pessoais:
+  nada de iniciais, nomes de peça ou caminhos com o nome do usuário, trocar `os.homedir()` por `~`). Passou de ~200 KB,
+  recomeça o arquivo.
+- IPC com `ipcMain.handle`, canais `benchmaxxing:perfil:ler` e `benchmaxxing:perfil:salvar`. Cada handler confere que
+  o pedido veio da janela principal (`event.sender` / `senderFrame`), valida a entrada e nunca deixa exceção vazar crua.
+  `perfil:salvar` valida com `migrarPerfil` antes de gravar e recusa o que não passar.
+
+## Banco (electron/banco.ts)
+- Arquivo `userData/dados/benchmaxxing.db`. `PRAGMA journal_mode = WAL`, `PRAGMA foreign_keys = ON`,
+  `PRAGMA busy_timeout = 2000`.
+- Migrações numa lista ordenada; cada uma roda em `BEGIN IMMEDIATE … COMMIT` (ROLLBACK em erro) e termina com
+  `PRAGMA user_version = N`. Banco com `user_version` maior que o que o app conhece: não migra nem grava, e loga (app
+  velho abrindo banco novo); o perfil fica só em memória.
+- Migração 1: `CREATE TABLE perfil (id INTEGER PRIMARY KEY CHECK (id = 1), dados TEXT NOT NULL, atualizado_em TEXT
+  NOT NULL)`. O perfil vai como JSON (o mesmo formato versionado do navegador, `versao: 1`); uma linha só.
+- Funções exportadas, sem `import` de `electron`: `abrirBanco(caminho)`, `migrar(db)`, `lerPerfil(db): Perfil | null`
+  (JSON inválido ou perfil que não passa no `migrarPerfil` → null), `salvarPerfil(db, perfil)` (upsert).
+- O `node:sqlite` não tem `transaction()`: escrever um `emTransacao(db, fn)` pequeno.
+- `electron/banco.test.ts` (Vitest, `:memory:` ou arquivo temporário): banco novo chega a `user_version = 1`; migrar
+  duas vezes não quebra; perfil grava e lê igual; JSON corrompido na tabela dá null; `user_version` maior que o
+  conhecido não é tocado. O Vitest roda no Node do sistema (26), que também tem `node:sqlite`.
+
+## Ponte (preload e renderer)
+- `src/platform/ponte.ts`: `export interface PonteBenchmaxxing { lerPerfil(): Promise<unknown>; salvarPerfil(p: Perfil):
+  Promise<void> }` e `declare global { interface Window { benchmaxxing?: PonteBenchmaxxing } }`.
+- `electron/preload.ts`: `contextBridge.exposeInMainWorld('benchmaxxing', { lerPerfil, salvarPerfil })`, cada um um
+  `ipcRenderer.invoke`. Nada além disso; nunca expor o `ipcRenderer`.
+- `src/platform/electron.ts`: `criarPlataformaElectron(ponte)`. `lerPerfil` chama a ponte e passa por `migrarPerfil` (o
+  renderer não confia no que vem); `salvarPerfil` chama a ponte (erro → mantém em memória e segue). O resto
+  (`lerArquivo`, `podeRodarPrograma`, `lerSpecsDoPc`, `salvarRodada`, `listarRodadas`) faz o mesmo que o navegador por
+  enquanto, **sem** localStorage pro perfil.
+- `App.tsx`: `window.benchmaxxing ? criarPlataformaElectron(window.benchmaxxing) : criarPlataformaNavegador()`.
+- Primeira abertura do desktop: banco vazio → `lerPerfil` null → boas-vindas, igual ao navegador. O perfil do navegador
+  (`localhost:5173`) não passa pro desktop (origem diferente; o navegador é só demonstração).
+- `src/domain/perfil.ts` recebe `ehPerfil`, `migrarPerfil` e `VERSAO_PERFIL` (e as funções `eh*` que eles usam), sem
+  mudar comportamento; `navegador.ts` importa de lá. O `navegador.test.ts` vira `src/domain/perfil.test.ts`.
+- `src/platform/electron.test.ts`: com uma ponte falsa, perfil inválido vindo da ponte vira null; erro da ponte ao
+  salvar não derruba.
+
+## Ícone
+`scripts/gerar-ico.mjs` (rodar à mão, precisa do `ffmpeg` no PATH): redimensiona
+`docs/logo/benchmaxxing-icon-agua-1024.png` pra 16, 24, 32, 48, 64, 128 e 256 (lanczos, alfa preservado) e monta
+`build/icon.ico` com as entradas em PNG (ICONDIR + ICONDIRENTRY, formato aceito desde o Vista). O `.ico` vai pro git.
+
+## Ferramentas
+- `eslint.config.js`: bloco pra `electron/**/*.ts` com `globals.node` (sem react-refresh); ignora `out/`, `.vite/` e
+  `build/`.
+- `.gitignore`: `out/` e `.vite/`.
+- `vite.config.ts` > `test.include`: também `electron/**/*.test.ts`.
+- CI: depois do build, `npm run package` (confere que empacota; não gera zip nem sobe artefato).
+- `THIRD_PARTY_NOTICES.md`: Electron (MIT) e a nota de que o pacote leva o Chromium e outras bibliotecas, com as
+  licenças em `LICENSES.chromium.html` e `LICENSE` dentro do zip.
+- README: "Como rodar" ganha `npm start` (desktop em desenvolvimento) e `npm run make` (zip em
+  `out/make/zip/win32/x64/`); a tecnologia cita Electron 45 e o SQLite embutido; no checklist, marcar "Empacotar com
+  Electron Forge 8" (como `.zip`) e "Banco SQLite local (`node:sqlite`)" como feitos.
+
+## O que quem coda NÃO faz
+Não roda `npm start`, `npm run package` nem `npm run make`, não abre navegador nem tira print (o orquestrador testa o
+zip). Roda só `npm run typecheck`, `npm run lint`, `npm test` e `npm run build`, e o `scripts/gerar-ico.mjs` uma vez.
+Não mexe em `CHANGELOG.md`, na versão do `package.json` nem no `_spec/`.
