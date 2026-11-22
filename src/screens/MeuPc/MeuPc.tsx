@@ -20,6 +20,7 @@ import {
 } from '../../domain/pecas';
 import type { SpecsPerfil, TipoPeca } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
+import { usePlataforma } from '../../platform/plataforma';
 import { BuscaPeca } from './BuscaPeca';
 import '../../components/jogos/jogos.css';
 import './MeuPc.css';
@@ -77,6 +78,31 @@ export function MeuPc() {
   // A certificação fica guardada aqui enquanto a fonte for "Não sei" (sem watts não há fonte no perfil).
   const [certificacao, setCertificacao] = useState(specs.fonte?.certificacao ?? '80 Plus');
   const lidos = lerWatts(watts);
+  const plataforma = usePlataforma();
+  const [lendo, setLendo] = useState(false);
+  const [avisoLeitura, setAvisoLeitura] = useState('');
+
+  /**
+   * "Ler do PC de novo" (desktop): troca CPU, GPU, placa, RAM e discos pelo que o Windows informa,
+   * já casados com a base. A fonte fica como está (o PC não sabe os watts); placa que não deu pra
+   * ler mantém a escolhida.
+   */
+  function lerDoPc() {
+    setLendo(true);
+    setAvisoLeitura('');
+    void plataforma
+      .lerSpecsDoPc()
+      .then((lidas) => {
+        if (!lidas) {
+          setAvisoLeitura('Não deu pra ler as peças deste PC. Escolha cada uma na base.');
+          return;
+        }
+        mudarSpecs((s) => ({ ...lidas, placa: lidas.placa ?? s.placa, fonte: s.fonte }));
+        setAvisoLeitura('Peças lidas do PC e atualizadas.');
+      })
+      .catch(() => setAvisoLeitura('Não deu pra ler as peças deste PC. Escolha cada uma na base.'))
+      .finally(() => setLendo(false));
+  }
 
   /** Qualquer troca de peça tira o selo EXEMPLO: o PC já não é o de exemplo. */
   function mudarSpecs(mudar: (s: SpecsPerfil) => SpecsPerfil) {
@@ -125,11 +151,19 @@ export function MeuPc() {
         </div>
         <div className="meupc-topo">
           <p className="meupc-ddr4">Por enquanto só DDR4.</p>
+          {plataforma.tipo === 'desktop' ? (
+            <Button type="button" variant="outline" onClick={lerDoPc} disabled={lendo} aria-busy={lendo}>
+              {lendo ? 'Lendo as peças…' : 'Ler do PC de novo'}
+            </Button>
+          ) : null}
           <Button type="button" variant="outline" onClick={abrirBoasVindas}>
             Ver a boas-vindas de novo
           </Button>
         </div>
       </div>
+      <p className="meupc-leitura" role="status">
+        {avisoLeitura}
+      </p>
 
       {specs.ram.ddr === 'DDR5' ? <Aviso>{AVISO_DDR5}</Aviso> : null}
 

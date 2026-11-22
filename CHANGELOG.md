@@ -21,7 +21,7 @@ As rodadas agora são de verdade: o que você digita (e os arquivos que solta) f
 ### Adicionado
 - Rodada salva de verdade: "Salvar rodada" grava a rodada no banco e cria uma pasta só dela, com os arquivos originais e um `resumo.json`. Na aba Rodadas, dá para abrir a pasta e excluir a rodada (com confirmação).
 - Condições de cada rodada (gabinete, plano de energia, driver, BIOS, temperatura ambiente, programas fechados), já preenchidas com as da rodada anterior, mais a versão do Windows e a de cada programa da bateria.
-- O app de desktop lê as peças do PC sozinho (processador, placa de vídeo com a memória certa, placa-mãe, memória e discos) e acha cada uma na base de peças.
+- O app de desktop lê as peças do PC sozinho (processador, placa de vídeo com a memória certa, placa-mãe, memória e discos) e acha cada uma na base de peças. No Meu PC, o botão "Ler do PC de novo" atualiza as peças sem refazer a boas-vindas (a fonte fica como está).
 - Chave "Dados de exemplo" no pé da coluna de abas. No desktop ela começa desligada: o que depende da nota mostra que ela ainda não existe. No navegador, que é a demonstração, começa ligada.
 - Ranking: gráfico de linha com duas opções, "Evolução da nota" e "Temperatura de pico" (processador e placa de vídeo em cada rodada).
 - F11 liga e desliga a tela cheia no app de desktop; Esc sai dela.

@@ -178,3 +178,13 @@
 .meupc-fora {
   font-weight: 500;
 }
+
+/* v0.7.0: resultado do "Ler do PC de novo" (vazio não ocupa espaço). */
+.meupc-leitura {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.meupc-leitura:empty {
+  display: none;
+}
