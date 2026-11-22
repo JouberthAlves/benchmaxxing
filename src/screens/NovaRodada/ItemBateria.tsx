@@ -1,8 +1,8 @@
 import { useId, useState, type FormEvent } from 'react';
 import { lerNumero } from '../../domain/formato';
 import { Button } from '@/components/ui/button';
-import { CampoNumero } from '../../components/Campo';
-import { ROTULO_ESTADO, type CampoBench, type Estado, type ItemBateria } from './bateria';
+import { CampoNumero, CampoTexto } from '../../components/Campo';
+import { NOTA_ARQUIVO_GUARDADO, rotuloEstado, type CampoBench, type Estado, type ItemBateria } from './bateria';
 
 export interface EstadoItem {
   estado: Estado;
@@ -14,11 +14,25 @@ interface Props {
   item: ItemBateria;
   estado: EstadoItem;
   notaSemImportar: string;
+  /** Navegador: o arquivo não é guardado ("importado (exemplo)"). */
+  arquivoDeExemplo: boolean;
+  /** "Versão do programa" (opcional, v0.7.0). */
+  versao: string;
+  aoMudarVersao: (versao: string) => void;
   aoArquivo: (arquivo: File) => void;
   aoDigitar: (valores: Record<string, string>) => void;
 }
 
-export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDigitar }: Props) {
+export function ItemBateriaView({
+  item,
+  estado,
+  notaSemImportar,
+  arquivoDeExemplo,
+  versao,
+  aoMudarVersao,
+  aoArquivo,
+  aoDigitar,
+}: Props) {
   const idForm = useId();
   const [aberto, setAberto] = useState(false);
 
@@ -32,13 +46,14 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
         <p className="bench-estado">
           <span className="sr-only">Estado: </span>
           <span className={`etiqueta ${estado.estado === 'pendente' ? 'etiqueta--mudo' : 'etiqueta--ok'}`}>
-            {ROTULO_ESTADO[estado.estado]}
+            {rotuloEstado(estado.estado, arquivoDeExemplo)}
           </span>
-          {estado.estado === 'importado' && estado.arquivo ? (
-            <span className="bench-arquivo">{estado.arquivo}</span>
-          ) : null}
+          {estado.arquivo ? <span className="bench-arquivo">{estado.arquivo}</span> : null}
         </p>
       </div>
+      {estado.estado === 'importado' && !arquivoDeExemplo ? (
+        <p className="mudo bench-nota-arquivo">{NOTA_ARQUIVO_GUARDADO}</p>
+      ) : null}
 
       <div className="bench-acoes">
         {item.importa ? (
@@ -68,6 +83,18 @@ export function ItemBateriaView({ item, estado, notaSemImportar, aoArquivo, aoDi
             setAberto(false);
           }}
           aoCancelar={() => setAberto(false)}
+        />
+      ) : null}
+
+      {estado.estado !== 'pendente' ? (
+        <CampoTexto
+          className="bench-versao"
+          rotulo="Versão do programa"
+          valor={versao}
+          aoMudar={aoMudarVersao}
+          maxLength={40}
+          placeholder="Ex.: 2.0.27"
+          dica="Opcional. Ajuda a comparar rodadas feitas com versões diferentes."
         />
       ) : null}
     </li>

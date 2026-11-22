@@ -164,34 +164,37 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
           })}
         </svg>
       </div>
-      <table className="sr-only">
-        <caption>{descricao}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Peça</th>
-            {series.map((s, k) => (
-              <th scope="col" key={k}>
-                {s.rotulo}
-              </th>
-            ))}
-            {comparando ? <th scope="col">Variação</th> : null}
-          </tr>
-        </thead>
-        <tbody>
-          {categorias.map((c, i) => {
-            const pct = comparando ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
-            return (
-              <tr key={c.tipo}>
-                <th scope="row">{c.rotulo}</th>
-                {series.map((s, k) => (
-                  <td key={k}>{fmt(s.valores[i] ?? 0)}</td>
-                ))}
-                {comparando ? <td>{pct === null ? '—' : fmtPct(pct)}</td> : null}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      {/* Num div: a <table> ignora o width de 1px do .sr-only (rolagem horizontal). */}
+      <div className="sr-only">
+        <table>
+          <caption>{descricao}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Peça</th>
+              {series.map((s, k) => (
+                <th scope="col" key={k}>
+                  {s.rotulo}
+                </th>
+              ))}
+              {comparando ? <th scope="col">Variação</th> : null}
+            </tr>
+          </thead>
+          <tbody>
+            {categorias.map((c, i) => {
+              const pct = comparando ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
+              return (
+                <tr key={c.tipo}>
+                  <th scope="row">{c.rotulo}</th>
+                  {series.map((s, k) => (
+                    <td key={k}>{fmt(s.valores[i] ?? 0)}</td>
+                  ))}
+                  {comparando ? <td>{pct === null ? '—' : fmtPct(pct)}</td> : null}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

@@ -1,7 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { ErroTela } from './components/ErroTela';
 import { LogoAgua } from './components/LogoAgua';
 import { usePrefereMenosMovimento } from './components/movimento';
+import { DadosContexto, useValorDados } from './dados';
 import { perfilExemplo } from './data/exemplo';
 import type { Perfil } from './domain/tipos';
 import { NavegacaoContexto, type Aba, type ParametrosNav } from './navegacao';
@@ -37,6 +41,8 @@ export function App() {
     [],
   );
   const reduzido = usePrefereMenosMovimento();
+  // Rodadas salvas e a chave "Dados de exemplo" (v0.7.0).
+  const dados = useValorDados(plataforma);
   const [aba, setAba] = useState<Aba>('ranking');
   const [parametros, setParametros] = useState<ParametrosNav>({});
   const [visita, setVisita] = useState(0);
@@ -47,6 +53,12 @@ export function App() {
   const [boasVindasPedida, setBoasVindasPedida] = useState(() =>
     new URLSearchParams(window.location.search).has('boas-vindas'),
   );
+  // "Testar introdução" (v0.7.0, só em desenvolvimento): a boas-vindas do zero, sem salvar nada.
+  const [introTeste, setIntroTeste] = useState(false);
+  const [avisoTeste, setAvisoTeste] = useState('');
+  // O aviso do fim do teste entra só depois de o app voltar a montar: região viva que já nasce com o
+  // texto muitas vezes não é anunciada pelo leitor de tela.
+  const avisoPendente = useRef('');
   const abasRef = useRef<(HTMLButtonElement | null)[]>([]);
   const painelRef = useRef<HTMLDivElement>(null);
   const focarPainel = useRef(false);
@@ -55,6 +67,7 @@ export function App() {
     setAba(nova);
     setParametros(novosParametros);
     setVisita((v) => v + 1);
+    setAvisoTeste('');
     window.scrollTo(0, 0);
   }, []);
 
@@ -109,6 +122,15 @@ export function App() {
     () => ({ perfil: perfil ?? perfilExemplo, atualizarPerfil, abrirBoasVindas }),
     [perfil, atualizarPerfil, abrirBoasVindas],
   );
+
+  useEffect(() => {
+    if (introTeste || !avisoPendente.current) return;
+    const t = window.setTimeout(() => {
+      setAvisoTeste(avisoPendente.current);
+      avisoPendente.current = '';
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [introTeste]);
 
   useEffect(() => {
     if (focarPainel.current) {
@@ -171,7 +193,7 @@ export function App() {
       tela = <MeuPc />;
       break;
     case 'rodadas':
-      tela = <Rodadas />;
+      tela = <Rodadas rodadaEmFoco={parametros.rodadaId} />;
       break;
   }
 
@@ -185,39 +207,68 @@ export function App() {
     );
   }
 
+  const carregandoBoasVindas = (
+    <p className="app-carregando" role="status">
+      Carregando…
+    </p>
+  );
+
+  // Modo teste: começa do zero e nunca grava o perfil (nem ao concluir).
+  if (introTeste) {
+    const sairDoTeste = (aviso: string) => {
+      setIntroTeste(false);
+      irPara(aba, parametros);
+      avisoPendente.current = aviso;
+    };
+    return (
+      <PlataformaContexto.Provider value={plataforma}>
+        <PerfilContexto.Provider value={valorPerfil}>
+          <DadosContexto.Provider value={dados}>
+            <div className={reduzido ? 'sem-movimento' : undefined}>
+              <Suspense fallback={carregandoBoasVindas}>
+                <BoasVindas
+                  perfil={perfil}
+                  preenchida={false}
+                  aoConcluir={() => sairDoTeste('Teste concluído. Nada foi salvo.')}
+                  aoSairDoTeste={() => sairDoTeste('')}
+                />
+              </Suspense>
+            </div>
+          </DadosContexto.Provider>
+        </PerfilContexto.Provider>
+      </PlataformaContexto.Provider>
+    );
+  }
+
   if (mostrarBoasVindas) {
     const reaberta = perfil.boasVindasConcluida;
     return (
       <PlataformaContexto.Provider value={plataforma}>
         <PerfilContexto.Provider value={valorPerfil}>
-          <div className={reduzido ? 'sem-movimento' : undefined}>
-            <Suspense
-              fallback={
-                <p className="app-carregando" role="status">
-                  Carregando…
-                </p>
-              }
-            >
-              <BoasVindas
-                perfil={perfil}
-                preenchida={reaberta}
-                aoConcluir={(novo) => {
-                  atualizarPerfil(novo);
-                  fecharBoasVindas();
-                  // O foco vai para a tela aberta (como em toda navegação de dentro do app).
-                  irPara('ranking');
-                }}
-                aoSair={
-                  reaberta
-                    ? () => {
-                        fecharBoasVindas();
-                        irPara(aba, parametros);
-                      }
-                    : undefined
-                }
-              />
-            </Suspense>
-          </div>
+          <DadosContexto.Provider value={dados}>
+            <div className={reduzido ? 'sem-movimento' : undefined}>
+              <Suspense fallback={carregandoBoasVindas}>
+                <BoasVindas
+                  perfil={perfil}
+                  preenchida={reaberta}
+                  aoConcluir={(novo) => {
+                    atualizarPerfil(novo);
+                    fecharBoasVindas();
+                    // O foco vai para a tela aberta (como em toda navegação de dentro do app).
+                    irPara('ranking');
+                  }}
+                  aoSair={
+                    reaberta
+                      ? () => {
+                          fecharBoasVindas();
+                          irPara(aba, parametros);
+                        }
+                      : undefined
+                  }
+                />
+              </Suspense>
+            </div>
+          </DadosContexto.Provider>
         </PerfilContexto.Provider>
       </PlataformaContexto.Provider>
     );
@@ -226,55 +277,83 @@ export function App() {
   return (
     <PlataformaContexto.Provider value={plataforma}>
       <PerfilContexto.Provider value={valorPerfil}>
-        <NavegacaoContexto.Provider value={irPara}>
-          <div className={reduzido ? 'app sem-movimento' : 'app'}>
-            <nav className="abas-coluna" aria-label="Benchmaxxing">
-              <div className="logo">
-                <LogoAgua tamanho="barra" />
-              </div>
-              <div className="abas" role="tablist" aria-orientation="vertical" aria-label="Telas">
-                {ABAS.map((a, i) => {
-                  const ativa = a.id === aba;
-                  return (
-                    <button
-                      key={a.id}
-                      ref={(el) => {
-                        abasRef.current[i] = el;
-                      }}
+        <DadosContexto.Provider value={dados}>
+          <NavegacaoContexto.Provider value={irPara}>
+            <div className={reduzido ? 'app sem-movimento' : 'app'}>
+              <nav className="abas-coluna" aria-label="Benchmaxxing">
+                <div className="logo">
+                  <LogoAgua tamanho="barra" />
+                </div>
+                <div className="abas" role="tablist" aria-orientation="vertical" aria-label="Telas">
+                  {ABAS.map((a, i) => {
+                    const ativa = a.id === aba;
+                    return (
+                      <button
+                        key={a.id}
+                        ref={(el) => {
+                          abasRef.current[i] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        id={`aba-${a.id}`}
+                        className="aba"
+                        aria-selected={ativa}
+                        aria-controls={ativa ? `painel-${a.id}` : undefined}
+                        tabIndex={ativa ? 0 : -1}
+                        onClick={() => {
+                          if (!ativa) ativar(a.id);
+                        }}
+                        onKeyDown={(e) => aoTeclarAba(e, i)}
+                      >
+                        {a.rotulo}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="abas-pe">
+                  {import.meta.env.DEV ? (
+                    <Button
                       type="button"
-                      role="tab"
-                      id={`aba-${a.id}`}
-                      className="aba"
-                      aria-selected={ativa}
-                      aria-controls={ativa ? `painel-${a.id}` : undefined}
-                      tabIndex={ativa ? 0 : -1}
+                      variant="ghost"
+                      size="sm"
+                      className="abas-pe-teste"
                       onClick={() => {
-                        if (!ativa) ativar(a.id);
+                        setIntroTeste(true);
+                        window.scrollTo(0, 0);
                       }}
-                      onKeyDown={(e) => aoTeclarAba(e, i)}
                     >
-                      {a.rotulo}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="versao">v{__VERSAO__} · beta</p>
-            </nav>
-            <main className="area-tela">
-              <div
-                key={`${aba}-${visita}`}
-                ref={painelRef}
-                role="tabpanel"
-                id={`painel-${aba}`}
-                aria-labelledby={`aba-${aba}`}
-                tabIndex={0}
-                className="painel-tela"
-              >
-                <ErroTela aoVoltar={() => irPara('ranking')}>{tela}</ErroTela>
-              </div>
-            </main>
-          </div>
-        </NavegacaoContexto.Provider>
+                      Testar introdução
+                    </Button>
+                  ) : null}
+                  <div className="chave-exemplo">
+                    <Switch id="chave-exemplo" checked={dados.verExemplo} onCheckedChange={dados.setVerExemplo} />
+                    <Label htmlFor="chave-exemplo" className="chave-exemplo-rotulo">
+                      Dados de exemplo
+                    </Label>
+                  </div>
+                  <p className="versao">v{__VERSAO__} · beta</p>
+                </div>
+              </nav>
+              <main className="area-tela">
+                {/* Sempre montado (muda só o texto), pra o leitor de tela anunciar. */}
+                <p className={avisoTeste ? 'aviso-teste' : 'sr-only'} role="status">
+                  {avisoTeste}
+                </p>
+                <div
+                  key={`${aba}-${visita}`}
+                  ref={painelRef}
+                  role="tabpanel"
+                  id={`painel-${aba}`}
+                  aria-labelledby={`aba-${aba}`}
+                  tabIndex={0}
+                  className="painel-tela"
+                >
+                  <ErroTela aoVoltar={() => irPara('ranking')}>{tela}</ErroTela>
+                </div>
+              </main>
+            </div>
+          </NavegacaoContexto.Provider>
+        </DadosContexto.Provider>
       </PerfilContexto.Provider>
     </PlataformaContexto.Provider>
   );

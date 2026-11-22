@@ -9,6 +9,18 @@ export const ROTULO_ESTADO: Record<Estado, string> = {
   digitado: 'digitado',
 };
 
+/**
+ * Rótulo do estado. No navegador o arquivo não é guardado ("importado (exemplo)"); no desktop
+ * (v0.7.0) o original vai pra pasta da rodada ("importado").
+ */
+export function rotuloEstado(estado: Estado, arquivoDeExemplo: boolean): string {
+  return estado === 'importado' && !arquivoDeExemplo ? 'importado' : ROTULO_ESTADO[estado];
+}
+
+/** Desktop (v0.7.0): o arquivo fica guardado, mas os números dele só são lidos a partir da 0.8.0. */
+export const NOTA_ARQUIVO_GUARDADO =
+  'O arquivo original fica guardado na pasta da rodada. Os números dele entram na versão 0.8.0: por enquanto, digite o resultado também.';
+
 /** Campo numérico de "Digitar resultado". */
 export interface CampoBench {
   chave: string;

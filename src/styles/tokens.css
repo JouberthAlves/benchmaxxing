@@ -171,12 +171,55 @@ p {
   flex-direction: column;
 }
 
+/* Pé da coluna das abas (v0.7.0): botão de testar a introdução (só em desenvolvimento), a chave
+   "Dados de exemplo" e a versão. */
+.abas-pe {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 12px;
+  min-width: 0;
+}
+
+.abas-pe-teste {
+  margin-left: -6px;
+  color: var(--muted);
+}
+
+.chave-exemplo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  min-width: 0;
+}
+
+.chave-exemplo-rotulo {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--fg);
+  cursor: pointer;
+}
+
 /* Versão no pé da coluna das abas. */
 .versao {
-  margin-top: auto;
-  padding: 12px 4px 2px;
+  padding: 0 4px 2px;
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+/* "Teste concluído. Nada foi salvo." (v0.7.0): some na próxima troca de tela. */
+.aviso-teste {
+  max-width: 1480px;
+  margin-bottom: var(--esp-4);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  border-radius: var(--raio-painel);
+  background: var(--panel);
+  animation: tela-entrar 140ms var(--curva);
 }
 
 .logo {
@@ -566,6 +609,31 @@ p {
   height: 10px;
   border-radius: 2px;
   background: var(--cor-peca, var(--peca-outra));
+}
+
+/* Estado vazio (v0.7.0): o que ainda não existe com dados reais (a nota, até a 0.9.0). */
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vazio-titulo {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.vazio-texto {
+  max-width: 44rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vazio .botoes {
+  margin-top: 4px;
 }
 
 /* Grupo de opções em botões (seletor de exemplo) */

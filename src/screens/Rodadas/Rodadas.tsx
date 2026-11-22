@@ -1,48 +1,68 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
-import { nomeCurto, notaDaRodada } from '../../data/derivados';
-import { testesFaltando } from '../../data/exemplo';
-import { fmt, fmtData } from '../../domain/formato';
+import { useDados, useRodadasDaTela } from '../../dados';
+import { emOrdemDeData, nomeCurto, notaDaRodada } from '../../data/derivados';
+import { fmt, fmtData, fmtDataHora } from '../../domain/formato';
+import { IDS_BENCH } from '../../domain/rodada';
 import type { Condicoes, Rodada } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
-import { usePlataforma } from '../../platform/plataforma';
+import { BATERIA } from '../NovaRodada/bateria';
 import './Rodadas.css';
 
 function resumoCondicoes(c: Condicoes): string {
   return [
     c.gabineteFechado ? 'gabinete fechado' : 'gabinete aberto',
-    `plano ${c.planoEnergia}`,
-    `driver ${c.versaoDriverGpu}`,
-    `BIOS ${c.perfilBios}`,
+    c.planoEnergia ? `plano ${c.planoEnergia}` : null,
+    c.versaoDriverGpu ? `driver ${c.versaoDriverGpu}` : null,
+    c.perfilBios ? `BIOS ${c.perfilBios}` : null,
     c.ambienteC !== undefined ? `${c.ambienteC} °C no ambiente` : null,
     c.programasFechados ? 'programas fechados' : 'programas abertos',
+    c.windows ? c.windows : null,
   ]
     .filter(Boolean)
     .join(' · ');
 }
 
-export function Rodadas() {
-  const plataforma = usePlataforma();
+/** Nomes dos testes da bateria que faltam na rodada. */
+function testesQueFaltam(r: Rodada): string[] {
+  return IDS_BENCH.filter((b) => !r.resultados.some((x) => x.bench === b)).map(
+    (b) => BATERIA.find((item) => item.id === b)?.nome ?? b,
+  );
+}
+
+/** "5 de 5 testes (3 digitados, 2 só com o arquivo)". */
+function resumoTestes(r: Rodada): string {
+  const digitados = r.resultados.filter((x) => x.origem === 'digitado').length;
+  const importados = r.resultados.length - digitados;
+  const partes = [
+    digitados ? `${digitados} ${digitados === 1 ? 'digitado' : 'digitados'}` : null,
+    importados ? `${importados} só com o arquivo` : null,
+  ].filter(Boolean);
+  return `${r.resultados.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+}
+
+interface Props {
+  /** Rodada recém-salva: aparece em foco (v0.7.0). */
+  rodadaEmFoco?: string;
+}
+
+/** Histórico das rodadas: as de exemplo (com `verExemplo`) ou as salvas (v0.7.0). */
+export function Rodadas({ rodadaEmFoco }: Props) {
+  const { verExemplo } = useDados();
   const irPara = useIrPara();
-  const [rodadas, setRodadas] = useState<Rodada[] | null>(null);
-  const [comparando, setComparando] = useState<string | null>(null);
-
-  useEffect(() => {
-    let vivo = true;
-    void plataforma.listarRodadas().then((lista) => {
-      if (vivo) setRodadas([...lista].sort((a, b) => a.data.localeCompare(b.data)));
-    });
-    return () => {
-      vivo = false;
-    };
-  }, [plataforma]);
-
-  function comparar(atual: Rodada, outra: Rodada) {
-    const [antes, depois] = atual.data <= outra.data ? [atual, outra] : [outra, atual];
-    irPara('comparar', { compararA: antes.id, compararB: depois.id });
-  }
-
+  const novaRef = useRef<HTMLButtonElement>(null);
   return (
     <div className="tela">
       <div className="tela-cab">
@@ -50,83 +70,296 @@ export function Rodadas() {
           <h1 className="tela-titulo">Rodadas</h1>
           <p className="tela-sub">O histórico de todas as rodadas de benchmark do seu PC.</p>
         </div>
-        <Button type="button" onClick={() => irPara('nova-rodada')}>
+        <Button ref={novaRef} type="button" onClick={() => irPara('nova-rodada')}>
           Nova rodada
         </Button>
       </div>
-
-      <Painel titulo="Histórico" exemplo>
-        {rodadas === null ? (
-          <p className="mudo" role="status">
-            Carregando as rodadas…
-          </p>
-        ) : (
-          <ul className="rodadas-lista">
-            {rodadas.map((r) => {
-              const nota = notaDaRodada(r.id);
-              const faltam = testesFaltando[r.id] ?? [];
-              const outras = rodadas.filter((o) => o.id !== r.id);
-              const idOpcoes = `comparar-${r.id}`;
-              return (
-                <li key={r.id} className="rodada">
-                  <div className="rodada-linha">
-                    <div className="rodada-texto">
-                      <h3 className="rodada-nome">{r.nome}</h3>
-                      <p className="rodada-meta">
-                        <span>{fmtData(r.data)}</span>
-                        <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
-                          {r.completa ? 'completa' : 'incompleta'}
-                        </span>
-                        {!r.completa && faltam.length ? (
-                          <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
-                        ) : null}
-                      </p>
-                      <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
-                    </div>
-                    <p className="rodada-nota">
-                      <span className="rodada-nota-num">{nota === null ? '—' : fmt(nota)}</span>
-                      <span className="rodada-nota-rotulo">nota</span>
-                    </p>
-                  </div>
-                  <div className="botoes">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => irPara('nota', { rodadaId: r.id })}
-                    >
-                      Ver nota
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      aria-expanded={comparando === r.id}
-                      aria-controls={comparando === r.id ? idOpcoes : undefined}
-                      onClick={() => setComparando(comparando === r.id ? null : r.id)}
-                      disabled={outras.length === 0}
-                    >
-                      Comparar com…
-                    </Button>
-                  </div>
-                  {comparando === r.id ? (
-                    <div className="rodada-comparar" id={idOpcoes}>
-                      <p className="mudo">Comparar {nomeCurto(r).toLowerCase()} com:</p>
-                      <div className="botoes">
-                        {outras.map((o) => (
-                          <Button key={o.id} type="button" variant="outline" size="sm" onClick={() => comparar(r, o)}>
-                            {o.nome}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Painel>
+      {verExemplo ? (
+        <RodadasExemplo />
+      ) : (
+        <RodadasReais rodadaEmFoco={rodadaEmFoco} focarDepoisDeExcluir={() => novaRef.current?.focus()} />
+      )}
     </div>
+  );
+}
+
+function CompararCom({ rodada, outras }: { rodada: Rodada; outras: readonly Rodada[] }) {
+  const irPara = useIrPara();
+  const [aberto, setAberto] = useState(false);
+  const idOpcoes = `comparar-${rodada.id}`;
+
+  function comparar(outra: Rodada) {
+    const [antes, depois] = rodada.data <= outra.data ? [rodada, outra] : [outra, rodada];
+    irPara('comparar', { compararA: antes.id, compararB: depois.id });
+  }
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        aria-expanded={aberto}
+        aria-controls={aberto ? idOpcoes : undefined}
+        onClick={() => setAberto((a) => !a)}
+        disabled={outras.length === 0}
+      >
+        Comparar com…
+      </Button>
+      {aberto ? (
+        <div className="rodada-comparar" id={idOpcoes}>
+          <p className="mudo">Comparar {nomeCurto(rodada).toLowerCase()} com:</p>
+          <div className="botoes">
+            {outras.map((o) => (
+              <Button key={o.id} type="button" variant="outline" size="sm" onClick={() => comparar(o)}>
+                {o.nome}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function RodadasExemplo() {
+  const irPara = useIrPara();
+  const rodadas = emOrdemDeData(useRodadasDaTela().rodadas);
+
+  return (
+    <Painel titulo="Histórico" exemplo>
+      <ul className="rodadas-lista">
+        {rodadas.map((r) => {
+          const nota = notaDaRodada(r.id);
+          const faltam = testesQueFaltam(r);
+          return (
+            <li key={r.id} className="rodada">
+              <div className="rodada-linha">
+                <div className="rodada-texto">
+                  <h3 className="rodada-nome">{r.nome}</h3>
+                  <p className="rodada-meta">
+                    <span>{fmtData(r.data)}</span>
+                    <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
+                      {r.completa ? 'completa' : 'incompleta'}
+                    </span>
+                    {!r.completa && faltam.length ? (
+                      <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
+                    ) : null}
+                  </p>
+                  <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
+                </div>
+                <p className="rodada-nota">
+                  <span className="rodada-nota-num">{nota === null ? '—' : fmt(nota)}</span>
+                  <span className="rodada-nota-rotulo">nota</span>
+                </p>
+              </div>
+              <div className="botoes">
+                <Button type="button" variant="outline" size="sm" onClick={() => irPara('nota', { rodadaId: r.id })}>
+                  Ver nota
+                </Button>
+                <CompararCom rodada={r} outras={rodadas.filter((o) => o.id !== r.id)} />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Painel>
+  );
+}
+
+function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDepoisDeExcluir: () => void }) {
+  const { rodadas, carregando, abrirPastaRodada } = useDados();
+  const irPara = useIrPara();
+  const [mensagem, setMensagem] = useState('');
+  const focoRef = useRef<HTMLHeadingElement>(null);
+  // A mais nova primeiro: a que acabou de ser salva fica no topo.
+  const lista = [...rodadas].reverse();
+
+  // Rodada recém-salva: o foco vai pro nome dela (e a tela rola até ela).
+  useEffect(() => {
+    if (!rodadaEmFoco || carregando) return;
+    focoRef.current?.focus({ preventScroll: true });
+    focoRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [rodadaEmFoco, carregando]);
+
+  // Um só status, sempre o primeiro filho do Painel (o mesmo nó nos três ramos): "X excluída." da
+  // última rodada é anunciado mesmo com a lista virando o estado vazio.
+  const status = (
+    <p className="sr-only" role="status">
+      {carregando ? 'Carregando as rodadas…' : mensagem}
+    </p>
+  );
+
+  if (carregando) {
+    return (
+      <Painel titulo="Histórico">
+        {status}
+        <p className="mudo" aria-hidden="true">
+          Carregando as rodadas…
+        </p>
+      </Painel>
+    );
+  }
+
+  if (lista.length === 0) {
+    return (
+      <Painel titulo="Histórico">
+        {status}
+        <EstadoVazio
+          titulo="Nenhuma rodada ainda."
+          acoes={
+            <>
+              <Button type="button" onClick={() => irPara('nova-rodada')}>
+                Fazer a primeira rodada
+              </Button>
+              <BotaoVerExemplo />
+            </>
+          }
+        >
+          <p className="mudo">Cada rodada salva aparece aqui, com os testes feitos e as condições em que rodou.</p>
+        </EstadoVazio>
+      </Painel>
+    );
+  }
+
+  return (
+    <Painel titulo="Histórico">
+      {status}
+      <ul className="rodadas-lista">
+        {lista.map((r) => {
+          const faltam = testesQueFaltam(r);
+          const jogos = r.jogos ?? [];
+          const emFoco = r.id === rodadaEmFoco;
+          return (
+            <li key={r.id} className={emFoco ? 'rodada rodada--foco' : 'rodada'}>
+              <div className="rodada-linha">
+                <div className="rodada-texto">
+                  <h3 className="rodada-nome" ref={emFoco ? focoRef : undefined} tabIndex={emFoco ? -1 : undefined}>
+                    {r.nome}
+                    {emFoco ? <span className="rodada-nova"> · salva agora</span> : null}
+                  </h3>
+                  <p className="rodada-meta">
+                    <span>{fmtDataHora(r.data)}</span>
+                    <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
+                      {r.completa ? 'completa' : 'incompleta'}
+                    </span>
+                    {!r.completa && faltam.length ? (
+                      <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
+                    ) : null}
+                  </p>
+                  <p className="rodada-testes">{resumoTestes(r)}</p>
+                  <p className="rodada-testes">
+                    {jogos.length === 0
+                      ? 'Nenhum jogo medido.'
+                      : `Jogos: ${jogos.map((j) => `${j.nome} (${fmt(j.fpsMedio)} FPS)`).join(', ')}.`}
+                  </p>
+                  <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
+                </div>
+              </div>
+              <div className="botoes">
+                {abrirPastaRodada ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    aria-label={`Abrir a pasta da ${r.nome}`}
+                    onClick={() => {
+                      setMensagem('');
+                      abrirPastaRodada(r.id).catch(() => setMensagem(`Não deu pra abrir a pasta da ${r.nome}.`));
+                    }}
+                  >
+                    Abrir pasta
+                  </Button>
+                ) : null}
+                <CompararCom rodada={r} outras={lista.filter((o) => o.id !== r.id)} />
+                <ExcluirRodada
+                  rodada={r}
+                  aoExcluir={() => setMensagem(`${r.nome} excluída.`)}
+                  focarDepois={focarDepoisDeExcluir}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Painel>
+  );
+}
+
+/** "Excluir" com confirmação no Dialog: apaga a rodada e a pasta com os originais. */
+function ExcluirRodada({
+  rodada,
+  aoExcluir,
+  focarDepois,
+}: {
+  rodada: Rodada;
+  aoExcluir: () => void;
+  /** A rodada some da lista com o botão: o foco vai pro "Nova rodada" do topo, não pro body. */
+  focarDepois: () => void;
+}) {
+  const { excluirRodada } = useDados();
+  const [aberto, setAberto] = useState(false);
+  const [excluindo, setExcluindo] = useState(false);
+  const [erro, setErro] = useState('');
+  const excluida = useRef(false);
+
+  async function confirmar() {
+    setExcluindo(true);
+    setErro('');
+    try {
+      await excluirRodada(rodada.id);
+      excluida.current = true;
+      setAberto(false);
+      aoExcluir();
+    } catch {
+      setErro('Não deu pra excluir a rodada. Tente de novo.');
+    } finally {
+      setExcluindo(false);
+    }
+  }
+
+  return (
+    <Dialog
+      open={aberto}
+      onOpenChange={(a) => {
+        if (!excluindo) setAberto(a);
+        if (a) setErro('');
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button type="button" variant="ghost" size="sm" aria-label={`Excluir ${rodada.nome}`}>
+          Excluir
+        </Button>
+      </DialogTrigger>
+      <DialogContent
+        onCloseAutoFocus={(e) => {
+          if (!excluida.current) return;
+          e.preventDefault();
+          focarDepois();
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>Excluir a {rodada.nome}?</DialogTitle>
+          <DialogDescription>
+            A pasta com os arquivos originais também é apagada. Não dá pra desfazer.
+          </DialogDescription>
+        </DialogHeader>
+        {erro ? (
+          <p className="campo-erro" role="alert">
+            {erro}
+          </p>
+        ) : null}
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="outline" disabled={excluindo}>
+              Cancelar
+            </Button>
+          </DialogClose>
+          <Button type="button" onClick={() => void confirmar()} disabled={excluindo}>
+            {excluindo ? 'Excluindo…' : 'Excluir rodada'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

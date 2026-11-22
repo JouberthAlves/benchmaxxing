@@ -130,8 +130,55 @@
   font-size: 0.8125rem;
 }
 
+/* Gráfico de linha (v0.7.0, Ranking): a cor de cada série vem de --cor-serie (um token). */
+.linha-serie {
+  fill: none;
+  stroke: var(--cor-serie, var(--fg));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* A linha se desenha em 400 ms (pathLength 1); com movimento reduzido já nasce inteira. */
+.linha-serie--desenhar {
+  stroke-dasharray: 1;
+  animation: linha-desenhar 400ms var(--curva);
+}
+
+@keyframes linha-desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.linha-ponto {
+  fill: var(--cor-serie, var(--fg));
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+
+/* Anel no melhor ponto (maior nota, menor temperatura). */
+.linha-melhor {
+  fill: none;
+  stroke: var(--cor-serie, var(--fg));
+  stroke-width: 1.5;
+}
+
+.linha-melhor--legenda {
+  stroke: var(--fg);
+}
+
+.linha-valor {
+  fill: var(--fg);
+  font-family: var(--fonte-num);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .barra {
+  .barra,
+  .linha-serie--desenhar {
     animation: none;
   }
 }

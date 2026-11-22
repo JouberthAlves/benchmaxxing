@@ -173,3 +173,8 @@
 .meupc-jogo [data-slot='button'] {
   flex: none;
 }
+
+/* v0.7.0: peça lida do PC que não está na base de peças. */
+.meupc-fora {
+  font-weight: 500;
+}

@@ -249,3 +249,48 @@
 .concluir-resumo {
   max-width: 44rem;
 }
+
+/* v0.7.0: condições desta rodada (passo 1, dados reais). */
+.condicoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.condicoes-titulo {
+  padding: 0;
+  font-weight: 600;
+}
+
+.condicoes-sub {
+  font-size: 0.875rem;
+}
+
+.condicoes-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+.condicoes-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  min-width: 0;
+}
+
+/* "Versão do programa" (opcional) e o aviso do arquivo guardado, em cada teste da bateria. */
+.bench-versao {
+  max-width: 20rem;
+}
+
+.bench-nota-arquivo {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}

@@ -751,3 +751,157 @@ oxlint/oxfmt, makers squirrel/deb/rpm, `electron-squirrel-startup`, `plugin-auto
 Não roda `npm start`, `npm run package` nem `npm run make`, não abre navegador nem tira print (o orquestrador testa o
 zip). Roda só `npm run typecheck`, `npm run lint`, `npm test` e `npm run build`, e o `scripts/gerar-ico.mjs` uma vez.
 Não mexe em `CHANGELOG.md`, na versão do `package.json` nem no `_spec/`.
+
+---
+
+# v0.7.0: rodada real de ponta a ponta (2026-11-22, PC de casa)
+Pedidos e decisões do usuário (2026-11-22):
+- Juntar tudo numa 0.7.0: a rodada real, a leitura das peças, o F11 e os ajustes de tela abaixo.
+- **Nota antes da 0.9.0 ("Os dois, com chave"):** uma rodada real ainda não tem nota (a conta bench → nota chega com a
+  base de peças, na 0.9.0). No desktop, o padrão é **vazio honesto**: o que depende de nota mostra um estado vazio que
+  explica isso. Uma **chave "Ver com dados de exemplo"** mostra o app como hoje, com os dados de exemplo e o selo EXEMPLO.
+- **Iniciais:** "a barrinha depois do M faz parecer que tem espaço pra mais uma letra, quando não tem".
+- **Ranking:** os 2 painéis de cima com a mesma altura; embaixo, à direita, sobra espaço: entra um **gráfico de linha
+  com 2 opções que o usuário escolhe**: "Evolução da nota" e "Temperatura de pico".
+- **Durante o desenvolvimento**, um botão pra testar a introdução (boas-vindas).
+- F11 não funciona no app de desktop (o menu padrão saiu na 0.6.0 e levou os atalhos).
+
+Continua igual: as notas, as 15 builds, os fatores de FPS e o "desempenho" das peças são de exemplo até a 0.9.0. Os
+importadores (ler o conteúdo dos arquivos) são da 0.8.0: na 0.7.0, soltar um arquivo guarda o **original** na pasta da
+rodada, mas os números ainda entram digitados.
+
+## 1. Dados reais × dados de exemplo
+- Novo contexto `src/dados.tsx` (`DadosContexto`, `useDados()`), alimentado pela `Plataforma`:
+  `{ rodadas: Rodada[]; carregando: boolean; verExemplo: boolean; setVerExemplo(v); salvarRodada(r, arquivos); excluirRodada(id);
+  abrirPastaRodada(id) | undefined; recarregar() }`. O `App.tsx` provê.
+- `verExemplo`: **desligado por padrão no desktop**, **ligado por padrão no navegador** (o navegador é a demonstração;
+  os prints do README continuam iguais). Fica só em memória (volta ao padrão ao reabrir).
+- A chave fica no pé da coluna de abas, acima da versão: um `Switch` do shadcn (instalar pelo registro; animação de
+  120 ms no polegar, instantâneo com movimento reduzido) com o rótulo "Dados de exemplo". Os estados vazios também têm
+  o botão "Ver com dados de exemplo".
+- Com `verExemplo` ligado: tudo como na v0.6.0 (dados de `data/exemplo.ts`, selo EXEMPLO, seletor de cenário na Nova
+  rodada). As rodadas reais não aparecem misturadas.
+- Com `verExemplo` desligado (dados reais):
+  - **Rodadas:** lista as rodadas salvas (data, nome, testes feitos/digitados/importados, completa ou incompleta, jogos).
+    Ações por rodada: "Abrir pasta" (só desktop) e "Excluir" (Dialog de confirmação do shadcn: "Excluir a rodada X?
+    A pasta com os arquivos originais também é apagada. Não dá pra desfazer."). Vazio: "Nenhuma rodada ainda." +
+    botão "Fazer a primeira rodada" (vai pra Nova rodada).
+  - **Nova rodada:** sem o seletor de cenário; "primeira rodada" = não há nenhuma rodada salva. O checklist do passo 1
+    usa as condições da rodada completa mais recente **salva**. O passo 1 passa a **gravar as condições desta rodada**
+    (ver item 3).
+  - **Comparar:** escolhe 1 ou 2 rodadas reais; mostra os **valores medidos** por teste (e a diferença em %) e as
+    medições dos jogos. O que depende de nota (barras de nota por peça) e a série de temperatura (vem do log do
+    HWiNFO, 0.8.0) mostram estado vazio curto. Menos de 1 rodada: estado vazio com o botão da Nova rodada.
+  - **Nota, Ranking (pontuação e placar), FPS estimado e "Evolução da nota":** estado vazio — título "A nota ainda não
+    existe", texto "Sua rodada está salva. A nota de cada peça sai quando a base de peças estiver pronta (versão 0.9.0).
+    Até lá, veja como vai ficar com os dados de exemplo." + botão "Ver com dados de exemplo". No FPS estimado, a
+    tabela de estimativa fica vazia, mas a parte dos jogos medidos (se houver) mostra os valores reais.
+  - **Meu PC:** o perfil, como já é (real).
+- O selo EXEMPLO passa a depender do dado (aparece só com `verExemplo` ligado, ou onde o dado mostrado for de exemplo).
+- As telas param de importar `data/exemplo.ts` direto pra **rodadas**: leem `useDados()`. As funções de
+  `data/derivados.ts` recebem as rodadas por parâmetro (sem padrão escondido em `rodadasExemplo`). Builds, base de
+  peças e fatores de FPS continuam vindo do exemplo (só aparecem com `verExemplo`).
+
+## 2. Plataforma (interface)
+- `salvarRodada(rodada, arquivos: ArquivoDaRodada[])` com `ArquivoDaRodada = { chave: string; arquivo: File }`
+  (`chave` = id do bench ou `jogo:<id>`). Navegador: grava a rodada no `localStorage` como hoje e ignora os arquivos.
+- `excluirRodada(id)`; `abrirPastaRodada?(id)` (só no desktop; o navegador não tem).
+- `listarRodadas()`: **só as salvas** (o navegador deixa de misturar o exemplo; quem mostra o exemplo é o `verExemplo`).
+- `lerSpecsDoPc()`: no desktop, lê de verdade (item 5); devolve `SpecsPerfil` (fonte = null, o PC não sabe os watts) ou
+  null se falhar.
+- `podeRodarPrograma()` continua false (Cinebench é 0.8.0).
+
+## 3. Rodada salva
+- Função pura `montarRodada(...)` em `src/domain/rodada.ts`: a partir dos estados da bateria, das medições dos jogos,
+  das condições e do nome, monta a `Rodada`: `id` (`crypto.randomUUID()`), `data` (ISO com hora), `nome` (vazio →
+  "Rodada N", N = quantas rodadas salvas + 1), `resultados` (digitado → `valores` numéricos via `lerNumero`;
+  importado → só o nome do `arquivo`), `jogos`, `completa` = os 5 testes da bateria feitos.
+- `Condicoes` ganha campos opcionais: `windows?: string` (no desktop, preenchido sozinho: a versão/build do Windows,
+  `os.release()` + `os.version()` no main, devolvida junto com as specs) e `versoesProgramas?: Partial<Record<IdBench,
+  string>>` (campo opcional "Versão do programa" em cada item da bateria, ao digitar ou importar). O passo 1 ganha os
+  campos das condições desta rodada (gabinete fechado, plano de energia, driver da GPU, perfil da BIOS, temperatura
+  ambiente opcional, programas fechados), pré-preenchidos com os da rodada anterior.
+- Botão do passo 4: **"Salvar rodada"** (com dados reais) → salva, limpa o rascunho da Nova rodada e vai pra Rodadas
+  com a rodada nova em foco. Com `verExemplo`, continua "Calcular nota" indo pra Nota (demonstração, não salva).
+- Os `File` soltos ficam em memória (no estado da Nova rodada) até salvar.
+
+## 4. Desktop: pasta e banco das rodadas
+- Pasta de cada rodada: `userData/rodadas/<AAAA-MM-DD_HH-mm>_<8 primeiros do id>/` com `originais/` (cópia de cada
+  arquivo solto, nome original preservado; nomes repetidos ganham sufixo) e `resumo.json` (a `Rodada` inteira,
+  indentada, mais `versaoApp`).
+- Migração 2: `CREATE TABLE rodadas (id TEXT PRIMARY KEY, data TEXT NOT NULL, nome TEXT NOT NULL, pasta TEXT NOT NULL,
+  completa INTEGER NOT NULL, dados TEXT NOT NULL, criada_em TEXT NOT NULL)` e índice por `data`. `dados` = JSON da
+  `Rodada`. `pasta` = só o nome da pasta (relativo a `userData/rodadas`).
+- Salvar: o renderer manda a rodada e, pra cada arquivo, `{ chave, caminho }`, com o caminho tirado no preload por
+  `webUtils.getPathForFile(file)`. O main **valida** a rodada (função `ehRodada` em `src/domain/rodada.ts`, com teto de
+  tamanho como no perfil) e cada caminho (absoluto, arquivo comum existente, até 500 MB, no máximo 20 arquivos),
+  copia pra `originais/`, grava o `resumo.json` e insere no banco **numa transação**; se algo falhar, apaga a pasta
+  criada e devolve erro simples.
+- Excluir: confere que a pasta resolvida fica **dentro** de `userData/rodadas` (sem `..`, sem link), apaga a pasta
+  (`fs.rmSync recursive`) e a linha. Abrir pasta: `shell.openPath` na pasta validada.
+- Canais IPC novos (mesma conferência de remetente da 0.6.0): `rodadas:listar`, `rodadas:salvar`, `rodadas:excluir`,
+  `rodadas:abrirPasta`, `pc:lerSpecs`. A ponte do preload ganha só esses métodos.
+- O log registra "rodada salva (N arquivos)", "rodada excluída", sem nomes nem caminhos.
+
+## 5. Desktop: ler as peças do PC
+- No main, `electron/pecas.ts`: roda `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command
+  <script>` (comando, não arquivo de script), com tempo limite de 20 s, e o script devolve um JSON só com:
+  CPU (`Win32_Processor`: Name, NumberOfCores, NumberOfLogicalProcessors); placa (`Win32_BaseBoard`: Manufacturer,
+  Product); RAM (`Win32_PhysicalMemory`: Capacity, ConfiguredClockSpeed, SMBIOSMemoryType, por módulo); discos
+  (`Get-PhysicalDisk`: FriendlyName, BusType, MediaType, Size); GPU (`Win32_VideoController`: Name, e a VRAM real do
+  registro `HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000…` valor
+  `HardwareInformation.qwMemorySize`, porque o `AdapterRAM` trava em 4 GB). **Nunca** números de série.
+- Função pura `specsDoWindows(json)` (testada com um JSON de exemplo no formato real deste PC: Ryzen 7 5700X, RX 9060
+  XT 16 GB, MSI B550M, 2×16 GB DDR4 3200, Kingston NV3 NVMe e um SSD SATA) → `SpecsPerfil`: RAM `ddr` por
+  `SMBIOSMemoryType` (26 = DDR4, 34 = DDR5; outro → DDR4 com aviso no log), `modulos` = quantos, `mhz` = o
+  configurado; disco `BusType` 17 = NVMe, 11 = SATA (`MediaType` 4 = SSD, 3 = HD); GPU sem a GPU integrada da Microsoft
+  ("Microsoft Basic Display Adapter") e, havendo duas, a de mais VRAM.
+- Casar o nome lido com a base (`basePecas`): normalizar (minúsculas, sem "AMD", "Intel", "NVIDIA", "Processor",
+  "-Core", "(R)", "(TM)", "Graphics") e achar a peça da base cujas palavras estão todas no nome lido. Sem par: fica o
+  nome lido, e o Meu PC mostra a peça como "fora da base" com o "procurar uma parecida" que já existe.
+- Se falhar (PowerShell bloqueado, tempo esgotado, JSON estranho): `lerSpecsDoPc` devolve null, a boas-vindas segue
+  com o "Escolher" de cada peça, e o log registra só o tipo de falha.
+- **DDR5:** `Specs.ram.ddr` passa a `'DDR4' | 'DDR5'`; a conferência do perfil aceita DDR5. Meu PC e boas-vindas
+  mostram um aviso: "Memória DDR5: ainda sem nota (a base é só DDR4 por enquanto). O resto funciona." Atualizar o teste
+  que hoje espera o descarte.
+
+## 6. Ranking
+- **Iniciais:** sem o 4º espaço. A barrinha só aparece enquanto falta letra (e com o campo em foco, piscando): fica na
+  posição da próxima letra. Com as 3 letras, nada depois do "M".
+- **Grade:** os dois painéis de cima com a **mesma altura** (a linha de cima estica; o conteúdo do painel das iniciais
+  fica centralizado na vertical). Embaixo, a coluna da direita empilha o "Rodada 1 × Rodada 2" e o painel novo, sem
+  esticar o placar.
+- **Painel novo, gráfico de linha:** título conforme a opção, com um seletor de segmentos (o mesmo padrão de
+  segmentos do app, do shadcn) com 2 opções: **"Evolução da nota"** (a nota geral de cada rodada, de 0 a 10.000; com
+  dados reais, estado vazio da nota) e **"Temperatura de pico"** (duas linhas: CPU e GPU, máxima de cada rodada em °C,
+  dos valores `tempMaxCpu` e `tempMaxGpu` do HWiNFO, digitados ou de exemplo; rodada sem o valor = ponto faltando, a
+  linha liga os que existem). Eixo X = rodadas em ordem de data (rótulo curto "R1", "R2"… com o nome completo na
+  dica), eixo Y com 4 marcas. Pontos com o valor ao lado do último; o melhor (maior nota / menor temperatura) marcado.
+  Cores dos tokens (`--cor-cpu`, `--cor-gpu` ou os nomes que existirem em `tokens.css`; a nota na cor da marca).
+  Componente `src/components/GraficoLinha.tsx` em SVG feito à mão (sem biblioteca), com a geometria numa função pura
+  testada (`pontosDaLinha`), tabela `sr-only` com os números, e a linha se desenhando em 400 ms
+  (`stroke-dashoffset`), instantânea com movimento reduzido. A escolha fica guardada como as outras do app
+  (`useEstadoGuardado`). Com 1 rodada só: o ponto e o texto "Faça outra rodada pra ver a linha".
+
+## 7. Botão de testar a introdução (só em desenvolvimento)
+- No pé da coluna de abas, só quando `import.meta.env.DEV` (aparece no `npm run dev` e no `npm start`; nunca no build
+  nem no zip): botão pequeno, variante `ghost`, "Testar introdução".
+- Abre a boas-vindas **do zero** (campos vazios) em **modo teste**: uma faixa no topo "Modo teste: nada é salvo" com o
+  botão "Sair do teste" (volta pro app sem mudar nada). Ao concluir, mostra "Teste concluído. Nada foi salvo." e volta.
+  O perfil salvo nunca muda no modo teste.
+
+## 8. F11 (desktop)
+- No `before-input-event` da janela: F11 liga/desliga a tela cheia (`setFullScreen(!isFullScreen())`); Esc sai da
+  tela cheia **só se** estiver em tela cheia (senão o Esc segue pra página, que usa Esc nos diálogos). Funciona no
+  pacote e no dev. Nada de recarregar com Ctrl+R (perderia o rascunho da rodada).
+
+## Testes (Vitest)
+`montarRodada` e `ehRodada`; migração 2 (do 1 pro 2 e do 0 pro 2); salvar/listar/excluir no banco; a conferência de
+caminho do excluir (pasta fora de `rodadas`, `..`, link) e dos arquivos do salvar; `specsDoWindows` (DDR4, DDR5,
+2 GPUs, GPU integrada, disco SATA e HD, JSON estranho); casar nome com a base; `pontosDaLinha` (pontos faltando, 1
+ponto, escala); o perfil com DDR5 aceito.
+
+## O que quem coda NÃO faz
+O mesmo da 0.6.0: não roda `npm start`, `package` nem `make`, não abre navegador nem tira print, não commita, não mexe
+em `CHANGELOG.md`, versão do `package.json` nem `_spec/`. Pode rodar o comando do PowerShell do item 5 uma vez pra
+copiar o formato do JSON pro teste (sem números de série). Fecha com `npm run typecheck`, `lint`, `test` e `build`.

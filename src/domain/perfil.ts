@@ -5,14 +5,16 @@
  */
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao } from './jogos';
-import type { Perfil } from './tipos';
+import type { Perfil, SpecsPerfil } from './tipos';
 
 /** Versão do formato do perfil gravado. */
 export const VERSAO_PERFIL = 1;
 
 const TIPOS_DISCO: readonly string[] = ['NVMe', 'SATA SSD', 'HD'];
+/** v0.7.0: DDR5 é aceita (o PC pode ter); ela só não tem nota ainda (a base é só DDR4). */
+const TIPOS_DDR: readonly string[] = ['DDR4', 'DDR5'];
 
-function ehObjeto(v: unknown): v is Record<string, unknown> {
+export function ehObjeto(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
@@ -26,12 +28,12 @@ function ehPeca(v: unknown): boolean {
   );
 }
 
-function ehNumero(v: unknown): v is number {
+export function ehNumero(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v);
 }
 
 function ehRam(v: unknown): boolean {
-  return ehObjeto(v) && ehNumero(v.gb) && ehNumero(v.mhz) && ehNumero(v.modulos) && v.ddr === 'DDR4';
+  return ehObjeto(v) && ehNumero(v.gb) && ehNumero(v.mhz) && ehNumero(v.modulos) && TIPOS_DDR.includes(v.ddr as string);
 }
 
 function ehDisco(v: unknown): boolean {
@@ -63,6 +65,11 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (boasVindasConcluida ? !iniciaisCompletas(iniciais) : !/^[A-Z]{0,3}$/.test(iniciais)) return false;
   if (dado.specsDeExemplo !== undefined && typeof dado.specsDeExemplo !== 'boolean') return false;
   if (!Array.isArray(jogos) || !jogos.every(ehJogo)) return false;
+  return ehSpecsPerfil(specs);
+}
+
+/** As peças do perfil (também as lidas do PC no desktop, que o renderer confere antes de usar). */
+export function ehSpecsPerfil(specs: unknown): specs is SpecsPerfil {
   if (!ehObjeto(specs)) return false;
   return (
     ehPeca(specs.cpu) &&

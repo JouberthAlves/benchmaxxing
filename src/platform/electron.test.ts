@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Perfil } from '../domain/tipos';
+import type { Perfil, Rodada } from '../domain/tipos';
 import { criarPlataformaElectron } from './electron';
 import type { PonteBenchmaxxing } from './ponte';
 
@@ -20,10 +20,33 @@ function perfilValido(): Perfil {
   };
 }
 
+function rodadaValida(): Rodada {
+  return {
+    id: '0f8e2c1a-1111-4222-8333-944455556666',
+    data: '2026-11-22T21:30:05-03:00',
+    nome: 'Rodada 1',
+    condicoes: {
+      gabineteFechado: true,
+      planoEnergia: 'Alto desempenho',
+      versaoDriverGpu: '',
+      perfilBios: '',
+      programasFechados: true,
+    },
+    resultados: [{ bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } }],
+    completa: false,
+    jogos: [],
+  };
+}
+
 function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
   return {
     lerPerfil: async () => null,
     salvarPerfil: async () => undefined,
+    listarRodadas: async () => [],
+    salvarRodada: async () => undefined,
+    excluirRodada: async () => undefined,
+    abrirPastaRodada: async () => undefined,
+    lerSpecsDoPc: async () => ({ specs: null, windows: null }),
     ...mudar,
   };
 }
@@ -69,5 +92,66 @@ describe('criarPlataformaElectron', () => {
     delete semVersao.versao;
     await plataforma.salvarPerfil(semVersao);
     expect(salvarPerfil).toHaveBeenCalledWith(expect.objectContaining({ versao: 1 }));
+  });
+
+  it('é o desktop: dados reais por padrão e arquivo guardado de verdade', async () => {
+    const plataforma = criarPlataformaElectron(ponteFalsa());
+    expect(plataforma.tipo).toBe('desktop');
+    expect(typeof plataforma.abrirPastaRodada).toBe('function');
+    const lido = await plataforma.lerArquivo(new File(['x'], 'sensores.csv'));
+    expect(lido).toEqual({ nome: 'sensores.csv', tamanhoBytes: 1, exemplo: false });
+  });
+
+  it('listarRodadas descarta o que não é rodada (o renderer não confia na ponte)', async () => {
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({ listarRodadas: async () => [rodadaValida(), { ...rodadaValida(), id: '../fora' }, 'x'] }),
+    );
+    expect((await plataforma.listarRodadas()).map((r) => r.nome)).toEqual(['Rodada 1']);
+    expect(await criarPlataformaElectron(ponteFalsa({ listarRodadas: async () => null })).listarRodadas()).toEqual([]);
+  });
+
+  it('peças lidas do PC: confere, casa com a base e lê uma vez só', async () => {
+    const lerSpecsDoPc = vi.fn(async () => ({
+      specs: {
+        ...perfilValido().specs,
+        cpu: { tipo: 'cpu' as const, nome: 'AMD Ryzen 7 5700X 8-Core Processor', detalhes: {} },
+      },
+      windows: 'Windows 11 Pro (10.0.26300)',
+    }));
+    const plataforma = criarPlataformaElectron(ponteFalsa({ lerSpecsDoPc }));
+    expect((await plataforma.lerSpecsDoPc())?.cpu.nome).toBe('Ryzen 7 5700X');
+    expect(await plataforma.versaoDoWindows()).toBe('Windows 11 Pro (10.0.26300)');
+    expect(lerSpecsDoPc).toHaveBeenCalledTimes(1);
+  });
+
+  it('peças em formato estranho ou leitura que falha viram null', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const estranho = criarPlataformaElectron(ponteFalsa({ lerSpecsDoPc: async () => ({ specs: { cpu: 1 }, windows: null }) }));
+    expect(await estranho.lerSpecsDoPc()).toBeNull();
+    const falha = criarPlataformaElectron(
+      ponteFalsa({
+        lerSpecsDoPc: async () => {
+          throw new Error('sem PowerShell');
+        },
+      }),
+    );
+    expect(await falha.lerSpecsDoPc()).toBeNull();
+    expect(await falha.versaoDoWindows()).toBeNull();
+  });
+
+  it('leitura que voltou sem peças não fica guardada (a próxima tenta de novo); a versão do Windows fica', async () => {
+    const lerSpecsDoPc = vi
+      .fn<() => Promise<{ specs: unknown; windows: string | null }>>()
+      .mockResolvedValueOnce({ specs: null, windows: 'Windows 11 Pro (10.0.26300)' })
+      .mockResolvedValueOnce({ specs: perfilValido().specs, windows: 'Windows 11 Pro (10.0.26300)' });
+    const plataforma = criarPlataformaElectron(ponteFalsa({ lerSpecsDoPc }));
+    expect(await plataforma.lerSpecsDoPc()).toBeNull();
+    // A versão do Windows já veio na leitura que falhou: não roda o PowerShell de novo por ela.
+    expect(await plataforma.versaoDoWindows()).toBe('Windows 11 Pro (10.0.26300)');
+    expect(lerSpecsDoPc).toHaveBeenCalledTimes(1);
+    expect(await plataforma.lerSpecsDoPc()).not.toBeNull();
+    expect(lerSpecsDoPc).toHaveBeenCalledTimes(2);
+    await plataforma.lerSpecsDoPc();
+    expect(lerSpecsDoPc).toHaveBeenCalledTimes(2);
   });
 });

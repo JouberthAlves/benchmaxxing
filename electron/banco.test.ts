@@ -56,17 +56,30 @@ afterEach(() => {
 });
 
 describe('banco', () => {
-  it('banco novo chega a user_version = 1', () => {
+  it('banco novo chega a user_version = 2 (perfil e rodadas)', () => {
     const db = bancoEmMemoria();
     expect(versaoDoBanco(db)).toBe(0);
-    expect(migrar(db)).toEqual({ estado: 'ok', versaoAntes: 0, versao: 1 });
-    expect(VERSAO_BANCO).toBe(1);
+    expect(migrar(db)).toEqual({ estado: 'ok', versaoAntes: 0, versao: 2 });
+    expect(VERSAO_BANCO).toBe(2);
+    const tabelas = db.prepare("SELECT name FROM sqlite_master WHERE type IN ('table', 'index') ORDER BY name").all();
+    expect(tabelas.map((t) => t.name)).toEqual(expect.arrayContaining(['perfil', 'rodadas', 'rodadas_por_data']));
+  });
+
+  it('migração 2: banco da 0.6.0 (versão 1, com perfil) chega à 2 sem perder o perfil', () => {
+    const db = bancoEmMemoria();
+    // Banco como a 0.6.0 deixava: só a migração 1.
+    db.exec(`CREATE TABLE perfil (id INTEGER PRIMARY KEY CHECK (id = 1), dados TEXT NOT NULL, atualizado_em TEXT NOT NULL)`);
+    db.exec('PRAGMA user_version = 1');
+    salvarPerfil(db, perfilValido());
+    expect(migrar(db)).toEqual({ estado: 'ok', versaoAntes: 1, versao: 2 });
+    expect(lerPerfil(db)).toEqual(perfilValido());
+    expect(db.prepare('SELECT COUNT(*) AS n FROM rodadas').get()).toEqual({ n: 0 });
   });
 
   it('migrar duas vezes não quebra', () => {
     const db = bancoEmMemoria();
     migrar(db);
-    expect(migrar(db)).toEqual({ estado: 'ok', versaoAntes: 1, versao: 1 });
+    expect(migrar(db)).toEqual({ estado: 'ok', versaoAntes: 2, versao: 2 });
   });
 
   it('sem perfil gravado, lê null', () => {
@@ -135,7 +148,7 @@ describe('banco', () => {
 
     const segundo = abrirBanco(caminho);
     abertos.push(segundo);
-    expect(migrar(segundo)).toEqual({ estado: 'ok', versaoAntes: 1, versao: 1 });
+    expect(migrar(segundo)).toEqual({ estado: 'ok', versaoAntes: 2, versao: 2 });
     expect(lerPerfil(segundo)).toEqual(perfilValido());
   });
 
@@ -165,6 +178,10 @@ describe('banco', () => {
       'BEGIN IMMEDIATE',
       expect.stringContaining('CREATE TABLE perfil'),
       'PRAGMA user_version = 1',
+      'COMMIT',
+      'BEGIN IMMEDIATE',
+      expect.stringContaining('CREATE TABLE rodadas'),
+      'PRAGMA user_version = 2',
       'COMMIT',
     ]);
   });
@@ -198,7 +215,7 @@ describe('banco', () => {
       }
       execOriginal(sql);
     });
-    expect(migrar(a)).toEqual({ estado: 'ok', versaoAntes: 0, versao: 1 });
+    expect(migrar(a)).toEqual({ estado: 'ok', versaoAntes: 0, versao: 2 });
     expect(outraMigrou).toBe(true);
   });
 

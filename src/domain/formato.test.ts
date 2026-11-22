@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fmt, fmtData, fmtPct, fmtPosicao, lerNumero } from './formato';
+import { fmt, fmtData, fmtDataHora, fmtPct, fmtPosicao, lerNumero } from './formato';
 
 describe('fmt', () => {
   it('usa ponto de milhar do pt-BR, sem casas', () => {
@@ -38,5 +38,13 @@ describe('lerNumero', () => {
   it('vazio ou texto inválido dá null', () => {
     expect(lerNumero('')).toBeNull();
     expect(lerNumero('abc')).toBeNull();
+  });
+});
+
+describe('datas das rodadas salvas (v0.7.0, com hora e fuso)', () => {
+  it('fmtData ignora a hora; fmtDataHora mostra a hora local gravada', () => {
+    expect(fmtData('2026-11-22T21:30:05-03:00')).toBe('22/11');
+    expect(fmtDataHora('2026-11-22T21:30:05-03:00')).toBe('22/11/2026 às 21:30');
+    expect(fmtDataHora('2026-11-16')).toBe('16/11/2026');
   });
 });

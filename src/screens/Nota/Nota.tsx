@@ -3,9 +3,11 @@ import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
 import { estiloCorPeca } from '../../components/corPeca';
 import { Odometro } from '../../components/Odometro';
+import { NotaAindaNaoExiste } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
+import { useDados, useRodadasDaTela } from '../../dados';
 import { rodadaPorId } from '../../data/derivados';
-import { ID_RODADA_ATUAL, modelosSeuPc, notasPorRodada, rodadasExemplo, testesFaltando } from '../../data/exemplo';
+import { ID_RODADA_ATUAL, modelosSeuPc, notasPorRodada, testesFaltando } from '../../data/exemplo';
 import { fmt } from '../../domain/formato';
 import { calcularNotaGeral, NOTA_MAXIMA, ORDEM_NOTA, PESOS, ROTULO_NOTA } from '../../domain/nota';
 import './Nota.css';
@@ -14,13 +16,36 @@ interface Props {
   rodadaInicial?: string;
 }
 
+/** Nota do seu PC. Com dados reais (v0.7.0), o estado vazio: a nota só existe na 0.9.0. */
 export function Nota({ rodadaInicial }: Props) {
+  const { verExemplo } = useDados();
+  if (!verExemplo) {
+    return (
+      <div className="tela">
+        <div className="tela-cab">
+          <div>
+            <h1 className="tela-titulo">Nota do seu PC</h1>
+            <p className="tela-sub">De 0 a 10.000, por peça e geral.</p>
+          </div>
+        </div>
+        <Painel titulo="Nota por peça">
+          <NotaAindaNaoExiste />
+        </Painel>
+      </div>
+    );
+  }
+  return <NotaExemplo rodadaInicial={rodadaInicial} />;
+}
+
+function NotaExemplo({ rodadaInicial }: Props) {
+  // As rodadas vêm do contexto (com verExemplo, as de exemplo), não de data/exemplo.ts direto.
+  const { rodadas } = useRodadasDaTela();
   const [rodadaId, setRodadaId] = useEstadoGuardado<string>(
     'nota.rodada',
     ID_RODADA_ATUAL,
-    rodadaPorId(rodadaInicial) ? (rodadaInicial as string) : undefined,
+    rodadaPorId(rodadas, rodadaInicial) ? (rodadaInicial as string) : undefined,
   );
-  const rodada = rodadaPorId(rodadaId);
+  const rodada = rodadaPorId(rodadas, rodadaId);
   const notas = notasPorRodada[rodadaId] ?? [];
   const geral = calcularNotaGeral(notas);
   const faltando = testesFaltando[rodadaId] ?? [];
@@ -42,7 +67,7 @@ export function Nota({ rodadaInicial }: Props) {
             rotulo="Rodada"
             valor={rodadaId}
             aoMudar={setRodadaId}
-            opcoes={rodadasExemplo.map((r) => ({
+            opcoes={rodadas.map((r) => ({
               valor: r.id,
               rotulo: `${r.nome}${r.completa ? '' : ' (incompleta)'}`,
             }))}

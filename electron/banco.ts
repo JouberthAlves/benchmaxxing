@@ -1,5 +1,6 @@
 /**
  * Banco local do app de desktop (v0.6.0): SQLite pelo `node:sqlite` do Electron, sem módulo nativo.
+ * v0.7.0: migração 2, a tabela das rodadas (ler e gravar as rodadas fica em rodadas.ts).
  * Sem `import` de 'electron', pra rodar no Vitest (o Node do sistema também tem `node:sqlite`).
  */
 import fs from 'node:fs';
@@ -16,6 +17,18 @@ const MIGRACOES: readonly string[] = [
     dados TEXT NOT NULL,
     atualizado_em TEXT NOT NULL
   )`,
+  // 2 (v0.7.0): as rodadas salvas. `dados` = JSON da Rodada; `pasta` = só o nome da pasta, dentro de
+  // userData/rodadas (o caminho completo nunca vai pro banco).
+  `CREATE TABLE rodadas (
+    id TEXT PRIMARY KEY,
+    data TEXT NOT NULL,
+    nome TEXT NOT NULL,
+    pasta TEXT NOT NULL,
+    completa INTEGER NOT NULL,
+    dados TEXT NOT NULL,
+    criada_em TEXT NOT NULL
+  );
+  CREATE INDEX rodadas_por_data ON rodadas (data)`,
 ];
 
 /** Versão mais nova do banco que este app conhece. */

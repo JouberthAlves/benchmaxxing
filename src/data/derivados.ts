@@ -1,11 +1,17 @@
-/** Contas feitas em cima dos dados de exemplo (usadas por mais de uma tela). */
+/**
+ * Contas feitas em cima das rodadas (usadas por mais de uma tela). v0.7.0: as rodadas vêm sempre por
+ * parâmetro (as de exemplo ou as salvas, conforme o `verExemplo`); notas, builds e o placar continuam
+ * de exemplo até a 0.9.0.
+ */
 import type { EstiloRodada } from '../components/AmostraRodada';
 import type { CategoriaBarras, SerieBarras } from '../components/BarrasRodadas';
 import type { LinhaPlacar } from '../components/Placar';
+import { medicaoDe } from '../domain/jogos';
 import { calcularNotaGeral } from '../domain/nota';
-import type { IdBench, Rodada } from '../domain/tipos';
-import { buildsExemplo, ID_RODADA_ATUAL, ID_SEU_PC, notasPorRodada, rodadasExemplo } from './exemplo';
+import type { IdBench, MedicaoJogo, Rodada } from '../domain/tipos';
+import { buildsExemplo, ID_RODADA_ATUAL, ID_SEU_PC, notasPorRodada } from './exemplo';
 
+/** Nota geral de uma rodada de exemplo (rodada real ainda não tem nota: null). */
 export function notaDaRodada(id: string): number | null {
   const notas = notasPorRodada[id];
   return notas ? calcularNotaGeral(notas) : null;
@@ -22,8 +28,8 @@ export function linhasPlacar(): LinhaPlacar[] {
   return linhas.sort((a, b) => b.nota - a.nota);
 }
 
-export function rodadaPorId(id: string | null | undefined): Rodada | undefined {
-  return id ? rodadasExemplo.find((r) => r.id === id) : undefined;
+export function rodadaPorId(rodadas: readonly Rodada[], id: string | null | undefined): Rodada | undefined {
+  return id ? rodadas.find((r) => r.id === id) : undefined;
 }
 
 /** "Rodada 1 · antes da pasta térmica" → "Rodada 1" */
@@ -55,10 +61,38 @@ export function serieBarras(r: Rodada, estilo: EstiloRodada): SerieBarras {
   };
 }
 
+/** Da mais antiga pra mais nova (a data ISO ordena como texto). */
+export function emOrdemDeData(rodadas: readonly Rodada[]): Rodada[] {
+  return [...rodadas].sort((a, b) => a.data.localeCompare(b.data));
+}
+
 /**
  * A base da comparação: a rodada completa mais recente (por data). Nos exemplos, a Rodada 2 (a
  * Rodada 3 está incompleta). Usada no passo 1 da Nova rodada e na Conferência do FPS estimado.
  */
-export function rodadaBase(rodadas: readonly Rodada[] = rodadasExemplo): Rodada | undefined {
+export function rodadaBase(rodadas: readonly Rodada[]): Rodada | undefined {
   return [...rodadas].filter((r) => r.completa).sort((a, b) => b.data.localeCompare(a.data))[0];
+}
+
+/**
+ * A medição mais recente (por data) de um jogo, em qualquer rodada: a base da comparação de cada
+ * jogo. Pode não ser a rodada base da bateria (ver rodadaBase).
+ */
+export function ultimaMedicao(
+  rodadas: readonly Rodada[],
+  jogoId: string,
+): { rodada: Rodada; medicao: MedicaoJogo } | null {
+  const ordenadas = [...rodadas].sort((a, b) => b.data.localeCompare(a.data));
+  for (const r of ordenadas) {
+    const m = medicaoDe(r, jogoId);
+    if (m) return { rodada: r, medicao: m };
+  }
+  return null;
+}
+
+/** Os testes da bateria que faltam numa rodada (pelos resultados gravados). */
+export function testesQueFaltam(r: Rodada, nomes: Readonly<Record<IdBench, string>>): string[] {
+  return (Object.keys(nomes) as IdBench[])
+    .filter((b) => !r.resultados.some((x) => x.bench === b))
+    .map((b) => nomes[b]);
 }

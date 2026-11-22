@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import { Button } from '@/components/ui/button';
+import { Aviso } from '../../components/Aviso';
 import { Painel } from '../../components/Painel';
 import { AcompanharJogoDialogo, PararDeAcompanharDialogo } from '../../components/jogos/DialogosJogos';
-import { CERTIFICACOES, type PecaBase } from '../../data/exemplo';
+import { basePecas, CERTIFICACOES, type PecaBase } from '../../data/exemplo';
 import { descricaoJogo } from '../../domain/jogos';
 import {
+  AVISO_DDR5,
   chaveDisco,
   comPecaDaBase,
   detalhePeca,
   detalheRam,
   ERRO_WATTS,
+  foraDaBase,
   lerWatts,
   nomeFonte,
   nomeRam,
@@ -27,26 +30,38 @@ interface ItemPc {
   rotulo: string;
   nome: string;
   detalhe: string;
+  /** v0.7.0: peça lida do PC que não casou com a base (ainda sem desempenho pra nota). */
+  fora: boolean;
 }
 
 function itensDe(s: SpecsPerfil): ItemPc[] {
+  const fora = (nome: string, tipo: TipoPeca) => foraDaBase(nome, tipo, basePecas);
   return [
-    { chave: 'cpu', tipo: 'cpu', rotulo: 'CPU', nome: s.cpu.nome, detalhe: detalhePeca(s.cpu) },
-    { chave: 'gpu', tipo: 'gpu', rotulo: 'GPU', nome: s.gpu.nome, detalhe: detalhePeca(s.gpu) },
+    { chave: 'cpu', tipo: 'cpu', rotulo: 'CPU', nome: s.cpu.nome, detalhe: detalhePeca(s.cpu), fora: fora(s.cpu.nome, 'cpu') },
+    { chave: 'gpu', tipo: 'gpu', rotulo: 'GPU', nome: s.gpu.nome, detalhe: detalhePeca(s.gpu), fora: fora(s.gpu.nome, 'gpu') },
     {
       chave: 'placa',
       tipo: 'placa',
       rotulo: 'Placa-mãe',
       nome: s.placa?.nome ?? 'Não sei',
       detalhe: s.placa ? detalhePeca(s.placa) : 'Escolha na base quando souber.',
+      fora: s.placa ? fora(s.placa.nome, 'placa') : false,
     },
-    { chave: 'ram', tipo: 'ram', rotulo: 'RAM', nome: nomeRam(s.ram), detalhe: detalheRam(s.ram) },
+    {
+      chave: 'ram',
+      tipo: 'ram',
+      rotulo: 'RAM',
+      nome: nomeRam(s.ram),
+      detalhe: detalheRam(s.ram),
+      fora: fora(nomeRam(s.ram), 'ram'),
+    },
     ...s.armazenamento.map((a, i) => ({
       chave: chaveDisco(i),
       tipo: 'armazenamento' as const,
       rotulo: 'Armazenamento',
       nome: a.nome,
       detalhe: a.tipo,
+      fora: fora(a.nome, 'armazenamento'),
     })),
   ];
 }
@@ -116,6 +131,8 @@ export function MeuPc() {
         </div>
       </div>
 
+      {specs.ram.ddr === 'DDR5' ? <Aviso>{AVISO_DDR5}</Aviso> : null}
+
       <Painel titulo="Peças" exemplo={Boolean(perfil.specsDeExemplo)}>
         <ul className="meupc-lista">
           {itens.map((item) => {
@@ -125,7 +142,14 @@ export function MeuPc() {
                 <div className="meupc-linha">
                   <span className="meupc-rotulo">{item.rotulo}</span>
                   <span className="meupc-peca">
-                    <span className="meupc-nome">{item.nome}</span>
+                    <span className="meupc-nome">
+                      {item.nome}
+                      {item.fora ? (
+                        <span className="etiqueta etiqueta--aviso meupc-fora" title="Esta peça ainda não está na base de peças">
+                          fora da base
+                        </span>
+                      ) : null}
+                    </span>
                     <span className="meupc-detalhe">{item.detalhe}</span>
                   </span>
                   <Button
@@ -146,6 +170,7 @@ export function MeuPc() {
                     tipo={item.tipo}
                     rotuloTipo={item.rotulo}
                     nomeAtual={item.nome}
+                    foraDaBase={item.fora}
                     aoEscolher={(p) => trocar(item.chave, p)}
                   />
                 ) : null}

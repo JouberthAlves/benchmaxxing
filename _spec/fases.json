@@ -122,5 +122,21 @@
   {
     "etapa": "fim",
     "inicio": "2026-11-22T06:04:39.200Z"
+  },
+  {
+    "etapa": "especificacao",
+    "inicio": "2026-11-22T06:29:58.284Z"
+  },
+  {
+    "etapa": "codigo",
+    "inicio": "2026-11-22T06:32:51.094Z"
+  },
+  {
+    "etapa": "revisao",
+    "inicio": "2026-11-22T17:24:41.741Z"
+  },
+  {
+    "etapa": "entrega",
+    "inicio": "2026-11-22T17:28:12.021Z"
   }
 ]

@@ -1,5 +1,5 @@
-import { rodadasExemplo } from '../data/exemplo';
 import { migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
+import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
 import type { Plataforma } from './plataforma';
 
@@ -12,7 +12,9 @@ function lerSalvas(): Rodada[] {
     const bruto = window.localStorage.getItem(CHAVE);
     if (!bruto) return [];
     const dado: unknown = JSON.parse(bruto);
-    return Array.isArray(dado) ? (dado as Rodada[]) : [];
+    if (!Array.isArray(dado)) return [];
+    // Rodada que não passa na conferência (editada à mão, de versão velha) fica de fora.
+    return dado.map(conferirRodada).filter((r): r is Rodada => r !== null);
   } catch {
     return [];
   }
@@ -47,17 +49,17 @@ function gravarPerfil(perfil: Perfil): void {
   }
 }
 
-/** O que o perfil não usa: no desktop (v0.6.0) estas partes continuam iguais às do navegador até a 0.7.0. */
-export type PartesSemPerfil = Omit<Plataforma, 'lerPerfil' | 'salvarPerfil'>;
-
 /**
- * Arquivos, programas, specs e rodadas do navegador: não roda programa, não lê specs, arquivos só
- * marcam "importado (exemplo)" e as rodadas ficam no localStorage (memória como reserva).
+ * Implementação do navegador (a demonstração): não roda programa, não lê as peças, os arquivos só
+ * marcam "importado (exemplo)" e não são guardados, e rodadas e perfil ficam no localStorage
+ * (memória como reserva).
  */
-export function criarPartesDoNavegador(): PartesSemPerfil {
+export function criarPlataformaNavegador(): Plataforma {
   let salvas: Rodada[] = lerSalvas();
+  let perfil: Perfil | null = lerPerfilSalvo();
 
   return {
+    tipo: 'navegador',
     async lerArquivo(arquivo) {
       return { nome: arquivo.name, tamanhoBytes: arquivo.size, exemplo: true };
     },
@@ -67,23 +69,21 @@ export function criarPartesDoNavegador(): PartesSemPerfil {
     async lerSpecsDoPc() {
       return null;
     },
+    async versaoDoWindows() {
+      return null;
+    },
     async salvarRodada(rodada) {
+      // Os arquivos não são guardados no navegador: só a rodada.
       salvas = [...salvas.filter((r) => r.id !== rodada.id), rodada];
       gravarSalvas(salvas);
     },
     async listarRodadas() {
-      const ids = new Set(rodadasExemplo.map((r) => r.id));
-      return [...rodadasExemplo, ...salvas.filter((r) => !ids.has(r.id))];
+      return [...salvas];
     },
-  };
-}
-
-/** Implementação do navegador: as partes acima mais o perfil no localStorage. */
-export function criarPlataformaNavegador(): Plataforma {
-  let perfil: Perfil | null = lerPerfilSalvo();
-
-  return {
-    ...criarPartesDoNavegador(),
+    async excluirRodada(id) {
+      salvas = salvas.filter((r) => r.id !== id);
+      gravarSalvas(salvas);
+    },
     async lerPerfil() {
       return perfil;
     },

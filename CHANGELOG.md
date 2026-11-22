@@ -14,6 +14,26 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.7.0] - 2026-11-22
+
+As rodadas agora são de verdade: o que você digita (e os arquivos que solta) fica salvo no PC. A nota de cada peça ainda não existe (chega com a base de peças, na 0.9.0); até lá, uma chave mostra como o app vai ficar com os dados de exemplo.
+
+### Adicionado
+- Rodada salva de verdade: "Salvar rodada" grava a rodada no banco e cria uma pasta só dela, com os arquivos originais e um `resumo.json`. Na aba Rodadas, dá para abrir a pasta e excluir a rodada (com confirmação).
+- Condições de cada rodada (gabinete, plano de energia, driver, BIOS, temperatura ambiente, programas fechados), já preenchidas com as da rodada anterior, mais a versão do Windows e a de cada programa da bateria.
+- O app de desktop lê as peças do PC sozinho (processador, placa de vídeo com a memória certa, placa-mãe, memória e discos) e acha cada uma na base de peças.
+- Chave "Dados de exemplo" no pé da coluna de abas. No desktop ela começa desligada: o que depende da nota mostra que ela ainda não existe. No navegador, que é a demonstração, começa ligada.
+- Ranking: gráfico de linha com duas opções, "Evolução da nota" e "Temperatura de pico" (processador e placa de vídeo em cada rodada).
+- F11 liga e desliga a tela cheia no app de desktop; Esc sai dela.
+- Botão "Testar introdução" (só durante o desenvolvimento): abre a boas-vindas do zero sem salvar nada.
+- Memória DDR5 é aceita no perfil, com o aviso de que ainda não tem nota.
+- 71 testes novos (146 no total).
+
+### Mudado
+- Iniciais do Ranking: a barrinha só aparece enquanto falta letra.
+- Ranking: os dois painéis de cima ficaram com a mesma altura.
+- O selo EXEMPLO só aparece quando o dado mostrado é de exemplo.
+
 ## [0.6.0] - 2026-11-22
 
 O Benchmaxxing agora também é um app de desktop para Windows. A interface é a mesma e continua com dados de exemplo; a novidade de verdade é o perfil (iniciais, peças e jogos) salvo num banco no próprio PC.
@@ -131,7 +151,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.6.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.4.0...v0.5.0

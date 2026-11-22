@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { REGEXP_ONLY_CHARS } from 'input-otp';
 import { Button } from '@/components/ui/button';
+import { Aviso } from '../../components/Aviso';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { Label } from '@/components/ui/label';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
@@ -18,6 +19,7 @@ import { EscolhaJogos } from '../../components/jogos/EscolhaJogos';
 import { CERTIFICACOES, specsExemplo, type PecaBase } from '../../data/exemplo';
 import { limparIniciais } from '../../domain/iniciais';
 import {
+  AVISO_DDR5,
   chaveDisco,
   comPecaDaBase,
   detalhePeca,
@@ -27,7 +29,7 @@ import {
   nomeFonte,
   nomeRam,
 } from '../../domain/pecas';
-import type { Armazenamento, JogoAcompanhado, Peca, Perfil, Specs, SpecsPerfil, TipoPeca } from '../../domain/tipos';
+import type { Armazenamento, JogoAcompanhado, Peca, Perfil, SpecsPerfil, TipoPeca } from '../../domain/tipos';
 import { usePlataforma } from '../../platform/plataforma';
 import { BuscaPeca } from '../MeuPc/BuscaPeca';
 import { LogoAgua } from '../../components/LogoAgua';
@@ -88,7 +90,8 @@ function rascunhoDe(perfil: Perfil, preenchida: boolean): Rascunho {
   };
 }
 
-function comSpecs(r: Rascunho, s: Specs, deExemplo: boolean): Rascunho {
+/** Preenche com peças lidas do PC (fonte null: o PC não sabe os watts) ou com o PC de exemplo. */
+function comSpecs(r: Rascunho, s: SpecsPerfil, deExemplo: boolean): Rascunho {
   return {
     ...r,
     cpu: s.cpu,
@@ -96,8 +99,8 @@ function comSpecs(r: Rascunho, s: Specs, deExemplo: boolean): Rascunho {
     placa: s.placa,
     ram: s.ram,
     armazenamento: s.armazenamento.length ? s.armazenamento : [null],
-    watts: String(s.fonte.watts),
-    certificacao: s.fonte.certificacao,
+    watts: s.fonte ? String(s.fonte.watts) : r.watts,
+    certificacao: s.fonte?.certificacao ?? r.certificacao,
     specsDeExemplo: deExemplo,
   };
 }
@@ -109,10 +112,15 @@ interface Props {
   aoConcluir: (perfil: Perfil) => void;
   /** Só quando reaberta: volta ao app sem gravar. */
   aoSair?: () => void;
+  /**
+   * Modo teste (v0.7.0, só em desenvolvimento): faixa "Modo teste: nada é salvo" no topo com "Sair do
+   * teste". Quem chama não grava nada ao concluir.
+   */
+  aoSairDoTeste?: () => void;
 }
 
 /** Boas-vindas em 3 passos, tela cheia, sem a coluna de abas. Não é diálogo: Esc não fecha. */
-export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
+export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair, aoSairDoTeste }: Props) {
   const plataforma = usePlataforma();
   const id = useId();
   const [passo, setPasso] = useState<Passo>(1);
@@ -167,54 +175,68 @@ export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair }: Props) {
   }
 
   return (
-    <main className="bv">
-      <div className="bv-coluna">
-        <div className="bv-progresso" aria-hidden="true">
-          {([1, 2, 3] as const).map((p) => (
-            <span key={p} className="bv-seg">
-              <span className="bv-seg-cheio" data-cheio={p <= passo} />
-            </span>
-          ))}
+    <>
+      {aoSairDoTeste ? (
+        <div className="bv-teste" role="note">
+          <p>
+            <strong>Modo teste:</strong> nada é salvo.
+          </p>
+          <Button type="button" variant="outline" size="sm" onClick={aoSairDoTeste}>
+            Sair do teste
+          </Button>
         </div>
-        <p className="bv-passo-rotulo rotulo-caps">
-          Passo {passo} de 3 · {TITULOS[passo]}
-        </p>
+      ) : null}
+      <main className="bv">
+        <div className="bv-coluna">
+          <div className="bv-progresso" aria-hidden="true">
+            {([1, 2, 3] as const).map((p) => (
+              <span key={p} className="bv-seg">
+                <span className="bv-seg-cheio" data-cheio={p <= passo} />
+              </span>
+            ))}
+          </div>
+          <p className="bv-passo-rotulo rotulo-caps">
+            Passo {passo} de 3 · {TITULOS[passo]}
+          </p>
 
-        <div key={passo} className="bv-passo">
-          {passo === 1 ? (
-            <Passo1
-              id={id}
-              iniciais={r.iniciais}
-              animarLogo={!logoTocado}
-              aoMudar={(iniciais) => setR((v) => ({ ...v, iniciais }))}
-              aoContinuar={() => {
-                setLogoTocado(true);
-                setPasso(2);
-              }}
-              aoSair={aoSair}
-            />
-          ) : passo === 2 ? (
-            <Passo2
-              tituloRef={tituloRef}
-              r={r}
-              setR={setR}
-              podeUsarExemplo={lidasDoPc === false}
-              aoVoltar={() => setPasso(1)}
-              aoContinuar={() => setPasso(3)}
-            />
-          ) : (
-            <Passo3
-              tituloRef={tituloRef}
-              jogos={r.jogos}
-              aoMudar={(jogos) => setR((v) => ({ ...v, jogos }))}
-              aoVoltar={() => setPasso(2)}
-              aoPular={() => concluir(preenchida ? perfil.jogos : [])}
-              aoConcluir={() => concluir(r.jogos)}
-            />
-          )}
+          <div key={passo} className="bv-passo">
+            {passo === 1 ? (
+              <Passo1
+                id={id}
+                iniciais={r.iniciais}
+                animarLogo={!logoTocado}
+                aoMudar={(iniciais) => setR((v) => ({ ...v, iniciais }))}
+                aoContinuar={() => {
+                  setLogoTocado(true);
+                  setPasso(2);
+                }}
+                aoSair={aoSair}
+              />
+            ) : passo === 2 ? (
+              <Passo2
+                tituloRef={tituloRef}
+                r={r}
+                setR={setR}
+                podeUsarExemplo={lidasDoPc === false}
+                lendo={lidasDoPc === null && plataforma.tipo === 'desktop'}
+                desktop={plataforma.tipo === 'desktop'}
+                aoVoltar={() => setPasso(1)}
+                aoContinuar={() => setPasso(3)}
+              />
+            ) : (
+              <Passo3
+                tituloRef={tituloRef}
+                jogos={r.jogos}
+                aoMudar={(jogos) => setR((v) => ({ ...v, jogos }))}
+                aoVoltar={() => setPasso(2)}
+                aoPular={() => concluir(preenchida ? perfil.jogos : [])}
+                aoConcluir={() => concluir(r.jogos)}
+              />
+            )}
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
 
@@ -309,6 +331,8 @@ function Passo2({
   r,
   setR,
   podeUsarExemplo,
+  lendo,
+  desktop,
   aoVoltar,
   aoContinuar,
 }: {
@@ -316,6 +340,9 @@ function Passo2({
   r: Rascunho;
   setR: Dispatch<SetStateAction<Rascunho>>;
   podeUsarExemplo: boolean;
+  /** Desktop lendo as peças do PC (o PowerShell leva alguns segundos). */
+  lendo: boolean;
+  desktop: boolean;
   aoVoltar: () => void;
   aoContinuar: () => void;
 }) {
@@ -378,16 +405,25 @@ function Passo2({
       <h1 className="bv-titulo" ref={tituloRef} tabIndex={-1}>
         Confira as peças do seu PC
       </h1>
+      {lendo ? (
+        <p className="mudo" role="status">
+          Lendo as peças do PC…
+        </p>
+      ) : null}
       {podeUsarExemplo ? (
         <div className="bv-exemplo">
           <p className="mudo">
-            No navegador o app não lê as peças sozinho: escolha cada uma na base ou use o PC de exemplo.
+            {desktop
+              ? 'Não deu pra ler as peças do PC: escolha cada uma na base ou use o PC de exemplo.'
+              : 'No navegador o app não lê as peças sozinho: escolha cada uma na base ou use o PC de exemplo.'}
           </p>
           <Button type="button" variant="outline" onClick={() => setR((v) => comSpecs(v, specsExemplo, true))}>
             Usar o PC de exemplo
           </Button>
         </div>
       ) : null}
+
+      {r.ram?.ddr === 'DDR5' ? <Aviso>{AVISO_DDR5}</Aviso> : null}
 
       <div className="bv-cartao">
         {r.specsDeExemplo ? (

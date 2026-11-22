@@ -31,3 +31,8 @@ export function useEstadoGuardado<T>(chave: string, inicial: T | (() => T), forc
 
   return [valor, definir] as const;
 }
+
+/** Esquece tudo que foi guardado com as chaves que começam com `prefixo` (ex.: o rascunho da Nova rodada). */
+export function limparGuardados(prefixo: string): void {
+  for (const chave of [...guardado.keys()]) if (chave.startsWith(prefixo)) guardado.delete(chave);
+}

@@ -3,9 +3,9 @@
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   grid-template-areas:
     'pontuacao iniciais'
-    'placar grafico';
+    'placar lado';
   gap: 16px;
-  /* Painéis de alturas diferentes: nada de esticar o menor. */
+  /* Embaixo, painéis de alturas diferentes: nada de esticar o placar. */
   align-items: start;
 }
 
@@ -13,23 +13,44 @@
   min-width: 0;
 }
 
+/* Os dois painéis de cima com a mesma altura (v0.7.0): a linha de cima estica. */
 .ranking-pontuacao {
   grid-area: pontuacao;
+  align-self: stretch;
   text-align: center;
   padding-top: 18px;
   padding-bottom: 18px;
 }
 
+/* O conteúdo das iniciais fica no meio, na vertical. */
 .ranking-iniciais {
   grid-area: iniciais;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .ranking-placar {
   grid-area: placar;
 }
 
-.ranking-grafico {
-  grid-area: grafico;
+/* Coluna da direita: "Rodada 1 × Rodada 2" e o gráfico de linha, empilhados. */
+.ranking-lado {
+  grid-area: lado;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Pontuação sem nota (dados reais): o estado vazio alinhado à esquerda, como nos outros painéis. */
+.ranking-pontuacao .vazio {
+  text-align: left;
+}
+
+.ranking-linha-opcoes {
+  margin-bottom: 12px;
 }
 
 @media (max-width: 1099px) {
@@ -39,7 +60,7 @@
       'pontuacao'
       'iniciais'
       'placar'
-      'grafico';
+      'lado';
   }
 }
 
@@ -156,10 +177,6 @@
   display: inline-block;
   min-width: 1ch;
   text-align: center;
-}
-
-.iniciais-slot--fim {
-  min-width: 0.7ch;
 }
 
 .iniciais-cursor {

@@ -9,6 +9,8 @@ interface Props {
   tipo: TipoPeca;
   rotuloTipo: string;
   nomeAtual: string;
+  /** v0.7.0: a peça atual (lida do PC) não está na base: oferece logo as de desempenho parecido. */
+  foraDaBase?: boolean;
   aoEscolher: (peca: PecaBase) => void;
 }
 
@@ -22,7 +24,7 @@ function normalizar(s: string): string {
 }
 
 /** Busca na base de peças (exemplo). Sem resultado: oferece peças de desempenho parecido. */
-export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, aoEscolher }: Props) {
+export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, foraDaBase = false, aoEscolher }: Props) {
   const [busca, setBusca] = useState('');
   const [verSimilares, setVerSimilares] = useState(false);
 
@@ -55,6 +57,20 @@ export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, aoEscolher }: Props
           ? 'Nenhuma peça encontrada.'
           : `${achadas.length} ${achadas.length === 1 ? 'peça' : 'peças'} na base de exemplo.`}
       </p>
+      {foraDaBase && achadas.length > 0 ? (
+        <div className="busca-vazia">
+          <p>A sua peça não está na base. Gostaria de procurar por uma com desempenho similar?</p>
+          {verSimilares ? (
+            <ListaPecas pecas={similares} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
+          ) : (
+            <div className="botoes">
+              <Button type="button" variant="outline" size="sm" onClick={() => setVerSimilares(true)}>
+                Sim, mostrar similares
+              </Button>
+            </div>
+          )}
+        </div>
+      ) : null}
       {achadas.length > 0 ? (
         <ListaPecas pecas={achadas} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
       ) : (

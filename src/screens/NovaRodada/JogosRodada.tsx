@@ -4,22 +4,20 @@ import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
 import { AcompanharJogoDialogo, PararDeAcompanharDialogo } from '../../components/jogos/DialogosJogos';
 import { TabelaJogo, type ValoresJogo } from '../../components/jogos/TabelaJogo';
-import { nomeCurto } from '../../data/derivados';
-import { rodadasExemplo } from '../../data/exemplo';
+import { nomeCurto, ultimaMedicao } from '../../data/derivados';
 import { fmtData, lerNumero } from '../../domain/formato';
 import {
   condicaoJogo,
   conferirMetricas,
   descricaoJogo,
   ehResolucao,
-  medicaoDe,
   mesmasCondicoes,
   METRICAS,
   presetsPara,
   RESOLUCOES_JOGO,
 } from '../../domain/jogos';
-import type { JogoAcompanhado, MedicaoJogo, Rodada } from '../../domain/tipos';
-import { ROTULO_ESTADO, type CampoBench } from './bateria';
+import type { JogoAcompanhado, Rodada } from '../../domain/tipos';
+import { NOTA_ARQUIVO_GUARDADO, rotuloEstado, type CampoBench } from './bateria';
 import { estadoDoJogo, type EstadoJogo } from './estadoJogo';
 import { FormularioBench, ZonaSoltar } from './ItemBateria';
 
@@ -30,19 +28,6 @@ const CAMPOS_JOGO: readonly CampoBench[] = METRICAS.map((m) => ({
   dica: m.dica,
 }));
 
-/**
- * A medição mais recente (por data) desse jogo, em qualquer rodada: a base da comparação de cada
- * jogo. Pode não ser a rodada base da bateria (ver rodadaBase): o bloco diz qual rodada é.
- */
-function anteriorCom(jogoId: string): { rodada: Rodada; medicao: MedicaoJogo } | null {
-  const ordenadas = [...rodadasExemplo].sort((a, b) => b.data.localeCompare(a.data));
-  for (const r of ordenadas) {
-    const m = medicaoDe(r, jogoId);
-    if (m) return { rodada: r, medicao: m };
-  }
-  return null;
-}
-
 function valoresDigitados(e: EstadoJogo): ValoresJogo | null {
   if (e.estado !== 'digitado' || !e.valores) return null;
   const v: ValoresJogo = {};
@@ -52,13 +37,17 @@ function valoresDigitados(e: EstadoJogo): ValoresJogo | null {
 
 interface Props {
   jogos: readonly JogoAcompanhado[];
+  /** As rodadas anteriores (de exemplo ou as salvas): a base da comparação de cada jogo. */
+  rodadas: readonly Rodada[];
+  /** Navegador: o arquivo não é guardado ("importado (exemplo)"). */
+  arquivoDeExemplo: boolean;
   estados: Record<string, EstadoJogo>;
   aoMudar: (jogoId: string, estado: EstadoJogo) => void;
   aoArquivo: (jogo: JogoAcompanhado, arquivo: File) => void;
 }
 
 /** Passo 3 da Nova rodada: um bloco por jogo acompanhado (fora da nota). Vai dentro do .passo-corpo do passo. */
-export function JogosRodada({ jogos, estados, aoMudar, aoArquivo }: Props) {
+export function JogosRodada({ jogos, rodadas, arquivoDeExemplo, estados, aoMudar, aoArquivo }: Props) {
   const acompanharRef = useRef<HTMLButtonElement>(null);
   return (
     <>
@@ -77,6 +66,8 @@ export function JogosRodada({ jogos, estados, aoMudar, aoArquivo }: Props) {
               key={j.id}
               indice={i}
               jogo={j}
+              anterior={ultimaMedicao(rodadas, j.id)}
+              arquivoDeExemplo={arquivoDeExemplo}
               estado={estadoDoJogo(j, estados)}
               aoMudar={(e) => aoMudar(j.id, e)}
               aoArquivo={(arquivo) => aoArquivo(j, arquivo)}
@@ -92,6 +83,8 @@ export function JogosRodada({ jogos, estados, aoMudar, aoArquivo }: Props) {
 function BlocoJogo({
   indice,
   jogo,
+  anterior,
+  arquivoDeExemplo,
   estado,
   aoMudar,
   aoArquivo,
@@ -99,6 +92,9 @@ function BlocoJogo({
 }: {
   indice: number;
   jogo: JogoAcompanhado;
+  /** A medição mais recente desse jogo (pode não ser a rodada base da bateria: o bloco diz qual é). */
+  anterior: ReturnType<typeof ultimaMedicao>;
+  arquivoDeExemplo: boolean;
   estado: EstadoJogo;
   aoMudar: (e: EstadoJogo) => void;
   aoArquivo: (arquivo: File) => void;
@@ -106,7 +102,6 @@ function BlocoJogo({
 }) {
   const idForm = useId();
   const [aberto, setAberto] = useState(false);
-  const anterior = anteriorCom(jogo.id);
   const ehCyberpunk = jogo.id === 'cyberpunk-2077';
   const condicaoMudou = anterior ? !mesmasCondicoes(anterior.medicao, estado) : false;
 
@@ -134,11 +129,9 @@ function BlocoJogo({
             key={estado.estado}
             className={`etiqueta etiqueta-entrar ${estado.estado === 'pendente' ? 'etiqueta--mudo' : 'etiqueta--ok'}`}
           >
-            {ROTULO_ESTADO[estado.estado]}
+            {rotuloEstado(estado.estado, arquivoDeExemplo)}
           </span>
-          {estado.estado === 'importado' && estado.arquivo ? (
-            <span className="bench-arquivo etiqueta-entrar">{estado.arquivo}</span>
-          ) : null}
+          {estado.arquivo ? <span className="bench-arquivo etiqueta-entrar">{estado.arquivo}</span> : null}
         </p>
       </div>
 
@@ -153,7 +146,9 @@ function BlocoJogo({
       />
       {estado.estado === 'importado' ? (
         <p className="mudo jogo-nota">
-          No navegador o arquivo não é lido de verdade: os valores aparecem no app de desktop.
+          {arquivoDeExemplo
+            ? 'No navegador o arquivo não é lido de verdade: os valores aparecem no app de desktop.'
+            : NOTA_ARQUIVO_GUARDADO}
         </p>
       ) : null}
 
@@ -211,7 +206,8 @@ function BlocoJogo({
           iniciais={estado.valores}
           conferir={conferirMetricas}
           aoSalvar={(valores) => {
-            aoMudar({ ...estado, estado: 'digitado', valores, arquivo: undefined });
+            // O arquivo solto continua (o original vai pra pasta da rodada); os números são os digitados.
+            aoMudar({ ...estado, estado: 'digitado', valores });
             setAberto(false);
           }}
           aoCancelar={() => setAberto(false)}

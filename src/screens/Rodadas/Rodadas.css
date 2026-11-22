@@ -84,3 +84,32 @@
   border-radius: var(--raio-painel);
   background: var(--bg);
 }
+
+/* v0.7.0: testes e jogos de cada rodada salva. */
+.rodada-testes {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Rodada recém-salva: o fio da marca à esquerda, como a sua linha no placar. */
+.rodada--foco {
+  margin: 0 calc(-1 * var(--esp-4));
+  padding-left: calc(var(--esp-4) - 3px);
+  padding-right: var(--esp-4);
+  border-left: 3px solid var(--brand);
+  background: var(--eu-bg);
+}
+
+.rodada--foco:first-child {
+  padding-top: 14px;
+}
+
+.rodada-nome:focus-visible {
+  outline-offset: 4px;
+}
+
+.rodada-nova {
+  color: var(--brand-hi);
+  font-size: 0.875rem;
+  font-weight: 500;
+}

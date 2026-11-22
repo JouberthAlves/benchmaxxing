@@ -1,6 +1,7 @@
 /**
  * Processo principal do app de desktop (v0.6.0): janela, segurança, banco e IPC. Adaptado do
  * modelo do Electron Forge 8 (template vite + typescript), sem o electron-squirrel-startup.
+ * v0.7.0: rodadas (pasta + banco), peças lidas do Windows e F11.
  */
 import { app, BrowserWindow, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
 import os from 'node:os';
@@ -8,10 +9,14 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { DatabaseSync } from 'node:sqlite';
 import { migrarPerfil } from '../src/domain/perfil';
+import { conferirRodada } from '../src/domain/rodada';
 import type { Perfil } from '../src/domain/tipos';
+import type { LeituraDoPc } from '../src/platform/ponte';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { criarLog } from './log';
+import { lerPecasDoPc } from './pecas';
+import { conferirArquivos, descreverErroFs, excluirRodada, listarRodadas, pastaDaRodada, salvarRodada } from './rodadas';
 
 /** O mesmo `--bg` do tokens.css: a janela não pisca branco antes da página pintar. */
 const COR_FUNDO = '#202020';
@@ -30,6 +35,39 @@ let janela: BrowserWindow | null = null;
 let banco: DatabaseSync | null = null;
 /** Último perfil lido ou gravado; é o que vale quando o banco não está disponível. */
 let perfilEmMemoria: Perfil | null = null;
+/** As peças do PC são lidas uma vez por abertura do app (o PowerShell leva alguns segundos). */
+let leituraDoPc: Promise<LeituraDoPc> | null = null;
+
+/** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
+function pastaDasRodadas(): string {
+  return path.join(app.getPath('userData'), 'rodadas');
+}
+
+/** "Windows 11 Pro (10.0.26300)": `os.version()` e `os.release()`. */
+function versaoDoWindows(): string | null {
+  try {
+    const nome = os.version().trim();
+    const build = os.release().trim();
+    return nome && build ? `${nome} (${build})` : nome || build || null;
+  } catch {
+    return null;
+  }
+}
+
+function lerOPc(): Promise<LeituraDoPc> {
+  leituraDoPc ??= lerPecasDoPc().then((lido) => {
+    if (lido.ok) {
+      for (const aviso of lido.avisos) registrar(aviso);
+      registrar('pc: peças lidas');
+      return { specs: lido.specs, windows: versaoDoWindows() };
+    }
+    registrar(`pc: leitura das peças falhou (${lido.falha})`);
+    // Na próxima vez tenta de novo (o PowerShell pode ter só demorado).
+    leituraDoPc = null;
+    return { specs: null, windows: versaoDoWindows() };
+  });
+  return leituraDoPc;
+}
 
 /** Endereço da página do app, sem busca nem âncora (dev: servidor do Vite; empacotado: o index.html). */
 function enderecoDaPagina(): string {
@@ -117,7 +155,105 @@ function fecharOBanco(): void {
   banco = null;
 }
 
+/** Recusa o pedido que não veio da janela principal (registra só o nome do canal). */
+function conferirRemetente(evento: IpcMainInvokeEvent, canal: string): void {
+  if (veioDaJanelaPrincipal(evento)) return;
+  registrar(`ipc: ${canal} recusado (fora da janela principal)`);
+  throw new Error('Pedido recusado.');
+}
+
+/** O banco das rodadas; sem ele, a rodada não tem onde ficar. */
+function bancoDasRodadas(canal: string): DatabaseSync {
+  if (banco) return banco;
+  registrar(`ipc: ${canal} sem banco`);
+  throw new Error('O banco não abriu: as rodadas não podem ser salvas agora.');
+}
+
+/** Id de rodada que chega do renderer: texto curto (a rodada mesmo é procurada no banco). */
+function conferirId(id: unknown): string {
+  if (typeof id !== 'string' || id === '' || id.length > 64) throw new Error('Rodada inválida.');
+  return id;
+}
+
+function registrarIpcRodadas(): void {
+  ipcMain.handle(CANAIS.listarRodadas, (evento) => {
+    conferirRemetente(evento, 'rodadas:listar');
+    if (!banco) return [];
+    try {
+      return listarRodadas(banco);
+    } catch (erro) {
+      registrar(`ipc: rodadas:listar falhou (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra ler as rodadas.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.salvarRodada, (evento, dado: unknown, arquivosDados: unknown) => {
+    conferirRemetente(evento, 'rodadas:salvar');
+    const rodada = conferirRodada(dado);
+    if (!rodada) {
+      registrar('ipc: rodadas:salvar recusado (rodada inválida)');
+      throw new Error('Rodada inválida.');
+    }
+    const arquivos = conferirArquivos(arquivosDados);
+    if (!arquivos) {
+      registrar('ipc: rodadas:salvar recusado (arquivo inválido)');
+      throw new Error('Um dos arquivos não pôde ser copiado (sumiu, é grande demais ou não é um arquivo comum).');
+    }
+    const db = bancoDasRodadas('rodadas:salvar');
+    try {
+      salvarRodada(db, pastaDasRodadas(), rodada, arquivos, app.getVersion());
+      registrar(`rodada salva (${arquivos.length} ${arquivos.length === 1 ? 'arquivo' : 'arquivos'})`);
+    } catch (erro) {
+      // Só a etapa e o código do erro (EBUSY, EACCES…): a mensagem do fs traz o nome do arquivo e os caminhos.
+      registrar(`ipc: rodadas:salvar falhou (${descreverErroFs(erro)})`);
+      // Sem `cause`: o erro cru (com caminho do disco) não atravessa o IPC.
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra salvar a rodada.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.excluirRodada, (evento, dado: unknown) => {
+    conferirRemetente(evento, 'rodadas:excluir');
+    const id = conferirId(dado);
+    const db = bancoDasRodadas('rodadas:excluir');
+    try {
+      excluirRodada(db, pastaDasRodadas(), id);
+      registrar('rodada excluída');
+    } catch (erro) {
+      registrar(`ipc: rodadas:excluir falhou (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra excluir a rodada.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.abrirPastaRodada, async (evento, dado: unknown) => {
+    conferirRemetente(evento, 'rodadas:abrirPasta');
+    const id = conferirId(dado);
+    const db = bancoDasRodadas('rodadas:abrirPasta');
+    let pasta: string;
+    try {
+      pasta = pastaDaRodada(db, pastaDasRodadas(), id);
+    } catch (erro) {
+      registrar(`ipc: rodadas:abrirPasta recusado (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra abrir a pasta da rodada.');
+    }
+    const falha = await shell.openPath(pasta);
+    if (falha) {
+      registrar('ipc: rodadas:abrirPasta falhou');
+      throw new Error('Não deu pra abrir a pasta da rodada.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.lerSpecsDoPc, (evento) => {
+    conferirRemetente(evento, 'pc:lerSpecs');
+    return lerOPc();
+  });
+}
+
 function registrarIpc(): void {
+  registrarIpcRodadas();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     if (!veioDaJanelaPrincipal(evento)) {
       registrar('ipc: perfil:ler recusado (fora da janela principal)');
@@ -201,13 +337,25 @@ function criarJanela(): void {
   conteudo.on('render-process-gone', (_evento, detalhes) => {
     registrar(`janela: processo da página encerrou (${detalhes.reason}, código ${detalhes.exitCode})`);
   });
-  if (devTools) {
-    // Sem menu, o atalho padrão das DevTools some: em desenvolvimento, F12 ou Ctrl+Shift+I.
-    conteudo.on('before-input-event', (_evento, tecla) => {
-      const atalho = tecla.key === 'F12' || (tecla.control && tecla.shift && tecla.key.toLowerCase() === 'i');
-      if (tecla.type === 'keyDown' && atalho) conteudo.toggleDevTools();
-    });
-  }
+  // Sem menu, os atalhos padrão somem. F11 liga e desliga a tela cheia; Esc sai dela só quando ela
+  // está ligada (fora dela, o Esc segue pra página, que fecha os diálogos com ele). Sem Ctrl+R: o
+  // recarregar perderia o rascunho da rodada. Em desenvolvimento, F12 ou Ctrl+Shift+I abrem as DevTools.
+  conteudo.on('before-input-event', (evento, tecla) => {
+    if (tecla.type !== 'keyDown' || !janela) return;
+    const semModificador = !tecla.control && !tecla.alt && !tecla.shift && !tecla.meta;
+    if (tecla.key === 'F11' && semModificador) {
+      evento.preventDefault();
+      if (!tecla.isAutoRepeat) janela.setFullScreen(!janela.isFullScreen());
+      return;
+    }
+    if (tecla.key === 'Escape' && semModificador && janela.isFullScreen()) {
+      evento.preventDefault();
+      janela.setFullScreen(false);
+      return;
+    }
+    const atalhoDevTools = tecla.key === 'F12' || (tecla.control && tecla.shift && tecla.key.toLowerCase() === 'i');
+    if (devTools && atalhoDevTools) conteudo.toggleDevTools();
+  });
 
   // loadURL com o mesmo href de enderecoDaPagina(), não loadFile: o loadFile deixa um `%` do caminho
   // cru, o endereço do quadro deixa de bater e todo pedido de IPC seria recusado.

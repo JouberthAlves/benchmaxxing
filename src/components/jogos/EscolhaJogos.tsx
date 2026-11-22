@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoSelect, CampoTexto } from '../Campo';
-import { rodadasExemplo } from '../../data/exemplo';
+import { useDados } from '../../dados';
 import {
   ehResolucao,
   idDoJogo,
@@ -14,7 +14,7 @@ import {
   RESOLUCOES_JOGO,
   sugerirJogo,
 } from '../../domain/jogos';
-import type { JogoAcompanhado } from '../../domain/tipos';
+import type { JogoAcompanhado, Rodada } from '../../domain/tipos';
 import { ConfirmarPararDialogo } from './ConfirmarParar';
 import './jogos.css';
 
@@ -29,8 +29,8 @@ interface Props {
 }
 
 /** Jogos medidos em alguma rodada (inclusive os que não são mais acompanhados): id e nome guardado. */
-function jogosMedidos(): { id: string; nome: string }[] {
-  return rodadasExemplo.flatMap((r) => (r.jogos ?? []).map((m) => ({ id: m.jogoId, nome: m.nome })));
+function jogosMedidos(rodadas: readonly Rodada[]): { id: string; nome: string }[] {
+  return rodadas.flatMap((r) => (r.jogos ?? []).map((m) => ({ id: m.jogoId, nome: m.nome })));
 }
 
 /**
@@ -40,6 +40,8 @@ function jogosMedidos(): { id: string; nome: string }[] {
  */
 export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
   const id = useId();
+  // O perfil é sempre real: o jogo já medido se procura nas rodadas salvas, mesmo com a chave de exemplo.
+  const { rodadas } = useDados();
   const [outroAberto, setOutroAberto] = useState(false);
   const [outroNome, setOutroNome] = useState('');
   const [erroOutro, setErroOutro] = useState<string>();
@@ -81,7 +83,7 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
       return;
     }
     // Voltou a acompanhar um jogo que já foi medido: usa o mesmo id, pra comparação seguir.
-    const medidos = jogosMedidos();
+    const medidos = jogosMedidos(rodadas);
     const antigo = medidos.find((m) => mesmoNome(m.nome, nome) && !escolhidos.has(m.id));
     const ocupados = new Set([...escolhidos, ...idsConhecidos, ...medidos.map((m) => m.id)]);
     aoMudar([...jogos, sugerirJogo(nome, antigo?.id ?? idNovoJogo(nome, ocupados))]);

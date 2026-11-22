@@ -17,12 +17,15 @@ export interface Armazenamento {
   gb: number;
 }
 
+/** v0.7.0: DDR5 é aceita (lida do PC), mas ainda sem nota: a base é só DDR4. */
+export type TipoDdr = 'DDR4' | 'DDR5';
+
 export interface Specs {
   cpu: Peca;
   gpu: Peca;
   placa: Peca;
   fonte: { watts: number; certificacao: string };
-  ram: { gb: number; mhz: number; modulos: number; ddr: 'DDR4' };
+  ram: { gb: number; mhz: number; modulos: number; ddr: TipoDdr };
   armazenamento: Armazenamento[];
 }
 
@@ -43,11 +46,15 @@ export interface Condicoes {
   perfilBios: string;
   ambienteC?: number;
   programasFechados: boolean;
+  /** v0.7.0: versão e build do Windows, preenchida sozinha no desktop. */
+  windows?: string;
+  /** v0.7.0: "Versão do programa" de cada teste da bateria, quando a pessoa preencheu. */
+  versoesProgramas?: Partial<Record<IdBench, string>>;
 }
 
 export interface Rodada {
   id: string;
-  /** Data ISO (AAAA-MM-DD). */
+  /** Data ISO: AAAA-MM-DD nos exemplos; com hora e fuso nas rodadas salvas (v0.7.0). */
   data: string;
   nome: string;
   condicoes: Condicoes;

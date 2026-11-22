@@ -216,3 +216,24 @@
 .bv-p3 .bv-cartao {
   padding: 16px 20px;
 }
+
+/* v0.7.0: faixa do modo teste (botão "Testar introdução", só em desenvolvimento). */
+.bv-teste {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--aviso);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 0.875rem;
+}
+
+.bv-teste strong {
+  color: var(--aviso);
+}

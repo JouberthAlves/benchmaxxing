@@ -2,7 +2,7 @@
   "name": "benchmaxxing",
   "productName": "Benchmaxxing",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Compara rodadas de benchmark do PC (antes × depois), dá nota de 0 a 10.000 e põe o seu PC num ranking.",
   "author": "JouberthAlves",
   "type": "module",

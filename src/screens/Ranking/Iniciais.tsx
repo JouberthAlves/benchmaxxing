@@ -6,7 +6,10 @@ interface Props {
   aoConfirmar: (iniciais: string) => void;
 }
 
-/** Campo de verdade com visual de fliperama: 3 letras grandes e cursor "_" piscando. */
+/**
+ * Campo de verdade com visual de fliperama: 3 letras grandes e cursor "_" na casa da próxima letra
+ * (pisca com o campo em foco). Com as 3 letras, nada depois da última (v0.7.0).
+ */
 export function Iniciais({ valor, aoConfirmar }: Props) {
   const id = useId();
   const [texto, setTexto] = useState(valor);
@@ -23,11 +26,13 @@ export function Iniciais({ valor, aoConfirmar }: Props) {
     }
   }
 
-  const posCursor = Math.min(texto.length, TOTAL);
-  const slots = Array.from({ length: TOTAL + 1 }, (_, i) => {
-    if (i < texto.length) return { chave: i, letra: texto[i] ?? '', cursor: false };
-    return { chave: i, letra: '', cursor: i === posCursor };
-  });
+  // Só as 3 casas (sem uma 4ª depois da última letra): a barrinha fica na casa da próxima letra
+  // e some quando as 3 estão preenchidas.
+  const slots = Array.from({ length: TOTAL }, (_, i) => ({
+    chave: i,
+    letra: texto[i] ?? '',
+    cursor: i === texto.length,
+  }));
 
   return (
     <div className="iniciais">
@@ -52,7 +57,7 @@ export function Iniciais({ valor, aoConfirmar }: Props) {
         />
         <span className="iniciais-letras" aria-hidden="true">
           {slots.map((s) => (
-            <span key={s.chave} className={s.chave === TOTAL ? 'iniciais-slot iniciais-slot--fim' : 'iniciais-slot'}>
+            <span key={s.chave} className="iniciais-slot">
               {s.cursor ? <span className="iniciais-cursor">_</span> : s.letra}
             </span>
           ))}

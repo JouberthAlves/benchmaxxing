@@ -50,10 +50,12 @@ describe('migrarPerfil', () => {
     expect(migrarPerfil({ ...p, jogos: [{ id: '', nome: 'X', resolucao: '1080p', preset: 'Alto', trecho: '' }] })).toBeNull();
   });
 
-  // Comportamento de hoje, a mudar na 0.7.0: PC com DDR5 precisa de mensagem, não de descarte em silêncio.
-  it('hoje descarta perfil com RAM DDR5', () => {
+  // v0.7.0: PC com DDR5 é aceito (a tela avisa que a DDR5 ainda não tem nota); outra memória, não.
+  it('aceita perfil com RAM DDR5 e descarta tipo de memória desconhecido', () => {
     const p = perfilValido();
     const specs = p.specs as Record<string, unknown>;
-    expect(migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR5' } } })).toBeNull();
+    const ddr5 = migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR5' } } });
+    expect(ddr5?.specs.ram.ddr).toBe('DDR5');
+    expect(migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR3' } } })).toBeNull();
   });
 });

@@ -65,6 +65,77 @@ export function detalhePeca(p: Peca): string {
 }
 
 /* ------------------------------------------------------------------ */
+/* v0.7.0: peças lidas do PC × base de peças                           */
+/* ------------------------------------------------------------------ */
+
+/** O que não ajuda a casar o nome lido do Windows com a base (marca, "Processor", "(R)"…). */
+const RUIDO_NOME = [/\(r\)/g, /\(tm\)/g, /[®™]/g, /-core\b/g, /\b(amd|intel|nvidia|processor|graphics)\b/g];
+
+/** Palavras do nome em minúsculas, sem marca, "Processor", "-Core", "(R)", "(TM)" e "Graphics". */
+export function palavrasDoNome(nome: string): string[] {
+  let t = nome.toLowerCase();
+  for (const r of RUIDO_NOME) t = t.replace(r, ' ');
+  return t.split(/[\s,]+/).filter(Boolean);
+}
+
+/**
+ * Sufixo de linha que vem como palavra separada ("RX 6600 XT", "RTX 4070 SUPER", "RTX 4070 Ti"): é
+ * outro modelo. Se sobra no nome lido sem estar na peça da base, a peça não serve.
+ */
+const SUFIXOS_DE_LINHA = new Set(['ti', 'super', 'xt', 'xtx', 'gre', 'x3d']);
+
+/**
+ * A peça da base cujas palavras estão todas no nome lido ("AMD Ryzen 7 5700X 8-Core Processor" →
+ * "Ryzen 7 5700X"), sem que sobre no nome lido um sufixo de linha que a base não tem (a RX 6600 XT
+ * não é a RX 6600). Havendo mais de uma, a de mais palavras (a mais específica). Sem par: null.
+ */
+export function casarComBase(nomeLido: string, tipo: PecaBase['tipo'], base: readonly PecaBase[]): PecaBase | null {
+  const lidas = new Set(palavrasDoNome(nomeLido));
+  let melhor: PecaBase | null = null;
+  let tamanho = 0;
+  for (const p of base) {
+    if (p.tipo !== tipo) continue;
+    const palavras = palavrasDoNome(p.nome);
+    if (palavras.length <= tamanho || !palavras.every((w) => lidas.has(w))) continue;
+    const daBase = new Set(palavras);
+    if ([...lidas].some((w) => SUFIXOS_DE_LINHA.has(w) && !daBase.has(w))) continue;
+    melhor = p;
+    tamanho = palavras.length;
+  }
+  return melhor;
+}
+
+/**
+ * Peças lidas do PC com os nomes da base quando casam (CPU, GPU, placa e discos). Sem par, fica o
+ * nome lido: o Meu PC mostra a peça como "fora da base".
+ */
+export function specsComBase(s: SpecsPerfil, base: readonly PecaBase[]): SpecsPerfil {
+  const trocar = (p: Peca): Peca => {
+    const achada = casarComBase(p.nome, p.tipo, base);
+    return achada ? pecaDaBase(achada) : p;
+  };
+  return {
+    ...s,
+    cpu: trocar(s.cpu),
+    gpu: trocar(s.gpu),
+    placa: s.placa ? trocar(s.placa) : null,
+    armazenamento: s.armazenamento.map((d) => {
+      const achado = casarComBase(d.nome, 'armazenamento', base);
+      // O tipo e o tamanho continuam os lidos do disco.
+      return achado ? { ...d, nome: achado.nome } : d;
+    }),
+  };
+}
+
+/** Meu PC e boas-vindas (v0.7.0): PC com DDR5 funciona, mas a memória ainda não tem nota. */
+export const AVISO_DDR5 = 'Memória DDR5: ainda sem nota (a base é só DDR4 por enquanto). O resto funciona.';
+
+/** A peça (pelo nome) não está na base de peças: ainda sem desempenho pra nota. */
+export function foraDaBase(nome: string, tipo: PecaBase['tipo'], base: readonly PecaBase[]): boolean {
+  return !base.some((p) => p.tipo === tipo && p.nome === nome);
+}
+
+/* ------------------------------------------------------------------ */
 /* Fonte: watts digitados                                              */
 /* ------------------------------------------------------------------ */
 
