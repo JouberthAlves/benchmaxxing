@@ -5,7 +5,7 @@
  */
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao } from './jogos';
-import type { Perfil, SpecsPerfil } from './tipos';
+import type { IdPreparacao, Perfil, Preparacao, SpecsPerfil } from './tipos';
 
 /** Versão do formato do perfil gravado. */
 export const VERSAO_PERFIL = 1;
@@ -56,6 +56,24 @@ function ehJogo(v: unknown): boolean {
   );
 }
 
+/** Os programas da "Preparar a bateria" (v0.8.0), na ordem da tela. */
+export const IDS_PREPARACAO: readonly IdPreparacao[] = ['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark', 'cyberpunk'];
+
+/** Teto do caminho da pasta do log (o mesmo dos caminhos que o processo principal aceita). */
+export const MAX_CAMINHO_PASTA = 1024;
+
+/**
+ * A preparação da bateria (v0.8.0, campo opcional do perfil): `feitos` só com os programas
+ * conhecidos, `concluida` booleano e a pasta do log, quando há, um texto que não é vazio.
+ */
+export function ehPreparacao(v: unknown): v is Preparacao {
+  if (!ehObjeto(v) || typeof v.concluida !== 'boolean') return false;
+  if (!Array.isArray(v.feitos) || v.feitos.length > IDS_PREPARACAO.length * 2) return false;
+  if (!v.feitos.every((f) => IDS_PREPARACAO.includes(f as IdPreparacao))) return false;
+  const pasta = v.pastaLogHwinfo;
+  return pasta === undefined || (typeof pasta === 'string' && pasta.trim() !== '' && pasta.length <= MAX_CAMINHO_PASTA);
+}
+
 /** Confere o perfil inteiro: um campo errado (de versão velha ou editado à mão) não pode derrubar uma tela. */
 export function ehPerfil(dado: unknown): dado is Perfil {
   if (!ehObjeto(dado)) return false;
@@ -65,6 +83,7 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (boasVindasConcluida ? !iniciaisCompletas(iniciais) : !/^[A-Z]{0,3}$/.test(iniciais)) return false;
   if (dado.specsDeExemplo !== undefined && typeof dado.specsDeExemplo !== 'boolean') return false;
   if (!Array.isArray(jogos) || !jogos.every(ehJogo)) return false;
+  if (dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)) return false;
   return ehSpecsPerfil(specs);
 }
 
@@ -86,9 +105,38 @@ export function ehSpecsPerfil(specs: unknown): specs is SpecsPerfil {
  * Lê o perfil gravado, de qualquer versão. Versão 1: só confere. Sem versão (gravado antes da
  * v0.4.0 final): se passa na conferência, vira versão 1. O resto (versão desconhecida, campo
  * errado) é descartado: devolve null e o app cai no perfil de exemplo, com a boas-vindas.
+ * v0.8.0: a `preparacao` que não passa na conferência sai sozinha (é opcional: um campo dela
+ * errado não pode jogar fora as iniciais e as peças).
  */
 export function migrarPerfil(dado: unknown): Perfil | null {
   if (!ehObjeto(dado)) return null;
   if (dado.versao !== undefined && dado.versao !== VERSAO_PERFIL) return null;
-  return ehPerfil(dado) ? { ...dado, versao: VERSAO_PERFIL } : null;
+  const semPreparacaoErrada =
+    dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)
+      ? Object.fromEntries(Object.entries(dado).filter(([k]) => k !== 'preparacao'))
+      : dado;
+  return ehPerfil(semPreparacaoErrada) ? { ...semPreparacaoErrada, versao: VERSAO_PERFIL } : null;
+}
+
+/**
+ * O perfil que a boas-vindas devolve (iniciais, peças, jogos) por cima do atual: a boas-vindas não
+ * mexe na `preparacao` (v0.8.0), então a que já estava salva (pasta do log, "Já fiz", concluída)
+ * continua.
+ */
+export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
+  return atual.preparacao ? { ...novo, preparacao: atual.preparacao } : novo;
+}
+
+/**
+ * A "Preparar a bateria" abre sozinha antes da primeira rodada (v0.8.0): ao entrar na Nova rodada sem
+ * nenhuma rodada salva e sem a preparação concluída (e sem ter pulado nesta abertura do app).
+ */
+export function preparacaoAbreSozinha(e: {
+  naNovaRodada: boolean;
+  carregando: boolean;
+  rodadasSalvas: number;
+  preparacao: Preparacao | undefined;
+  pulada: boolean;
+}): boolean {
+  return e.naNovaRodada && !e.carregando && e.rodadasSalvas === 0 && !e.preparacao?.concluida && !e.pulada;
 }

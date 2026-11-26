@@ -1,0 +1,185 @@
+/* A · Preparar a bateria (v0.8.0): tela cheia, sem a coluna de abas, como a boas-vindas.
+   Referência: docs/tutoriais.html, seção A. */
+
+.prep-tela {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 48px;
+  background: var(--bg);
+}
+
+.prep-coluna {
+  width: min(100%, 1120px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prep-cab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 70ch;
+  min-width: 0;
+}
+
+.prep-cab .tela-titulo:focus-visible {
+  outline-offset: 4px;
+}
+
+.prep-sub {
+  overflow-wrap: anywhere;
+}
+
+.prep-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* "N de M prontos", a barra e o "Pular por agora". */
+.prep-progresso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.prep-contagem {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-barra {
+  flex: 1 1 12rem;
+  min-width: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+/* Cresce com scaleX (240 ms), como a barra da boas-vindas. */
+.prep-barra-cheia {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left center;
+  transition: transform 240ms var(--curva);
+}
+
+.prep-grade {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Cada cartão entra com fade e translateY de 4 px (160 ms, um depois do outro). Pronto: borda --brand. */
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+  transition: border-color 120ms var(--curva);
+  animation: prep-item-entrar 160ms var(--curva) both;
+}
+
+.prep-item--feito {
+  border-color: var(--brand);
+}
+
+@keyframes prep-item-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.prep-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.prep-nome {
+  font-size: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prep-mede {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.prep-item .desenho {
+  margin-top: 4px;
+}
+
+.prep-pasta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.prep-pasta .tut-caminho {
+  align-self: stretch;
+}
+
+.prep-pasta-nota {
+  font-size: 0.8125rem;
+}
+
+.prep-versao {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+.prep-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.prep-check {
+  align-items: center;
+}
+
+.prep-check [data-slot='checkbox'] {
+  margin-top: 0;
+}
+
+.prep-check .checklist-texto {
+  font-weight: 500;
+}
+
+.prep-fim {
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.prep-fim-nota {
+  flex: 1 1 18rem;
+  min-width: 0;
+  font-size: 0.875rem;
+}

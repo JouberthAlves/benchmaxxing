@@ -19,7 +19,9 @@ import type { MedicaoJogo } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
 import type { Rodada } from '../../domain/tipos';
-import { LINHAS, LINHAS_REAIS } from './linhas';
+import { duracaoDoEixo } from '../../components/eixoTempo';
+import { LINHAS, linhasReaisPara } from './linhas';
+import { alinhamento, faixasDaRodada, logDoHwinfo, minutosDoLog, NOME_TRECHO, serieDaRodada } from './temperatura';
 import './Comparar.css';
 
 interface Props {
@@ -131,7 +133,7 @@ function CompararRodadas({
 
   const a = rodadaPorId(rodadas, idA);
   const b = idB !== NENHUMA ? rodadaPorId(rodadas, idB) : undefined;
-  const linhas = exemplo ? LINHAS : LINHAS_REAIS;
+  const linhas = exemplo ? LINHAS : linhasReaisPara([a, b]);
   const temTraco = a ? linhas.some((l) => l.valor(a) === null || (b ? l.valor(b) === null : false)) : false;
 
   function mudarA(novo: string) {
@@ -145,14 +147,31 @@ function CompararRodadas({
   if (a) series.push(serieBarras(a, b ? 'listrada' : 'cheia'));
   if (b) series.push(serieBarras(b, 'cheia'));
 
+  const comLog = [a, b].filter((r): r is Rodada => r !== undefined && logDoHwinfo(r) !== null);
+  const semLog = [a, b].filter((r): r is Rodada => r !== undefined && logDoHwinfo(r) === null);
+  // Duas rodadas com log: as curvas alinhadas pelo início de um teste em comum (o log de cada uma pode
+  // ter sido ligado minutos antes ou depois dos testes). As faixas são as da primeira.
+  const { deslocamentosS, teste: alinhadoPor } = alinhamento(comLog);
+  const deslocamento = (r: Rodada) => deslocamentosS[comLog.indexOf(r)] ?? 0;
+
   const temperaturas: SerieTemperatura[] = [];
-  if (a)
-    temperaturas.push({
-      rotulo: nomeCurto(a),
-      estilo: b ? 'tracejada' : 'cheia',
-      valores: temperaturaPorRodada[a.id] ?? [],
-    });
-  if (b) temperaturas.push({ rotulo: nomeCurto(b), estilo: 'cheia', valores: temperaturaPorRodada[b.id] ?? [] });
+  if (exemplo) {
+    if (a)
+      temperaturas.push({
+        rotulo: nomeCurto(a),
+        estilo: b ? 'tracejada' : 'cheia',
+        valores: temperaturaPorRodada[a.id] ?? [],
+      });
+    if (b) temperaturas.push({ rotulo: nomeCurto(b), estilo: 'cheia', valores: temperaturaPorRodada[b.id] ?? [] });
+  } else {
+    // v0.8.0: a série e os trechos reais do log do HWiNFO, quando a rodada tem.
+    const sa = a ? serieDaRodada(a, nomeCurto(a), b ? 'tracejada' : 'cheia', deslocamento(a)) : null;
+    const sb = b ? serieDaRodada(b, nomeCurto(b), 'cheia', deslocamento(b)) : null;
+    if (sa) temperaturas.push(sa);
+    if (sb) temperaturas.push(sb);
+  }
+  const faixasReais = comLog[0] ? faixasDaRodada(comLog[0], deslocamento(comLog[0])) : [];
+  const duracaoReal = duracaoDoEixo(minutosDoLog(comLog, deslocamentosS));
 
   return (
     <div className="tela">
@@ -246,10 +265,7 @@ function CompararRodadas({
                 <p className="comparar-nota">Traço (—): teste que não rodou nessa rodada (rodada incompleta).</p>
               ) : null}
               {!exemplo && temTraco ? (
-                <p className="comparar-nota">
-                  Traço (—): teste que não rodou, ou que só teve o arquivo guardado (os números do arquivo entram na
-                  versão 0.8.0).
-                </p>
+                <p className="comparar-nota">Traço (—): teste que não rodou, ou que ficou sem esse número.</p>
               ) : null}
             </Painel>
 
@@ -269,9 +285,27 @@ function CompararRodadas({
           <Painel titulo="Temperatura da CPU ao longo da bateria" exemplo={exemplo}>
             {exemplo ? (
               <GraficoTemperatura series={temperaturas} faixas={faixasBateria} duracaoMin={DURACAO_BATERIA_MIN} />
+            ) : temperaturas.length > 0 ? (
+              <>
+                <GraficoTemperatura series={temperaturas} faixas={faixasReais} duracaoMin={duracaoReal} />
+                {comLog.length > 1 && comLog[0] ? (
+                  <p className="comparar-nota">
+                    {alinhadoPor
+                      ? `Curvas alinhadas pelo início do ${NOME_TRECHO[alinhadoPor].nome}; as faixas são as da ${nomeCurto(comLog[0])}.`
+                      : `As faixas são as da ${nomeCurto(comLog[0])}: os logs não têm um teste em comum pra alinhar as curvas.`}
+                  </p>
+                ) : null}
+                {semLog.length > 0 ? (
+                  <p className="comparar-nota">
+                    {semLog.map((r) => nomeCurto(r)).join(' e ')} sem o log do HWiNFO: fica fora da curva.
+                  </p>
+                ) : null}
+              </>
             ) : (
               <EstadoVazio acoes={<BotaoVerExemplo tamanho="sm" />}>
-                <p className="mudo">A curva de temperatura vem do log do HWiNFO, lido a partir da versão 0.8.0.</p>
+                <p className="mudo">
+                  A curva de temperatura vem do log do HWiNFO: importe o CSV dele na Nova rodada pra ver a curva aqui.
+                </p>
               </EstadoVazio>
             )}
           </Painel>

@@ -1,0 +1,206 @@
+<title>Tutoriais da bateria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+/* Esqueletos da v0.8.0 nas cores do app (tokens de src/styles/tokens.css). Um visual só, escuro, como o app. */
+:root {
+  color-scheme: dark;
+  --bg: #202020; --painel: #282828; --linha: #303030; --campo: #2a2a2a;
+  --fg: #ececec; --muted: #9aa0a6; --brand: #1fb8a8; --brand-fg: #0b1f1c; --brand-bg: #163b37;
+  --ok: #4caf7d; --aviso: #e8b511; --cpu: #f07a2a; --gpu: #eb3b55; --ssd: #e8b511; --temp: #2f9cf2;
+  --f-corpo: "Barlow", system-ui, sans-serif; --f-rotulo: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.5 var(--f-corpo); }
+.pagina { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 600 1.75rem/1.2 var(--f-corpo); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.25rem/1.25 var(--f-corpo); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--f-corpo); margin: 0; }
+p { margin: 0; }
+.mudo { color: var(--muted); }
+.cab { display: grid; gap: 8px; max-width: 70ch; }
+.rotulo { font: 600 .75rem/1 var(--f-rotulo); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.secao { display: grid; gap: 16px; }
+.secao > .cab .letra { color: var(--brand); }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.btn { font: 600 .875rem/1 var(--f-corpo); border-radius: 6px; padding: 10px 14px; border: 1px solid var(--linha); background: transparent; color: var(--fg); cursor: pointer; }
+.btn--marca { background: var(--brand); border-color: var(--brand); color: var(--brand-fg); }
+.btn--sm { padding: 7px 10px; font-size: .8125rem; }
+.btn:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.linha-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.etiqueta { font: 600 .6875rem/1 var(--f-rotulo); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; border: 1px solid var(--linha); color: var(--muted); }
+.etiqueta--ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.etiqueta--aviso { color: var(--aviso); border-color: color-mix(in srgb, var(--aviso) 40%, transparent); }
+
+/* A · Preparar a bateria */
+.prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.prep-item { background: var(--campo); border: 1px solid var(--linha); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.prep-item.feito { border-color: color-mix(in srgb, var(--brand) 45%, var(--linha)); }
+.prep-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.prep-item ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; color: var(--fg); }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.check input { width: 18px; height: 18px; accent-color: var(--brand); }
+.progresso { display: flex; gap: 12px; align-items: center; }
+.barra { flex: 1; height: 6px; background: var(--linha); border-radius: 3px; overflow: hidden; }
+.barra > span { display: block; height: 100%; width: 40%; background: var(--brand); }
+
+/* desenho da janela do programa */
+.desenho { background: #1a1a1a; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; }
+.desenho .titulo { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--linha); font: 500 .75rem/1 var(--f-rotulo); color: var(--muted); }
+.desenho .titulo i { width: 8px; height: 8px; border-radius: 50%; background: var(--linha); display: inline-block; }
+.desenho .corpo { padding: 10px; display: grid; gap: 6px; font-size: .8125rem; color: var(--muted); }
+.desenho .menu { display: flex; gap: 10px; font-size: .75rem; }
+.desenho .alvo { color: var(--fg); outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 3px; padding: 1px 4px; position: relative; }
+.desenho .alvo::after { content: attr(data-n); position: absolute; top: -10px; right: -12px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--brand); color: var(--brand-fg); font: 600 .6875rem/18px var(--f-corpo); text-align: center; }
+.desenho .fio { height: 6px; border-radius: 3px; background: var(--linha); }
+
+/* B · item da bateria */
+.item { border: 1px solid var(--linha); border-radius: 8px; background: var(--campo); padding: 16px; display: grid; gap: 12px; }
+.item-topo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+details.como { border-top: 1px solid var(--linha); padding-top: 12px; }
+details.como > summary { cursor: pointer; font-weight: 600; color: var(--brand); list-style: none; display: flex; gap: 8px; align-items: center; }
+details.como > summary::before { content: "▸"; transition: transform .12s; }
+details.como[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { details.como > summary::before { transition: none; } }
+.como-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 16px; margin-top: 12px; }
+.como-corpo ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.caminho { font: 500 .8125rem/1.4 ui-monospace, Consolas, monospace; background: #1a1a1a; border: 1px solid var(--linha); border-radius: 4px; padding: 6px 8px; overflow-x: auto; white-space: nowrap; }
+.soltar { border: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); border-radius: 6px; padding: 14px; text-align: center; color: var(--muted); }
+@media (max-width: 760px) { .como-corpo { grid-template-columns: 1fr; } }
+
+/* C · achados */
+.achados { border: 1px solid color-mix(in srgb, var(--brand) 50%, var(--linha)); background: var(--brand-bg); border-radius: 8px; padding: 16px; display: grid; gap: 12px; }
+.achados ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.achados li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; background: color-mix(in srgb, var(--bg) 55%, transparent); border-radius: 6px; padding: 10px 12px; }
+.achados li input { width: 18px; height: 18px; accent-color: var(--brand); }
+.achados .arq { font-weight: 600; overflow-wrap: anywhere; }
+.achados .onde { font-size: .8125rem; color: var(--muted); overflow-wrap: anywhere; }
+.trechos { display: grid; gap: 8px; }
+.linha-tempo { position: relative; height: 34px; background: #1a1a1a; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; }
+.linha-tempo span { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; font: 600 .6875rem/26px var(--f-rotulo); text-align: center; color: #111; overflow: hidden; white-space: nowrap; }
+.legenda-tempo { display: flex; justify-content: space-between; font: 500 .75rem/1 var(--f-rotulo); color: var(--muted); font-variant-numeric: tabular-nums; }
+.nota { font-size: .875rem; color: var(--muted); border-left: 3px solid var(--linha); padding-left: 10px; }
+</style>
+
+<div class="pagina">
+  <header class="cab">
+    <p class="rotulo">Benchmaxxing · v0.8.0 · esqueletos pra aprovar</p>
+    <h1>Como o app ensina a pegar cada arquivo</h1>
+    <p class="mudo">Três peças que trabalham juntas: A prepara tudo uma vez, C acha sozinho o que tem lugar fixo e B explica o resto na hora. Cores e fontes do app; os desenhos são esquemáticos, não prints dos programas.</p>
+  </header>
+
+  <!-- A -->
+  <section class="secao" aria-labelledby="a-tit">
+    <div class="cab">
+      <h2 id="a-tit"><span class="letra">A</span> · Preparar a bateria</h2>
+      <p class="mudo">Tela cheia antes da primeira rodada (e no Meu PC depois). Cada programa com o que baixar e o que acertar uma vez só. Dá pra pular e voltar.</p>
+    </div>
+    <div class="painel">
+      <div class="progresso"><strong>2 de 5 prontos</strong><div class="barra" aria-hidden="true"><span></span></div><button class="btn btn--sm" type="button">Pular por agora</button></div>
+      <div class="prep">
+        <article class="prep-item feito">
+          <div class="prep-topo"><h3>HWiNFO</h3><span class="etiqueta etiqueta--ok">pronto</span></div>
+          <p class="mudo">Grava a temperatura do começo ao fim da bateria.</p>
+          <ol><li>Baixe a versão grátis (instalador ou portátil).</li><li>Abra em <strong>Somente sensores</strong>.</li><li>Escolha uma vez a pasta do log: <code>Documentos\logs</code>.</li></ol>
+          <div class="desenho" aria-hidden="true"><div class="titulo"><i></i><i></i><i></i> HWiNFO64 · Sensores</div><div class="corpo"><div class="fio"></div><div class="fio" style="width:70%"></div><div class="menu"><span>⟲</span><span class="alvo" data-n="1">▶ log</span><span>⚙</span></div></div></div>
+          <div class="linha-botoes"><button class="btn btn--sm" type="button">Abrir o site oficial</button><label class="check"><input type="checkbox" checked> Já fiz</label></div>
+        </article>
+        <article class="prep-item feito">
+          <div class="prep-topo"><h3>CPU-Z</h3><span class="etiqueta etiqueta--ok">pronto</span></div>
+          <p class="mudo">Mede o processador. Use sempre a mesma versão: trocar de versão muda a pontuação.</p>
+          <ol><li>Baixe e guarde o instalador (versão que você usa hoje: <strong>2.20.2</strong>).</li><li>Os números são digitados no app.</li></ol>
+          <div class="linha-botoes"><button class="btn btn--sm" type="button">Abrir o site oficial</button><label class="check"><input type="checkbox" checked> Já fiz</label></div>
+        </article>
+        <article class="prep-item">
+          <div class="prep-topo"><h3>FurMark 2</h3><span class="etiqueta">falta</span></div>
+          <p class="mudo">Mede a placa de vídeo. Sempre no mesmo padrão.</p>
+          <ol><li>Baixe o FurMark 2.</li><li>Deixe em <strong>OpenGL</strong>, <strong>1920×1080</strong>, <strong>60 s</strong>.</li></ol>
+          <div class="desenho" aria-hidden="true"><div class="titulo"><i></i><i></i><i></i> FurMark 2</div><div class="corpo"><div class="menu"><span class="alvo" data-n="1">OpenGL</span><span class="alvo" data-n="2">1920×1080</span><span class="alvo" data-n="3">60 s</span></div></div></div>
+          <div class="linha-botoes"><button class="btn btn--sm" type="button">Abrir o site oficial</button><label class="check"><input type="checkbox"> Já fiz</label></div>
+        </article>
+        <article class="prep-item">
+          <div class="prep-topo"><h3>CrystalDiskMark</h3><span class="etiqueta">falta</span></div>
+          <p class="mudo">Mede o disco onde o Windows está.</p>
+          <ol><li>Baixe a edição padrão.</li><li>Deixe em <strong>1 GiB</strong>, <strong>3 passadas</strong>, disco <strong>C:</strong>.</li></ol>
+          <div class="linha-botoes"><button class="btn btn--sm" type="button">Abrir o site oficial</button><label class="check"><input type="checkbox"> Já fiz</label></div>
+        </article>
+        <article class="prep-item">
+          <div class="prep-topo"><h3>Cyberpunk 2077</h3><span class="etiqueta">opcional</span></div>
+          <p class="mudo">Só se você acompanha o jogo. O benchmark do próprio jogo grava os arquivos sozinho.</p>
+          <ol><li>Configurações → Gráficos → <strong>Executar benchmark</strong>.</li></ol>
+          <div class="linha-botoes"><label class="check"><input type="checkbox"> Já fiz</label></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="secao" aria-labelledby="c-tit">
+    <div class="cab">
+      <h2 id="c-tit"><span class="letra">C</span> · O app procura sozinho</h2>
+      <p class="mudo">No topo do passo 2 da Nova rodada (só no desktop). Procura arquivos de hoje nos lugares fixos e na pasta do log que você escolheu no A. Você confirma; nada entra sem o seu clique.</p>
+    </div>
+    <div class="achados" role="region" aria-label="Arquivos encontrados">
+      <h3>Achei 3 arquivos de hoje</h3>
+      <ul>
+        <li><input type="checkbox" checked aria-label="Usar log do HWiNFO"><div><p class="arq">HWiNFO · log_bateria.CSV</p><p class="onde">Documentos\logs · 21:15 a 22:01 · 46 min</p></div><span class="etiqueta etiqueta--ok">HWiNFO</span></li>
+        <li><input type="checkbox" checked aria-label="Usar FurMark"><div><p class="arq">FurMark 2 · _scores.csv (última linha, 21:39)</p><p class="onde">C:\Program Files\Geeks3D\FurMark2_x64</p></div><span class="etiqueta etiqueta--ok">FurMark 2</span></li>
+        <li><input type="checkbox" checked aria-label="Usar Cyberpunk"><div><p class="arq">Cyberpunk 2077 · benchmark de 21:52 (summary + frames)</p><p class="onde">Documentos\CD Projekt Red\Cyberpunk 2077\benchmarkResults</p></div><span class="etiqueta">jogo</span></li>
+      </ul>
+      <p class="nota">O CrystalDiskMark não tem lugar fixo: salve o texto dele (veja B) e solte no item.</p>
+      <div class="linha-botoes"><button class="btn btn--marca" type="button">Usar os 3</button><button class="btn" type="button">Escolher à mão</button></div>
+    </div>
+
+    <div class="painel">
+      <h3>Depois do log do HWiNFO: conferir os trechos</h3>
+      <p class="mudo">O app separa o log pela carga e mostra onde achou cada teste. Se errar, arraste as bordas.</p>
+      <div class="trechos">
+        <div class="linha-tempo" aria-label="Linha do tempo do log">
+          <span style="left:1%;width:9%;background:var(--muted)">parado</span>
+          <span style="left:14%;width:24%;background:var(--cpu)">CPU-Z</span>
+          <span style="left:44%;width:10%;background:var(--gpu)">FurMark</span>
+          <span style="left:60%;width:12%;background:var(--ssd)">CrystalDiskMark</span>
+          <span style="left:78%;width:14%;background:var(--temp)">Cyberpunk</span>
+        </div>
+        <div class="legenda-tempo"><span>21:15</span><span>21:38</span><span>22:01</span></div>
+      </div>
+      <div class="linha-botoes"><span class="etiqueta etiqueta--ok">CPU-Z pico 79,9 °C</span><span class="etiqueta etiqueta--ok">GPU pico 61 °C · hotspot 74 °C</span><span class="etiqueta etiqueta--aviso">sem estrangulamento</span></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="secao" aria-labelledby="b-tit">
+    <div class="cab">
+      <h2 id="b-tit"><span class="letra">B</span> · "Como pegar o arquivo" em cada teste</h2>
+      <p class="mudo">Dentro de cada item do passo 2, fechado por padrão. Abre sozinho no item que o C não conseguiu preencher.</p>
+    </div>
+    <div class="item">
+      <div class="item-topo"><div><h3>CrystalDiskMark</h3><p class="mudo">Velocidade de leitura e escrita do disco.</p></div><span class="etiqueta">pendente</span></div>
+      <div class="soltar">Solte o arquivo aqui ou clique pra escolher · <strong>TXT</strong></div>
+      <details class="como" open>
+        <summary>Como pegar o arquivo</summary>
+        <div class="como-corpo">
+          <ol>
+            <li>Rode o teste com <strong>All</strong> (1 GiB, 3 passadas).</li>
+            <li>Quando acabar, menu <strong>Arquivo</strong> → <strong>Salvar (Texto)</strong>.</li>
+            <li>Salve em:<div class="caminho">Documentos\logs</div></li>
+            <li>Solte o arquivo aqui em cima, ou use o botão.</li>
+          </ol>
+          <div class="desenho" aria-hidden="true">
+            <div class="titulo"><i></i><i></i><i></i> CrystalDiskMark</div>
+            <div class="corpo">
+              <div class="menu"><span class="alvo" data-n="2">Arquivo</span><span>Configurações</span><span>Tema</span></div>
+              <div class="menu" style="padding-left:6px"><span class="alvo" data-n="2">Salvar (Texto)</span></div>
+              <div class="menu"><span class="alvo" data-n="1">All</span><span>1 GiB · 3</span></div>
+              <div class="fio"></div><div class="fio" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="linha-botoes" style="margin-top:12px"><button class="btn btn--sm" type="button">Abrir a pasta Documentos\logs</button><span class="mudo">Também dá pra copiar o resultado com Ctrl+C e colar no Bloco de Notas.</span></div>
+      </details>
+    </div>
+  </section>
+</div>

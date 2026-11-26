@@ -11,12 +11,15 @@ export interface PerfilValor {
   atualizarPerfil: (mudar: Perfil | ((atual: Perfil) => Perfil)) => void;
   /** "Ver a boas-vindas de novo" (Meu PC): reabre a boas-vindas já preenchida. */
   abrirBoasVindas: () => void;
+  /** v0.8.0: "Preparar a bateria" (Meu PC): abre a tela de preparar a bateria. */
+  abrirPreparacao: () => void;
 }
 
 export const PerfilContexto = createContext<PerfilValor>({
   perfil: perfilExemplo,
   atualizarPerfil: () => undefined,
   abrirBoasVindas: () => undefined,
+  abrirPreparacao: () => undefined,
 });
 
 export function usePerfil(): PerfilValor {

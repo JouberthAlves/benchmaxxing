@@ -15,6 +15,44 @@ export interface LeituraDoPc {
 }
 
 /**
+ * v0.8.0: arquivo que o app achou sozinho (C · "O app procura sozinho") e que vai pra pasta da rodada
+ * pelo caminho (não veio de um arquivo solto): o processo principal só aceita caminho que ele mesmo
+ * devolveu no `arquivos:procurar`.
+ */
+export interface ArquivoAchadoDaRodada {
+  chave: string;
+  caminhoAchado: string;
+}
+
+/** O teste (ou jogo) a que um arquivo achado pertence. */
+export type TesteAchado = 'hwinfo' | 'furmark2' | 'crystaldiskmark' | 'cyberpunk';
+
+/** Um arquivo achado: só caminho, nome, data (ISO) e tamanho. */
+export interface ArquivoAchado {
+  caminho: string;
+  nome: string;
+  modificadoEm: string;
+  tamanho: number;
+}
+
+/** O que a procura achou pra um teste (o Cyberpunk 2077 vem com o summary.json e o frames.csv). */
+export interface GrupoAchado {
+  teste: TesteAchado;
+  /** A pasta de onde veio, pra mostrar ("Documentos\logs"). */
+  pasta: string;
+  arquivos: ArquivoAchado[];
+}
+
+/** O pedido da procura: arquivos modificados desde `desde` (ISO), na pasta do log da Preparar. */
+export interface PedidoProcura {
+  desde: string;
+  pastaLog?: string;
+}
+
+/** As pastas que o "Abrir a pasta" do "Como pegar o arquivo" abre (o processo principal resolve o caminho). */
+export type PastaPrograma = 'log' | 'furmark' | 'cyberpunk';
+
+/**
  * O que o preload do Electron expõe em `window.benchmaxxing` (v0.6.0; rodadas e peças na v0.7.0).
  * Só tipos: o preload implementa, o renderer usa. Cada método é um `ipcRenderer.invoke` para o
  * processo principal.
@@ -26,14 +64,27 @@ export interface PonteBenchmaxxing {
   salvarPerfil(p: Perfil): Promise<void>;
   /** Rodadas salvas, cruas: o renderer confere cada uma. */
   listarRodadas(): Promise<unknown>;
-  /** Salva a rodada e copia os originais (o preload troca cada `File` pelo caminho no disco). */
-  salvarRodada(rodada: Rodada, arquivos: ArquivoDaRodada[]): Promise<void>;
+  /**
+   * Salva a rodada e copia os originais (o preload troca cada `File` pelo caminho no disco; o achado
+   * pela procura já vem com o caminho).
+   */
+  salvarRodada(rodada: Rodada, arquivos: (ArquivoDaRodada | ArquivoAchadoDaRodada)[]): Promise<void>;
   /** Apaga a rodada e a pasta dela. */
   excluirRodada(id: string): Promise<void>;
   /** Abre a pasta da rodada no Explorador. */
   abrirPastaRodada(id: string): Promise<void>;
   /** Peças do PC e versão do Windows. */
   lerSpecsDoPc(): Promise<LeituraDoPc>;
+  /** v0.8.0: abre um site oficial (lista fixa) no navegador do sistema. */
+  abrirSiteOficial(url: string): Promise<void>;
+  /** v0.8.0: diálogo de pasta do sistema; o caminho escolhido, ou null se cancelou. */
+  escolherPasta(atual?: string): Promise<unknown>;
+  /** v0.8.0: arquivos de hoje nos lugares fixos e na pasta do log (cru: o renderer confere). */
+  procurarArquivos(pedido: PedidoProcura): Promise<unknown>;
+  /** v0.8.0: os bytes de um arquivo que veio do `procurarArquivos` (até 100 MB). */
+  lerArquivoAchado(caminho: string): Promise<unknown>;
+  /** v0.8.0: abre a pasta onde o arquivo de um programa sai. */
+  abrirPastaDoPrograma(qual: PastaPrograma, pastaLog?: string): Promise<void>;
 }
 
 declare global {

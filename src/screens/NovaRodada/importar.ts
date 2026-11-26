@@ -1,0 +1,126 @@
+/**
+ * Ligação dos leitores de arquivo com a Nova rodada (v0.8.0): qual leitor cada item usa, a mensagem
+ * quando o arquivo foi solto no item errado e os números lidos como texto pra "Editar números". Sem
+ * React: testável no Vitest. Carrega sob demanda (import dinâmico na Nova rodada): os leitores ficam
+ * fora do pacote principal.
+ */
+import { lerCrystalDiskMark } from '../../domain/importar/crystaldiskmark';
+import { decodificar } from '../../domain/importar/comum';
+import { lerCyberpunk, tipoCyberpunk, type ArquivoBytes } from '../../domain/importar/cyberpunk';
+import { lerFurmark } from '../../domain/importar/furmark';
+import { lerHwinfo, type OpcoesHwinfo } from '../../domain/importar/hwinfo';
+import { NOME_FORMATO, reconhecer, type FormatoArquivo } from '../../domain/importar/reconhecer';
+import type { IdBateria, PontoSerie, TrechoBateria } from '../../domain/tipos';
+import { erroGrandeDemais, MAX_BYTES_LEITURA } from './numerosLidos';
+
+export { MAX_BYTES_LEITURA };
+
+export type Importacao =
+  | {
+      ok: true;
+      importados: Record<string, number>;
+      avisos: string[];
+      /** HWiNFO: a série reduzida, os trechos e a hora da 1ª linha do log. */
+      serie?: PontoSerie[];
+      trechos?: TrechoBateria[];
+      inicioLog?: string;
+      /**
+       * FurMark 2: data e hora da linha lida (pro aviso de teste de antes da rodada, montado na hora de
+       * mostrar: o início da rodada muda quando o log do HWiNFO chega depois).
+       */
+      dataTeste?: string;
+    }
+  | { ok: false; erro: string };
+
+export interface ContextoImportacao {
+  /** Início desta rodada (o FurMark avisa se o teste do arquivo é de antes). */
+  inicioRodada?: Date;
+  /** HWiNFO (Parte 2): a hora em que cada teste foi marcado como feito (desempata os trechos). */
+  marcas?: OpcoesHwinfo['marcas'];
+  /** HWiNFO (Parte 2): os trechos conferidos à mão ("Confirmar trechos"). */
+  trechos?: readonly TrechoBateria[];
+}
+
+/** Onde soltar cada formato (pra mensagem do arquivo no item errado). */
+const ONDE: Record<FormatoArquivo, string> = {
+  hwinfo: 'no item HWiNFO da bateria',
+  furmark2: 'no item FurMark 2 da bateria',
+  crystaldiskmark: 'no item CrystalDiskMark da bateria',
+  cyberpunk: 'no Cyberpunk 2077, no passo dos jogos',
+};
+
+/** "Este arquivo parece ser do FurMark 2: solte-o no item FurMark 2 da bateria." (ou vazio). */
+export function sugestaoDoItemCerto(bytes: Uint8Array, nome: string, esperado: FormatoArquivo): string {
+  const formato = reconhecer(bytes, nome);
+  if (!formato || formato === esperado) return '';
+  return `Este arquivo parece ser do ${NOME_FORMATO[formato]}: solte-o ${ONDE[formato]}.`;
+}
+
+function comSugestao(erro: string, bytes: Uint8Array, nome: string, esperado: FormatoArquivo): string {
+  const sugestao = sugestaoDoItemCerto(bytes, nome, esperado);
+  return sugestao ? `${erro} ${sugestao}` : erro;
+}
+
+/** Lê o arquivo solto num item da bateria com o leitor dele. */
+export function importarTeste(
+  id: IdBateria,
+  bytes: Uint8Array,
+  nome: string,
+  contexto: ContextoImportacao = {},
+): Importacao {
+  if (bytes.length > MAX_BYTES_LEITURA) return { ok: false, erro: erroGrandeDemais(bytes.length) };
+  switch (id) {
+    case 'hwinfo': {
+      const r = lerHwinfo(bytes, nome, {
+        ...(contexto.marcas ? { marcas: contexto.marcas } : {}),
+        ...(contexto.trechos ? { trechos: contexto.trechos } : {}),
+      });
+      if (!r.ok) return { ok: false, erro: comSugestao(r.erro, bytes, nome, 'hwinfo') };
+      return {
+        ok: true,
+        importados: r.valores,
+        avisos: r.avisos,
+        serie: r.detalhes.serie,
+        trechos: r.detalhes.trechos,
+        inicioLog: r.detalhes.inicio,
+      };
+    }
+    case 'furmark2': {
+      const r = lerFurmark(bytes, nome, contexto);
+      if (!r.ok) return { ok: false, erro: comSugestao(r.erro, bytes, nome, 'furmark2') };
+      return { ok: true, importados: r.valores, avisos: r.avisos, ...(r.detalhes.data ? { dataTeste: r.detalhes.data } : {}) };
+    }
+    case 'crystaldiskmark': {
+      const r = lerCrystalDiskMark(bytes, nome);
+      if (!r.ok) return { ok: false, erro: comSugestao(r.erro, bytes, nome, 'crystaldiskmark') };
+      return { ok: true, importados: r.valores, avisos: r.avisos };
+    }
+    case 'cpuz':
+      return { ok: false, erro: 'O CPU-Z não grava a pontuação do Bench em arquivo: digite os números.' };
+  }
+}
+
+/** Lê os arquivos do benchmark do Cyberpunk 2077 (summary.json e/ou frames.csv). */
+export function importarCyberpunk(arquivos: readonly ArquivoBytes[], pc: { cpu?: string; gpu?: string }): Importacao {
+  const grande = arquivos.find((a) => a.bytes.length > MAX_BYTES_LEITURA);
+  if (grande) return { ok: false, erro: erroGrandeDemais(grande.bytes.length) };
+  const r = lerCyberpunk(arquivos, pc);
+  if (r.ok) return { ok: true, importados: r.valores, avisos: r.avisos };
+  const errado = arquivos.map((a) => sugestaoDoItemCerto(a.bytes, a.nome, 'cyberpunk')).find(Boolean);
+  return { ok: false, erro: errado ? `${r.erro} ${errado}` : r.erro };
+}
+
+/**
+ * Qual arquivo do Cyberpunk é este (pra trocar só o do mesmo tipo quando a pessoa solta um de cada
+ * vez): o frames.csv, o summary.json, ou null (não é do benchmark: não troca nada).
+ */
+export function tipoArquivoCyberpunk(bytes: Uint8Array): 'frames' | 'summary' | null {
+  const lido = decodificar(bytes);
+  return lido.ok ? tipoCyberpunk(lido.texto) : null;
+}
+
+/** "x.csv não é do benchmark do Cyberpunk 2077 e ficou de fora." com a sugestão do item certo, se houver. */
+export function avisoArquivoDeFora(bytes: Uint8Array, nome: string): string {
+  const sugestao = sugestaoDoItemCerto(bytes, nome, 'cyberpunk');
+  return `${nome} não é do benchmark do Cyberpunk 2077 e ficou de fora.${sugestao ? ` ${sugestao}` : ''}`;
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BATERIA } from '../NovaRodada/bateria';
-import { LINHAS, LINHAS_REAIS } from './linhas';
+import { LINHAS, LINHAS_REAIS, linhasReaisPara } from './linhas';
 
 describe('linhas do Comparar', () => {
   it('com dados reais, todo campo que a bateria pede pra digitar tem a sua linha (com a unidade)', () => {
@@ -29,10 +29,28 @@ describe('linhas do Comparar', () => {
     expect(fps?.valor(rodada)).toBe(150);
   });
 
-  it('com dados de exemplo, as mesmas linhas da v0.6.0 (com a nota geral no fim)', () => {
+  it('Cinebench (fora da bateria desde a 0.8.0): só aparece pra rodada antiga que tem', () => {
+    const base = {
+      id: 'x',
+      data: '2026-11-22T21:30:00-03:00',
+      nome: 'Rodada 1',
+      condicoes: { gabineteFechado: true, planoEnergia: '', versaoDriverGpu: '', perfilBios: '', programasFechados: true },
+      completa: false,
+    };
+    const nova = { ...base, resultados: [{ bench: 'cpuz' as const, origem: 'digitado' as const, valores: { multi: 6040 } }] };
+    const antiga = {
+      ...base,
+      resultados: [{ bench: 'cinebench2024' as const, origem: 'digitado' as const, valores: { multi: 842 } }],
+    };
+    expect(linhasReaisPara([nova, undefined])).toBe(LINHAS_REAIS);
+    expect(LINHAS_REAIS.some((l) => l.campo?.bench === 'cinebench2024')).toBe(false);
+    const comAntiga = linhasReaisPara([nova, antiga]);
+    expect(comAntiga.slice(0, 2).map((l) => l.rotulo)).toEqual(['Cinebench 2024 multi', 'Cinebench 2024 single']);
+    expect(comAntiga[0]?.valor(antiga)).toBe(842);
+  });
+
+  it('com dados de exemplo, as linhas da v0.6.0 sem o Cinebench (com a nota geral no fim)', () => {
     expect(LINHAS.map((l) => l.rotulo)).toEqual([
-      'Cinebench 2024 multi',
-      'Cinebench 2024 single',
       'CPU-Z multi',
       'CPU-Z single',
       'FurMark 2 pontos',

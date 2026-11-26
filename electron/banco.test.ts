@@ -254,4 +254,16 @@ describe('banco', () => {
     expect(JSON.parse(linha.dados)).toEqual(perfilValido());
     expect(limparPerfil(comExtras)).toEqual(perfilValido());
   });
+
+  it('v0.8.0: a preparação da bateria grava e volta igual, só com os campos dela', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    const preparacao = { feitos: ['hwinfo', 'furmark2'], concluida: true, pastaLogHwinfo: 'D:\\logs' } as const;
+    const comPreparacao = {
+      ...perfilValido(),
+      preparacao: { ...preparacao, feitos: [...preparacao.feitos, 'hwinfo'], extra: 1 },
+    } as unknown as Perfil;
+    salvarPerfil(db, comPreparacao);
+    expect(lerPerfil(db)?.preparacao).toEqual({ ...preparacao, feitos: ['hwinfo', 'furmark2'] });
+  });
 });

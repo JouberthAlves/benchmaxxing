@@ -14,6 +14,28 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.8.0] - 2026-11-26
+
+Soltar o arquivo de um programa agora preenche os números sozinho, e o app ensina a pegar cada arquivo.
+
+### Adicionado
+- Leitura dos arquivos da bateria:
+  - **HWiNFO:** o log de sensores inteiro, gravado do começo ao fim da bateria. O app acha sozinho o trecho de cada teste (pela carga do processador, da placa de vídeo e do disco) e tira dele a temperatura parada, o pico e a média do processador, a potência, o pico e o hotspot da placa de vídeo, a temperatura do SSD e se houve estrangulamento térmico. Uma linha do tempo mostra os trechos para conferir e ajustar.
+  - **FurMark 2:** a última linha do `_scores.csv` (pontos, FPS e temperatura), com aviso quando o teste não foi no padrão da bateria.
+  - **CrystalDiskMark:** o texto salvo pelo programa (leitura e escrita, sequencial e 4K).
+  - **Cyberpunk 2077:** o `summary.json` e o `frames.csv` do benchmark do jogo, com o 1% low, o 0,1% low e o mínimo calculados pelo tempo de cada quadro.
+- Mensagens quando a leitura dá errado (arquivo cortado, de outro programa, de outro PC ou mais velho que a rodada), com a sugestão do item certo. Os números lidos podem ser corrigidos à mão.
+- "Preparar a bateria": antes da primeira rodada (e pelo Meu PC), o que baixar e o que acertar uma vez em cada programa, com os links oficiais e um "Já fiz".
+- "Como pegar o arquivo" em cada teste, com os passos, um desenho da janela do programa com os botões marcados e "Abrir a pasta".
+- No app de desktop, o app procura os arquivos de hoje (log do HWiNFO, FurMark, Cyberpunk e CrystalDiskMark) e pergunta se pode usar.
+- "Marcar início da bateria" e a hora de cada teste, que ajudam a achar os trechos do log.
+- No Comparar, a curva de temperatura vem do log de verdade, com uma faixa para cada teste.
+- 159 testes novos (305 no total), com os arquivos reais de amostra.
+
+### Mudado
+- O processador fica só com o CPU-Z: o Cinebench saiu da bateria. O CPU-Z é digitado (o arquivo dele não traz a pontuação) e guarda a versão do benchmark, que precisa ser a mesma entre rodadas. Na bateria, o CPU-Z roda o Bench e depois o Stress por 10 minutos.
+- A bateria tem 4 testes; rodadas antigas com o Cinebench continuam abrindo.
+
 ## [0.7.0] - 2026-11-22
 
 As rodadas agora são de verdade: o que você digita (e os arquivos que solta) fica salvo no PC. A nota de cada peça ainda não existe (chega com a base de peças, na 0.9.0); até lá, uma chave mostra como o app vai ficar com os dados de exemplo.
@@ -151,7 +173,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.7.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.0...v0.5.1

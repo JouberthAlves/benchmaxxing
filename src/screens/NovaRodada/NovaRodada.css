@@ -294,3 +294,342 @@
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
+
+/* v0.8.0: números lidos do arquivo, avisos e erro da leitura, embaixo do item (e do jogo). */
+.bench-lidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  min-width: 0;
+}
+
+.bench-lido {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.bench-lido dt {
+  color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bench-lido dd {
+  margin: 0;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bench-lido-editado {
+  color: var(--aviso);
+  font-size: 0.75rem;
+}
+
+.bench-lidos-vazio {
+  font-size: 0.875rem;
+}
+
+.bench-avisos {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--aviso);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.bench-avisos li + li {
+  margin-top: 2px;
+}
+
+.bench-erro {
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- */
+/* v0.8.0 (Parte 2): tutoriais na Nova rodada                        */
+/* ---------------------------------------------------------------- */
+
+/* Topo do passo 2: o texto e o "Procurar de novo" (só no desktop). */
+.bateria-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.bateria-procura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.bateria-procura-texto {
+  font-size: 0.8125rem;
+}
+
+/* C · "Achei N arquivos de hoje": fundo da marca, um item por arquivo (entra com fade e 4 px). */
+.achados {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--brand);
+  border-radius: var(--raio-painel);
+  background: var(--eu-bg);
+  animation: achados-entrar 160ms var(--curva);
+}
+
+@keyframes achados-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.achados-titulo {
+  font-size: 1rem;
+}
+
+.achados-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.achado {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border-radius: var(--raio-controle);
+  background: var(--bg);
+  animation: achados-entrar 160ms var(--curva) both;
+}
+
+.achado-texto {
+  min-width: 0;
+}
+
+.achado-arquivo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.achado-onde {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.achados-nota {
+  padding-left: 10px;
+  border-left: 3px solid var(--line-controle);
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* HWiNFO: "Marcar início da bateria" e a hora marcada, na linha das ações. */
+.bench-marca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.bench-marca-texto {
+  font-size: 0.8125rem;
+}
+
+/* Conferência dos trechos do log do HWiNFO. */
+.trechos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+}
+
+.trechos-titulo {
+  font-size: 0.9375rem;
+}
+
+.trechos-sub {
+  font-size: 0.875rem;
+}
+
+.trechos-tempo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.linha-tempo {
+  position: relative;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-controle);
+  background: var(--panel);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.linha-tempo-faixa {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 4px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.linha-tempo-nome {
+  display: block;
+  padding: 0 8px;
+  overflow: hidden;
+  color: var(--bg);
+  font: 600 0.6875rem/24px var(--fonte-rotulo);
+  letter-spacing: var(--rotulo-espaco);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* As bordas que dá pra arrastar (o teclado ajusta pelos campos de horário). */
+.linha-tempo-borda {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.linha-tempo-borda::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--bg);
+  opacity: 0.55;
+  transition: opacity 120ms var(--curva);
+}
+
+.linha-tempo-borda:hover::after {
+  opacity: 1;
+}
+
+.linha-tempo-borda--inicio {
+  left: 0;
+}
+
+.linha-tempo-borda--fim {
+  right: 0;
+}
+
+.linha-tempo-legenda {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.trechos-etiquetas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.trechos-etiquetas .etiqueta {
+  white-space: normal;
+}
+
+.trechos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 10px 20px;
+  min-width: 0;
+}
+
+.trecho {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trecho-nome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-weight: 500;
+}
+
+.trecho-horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.trecho-hora {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.trecho-input {
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+.trechos-faltando {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.trechos-fim {
+  align-items: center;
+}
+
+.trechos-estado {
+  font-size: 0.8125rem;
+}

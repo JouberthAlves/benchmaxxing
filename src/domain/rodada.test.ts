@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { conferirRodada, ehRodada, isoLocal, LIMITE_RODADA_BYTES, montarRodada, type EntradaRodada } from './rodada';
-import type { JogoAcompanhado } from './tipos';
+import {
+  conferirRodada,
+  ehRodada,
+  isoLocal,
+  LIMITE_RODADA_BYTES,
+  medicaoCompleta,
+  montarRodada,
+  type EntradaRodada,
+} from './rodada';
+import type { JogoAcompanhado, PontoSerie, TrechoBateria } from './tipos';
 
 const cyberpunk: JogoAcompanhado = {
   id: 'cyberpunk-2077',
@@ -19,12 +27,17 @@ function entrada(mudar: Partial<EntradaRodada> = {}): EntradaRodada {
     quantasSalvas: 2,
     bateria: {
       hwinfo: { estado: 'digitado', valores: { tempMaxCpu: '74', tempMaxGpu: '71,5' }, arquivo: 'sensores.csv' },
-      cinebench2024: { estado: 'digitado', valores: { multi: '842', single: '99' } },
-      cpuz: { estado: 'importado', arquivo: 'cpuz.txt' },
+      cpuz: { estado: 'digitado', valores: { single: '641', multi: '6040' } },
       furmark2: { estado: 'pendente' },
-      crystaldiskmark: { estado: 'pendente' },
+      // Importado (v0.8.0): os números do arquivo, com uma correção feita à mão por cima.
+      crystaldiskmark: {
+        estado: 'importado',
+        arquivo: 'cdm.txt',
+        importados: { leituraSeq: 5388.055, escritaSeq: 1154.569, leitura4k: 48.633, escrita4k: 158.232 },
+        valores: { escrita4k: '160' },
+      },
     },
-    versoes: { hwinfo: ' 8.60 ', cinebench2024: '', furmark2: '2.9' },
+    versoes: { hwinfo: ' 8.60 ', cpuz: '', furmark2: '2.9' },
     jogos: [
       {
         jogo: cyberpunk,
@@ -51,7 +64,7 @@ function entrada(mudar: Partial<EntradaRodada> = {}): EntradaRodada {
 }
 
 describe('montarRodada', () => {
-  it('monta a rodada: digitado com números, importado só com o arquivo, nome "Rodada N"', () => {
+  it('monta a rodada: digitado com os números digitados, importado com os lidos (e a correção), nome "Rodada N"', () => {
     const r = montarRodada(entrada());
     expect(r.id).toBe('0f8e2c1a-1111-4222-8333-944455556666');
     expect(r.data).toMatch(/^2026-11-22T21:30:05[+-]\d{2}:\d{2}$/);
@@ -59,12 +72,52 @@ describe('montarRodada', () => {
     expect(r.completa).toBe(false);
     expect(r.resultados).toEqual([
       { bench: 'hwinfo', origem: 'digitado', valores: { tempMaxCpu: 74, tempMaxGpu: 71.5 }, arquivo: 'sensores.csv' },
-      { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } },
-      { bench: 'cpuz', origem: 'importado', valores: {}, arquivo: 'cpuz.txt' },
+      { bench: 'cpuz', origem: 'digitado', valores: { single: 641, multi: 6040 } },
+      {
+        bench: 'crystaldiskmark',
+        origem: 'importado',
+        valores: { leituraSeq: 5388.055, escritaSeq: 1154.569, leitura4k: 48.633, escrita4k: 160 },
+        arquivo: 'cdm.txt',
+      },
     ]);
   });
 
-  it('jogo entra só com os números digitados (só o arquivo ainda não é medição)', () => {
+  it('o Cinebench (fora da bateria desde a 0.8.0) não entra mais na rodada', () => {
+    const r = montarRodada(
+      entrada({ bateria: { cinebench2024: { estado: 'digitado', valores: { multi: '842', single: '99' } } } }),
+    );
+    expect(r.resultados).toEqual([]);
+    expect(r.completa).toBe(false);
+  });
+
+  it('HWiNFO importado leva a série e os trechos do log', () => {
+    const serie: PontoSerie[] = [
+      { t: 0, cpuUso: 5, gpuUso: 1, tempCpu: 45, tempGpu: 38, hotspot: 40, pptCpu: 30, potGpu: 12, tempDiscoMax: 40, estrangCpu: false },
+      { t: 2, cpuUso: 99, gpuUso: null, tempCpu: 79.5, tempGpu: null, hotspot: null, pptCpu: 110, potGpu: null, tempDiscoMax: null, estrangCpu: true },
+    ];
+    const trechos: TrechoBateria[] = [{ teste: 'cpuz', inicio: 2, fim: 2, confianca: 'baixa' }];
+    const r = montarRodada(
+      entrada({
+        bateria: { hwinfo: { estado: 'importado', arquivo: 'log.CSV', importados: { tempMaxCpu: 79.5 }, serie, trechos } },
+      }),
+    );
+    expect(r.resultados).toEqual([
+      { bench: 'hwinfo', origem: 'importado', valores: { tempMaxCpu: 79.5 }, arquivo: 'log.CSV', serie, trechos },
+    ]);
+    expect(conferirRodada(JSON.parse(JSON.stringify(r)))).toEqual(r);
+    const [resultado] = r.resultados;
+    const ponto = { ...serie[0], tempCpu: '45' };
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, serie: [ponto] }] })).toBe(false);
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, serie: [{ ...serie[0], estrangCpu: 'não' }] }] })).toBe(false);
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, serie: Array.from({ length: 1001 }, () => serie[0]) }] })).toBe(
+      false,
+    );
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, trechos: [{ ...trechos[0], teste: 'cinebench' }] }] })).toBe(false);
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, trechos: [{ ...trechos[0], inicio: 5 }] }] })).toBe(false);
+    expect(ehRodada({ ...r, resultados: [{ ...resultado, trechos: [{ ...trechos[0], confianca: 'media' }] }] })).toBe(false);
+  });
+
+  it('jogo entra só com as 4 medições (só o arquivo ainda não é medição)', () => {
     const r = montarRodada(entrada());
     expect(r.jogos).toEqual([
       {
@@ -90,22 +143,50 @@ describe('montarRodada', () => {
     expect(semVersao.condicoes).not.toHaveProperty('versoesProgramas');
   });
 
-  it('nome digitado vale (sem espaço nas pontas); completa = os 5 testes feitos', () => {
+  it('jogo importado (Cyberpunk lido do arquivo) entra com origem importado; só com o FPS médio, não', () => {
+    const lido = { fpsMedio: 44.32, low1: 35.5, low01: 33.96, minimo: 33.61 };
+    const r = montarRodada(
+      entrada({
+        jogos: [
+          {
+            jogo: cyberpunk,
+            estado: { estado: 'importado', resolucao: '1080p', preset: 'Alto', importados: lido, arquivo: 'summary.json + frames.csv' },
+          },
+          { jogo: cs2, estado: { estado: 'importado', resolucao: '1080p', preset: 'Muito alto', importados: { fpsMedio: 300 } } },
+        ],
+      }),
+    );
+    expect(r.jogos).toEqual([
+      {
+        jogoId: 'cyberpunk-2077',
+        nome: 'Cyberpunk 2077',
+        origem: 'importado',
+        resolucao: '1080p',
+        preset: 'Alto',
+        ...lido,
+        arquivo: 'summary.json + frames.csv',
+      },
+    ]);
+  });
+
+  it('nome digitado vale (sem espaço nas pontas); completa = os 4 testes da bateria feitos', () => {
     const feito = { estado: 'digitado' as const, valores: { x: '1' } };
     const r = montarRodada(
       entrada({
         nome: '  Rodada 3 · BIOS nova ',
-        bateria: { hwinfo: feito, cinebench2024: feito, cpuz: feito, furmark2: feito, crystaldiskmark: { estado: 'importado', arquivo: 'cdm.txt' } },
+        bateria: { hwinfo: feito, cpuz: feito, furmark2: feito, crystaldiskmark: { estado: 'importado', arquivo: 'cdm.txt' } },
       }),
     );
     expect(r.nome).toBe('Rodada 3 · BIOS nova');
     expect(r.completa).toBe(true);
+    const semCdm = montarRodada(entrada({ bateria: { hwinfo: feito, cinebench2024: feito, cpuz: feito, furmark2: feito } }));
+    expect(semCdm.completa).toBe(false);
   });
 
   it('valor digitado que não é número fica de fora; jogo com medição incompleta não entra', () => {
     const r = montarRodada(
       entrada({
-        bateria: { cinebench2024: { estado: 'digitado', valores: { multi: 'abc', single: '99' } } },
+        bateria: { cpuz: { estado: 'digitado', valores: { multi: 'abc', single: '99' } } },
         jogos: [
           {
             jogo: cyberpunk,
@@ -123,7 +204,7 @@ describe('montarRodada', () => {
         ],
       }),
     );
-    expect(r.resultados).toEqual([{ bench: 'cinebench2024', origem: 'digitado', valores: { single: 99 } }]);
+    expect(r.resultados).toEqual([{ bench: 'cpuz', origem: 'digitado', valores: { single: 99 } }]);
     expect(r.jogos).toEqual([]);
   });
 
@@ -184,6 +265,12 @@ describe('ehRodada e conferirRodada', () => {
     expect(ehRodada([])).toBe(false);
   });
 
+  it('rodada antiga com o Cinebench 2024 (de antes da 0.8.0) ainda passa', () => {
+    const r = valida();
+    const antigo = { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } };
+    expect(ehRodada({ ...r, resultados: [...(r.resultados as unknown[]), antigo] })).toBe(true);
+  });
+
   it('conferirRodada devolve a rodada inteira, sem perder campo opcional', () => {
     const completa = montarRodada(
       entrada({
@@ -242,10 +329,66 @@ describe('ehRodada e conferirRodada', () => {
     expect(limpa).not.toHaveProperty('extra');
     expect(limpa?.condicoes).not.toHaveProperty('outro');
     // Cada texto tem teto, mas um teste com milhares de valores passaria na forma: o teto do JSON barra.
-    const valores = Object.fromEntries(Array.from({ length: 6000 }, (_, i) => [`v${i}`, i]));
+    const valores = Object.fromEntries(Array.from({ length: 30000 }, (_, i) => [`v${i}`, i]));
     const gigante = { ...valida(), resultados: [{ bench: 'cpuz', origem: 'digitado', valores }] };
     expect(ehRodada(gigante)).toBe(true);
     expect(JSON.stringify(gigante).length).toBeGreaterThan(LIMITE_RODADA_BYTES);
     expect(conferirRodada(gigante)).toBeNull();
+  });
+});
+
+describe('revisão da Parte 1 (v0.8.0)', () => {
+  it('rodada da 0.7.0 com os 4 testes de hoje e sem o Cinebench, gravada como incompleta: completa na leitura', () => {
+    const r = montarRodada(
+      entrada({
+        bateria: {
+          hwinfo: { estado: 'digitado', valores: { tempMaxCpu: '74', tempMaxGpu: '71' } },
+          cpuz: { estado: 'digitado', valores: { single: '641', multi: '6040' } },
+          furmark2: { estado: 'digitado', valores: { pontos: '10731', fpsMedio: '179' } },
+          crystaldiskmark: { estado: 'digitado', valores: { leituraSeq: '5388', escritaSeq: '1154', leitura4k: '48', escrita4k: '158' } },
+        },
+      }),
+    );
+    expect(r.completa).toBe(true);
+    const gravada070 = { ...r, completa: false };
+    expect(ehRodada(gravada070)).toBe(true);
+    expect(conferirRodada(gravada070)?.completa).toBe(true);
+    // O contrário também: gravada como completa sem os 4 de hoje (só com o Cinebench a mais) não é.
+    const semCdm = { ...r, resultados: r.resultados.filter((x) => x.bench !== 'crystaldiskmark'), completa: true };
+    expect(conferirRodada(semCdm)?.completa).toBe(false);
+  });
+
+  it('nome do arquivo longo ("a + b" com dois nomes de 255): cortado, e a rodada passa na conferência', () => {
+    const longo = `${'a'.repeat(250)}.json + ${'b'.repeat(250)}.csv`;
+    const r = montarRodada(
+      entrada({
+        bateria: { ...entrada().bateria, hwinfo: { estado: 'digitado', valores: { tempMaxCpu: '74' }, arquivo: longo } },
+        jogos: [
+          {
+            jogo: cyberpunk,
+            estado: {
+              estado: 'importado',
+              resolucao: '1080p',
+              preset: 'Alto',
+              importados: { fpsMedio: 44.32, low1: 35.5, low01: 33.96, minimo: 33.61 },
+              arquivo: longo,
+            },
+          },
+        ],
+      }),
+    );
+    expect(r.jogos?.[0]?.arquivo).toHaveLength(260);
+    expect(r.resultados[0]?.arquivo).toHaveLength(260);
+    expect(conferirRodada(r)).not.toBeNull();
+  });
+
+  it('medição completa = as 4 métricas (importado só com o summary.json não é)', () => {
+    const base = { resolucao: '1080p' as const, preset: 'Alto' };
+    expect(medicaoCompleta({ ...base, estado: 'importado', importados: { fpsMedio: 44.32 } })).toBe(false);
+    expect(
+      medicaoCompleta({ ...base, estado: 'importado', importados: { fpsMedio: 44.32 }, valores: { low1: '35', low01: '33', minimo: '33' } }),
+    ).toBe(true);
+    expect(medicaoCompleta({ ...base, estado: 'digitado', valores: { fpsMedio: '62', low1: '48', low01: '39', minimo: '35' } })).toBe(true);
+    expect(medicaoCompleta({ ...base, estado: 'pendente' })).toBe(false);
   });
 });

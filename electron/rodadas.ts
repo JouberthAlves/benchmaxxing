@@ -5,13 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
-import { conferirRodada, IDS_BENCH } from '../src/domain/rodada';
+import { conferirRodada, IDS_BENCH, MAX_BYTES_ORIGINAL } from '../src/domain/rodada';
 import type { Rodada } from '../src/domain/tipos';
 import { emTransacao } from './banco';
 
 /** No máximo 20 arquivos por rodada, cada um com até 500 MB (um log longo do HWiNFO passa de 100 MB). */
 export const MAX_ARQUIVOS = 20;
-export const MAX_BYTES_ARQUIVO = 500 * 1024 * 1024;
+export const MAX_BYTES_ARQUIVO = MAX_BYTES_ORIGINAL;
 
 /** O que o preload manda de cada arquivo solto: a chave (bench ou `jogo:<id>`) e o caminho no disco. */
 export interface ArquivoNoDisco {
@@ -162,8 +162,9 @@ export function pastaDentro(raiz: string, pasta: string): string | null {
  * Salva a rodada: cria a pasta, copia os originais pra `originais/`, grava o `resumo.json` e insere
  * no banco numa transação. Se algo falhar, apaga a pasta criada e lança um `ErroDaRodada` (com a
  * etapa). Quem chama já conferiu a rodada (`conferirRodada`) e os arquivos (`conferirArquivos`).
- * O `resumo.json` leva também `arquivos`: a chave de cada original (bench ou `jogo:<id>`) → o nome da
- * cópia em `originais/` (nomes repetidos ganham sufixo, então o nome original sozinho não basta).
+ * O `resumo.json` leva também `arquivos`: a chave de cada original (bench ou `jogo:<id>`) → os nomes
+ * das cópias em `originais/`, na ordem em que vieram (uma chave pode ter vários: o Cyberpunk 2077 manda
+ * o summary.json e o frames.csv; nomes repetidos ganham sufixo, então o nome original sozinho não basta).
  */
 export function salvarRodada(
   db: DatabaseSync,
@@ -171,7 +172,7 @@ export function salvarRodada(
   rodada: Rodada,
   arquivos: readonly ArquivoNoDisco[],
   versaoApp: string,
-): { pasta: string; arquivos: Record<string, string> } {
+): { pasta: string; arquivos: Record<string, string[]> } {
   const pasta = nomeDaPasta(rodada);
   const destino = path.join(raiz, pasta);
   try {
@@ -182,7 +183,7 @@ export function salvarRodada(
     throw new ErroDaRodada('pasta', erro);
   }
   let etapa = 'pasta';
-  const copiados: Record<string, string> = {};
+  const copiados: Record<string, string[]> = {};
   try {
     const originais = path.join(destino, 'originais');
     fs.mkdirSync(originais);
@@ -191,7 +192,7 @@ export function salvarRodada(
     for (const a of arquivos) {
       const nome = nomeLivre(a.caminho, usados);
       fs.copyFileSync(a.caminho, path.join(originais, nome), fs.constants.COPYFILE_EXCL);
-      copiados[a.chave] = nome;
+      (copiados[a.chave] ??= []).push(nome);
     }
     etapa = 'resumo';
     const resumo = { ...rodada, arquivos: copiados, versaoApp };

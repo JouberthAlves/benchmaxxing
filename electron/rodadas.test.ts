@@ -89,6 +89,29 @@ describe('nomes', () => {
 });
 
 describe('salvar, listar e excluir', () => {
+  it('dois arquivos com a mesma chave (summary.json e frames.csv do Cyberpunk 2077): os dois no resumo', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const fora = pastaTemporaria();
+    const summary = arquivo(fora, 'summary.json', '{}');
+    const frames = arquivo(fora, 'frames.csv', 'Frame index, Frame time (ms)\n');
+    const { pasta, arquivos } = salvarRodada(
+      db,
+      raiz,
+      rodada(),
+      [
+        { chave: 'jogo:cyberpunk-2077', caminho: summary },
+        { chave: 'jogo:cyberpunk-2077', caminho: frames },
+      ],
+      '0.8.0',
+    );
+    const destino = path.join(raiz, pasta);
+    expect(fs.readdirSync(path.join(destino, 'originais')).sort()).toEqual(['frames.csv', 'summary.json']);
+    expect(arquivos).toEqual({ 'jogo:cyberpunk-2077': ['summary.json', 'frames.csv'] });
+    const resumo = JSON.parse(fs.readFileSync(path.join(destino, 'resumo.json'), 'utf8')) as Record<string, unknown>;
+    expect(resumo.arquivos).toEqual({ 'jogo:cyberpunk-2077': ['summary.json', 'frames.csv'] });
+  });
+
   it('salva a pasta (originais + resumo.json) e a linha; lista e exclui', () => {
     const db = banco();
     const raiz = path.join(pastaTemporaria(), 'rodadas');
@@ -112,7 +135,7 @@ describe('salvar, listar e excluir', () => {
     const resumo = JSON.parse(fs.readFileSync(path.join(destino, 'resumo.json'), 'utf8')) as Record<string, unknown>;
     expect(resumo).toMatchObject({ id: rodada().id, nome: 'Rodada 1', versaoApp: '0.7.0' });
     // Qual cópia é de qual teste ou jogo (os dois se chamavam sensores.csv).
-    expect(resumo.arquivos).toEqual({ hwinfo: 'sensores.csv', 'jogo:cyberpunk-2077': 'sensores (2).csv' });
+    expect(resumo.arquivos).toEqual({ hwinfo: ['sensores.csv'], 'jogo:cyberpunk-2077': ['sensores (2).csv'] });
     expect(fs.readFileSync(path.join(destino, 'originais', 'sensores (2).csv'), 'utf8')).toBe('outro');
 
     expect(listarRodadas(db)).toEqual([rodada()]);

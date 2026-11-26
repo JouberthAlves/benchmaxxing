@@ -1,0 +1,25 @@
+------------------------------------------------------------------------------
+CrystalDiskMark 9.0.3 x64 (C) 2007-2026 hiyohiyo
+                                  Crystal Dew World: https://crystalmark.info/
+------------------------------------------------------------------------------
+* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+* KB = 1000 bytes, KiB = 1024 bytes
+
+[Read]
+  SEQ    1MiB (Q=  8, T= 1):  5388.055 MB/s [   5138.4 IOPS] <  1551.31 us>
+  SEQ    1MiB (Q=  1, T= 1):  2672.171 MB/s [   2548.4 IOPS] <   391.52 us>
+  RND    4KiB (Q= 32, T= 1):   479.797 MB/s [ 117137.9 IOPS] <    58.61 us>
+  RND    4KiB (Q=  1, T= 1):    48.633 MB/s [  11873.3 IOPS] <    83.59 us>
+
+[Write]
+  SEQ    1MiB (Q=  8, T= 1):  1154.569 MB/s [   1101.1 IOPS] <  7217.29 us>
+  SEQ    1MiB (Q=  1, T= 1):   409.249 MB/s [    390.3 IOPS] <  2546.78 us>
+  RND    4KiB (Q= 32, T= 1):   329.547 MB/s [  80455.8 IOPS] <    49.63 us>
+  RND    4KiB (Q=  1, T= 1):   158.232 MB/s [  38630.9 IOPS] <    25.68 us>
+
+Profile: Default
+   Test: 1 GiB (x3) [C: 49% (459/930GiB)]
+   Mode: [Admin]
+   Time: Measure 5 sec / Interval 5 sec 
+   Date: 2026/11/26 3:22:27
+     OS: Windows 11 Pro 26H2 [10.0 Build 26300] (x64)

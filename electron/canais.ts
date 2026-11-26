@@ -8,4 +8,10 @@ export const CANAIS = {
   excluirRodada: 'benchmaxxing:rodadas:excluir',
   abrirPastaRodada: 'benchmaxxing:rodadas:abrirPasta',
   lerSpecsDoPc: 'benchmaxxing:pc:lerSpecs',
+  // v0.8.0
+  procurarArquivos: 'benchmaxxing:arquivos:procurar',
+  lerArquivoAchado: 'benchmaxxing:arquivos:ler',
+  escolherPasta: 'benchmaxxing:dialog:escolherPasta',
+  abrirSiteOficial: 'benchmaxxing:abrir:siteOficial',
+  abrirPastaDoPrograma: 'benchmaxxing:pastas:abrir',
 } as const;

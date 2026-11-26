@@ -1,4 +1,5 @@
 import { fmt } from '../domain/formato';
+import { passoMarcasX } from './eixoTempo';
 import { useLargura } from './useLargura';
 import './graficos.css';
 
@@ -7,6 +8,11 @@ export interface SerieTemperatura {
   /** Rodada 1 (base) = linha tracejada em --muted; rodada 2 = linha cheia em --peca-temp. */
   estilo: 'tracejada' | 'cheia';
   valores: readonly number[];
+  /**
+   * v0.8.0 (log real do HWiNFO): o minuto de cada valor, desde o início do log. Sem isto, os valores
+   * se espalham por igual na duração (a série de exemplo).
+   */
+  minutos?: readonly number[];
 }
 
 export interface FaixaGrafico {
@@ -43,15 +49,19 @@ export function GraficoTemperatura({ series, faixas, duracaoMin }: Props) {
   const marcasY: number[] = [];
   for (let v = yMin; v <= yMax; v += 10) marcasY.push(v);
   const marcasX: number[] = [];
-  for (let m = 0; m <= duracaoMin; m += 5) marcasX.push(m);
+  const passo = passoMarcasX(duracaoMin);
+  for (let m = 0; m <= duracaoMin; m += passo) marcasX.push(m);
 
   const x = (minuto: number) => MARGEM.esquerda + (minuto / duracaoMin) * plotW;
   const y = (c: number) => base - ((c - yMin) / (yMax - yMin)) * plotH;
 
-  function caminho(valores: readonly number[]): string {
-    const n = valores.length;
-    return valores
-      .map((v, i) => `${i === 0 ? 'M' : 'L'}${x((i / n) * duracaoMin).toFixed(1)},${y(v).toFixed(1)}`)
+  function caminho(s: SerieTemperatura): string {
+    const n = s.valores.length;
+    return s.valores
+      .map((v, i) => {
+        const minuto = s.minutos?.[i] ?? (i / n) * duracaoMin;
+        return `${i === 0 ? 'M' : 'L'}${x(minuto).toFixed(1)},${y(v).toFixed(1)}`;
+      })
       .join('');
   }
 
@@ -126,7 +136,7 @@ export function GraficoTemperatura({ series, faixas, duracaoMin }: Props) {
             </text>
           ))}
           {series.map((s, k) => (
-            <path key={k} className={`linha linha--${s.estilo}`} d={caminho(s.valores)} />
+            <path key={k} className={`linha linha--${s.estilo}`} d={caminho(s)} />
           ))}
         </svg>
       </div>

@@ -6,13 +6,37 @@
 import { lerNumero } from './formato';
 import { ehResolucao } from './jogos';
 import { ehNumero, ehObjeto } from './perfil';
-import type { Condicoes, IdBench, JogoAcompanhado, MedicaoJogo, Resolucao, ResultadoBench, Rodada } from './tipos';
+import type {
+  Condicoes,
+  IdBateria,
+  IdBench,
+  JogoAcompanhado,
+  MedicaoJogo,
+  PontoSerie,
+  Resolucao,
+  ResultadoBench,
+  Rodada,
+  TesteTrecho,
+  TrechoBateria,
+} from './tipos';
 
-/** Os 5 testes da bateria, na ordem em que rodam. Rodada completa = os 5 feitos. */
-export const IDS_BENCH: readonly IdBench[] = ['hwinfo', 'cinebench2024', 'cpuz', 'furmark2', 'crystaldiskmark'];
+/**
+ * Os 4 testes da bateria (v0.8.0, sem o Cinebench), na ordem em que rodam. Rodada completa = os 4
+ * feitos.
+ */
+export const IDS_BENCH: readonly IdBateria[] = ['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark'];
 
-/** Teto da rodada gravada, em caracteres do JSON (uma rodada de verdade fica em poucos KB). */
-export const LIMITE_RODADA_BYTES = 64 * 1024;
+/** Todos os ids que uma rodada gravada pode ter: a bateria e o 'cinebench2024' das rodadas antigas. */
+export const IDS_BENCH_CONHECIDOS: readonly IdBench[] = [...IDS_BENCH, 'cinebench2024'];
+
+/**
+ * Teto da rodada gravada, em caracteres do JSON. Sem o log do HWiNFO, uma rodada fica em poucos KB;
+ * com a série reduzida dele (até ~600 pontos), perto de 80 KB.
+ */
+export const LIMITE_RODADA_BYTES = 256 * 1024;
+
+/** Teto de pontos da série do HWiNFO guardada na rodada (o leitor reduz pra ~600). */
+export const MAX_PONTOS_SERIE_RODADA = 1000;
 
 /** Nome da rodada: o mesmo limite do campo de texto da Nova rodada. */
 export const MAX_NOME_RODADA = 60;
@@ -20,13 +44,24 @@ export const MAX_NOME_RODADA = 60;
 /** Teto de cada texto livre que a rodada guarda (driver, BIOS, versão do programa, nome de arquivo). */
 const MAX_TEXTO_RODADA = 260;
 
+/**
+ * Teto de cada original copiado pra pasta da rodada (o processo principal recusa acima disso). A Nova
+ * rodada nem manda um arquivo maior pro salvar.
+ */
+export const MAX_BYTES_ORIGINAL = 500 * 1024 * 1024;
+
 /** O que foi feito com um teste ou jogo na Nova rodada (só o que a rodada precisa). */
 export interface EstadoTeste {
   estado: 'pendente' | 'importado' | 'digitado';
   /** Nome do arquivo solto (o original vai pra pasta da rodada no desktop). */
   arquivo?: string;
-  /** Números como digitados ("842", "5,5"). */
+  /** Números como digitados ("842", "5,5"); num teste importado, as correções feitas à mão. */
   valores?: Record<string, string>;
+  /** v0.8.0: números lidos do arquivo (importado). */
+  importados?: Record<string, number>;
+  /** v0.8.0, HWiNFO importado: a série reduzida e os trechos do log. */
+  serie?: PontoSerie[];
+  trechos?: TrechoBateria[];
 }
 
 export interface EstadoJogoRodada extends EstadoTeste {
@@ -79,11 +114,32 @@ function feito(e: EstadoTeste | undefined): e is EstadoTeste {
   return e !== undefined && e.estado !== 'pendente';
 }
 
+/** Números de um teste ou jogo: os lidos do arquivo, com as correções digitadas por cima. */
+export function valoresDoEstado(e: EstadoTeste): Record<string, number> {
+  return e.estado === 'importado' ? { ...(e.importados ?? {}), ...numeros(e.valores) } : numeros(e.valores);
+}
+
+/** As 4 medições de um jogo (FPS médio, 1% low, 0,1% low e mínimo). */
+const METRICAS_JOGO = ['fpsMedio', 'low1', 'low01', 'minimo'] as const;
+
+/** O jogo tem as 4 medições (o que entra na rodada)? Importado só com o summary.json não tem. */
+export function medicaoCompleta(e: EstadoTeste): boolean {
+  if (e.estado === 'pendente') return false;
+  const v = valoresDoEstado(e);
+  return METRICAS_JOGO.every((m) => v[m] !== undefined);
+}
+
+/** Nome do arquivo cortado no teto dos textos da rodada ("a + b" com dois nomes longos passa dele). */
+function arquivoDe(e: EstadoTeste): { arquivo?: string } {
+  return e.arquivo ? { arquivo: e.arquivo.slice(0, MAX_TEXTO_RODADA) } : {};
+}
+
 /**
- * Monta a `Rodada` a partir da Nova rodada. Teste digitado leva os números (e o nome do arquivo, se
- * também foi solto um); importado leva só o nome do arquivo (os números do arquivo são lidos a partir
- * da 0.8.0). Jogo entra só com os números digitados: um jogo só com o arquivo solto não tem medição
- * ainda (o arquivo vai pra pasta da rodada do mesmo jeito).
+ * Monta a `Rodada` a partir da Nova rodada. Teste digitado leva os números digitados (e o nome do
+ * arquivo, se também foi solto um); importado (v0.8.0) leva os números lidos do arquivo, com as
+ * correções feitas à mão por cima, e, no HWiNFO, a série e os trechos do log. Jogo entra só com as 4
+ * medições (FPS médio, 1% low, 0,1% low e mínimo): um jogo com só parte delas não tem medição (o
+ * arquivo vai pra pasta da rodada do mesmo jeito).
  */
 export function montarRodada(e: EntradaRodada): Rodada {
   const resultados: ResultadoBench[] = [];
@@ -91,11 +147,18 @@ export function montarRodada(e: EntradaRodada): Rodada {
   for (const bench of IDS_BENCH) {
     const estado = e.bateria[bench];
     if (!feito(estado)) continue;
-    const arquivo = estado.arquivo ? { arquivo: estado.arquivo } : {};
+    const arquivo = arquivoDe(estado);
     resultados.push(
       estado.estado === 'digitado'
-        ? { bench, origem: 'digitado', valores: numeros(estado.valores), ...arquivo }
-        : { bench, origem: 'importado', valores: {}, ...arquivo },
+        ? { bench, origem: 'digitado', valores: valoresDoEstado(estado), ...arquivo }
+        : {
+            bench,
+            origem: 'importado',
+            valores: valoresDoEstado(estado),
+            ...arquivo,
+            ...(estado.serie ? { serie: estado.serie } : {}),
+            ...(estado.trechos ? { trechos: estado.trechos } : {}),
+          },
     );
     const versao = e.versoes?.[bench]?.trim();
     if (versao) versoesProgramas[bench] = versao.slice(0, MAX_TEXTO_RODADA);
@@ -103,21 +166,21 @@ export function montarRodada(e: EntradaRodada): Rodada {
 
   const jogos: MedicaoJogo[] = [];
   for (const { jogo, estado } of e.jogos) {
-    if (estado.estado !== 'digitado') continue;
-    const v = numeros(estado.valores);
+    if (estado.estado === 'pendente') continue;
+    const v = valoresDoEstado(estado);
     const { fpsMedio, low1, low01, minimo } = v;
     if (fpsMedio === undefined || low1 === undefined || low01 === undefined || minimo === undefined) continue;
     jogos.push({
       jogoId: jogo.id,
       nome: jogo.nome,
-      origem: 'digitado',
+      origem: estado.estado,
       resolucao: estado.resolucao,
       preset: estado.preset,
       fpsMedio,
       low1,
       low01,
       minimo,
-      ...(estado.arquivo ? { arquivo: estado.arquivo } : {}),
+      ...arquivoDe(estado),
     });
   }
 
@@ -132,7 +195,7 @@ export function montarRodada(e: EntradaRodada): Rodada {
     nome,
     condicoes,
     resultados,
-    completa: IDS_BENCH.every((b) => feito(e.bateria[b])),
+    completa: completaPelosTestes(resultados),
     jogos,
   };
 }
@@ -151,7 +214,7 @@ function ehTexto(v: unknown, max = MAX_TEXTO_RODADA): v is string {
 }
 
 function ehIdBench(v: unknown): v is IdBench {
-  return IDS_BENCH.includes(v as IdBench);
+  return IDS_BENCH_CONHECIDOS.includes(v as IdBench);
 }
 
 function ehOrigem(v: unknown): v is 'importado' | 'digitado' {
@@ -184,6 +247,29 @@ function ehCondicoes(v: unknown): v is Condicoes {
   return ehObjeto(versoes) && Object.entries(versoes).every(([k, t]) => ehIdBench(k) && ehTexto(t));
 }
 
+const CAMPOS_PONTO = ['cpuUso', 'gpuUso', 'tempCpu', 'tempGpu', 'hotspot', 'pptCpu', 'potGpu', 'tempDiscoMax'] as const;
+const TESTES_TRECHO: readonly TesteTrecho[] = ['parado', 'cpuz', 'furmark', 'crystaldiskmark'];
+
+function ehPonto(v: unknown): v is PontoSerie {
+  return (
+    ehObjeto(v) &&
+    ehNumero(v.t) &&
+    typeof v.estrangCpu === 'boolean' &&
+    CAMPOS_PONTO.every((c) => v[c] === null || ehNumero(v[c]))
+  );
+}
+
+function ehTrecho(v: unknown): v is TrechoBateria {
+  return (
+    ehObjeto(v) &&
+    TESTES_TRECHO.includes(v.teste as TesteTrecho) &&
+    ehNumero(v.inicio) &&
+    ehNumero(v.fim) &&
+    v.fim >= v.inicio &&
+    (v.confianca === 'alta' || v.confianca === 'baixa')
+  );
+}
+
 function ehResultado(v: unknown): v is ResultadoBench {
   return (
     ehObjeto(v) &&
@@ -191,7 +277,10 @@ function ehResultado(v: unknown): v is ResultadoBench {
     ehOrigem(v.origem) &&
     ehObjeto(v.valores) &&
     Object.entries(v.valores).every(([k, n]) => k.length <= 40 && ehNumero(n)) &&
-    ehTextoOpcional(v.arquivo)
+    ehTextoOpcional(v.arquivo) &&
+    (v.serie === undefined ||
+      (Array.isArray(v.serie) && v.serie.length <= MAX_PONTOS_SERIE_RODADA && v.serie.every(ehPonto))) &&
+    (v.trechos === undefined || (Array.isArray(v.trechos) && v.trechos.length <= 10 && v.trechos.every(ehTrecho)))
   );
 }
 
@@ -227,7 +316,15 @@ export function ehRodada(dado: unknown): dado is Rodada {
   return jogos === undefined || (Array.isArray(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
 }
 
-/** Cópia só com os campos da `Rodada` (quem chama já conferiu com `ehRodada`): extras não vão pro banco. */
+/** Rodada completa = os 4 testes da bateria de hoje feitos (o Cinebench das rodadas antigas não conta). */
+export function completaPelosTestes(resultados: readonly Pick<ResultadoBench, 'bench'>[]): boolean {
+  return IDS_BENCH.every((b) => resultados.some((x) => x.bench === b));
+}
+
+/**
+ * Cópia só com os campos da `Rodada` (quem chama já conferiu com `ehRodada`): extras não vão pro banco.
+ * O `completa` é recalculado pelos testes (`completaPelosTestes`).
+ */
 export function limparRodada(r: Rodada): Rodada {
   const c = r.condicoes;
   const condicoes: Condicoes = {
@@ -250,8 +347,29 @@ export function limparRodada(r: Rodada): Rodada {
       origem: x.origem,
       valores: { ...x.valores },
       ...(x.arquivo === undefined ? {} : { arquivo: x.arquivo }),
+      ...(x.serie === undefined
+        ? {}
+        : {
+            serie: x.serie.map((p) => ({
+              t: p.t,
+              cpuUso: p.cpuUso,
+              gpuUso: p.gpuUso,
+              tempCpu: p.tempCpu,
+              tempGpu: p.tempGpu,
+              hotspot: p.hotspot,
+              pptCpu: p.pptCpu,
+              potGpu: p.potGpu,
+              tempDiscoMax: p.tempDiscoMax,
+              estrangCpu: p.estrangCpu,
+            })),
+          }),
+      ...(x.trechos === undefined
+        ? {}
+        : { trechos: x.trechos.map((tr) => ({ teste: tr.teste, inicio: tr.inicio, fim: tr.fim, confianca: tr.confianca })) }),
     })),
-    completa: r.completa,
+    // Recalculada na leitura: uma rodada da 0.7.0 com os 4 testes de hoje e sem o Cinebench foi
+    // gravada como incompleta (a regra era 5 de 5), e pela regra de hoje está completa.
+    completa: completaPelosTestes(r.resultados),
     ...(r.jogos === undefined
       ? {}
       : {

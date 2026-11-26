@@ -7,6 +7,7 @@ import { LogoAgua } from './components/LogoAgua';
 import { usePrefereMenosMovimento } from './components/movimento';
 import { DadosContexto, useValorDados } from './dados';
 import { perfilExemplo } from './data/exemplo';
+import { perfilDaBoasVindas, preparacaoAbreSozinha } from './domain/perfil';
 import type { Perfil } from './domain/tipos';
 import { NavegacaoContexto, type Aba, type ParametrosNav } from './navegacao';
 import { criarPlataformaElectron } from './platform/electron';
@@ -23,6 +24,8 @@ import { Rodadas } from './screens/Rodadas/Rodadas';
 
 /** A boas-vindas só carrega quando aparece: o resto do app não paga por ela. */
 const BoasVindas = lazy(() => import('./screens/BoasVindas/BoasVindas').then((m) => ({ default: m.BoasVindas })));
+/** v0.8.0: a "Preparar a bateria" também (abre antes da primeira rodada e pelo Meu PC). */
+const Preparar = lazy(() => import('./screens/Preparar/Preparar').then((m) => ({ default: m.Preparar })));
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'ranking', rotulo: 'Ranking' },
@@ -56,6 +59,10 @@ export function App() {
   // "Testar introdução" (v0.7.0, só em desenvolvimento): a boas-vindas do zero, sem salvar nada.
   const [introTeste, setIntroTeste] = useState(false);
   const [avisoTeste, setAvisoTeste] = useState('');
+  // "Preparar a bateria" (v0.8.0): pedida pelo Meu PC, ou sozinha ao entrar na Nova rodada antes da
+  // primeira rodada (sem a preparação concluída). "Pular por agora" vale até fechar o app.
+  const [preparacaoPedida, setPreparacaoPedida] = useState(false);
+  const [preparacaoPulada, setPreparacaoPulada] = useState(false);
   // O aviso do fim do teste entra só depois de o app voltar a montar: região viva que já nasce com o
   // texto muitas vezes não é anunciada pelo leitor de tela.
   const avisoPendente = useRef('');
@@ -118,9 +125,14 @@ export function App() {
     }
   }, []);
 
+  const abrirPreparacao = useCallback(() => {
+    setPreparacaoPedida(true);
+    window.scrollTo(0, 0);
+  }, []);
+
   const valorPerfil = useMemo<PerfilValor>(
-    () => ({ perfil: perfil ?? perfilExemplo, atualizarPerfil, abrirBoasVindas }),
-    [perfil, atualizarPerfil, abrirBoasVindas],
+    () => ({ perfil: perfil ?? perfilExemplo, atualizarPerfil, abrirBoasVindas, abrirPreparacao }),
+    [perfil, atualizarPerfil, abrirBoasVindas, abrirPreparacao],
   );
 
   useEffect(() => {
@@ -252,7 +264,8 @@ export function App() {
                   perfil={perfil}
                   preenchida={reaberta}
                   aoConcluir={(novo) => {
-                    atualizarPerfil(novo);
+                    // A boas-vindas não mexe na preparação da bateria: a salva continua.
+                    atualizarPerfil((atual) => perfilDaBoasVindas(atual, novo));
                     fecharBoasVindas();
                     // O foco vai para a tela aberta (como em toda navegação de dentro do app).
                     irPara('ranking');
@@ -266,6 +279,37 @@ export function App() {
                       : undefined
                   }
                 />
+              </Suspense>
+            </div>
+          </DadosContexto.Provider>
+        </PerfilContexto.Provider>
+      </PlataformaContexto.Provider>
+    );
+  }
+
+  // Antes da primeira rodada (nenhuma rodada salva, preparação não concluída), a Nova rodada abre na preparação.
+  const prepararAntesDaPrimeira = preparacaoAbreSozinha({
+    naNovaRodada: aba === 'nova-rodada',
+    carregando: dados.carregando,
+    rodadasSalvas: dados.rodadas.length,
+    preparacao: perfil.preparacao,
+    pulada: preparacaoPulada,
+  });
+
+  if (preparacaoPedida || prepararAntesDaPrimeira) {
+    const fecharPreparacao = (pulou: boolean) => {
+      setPreparacaoPedida(false);
+      if (pulou) setPreparacaoPulada(true);
+      // Volta pra tela de onde veio (a Nova rodada ou o Meu PC), com o foco nela.
+      irPara(aba, parametros);
+    };
+    return (
+      <PlataformaContexto.Provider value={plataforma}>
+        <PerfilContexto.Provider value={valorPerfil}>
+          <DadosContexto.Provider value={dados}>
+            <div className={reduzido ? 'sem-movimento' : undefined}>
+              <Suspense fallback={carregandoBoasVindas}>
+                <Preparar aoConcluir={() => fecharPreparacao(false)} aoPular={() => fecharPreparacao(true)} />
               </Suspense>
             </div>
           </DadosContexto.Provider>

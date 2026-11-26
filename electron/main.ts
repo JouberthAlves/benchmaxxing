@@ -2,8 +2,9 @@
  * Processo principal do app de desktop (v0.6.0): janela, segurança, banco e IPC. Adaptado do
  * modelo do Electron Forge 8 (template vite + typescript), sem o electron-squirrel-startup.
  * v0.7.0: rodadas (pasta + banco), peças lidas do Windows e F11.
+ * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e a procura dos arquivos de hoje.
  */
-import { app, BrowserWindow, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent, type OpenDialogOptions } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,7 +12,21 @@ import type { DatabaseSync } from 'node:sqlite';
 import { migrarPerfil } from '../src/domain/perfil';
 import { conferirRodada } from '../src/domain/rodada';
 import type { Perfil } from '../src/domain/tipos';
-import type { LeituraDoPc } from '../src/platform/ponte';
+import { ehSiteOficial } from '../src/domain/sitesOficiais';
+import type { LeituraDoPc, PastaPrograma } from '../src/platform/ponte';
+import {
+  achadosConferidos,
+  chaveDoCaminho,
+  comPastaLogConferida,
+  conferirCaminhoAchado,
+  desdeDoPedido,
+  ehPastaDeVerdade,
+  formaDeCaminho,
+  lerAchado,
+  procurarAchados,
+  resolverPastaLog,
+  type LocaisProcura,
+} from './arquivos';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { criarLog } from './log';
@@ -37,6 +52,15 @@ let banco: DatabaseSync | null = null;
 let perfilEmMemoria: Perfil | null = null;
 /** As peças do PC são lidas uma vez por abertura do app (o PowerShell leva alguns segundos). */
 let leituraDoPc: Promise<LeituraDoPc> | null = null;
+
+/**
+ * v0.8.0: os arquivos que a procura devolveu nesta abertura do app (por `chaveDoCaminho`) e as pastas
+ * em que ela procurou. O `arquivos:ler` e a cópia de um achado pra pasta da rodada só aceitam esses.
+ */
+const achadosPermitidos = new Set<string>();
+const pastasDaProcura = new Set<string>();
+/** v0.8.0: as pastas do log escolhidas no diálogo do sistema nesta abertura do app. */
+const pastasEscolhidas = new Set<string>();
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -175,6 +199,7 @@ function conferirId(id: unknown): string {
   return id;
 }
 
+
 function registrarIpcRodadas(): void {
   ipcMain.handle(CANAIS.listarRodadas, (evento) => {
     conferirRemetente(evento, 'rodadas:listar');
@@ -194,6 +219,12 @@ function registrarIpcRodadas(): void {
     if (!rodada) {
       registrar('ipc: rodadas:salvar recusado (rodada inválida)');
       throw new Error('Rodada inválida.');
+    }
+    // v0.8.0: o arquivo achado pela procura vem com o caminho (o preload marca `achado`): só vale um
+    // caminho que a própria procura devolveu nesta abertura do app.
+    if (!achadosConferidos(arquivosDados, achadosPermitidos, pastasDaProcura)) {
+      registrar('ipc: rodadas:salvar recusado (achado fora da procura)');
+      throw new Error('Um dos arquivos achados não veio da procura. Procure de novo ou solte o arquivo.');
     }
     const arquivos = conferirArquivos(arquivosDados);
     if (!arquivos) {
@@ -252,8 +283,171 @@ function registrarIpcRodadas(): void {
   });
 }
 
+/** A pasta padrão do log do HWiNFO (e do texto do CrystalDiskMark): `Documentos\logs`. */
+function pastaLogPadrao(): string {
+  return path.join(app.getPath('documents'), 'logs');
+}
+
+/** O perfil que vale agora (o da memória, senão o do banco). */
+function perfilAtual(): Perfil | null {
+  if (perfilEmMemoria || !banco) return perfilEmMemoria;
+  try {
+    return lerPerfil(banco);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A pasta do log é uma que a pessoa escolheu: no diálogo do sistema (nesta abertura do app) ou a que
+ * já estava salva no perfil. O renderer não consegue apontar a procura (nem o `arquivos:ler`) pra
+ * outra pasta do disco só mandando um caminho.
+ */
+function pastaLogConhecida(caminho: string): boolean {
+  const chave = chaveDoCaminho(caminho);
+  if (pastasEscolhidas.has(chave)) return true;
+  const salva = perfilAtual()?.preparacao?.pastaLogHwinfo;
+  return salva !== undefined && formaDeCaminho(salva) && chaveDoCaminho(salva) === chave;
+}
+
+/**
+ * A pasta do log que veio do renderer: a escolhida (conhecida e existe), a padrão (nenhuma, ou uma
+ * desconhecida), ou null quando a escolhida sumiu (não cai em silêncio na padrão).
+ */
+function pastaDoLog(dado: unknown): string | null {
+  const r = resolverPastaLog(dado, pastaLogConhecida, ehPastaDeVerdade, pastaLogPadrao());
+  if (r.tipo === 'padrao' && formaDeCaminho(dado)) {
+    registrar('ipc: pasta do log fora das escolhidas; vale a padrão');
+  }
+  if (r.tipo === 'sumiu') registrar('ipc: a pasta do log escolhida não existe mais');
+  return r.pasta;
+}
+
+/** Ao salvar o perfil: a pasta do log nova só vale se veio do diálogo (ou já estava salva). */
+function comPastaLogDoDialogo(perfil: Perfil): Perfil {
+  const conferido = comPastaLogConferida(perfil, perfilAtual()?.preparacao?.pastaLogHwinfo, pastaLogConhecida);
+  if (conferido !== perfil) {
+    registrar('ipc: perfil:salvar trocou a pasta do log por uma que não veio do diálogo; fica a anterior');
+  }
+  return conferido;
+}
+
+/** As pastas comuns de instalação do FurMark 2 (a do Program Files e as do %LOCALAPPDATA%). */
+function pastasDoFurmark(): string[] {
+  const programas = process.env.ProgramFiles ?? 'C:\\Program Files';
+  const local = process.env.LOCALAPPDATA ?? path.join(os.homedir(), 'AppData', 'Local');
+  return [
+    path.join(programas, 'Geeks3D', 'FurMark2_x64'),
+    path.join(local, 'Geeks3D', 'FurMark2_x64'),
+    path.join(local, 'Programs', 'Geeks3D', 'FurMark2_x64'),
+  ];
+}
+
+function pastaDoCyberpunk(): string {
+  return path.join(app.getPath('documents'), 'CD Projekt Red', 'Cyberpunk 2077', 'benchmarkResults');
+}
+
+const PASTAS_PROGRAMA: readonly PastaPrograma[] = ['log', 'furmark', 'cyberpunk'];
+
+function registrarIpcTutoriais(): void {
+  ipcMain.handle(CANAIS.abrirSiteOficial, async (evento, url: unknown) => {
+    conferirRemetente(evento, 'abrir:siteOficial');
+    if (!ehSiteOficial(url)) {
+      registrar('ipc: abrir:siteOficial recusado (fora da lista)');
+      throw new Error('Este endereço não é de um site oficial da lista.');
+    }
+    try {
+      await shell.openExternal(url);
+    } catch {
+      registrar('ipc: abrir:siteOficial falhou');
+      throw new Error('Não deu pra abrir o navegador.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.escolherPasta, async (evento, atual: unknown) => {
+    conferirRemetente(evento, 'dialog:escolherPasta');
+    const padrao = pastaLogPadrao();
+    const inicio =
+      formaDeCaminho(atual) && ehPastaDeVerdade(atual)
+        ? atual
+        : ehPastaDeVerdade(padrao)
+          ? padrao
+          : app.getPath('documents');
+    const opcoes: OpenDialogOptions = {
+      title: 'Pasta do log do HWiNFO',
+      defaultPath: inicio,
+      properties: ['openDirectory', 'createDirectory', 'dontAddToRecent'],
+    };
+    const resultado = janela ? await dialog.showOpenDialog(janela, opcoes) : await dialog.showOpenDialog(opcoes);
+    const escolhida = resultado.canceled ? undefined : resultado.filePaths[0];
+    if (!escolhida) return null;
+    if (!formaDeCaminho(escolhida) || !ehPastaDeVerdade(escolhida)) {
+      registrar('ipc: dialog:escolherPasta recusou a pasta (rede, link ou caminho longo)');
+      throw new Error('Escolha uma pasta deste PC (não de rede nem um atalho).');
+    }
+    const resolvida = path.resolve(escolhida);
+    pastasEscolhidas.add(chaveDoCaminho(resolvida));
+    return resolvida;
+  });
+
+  ipcMain.handle(CANAIS.procurarArquivos, async (evento, pedido: unknown) => {
+    conferirRemetente(evento, 'arquivos:procurar');
+    const { desde, pastaLog } = (typeof pedido === 'object' && pedido !== null ? pedido : {}) as Record<string, unknown>;
+    const locais: LocaisProcura = {
+      log: pastaDoLog(pastaLog),
+      furmark: pastasDoFurmark(),
+      cyberpunk: pastaDoCyberpunk(),
+      documentos: app.getPath('documents'),
+    };
+    try {
+      const grupos = await procurarAchados(locais, desdeDoPedido(desde, Date.now()));
+      for (const pasta of [locais.log, ...locais.furmark, locais.cyberpunk]) if (pasta) pastasDaProcura.add(pasta);
+      for (const g of grupos) for (const a of g.arquivos) achadosPermitidos.add(chaveDoCaminho(a.caminho));
+      const total = grupos.reduce((n, g) => n + g.arquivos.length, 0);
+      registrar(`arquivos: a procura achou ${total} ${total === 1 ? 'arquivo' : 'arquivos'}`);
+      return grupos;
+    } catch (erro) {
+      registrar(`ipc: arquivos:procurar falhou (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra procurar os arquivos.');
+    }
+  });
+
+  ipcMain.handle(CANAIS.lerArquivoAchado, async (evento, caminho: unknown) => {
+    conferirRemetente(evento, 'arquivos:ler');
+    const conferido = conferirCaminhoAchado(caminho, achadosPermitidos, pastasDaProcura);
+    if (!conferido) {
+      registrar('ipc: arquivos:ler recusado (caminho fora da procura)');
+      throw new Error('Este arquivo não veio da procura.');
+    }
+    try {
+      return await lerAchado(conferido);
+    } catch (erro) {
+      registrar(`ipc: arquivos:ler falhou (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra ler o arquivo (sumiu, mudou ou passa de 100 MB).');
+    }
+  });
+
+  ipcMain.handle(CANAIS.abrirPastaDoPrograma, async (evento, qual: unknown, pastaLog: unknown) => {
+    conferirRemetente(evento, 'pastas:abrir');
+    if (!PASTAS_PROGRAMA.includes(qual as PastaPrograma)) throw new Error('Pasta desconhecida.');
+    // A pasta do log escolhida que sumiu não vira a padrão: o renderer avisa que ela não existe.
+    const log = qual === 'log' ? pastaDoLog(pastaLog) : null;
+    const candidatas = qual === 'log' ? (log ? [log] : []) : qual === 'furmark' ? pastasDoFurmark() : [pastaDoCyberpunk()];
+    const pasta = candidatas.find(ehPastaDeVerdade);
+    if (!pasta) throw new Error('A pasta ainda não existe neste PC.');
+    const falha = await shell.openPath(pasta);
+    if (falha) {
+      registrar('ipc: pastas:abrir falhou');
+      throw new Error('Não deu pra abrir a pasta.');
+    }
+  });
+}
+
 function registrarIpc(): void {
   registrarIpcRodadas();
+  registrarIpcTutoriais();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     if (!veioDaJanelaPrincipal(evento)) {
       registrar('ipc: perfil:ler recusado (fora da janela principal)');
@@ -275,7 +469,8 @@ function registrarIpc(): void {
     }
     const conferido = migrarPerfil(dado);
     // Só os campos do Perfil seguem (o migrarPerfil mantém os desconhecidos), e com teto de tamanho.
-    const perfil = conferido ? limparPerfil(conferido) : null;
+    // v0.8.0: a pasta do log só muda pelo diálogo do sistema.
+    const perfil = conferido ? comPastaLogDoDialogo(limparPerfil(conferido)) : null;
     if (!perfil || JSON.stringify(perfil).length > LIMITE_PERFIL_BYTES) {
       registrar('ipc: perfil:salvar recusado (perfil inválido)');
       throw new Error('Perfil inválido.');

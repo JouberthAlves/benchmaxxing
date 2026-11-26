@@ -82,7 +82,7 @@ export function palavrasDoNome(nome: string): string[] {
  * Sufixo de linha que vem como palavra separada ("RX 6600 XT", "RTX 4070 SUPER", "RTX 4070 Ti"): é
  * outro modelo. Se sobra no nome lido sem estar na peça da base, a peça não serve.
  */
-const SUFIXOS_DE_LINHA = new Set(['ti', 'super', 'xt', 'xtx', 'gre', 'x3d']);
+export const SUFIXOS_DE_LINHA: ReadonlySet<string> = new Set(['ti', 'super', 'xt', 'xtx', 'gre', 'x3d']);
 
 /**
  * A peça da base cujas palavras estão todas no nome lido ("AMD Ryzen 7 5700X 8-Core Processor" →

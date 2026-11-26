@@ -68,7 +68,7 @@ function itensDe(s: SpecsPerfil): ItemPc[] {
 }
 
 export function MeuPc() {
-  const { perfil, atualizarPerfil, abrirBoasVindas } = usePerfil();
+  const { perfil, atualizarPerfil, abrirBoasVindas, abrirPreparacao } = usePerfil();
   const specs = perfil.specs;
   const [aberta, setAberta] = useState<string | null>(null);
   const acompanharRef = useRef<HTMLButtonElement>(null);
@@ -156,6 +156,9 @@ export function MeuPc() {
               {lendo ? 'Lendo as peças…' : 'Ler do PC de novo'}
             </Button>
           ) : null}
+          <Button type="button" variant="outline" onClick={abrirPreparacao}>
+            Preparar a bateria
+          </Button>
           <Button type="button" variant="outline" onClick={abrirBoasVindas}>
             Ver a boas-vindas de novo
           </Button>

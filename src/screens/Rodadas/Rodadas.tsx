@@ -42,15 +42,21 @@ function testesQueFaltam(r: Rodada): string[] {
   );
 }
 
-/** "5 de 5 testes (3 digitados, 2 só com o arquivo)". */
+/**
+ * "4 de 4 testes (2 digitados, 2 importados)". Conta só os testes da bateria de hoje (o Cinebench de
+ * uma rodada antiga fica de fora); importado sem números é de antes da 0.8.0 ("só com o arquivo").
+ */
 function resumoTestes(r: Rodada): string {
-  const digitados = r.resultados.filter((x) => x.origem === 'digitado').length;
-  const importados = r.resultados.length - digitados;
+  const daBateria = r.resultados.filter((x) => (IDS_BENCH as readonly string[]).includes(x.bench));
+  const digitados = daBateria.filter((x) => x.origem === 'digitado').length;
+  const soArquivo = daBateria.filter((x) => x.origem === 'importado' && Object.keys(x.valores).length === 0).length;
+  const importados = daBateria.length - digitados - soArquivo;
   const partes = [
     digitados ? `${digitados} ${digitados === 1 ? 'digitado' : 'digitados'}` : null,
-    importados ? `${importados} só com o arquivo` : null,
+    importados ? `${importados} ${importados === 1 ? 'importado' : 'importados'}` : null,
+    soArquivo ? `${soArquivo} só com o arquivo` : null,
   ].filter(Boolean);
-  return `${r.resultados.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+  return `${daBateria.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
 }
 
 interface Props {

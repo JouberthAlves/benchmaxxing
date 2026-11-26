@@ -32,7 +32,7 @@ function rodadaValida(): Rodada {
       perfilBios: '',
       programasFechados: true,
     },
-    resultados: [{ bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } }],
+    resultados: [{ bench: 'cpuz', origem: 'digitado', valores: { multi: 6040, single: 641 } }],
     completa: false,
     jogos: [],
   };
@@ -47,6 +47,11 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     excluirRodada: async () => undefined,
     abrirPastaRodada: async () => undefined,
     lerSpecsDoPc: async () => ({ specs: null, windows: null }),
+    abrirSiteOficial: async () => undefined,
+    escolherPasta: async () => null,
+    procurarArquivos: async () => [],
+    lerArquivoAchado: async () => new Uint8Array(),
+    abrirPastaDoPrograma: async () => undefined,
     ...mudar,
   };
 }
@@ -99,7 +104,7 @@ describe('criarPlataformaElectron', () => {
     expect(plataforma.tipo).toBe('desktop');
     expect(typeof plataforma.abrirPastaRodada).toBe('function');
     const lido = await plataforma.lerArquivo(new File(['x'], 'sensores.csv'));
-    expect(lido).toEqual({ nome: 'sensores.csv', tamanhoBytes: 1, exemplo: false });
+    expect(lido).toEqual({ nome: 'sensores.csv', tamanhoBytes: 1, bytes: new Uint8Array([120]), exemplo: false });
   });
 
   it('listarRodadas descarta o que não é rodada (o renderer não confia na ponte)', async () => {
@@ -153,5 +158,65 @@ describe('criarPlataformaElectron', () => {
     expect(lerSpecsDoPc).toHaveBeenCalledTimes(2);
     await plataforma.lerSpecsDoPc();
     expect(lerSpecsDoPc).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('criarPlataformaElectron · arquivos achados (v0.8.0)', () => {
+  const achado = {
+    caminho: 'C:\\Users\\x\\Documents\\logs\\log_bateria.CSV',
+    nome: 'log_bateria.CSV',
+    modificadoEm: '2026-11-26T22:01:00.000Z',
+    tamanho: 10,
+  };
+
+  it('o arquivo achado vira File com os bytes, e ao salvar vai pelo caminho (não pelo File)', async () => {
+    const salvar = vi.fn(async () => undefined);
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({ lerArquivoAchado: async () => new TextEncoder().encode('Date,Time\n'), salvarRodada: salvar }),
+    );
+    const arquivo = await plataforma.lerArquivoAchado?.(achado);
+    if (!arquivo) throw new Error('sem arquivo');
+    expect(arquivo.name).toBe('log_bateria.CSV');
+    expect(new TextDecoder().decode(new Uint8Array(await arquivo.arrayBuffer()))).toBe('Date,Time\n');
+    const solto = new File(['x'], 'solto.txt');
+    await plataforma.salvarRodada(rodadaValida(), [
+      { chave: 'hwinfo', arquivo },
+      { chave: 'crystaldiskmark', arquivo: solto },
+    ]);
+    expect(salvar).toHaveBeenCalledWith(rodadaValida(), [
+      { chave: 'hwinfo', caminhoAchado: achado.caminho },
+      { chave: 'crystaldiskmark', arquivo: solto },
+    ]);
+  });
+
+  it('leitura do achado que não devolve bytes é erro', async () => {
+    const plataforma = criarPlataformaElectron(ponteFalsa({ lerArquivoAchado: async () => 'texto' }));
+    await expect(plataforma.lerArquivoAchado?.(achado)).rejects.toThrow();
+  });
+
+  it('a procura passa pela conferência (o renderer não confia na ponte)', async () => {
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        procurarArquivos: async () => [
+          { teste: 'hwinfo', pasta: 'Documentos\\logs', arquivos: [achado] },
+          { teste: 'hwinfo', pasta: 'repetido', arquivos: [achado] },
+          { teste: 'cinebench2024', pasta: 'x', arquivos: [achado] },
+          { teste: 'furmark2', pasta: 'x', arquivos: [{ ...achado, tamanho: -1 }] },
+          { teste: 'cyberpunk', pasta: 'x', arquivos: [achado, { ...achado, nome: 'frames.csv' }, { ...achado, nome: 'demais' }] },
+          'lixo',
+        ],
+      }),
+    );
+    const grupos = await plataforma.procurarArquivos?.({ desde: '2026-11-26T20:00:00.000Z' });
+    expect(grupos?.map((g) => g.teste)).toEqual(['hwinfo', 'cyberpunk']);
+    expect(grupos?.[0]?.pasta).toBe('Documentos\\logs');
+    expect(grupos?.[1]?.arquivos).toHaveLength(2);
+    expect(await criarPlataformaElectron(ponteFalsa({ procurarArquivos: async () => 'x' })).procurarArquivos?.({ desde: '' })).toEqual([]);
+  });
+
+  it('pasta escolhida: só texto que não é vazio', async () => {
+    expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 'D:\\logs' })).escolherPasta?.()).toBe('D:\\logs');
+    expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 42 })).escolherPasta?.()).toBeNull();
+    expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => null })).escolherPasta?.()).toBeNull();
   });
 });

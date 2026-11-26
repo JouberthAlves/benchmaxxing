@@ -1,0 +1,28 @@
+date,demo,platform,vendor,renderer,api_version,width,height,fullscreen,antialiasing,duration,max_gpu_temp,score,avg_fps,min_fps,max_fps
+2025.10.04@12:15:26,furmark-gl,Windows 64-bit,NVIDIA Corporation,NVIDIA GeForce RTX 5070/PCIe/SSE2,OpenGL 3.2.0 NVIDIA 581.29,3440,1440,YES,Off,60000,83,11811,196,190,203
+2025.10.15@17:39:30,furmark-gl,Windows 64-bit,NVIDIA Corporation,NVIDIA GeForce RTX 5070/PCIe/SSE2,OpenGL 3.2.0 NVIDIA 581.29,3440,1440,YES,Off,60000,81,11587,193,189,199
+2026.08.31@23:11:30,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,57,12718,211,181,216
+2026.08.31@23:12:50,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,58,12673,210,180,215
+2026.08.31@23:14:15,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,58,12705,211,176,216
+2026.09.01@13:53:19,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,56,12307,204,175,211
+2026.09.01@18:46:55,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,55,12194,202,173,208
+2026.09.01@19:01:19,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,54,12774,212,168,218
+2026.09.02@21:06:54,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,55,12713,211,203,217
+2026.09.02@21:15:23,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,56,12590,209,195,215
+2026.09.02@21:17:26,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,53,12485,208,198,213
+2026.09.02@21:26:21,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,56,12745,212,196,217
+2026.09.02@21:33:41,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,55,12758,212,203,218
+2026.09.05@22:05:20,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,51,12849,214,201,218
+2026.09.06@13:26:13,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,53,12804,213,198,219
+2026.09.06@13:31:12,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,54,12732,212,200,218
+2026.09.07@19:53:48,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,52,12520,208,193,213
+2026.09.07@19:55:37,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,51,12507,207,167,213
+2026.09.07@19:58:08,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,53,12550,209,199,214
+2026.09.07@20:00:45,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,51,12517,208,196,213
+2026.09.07@21:30:24,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,51,12408,206,195,212
+2026.09.07@23:35:23,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,54,12335,205,194,210
+2026.09.08@22:30:14,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,53,12680,211,200,216
+2026.10.11@17:36:06,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,54,9762,162,142,178
+2026.10.11@17:47:38,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.8.1.260810,1920,1080,YES,Off,60000,53,10606,176,171,190
+2026.11.02@18:14:29,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.10.1.261008,1920,1080,YES,Off,60000,55,10766,179,167,211
+2026.11.14@14:36:36,furmark-gl,Windows 64-bit,ATI Technologies Inc.,AMD Radeon RX 9060 XT,OpenGL 3.2.0 Core Profile Context 26.10.1.261008,1920,1080,YES,Off,60000,53,10731,179,173,218

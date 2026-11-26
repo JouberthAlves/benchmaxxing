@@ -88,8 +88,7 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'sensores-rodada1.csv',
         valores: { tempMaxCpu: 86, tempMaxGpu: 78 },
       },
-      { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842, single: 99 } },
-      { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada1.txt', valores: { single: 641, multi: 6040 } },
+      { bench: 'cpuz', origem: 'digitado', valores: { single: 641, multi: 6040 } },
       {
         bench: 'furmark2',
         origem: 'importado',
@@ -143,8 +142,7 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'sensores-rodada2.csv',
         valores: { tempMaxCpu: 74, tempMaxGpu: 75 },
       },
-      { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 888, single: 101 } },
-      { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada2.txt', valores: { single: 652, multi: 6310 } },
+      { bench: 'cpuz', origem: 'digitado', valores: { single: 652, multi: 6310 } },
       {
         bench: 'furmark2',
         origem: 'importado',
@@ -198,8 +196,7 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'sensores-rodada3.csv',
         valores: { tempMaxCpu: 75, tempMaxGpu: 71 },
       },
-      { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 884, single: 101 } },
-      { bench: 'cpuz', origem: 'importado', arquivo: 'cpuz-rodada3.txt', valores: { single: 650, multi: 6290 } },
+      { bench: 'cpuz', origem: 'digitado', valores: { single: 650, multi: 6290 } },
       {
         bench: 'crystaldiskmark',
         origem: 'importado',
@@ -246,37 +243,37 @@ export const notasPorRodada: Record<string, NotaPeca[]> = {
   r1: notas(
     { cpu: 7650, gpu: 6510, armazenamento: 8800, ram: 6100, fonte: 7100, placa: 6110, temperatura: 6900 },
     {
-      cpu: 'Cinebench 2024: 842 multi, 99 single',
+      cpu: 'CPU-Z bench: 6.040 multi, 641 single',
       gpu: 'FurMark 2: 8.640 pontos, 144 FPS médio',
       armazenamento: 'NVMe PCIe 4.0: 5.860 MB/s de leitura sequencial',
       ram: 'Dual channel a 3200 MHz',
       fonte: '600 W para ~370 W estimados: folga de 38%',
       placa: 'PCIe 4.0; VRM chegou a 78 °C no pico',
-      temperatura: 'pico de 86 °C na CPU no Cinebench',
+      temperatura: 'pico de 86 °C na CPU no CPU-Z',
     },
   ),
   r2: notas(
     { cpu: 8120, gpu: 6940, armazenamento: 9010, ram: 6300, fonte: 7100, placa: 6880, temperatura: 7600 },
     {
-      cpu: 'Cinebench 2024: 888 multi, 101 single',
+      cpu: 'CPU-Z bench: 6.310 multi, 652 single',
       gpu: 'FurMark 2: 9.210 pontos, 153 FPS médio',
       armazenamento: 'NVMe PCIe 4.0',
       ram: 'Dual channel a 3200 MHz',
       fonte: '600 W para ~370 W estimados: folga de 38%',
       placa: 'PCIe 4.0; VRM chegou a 66 °C no pico',
-      temperatura: 'pico de 74 °C na CPU no Cinebench',
+      temperatura: 'pico de 74 °C na CPU no CPU-Z',
     },
   ),
   r3: notas(
     { cpu: 8080, gpu: 5380, armazenamento: 8990, ram: 6300, fonte: 7100, placa: 6880, temperatura: 7520 },
     {
-      cpu: 'Cinebench 2024: 884 multi, 101 single',
+      cpu: 'CPU-Z bench: 6.290 multi, 650 single',
       gpu: 'Nota parcial: falta o FurMark 2, único teste de GPU da nota',
       armazenamento: 'NVMe PCIe 4.0',
       ram: 'Dual channel a 3200 MHz',
       fonte: '600 W para ~370 W estimados: folga de 38%',
       placa: 'PCIe 4.0; VRM chegou a 67 °C no pico',
-      temperatura: 'pico de 75 °C na CPU no Cinebench',
+      temperatura: 'pico de 75 °C na CPU no CPU-Z',
     },
   ),
 };
@@ -297,9 +294,8 @@ export const DURACAO_BATERIA_MIN = 30;
 export const PONTOS_SERIE = 180;
 
 export const faixasBateria: FaixaBateria[] = [
-  { nome: 'Cinebench 2024', curto: 'Cinebench', inicio: 1, fim: 12 },
-  { nome: 'CPU-Z', inicio: 12, fim: 14 },
-  { nome: 'FurMark 2', inicio: 14, fim: 20 },
+  { nome: 'CPU-Z', inicio: 1, fim: 12 },
+  { nome: 'FurMark 2', inicio: 12, fim: 20 },
   { nome: 'CrystalDiskMark', curto: 'CDM', inicio: 20, fim: 24 },
   { nome: 'Jogos acompanhados', curto: 'Jogos', inicio: 24, fim: 30 },
 ];
@@ -324,7 +320,6 @@ function gerarSerie(pico: number, semente: number, semFurmark = false): number[]
     let alvo: number;
     if (minuto < 1) alvo = 42;
     else if (minuto < 12) alvo = pico + 1;
-    else if (minuto < 14) alvo = pico - 7;
     else if (minuto < 20) alvo = semFurmark ? 44 : 57;
     else if (minuto < 24) alvo = 47;
     else alvo = pico - 13;
@@ -359,7 +354,7 @@ interface DefBuild {
 
 function montar(d: DefBuild): Build {
   const fontes = [
-    `CPU: resultados públicos de Cinebench 2024 e CPU-Z do ${d.cpu}`,
+    `CPU: resultados públicos de CPU-Z bench do ${d.cpu}`,
     `GPU: resultados públicos de FurMark 2 da ${d.gpu}`,
     `Armazenamento: CrystalDiskMark do ${d.armazenamento}`,
     'Pesos provisórios da nota (ver a aba Nota)',

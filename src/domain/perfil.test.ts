@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { migrarPerfil } from './perfil';
+import { ehPerfil, ehPreparacao, IDS_PREPARACAO, migrarPerfil, perfilDaBoasVindas, preparacaoAbreSozinha } from './perfil';
+import type { Perfil } from './tipos';
 
 function perfilValido(): Record<string, unknown> {
   return {
@@ -57,5 +58,66 @@ describe('migrarPerfil', () => {
     const ddr5 = migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR5' } } });
     expect(ddr5?.specs.ram.ddr).toBe('DDR5');
     expect(migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR3' } } })).toBeNull();
+  });
+});
+
+describe('preparacao (v0.8.0)', () => {
+  it('aceita a preparação válida e o perfil sem ela', () => {
+    const preparacao = { feitos: ['hwinfo', 'cpuz', 'cyberpunk'], concluida: false, pastaLogHwinfo: 'C:\\Users\\x\\Documents\\logs' };
+    expect(migrarPerfil({ ...perfilValido(), preparacao })?.preparacao).toEqual(preparacao);
+    expect(migrarPerfil({ ...perfilValido(), preparacao: { feitos: [], concluida: true } })?.preparacao).toEqual({
+      feitos: [],
+      concluida: true,
+    });
+    expect(migrarPerfil(perfilValido())?.preparacao).toBeUndefined();
+  });
+
+  it('ehPreparacao recusa programa desconhecido, concluida que não é booleano e pasta vazia ou longa', () => {
+    expect(ehPreparacao({ feitos: ['cinebench2024'], concluida: false })).toBe(false);
+    expect(ehPreparacao({ feitos: ['hwinfo'], concluida: 'sim' })).toBe(false);
+    expect(ehPreparacao({ feitos: 'hwinfo', concluida: false })).toBe(false);
+    expect(ehPreparacao({ feitos: [], concluida: false, pastaLogHwinfo: '  ' })).toBe(false);
+    expect(ehPreparacao({ feitos: [], concluida: false, pastaLogHwinfo: 'C:\\'.padEnd(2000, 'a') })).toBe(false);
+    expect(ehPreparacao({ feitos: [], concluida: false, pastaLogHwinfo: 42 })).toBe(false);
+    expect(ehPreparacao(null)).toBe(false);
+    expect(ehPreparacao({ feitos: [...IDS_PREPARACAO], concluida: true })).toBe(true);
+  });
+
+  it('preparação errada sai sozinha, sem jogar fora o perfil (é opcional)', () => {
+    const perfil = migrarPerfil({ ...perfilValido(), preparacao: { feitos: ['outro'], concluida: 1 } });
+    expect(perfil).toMatchObject({ iniciais: 'JBA' });
+    expect(perfil && 'preparacao' in perfil).toBe(false);
+    // O ehPerfil (a conferência estrita) continua recusando a forma errada.
+    expect(ehPerfil({ ...perfilValido(), preparacao: { feitos: ['outro'], concluida: 1 } })).toBe(false);
+  });
+});
+
+describe('preparacao: boas-vindas e abertura sozinha (v0.8.0)', () => {
+  const base = migrarPerfil(perfilValido()) as Perfil;
+  const preparacao = { feitos: ['hwinfo' as const], concluida: false, pastaLogHwinfo: 'D:\\bateria\\logs' };
+
+  it('refazer a boas-vindas não apaga a preparação salva', () => {
+    const atual: Perfil = { ...base, preparacao };
+    const novo: Perfil = { ...base, iniciais: 'XYZ' };
+    expect(perfilDaBoasVindas(atual, novo)).toEqual({ ...novo, preparacao });
+    expect(perfilDaBoasVindas(atual, novo).iniciais).toBe('XYZ');
+    // Sem preparação salva: fica o que a boas-vindas devolveu.
+    expect('preparacao' in perfilDaBoasVindas(base, novo)).toBe(false);
+  });
+
+  it('abre sozinha só na Nova rodada, sem rodada salva, sem concluir e sem ter pulado', () => {
+    const pode = { naNovaRodada: true, carregando: false, rodadasSalvas: 0, preparacao: undefined, pulada: false };
+    expect(preparacaoAbreSozinha(pode)).toBe(true);
+    expect(preparacaoAbreSozinha({ ...pode, preparacao })).toBe(true);
+    expect(preparacaoAbreSozinha({ ...pode, preparacao: { ...preparacao, concluida: true } })).toBe(false);
+    expect(preparacaoAbreSozinha({ ...pode, naNovaRodada: false })).toBe(false);
+    expect(preparacaoAbreSozinha({ ...pode, carregando: true })).toBe(false);
+    expect(preparacaoAbreSozinha({ ...pode, rodadasSalvas: 1 })).toBe(false);
+    expect(preparacaoAbreSozinha({ ...pode, pulada: true })).toBe(false);
+  });
+
+  it('ehPreparacao recusa uma lista de feitos longa demais', () => {
+    expect(ehPreparacao({ feitos: Array(IDS_PREPARACAO.length * 2).fill('hwinfo'), concluida: false })).toBe(true);
+    expect(ehPreparacao({ feitos: Array(IDS_PREPARACAO.length * 2 + 1).fill('hwinfo'), concluida: false })).toBe(false);
   });
 });

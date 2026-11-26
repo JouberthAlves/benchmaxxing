@@ -50,9 +50,9 @@ function gravarPerfil(perfil: Perfil): void {
 }
 
 /**
- * Implementação do navegador (a demonstração): não roda programa, não lê as peças, os arquivos só
- * marcam "importado (exemplo)" e não são guardados, e rodadas e perfil ficam no localStorage
- * (memória como reserva).
+ * Implementação do navegador (a demonstração): não roda programa, não lê as peças, os arquivos são
+ * lidos (v0.8.0) mas o original não é guardado, e rodadas e perfil ficam no localStorage (memória
+ * como reserva).
  */
 export function criarPlataformaNavegador(): Plataforma {
   let salvas: Rodada[] = lerSalvas();
@@ -61,10 +61,9 @@ export function criarPlataformaNavegador(): Plataforma {
   return {
     tipo: 'navegador',
     async lerArquivo(arquivo) {
-      return { nome: arquivo.name, tamanhoBytes: arquivo.size, exemplo: true };
-    },
-    podeRodarPrograma() {
-      return false;
+      // Os números são lidos de verdade (v0.8.0); o original é que não fica guardado.
+      const bytes = new Uint8Array(await arquivo.arrayBuffer());
+      return { nome: arquivo.name, tamanhoBytes: arquivo.size, bytes, exemplo: true };
     },
     async lerSpecsDoPc() {
       return null;

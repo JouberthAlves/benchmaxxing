@@ -1,5 +1,5 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
-import { limparGuardados, useEstadoGuardado } from '../../estadoGuardado';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { limparGuardados, useEstadoGuardado, useValorGuardado } from '../../estadoGuardado';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -8,15 +8,34 @@ import { Aviso } from '../../components/Aviso';
 import { CampoNumero, CampoTexto } from '../../components/Campo';
 import { Painel } from '../../components/Painel';
 import { useDados, useRodadasDaTela } from '../../dados';
-import { nomeCurto, rodadaBase } from '../../data/derivados';
+import { nomeCurto, rodadaBase, ultimaVersaoPrograma } from '../../data/derivados';
 import { lerNumero } from '../../domain/formato';
-import { montarRodada } from '../../domain/rodada';
-import type { Condicoes, IdBench, Rodada } from '../../domain/tipos';
+import { avisoTesteAntigo, dataLocal } from '../../domain/importar/avisoFurmark';
+import { medicaoCompleta, montarRodada } from '../../domain/rodada';
+import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, Rodada, TrechoBateria } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
-import { usePlataforma, type ArquivoDaRodada } from '../../platform/plataforma';
+import {
+  usePlataforma,
+  type ArquivoDaRodada,
+  type ArquivoLido,
+  type GrupoAchado,
+  type TesteAchado,
+} from '../../platform/plataforma';
+import { Achados, type ItemAchado } from './Achados';
 import { BATERIA, rotuloEstado } from './bateria';
-import { estadoDoJogo, type EstadoJogo } from './estadoJogo';
+import { ConferirTrechos } from './ConferirTrechos';
+import { estadoDoJogo, ID_CYBERPUNK, type EstadoJogo } from './estadoJogo';
+import { cabeNaPasta, erroGrandeDemais, inicioDaRodada, MAX_BYTES_LEITURA } from './numerosLidos';
+import {
+  achadoGrandeDemais,
+  comoPegarAbreSozinho,
+  desdeDaProcura,
+  ERRO_ACHADO_GRANDE,
+  ERRO_ACHADO_SUMIU,
+  mensagemDaProcura,
+  type ResultadoUso,
+} from './procura';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
 import { JogosRodada } from './JogosRodada';
 import '../../components/jogos/jogos.css';
@@ -35,13 +54,128 @@ const TITULOS: Record<Passo, string> = {
 /** Id de jogo que pode virar chave de arquivo (`jogo:<id>`); o processo principal confere o mesmo formato. */
 const ID_JOGO_ARQUIVO = /^[a-z0-9-]{1,80}$/;
 
-function estadosIniciais(): Record<IdBench, EstadoItem> {
+/**
+ * v0.8.0 (Parte 2): as marcas da bateria, em ISO. `inicio` = "Marcar início da bateria" (no item do
+ * HWiNFO); cada teste grava a hora em que foi marcado como feito (digitado ou com arquivo solto):
+ * são as `marcas` que desempatam os trechos do log do HWiNFO.
+ */
+interface MarcasRodada {
+  inicio?: string;
+  cpuz?: string;
+  furmark?: string;
+  crystaldiskmark?: string;
+}
+
+type TesteComMarca = Exclude<keyof MarcasRodada, 'inicio'>;
+
+/** O teste da bateria → a chave da marca dele (o HWiNFO não tem: é o log da bateria inteira). */
+const MARCA_DO_TESTE: Partial<Record<IdBateria, TesteComMarca>> = {
+  cpuz: 'cpuz',
+  furmark2: 'furmark',
+  crystaldiskmark: 'crystaldiskmark',
+};
+
+/** O que a procura achou, pronto pro cartão (o FurMark 2 já vem lido: só entra se a última linha é de hoje). */
+interface AchadoPronto {
+  item: ItemAchado;
+  grupo: GrupoAchado;
+  /** Os arquivos já lidos (o FurMark 2, conferido na procura). */
+  arquivos?: File[];
+}
+
+const NOME_ACHADO: Record<TesteAchado, string> = {
+  hwinfo: 'HWiNFO',
+  furmark2: 'FurMark 2',
+  crystaldiskmark: 'CrystalDiskMark',
+  cyberpunk: 'Cyberpunk 2077',
+};
+
+function horaCurta(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? ''
+    : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function tamanhoLegivel(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(bytes / (1024 * 1024))} MB`;
+}
+
+/** O item do cartão "Achei N arquivos de hoje". `ultimaLinha`: a hora do teste lido no FurMark 2. */
+function itemDoAchado(g: GrupoAchado, ultimaLinha?: string): ItemAchado {
+  const primeiro = g.arquivos[0];
+  const nome = NOME_ACHADO[g.teste];
+  let titulo = `${nome} · ${primeiro?.nome ?? ''}`;
+  if (g.teste === 'furmark2' && ultimaLinha) titulo += ` (última linha, ${ultimaLinha})`;
+  if (g.teste === 'cyberpunk') {
+    titulo = `${nome} · benchmark de ${primeiro ? horaCurta(primeiro.modificadoEm) : ''}${
+      g.arquivos.length > 1 ? ' (summary + frames)' : ' (só o summary.json)'
+    }`;
+  }
+  const quando = primeiro ? horaCurta(primeiro.modificadoEm) : '';
+  const tamanho = g.arquivos.reduce((n, a) => n + a.tamanho, 0);
+  // O log mudou no último minuto: o HWiNFO provavelmente ainda está gravando (a bateria não acabou).
+  const gravando =
+    g.teste === 'hwinfo' && primeiro !== undefined && Date.now() - Date.parse(primeiro.modificadoEm) < 60 * 1000
+      ? 'ainda sendo gravado: pare o log antes de usar'
+      : '';
+  return {
+    chave: `${g.teste}|${g.arquivos.map((a) => `${a.caminho}|${a.modificadoEm}`).join('|')}`,
+    titulo,
+    onde: [g.pasta, quando, tamanhoLegivel(tamanho), gravando].filter(Boolean).join(' · '),
+    destino: g.teste === 'cyberpunk' ? 'jogo' : nome,
+    jogo: g.teste === 'cyberpunk',
+  };
+}
+
+function estadosIniciais(): Record<IdBateria, EstadoItem> {
   return {
     hwinfo: { estado: 'pendente' },
-    cinebench2024: { estado: 'pendente' },
     cpuz: { estado: 'pendente' },
     furmark2: { estado: 'pendente' },
     crystaldiskmark: { estado: 'pendente' },
+  };
+}
+
+const ERRO_ABRIR = 'Não deu pra abrir o arquivo. Confira se ele ainda está na pasta e solte de novo.';
+/** O arquivo abriu, mas o leitor falhou de um jeito que não esperava (não é "confira se está na pasta"). */
+const ERRO_LER = 'Não deu pra ler este arquivo. Confira se é o arquivo certo e solte de novo.';
+const ERRO_GRANDE_PRA_PASTA =
+  'O arquivo é grande demais pra guardar com a rodada (mais de 500 MB). Confira se é o arquivo certo.';
+
+/** O objeto sem a chave. */
+function semChave<T>(registro: Record<string, T>, chave: string): Record<string, T> {
+  const copia = { ...registro };
+  delete copia[chave];
+  return copia;
+}
+
+/**
+ * Leitura que não deu: o item segue como estava antes do arquivo (pendente, ou com os números
+ * digitados), sem nada do arquivo anterior, com o erro e o nome do arquivo (o original ainda vai pra
+ * pasta, no desktop).
+ */
+function semLeitura<T extends EstadoItem | EstadoJogo>(atual: T, arquivo: string, erro: string): T {
+  const digitado = atual.estado === 'digitado';
+  return {
+    ...atual,
+    estado: digitado ? 'digitado' : 'pendente',
+    valores: digitado ? atual.valores : undefined,
+    importados: undefined,
+    avisos: undefined,
+    arquivo,
+    erro,
+  };
+}
+
+function testeComErro(atual: EstadoItem, arquivo: string, erro: string): EstadoItem {
+  return {
+    ...semLeitura(atual, arquivo, erro),
+    serie: undefined,
+    trechos: undefined,
+    inicioLog: undefined,
+    dataTeste: undefined,
   };
 }
 
@@ -86,16 +220,23 @@ export function NovaRodada() {
   const irPara = useIrPara();
   const idCenario = useId();
   const { rodadas, exemplo } = useRodadasDaTela();
-  const { salvarRodada } = useDados();
+  // As salvas (não as de exemplo): a procura não volta a oferecer os arquivos da última rodada salva.
+  const { salvarRodada, rodadas: rodadasSalvas } = useDados();
   const [cenarioExemplo, setCenario] = useEstadoGuardado<Cenario>('nova.cenario', 'seguinte');
   const [passo, setPasso] = useEstadoGuardado<Passo>('nova.passo', 1);
   const [conferidos, setConferidos] = useEstadoGuardado<Record<string, boolean>>('nova.conferidos', {});
-  const [estados, setEstados] = useEstadoGuardado<Record<IdBench, EstadoItem>>('nova.estados', estadosIniciais);
+  const [estados, setEstados] = useEstadoGuardado<Record<IdBateria, EstadoItem>>('nova.estados', estadosIniciais);
   const [versoes, setVersoes] = useEstadoGuardado<Partial<Record<IdBench, string>>>('nova.versoes', {});
   const [nome, setNome] = useEstadoGuardado('nova.nome', '');
   const [estadosJogos, setEstadosJogos] = useEstadoGuardado<Record<string, EstadoJogo>>('nova.jogos', {});
-  // Os arquivos soltos ficam em memória (por chave: id do bench ou jogo:<id>) até salvar a rodada.
-  const [arquivos, setArquivos] = useEstadoGuardado<Record<string, File>>('nova.arquivos', {});
+  // Os arquivos soltos ficam em memória (por chave: id do bench ou jogo:<id>) até salvar a rodada. O
+  // Cyberpunk 2077 pode ter dois (summary.json e frames.csv).
+  const [arquivos, setArquivos] = useEstadoGuardado<Record<string, File[]>>('nova.arquivos', {});
+  // Começo do rascunho (o FurMark 2 avisa quando o teste do arquivo é de antes da rodada). Guardado na
+  // primeira visita: a tela remonta a cada visita, e o início não pode virar a hora da última.
+  const inicioRascunho = useValorGuardado<string>('nova.inicio', () => new Date().toISOString());
+  // Chave do arquivo sendo lido agora (id do bench ou jogo:<id>).
+  const [lendo, setLendo] = useState<string | null>(null);
   // Condições desta rodada: null = ainda não mexeu (vale o pré-preenchido da rodada anterior).
   const [condEditadas, setCondEditadas] = useEstadoGuardado<CondicoesRascunho | null>('nova.condicoes', null);
   const [windows, setWindows] = useState<string | null>(null);
@@ -104,6 +245,27 @@ export function NovaRodada() {
   const { perfil } = usePerfil();
   const jogos = perfil.jogos;
   const arquivoDeExemplo = plataforma.tipo === 'navegador';
+  // v0.8.0 (Parte 2): marcas da bateria, a procura dos arquivos de hoje (C) e a conferência dos trechos.
+  const [marcas, setMarcas] = useEstadoGuardado<MarcasRodada>('nova.marcas', {});
+  // Os arquivos já mostrados no cartão (usados ou deixados de lado): não voltam na próxima procura.
+  const [vistos, setVistos] = useEstadoGuardado<string[]>('nova.achadosVistos', []);
+  // A pessoa já respondeu ao cartão ("Usar" ou "Escolher à mão"): o "Como pegar" do pendente abre sozinho.
+  const [respondeuProcura, setRespondeuProcura] = useEstadoGuardado('nova.respondeuProcura', false);
+  // Cada abertura do passo 2 (e o "Procurar de novo") é uma procura nova.
+  const [aberturaBateria, setAberturaBateria] = useState(0);
+  const [procura, setProcura] = useState<{ abertura: number; achados: AchadoPronto[] } | null>(null);
+  const [usandoAchados, setUsandoAchados] = useState(false);
+  // O que o cartão deu ("Usar" ou "Escolher à mão"), pra região viva do passo 2; some na procura nova.
+  const [usoAchados, setUsoAchados] = useState<ResultadoUso | null>(null);
+  // Fechou o cartão: o foco vai pro primeiro item pendente (não cai no <body>).
+  const [focarItens, setFocarItens] = useState(0);
+  const listaBateria = useRef<HTMLUListElement>(null);
+  const [lendoTrechos, setLendoTrechos] = useState(false);
+  const [erroTrechos, setErroTrechos] = useState('');
+  const pastaLog = perfil.preparacao?.pastaLogHwinfo;
+  const procurar = plataforma.procurarArquivos;
+  const lerAchado = plataforma.lerArquivoAchado;
+  const versaoCpuzAnterior = ultimaVersaoPrograma(rodadas, 'cpuz');
 
   // Com dados reais, "primeira rodada" = nenhuma rodada salva (sem o seletor de exemplo).
   const cenario: Cenario = exemplo ? cenarioExemplo : rodadas.length === 0 ? 'primeira' : 'seguinte';
@@ -129,6 +291,73 @@ export function NovaRodada() {
       vivo = false;
     };
   }, [plataforma]);
+
+  // C · "O app procura sozinho" (só no desktop): ao abrir o passo 2, os arquivos de hoje nos lugares
+  // fixos e na pasta do log. O FurMark 2 já é lido aqui: só entra se a última linha é de hoje.
+  const passoDaBateria = passo === 2;
+  const inicioMarcado = marcas.inicio;
+  useEffect(() => {
+    if (!passoDaBateria || !procurar) return;
+    let vivo = true;
+    const desde = desdeDaProcura(
+      inicioMarcado,
+      rodadasSalvas.map((r) => r.data),
+      Date.now(),
+    );
+    const desdeMs = new Date(desde).getTime();
+    void (async () => {
+      const grupos: GrupoAchado[] = await procurar({ desde, ...(pastaLog ? { pastaLog } : {}) }).catch(() => []);
+      const prontos: AchadoPronto[] = [];
+      for (const g of grupos) {
+        if (g.teste !== 'furmark2') {
+          prontos.push({ item: itemDoAchado(g), grupo: g });
+          continue;
+        }
+        const achado = g.arquivos[0];
+        if (!achado || !lerAchado) continue;
+        try {
+          const arquivo = await lerAchado(achado);
+          const lido = await plataforma.lerArquivo(arquivo);
+          const { importarTeste } = await import('./importar');
+          const r = importarTeste('furmark2', lido.bytes, lido.nome);
+          const quando = r.ok && r.dataTeste ? dataLocal(r.dataTeste) : null;
+          // A última linha é de antes da rodada (ou nem dá pra ler): o arquivo não entra no cartão.
+          if (!quando || quando.getTime() < desdeMs) continue;
+          const ultimaLinha = quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          prontos.push({ item: itemDoAchado(g, ultimaLinha), grupo: g, arquivos: [arquivo] });
+        } catch {
+          // Não deu pra ler: fica de fora (soltar o arquivo à mão continua valendo).
+        }
+      }
+      if (vivo) setProcura({ abertura: aberturaBateria, achados: prontos });
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [passoDaBateria, procurar, lerAchado, plataforma, pastaLog, inicioMarcado, aberturaBateria, rodadasSalvas]);
+
+  // O cartão fechou ("Usar" ou "Escolher à mão"): o foco vai pro primeiro item que continua pendente
+  // (senão, pro primeiro item), em vez de cair no <body> com o cartão desmontado.
+  useEffect(() => {
+    if (focarItens === 0) return;
+    const lista = listaBateria.current;
+    const alvo =
+      lista?.querySelector<HTMLElement>('.bench[data-estado="pendente"] .bench-nome') ??
+      lista?.querySelector<HTMLElement>('.bench-nome');
+    alvo?.focus({ preventScroll: false });
+  }, [focarItens]);
+
+  /** Uma procura nova (abrir o passo 2 ou "Procurar de novo"). */
+  function procurarDeNovo() {
+    setAberturaBateria((n) => n + 1);
+    setUsoAchados(null);
+  }
+
+  /** Troca de passo; abrir o passo 2 faz uma procura nova. */
+  function irParaPasso(p: Passo) {
+    if (p === 2 && passo !== 2) procurarDeNovo();
+    setPasso(p);
+  }
 
   // A base da comparação: a rodada completa mais recente (a mesma da Conferência do FPS estimado).
   const base = rodadaBase(rodadas);
@@ -158,13 +387,307 @@ export function NovaRodada() {
   const daNota = BATERIA;
   const feitosDaNota = daNota.filter((b) => estados[b.id].estado !== 'pendente');
   const faltandoDaNota = daNota.filter((b) => estados[b.id].estado === 'pendente');
-  const jogosMedidos = jogos.filter((j) => estadoDoJogo(j, estadosJogos).estado !== 'pendente');
+  // Medido = com as 4 métricas (o mesmo critério do montarRodada): só o summary.json não entra.
+  const jogosMedidos = jogos.filter((j) => medicaoCompleta(estadoDoJogo(j, estadosJogos)));
+  // O início da rodada pro aviso do FurMark 2: recalculado quando o log do HWiNFO chega depois.
+  const inicioRodada = inicioDaRodada(inicioRascunho, estados.hwinfo.inicioLog);
 
-  const notaSemImportar = plataforma.podeRodarPrograma()
-    ? 'O app roda este teste sozinho.'
-    : plataforma.tipo === 'desktop'
-      ? 'O app vai rodar este teste sozinho numa próxima versão. Por enquanto: digite o resultado.'
-      : 'O app roda sozinho na versão de desktop. No navegador: digite o resultado.';
+  /** O item como aparece: no FurMark 2, com o aviso de teste de antes do início da rodada. */
+  function estadoParaMostrar(id: IdBateria, e: EstadoItem): EstadoItem {
+    if (id !== 'furmark2' || e.estado !== 'importado') return e;
+    const antigo = avisoTesteAntigo(e.dataTeste ?? null, inicioRodada);
+    return antigo ? { ...e, avisos: [...(e.avisos ?? []), antigo] } : e;
+  }
+
+  /** As marcas dos testes como datas (pro leitor do HWiNFO desempatar os trechos). */
+  function marcasDosTestes(): Partial<Record<TesteComMarca, Date>> {
+    const saida: Partial<Record<TesteComMarca, Date>> = {};
+    for (const teste of ['cpuz', 'furmark', 'crystaldiskmark'] as const) {
+      const iso = marcas[teste];
+      const d = iso ? new Date(iso) : null;
+      if (d && !Number.isNaN(d.getTime())) saida[teste] = d;
+    }
+    return saida;
+  }
+
+  /** O teste foi marcado como feito agora (digitado ou com arquivo solto): grava a hora, uma vez. */
+  function marcarFeito(id: IdBateria) {
+    const chave = MARCA_DO_TESTE[id];
+    if (!chave) return;
+    setMarcas((m) => (m[chave] ? m : { ...m, [chave]: new Date().toISOString() }));
+  }
+
+  // O cartão do C: o que a procura achou pra itens ainda pendentes e que ainda não foi mostrado.
+  const procurando = passoDaBateria && Boolean(procurar) && procura?.abertura !== aberturaBateria;
+  const achadosVisiveis = (procura?.achados ?? []).filter((a) => {
+    if (vistos.includes(a.item.chave)) return false;
+    if (a.grupo.teste === 'cyberpunk') {
+      const jogo = jogos.find((j) => j.id === ID_CYBERPUNK);
+      return jogo !== undefined && estadoDoJogo(jogo, estadosJogos).estado === 'pendente';
+    }
+    return estados[a.grupo.teste].estado === 'pendente';
+  });
+  const procuraFeita = Boolean(procurar) && procura !== null;
+  // Depois da procura (cartão respondido, ou nada achado), o "Como pegar o arquivo" do item que
+  // ficou pendente abre sozinho.
+  const estadoProcura = {
+    procuraFeita,
+    usando: usandoAchados,
+    respondeu: respondeuProcura,
+    visiveis: achadosVisiveis.length,
+  };
+  const depoisDaProcura = comoPegarAbreSozinho({ ...estadoProcura, pendente: true });
+  const cdmAchado = achadosVisiveis.some((a) => a.grupo.teste === 'crystaldiskmark');
+  const notaAchados =
+    !cdmAchado && estados.crystaldiskmark.estado === 'pendente'
+      ? 'Não achei o texto do CrystalDiskMark de hoje na pasta do log: salve o texto dele (veja "Como pegar o arquivo" no item) e solte no item.'
+      : undefined;
+
+  /** "Usar os N": lê cada arquivo marcado como se tivesse sido solto no item dele. */
+  async function usarAchados(chaves: string[]) {
+    setUsandoAchados(true);
+    const escolhidos = achadosVisiveis.filter((a) => chaves.includes(a.item.chave));
+    const uso: ResultadoUso = { lidos: [], falhas: [] };
+    try {
+      for (const a of escolhidos) {
+        const nome = NOME_ACHADO[a.grupo.teste];
+        let soltos: File[];
+        // O `arquivos:ler` recusa acima de 100 MB: avisa o tamanho (solto à mão vai até 200 MB).
+        const grande = !a.arquivos && achadoGrandeDemais(a.grupo.arquivos);
+        try {
+          if (grande) throw new Error('grande demais');
+          soltos =
+            a.arquivos ??
+            (await Promise.all(
+              a.grupo.arquivos.map((arq) => {
+                if (!lerAchado) throw new Error('sem leitura');
+                return lerAchado(arq);
+              }),
+            ));
+        } catch {
+          uso.falhas.push(nome);
+          const erro = grande ? ERRO_ACHADO_GRANDE : ERRO_ACHADO_SUMIU;
+          if (a.grupo.teste === 'cyberpunk') {
+            const jogo = jogos.find((j) => j.id === ID_CYBERPUNK);
+            if (jogo) setEstadosJogos((v) => ({ ...v, [jogo.id]: { ...estadoDoJogo(jogo, v), erro } }));
+          } else {
+            const teste = a.grupo.teste;
+            setEstados((e) => ({ ...e, [teste]: { ...e[teste], erro } }));
+          }
+          continue;
+        }
+        uso.lidos.push(nome);
+        if (a.grupo.teste === 'cyberpunk') {
+          const jogo = jogos.find((j) => j.id === ID_CYBERPUNK);
+          if (jogo) await importarArquivosDoJogo(jogo, soltos);
+        } else {
+          const [arquivo] = soltos;
+          if (arquivo) await importarArquivoDoTeste(a.grupo.teste, arquivo);
+        }
+      }
+    } finally {
+      setVistos((v) => [...v, ...achadosVisiveis.map((a) => a.item.chave)]);
+      setRespondeuProcura(true);
+      setUsandoAchados(false);
+      setUsoAchados(uso);
+      setFocarItens((n) => n + 1);
+    }
+  }
+
+  function escolherAMao() {
+    setVistos((v) => [...v, ...achadosVisiveis.map((a) => a.item.chave)]);
+    setRespondeuProcura(true);
+    setUsoAchados({ lidos: [], falhas: [] });
+    setFocarItens((n) => n + 1);
+  }
+
+  /** "Confirmar trechos": lê o log de novo com os trechos ajustados (os números saem deles). */
+  async function confirmarTrechos(trechos: TrechoBateria[]) {
+    const arquivo = arquivos.hwinfo?.[0];
+    if (!arquivo) {
+      setErroTrechos('O log não está mais aberto no app: solte o CSV do HWiNFO de novo.');
+      return;
+    }
+    setErroTrechos('');
+    setLendoTrechos(true);
+    try {
+      const lido = await plataforma.lerArquivo(arquivo);
+      const { importarTeste } = await import('./importar');
+      const r = importarTeste('hwinfo', lido.bytes, lido.nome, { marcas: marcasDosTestes(), trechos });
+      if (!r.ok) {
+        setErroTrechos(r.erro);
+        return;
+      }
+      setEstados((e) => ({
+        ...e,
+        hwinfo: {
+          ...e.hwinfo,
+          importados: r.importados,
+          avisos: r.avisos,
+          ...(r.serie ? { serie: r.serie } : {}),
+          ...(r.trechos ? { trechos: r.trechos } : {}),
+          trechosConfirmados: true,
+        },
+      }));
+    } catch {
+      setErroTrechos(ERRO_LER);
+    } finally {
+      setLendoTrechos(false);
+    }
+  }
+
+  /**
+   * Arquivo solto num teste da bateria: lê com o leitor do item, preenche os números e marca
+   * "importado". Arquivo que não dá pra ler vira mensagem no item, sem travar.
+   */
+  async function importarArquivoDoTeste(id: IdBateria, arquivo: File) {
+    // Grande demais: nem lê pra memória (o tamanho vem do arquivo); acima do teto da cópia, nem vai
+    // pra pasta da rodada (o processo principal recusaria a lista inteira no salvar).
+    if (arquivo.size > MAX_BYTES_LEITURA) {
+      setArquivos((a) => (cabeNaPasta(arquivo) ? { ...a, [id]: [arquivo] } : semChave(a, id)));
+      setEstados((e) => ({ ...e, [id]: testeComErro(e[id], arquivo.name, erroGrandeDemais(arquivo.size)) }));
+      return;
+    }
+    setLendo(id);
+    setArquivos((a) => ({ ...a, [id]: [arquivo] }));
+    let lido: ArquivoLido;
+    try {
+      lido = await plataforma.lerArquivo(arquivo);
+    } catch {
+      setEstados((e) => ({ ...e, [id]: testeComErro(e[id], arquivo.name, ERRO_ABRIR) }));
+      setLendo(null);
+      return;
+    }
+    try {
+      // Os leitores carregam só quando a pessoa solta o primeiro arquivo (fora do pacote principal).
+      const { importarTeste } = await import('./importar');
+      const r = importarTeste(id, lido.bytes, lido.nome, id === 'hwinfo' ? { marcas: marcasDosTestes() } : {});
+      setEstados((e) => ({
+        ...e,
+        [id]: r.ok
+          ? {
+              estado: 'importado',
+              arquivo: lido.nome,
+              importados: r.importados,
+              avisos: r.avisos,
+              ...(r.serie ? { serie: r.serie } : {}),
+              ...(r.trechos ? { trechos: r.trechos } : {}),
+              ...(r.inicioLog ? { inicioLog: r.inicioLog } : {}),
+              ...(r.dataTeste ? { dataTeste: r.dataTeste } : {}),
+            }
+          : testeComErro(e[id], lido.nome, r.erro),
+      }));
+    } catch {
+      setEstados((e) => ({ ...e, [id]: testeComErro(e[id], lido.nome, ERRO_LER) }));
+    } finally {
+      setLendo(null);
+    }
+  }
+
+  /**
+   * Arquivo(s) solto(s) num jogo. Cyberpunk 2077: lê o summary.json e o frames.csv (soltos juntos ou
+   * um de cada vez: o novo troca só o do mesmo tipo; arquivo que não é do benchmark não desfaz o par
+   * já lido). Outros jogos: o arquivo só fica guardado com a rodada (CapFrameX e PresentMon ficam pra
+   * depois) e os números seguem digitados.
+   */
+  async function importarArquivosDoJogo(jogo: JogoAcompanhado, novos: File[]) {
+    const chave = `jogo:${jogo.id}`;
+    const soErro = (erro: string) =>
+      setEstadosJogos((v) => ({ ...v, [jogo.id]: { ...estadoDoJogo(jogo, v), erro } }));
+    if (jogo.id !== ID_CYBERPUNK) {
+      const arquivo = novos[0];
+      if (!arquivo) return;
+      if (!cabeNaPasta(arquivo)) {
+        soErro(ERRO_GRANDE_PRA_PASTA);
+        return;
+      }
+      setArquivos((a) => ({ ...a, [chave]: [arquivo] }));
+      setEstadosJogos((v) => ({ ...v, [jogo.id]: { ...estadoDoJogo(jogo, v), arquivo: arquivo.name, erro: undefined } }));
+      return;
+    }
+    const grande = novos.find((f) => f.size > MAX_BYTES_LEITURA);
+    if (grande) {
+      soErro(erroGrandeDemais(grande.size));
+      return;
+    }
+    setLendo(chave);
+    try {
+      let lidosNovos: ArquivoLido[];
+      try {
+        lidosNovos = await Promise.all(novos.map((f) => plataforma.lerArquivo(f)));
+      } catch {
+        // O par já lido (e os arquivos dele) continua como estava: o nome mostrado bate com os guardados.
+        soErro(ERRO_ABRIR);
+        return;
+      }
+      const anteriores = arquivos[chave] ?? [];
+      const lidosAnteriores = await Promise.all(anteriores.map((f) => plataforma.lerArquivo(f).catch(() => null)));
+      const { avisoArquivoDeFora, importarCyberpunk, tipoArquivoCyberpunk } = await import('./importar');
+      // Um de cada tipo: o novo vence o anterior do mesmo tipo (e, entre os novos, o último).
+      const porTipo = new Map<'frames' | 'summary', { arquivo: File; lido: ArquivoLido }>();
+      anteriores.forEach((arquivo, i) => {
+        const lido = lidosAnteriores[i];
+        const tipo = lido ? tipoArquivoCyberpunk(lido.bytes) : null;
+        if (lido && tipo) porTipo.set(tipo, { arquivo, lido });
+      });
+      const deFora: string[] = [];
+      let reconhecidos = 0;
+      novos.forEach((arquivo, i) => {
+        const lido = lidosNovos[i] as ArquivoLido;
+        const tipo = tipoArquivoCyberpunk(lido.bytes);
+        if (tipo) {
+          porTipo.set(tipo, { arquivo, lido });
+          reconhecidos++;
+        } else {
+          deFora.push(avisoArquivoDeFora(lido.bytes, lido.nome));
+        }
+      });
+      if (reconhecidos === 0 && porTipo.size > 0) {
+        // Nenhum arquivo novo é do benchmark: o par já lido fica; só a mensagem (com o item certo).
+        soErro(deFora.join(' '));
+        return;
+      }
+      // Sem nada do benchmark nem antes: o leitor dá o erro (com o item certo), e o arquivo ainda vai
+      // pra pasta da rodada.
+      const juntos =
+        reconhecidos === 0
+          ? novos.map((arquivo, i) => ({ arquivo, lido: lidosNovos[i] as ArquivoLido }))
+          : [...porTipo.values()];
+      setArquivos((a) => ({ ...a, [chave]: juntos.map((j) => j.arquivo) }));
+      const nomes = juntos.map((j) => j.lido.nome).join(' + ');
+      const r = importarCyberpunk(
+        juntos.map((j) => ({ bytes: j.lido.bytes, nome: j.lido.nome })),
+        { cpu: perfil.specs.cpu.nome, gpu: perfil.specs.gpu.nome },
+      );
+      setEstadosJogos((v) => {
+        const atual = estadoDoJogo(jogo, v);
+        if (!r.ok) return { ...v, [jogo.id]: semLeitura(atual, nomes, r.erro) };
+        // O que o arquivo não trouxe (só o summary.json: sem os lows e o mínimo) continua com o que já
+        // estava digitado, agora como correção do importado.
+        const digitados = Object.fromEntries(
+          Object.entries(atual.estado === 'pendente' ? {} : (atual.valores ?? {})).filter(
+            ([k]) => r.importados[k] === undefined,
+          ),
+        );
+        return {
+          ...v,
+          [jogo.id]: {
+            estado: 'importado',
+            resolucao: atual.resolucao,
+            preset: atual.preset,
+            arquivo: nomes,
+            importados: r.importados,
+            avisos: [...r.avisos, ...deFora],
+            ...(Object.keys(digitados).length > 0 ? { valores: digitados } : {}),
+          },
+        };
+      });
+    } catch {
+      soErro(ERRO_LER);
+    } finally {
+      setLendo(null);
+    }
+  }
 
   function mudarCondicoes(mudar: Partial<CondicoesRascunho>) {
     setCondEditadas({ ...condicoes, ...mudar });
@@ -202,16 +725,18 @@ export function NovaRodada() {
       jogos: jogos.map((jogo) => ({ jogo, estado: estadoDoJogo(jogo, estadosJogos) })),
       condicoes: condicoesFinais(condicoes, versaoWindows),
     });
+    // Todo arquivo solto vai pra pasta da rodada, até o que não deu pra ler (o item ficou pendente),
+    // menos o que passa do teto da cópia (o item já avisou).
     const soltos: ArquivoDaRodada[] = [];
     for (const b of BATERIA) {
-      const arquivo = arquivos[b.id];
-      if (arquivo && estados[b.id].estado !== 'pendente' && estados[b.id].arquivo) soltos.push({ chave: b.id, arquivo });
+      if (!estados[b.id].arquivo) continue;
+      for (const arquivo of arquivos[b.id] ?? []) if (cabeNaPasta(arquivo)) soltos.push({ chave: b.id, arquivo });
     }
     for (const j of jogos) {
-      const arquivo = arquivos[`jogo:${j.id}`];
       const e = estadoDoJogo(j, estadosJogos);
-      if (arquivo && e.estado !== 'pendente' && e.arquivo && ID_JOGO_ARQUIVO.test(j.id)) {
-        soltos.push({ chave: `jogo:${j.id}`, arquivo });
+      if (!e.arquivo || !ID_JOGO_ARQUIVO.test(j.id)) continue;
+      for (const arquivo of arquivos[`jogo:${j.id}`] ?? []) {
+        if (cabeNaPasta(arquivo)) soltos.push({ chave: `jogo:${j.id}`, arquivo });
       }
     }
     try {
@@ -246,7 +771,7 @@ export function NovaRodada() {
         className={atual ? 'passo passo--atual' : 'passo'}
         acoes={
           atual ? null : (
-            <Button type="button" variant="outline" size="sm" onClick={() => setPasso(p)}>
+            <Button type="button" variant="outline" size="sm" onClick={() => irParaPasso(p)}>
               Abrir passo
             </Button>
           )
@@ -397,7 +922,7 @@ export function NovaRodada() {
                 </fieldset>
               )}
               <div className="botoes">
-                <Button type="button" onClick={() => setPasso(2)}>
+                <Button type="button" onClick={() => irParaPasso(2)}>
                   Continuar para a bateria
                 </Button>
               </div>
@@ -410,36 +935,125 @@ export function NovaRodada() {
           {painelPasso(
             2,
             <div className="passo-corpo">
-              <p className="mudo">Rode na ordem abaixo. Para cada teste, importe o arquivo ou digite o resultado.</p>
-              <ul className="bateria">
-                {BATERIA.map((item) => (
-                  <ItemBateriaView
-                    key={item.id}
-                    item={item}
-                    estado={estados[item.id]}
-                    notaSemImportar={notaSemImportar}
-                    arquivoDeExemplo={arquivoDeExemplo}
-                    versao={versoes[item.id] ?? ''}
-                    aoMudarVersao={(v) => setVersoes((atual) => ({ ...atual, [item.id]: v }))}
-                    aoArquivo={(arquivo) => {
-                      void plataforma.lerArquivo(arquivo).then((lido) => {
-                        setArquivos((a) => ({ ...a, [item.id]: arquivo }));
-                        // Os números digitados (se houver) continuam: o arquivo é o original guardado.
-                        setEstados((e) => ({
-                          ...e,
-                          [item.id]: { ...e[item.id], estado: e[item.id].valores ? 'digitado' : 'importado', arquivo: lido.nome },
-                        }));
-                      });
-                    }}
-                    aoDigitar={(valores) => setEstados((e) => ({ ...e, [item.id]: { ...e[item.id], estado: 'digitado', valores } }))}
-                  />
-                ))}
+              {achadosVisiveis.length > 0 ? (
+                <Achados
+                  itens={achadosVisiveis.map((a) => a.item)}
+                  usando={usandoAchados}
+                  nota={notaAchados}
+                  aoUsar={(chaves) => void usarAchados(chaves)}
+                  aoEscolherAMao={escolherAMao}
+                />
+              ) : null}
+              <div className="bateria-topo">
+                <p className="mudo">Rode na ordem abaixo. Para cada teste, importe o arquivo ou digite o resultado.</p>
+                {procurar ? (
+                  <div className="bateria-procura">
+                    <p className="mudo bateria-procura-texto" role="status">
+                      {mensagemDaProcura({
+                        procurando,
+                        procuraFeita,
+                        visiveis: achadosVisiveis.length,
+                        uso: usoAchados,
+                      })}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={procurando || usandoAchados}
+                      onClick={procurarDeNovo}
+                    >
+                      Procurar de novo
+                    </Button>
+                  </div>
+                ) : null}
+              </div>
+              <ul className="bateria" ref={listaBateria}>
+                {BATERIA.map((item) => {
+                  const e = estados[item.id];
+                  const ehHwinfo = item.id === 'hwinfo';
+                  const ehCpuz = item.id === 'cpuz';
+                  return (
+                    <ItemBateriaView
+                      key={item.id}
+                      item={item}
+                      estado={estadoParaMostrar(item.id, e)}
+                      arquivoDeExemplo={arquivoDeExemplo}
+                      lendo={lendo === item.id}
+                      versao={versoes[item.id] ?? ''}
+                      aoMudarVersao={(v) => setVersoes((atual) => ({ ...atual, [item.id]: v }))}
+                      aoArquivo={(arquivo) => {
+                        marcarFeito(item.id);
+                        void importarArquivoDoTeste(item.id, arquivo);
+                      }}
+                      aoDigitar={(valores) => {
+                        marcarFeito(item.id);
+                        // CPU-Z: a versão do benchmark da rodada anterior entra sugerida (dá pra mudar).
+                        if (ehCpuz && versaoCpuzAnterior && versoes.cpuz === undefined) {
+                          setVersoes((atual) => ({ ...atual, cpuz: versaoCpuzAnterior }));
+                        }
+                        setEstados((todos) => {
+                          const atual = todos[item.id];
+                          // Importado: "Editar números" guarda só a correção (o resto continua do arquivo).
+                          if (atual.estado === 'importado') {
+                            return {
+                              ...todos,
+                              [item.id]: { ...atual, valores: Object.keys(valores).length ? valores : undefined },
+                            };
+                          }
+                          return { ...todos, [item.id]: { ...atual, estado: 'digitado', valores, erro: undefined } };
+                        });
+                      }}
+                      pastaLog={pastaLog}
+                      abrirComoPegar={comoPegarAbreSozinho({ ...estadoProcura, pendente: e.estado === 'pendente' })}
+                      {...(ehCpuz
+                        ? {
+                            rotuloVersao: 'Versão do benchmark',
+                            placeholderVersao: versaoCpuzAnterior ? `Ex.: ${versaoCpuzAnterior}` : 'Ex.: 17.01.64',
+                            dicaVersao: versaoCpuzAnterior
+                              ? `A CPUID Benchmark Version (embaixo da aba Bench). Na rodada anterior: ${versaoCpuzAnterior}; use a mesma.`
+                              : 'A CPUID Benchmark Version (embaixo da aba Bench). Use a mesma em todas as rodadas.',
+                          }
+                        : {})}
+                      acoesExtras={
+                        ehHwinfo ? (
+                          <div className="bench-marca">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => setMarcas((m) => ({ ...m, inicio: new Date().toISOString() }))}
+                            >
+                              {marcas.inicio ? 'Marcar o início de novo' : 'Marcar início da bateria'}
+                            </Button>
+                            <span className="mudo bench-marca-texto" role="status">
+                              {marcas.inicio ? `Início marcado às ${horaCurta(marcas.inicio)}.` : ''}
+                            </span>
+                          </div>
+                        ) : undefined
+                      }
+                      depoisDosLidos={
+                        ehHwinfo && e.estado === 'importado' && e.serie && e.serie.length > 1 && e.trechos ? (
+                          <ConferirTrechos
+                            serie={e.serie}
+                            trechos={e.trechos}
+                            inicioLog={e.inicioLog}
+                            importados={e.importados}
+                            confirmados={Boolean(e.trechosConfirmados)}
+                            lendo={lendoTrechos}
+                            erro={erroTrechos || undefined}
+                            aoConfirmar={(t) => void confirmarTrechos(t)}
+                          />
+                        ) : undefined
+                      }
+                    />
+                  );
+                })}
               </ul>
               <div className="botoes">
-                <Button type="button" variant="outline" onClick={() => setPasso(1)}>
+                <Button type="button" variant="outline" onClick={() => irParaPasso(1)}>
                   Voltar
                 </Button>
-                <Button type="button" onClick={() => setPasso(3)}>
+                <Button type="button" onClick={() => irParaPasso(3)}>
                   Continuar para os jogos
                 </Button>
               </div>
@@ -456,25 +1070,16 @@ export function NovaRodada() {
                 rodadas={rodadas}
                 arquivoDeExemplo={arquivoDeExemplo}
                 estados={estadosJogos}
+                lendo={lendo?.startsWith('jogo:') ? lendo.slice(5) : null}
                 aoMudar={(id, e) => setEstadosJogos((v) => ({ ...v, [id]: e }))}
-                aoArquivo={(jogo, arquivo) => {
-                  void plataforma.lerArquivo(arquivo).then((lido) => {
-                    setArquivos((a) => ({ ...a, [`jogo:${jogo.id}`]: arquivo }));
-                    setEstadosJogos((v) => {
-                      const atual = estadoDoJogo(jogo, v);
-                      return {
-                        ...v,
-                        [jogo.id]: { ...atual, estado: atual.valores ? 'digitado' : 'importado', arquivo: lido.nome },
-                      };
-                    });
-                  });
-                }}
+                aoArquivos={(jogo, novos) => void importarArquivosDoJogo(jogo, novos)}
+                depoisDaProcura={depoisDaProcura}
               />
               <div className="botoes">
-                <Button type="button" variant="outline" onClick={() => setPasso(2)}>
+                <Button type="button" variant="outline" onClick={() => irParaPasso(2)}>
                   Voltar
                 </Button>
-                <Button type="button" onClick={() => setPasso(4)}>
+                <Button type="button" onClick={() => irParaPasso(4)}>
                   Continuar para concluir
                 </Button>
               </div>
@@ -506,11 +1111,12 @@ export function NovaRodada() {
                 <tbody>
                   {BATERIA.map((b) => {
                     const e = estados[b.id];
+                    const editado = e.estado === 'importado' && Object.keys(e.valores ?? {}).length > 0;
                     return (
                       <tr key={b.id}>
                         <th scope="row">{b.nome}</th>
                         <td className={e.estado === 'pendente' ? 'mudo' : 'cor-ok'}>
-                          {rotuloEstado(e.estado, arquivoDeExemplo)}
+                          {rotuloEstado(e.estado, editado)}
                           {e.estado !== 'pendente' && e.arquivo ? `: ${e.arquivo}` : null}
                         </td>
                       </tr>
@@ -539,7 +1145,7 @@ export function NovaRodada() {
                 </p>
               ) : null}
               <div className="botoes">
-                <Button type="button" variant="outline" onClick={() => setPasso(3)} disabled={salvando}>
+                <Button type="button" variant="outline" onClick={() => irParaPasso(3)} disabled={salvando}>
                   Voltar
                 </Button>
                 {exemplo ? (

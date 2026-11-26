@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
-import type { Peca, Perfil } from '../src/domain/tipos';
+import type { Peca, Perfil, Preparacao } from '../src/domain/tipos';
 
 /** Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`). */
 const MIGRACOES: readonly string[] = [
@@ -114,6 +114,14 @@ function limparPeca(peca: Peca): Peca {
   return { tipo: peca.tipo, nome: peca.nome, detalhes: { ...peca.detalhes } };
 }
 
+function limparPreparacao(p: Preparacao): Preparacao {
+  return {
+    feitos: [...new Set(p.feitos)],
+    concluida: p.concluida,
+    ...(p.pastaLogHwinfo === undefined ? {} : { pastaLogHwinfo: p.pastaLogHwinfo }),
+  };
+}
+
 /**
  * Cópia só com os campos do `Perfil`: o `migrarPerfil` confere a forma, mas mantém os campos
  * desconhecidos, e o que vem do renderer não pode levar extras pro banco. Quem chama já conferiu.
@@ -125,6 +133,7 @@ export function limparPerfil(perfil: Perfil): Perfil {
     iniciais: perfil.iniciais,
     boasVindasConcluida: perfil.boasVindasConcluida,
     ...(perfil.specsDeExemplo === undefined ? {} : { specsDeExemplo: perfil.specsDeExemplo }),
+    ...(perfil.preparacao === undefined ? {} : { preparacao: limparPreparacao(perfil.preparacao) }),
     jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
     specs: {
       cpu: limparPeca(specs.cpu),

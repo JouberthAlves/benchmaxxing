@@ -13,7 +13,7 @@
 **Mexeu no PC? Prove no placar.**<br>
 Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num ranking.
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.7.0_beta-1fb8a8?style=flat-square" alt="Versão 0.7.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.8.0_beta-1fb8a8?style=flat-square" alt="Versão 0.8.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
 [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
@@ -77,17 +77,18 @@ App de desktop:
 - [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): por enquanto guarda o perfil
 - [ ] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos)
 - [ ] Salvar cada rodada numa pasta, com os arquivos originais copiados e um resumo
-- [ ] Rodar o Cinebench pela linha de comando (a Maxon agora só oferece o 2026, que não se compara com o 2024: a decidir)
+- [x] Processador só com o CPU-Z: o Cinebench saiu da bateria (o app não roda programa pela linha de comando)
 
 Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
 
-- [ ] HWiNFO: log de sensores em CSV (o 8.60 em Windows pt-BR sai em UTF-8 com BOM e ponto decimal; detectar pelo arquivo)
-- [ ] CPU-Z: TXT do teste de benchmark
-- [ ] FurMark 2: CSV de pontuação
-- [ ] CrystalDiskMark: TXT (UTF-16)
-- [ ] Cyberpunk 2077: `summary.json` e `frames.csv` (jogo acompanhado, fora da nota; confere o FPS estimado)
+- [x] HWiNFO: um log de sensores em CSV do começo ao fim da bateria; o app acha o trecho de cada teste (UTF-8 com BOM ou windows-1252, vírgula ou ponto e vírgula, ponto ou vírgula decimal: tudo detectado pelo arquivo; os nomes das colunas em inglês ainda sem amostra)
+- [x] CPU-Z: fica digitado (o relatório TXT do CPU-Z não traz a pontuação do Bench)
+- [x] FurMark 2: `_scores.csv` (a última linha, a mais recente)
+- [x] CrystalDiskMark: TXT (ASCII, UTF-8 ou UTF-16)
+- [x] Cyberpunk 2077: `summary.json` e `frames.csv` (jogo acompanhado, fora da nota; 1% low, 0,1% low e o pior quadro saem do `frames.csv`)
 - [ ] Jogos acompanhados: CapFrameX (JSON/CSV) e PresentMon (CSV)
-- [ ] Arrastar o arquivo de verdade na área de soltar
+- [x] Arrastar o arquivo de verdade na área de soltar (os números são lidos no navegador e no desktop)
+- [ ] Amostra real de um log do HWiNFO de uma bateria inteira (hoje o teste junta trechos reais)
 
 Base de dados e nota:
 
@@ -115,11 +116,10 @@ Todos os programas são gratuitos.
 
 | Programa | Mede | Como entra no app |
 |---|---|---|
-| HWiNFO | Temperatura e sensores durante a bateria toda | Log em CSV |
-| Cinebench 2024 | CPU (multi e single) | Linha de comando no app de desktop; no navegador, digitado |
-| CPU-Z | CPU (multi e single) | TXT ou digitado |
-| FurMark 2 | GPU | CSV |
-| CrystalDiskMark | Leitura e escrita do disco | TXT |
+| HWiNFO | Temperatura, uso e consumo durante a bateria toda | Log em CSV (um só, ligado do começo ao fim) |
+| CPU-Z bench | CPU (single e multi) | Digitado (aba Bench, "This Processor") |
+| FurMark 2 | GPU (OpenGL, 1920×1080, 60 s) | `_scores.csv` |
+| CrystalDiskMark | Leitura e escrita do disco (1 GiB, 3 passadas) | TXT |
 | Cyberpunk 2077 (jogo acompanhado, opcional) | FPS real num jogo | `summary.json` e `frames.csv`; fica fora da nota |
 
 O 3DMark ficou de fora: a versão grátis não salva o resultado em arquivo.
@@ -134,7 +134,7 @@ nota geral = soma(peso × nota da peça) ÷ soma dos pesos
 
 | Peça | Peso (provisório) | De onde vem a nota |
 |---|---|---|
-| CPU | 25% | Cinebench 2024 e CPU-Z |
+| CPU | 25% | CPU-Z bench |
 | GPU | 30% | FurMark 2 |
 | Armazenamento | 10% | CrystalDiskMark, NVMe × SATA |
 | RAM | 10% | Quantidade, frequência e dual channel |

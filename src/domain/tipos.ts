@@ -29,14 +29,55 @@ export interface Specs {
   armazenamento: Armazenamento[];
 }
 
-/** v0.4.0: o Cyberpunk 2077 saiu da bateria e virou um jogo acompanhado (ver MedicaoJogo). */
+/**
+ * v0.4.0: o Cyberpunk 2077 saiu da bateria e virou um jogo acompanhado (ver MedicaoJogo).
+ * v0.8.0: o Cinebench 2024 saiu da bateria (processador só com o CPU-Z); 'cinebench2024' continua
+ * aqui só pra ler rodada antiga (exemplo ou salva).
+ */
 export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo';
+
+/** Os testes que a Nova rodada pede (v0.8.0): a bateria sem o Cinebench. */
+export type IdBateria = Exclude<IdBench, 'cinebench2024'>;
+
+/**
+ * Um ponto do log do HWiNFO (v0.8.0): `t` em segundos desde o início do log; cada sensor em null
+ * quando a coluna não existe no log (ou a célula veio vazia).
+ */
+export interface PontoSerie {
+  t: number;
+  cpuUso: number | null;
+  gpuUso: number | null;
+  tempCpu: number | null;
+  tempGpu: number | null;
+  hotspot: number | null;
+  pptCpu: number | null;
+  potGpu: number | null;
+  tempDiscoMax: number | null;
+  /** Estrangulamento térmico da CPU (HTC ou PROCHOT) nesse ponto. */
+  estrangCpu: boolean;
+}
+
+/** O teste a que cada trecho do log do HWiNFO pertence (`parado` = a base de temperatura). */
+export type TesteTrecho = 'parado' | 'cpuz' | 'furmark' | 'crystaldiskmark';
+
+/** Trecho do log achado pra um teste, em segundos desde o início do log. */
+export interface TrechoBateria {
+  teste: TesteTrecho;
+  inicio: number;
+  fim: number;
+  /** baixa = achado sem a marca do teste (ou fora do padrão esperado). */
+  confianca: 'alta' | 'baixa';
+}
 
 export interface ResultadoBench {
   bench: IdBench;
   origem: 'importado' | 'digitado';
   valores: Record<string, number>;
   arquivo?: string;
+  /** v0.8.0, só do HWiNFO importado: a série reduzida do log (pro Comparar). */
+  serie?: PontoSerie[];
+  /** v0.8.0, só do HWiNFO importado: o trecho de cada teste no log. */
+  trechos?: TrechoBateria[];
 }
 
 export interface Condicoes {
@@ -135,6 +176,22 @@ export type SpecsPerfil = Omit<Specs, 'placa' | 'fonte'> & {
   fonte: Specs['fonte'] | null;
 };
 
+/** Os programas da tela "Preparar a bateria" (v0.8.0). O Cyberpunk 2077 só aparece se for acompanhado. */
+export type IdPreparacao = IdBateria | 'cyberpunk';
+
+/**
+ * O que a pessoa já deixou pronto na "Preparar a bateria" (v0.8.0). Campo opcional do perfil: a
+ * versão do perfil continua 1.
+ */
+export interface Preparacao {
+  /** Os programas marcados como "Já fiz". */
+  feitos: IdPreparacao[];
+  /** Pasta onde o log do HWiNFO é salvo (e onde a Nova rodada procura o log e o CrystalDiskMark). */
+  pastaLogHwinfo?: string;
+  /** "Concluir" na Preparar: ela não abre mais sozinha antes da primeira rodada. */
+  concluida: boolean;
+}
+
 export interface Perfil {
   /** Versão do formato gravado (hoje 1). Perfil sem versão é migrado ao ler (ver migrarPerfil). */
   versao?: 1;
@@ -145,4 +202,6 @@ export interface Perfil {
   boasVindasConcluida: boolean;
   /** true quando as peças vieram do PC de exemplo (mostra o selo EXEMPLO). */
   specsDeExemplo?: boolean;
+  /** v0.8.0: o que já foi preparado na "Preparar a bateria". */
+  preparacao?: Preparacao;
 }

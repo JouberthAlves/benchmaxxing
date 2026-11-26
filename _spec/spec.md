@@ -905,3 +905,215 @@ ponto, escala); o perfil com DDR5 aceito.
 O mesmo da 0.6.0: não roda `npm start`, `package` nem `make`, não abre navegador nem tira print, não commita, não mexe
 em `CHANGELOG.md`, versão do `package.json` nem `_spec/`. Pode rodar o comando do PowerShell do item 5 uma vez pra
 copiar o formato do JSON pro teste (sem números de série). Fecha com `npm run typecheck`, `lint`, `test` e `build`.
+
+---
+
+# v0.8.0: importadores e tutoriais (2026-11-26, PC de casa)
+Decisões do usuário (2026-11-26):
+- **Processador só com o CPU-Z** ("Sim, só o CPU-Z"): o Cinebench sai da bateria do app. Some a dúvida 2024 × 2026 e o
+  app não roda programa pela linha de comando.
+- **HWiNFO: um log só**, ligado do começo ao fim da bateria. O app acha o trecho de cada teste e mostra pra conferir.
+  Ligado sempre, em todas as rodadas (o efeito no CPU-Z, se houver, fica igual dos dois lados).
+- **CapFrameX e PresentMon: depois.** Outros jogos seguem digitados.
+- **Mínimo do Cyberpunk = o pior quadro do `frames.csv`** (o `minFps` do summary não é o pior quadro).
+- **Tutoriais de como tirar cada arquivo**, os três jeitos juntos (A: tela "Preparar a bateria"; B: "Como pegar o
+  arquivo" em cada teste; C: o app procura os arquivos sozinho). Imagens em desenho simples no estilo do app, não print.
+  **A parte de tela (A, B, C) está na seção "Parte 2" abaixo, escrita depois dos esqueletos aprovados.**
+
+## Parte 1: leitores de arquivo (sem tela nova)
+Tudo em funções puras em `src/domain/importar/` (uma por formato), recebendo os **bytes** (`Uint8Array`) e o nome do
+arquivo, devolvendo `{ ok: true, valores, detalhes, avisos } | { ok: false, erro }` com `erro` em português simples
+pra mostrar na tela. Usadas igual no navegador (`File.arrayBuffer()`) e no desktop. Fixtures reais em
+`src/domain/importar/fixtures/` (o `.gitattributes` já guarda `fixtures/` byte a byte), recortadas pra ficarem
+pequenas e **sem dados pessoais** (nome de usuário em caminho, número de série).
+
+### Bateria
+- `BATERIA` fica com 4 itens: HWiNFO, CPU-Z bench, FurMark 2, CrystalDiskMark. `completa` = os 4 feitos.
+- `IdBench` continua aceitando `'cinebench2024'` só pra ler rodada antiga (exemplo ou salva); não aparece na Nova
+  rodada. Ajustar dados de exemplo, telas e textos que citam Cinebench (README, tabela da bateria e da nota: "CPU =
+  CPU-Z bench").
+- CPU-Z: **só digitado** (o relatório TXT do CPU-Z não traz a pontuação do Bench; conferido na amostra de 2026-11-26).
+  `importa: null`. O texto do item explica onde ler os números (aba Bench, "This Processor", single e multi).
+
+### HWiNFO (CSV de sensores) — `lerHwinfo`
+- Codificação pelo arquivo: BOM UTF-8 (`EF BB BF`) → UTF-8; sem BOM → tenta UTF-8 e, se tiver byte inválido,
+  windows-1252. Separador: vírgula ou ponto e vírgula, decidido pela 1ª linha. Decimal: ponto ou vírgula, decidido
+  pelos valores (nunca pela região do Windows). Fim de linha CRLF ou LF. Vírgula sobrando no fim da linha.
+- Data `DD.MM.AAAA` e hora `H:M:S.mmm` com campos sem zero à esquerda (`21:32:9.780`). Linhas de rodapé (cabeçalho
+  repetido e linha de grupos "Sistema: …", "CPU [#0]: …") ignoradas como dado, mas a linha de grupos serve pra separar
+  colunas de nome repetido (2 discos).
+- Colunas achadas por **apelidos pt-BR e en-US** (en-US não verificado: não há amostra; deixar os apelidos em inglês
+  num lugar só pra ajustar depois): uso total da CPU (`Uso total da CPU [%]` / `Total CPU Usage [%]`); temperatura da
+  CPU (`CPU (Tctl/Tdie) [°C]`, senão `CPU Package [°C]` pra Intel); PPT/potência da CPU (`CPU PPT [W]` / `CPU Package
+  Power [W]`); estrangulamento (`Estrangulamento térmico (HTC)`, `(PROCHOT CPU)` / `Thermal Throttling (HTC)`, `(PROCHOT
+  CPU)`, e o equivalente Intel se achar); uso da GPU (`Utilização de GPU [%]` / `GPU Utilization [%]`, ou D3D);
+  temperatura da GPU (`Temperatura GPU [°C]` / `GPU Temperature [°C]`); hotspot (`GPU Hot Spot Temperatura (Max)` /
+  `GPU Hot Spot Temperature`); potência da GPU (a maior coluna `[W]` da GPU que tiver "total"/"máxima"/"board", senão
+  a do núcleo); temperatura dos discos (`Temperatura do disco` / `Drive Temperature`, todas). Coluna que não existe:
+  o valor fica `null`, com aviso, sem derrubar a leitura.
+- Série: `{ t: segundos desde o início, cpuUso, gpuUso, tempCpu, tempGpu, hotspot, pptCpu, potGpu, tempDiscoMax,
+  estrangCpu: boolean }` por linha.
+- **Trechos (função `acharTrechos(serie, marcas?)`):**
+  - `parado`: o primeiro bloco contínuo de ≥ 30 s com CPU < 15% e GPU < 15% (base de temperatura).
+  - `cpuz`: blocos de ≥ 10 s com CPU ≥ 80% e GPU < 30%. O mais longo (stress) e o anterior mais curto (bench) entram
+    juntos como "CPU-Z".
+  - `furmark`: blocos de ≥ 20 s com GPU ≥ 85%.
+  - `crystaldiskmark`: depois dos outros, bloco em que a temperatura de algum disco sobe ≥ 3 °C com CPU < 50% e GPU <
+    30%.
+  - Pequenas quedas (< 5 s) dentro de um bloco não o quebram.
+  - `marcas` opcionais (hora em que o usuário marcou cada teste como feito na Nova rodada, ver Parte 2) desempatam: o
+    trecho achado mais perto da marca, antes dela, ganha.
+  - Cada trecho: `{ teste, inicio, fim, confiança: 'alta' | 'baixa' }` (baixa = achado sem marca ou fora do padrão).
+- **Valores tirados** (vão em `ResultadoBench.valores` do `hwinfo`, chaves estáveis):
+  `tempParadoCpu`, `tempParadoGpu` (média do trecho parado); `tempMaxCpu`, `tempMediaCpu`, `pptMaxCpu` (no CPU-Z);
+  `tempMaxGpu`, `hotspotMaxGpu`, `potMaxGpu` (no FurMark); `tempMaxDisco` (no CrystalDiskMark); `estrangulou` = 1 se
+  houve HTC ou PROCHOT em qualquer trecho de carga (0 se não; ausente se a coluna não existe). `tempMaxCpu` e
+  `tempMaxGpu` continuam com o mesmo nome (o gráfico de linha do Ranking já usa).
+- `detalhes`: a série reduzida (no máximo ~600 pontos, média por janela) e os trechos, pra o Comparar e a conferência.
+  Guardar no `ResultadoBench` um campo opcional novo `serie?` e `trechos?` (tipo novo, validado no `ehRodada`).
+- Amostras: `Documentos/logs/log_cpuz.CSV` (CPU-Z com carga), `log_idle.CSV` (parado), `log_1min.CSV` (2026-11-26).
+  Não há log de uma bateria inteira: montar no teste uma série sintética juntando trechos reais (parado + CPU-Z) e
+  uma rampa de GPU, e marcar no código que falta uma amostra real de bateria inteira.
+
+### FurMark 2 (`_scores.csv`) — `lerFurmark`
+- CSV com cabeçalho `date,demo,platform,vendor,renderer,api_version,width,height,fullscreen,antialiasing,duration,
+  max_gpu_temp,score,avg_fps,min_fps,max_fps`; data `AAAA.MM.DD@HH:MM:SS`. O arquivo guarda o histórico: pega a
+  **última linha** (a mais recente) e avisa se ela é de antes do início da rodada.
+- `valores`: `pontos` (score), `fpsMedio` (avg_fps), `fpsMin`, `tempMaxGpu` (max_gpu_temp, só do núcleo).
+  `detalhes`: `demo` (ex. `furmark-gl`), API, resolução (`width×height`), duração em s, nome da GPU (`renderer`).
+- Aviso quando a linha não é OpenGL 1080p de 60 s (as condições fixas da bateria): "Este teste não foi no padrão da
+  bateria (OpenGL, 1920×1080, 60 s): a comparação pode não valer."
+- Amostras: `C:/Users/alves/Desktop/www/antes/furmark-_scores.csv` (27 linhas, NVIDIA 3440×1440 e AMD 1080p).
+
+### CrystalDiskMark (TXT) — `lerCrystalDiskMark`
+- Texto ASCII/UTF-8 (ou UTF-16 com BOM, por garantia), CRLF. Os rótulos saem em inglês mesmo com o programa em
+  português (conferido): blocos `[Read]` e `[Write]`, linhas `SEQ 1MiB (Q= 8, T= 1): 5388.055 MB/s [...]` e `RND 4KiB
+  (Q= 1, T= 1): 48.633 MB/s`, depois `Profile`, `Test: 1 GiB (x3) [C: 49% (459/930GiB)]`, `Date: 2026/11/26 3:22:27`,
+  `OS: …`.
+- `valores` (os 4 que o app já usa): `leituraSeq` = Read SEQ1M Q8T1, `escritaSeq` = Write SEQ1M Q8T1, `leitura4k` =
+  Read RND4K Q1T1, `escrita4k` = Write RND4K Q1T1. `detalhes`: os 8 resultados, perfil, tamanho e passadas, unidade
+  testada (`C:`), data.
+- Aviso quando não é 1 GiB × 3 ("fora do padrão da bateria").
+- Amostra: `C:/Users/alves/Documents/logs/CrystalDiskMark_20261126032219.txt`.
+
+### Cyberpunk 2077 (`summary.json` + `frames.csv`) — `lerCyberpunk`
+- Aceita os dois arquivos da mesma pasta de benchmark (soltar os dois juntos, ou um de cada vez). Do `summary.json`:
+  `averageFps`, `gameVersion`, `cpuName`, `gpuName`, preset e resolução se houver. Do `frames.csv` (cabeçalho com 7
+  nomes e linhas com 6 valores: ler por posição; coluna 2 = tempo do quadro em ms; aceitar espaço depois da vírgula):
+  `low1` = média do 1% de quadros mais lentos (em FPS), `low01` = o mesmo pro 0,1%, `minimo` = FPS do pior quadro.
+- Só o summary: `fpsMedio` e aviso "Sem o frames.csv não dá pra calcular 1% low, 0,1% low e mínimo: solte também o
+  frames.csv da mesma pasta". Só o frames: calcula tudo, inclusive o FPS médio.
+- Conferência com o PC: se `cpuName`/`gpuName` não batem com o perfil, aviso "Este arquivo parece ser de outro PC".
+- Pasta de benchmark vazia é ignorada (vale pra Parte 2, procura automática).
+- Amostra: `C:/Users/alves/Documents/CD Projekt Red/Cyberpunk 2077/benchmarkResults/benchmark_2026-11-17_21-52-24/`
+  (média 44,32; 1% low ≈ 35,50; 0,1% low ≈ 33,96; pior quadro ≈ 33,61).
+
+### Ligar na Nova rodada
+- Soltar/escolher arquivo: lê (navegador e desktop), preenche os números e marca **"importado"**; mostra os avisos
+  embaixo do item; erro de leitura vira mensagem no item, sem travar, e o item segue pendente (o original ainda vai
+  pra pasta, no desktop, se o usuário salvar). Os números importados podem ser corrigidos à mão ("Editar números").
+- Arquivo no item errado (ex.: o CSV do FurMark solto no HWiNFO): o leitor do item falha, e a mensagem sugere o item
+  certo se algum outro leitor reconhecer o arquivo (`reconhecer(bytes, nome)` testa os 4 formatos).
+- Jogos (passo 3): o Cyberpunk usa `lerCyberpunk`; outros jogos seguem digitados.
+- Comparar: o gráfico de temperatura usa a `serie` e os `trechos` reais quando existirem (faixas por teste), senão o
+  que já faz hoje.
+- Os textos "Os números dele entram na versão 0.8.0" saem.
+
+### Testes (Vitest)
+Cada leitor com as fixtures reais (e casos quebrados: arquivo vazio, cortado no meio, cabeçalho de outro programa,
+vírgula decimal, sem BOM em windows-1252, UTF-16 no CDM); `acharTrechos` com a série sintética e com marcas;
+`reconhecer`; o Cyberpunk batendo 44,32 / 35,50 / 33,96 / 33,61 (2 casas, tolerância 0,01).
+
+### O que quem coda NÃO faz (Parte 1)
+Não mexe nas telas de tutorial (Parte 2, ainda não escrita), não roda `npm start`/`package`/`make`, não abre navegador,
+não commita, não mexe em `CHANGELOG.md`, versão nem `_spec/`. Fecha com `typecheck`, `lint`, `test` e `build`.
+
+## Parte 2: tutoriais (esqueletos aprovados pelo usuário em 2026-11-26)
+Referência visual: `docs/tutoriais.html` (artifact https://claude.ai/artifact/G9wHVUZxhrnYDUw3ph968C). Seguir o layout,
+os textos e a ordem de lá, com os controles do shadcn (Checkbox, Button, Collapsible/Accordion pro "Como pegar o
+arquivo" — instalar pelo registro se faltar) e as regras de movimento do app. Imagens = **desenhos** (componente
+`DesenhoJanela` em SVG/HTML com os tokens: janela, menu, botões e o alvo numerado com o anel da marca), nunca print.
+Textos dos passos num arquivo só, `src/tutoriais/passos.ts`, por programa, fáceis de ajustar.
+
+### A · Preparar a bateria
+- Tela nova `src/screens/Preparar/Preparar.tsx`, sem aba própria: abre **antes da primeira rodada** (ao entrar na Nova
+  rodada sem nenhuma rodada salva e sem a preparação concluída) e pelo botão "Preparar a bateria" no Meu PC.
+- Um cartão por programa: HWiNFO, CPU-Z, FurMark 2, CrystalDiskMark, Cyberpunk 2077 (opcional; só se o jogo estiver
+  nos acompanhados). Cada um: o que mede, passos numerados, desenho quando houver o que clicar, botão "Abrir o site
+  oficial" (desktop: `shell.openExternal` pela ponte, só `https:` de uma lista fixa de domínios oficiais; navegador:
+  link normal) e o "Já fiz" (Checkbox). Contagem "N de M prontos" com barra. "Pular por agora" e "Concluir".
+- HWiNFO: um passo "Escolha a pasta do log" (desktop: diálogo de pasta do sistema pelo main, `dialog.showOpenDialog`
+  com `openDirectory`; o padrão é `Documentos\logs`); a pasta escolhida fica salva (é a que o C procura).
+- CPU-Z: mostra a versão em uso se o usuário informou numa rodada anterior ("use sempre a mesma versão").
+- Estado salvo no perfil (campo novo opcional `preparacao?: { feitos: string[]; pastaLogHwinfo?: string; concluida:
+  boolean }`, validado em `domain/perfil.ts`, versão do perfil continua 1 porque é opcional).
+- Links oficiais: HWiNFO `https://www.hwinfo.com/download/`, CPU-Z `https://www.cpuid.com/softwares/cpu-z.html`,
+  FurMark 2 `https://geeks3d.com/furmark/downloads/`, CrystalDiskMark
+  `https://crystalmark.info/en/software/crystaldiskmark/`.
+
+### B · "Como pegar o arquivo" em cada teste
+- Em cada item da bateria (passo 2) e no Cyberpunk (passo 3): bloco recolhível fechado por padrão, aberto sozinho no
+  item que ficou pendente depois do C. Passos numerados + desenho + caminho em fonte mono + botão "Abrir a pasta"
+  (desktop: abre a pasta onde o arquivo sai, validada; navegador: não aparece).
+- Conteúdo:
+  - **HWiNFO:** antes de começar a bateria, clique no botão de log (desenho) e salve em `<pasta do A>`; ao terminar
+    tudo, clique de novo pra parar; solte o CSV.
+  - **CPU-Z:** aba Bench → Bench CPU; os números ficam em "This Processor" (single e multi); digite aqui. (Sem
+    arquivo.)
+  - **FurMark 2:** rode no padrão; o resultado vai sozinho pro `_scores.csv` na pasta do FurMark; o app pega a última
+    linha.
+  - **CrystalDiskMark:** All (1 GiB × 3) → Arquivo → Salvar (Texto) → `Documentos\logs`; alternativa: Ctrl+C e colar
+    no Bloco de Notas.
+  - **Cyberpunk:** Configurações → Gráficos → Executar benchmark; os arquivos saem em
+    `Documentos\CD Projekt Red\Cyberpunk 2077\benchmarkResults\benchmark_<data>`: solte o `summary.json` e o
+    `frames.csv` juntos.
+- O item do HWiNFO ganha o botão **"Marcar início da bateria"** (grava a hora) e cada teste grava a hora em que foi
+  marcado como feito: são as `marcas` que o `acharTrechos` usa.
+
+### C · O app procura sozinho (só desktop)
+- No topo do passo 2, ao abrir: o main procura arquivos **de hoje** (modificados desde o início da rodada, ou nas
+  últimas 12 h se não houver marca):
+  - HWiNFO: `*.csv` na pasta do log escolhida no A (o mais recente);
+  - FurMark 2: `_scores.csv` nas pastas comuns de instalação (`C:\Program Files\Geeks3D\FurMark2_x64` e
+    `%LOCALAPPDATA%`), se a última linha for de hoje;
+  - Cyberpunk: a pasta `benchmark_*` mais recente em `Documentos\CD Projekt Red\Cyberpunk 2077\benchmarkResults` que
+    tenha `summary.json` (pasta vazia é ignorada);
+  - CrystalDiskMark: `CrystalDiskMark_*.txt` de hoje na pasta do log.
+- Cartão "Achei N arquivos de hoje" com Checkbox por arquivo (marcados), nome, de onde veio e para qual teste vai;
+  "Usar os N" (lê cada um com os leitores da Parte 1 e preenche os itens, como se tivessem sido soltos) e "Escolher à
+  mão" (fecha o cartão). Nada entra sem esse clique. Nenhum arquivo achado: o cartão não aparece.
+- IPC novo `arquivos:procurar` (devolve só caminho, nome, data e tamanho; caminhos validados nas pastas permitidas) e
+  `arquivos:ler` (bytes de um caminho que veio do `procurar`, até 100 MB). `dialog:escolherPasta` e
+  `abrir:siteOficial` (lista fixa). Mesma conferência de remetente da 0.6.0.
+- **Conferência dos trechos do HWiNFO:** depois que o log entra (solto ou achado), um painel com a linha do tempo
+  (faixas coloridas por teste nas cores das peças, horário nas pontas) e as etiquetas dos valores (pico da CPU no
+  CPU-Z, pico e hotspot da GPU no FurMark, estrangulamento). Ajuste: arrastar as bordas de uma faixa **ou** (acessível
+  por teclado) dois campos de horário início/fim por trecho; "Confirmar trechos". Trecho de confiança baixa vem
+  marcado "confira".
+
+### Testes
+Validação do `preparacao` no perfil; a lista de domínios oficiais (recusa outro host, `http:`); a procura (função pura
+que filtra uma lista de arquivos por pasta, padrão e data, testada sem disco); a validação de caminho do
+`arquivos:ler` (fora das pastas → recusa).
+
+### Interface real dos programas (prints do usuário, 2026-11-26) — vale por cima dos passos acima
+Os textos dos passos e os desenhos seguem estes nomes exatos:
+- **HWiNFO 8.60 (em português):** janela "Estado dos sensores"; o log começa e para no botão da **folha com o "+"
+  verde** da barra de baixo, à direita do relógio do tempo decorrido (os outros botões: setas, rede, relógio de
+  zerar, engrenagem, X). Desenho: a barra de baixo com esse botão marcado.
+- **CrystalDiskMark 9.0.3:** no topo, três campos: **3** (passadas), **1GiB**, **C:** (disco) e **MB/s**; botão verde
+  **All** à esquerda. Menu **Arquivo → "Save (text)"** (atalho **Ctrl+T**; o menu fica em inglês mesmo com o programa
+  em português). Alternativa: **Arquivo → Copiar** (Ctrl+Shift+C) e colar no Bloco de Notas. Desenho: os 3 campos e o
+  All marcados (1, 2), depois Arquivo → Save (text) (3).
+- **FurMark 2.11:** à esquerda, **Graphics Test: FurMark**, **3D API: OpenGL**, **Resolution: 1920x1080 (FHD)**; o
+  resultado com pontuação sai do botão laranja **"BENCHMARK Preset 1920x1080"** (60 s fixos do preset). O botão
+  "RUN TEST" é só stress e **não** grava pontuação: avisar. Desenho: 3D API e o botão do preset marcados.
+- **CPU-Z (o usuário usa a edição MSI 2.20.2; a edição padrão da CPUID tem as mesmas abas):** aba **Bench** → botão
+  **Bench CPU**; os números ficam em **"This Processor"** em **CPU Single Thread** e **CPU Multi Thread**; ao lado,
+  **Stress CPU**. Embaixo, "CPUID Benchmark Version 17.01.64": é **essa** versão que precisa ser a mesma entre rodadas
+  (guardar em `versoesProgramas.cpuz`; o app sugere o valor da rodada anterior).
+- **Protocolo do CPU-Z na bateria** (com o log do HWiNFO ligado): 1) **Bench CPU** e digitar single e multi; 2)
+  **Stress CPU** por **10 minutos** e parar (é o trecho que dá a temperatura de carga do processador). O passo do item
+  e a Preparação dizem isso; o `acharTrechos` já trata bench + stress como "CPU-Z".
+- Links oficiais da Preparação: além da CPUID, mencionar que a edição da MSI também serve se a versão do benchmark for
+  a mesma.

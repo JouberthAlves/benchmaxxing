@@ -96,3 +96,17 @@ export function testesQueFaltam(r: Rodada, nomes: Readonly<Record<IdBench, strin
     .filter((b) => !r.resultados.some((x) => x.bench === b))
     .map((b) => nomes[b]);
 }
+
+/**
+ * v0.8.0: a "Versão do programa" mais recente gravada nas rodadas (por data). No CPU-Z é a CPUID
+ * Benchmark Version, que precisa ser a mesma de uma rodada pra outra: a Preparar mostra e a Nova
+ * rodada sugere.
+ */
+export function ultimaVersaoPrograma(rodadas: readonly Rodada[], bench: IdBench): string | null {
+  const ordenadas = [...rodadas].sort((a, b) => b.data.localeCompare(a.data));
+  for (const r of ordenadas) {
+    const v = r.condicoes.versoesProgramas?.[bench]?.trim();
+    if (v) return v;
+  }
+  return null;
+}

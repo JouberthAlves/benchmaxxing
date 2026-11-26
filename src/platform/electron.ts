@@ -3,13 +3,15 @@ import { specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
+import { conferirAchados } from './achados';
 import type { Plataforma } from './plataforma';
-import type { LeituraDoPc, PonteBenchmaxxing } from './ponte';
+import type { ArquivoAchadoDaRodada, ArquivoDaRodada, LeituraDoPc, PonteBenchmaxxing } from './ponte';
 
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
  * do Windows. O renderer não confia no que vem da ponte: confere perfil, rodadas e peças.
+ * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e os arquivos achados pela procura.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -19,6 +21,9 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   let leitura: Promise<LeituraDoPc | null> | null = null;
   // A versão do Windows chega junto com qualquer leitura, até a que falhou nas peças.
   let windows: string | null = null;
+  // v0.8.0: o `File` montado com os bytes de um arquivo achado lembra o caminho dele no disco: ao
+  // salvar, o original vai pra pasta da rodada por esse caminho (não há arquivo solto pra o preload).
+  const caminhosAchados = new WeakMap<File, string>();
 
   function lerOPc(): Promise<LeituraDoPc | null> {
     if (leitura) return leitura;
@@ -41,11 +46,9 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   return {
     tipo: 'desktop',
     async lerArquivo(arquivo) {
-      // O original vai pra pasta da rodada ao salvar; os números do arquivo são lidos a partir da 0.8.0.
-      return { nome: arquivo.name, tamanhoBytes: arquivo.size, exemplo: false };
-    },
-    podeRodarPrograma() {
-      return false;
+      // Os números saem dos leitores (v0.8.0, no renderer); o original vai pra pasta da rodada ao salvar.
+      const bytes = new Uint8Array(await arquivo.arrayBuffer());
+      return { nome: arquivo.name, tamanhoBytes: arquivo.size, bytes, exemplo: false };
     },
     async lerSpecsDoPc() {
       const lido = await lerOPc();
@@ -58,7 +61,11 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
       return windows;
     },
     async salvarRodada(rodada, arquivos) {
-      await ponte.salvarRodada(rodada, arquivos);
+      const paraPonte: (ArquivoDaRodada | ArquivoAchadoDaRodada)[] = arquivos.map((a) => {
+        const caminhoAchado = caminhosAchados.get(a.arquivo);
+        return caminhoAchado ? { chave: a.chave, caminhoAchado } : a;
+      });
+      await ponte.salvarRodada(rodada, paraPonte);
     },
     async listarRodadas() {
       const lidas = await ponte.listarRodadas();
@@ -70,6 +77,28 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     },
     async abrirPastaRodada(id) {
       await ponte.abrirPastaRodada(id);
+    },
+    async abrirSiteOficial(url) {
+      await ponte.abrirSiteOficial(url);
+    },
+    async escolherPasta(atual) {
+      const escolhida = await ponte.escolherPasta(atual);
+      return typeof escolhida === 'string' && escolhida !== '' && escolhida.length <= 1024 ? escolhida : null;
+    },
+    async procurarArquivos(pedido) {
+      return conferirAchados(await ponte.procurarArquivos(pedido));
+    },
+    async lerArquivoAchado(achado) {
+      const bytes = await ponte.lerArquivoAchado(achado.caminho);
+      if (!(bytes instanceof Uint8Array)) throw new Error('A leitura do arquivo achado não devolveu bytes.');
+      const quando = Date.parse(achado.modificadoEm);
+      // O ArrayBuffer próprio (o da ponte pode ser maior que os bytes do arquivo).
+      const arquivo = new File([bytes.slice()], achado.nome, Number.isNaN(quando) ? {} : { lastModified: quando });
+      caminhosAchados.set(arquivo, achado.caminho);
+      return arquivo;
+    },
+    async abrirPastaDoPrograma(qual, pastaLog) {
+      await ponte.abrirPastaDoPrograma(qual, pastaLog);
     },
     async lerPerfil() {
       try {
