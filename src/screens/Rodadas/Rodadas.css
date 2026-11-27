@@ -50,6 +50,12 @@
   font-size: 0.8125rem;
 }
 
+/* v0.8.0 (Parte 3): o que mudou desde a rodada anterior. */
+.rodada-mudancas {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
 .rodada-condicoes {
   color: var(--muted);
   font-size: 0.8125rem;

@@ -18,6 +18,14 @@ export function ehObjeto(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
+/**
+ * Array sem buracos: o `every` pula os buracos de um array esparso (que o structured clone do IPC
+ * mantém) e o JSON grava cada um como `null`, que a próxima leitura recusa.
+ */
+export function ehListaDensa(v: unknown): v is unknown[] {
+  return Array.isArray(v) && Object.keys(v).length === v.length;
+}
+
 /** Peça (CPU, GPU, placa): objeto com nome string e detalhes de texto (detalhePeca lê os valores). */
 function ehPeca(v: unknown): boolean {
   return (

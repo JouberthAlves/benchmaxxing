@@ -633,3 +633,166 @@
 .trechos-estado {
   font-size: 0.8125rem;
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.8.0 (Parte 3): "O que você mudou desde a última rodada?"       */
+/* ---------------------------------------------------------------- */
+
+.mudancas-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mudancas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Cada mudança entra e sai com opacidade e altura curta: a linha da grade vai de 0fr a 1fr. O
+   espaço entre elas é margem da caixa, dentro do que a dobra corta, pra fechar junto até 0 (padding
+   na dobra não encolhe com o 0fr e deixava uma sobra de 10 a 12 px que sumia de uma vez). */
+.mudanca {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-width: 0;
+  animation: mudanca-entrar 160ms var(--curva);
+}
+
+.mudanca--saindo {
+  animation: mudanca-sair 140ms var(--curva) forwards;
+  pointer-events: none;
+}
+
+@keyframes mudanca-entrar {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes mudanca-sair {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* A dobra corta o conteúdo enquanto a altura anima; o respiro de 4 px dos lados guarda o anel de
+   foco. Em cima e embaixo, sem padding: o respiro é a margem da caixa (ver acima). */
+.mudanca-dobra {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.mudanca-caixa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 4px 0 6px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+}
+
+.mudanca + .mudanca .mudanca-caixa {
+  margin-top: 6px;
+}
+
+.mudanca-caixa .campo-input {
+  background: var(--panel);
+}
+
+.mudanca-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 28px;
+  min-width: 0;
+}
+
+.mudanca-nome {
+  font-weight: 600;
+}
+
+.mudanca-cab [data-slot='button'] {
+  margin-right: -6px;
+}
+
+.mudanca-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 12px 24px;
+  align-items: start;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .mudanca-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mudanca-tipo {
+    max-width: 20rem;
+  }
+}
+
+.mudanca-pecas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mudanca-pecas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 6px 16px;
+  min-width: 0;
+}
+
+.mudanca-detalhes {
+  max-width: 44rem;
+}
+
+.mudancas-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.mudancas-limite {
+  font-size: 0.8125rem;
+}
+
+/* Dica ao lado do botão travado enquanto falta resposta (passo 1 e o "Salvar rodada"). */
+.botoes-dica {
+  align-self: center;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* O botão travado continua focável (aria-disabled, não disabled): o mesmo visual do desabilitado. */
+.botoes [data-slot='button'][aria-disabled='true'] {
+  cursor: default;
+  border-color: var(--line);
+  background: var(--sel);
+  color: var(--muted);
+  scale: 1;
+}

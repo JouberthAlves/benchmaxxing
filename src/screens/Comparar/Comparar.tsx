@@ -15,6 +15,7 @@ import { CATEGORIAS_BARRAS, nomeCurto, rodadaPorId, serieBarras } from '../../da
 import { DURACAO_BATERIA_MIN, faixasBateria, temperaturaPorRodada } from '../../data/exemplo';
 import { fmt, fmtData } from '../../domain/formato';
 import { condicaoJogo, JOGOS_CONHECIDOS, idDoJogo, medicaoDe, mesmasCondicoes } from '../../domain/jogos';
+import { textoMudancas } from '../../domain/mudancas';
 import type { MedicaoJogo } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
@@ -186,6 +187,7 @@ function CompararRodadas({
             valor={idA}
             aoMudar={mudarA}
             opcoes={rodadas.map((r) => ({ valor: r.id, rotulo: r.nome }))}
+            dica={textoMudancas(a?.mudancas, true) ?? undefined}
           />
           <CampoSelect
             rotulo="Rodada 2 (depois)"
@@ -195,6 +197,7 @@ function CompararRodadas({
               { valor: NENHUMA, rotulo: 'nenhuma' },
               ...rodadas.filter((r) => r.id !== idA).map((r) => ({ valor: r.id, rotulo: r.nome })),
             ]}
+            dica={textoMudancas(b?.mudancas, true) ?? undefined}
           />
         </div>
       </div>

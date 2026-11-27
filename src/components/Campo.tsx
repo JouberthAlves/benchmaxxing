@@ -10,6 +10,8 @@ interface Base {
   erro?: string;
   /** O erro aparece enquanto a pessoa digita: role="alert", pro leitor de tela anunciar na hora. */
   erroAlerta?: boolean;
+  /** Campo que falta preencher, sem texto de erro (a dica do botão já diz o quê): só o `aria-invalid`. */
+  invalido?: boolean;
   className?: string;
 }
 
@@ -40,6 +42,10 @@ function Moldura({
       ) : null}
     </div>
   );
+}
+
+function invalidoAria(base: Base): true | undefined {
+  return base.erro || base.invalido ? true : undefined;
 }
 
 function descritoPor(id: string, dica: unknown, erro: unknown): string | undefined {
@@ -97,7 +103,7 @@ export function CampoNumero({ valor, aoMudar, unidade, ...base }: CampoNumeroPro
           onKeyDown={aoTeclar}
           onPaste={aoColar}
           onChange={(e) => aoMudar(limparNumero(e.target.value))}
-          aria-invalid={base.erro ? true : undefined}
+          aria-invalid={invalidoAria(base)}
           aria-describedby={[unidade ? `${id}-unidade` : "", descritoPor(id, base.dica, base.erro) ?? ""].filter(Boolean).join(" ") || undefined}
         />
         {unidade ? <span className="campo-unidade" id={`${id}-unidade`}>{unidade}</span> : null}
@@ -114,6 +120,10 @@ interface CampoTextoProps extends Base {
   autoFocus?: boolean;
   /** Limite de caracteres (padrão: 60). */
   maxLength?: number;
+  /** Obrigatório: `aria-required` (o texto do rótulo ou da dica diz por quê). */
+  obrigatorio?: boolean;
+  /** Id do campo (pra levar o foco até ele); sem ele, um id gerado. */
+  idControle?: string;
 }
 
 export function CampoTexto({
@@ -123,9 +133,12 @@ export function CampoTexto({
   tipo = 'text',
   autoFocus,
   maxLength = MAX_TEXTO,
+  obrigatorio,
+  idControle,
   ...base
 }: CampoTextoProps) {
-  const id = useId();
+  const idGerado = useId();
+  const id = idControle ?? idGerado;
   return (
     <Moldura id={id} {...base}>
       <Input
@@ -138,7 +151,8 @@ export function CampoTexto({
         value={valor}
         placeholder={placeholder}
         onChange={(e) => aoMudar(e.target.value.slice(0, maxLength))}
-        aria-invalid={base.erro ? true : undefined}
+        aria-required={obrigatorio || undefined}
+        aria-invalid={invalidoAria(base)}
         aria-describedby={descritoPor(id, base.dica, base.erro)}
       />
     </Moldura>
@@ -155,20 +169,25 @@ interface CampoSelectProps extends Base {
   valor: string;
   aoMudar: (valor: string) => void;
   opcoes: readonly Opcao[];
+  /** Texto do gatilho com `valor` vazio (nada escolhido ainda). */
+  placeholder?: string;
+  /** Id do gatilho (pra levar o foco até ele); sem ele, um id gerado. */
+  idControle?: string;
 }
 
-export function CampoSelect({ valor, aoMudar, opcoes, ...base }: CampoSelectProps) {
-  const id = useId();
+export function CampoSelect({ valor, aoMudar, opcoes, placeholder, idControle, ...base }: CampoSelectProps) {
+  const idGerado = useId();
+  const id = idControle ?? idGerado;
   return (
     <Moldura id={id} {...base}>
       <Select value={valor} onValueChange={(v) => v && aoMudar(v)}>
         <SelectTrigger
           id={id}
           className="campo-input campo-select"
-          aria-invalid={base.erro ? true : undefined}
+          aria-invalid={invalidoAria(base)}
           aria-describedby={descritoPor(id, base.dica, base.erro)}
         >
-          <SelectValue />
+          <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent aria-labelledby={`${id}-rotulo`}>
           {opcoes.map((o) => (

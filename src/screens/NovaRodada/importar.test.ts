@@ -92,6 +92,7 @@ describe('importar na Nova rodada', () => {
       },
       jogos: [],
       condicoes: { gabineteFechado: true, planoEnergia: '', versaoDriverGpu: '', perfilBios: '', programasFechados: true },
+      mudancas: { tipo: 'linhaDeBase' },
     });
     expect(r.resultados[0]?.valores.tempMaxCpu).toBe(79.9);
     expect(r.resultados[0]?.serie?.length).toBe(169);

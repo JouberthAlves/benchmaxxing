@@ -59,6 +59,7 @@ function entrada(mudar: Partial<EntradaRodada> = {}): EntradaRodada {
       programasFechados: true,
       windows: 'Windows 11 Pro (10.0.26300)',
     },
+    mudancas: { tipo: 'lista', itens: [{ tipo: 'pastaTermica', pecas: ['gpu'], detalhes: ' Arctic MX-6 ' }] },
     ...mudar,
   };
 }
@@ -390,5 +391,65 @@ describe('revisão da Parte 1 (v0.8.0)', () => {
     ).toBe(true);
     expect(medicaoCompleta({ ...base, estado: 'digitado', valores: { fpsMedio: '62', low1: '48', low01: '39', minimo: '35' } })).toBe(true);
     expect(medicaoCompleta({ ...base, estado: 'pendente' })).toBe(false);
+  });
+});
+
+describe('"O que você mudou?" na rodada (v0.8.0, Parte 3)', () => {
+  it('montarRodada com cada forma: lista (normalizada), nada e a linha de base na primeira', () => {
+    expect(montarRodada(entrada()).mudancas).toEqual({
+      tipo: 'lista',
+      itens: [{ tipo: 'pastaTermica', pecas: ['gpu'], detalhes: 'Arctic MX-6' }],
+    });
+    expect(montarRodada(entrada({ mudancas: { tipo: 'nada' } })).mudancas).toEqual({ tipo: 'nada' });
+    // Primeira rodada (nenhuma salva): linha de base, seja o que for que venha.
+    expect(montarRodada(entrada({ quantasSalvas: 0, mudancas: { tipo: 'nada' } })).mudancas).toEqual({
+      tipo: 'linhaDeBase',
+    });
+    for (const m of [{ tipo: 'nada' } as const, { tipo: 'linhaDeBase' } as const]) {
+      expect(conferirRodada(montarRodada(entrada({ mudancas: m })))?.mudancas).toEqual(m);
+    }
+  });
+
+  it('conferirRodada copia as mudanças, sem campo a mais', () => {
+    const r = montarRodada(entrada()) as unknown as Record<string, unknown>;
+    const comExtra = {
+      ...r,
+      mudancas: { tipo: 'lista', extra: 1, itens: [{ tipo: 'limpeza', pecas: ['fans'], detalhes: 'pó', outro: 2 }] },
+    };
+    expect(conferirRodada(comExtra)?.mudancas).toEqual({
+      tipo: 'lista',
+      itens: [{ tipo: 'limpeza', pecas: ['fans'], detalhes: 'pó' }],
+    });
+  });
+
+  it('recusa mudanças inválidas na rodada', () => {
+    const r = montarRodada(entrada()) as unknown as Record<string, unknown>;
+    const ruins = [
+      { tipo: 'talvez' },
+      { tipo: 'lista', itens: [] },
+      { tipo: 'lista', itens: [{ tipo: 'outro', pecas: ['cpu'] }] },
+      { tipo: 'lista', itens: [{ tipo: 'limpeza', pecas: [] }] },
+      { tipo: 'lista', itens: [{ tipo: 'limpeza', pecas: ['cpu'], detalhes: 'x'.repeat(301) }] },
+      'nada',
+    ];
+    for (const m of ruins) expect(ehRodada({ ...r, mudancas: m }), JSON.stringify(m)).toBe(false);
+  });
+
+  it('recusa listas com buraco (resultados, jogos e a série), que o JSON gravaria como null', () => {
+    const r = montarRodada(entrada()) as unknown as Record<string, unknown> & { resultados: unknown[] };
+    expect(ehRodada(r)).toBe(true);
+    const resultados = [...r.resultados];
+    resultados.length += 1;
+    expect(ehRodada(structuredClone({ ...r, resultados }))).toBe(false);
+    expect(ehRodada(structuredClone({ ...r, jogos: new Array(1) }))).toBe(false);
+    const primeiro = r.resultados[0] as Record<string, unknown>;
+    expect(ehRodada({ ...r, resultados: [{ ...primeiro, serie: new Array(1) }, ...r.resultados.slice(1)] })).toBe(false);
+  });
+
+  it('rodada antiga, sem mudancas, continua válida (e segue sem)', () => {
+    const antiga = montarRodada(entrada()) as unknown as Record<string, unknown>;
+    delete antiga.mudancas;
+    expect(ehRodada(antiga)).toBe(true);
+    expect(conferirRodada(antiga)).not.toHaveProperty('mudancas');
   });
 });

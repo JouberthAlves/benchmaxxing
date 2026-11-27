@@ -11,6 +11,7 @@ import { useDados, useRodadasDaTela } from '../../dados';
 import { nomeCurto, rodadaBase, ultimaVersaoPrograma } from '../../data/derivados';
 import { lerNumero } from '../../domain/formato';
 import { avisoTesteAntigo, dataLocal } from '../../domain/importar/avisoFurmark';
+import { mudancasDaTela, rascunhoInicial, type MudancasRascunho } from '../../domain/mudancas';
 import { medicaoCompleta, montarRodada } from '../../domain/rodada';
 import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, Rodada, TrechoBateria } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
@@ -38,6 +39,7 @@ import {
 } from './procura';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
 import { JogosRodada } from './JogosRodada';
+import { MudancasRodada } from './MudancasRodada';
 import '../../components/jogos/jogos.css';
 import './NovaRodada.css';
 
@@ -239,6 +241,10 @@ export function NovaRodada() {
   const [lendo, setLendo] = useState<string | null>(null);
   // Condições desta rodada: null = ainda não mexeu (vale o pré-preenchido da rodada anterior).
   const [condEditadas, setCondEditadas] = useEstadoGuardado<CondicoesRascunho | null>('nova.condicoes', null);
+  // v0.8.0 (Parte 3): "O que você mudou desde a última rodada?" (obrigatório, menos na primeira).
+  const [mudancas, setMudancas] = useEstadoGuardado<MudancasRascunho>('nova.mudancas', rascunhoInicial);
+  // Clicou num botão travado: o bloco leva o foco ao campo que falta (no próximo render do passo 1).
+  const [focarMudancas, setFocarMudancas] = useState(false);
   const [windows, setWindows] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [erroSalvar, setErroSalvar] = useState('');
@@ -267,8 +273,13 @@ export function NovaRodada() {
   const lerAchado = plataforma.lerArquivoAchado;
   const versaoCpuzAnterior = ultimaVersaoPrograma(rodadas, 'cpuz');
 
-  // Com dados reais, "primeira rodada" = nenhuma rodada salva (sem o seletor de exemplo).
-  const cenario: Cenario = exemplo ? cenarioExemplo : rodadas.length === 0 ? 'primeira' : 'seguinte';
+  // O "O que você mudou?" decide num lugar só a primeira rodada (com dados reais, nenhuma salva; com o
+  // exemplo, o seletor), o bloco, a trava dos dois botões e o que é salvo.
+  const tela = mudancasDaTela({ salvas: rodadas.length, exemplo, cenarioExemplo, rascunho: mudancas });
+  const cenario: Cenario = tela.primeira ? 'primeira' : 'seguinte';
+  const dicaTrava = tela.trava.pode ? null : tela.trava.dica;
+  const idDicaPasso1 = `${idCenario}-dica-passo1`;
+  const idDicaSalvar = `${idCenario}-dica-salvar`;
 
   // Arquivo solto fora da área de soltar: o navegador abriria o arquivo e sairia do app.
   useEffect(() => {
@@ -357,6 +368,12 @@ export function NovaRodada() {
   function irParaPasso(p: Passo) {
     if (p === 2 && passo !== 2) procurarDeNovo();
     setPasso(p);
+  }
+
+  /** Falta o "O que você mudou?": abre o passo 1 e leva o foco ao campo que falta. */
+  function responderMudancas() {
+    setPasso(1);
+    setFocarMudancas(true);
   }
 
   // A base da comparação: a rodada completa mais recente (a mesma da Conferência do FPS estimado).
@@ -696,7 +713,8 @@ export function NovaRodada() {
   function resumo(p: Passo): string {
     if (p === 1) {
       if (cenario === 'primeira') return 'Primeira rodada: comece com as configurações de fábrica.';
-      return `${totalConferidos} de ${checklist.length} itens conferidos.`;
+      const conferidosTexto = `${totalConferidos} de ${checklist.length} itens conferidos.`;
+      return dicaTrava ? `${conferidosTexto} Falta dizer o que mudou.` : conferidosTexto;
     }
     if (p === 2) {
       return `${feitosDaNota.length} de ${daNota.length} testes da nota feitos.`;
@@ -711,6 +729,12 @@ export function NovaRodada() {
 
   /** Monta a rodada com o que foi feito, salva (com os originais) e vai pras Rodadas com ela em foco. */
   async function salvar() {
+    // O "O que você mudou?" é obrigatório (menos na primeira rodada, que é a linha de base).
+    const mudancasDaRodada = tela.paraSalvar;
+    if (!mudancasDaRodada) {
+      responderMudancas();
+      return;
+    }
     setSalvando(true);
     setErroSalvar('');
     // Clicou antes de a leitura do Windows voltar: espera ela (a versão entra nas condições).
@@ -724,6 +748,7 @@ export function NovaRodada() {
       versoes,
       jogos: jogos.map((jogo) => ({ jogo, estado: estadoDoJogo(jogo, estadosJogos) })),
       condicoes: condicoesFinais(condicoes, versaoWindows),
+      mudancas: mudancasDaRodada,
     });
     // Todo arquivo solto vai pra pasta da rodada, até o que não deu pra ler (o item ficou pendente),
     // menos o que passa do teto da cópia (o item já avisou).
@@ -921,10 +946,30 @@ export function NovaRodada() {
                   {windows ? <p className="mudo condicoes-sub">Windows: {windows} (lido sozinho).</p> : null}
                 </fieldset>
               )}
+              {tela.mostrarBloco ? (
+                <MudancasRodada
+                  rascunho={mudancas}
+                  aoMudar={setMudancas}
+                  exemplo={exemplo}
+                  focar={focarMudancas}
+                  aoFocado={() => setFocarMudancas(false)}
+                />
+              ) : null}
               <div className="botoes">
-                <Button type="button" onClick={() => irParaPasso(2)}>
+                {/* aria-disabled (não disabled): o botão continua no Tab, o leitor lê a dica e o clique
+                    travado leva o foco ao campo que falta. */}
+                <Button
+                  type="button"
+                  onClick={() => (dicaTrava ? setFocarMudancas(true) : irParaPasso(2))}
+                  aria-disabled={dicaTrava ? true : undefined}
+                  aria-describedby={dicaTrava ? idDicaPasso1 : undefined}
+                >
                   Continuar para a bateria
                 </Button>
+                {/* Região viva sempre no DOM: a dica muda enquanto a pessoa preenche. */}
+                <p className={dicaTrava ? 'mudo botoes-dica' : 'sr-only'} id={idDicaPasso1} role="status">
+                  {dicaTrava}
+                </p>
               </div>
             </div>,
             cenario === 'seguinte',
@@ -1153,10 +1198,26 @@ export function NovaRodada() {
                     Calcular nota
                   </Button>
                 ) : (
-                  <Button type="button" onClick={() => void salvar()} disabled={salvando}>
+                  <Button
+                    type="button"
+                    onClick={() => void salvar()}
+                    disabled={salvando}
+                    aria-disabled={dicaTrava ? true : undefined}
+                    aria-describedby={dicaTrava ? idDicaSalvar : undefined}
+                  >
                     {salvando ? 'Salvando…' : 'Salvar rodada'}
                   </Button>
                 )}
+                {!exemplo && dicaTrava ? (
+                  <>
+                    <p className="mudo botoes-dica" id={idDicaSalvar}>
+                      Falta dizer o que mudou, no passo 1.
+                    </p>
+                    <Button type="button" variant="outline" size="sm" onClick={responderMudancas}>
+                      Responder no passo 1
+                    </Button>
+                  </>
+                ) : null}
               </div>
             </div>,
           )}

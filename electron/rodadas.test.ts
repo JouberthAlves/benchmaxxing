@@ -148,6 +148,24 @@ describe('salvar, listar e excluir', () => {
     expect(fs.existsSync(a)).toBe(true);
   });
 
+  it('"O que você mudou?" (v0.8.0, Parte 3): vai no resumo.json e volta no listarRodadas', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const comMudancas = rodada({
+      mudancas: {
+        tipo: 'lista',
+        itens: [
+          { tipo: 'pastaTermica', pecas: ['cpu', 'gpu'], detalhes: 'Arctic MX-6' },
+          { tipo: 'driverWindows', pecas: ['gpu'] },
+        ],
+      },
+    });
+    const { pasta } = salvarRodada(db, raiz, comMudancas, [], '0.8.0');
+    const resumo = JSON.parse(fs.readFileSync(path.join(raiz, pasta, 'resumo.json'), 'utf8')) as Record<string, unknown>;
+    expect(resumo.mudancas).toEqual(comMudancas.mudancas);
+    expect(listarRodadas(db)[0]?.mudancas).toEqual(comMudancas.mudancas);
+  });
+
   it('lista em ordem de data e deixa de fora linha que não passa na conferência', () => {
     const db = banco();
     const raiz = path.join(pastaTemporaria(), 'rodadas');

@@ -1,8 +1,14 @@
 .comparar-seletores {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 19rem));
+  align-items: start;
   gap: 12px;
   min-width: 0;
+}
+
+/* v0.8.0 (Parte 3): o que mudou na rodada, sob o nome dela (texto livre: quebra onde precisar). */
+.comparar-seletores .campo-dica {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1099px) {

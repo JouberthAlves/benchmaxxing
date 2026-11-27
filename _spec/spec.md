@@ -1117,3 +1117,35 @@ Os textos dos passos e os desenhos seguem estes nomes exatos:
   e a Preparação dizem isso; o `acharTrechos` já trata bench + stress como "CPU-Z".
 - Links oficiais da Preparação: além da CPUID, mencionar que a edição da MSI também serve se a versão do benchmark for
   a mesma.
+
+## Parte 3: "O que você mudou?" (pedido do usuário de 2026-11-23, incluído na 0.8.0 em 2026-11-27)
+Pedido (nota do vault, spec 0.11.0 aberta, Abertos ponto 4): campo novo na Nova rodada, **obrigatório**, com **texto
+livre** e **por peça** (a pasta térmica pode ter sido trocada só na GPU; detalhes do overclock). Ficou de fora da
+0.8.0 por erro do agente e entra antes da tag. Serve de contexto pra 0.11.0 (resumos) e pra reiniciar avisos.
+
+### Tela (passo 1 da Nova rodada, depois das condições)
+- Bloco "O que você mudou desde a última rodada?" com uma lista de mudanças. Cada mudança:
+  - **tipo** (Select do shadcn): Pasta térmica · Disco (SSD/HD) · Overclock ou ajuste da BIOS · Driver ou Windows ·
+    Refrigeração ou fans · Peça nova · Limpeza · Outro;
+  - **peças afetadas** (Checkbox, várias): CPU · GPU · Disco · RAM · Placa-mãe · Fonte · Fans/gabinete;
+  - **detalhes** (texto livre, até 300 caracteres; obrigatório só no tipo "Outro").
+- Botão "+ Adicionar outra mudança" e remover (ícone com rótulo). Opção **"Nada mudou, só quero medir de novo"**
+  (Checkbox) que esconde a lista e conta como resposta.
+- **Obrigatório:** "Continuar para a bateria" fica desabilitado, com a dica "Diga o que mudou, ou marque 'Nada
+  mudou'", até haver pelo menos uma mudança com tipo e ao menos uma peça, ou o "Nada mudou" marcado.
+- **Primeira rodada** (nenhuma rodada salva): o bloco não aparece; a rodada é salva como "linha de base".
+- Com "Dados de exemplo" ligado, o bloco aparece (demonstração) mas não trava.
+- Movimento: entrada e saída de cada mudança com a animação do app (opacidade/altura curta, instantâneo com
+  movimento reduzido).
+
+### Dados
+- `Rodada.mudancas?: Mudancas` com `Mudancas = { tipo: 'linhaDeBase' } | { tipo: 'nada' } | { tipo: 'lista';
+  itens: { tipo: TipoMudanca; pecas: PecaAfetada[]; detalhes?: string }[] }` (1 a 10 itens). Opcional no tipo (rodadas
+  antigas não têm); `montarRodada` sempre preenche nas novas; `ehRodada`/`limparRodada` validam e copiam (textos com
+  teto). O `resumo.json` leva junto.
+- Mostrar: na aba Rodadas, uma linha por rodada ("Mudou: pasta térmica (GPU), driver" / "Nada mudou" / "Linha de
+  base"); no Comparar, sob o nome de cada rodada escolhida, o mesmo texto com os detalhes.
+
+### Testes
+Validação (tipos, peças, limites, "Outro" exige detalhes); `montarRodada` com cada forma; a trava do botão (função
+pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua válida.

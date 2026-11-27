@@ -30,7 +30,8 @@ Soltar o arquivo de um programa agora preenche os números sozinho, e o app ensi
 - No app de desktop, o app procura os arquivos de hoje (log do HWiNFO, FurMark, Cyberpunk e CrystalDiskMark) e pergunta se pode usar.
 - "Marcar início da bateria" e a hora de cada teste, que ajudam a achar os trechos do log.
 - No Comparar, a curva de temperatura vem do log de verdade, com uma faixa para cada teste.
-- 159 testes novos (305 no total), com os arquivos reais de amostra.
+- "O que você mudou desde a última rodada?" no passo 1 da Nova rodada, obrigatório: o tipo da mudança (pasta térmica, disco, overclock ou BIOS, driver ou Windows, refrigeração, peça nova, limpeza ou outro), as peças afetadas e os detalhes, ou "Nada mudou, só quero medir de novo". A primeira rodada fica como linha de base. Aparece em cada rodada e no Comparar.
+- 190 testes novos (336 no total), com os arquivos reais de amostra.
 
 ### Mudado
 - O processador fica só com o CPU-Z: o Cinebench saiu da bateria. O CPU-Z é digitado (o arquivo dele não traz a pontuação) e guarda a versão do benchmark, que precisa ser a mesma entre rodadas. Na bateria, o CPU-Z roda o Bench e depois o Stress por 10 minutos.

@@ -5,13 +5,15 @@
  */
 import { lerNumero } from './formato';
 import { ehResolucao } from './jogos';
-import { ehNumero, ehObjeto } from './perfil';
+import { ehMudancas, limparMudancas, normalizarMudancas } from './mudancas';
+import { ehListaDensa, ehNumero, ehObjeto } from './perfil';
 import type {
   Condicoes,
   IdBateria,
   IdBench,
   JogoAcompanhado,
   MedicaoJogo,
+  Mudancas,
   PontoSerie,
   Resolucao,
   ResultadoBench,
@@ -82,6 +84,11 @@ export interface EntradaRodada {
   versoes?: Partial<Record<IdBench, string>>;
   jogos: readonly { jogo: JogoAcompanhado; estado: EstadoJogoRodada }[];
   condicoes: Condicoes;
+  /**
+   * v0.8.0 (Parte 3): o "O que você mudou?" do passo 1 (ver `mudancasDoRascunho`). A primeira rodada
+   * (nenhuma salva) é sempre a "linha de base", seja o que for que venha aqui.
+   */
+  mudancas: Mudancas;
 }
 
 function dois(n: number): string {
@@ -197,6 +204,7 @@ export function montarRodada(e: EntradaRodada): Rodada {
     resultados,
     completa: completaPelosTestes(resultados),
     jogos,
+    mudancas: e.quantasSalvas === 0 ? { tipo: 'linhaDeBase' } : normalizarMudancas(e.mudancas),
   };
 }
 
@@ -279,8 +287,8 @@ function ehResultado(v: unknown): v is ResultadoBench {
     Object.entries(v.valores).every(([k, n]) => k.length <= 40 && ehNumero(n)) &&
     ehTextoOpcional(v.arquivo) &&
     (v.serie === undefined ||
-      (Array.isArray(v.serie) && v.serie.length <= MAX_PONTOS_SERIE_RODADA && v.serie.every(ehPonto))) &&
-    (v.trechos === undefined || (Array.isArray(v.trechos) && v.trechos.length <= 10 && v.trechos.every(ehTrecho)))
+      (ehListaDensa(v.serie) && v.serie.length <= MAX_PONTOS_SERIE_RODADA && v.serie.every(ehPonto))) &&
+    (v.trechos === undefined || (ehListaDensa(v.trechos) && v.trechos.length <= 10 && v.trechos.every(ehTrecho)))
   );
 }
 
@@ -305,15 +313,17 @@ function ehMedicao(v: unknown): v is MedicaoJogo {
 /** Confere a forma da rodada inteira (o que vem do renderer, do banco ou de um arquivo). */
 export function ehRodada(dado: unknown): dado is Rodada {
   if (!ehObjeto(dado)) return false;
-  const { id, data, nome, condicoes, resultados, completa, jogos } = dado;
+  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas } = dado;
   if (typeof id !== 'string' || !ID_VALIDO.test(id)) return false;
   if (typeof data !== 'string' || !DATA_VALIDA.test(data)) return false;
   if (!ehTexto(nome, MAX_NOME_RODADA) || nome.trim() === '') return false;
   if (typeof completa !== 'boolean' || !ehCondicoes(condicoes)) return false;
-  if (!Array.isArray(resultados) || !resultados.every(ehResultado)) return false;
+  if (!ehListaDensa(resultados) || !resultados.every(ehResultado)) return false;
   // Um resultado por teste.
   if (new Set(resultados.map((r) => r.bench)).size !== resultados.length) return false;
-  return jogos === undefined || (Array.isArray(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
+  // v0.8.0 (Parte 3): opcional (as rodadas de antes não têm).
+  if (mudancas !== undefined && !ehMudancas(mudancas)) return false;
+  return jogos === undefined || (ehListaDensa(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
 }
 
 /** Rodada completa = os 4 testes da bateria de hoje feitos (o Cinebench das rodadas antigas não conta). */
@@ -386,6 +396,7 @@ export function limparRodada(r: Rodada): Rodada {
             ...(m.arquivo === undefined ? {} : { arquivo: m.arquivo }),
           })),
         }),
+    ...(r.mudancas === undefined ? {} : { mudancas: limparMudancas(r.mudancas) }),
   };
 }
 

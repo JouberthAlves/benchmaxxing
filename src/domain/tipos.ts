@@ -93,6 +93,34 @@ export interface Condicoes {
   versoesProgramas?: Partial<Record<IdBench, string>>;
 }
 
+/** v0.8.0 (Parte 3): o tipo de cada mudança no "O que você mudou?" (rótulos em `domain/mudancas.ts`). */
+export type TipoMudanca =
+  | 'pastaTermica'
+  | 'disco'
+  | 'overclockBios'
+  | 'driverWindows'
+  | 'refrigeracao'
+  | 'pecaNova'
+  | 'limpeza'
+  | 'outro';
+
+/** As peças que uma mudança pode afetar (a pasta térmica pode ter sido trocada só na GPU). */
+export type PecaAfetada = 'cpu' | 'gpu' | 'disco' | 'ram' | 'placa' | 'fonte' | 'fans';
+
+export interface Mudanca {
+  tipo: TipoMudanca;
+  /** Ao menos uma, sem repetir. */
+  pecas: PecaAfetada[];
+  /** Texto livre, até 300 caracteres; obrigatório só no tipo "Outro". */
+  detalhes?: string;
+}
+
+/**
+ * O que mudou desde a última rodada. `linhaDeBase` = a primeira rodada; `nada` = "Nada mudou, só
+ * quero medir de novo"; `lista` = de 1 a 10 mudanças.
+ */
+export type Mudancas = { tipo: 'linhaDeBase' } | { tipo: 'nada' } | { tipo: 'lista'; itens: Mudanca[] };
+
 export interface Rodada {
   id: string;
   /** Data ISO: AAAA-MM-DD nos exemplos; com hora e fuso nas rodadas salvas (v0.7.0). */
@@ -103,6 +131,8 @@ export interface Rodada {
   completa: boolean;
   /** Jogos acompanhados medidos nesta rodada (fora da nota). */
   jogos?: MedicaoJogo[];
+  /** v0.8.0 (Parte 3): o que mudou desde a última rodada. Rodadas antigas não têm; as novas sempre têm. */
+  mudancas?: Mudancas;
 }
 
 export interface NotaPeca {

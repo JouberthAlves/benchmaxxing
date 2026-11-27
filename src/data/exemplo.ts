@@ -81,6 +81,7 @@ export const rodadasExemplo: Rodada[] = [
     nome: 'Rodada 1 · antes da pasta térmica',
     condicoes: condicoesBase,
     completa: true,
+    mudancas: { tipo: 'linhaDeBase' },
     resultados: [
       {
         bench: 'hwinfo',
@@ -135,6 +136,10 @@ export const rodadasExemplo: Rodada[] = [
     nome: 'Rodada 2 · depois da pasta térmica',
     condicoes: condicoesBase,
     completa: true,
+    mudancas: {
+      tipo: 'lista',
+      itens: [{ tipo: 'pastaTermica', pecas: ['cpu'], detalhes: 'Arctic MX-6 no lugar da pasta de fábrica' }],
+    },
     resultados: [
       {
         bench: 'hwinfo',
@@ -189,6 +194,7 @@ export const rodadasExemplo: Rodada[] = [
     nome: 'Rodada 3 · driver novo da GPU',
     condicoes: { ...condicoesBase, versaoDriverGpu: 'Adrenalin 25.11.1', ambienteC: 25 },
     completa: false,
+    mudancas: { tipo: 'lista', itens: [{ tipo: 'driverWindows', pecas: ['gpu'], detalhes: 'Adrenalin 25.10.2 → 25.11.1' }] },
     resultados: [
       {
         bench: 'hwinfo',

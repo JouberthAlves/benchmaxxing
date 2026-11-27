@@ -15,6 +15,7 @@ import { Painel } from '../../components/Painel';
 import { useDados, useRodadasDaTela } from '../../dados';
 import { emOrdemDeData, nomeCurto, notaDaRodada } from '../../data/derivados';
 import { fmt, fmtData, fmtDataHora } from '../../domain/formato';
+import { textoMudancas } from '../../domain/mudancas';
 import { IDS_BENCH } from '../../domain/rodada';
 import type { Condicoes, Rodada } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
@@ -57,6 +58,12 @@ function resumoTestes(r: Rodada): string {
     soArquivo ? `${soArquivo} só com o arquivo` : null,
   ].filter(Boolean);
   return `${daBateria.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+}
+
+/** v0.8.0 (Parte 3): "Mudou: pasta térmica (GPU), …" / "Nada mudou" / "Linha de base". Rodada antiga: nada. */
+function LinhaMudancas({ rodada }: { rodada: Rodada }) {
+  const texto = textoMudancas(rodada.mudancas);
+  return texto ? <p className="rodada-mudancas">{texto}</p> : null;
 }
 
 interface Props {
@@ -152,6 +159,7 @@ function RodadasExemplo() {
                       <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
                     ) : null}
                   </p>
+                  <LinhaMudancas rodada={r} />
                   <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
                 </div>
                 <p className="rodada-nota">
@@ -259,6 +267,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                       ? 'Nenhum jogo medido.'
                       : `Jogos: ${jogos.map((j) => `${j.nome} (${fmt(j.fpsMedio)} FPS)`).join(', ')}.`}
                   </p>
+                  <LinhaMudancas rodada={r} />
                   <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
                 </div>
               </div>
