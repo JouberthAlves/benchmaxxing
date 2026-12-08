@@ -54,6 +54,8 @@ export const LINHAS: readonly LinhaComparacao[] = [
  */
 export const LINHAS_REAIS: readonly LinhaComparacao[] = [
   ...CPUZ,
+  linha('Blender CPU', 'amostras/min', 'blenderCpu', 'pontuacao'),
+  linha('Blender GPU', 'amostras/min', 'blenderGpu', 'pontuacao'),
   linha('FurMark 2 pontos', 'pts', 'furmark2', 'pontos'),
   linha('FurMark 2 FPS médio', 'FPS', 'furmark2', 'fpsMedio'),
   linha('CrystalDiskMark leitura seq.', 'MB/s', 'crystaldiskmark', 'leituraSeq'),

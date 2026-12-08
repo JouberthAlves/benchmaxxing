@@ -79,7 +79,8 @@ App de desktop:
 - [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): guarda o perfil e as rodadas
 - [x] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos; a fonte continua manual)
 - [x] Salvar cada rodada numa pasta, com os arquivos originais copiados e um `resumo.json`
-- [x] Processador só com o CPU-Z: o Cinebench saiu da bateria (o app não roda programa pela linha de comando)
+- [x] Processador só com o CPU-Z: o Cinebench saiu da bateria
+- [x] Testes automáticos: o app baixa e roda o Blender Benchmark (processador e placa de vídeo) e o FurMark 2, lê o resultado e a telemetria e compara com o Blender Open Data
 
 Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
 

@@ -11,7 +11,7 @@ até a `# v0.8.0`) e vale por cima do que vem antes. As seções da base registr
 - Navegador: importação de resultados e armazenamento local de perfil e rodadas, sem guardar os originais.
 - Bateria: HWiNFO (CSV), CPU-Z (pontuação digitada e stress de 10 min), FurMark 2 (CSV) e CrystalDiskMark (TXT).
 - Cyberpunk 2077: importação de `summary.json` e `frames.csv`, fora da nota. Outros jogos continuam digitados.
-- Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota real prevista para a 0.9.0; ranking e FPS estimado ainda demonstrativos.
+- Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota real pelo Blender (v0.9.0, ver o fim); ranking e FPS estimado ainda demonstrativos.
 - Os detalhes e as limitações dos importadores estão nas seções da v0.8.0 abaixo.
 
 ## O que é
@@ -1157,3 +1157,25 @@ livre** e **por peça** (a pasta térmica pode ter sido trocada só na GPU; deta
 ### Testes
 Validação (tipos, peças, limites, "Outro" exige detalhes); `montarRodada` com cada forma; a trava do botão (função
 pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua válida.
+
+# v0.9.0: referências reais e testes automáticos (issues #2 e #3)
+
+## Referências
+- Base: snapshot do Blender Open Data (CC0) agregado por `scripts/agregar-opendata.mjs` em
+  `src/data/referencias/blender-opendata.json`: Blender 4.5.0, cenas monster, junkshop e classroom, um só dispositivo, backends
+  CPU, OPTIX, HIP e ONEAPI. Por modelo: `n` e 21 quantis da soma das amostras por minuto.
+- Metodologia em `docs/metodologia.md` e `domain/metodologia.ts` (funções puras, `VERSAO_METODOLOGIA`):
+  percentil entre PCs do mesmo modelo (n ≥ 5), posição entre os modelos, índice 0–10.000 = pontuação ÷ mediana do modelo mais
+  rápido com n ≥ 5 (limitado a 10.000). Nota do PC = média das peças avaliadas (pesos provisórios CPU 50, GPU 50); peça sem
+  teste fica de fora. RAM e armazenamento: sem referência pública compatível, fora da nota.
+
+## Testes automáticos (só desktop)
+- Nova rodada, passo da bateria: "Testes automáticos (opcional)". "Baixar benchmarks" baixa o launcher oficial do Blender
+  Benchmark (hash conferido), o Blender 4.5.0 e as cenas; "Avançado" escolhe o que baixar. O FurMark 2 é instalado pelo
+  usuário; o app só roda no padrão da bateria e importa o `_scores.csv`.
+- Um teste por vez, com tempo limite e "Cancelar" (mata a árvore de processos). Telemetria: uso de CPU e GPU pelas classes
+  CIM do Windows, uma amostra por segundo.
+- O Blender entra na rodada como `blenderCpu` e `blenderGpu` (`origem: 'executado'`, com `blender: {backend, versao,
+  dispositivo}`), sem mudar a regra de rodada completa.
+- Nota, com dados reais: rodada com Blender mostra índice, percentil e posição por peça. Comparar mostra as linhas do
+  Blender.
