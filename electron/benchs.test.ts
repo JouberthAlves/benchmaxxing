@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,6 +34,19 @@ describe('lerResultadoBlender', () => {
       porCena: { monster: 98.51, junkshop: 64.12, classroom: 47.6 },
       pontuacao: 210.23,
     });
+  });
+
+  it('lê a saída real do launcher 3.3.0 mesmo com a barra de progresso grudada antes do JSON', () => {
+    const real = (nome: string) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', nome), 'utf8');
+    // O launcher manda a barra (sem quebra de linha no fim) na saída de erro e o JSON na padrão.
+    const misturada = real('blender-real-stderr.txt') + real('blender-real-stdout.txt');
+    const r = lerResultadoBlender(misturada);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.resultado.backend).toBe('CPU');
+    expect(r.resultado.dispositivo).toBe('AMD Ryzen 7 5700G with Radeon Graphics');
+    expect(Object.keys(r.resultado.porCena)).toEqual(['monster', 'junkshop', 'classroom']);
+    expect(r.resultado.pontuacao).toBeGreaterThan(0);
   });
 
   it('recusa saída sem JSON, outra versão ou cena faltando', () => {
@@ -162,6 +176,25 @@ describe('baixarLauncher', () => {
       }) as typeof fetch,
     });
     expect(r.ok).toBe(false);
+    expect(fs.readdirSync(pasta)).toEqual([]);
+  });
+
+  it('entrega pra extração um arquivo .zip (o Expand-Archive recusa outra extensão)', async () => {
+    pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'bmx-benchs-'));
+    const conteudo = Buffer.from('zip de teste');
+    let recebido = '';
+    let existia = false;
+    await baixarLauncher(pasta, {
+      buscar: (async () => new Response(conteudo)) as typeof fetch,
+      oficial: { sha256Zip: createHash('sha256').update(conteudo).digest('hex'), bytes: conteudo.length },
+      extrair: async (zip) => {
+        recebido = zip;
+        existia = fs.existsSync(zip);
+        return true;
+      },
+    });
+    expect(path.extname(recebido)).toBe('.zip');
+    expect(existia).toBe(true);
     expect(fs.readdirSync(pasta)).toEqual([]);
   });
 
