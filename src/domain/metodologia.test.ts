@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   avaliarPeca,
   avaliarRodada,
-  indicePeca,
-  notaDoPc,
+  harmonia,
+  nivelMundial,
   percentilMesmoModelo,
   posicaoEntreModelos,
   rankingDaPeca,
@@ -57,21 +57,6 @@ describe('percentilMesmoModelo', () => {
   });
 });
 
-describe('indicePeca', () => {
-  it('10.000 na âncora, proporcional abaixo', () => {
-    expect(indicePeca(1000, 1000)).toEqual({ indice: 10000, acimaDaAncora: false });
-    expect(indicePeca(470, 1000)).toEqual({ indice: 4700, acimaDaAncora: false });
-  });
-  it('para em 10.000 acima da âncora e avisa', () => {
-    expect(indicePeca(1500, 1000)).toEqual({ indice: 10000, acimaDaAncora: true });
-  });
-  it('pontuação inválida ou âncora zero dá 0, sem estourar', () => {
-    expect(indicePeca(-5, 1000).indice).toBe(0);
-    expect(indicePeca(Number.NaN, 1000).indice).toBe(0);
-    expect(indicePeca(500, 0).indice).toBe(0);
-  });
-});
-
 describe('ranking', () => {
   it('ordena pela mediana e deixa de fora quem tem amostra insuficiente', () => {
     expect(rankingDaPeca('cpu', BASE).map((m) => m.modelo)).toEqual(['Rapida 9000', 'Media 5000']);
@@ -82,6 +67,13 @@ describe('ranking', () => {
     expect(posicaoEntreModelos(2000, r)).toBe(1);
     expect(posicaoEntreModelos(700, r)).toBe(2);
     expect(posicaoEntreModelos(100, r)).toBe(3);
+  });
+  it('escala absoluta: quanto dos modelos a pontuação supera, de 0 a 100', () => {
+    const r = rankingDaPeca('cpu', BASE);
+    expect(nivelMundial(2000, r)).toBe(100);
+    expect(nivelMundial(700, r)).toBe(50);
+    expect(nivelMundial(100, r)).toBe(0);
+    expect(nivelMundial(700, [])).toBe(0);
   });
 });
 
@@ -104,12 +96,13 @@ describe('nomes', () => {
 describe('avaliarPeca', () => {
   const medicao = { pontuacao: 500, backend: 'CPU' as const, versaoBlender: '4.5.0', nomePeca: 'Media 5000' };
 
-  it('dá percentil, posição e índice', () => {
+  it('dá a escala relativa (percentil no mesmo modelo) e a absoluta (posição e nível)', () => {
     const a = avaliarPeca('cpu', medicao, BASE)!;
     expect(a.percentil).toBe(50);
     expect(a.posicao).toBe(2);
     expect(a.totalModelos).toBe(2);
-    expect(a.indice).toBe(5000);
+    expect(a.nivel).toBe(0);
+    expect(a).not.toHaveProperty('indice');
   });
 
   it('mesma entrada, mesmo resultado', () => {
@@ -143,13 +136,17 @@ describe('avaliarPeca', () => {
   });
 });
 
-describe('notaDoPc', () => {
-  it('média só das peças medidas; peça faltando não vira zero', () => {
-    expect(notaDoPc([{ peca: 'cpu', indice: 6000 }])).toEqual({ nota: 6000, parcial: true });
-    expect(notaDoPc([{ peca: 'cpu', indice: 6000 }, { peca: 'gpu', indice: 4000 }])).toEqual({ nota: 5000, parcial: false });
+describe('harmonia', () => {
+  it('peças no mesmo nível = 10.000, sem gargalo', () => {
+    expect(harmonia([{ peca: 'cpu', nivel: 70 }, { peca: 'gpu', nivel: 70 }])).toEqual({ nota: 10000, gargalo: null });
   });
-  it('sem peça medida não tem nota', () => {
-    expect(notaDoPc([])).toBeNull();
+  it('a peça mais fraca segura o PC: nível fraco ÷ forte', () => {
+    expect(harmonia([{ peca: 'cpu', nivel: 90 }, { peca: 'gpu', nivel: 45 }])).toEqual({ nota: 5000, gargalo: 'gpu' });
+    expect(harmonia([{ peca: 'cpu', nivel: 0 }, { peca: 'gpu', nivel: 100 }])).toEqual({ nota: 0, gargalo: 'cpu' });
+  });
+  it('sem CPU e GPU medidas não dá pra falar de equilíbrio', () => {
+    expect(harmonia([{ peca: 'cpu', nivel: 80 }])).toBeNull();
+    expect(harmonia([])).toBeNull();
   });
 });
 
@@ -161,23 +158,24 @@ describe('avaliarRodada', () => {
     blender: { backend, versao, dispositivo },
   });
 
-  it('avalia CPU e GPU e faz a nota com as duas', () => {
+  it('avalia CPU e GPU e calcula a harmonia com as duas', () => {
     const r = avaliarRodada(
       { resultados: [blender('blenderCpu', 500, 'CPU', 'Media 5000'), blender('blenderGpu', 1600, 'HIP', 'AMD Radeon RX 9060 XT')] },
       BASE,
     );
     expect(r.pecas.cpu?.percentil).toBe(50);
     expect(r.pecas.gpu?.modelo?.modelo).toBe('AMD Radeon RX 9060 XT');
-    expect(r.nota?.parcial).toBe(false);
+    expect(r.harmonia).not.toBeNull();
   });
 
-  it('sem Blender ou noutra versão a peça fica de fora, e a nota fica parcial', () => {
+  it('sem Blender ou noutra versão a peça fica de fora, e sem as duas não tem harmonia', () => {
     const r = avaliarRodada(
       { resultados: [blender('blenderCpu', 500, 'CPU', 'Media 5000'), blender('blenderGpu', 1600, 'HIP', 'AMD Radeon RX 9060 XT', '4.2.0')] },
       BASE,
     );
     expect(r.pecas.gpu).toBeUndefined();
-    expect(r.nota).toEqual({ nota: r.pecas.cpu!.indice, parcial: true });
-    expect(avaliarRodada({ resultados: [] }, BASE).nota).toBeNull();
+    expect(r.pecas.cpu).toBeDefined();
+    expect(r.harmonia).toBeNull();
+    expect(avaliarRodada({ resultados: [] }, BASE).harmonia).toBeNull();
   });
 });

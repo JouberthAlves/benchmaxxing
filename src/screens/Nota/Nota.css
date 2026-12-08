@@ -139,3 +139,20 @@
   color: var(--aviso);
   font-weight: 500;
 }
+
+/* v0.9.0: as duas escalas de cada peça (no mundo e entre iguais). */
+.nota-escalas {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0 0 4px;
+}
+
+.nota-escalas dt {
+  color: var(--muted);
+}
+
+.nota-escalas dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

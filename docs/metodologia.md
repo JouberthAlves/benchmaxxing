@@ -1,6 +1,9 @@
-# Metodologia da nota real (versão 1)
+# Metodologia (versão 1)
 
-A nota real compara o seu PC com resultados públicos, sem inventar valor. Cada peça é pontuada pelo ranking do próprio benchmark. O índice de 0 a 10.000 só traduz essa posição.
+O app compara o seu PC com resultados públicos, sem inventar valor. São duas coisas diferentes:
+
+- **Por peça:** a pontuação do próprio benchmark, em duas escalas (no mundo e entre iguais). Peça não tem nota de 0 a 10.000.
+- **Do PC:** a **harmonia**, de 0 a 10.000. 10.000 = peças equilibradas entre si; 0 = totalmente gargalado.
 
 ## Fonte
 
@@ -22,24 +25,32 @@ O app nunca consulta a rede para comparar: usa o retrato fixo, gerado por `node 
 - Por modelo: tamanho da amostra (`n`) e 21 quantis (0%, 5%, …, 100%). A mediana é o quantil de 50%.
 - Os resultados são da comunidade: não são garantidamente de peças em configuração de fábrica.
 
-## Comparações
+## Escalas de cada peça
 
-1. **Com PCs da mesma peça:** o percentil da sua pontuação na distribuição do modelo ("melhor que 62% das rodadas da RX 9060 XT"). Modelo com menos de 5 resultados mostra "amostra insuficiente"; modelo fora da base mostra só a posição.
-2. **Com outros modelos:** a posição da sua pontuação entre as medianas dos modelos com amostra suficiente.
-3. **Índice de 0 a 10.000:** `10.000 × sua pontuação ÷ mediana do modelo mais rápido do ranking`. Acima da âncora, o índice para em 10.000 e a tela avisa.
+1. **Absoluta (no mundo):** a posição da sua pontuação entre as medianas de todos os modelos com pelo menos 5 resultados ("37º de 506 modelos"), e o nível de 0 a 100: quanto desses modelos ela supera.
+2. **Relativa (entre iguais):** o percentil da sua pontuação na distribuição do mesmo modelo ("melhor que 62% das RTX 3070 Ti"). Modelo com menos de 5 resultados mostra "amostra insuficiente"; modelo fora da base mostra só a escala absoluta.
+
+## Harmonia (0 a 10.000)
+
+```text
+harmonia = 10.000 × nível no mundo da peça mais fraca ÷ nível no mundo da peça mais forte
+```
+
+- Processador e placa de vídeo no mesmo nível: 10.000. Um no topo e o outro no fundo do ranking: perto de 0.
+- A peça de nível mais baixo é apontada como o **gargalo**.
+- Precisa das duas peças medidas: com uma só não dá para falar de equilíbrio, e a tela pede o outro teste.
 
 GPUs de fabricantes diferentes usam backends diferentes (OptiX, HIP, oneAPI), então a comparação entre marcas é aproximada e a tela avisa.
 
 ## Regras
 
 - Medição de outra versão do Blender ou de backend que não é da peça é recusada.
-- Peça sem medição fica **sem nota**, nunca zero.
-- Nota do PC = média ponderada só das peças medidas, com pesos provisórios **CPU 50 / GPU 50**. Faltou peça: a nota aparece como parcial.
+- Peça sem medição fica fora da comparação, nunca vira zero.
 - Mesma pontuação, mesmo retrato e mesma versão da metodologia dão sempre o mesmo resultado (`VERSAO_METODOLOGIA` em `src/domain/metodologia.ts`).
 
-## Fora da nota
+## Fora da harmonia (por enquanto)
 
 - **RAM e armazenamento:** não há base pública compatível (mesmo teste e parâmetros). A tela diz isso e compara só com as suas rodadas.
 - **FurMark 2:** teste térmico e de estabilidade. Sem base pública licenciada, compara só com as suas rodadas.
 - **Temperatura, fonte e placa-mãe:** segurança e compatibilidade, não desempenho. Viram indicadores à parte.
-- O modo de demonstração continua com os valores de exemplo, separado da nota real.
+- O modo de demonstração continua com os valores de exemplo, separado das medições reais.

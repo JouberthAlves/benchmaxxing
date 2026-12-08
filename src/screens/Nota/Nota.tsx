@@ -9,7 +9,7 @@ import { useDados, useRodadasDaTela } from '../../dados';
 import { rodadaPorId } from '../../data/derivados';
 import { ID_RODADA_ATUAL, modelosSeuPc, notasPorRodada, testesFaltando } from '../../data/exemplo';
 import { fmt } from '../../domain/formato';
-import { avaliarRodada, PESOS_REAIS, type PecaPontuada } from '../../domain/metodologia';
+import { avaliarRodada, type PecaPontuada } from '../../domain/metodologia';
 import { calcularNotaGeral, NOTA_MAXIMA, ORDEM_NOTA, PESOS, ROTULO_NOTA } from '../../domain/nota';
 import { AMOSTRA_MINIMA, REFERENCIAS } from '../../domain/referencias';
 import './Nota.css';
@@ -18,7 +18,10 @@ interface Props {
   rodadaInicial?: string;
 }
 
-/** Nota do seu PC. Com dados reais (v0.9.0), pelo Blender rodado pelo app na Nova rodada. */
+/**
+ * Nota do seu PC. Com dados reais (v0.9.0): a harmonia (0 a 10.000) do PC e, por peça, a escala
+ * absoluta e a relativa do Blender rodado pelo app na Nova rodada.
+ */
 export function Nota({ rodadaInicial }: Props) {
   const { verExemplo } = useDados();
   if (!verExemplo) return <NotaReal rodadaInicial={rodadaInicial} />;
@@ -43,7 +46,7 @@ function NotaReal({ rodadaInicial }: Props) {
         <div className="tela-cab">
           <div>
             <h1 className="tela-titulo">Nota do seu PC</h1>
-            <p className="tela-sub">Cada peça comparada no ranking do próprio benchmark.</p>
+            <p className="tela-sub">A harmonia do PC e cada peça no ranking do próprio benchmark.</p>
           </div>
         </div>
         <Painel titulo="Nota por peça">
@@ -53,7 +56,7 @@ function NotaReal({ rodadaInicial }: Props) {
     );
   }
 
-  const { pecas, nota } = avaliarRodada(rodada);
+  const { pecas, harmonia } = avaliarRodada(rodada);
   return (
     <div className="tela">
       <Painel rotulo="Nota do seu PC" className="nota-cab">
@@ -61,13 +64,13 @@ function NotaReal({ rodadaInicial }: Props) {
           <div className="nota-cab-valor">
             <h1 className="nota-cab-titulo">Nota do seu PC</h1>
             <p className="nota-cab-numero">
-              {nota ? (
+              {harmonia ? (
                 <>
-                  <Odometro texto={fmt(nota.nota)} rotulo={fmt(nota.nota)} className="nota-cab-odometro" />
-                  <span className="nota-cab-de">de 10.000{nota.parcial ? ' (parcial)' : ''}</span>
+                  <Odometro texto={fmt(harmonia.nota)} rotulo={`Harmonia ${fmt(harmonia.nota)}`} className="nota-cab-odometro" />
+                  <span className="nota-cab-de">de 10.000 de harmonia</span>
                 </>
               ) : (
-                <span className="nota-cab-de">sem nota: o teste rodado não bate com a base</span>
+                <span className="nota-cab-de">Harmonia: falta medir o processador e a placa de vídeo</span>
               )}
             </p>
           </div>
@@ -81,10 +84,15 @@ function NotaReal({ rodadaInicial }: Props) {
         </div>
       </Painel>
 
-      {nota?.parcial ? (
+      {harmonia?.gargalo ? (
         <Aviso>
-          <strong className="cor-aviso">Nota parcial:</strong> só entrou a peça que tem teste do Blender nesta rodada. Rode
-          o outro teste na Nova rodada pra completar.
+          <strong className="cor-aviso">Gargalo:</strong> {ROTULO_REAL[harmonia.gargalo].toLowerCase()} está mais abaixo no ranking
+          mundial e segura o resto do PC.
+        </Aviso>
+      ) : !harmonia ? (
+        <Aviso>
+          <strong className="cor-aviso">Sem harmonia ainda:</strong> ela compara o processador com a placa de vídeo. Rode os dois
+          testes do Blender na Nova rodada.
         </Aviso>
       ) : null}
 
@@ -103,26 +111,33 @@ function NotaReal({ rodadaInicial }: Props) {
                     <span className="nota-item-modelo">{a?.modelo?.modelo ?? (a ? 'modelo fora da base' : 'sem teste do Blender')}</span>
                   </div>
                   <div className="barra-h" aria-hidden="true">
-                    <div className="barra-h-cheia" style={{ width: `${((a?.indice ?? 0) / NOTA_MAXIMA) * 100}%` }} />
+                    <div className="barra-h-cheia" style={{ width: `${a?.nivel ?? 0}%` }} />
                   </div>
-                  <span className="nota-item-num">{a ? fmt(a.indice) : '—'}</span>
-                  <span className="nota-item-peso">peso {PESOS_REAIS[peca]}%</span>
-                  <p className="nota-item-expl">
-                    {a
-                      ? [
-                          `${fmt(Math.round(a.pontuacao))} amostras por minuto`,
-                          a.percentil !== null && a.modelo ? `melhor que ${a.percentil}% dos ${a.modelo.modelo}` : null,
-                          `${a.posicao}º de ${a.totalModelos} modelos`,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')
-                      : 'Rode o Blender Benchmark na Nova rodada pra essa peça entrar na nota.'}
-                  </p>
-                  {a?.avisos.map((t) => (
-                    <p key={t} className="nota-item-expl mudo">
-                      {t}
-                    </p>
-                  ))}
+                  <span className="nota-item-num">{a ? fmt(Math.round(a.pontuacao)) : '—'}</span>
+                  <span className="nota-item-peso">amostras/min</span>
+                  {a ? (
+                    <div className="nota-item-expl">
+                    <dl className="nota-escalas">
+                      <dt>No mundo</dt>
+                      <dd>
+                        {a.posicao}º de {a.totalModelos} modelos (acima de {fmt(a.nivel)}% deles)
+                      </dd>
+                      <dt>Entre iguais</dt>
+                      <dd>
+                        {a.percentil !== null && a.modelo
+                          ? `melhor que ${a.percentil}% dos ${a.modelo.modelo}`
+                          : 'sem resultados suficientes do mesmo modelo'}
+                      </dd>
+                    </dl>
+                    {a.avisos.map((t) => (
+                      <p key={t} className="mudo">
+                        {t}
+                      </p>
+                    ))}
+                    </div>
+                  ) : (
+                    <p className="nota-item-expl">Rode o Blender Benchmark na Nova rodada pra ver essa peça.</p>
+                  )}
                 </li>
               );
             })}
@@ -133,20 +148,23 @@ function NotaReal({ rodadaInicial }: Props) {
                     <span className="marca-peca" aria-hidden="true" />
                     <span className="nota-item-tipo">{ROTULO_NOTA[tipo]}</span>
                   </span>
-                  <span className="nota-item-modelo">fora da nota</span>
+                  <span className="nota-item-modelo">fora da harmonia</span>
                 </div>
-                <p className="nota-item-expl">Sem referência pública compatível: os números ficam no Comparar, mas não viram nota.</p>
+                <p className="nota-item-expl">Sem referência pública compatível: os números ficam no Comparar, mas ainda não entram na harmonia.</p>
               </li>
             ))}
           </ul>
         </Painel>
 
-        <Painel titulo="Como a nota é calculada">
+        <Painel titulo="Como é calculado">
           <p className="nota-formula">
             Cada peça é comparada com os resultados públicos do Blender Open Data ({REFERENCIAS.fonte.snapshot}, Blender{' '}
-            {REFERENCIAS.versaoBlender}). O índice de 0 a 10.000 só traduz a posição: 10.000 é a mediana do modelo mais rápido
-            com pelo menos {AMOSTRA_MINIMA} resultados. A nota do PC é a média das peças avaliadas; peça sem teste fica de
-            fora, nunca vale zero.
+            {REFERENCIAS.versaoBlender}) em duas escalas: no mundo (a posição entre todos os modelos com pelo menos{' '}
+            {AMOSTRA_MINIMA} resultados) e entre iguais (contra outros PCs com o mesmo modelo).
+          </p>
+          <p className="nota-formula">
+            A harmonia, de 0 a 10.000, diz se as peças estão equilibradas: é o nível no mundo da peça mais fraca dividido pelo
+            da mais forte. 10.000 = equilibrado; perto de 0 = uma peça segura a outra (gargalo).
           </p>
         </Painel>
       </div>

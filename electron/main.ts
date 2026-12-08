@@ -382,7 +382,9 @@ function marcaBlenderPronto(): string {
 }
 /** O launcher guarda o Blender e as cenas no %LOCALAPPDATA%: aponta pra pasta de dados do app. */
 function ambienteDoLauncher(): NodeJS.ProcessEnv {
-  return { ...process.env, LOCALAPPDATA: path.join(pastaDosBenchs(), 'blender-dados') };
+  const dados = path.join(pastaDosBenchs(), 'blender-dados');
+  fs.mkdirSync(dados, { recursive: true });
+  return { ...process.env, LOCALAPPDATA: dados };
 }
 function exeDoFurmark(): string | null {
   for (const pasta of pastasDoFurmark()) {
@@ -400,11 +402,13 @@ function avisarProgresso(evento: IpcMainInvokeEvent, id: string, texto: string, 
   if (!evento.sender.isDestroyed()) evento.sender.send(CANAIS.progressoBench, { id, texto: texto.slice(0, 200), ...(fracao === undefined ? {} : { fracao }) });
 }
 
-/** Começa uma execução (recusa se já tem outra rodando). */
-function comecarExecucao(canal: string): AbortController {
+const JA_RODANDO = { ok: false, erro: 'Já tem um teste rodando. Espere ele terminar ou cancele.' } as const;
+
+/** Começa uma execução; null se já tem outra rodando (a tela recebe a mensagem, sem erro solto). */
+function comecarExecucao(canal: string): AbortController | null {
   if (execucaoAtual) {
     registrar(`ipc: ${canal} recusado (já tem um teste rodando)`);
-    throw new Error('Já tem um teste rodando. Espere ele terminar ou cancele.');
+    return null;
   }
   execucaoAtual = new AbortController();
   return execucaoAtual;
@@ -506,6 +510,7 @@ function registrarIpcBenchs(): void {
   ipcMain.handle(CANAIS.baixarBlender, async (evento) => {
     conferirRemetente(evento, 'benchs:baixar');
     const controle = comecarExecucao('benchs:baixar');
+    if (!controle) return JA_RODANDO;
     try {
       return await baixarBlenderCompleto(evento, controle.signal);
     } catch (erro) {
@@ -520,6 +525,7 @@ function registrarIpcBenchs(): void {
     conferirRemetente(evento, 'benchs:executar');
     if (!IDS_EXECUTAVEIS.includes(id as IdExecutavel)) throw new Error('Teste desconhecido.');
     const controle = comecarExecucao('benchs:executar');
+    if (!controle) return JA_RODANDO;
     try {
       return id === 'furmark2' ? await rodarFurmark(evento, controle.signal) : await rodarBlender(evento, id as 'blenderCpu' | 'blenderGpu', controle.signal);
     } catch (erro) {

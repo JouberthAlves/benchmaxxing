@@ -1165,9 +1165,10 @@ pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua v�
   `src/data/referencias/blender-opendata.json`: Blender 4.5.0, cenas monster, junkshop e classroom, um só dispositivo, backends
   CPU, OPTIX, HIP e ONEAPI. Por modelo: `n` e 21 quantis da soma das amostras por minuto.
 - Metodologia em `docs/metodologia.md` e `domain/metodologia.ts` (funções puras, `VERSAO_METODOLOGIA`):
-  percentil entre PCs do mesmo modelo (n ≥ 5), posição entre os modelos, índice 0–10.000 = pontuação ÷ mediana do modelo mais
-  rápido com n ≥ 5 (limitado a 10.000). Nota do PC = média das peças avaliadas (pesos provisórios CPU 50, GPU 50); peça sem
-  teste fica de fora. RAM e armazenamento: sem referência pública compatível, fora da nota.
+  por peça, escala relativa (percentil entre PCs do mesmo modelo, n ≥ 5) e absoluta (posição entre os modelos com n ≥ 5 e
+  nível 0–100). Peça não tem nota 0–10.000. Harmonia do PC (0–10.000) = 10.000 × nível da peça mais fraca ÷ nível da mais
+  forte, com o gargalo apontado; precisa de CPU e GPU. RAM e armazenamento: sem referência pública compatível, fora da
+  harmonia.
 
 ## Testes automáticos (só desktop)
 - Nova rodada, passo da bateria: "Testes automáticos (opcional)". "Baixar benchmarks" baixa o launcher oficial do Blender
@@ -1177,5 +1178,5 @@ pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua v�
   CIM do Windows, uma amostra por segundo.
 - O Blender entra na rodada como `blenderCpu` e `blenderGpu` (`origem: 'executado'`, com `blender: {backend, versao,
   dispositivo}`), sem mudar a regra de rodada completa.
-- Nota, com dados reais: rodada com Blender mostra índice, percentil e posição por peça. Comparar mostra as linhas do
+- Nota, com dados reais: a harmonia no topo e, por peça, "No mundo" e "Entre iguais". Comparar mostra as linhas do
   Blender.

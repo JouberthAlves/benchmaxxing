@@ -1,8 +1,11 @@
 /**
- * Metodologia da nota real (v0.9.0). Funções puras: a mesma pontuação com a mesma base e a mesma
- * versão da metodologia dá sempre o mesmo resultado. Cada peça é pontuada pelo ranking do próprio
- * benchmark (CPU e GPU pelo Blender Open Data); o índice de 0 a 10.000 só traduz essa posição:
- * 10.000 = a mediana do modelo mais rápido do ranking (com amostra suficiente).
+ * Metodologia da comparação real (v0.9.0). Funções puras: a mesma pontuação com a mesma base e a
+ * mesma versão da metodologia dá sempre o mesmo resultado.
+ *
+ * Por peça não existe nota de 0 a 10.000: cada peça tem a pontuação do próprio benchmark (CPU e GPU
+ * pelo Blender Open Data) em duas escalas. Absoluta: a posição entre todos os modelos do mundo.
+ * Relativa: a sua peça contra outras do mesmo modelo. O 0 a 10.000 é só a HARMONIA do PC: 10.000 =
+ * peças equilibradas entre si, 0 = totalmente gargalado.
  */
 import { NOTA_MAXIMA } from './nota';
 import {
@@ -20,12 +23,6 @@ import type { Rodada } from './tipos';
 export const VERSAO_METODOLOGIA = 1;
 
 export type PecaPontuada = 'cpu' | 'gpu';
-
-/**
- * Pesos PROVISÓRIOS da nota do PC entre as peças que têm referência pública. RAM e armazenamento
- * ainda não têm base compatível e ficam fora (sem virar zero).
- */
-export const PESOS_REAIS: Readonly<Record<PecaPontuada, number>> = { cpu: 50, gpu: 50 };
 
 export function backendsDa(peca: PecaPontuada): readonly BackendBlender[] {
   return peca === 'cpu' ? ['CPU'] : BACKENDS_GPU;
@@ -64,11 +61,14 @@ export function posicaoEntreModelos(pontuacao: number, ranking: readonly ModeloR
   return ranking.filter((m) => mediana(m) > pontuacao).length + 1;
 }
 
-/** Índice de 0 a 10.000 em relação à âncora (a mediana do modelo mais rápido). */
-export function indicePeca(pontuacao: number, ancora: number): { indice: number; acimaDaAncora: boolean } {
-  if (!(ancora > 0) || !Number.isFinite(pontuacao) || pontuacao <= 0) return { indice: 0, acimaDaAncora: false };
-  const bruto = Math.round((NOTA_MAXIMA * pontuacao) / ancora);
-  return { indice: Math.min(NOTA_MAXIMA, bruto), acimaDaAncora: bruto > NOTA_MAXIMA };
+/**
+ * Escala absoluta: de 0 a 100, quanto dos modelos do ranking a pontuação supera ("acima de X% dos
+ * modelos"). Uma casa decimal; ranking vazio dá 0.
+ */
+export function nivelMundial(pontuacao: number, ranking: readonly ModeloReferencia[]): number {
+  if (ranking.length === 0 || !Number.isFinite(pontuacao)) return 0;
+  const abaixo = ranking.filter((m) => mediana(m) < pontuacao).length;
+  return Math.round((abaixo / ranking.length) * 1000) / 10;
 }
 
 export interface AvaliacaoPeca {
@@ -79,10 +79,10 @@ export interface AvaliacaoPeca {
   modelo?: ModeloReferencia;
   /** "Melhor que X% das rodadas do mesmo modelo"; null sem modelo ou com amostra insuficiente. */
   percentil: number | null;
+  /** Escala absoluta: posição (1 = o mais rápido) entre os modelos e o nível de 0 a 100. */
   posicao: number;
   totalModelos: number;
-  indice: number;
-  acimaDaAncora: boolean;
+  nivel: number;
   /** Avisos em português simples, pra tela. */
   avisos: string[];
 }
@@ -99,7 +99,6 @@ export function avaliarPeca(
   if (medicao.versaoBlender !== base.versaoBlender || !backendsDa(peca).includes(medicao.backend)) return null;
   if (!(medicao.pontuacao > 0)) return null;
   const ranking = rankingDaPeca(peca, base);
-  const ancora = ranking[0] ? mediana(ranking[0]) : 0;
   const modelo = acharModelo(medicao.nomePeca, [medicao.backend], base);
   const avisos: string[] = [];
   let percentil: number | null = null;
@@ -107,8 +106,6 @@ export function avaliarPeca(
   else if (modelo.n < AMOSTRA_MINIMA) avisos.push(`Só ${modelo.n} resultado(s) desse modelo na base: poucos pra comparar com PCs iguais.`);
   else percentil = percentilMesmoModelo(medicao.pontuacao, modelo.quantis);
   if (peca === 'gpu') avisos.push('Cada fabricante usa um modo de renderização diferente (OptiX, HIP, oneAPI): a comparação entre marcas é aproximada.');
-  const { indice, acimaDaAncora } = indicePeca(medicao.pontuacao, ancora);
-  if (acimaDaAncora) avisos.push('A pontuação passou do modelo mais rápido da base: o índice para em 10.000.');
   return {
     peca,
     pontuacao: medicao.pontuacao,
@@ -117,26 +114,31 @@ export function avaliarPeca(
     percentil,
     posicao: posicaoEntreModelos(medicao.pontuacao, ranking),
     totalModelos: ranking.length,
-    indice,
-    acimaDaAncora,
+    nivel: nivelMundial(medicao.pontuacao, ranking),
     avisos,
   };
 }
 
+export interface Harmonia {
+  /** 0 a 10.000: 10.000 = equilibrado, 0 = totalmente gargalado. */
+  nota: number;
+  /** A peça que segura o PC (a de nível mais baixo); null se estão empatadas. */
+  gargalo: PecaPontuada | null;
+}
+
 /**
- * Nota do PC: média ponderada só das peças avaliadas (sem peça = fora da conta, nunca zero).
- * `parcial` = faltou alguma peça com referência.
+ * Harmonia do PC: o nível mundial da peça mais fraca dividido pelo da mais forte, de 0 a 10.000.
+ * Peças no mesmo nível = 10.000; uma peça no fundo do ranking com a outra no topo = perto de 0.
+ * Precisa de CPU e GPU medidas: com uma peça só não dá pra falar de equilíbrio (null).
  */
-export function notaDoPc(avaliacoes: readonly Pick<AvaliacaoPeca, 'peca' | 'indice'>[]): { nota: number; parcial: boolean } | null {
-  let soma = 0;
-  let pesos = 0;
-  for (const a of avaliacoes) {
-    soma += PESOS_REAIS[a.peca] * a.indice;
-    pesos += PESOS_REAIS[a.peca];
-  }
-  if (pesos === 0) return null;
-  const pecas = new Set(avaliacoes.map((a) => a.peca));
-  return { nota: Math.round(soma / pesos), parcial: pecas.size < Object.keys(PESOS_REAIS).length };
+export function harmonia(avaliacoes: readonly Pick<AvaliacaoPeca, 'peca' | 'nivel'>[]): Harmonia | null {
+  const cpu = avaliacoes.find((a) => a.peca === 'cpu');
+  const gpu = avaliacoes.find((a) => a.peca === 'gpu');
+  if (!cpu || !gpu) return null;
+  const forte = Math.max(cpu.nivel, gpu.nivel);
+  const fraca = Math.min(cpu.nivel, gpu.nivel);
+  const nota = forte > 0 ? Math.round((NOTA_MAXIMA * fraca) / forte) : NOTA_MAXIMA;
+  return { nota, gargalo: cpu.nivel === gpu.nivel ? null : cpu.nivel < gpu.nivel ? 'cpu' : 'gpu' };
 }
 
 /** O teste do Blender que mede cada peça. */
@@ -146,7 +148,7 @@ export const BENCH_DA_PECA: Readonly<Record<PecaPontuada, 'blenderCpu' | 'blende
 export function avaliarRodada(
   rodada: Pick<Rodada, 'resultados'>,
   base: BaseReferencias = REFERENCIAS,
-): { pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>>; nota: { nota: number; parcial: boolean } | null } {
+): { pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>>; harmonia: Harmonia | null } {
   const pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>> = {};
   for (const peca of Object.keys(BENCH_DA_PECA) as PecaPontuada[]) {
     const r = rodada.resultados.find((x) => x.bench === BENCH_DA_PECA[peca]);
@@ -159,5 +161,5 @@ export function avaliarRodada(
     );
     if (a) pecas[peca] = a;
   }
-  return { pecas, nota: notaDoPc(Object.values(pecas)) };
+  return { pecas, harmonia: harmonia(Object.values(pecas)) };
 }

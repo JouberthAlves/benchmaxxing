@@ -71,8 +71,12 @@ export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurma
     setRodando('blender');
     setErro(null);
     setProgresso(null);
-    const r = await baixarBlender();
-    if (!r.ok) setErro({ id: 'blender', texto: r.erro });
+    try {
+      const r = await baixarBlender();
+      if (!r.ok) setErro({ id: 'blender', texto: r.erro });
+    } catch {
+      setErro({ id: 'blender', texto: 'O download do Blender falhou. Tente de novo.' });
+    }
     setRodando(null);
     setProgresso(null);
     await atualizar();
@@ -83,7 +87,12 @@ export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurma
     setRodando(id);
     setErro(null);
     setProgresso(null);
-    const fim = await executarBench(id);
+    let fim: Awaited<ReturnType<typeof executarBench>>;
+    try {
+      fim = await executarBench(id);
+    } catch {
+      fim = { ok: false, erro: 'O teste falhou. Tente de novo.' };
+    }
     setRodando(null);
     setProgresso(null);
     if (!fim.ok) {

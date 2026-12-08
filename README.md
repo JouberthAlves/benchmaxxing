@@ -11,7 +11,7 @@
 <br><br>
 
 **Mexeu no PC? Prove no placar.**<br>
-Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o ranking ainda estão em demonstração.
+Compara suas rodadas de benchmark antes × depois, coloca cada peça no ranking mundial do Blender Open Data e mede a harmonia do PC (de 0 a 10.000). O ranking de builds ainda está em demonstração.
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.8.0_beta-1fb8a8?style=flat-square" alt="Versão 0.8.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
@@ -21,15 +21,15 @@ Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o rank
 
 ---
 
-Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. A nota por peça e geral, o ranking de 15 builds de referência e o FPS estimado ainda fazem parte da demonstração.
+Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. No app de desktop, ele também roda o Blender Benchmark sozinho, mostra onde cada peça fica no mundo e entre as iguais, e diz se o PC está equilibrado. O ranking de 15 builds de referência e o FPS estimado ainda fazem parte da demonstração.
 
-> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota real ainda depende da base de peças prevista para a 0.9.0. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
+> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks, roda o Blender Benchmark e o FurMark 2 pela própria tela e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
 ## O que ele faz
 
-As imagens abaixo ilustram também recursos em modo de demonstração. A comparação de medições importadas já funciona; a nota real, o ranking de referência e o FPS estimado ainda não estão prontos.
+As imagens abaixo ilustram também recursos em modo de demonstração. A comparação de medições e a harmonia com dados reais já funcionam; o ranking de referência e o FPS estimado ainda não estão prontos.
 
 <table>
   <tr>
@@ -129,23 +129,29 @@ O 3DMark ficou de fora: a versão grátis não salva o resultado em arquivo.
 
 ## Como a nota funciona
 
-A nota ainda é demonstrativa: os pesos abaixo são provisórios, e a nota das medições reais está prevista para a 0.9.0. Cada peça recebe uma nota de 0 a 10.000. A nota geral é a média ponderada:
+São duas coisas: a pontuação de cada peça e a **harmonia** do PC.
+
+**Cada peça** fica com a pontuação do próprio benchmark, em duas escalas:
+
+- **No mundo (absoluta):** a posição da sua peça entre todos os modelos que já rodaram o teste. Por exemplo: 37º de 506 modelos.
+- **Entre iguais (relativa):** a sua peça contra outras do mesmo modelo. Por exemplo: melhor que 62% das RTX 3070 Ti.
+
+**A harmonia** vai de 0 a 10.000 e diz se as peças estão equilibradas: 10.000 é um PC sem gargalo; 0 é um PC totalmente gargalado.
 
 ```text
-nota geral = soma(peso × nota da peça) ÷ soma dos pesos
+harmonia = 10.000 × nível no mundo da peça mais fraca ÷ nível no mundo da peça mais forte
 ```
 
-| Peça | Peso (provisório) | De onde vem a nota |
+| Peça | Entra na harmonia | De onde vem |
 |---|---|---|
-| CPU | 25% | CPU-Z bench |
-| GPU | 30% | FurMark 2 |
-| Armazenamento | 10% | CrystalDiskMark, NVMe × SATA |
-| RAM | 10% | Quantidade, frequência e dual channel |
-| Fonte | 5% | Folga de potência e certificação 80 Plus |
-| Placa-mãe | 5% | PCIe, M.2 e chipset |
-| Temperatura | 15% | Picos no log do HWiNFO |
+| CPU | Sim | Blender Benchmark no processador, comparado com o Blender Open Data |
+| GPU | Sim | Blender Benchmark na placa de vídeo, comparado com o Blender Open Data |
+| Armazenamento | Ainda não | CrystalDiskMark: sem base pública compatível, compara só com as suas rodadas |
+| RAM | Ainda não | Sem base pública compatível |
+| Temperatura | Não (indicador à parte) | Picos no log do HWiNFO e no FurMark 2 |
+| Fonte e placa-mãe | Não (indicador à parte) | Compatibilidade e segurança, não desempenho |
 
-Na demonstração, o app avisa quando falta um teste da bateria. Ainda não calcula uma nota válida para rodadas reais.
+A peça mais abaixo no ranking mundial aparece como o gargalo. Os detalhes estão em [docs/metodologia.md](docs/metodologia.md).
 
 ## Como rodar
 
