@@ -14,4 +14,11 @@ export const CANAIS = {
   escolherPasta: 'benchmaxxing:dialog:escolherPasta',
   abrirSiteOficial: 'benchmaxxing:abrir:siteOficial',
   abrirPastaDoPrograma: 'benchmaxxing:pastas:abrir',
+  // v0.9.0
+  estadoBenchs: 'benchmaxxing:benchs:estado',
+  baixarBlender: 'benchmaxxing:benchs:baixarBlender',
+  executarBench: 'benchmaxxing:benchs:executar',
+  cancelarBench: 'benchmaxxing:benchs:cancelar',
+  /** Único canal do processo principal pra página: o progresso do teste que está rodando. */
+  progressoBench: 'benchmaxxing:benchs:progresso',
 } as const;

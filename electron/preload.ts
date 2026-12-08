@@ -55,6 +55,18 @@ const ponte: PonteBenchmaxxing = {
   procurarArquivos: (pedido) => ipcRenderer.invoke(CANAIS.procurarArquivos, pedido),
   lerArquivoAchado: (caminho) => ipcRenderer.invoke(CANAIS.lerArquivoAchado, caminho),
   abrirPastaDoPrograma: (qual, pastaLog) => ipcRenderer.invoke(CANAIS.abrirPastaDoPrograma, qual, pastaLog),
+  estadoBenchs: () => ipcRenderer.invoke(CANAIS.estadoBenchs),
+  baixarBlender: () => ipcRenderer.invoke(CANAIS.baixarBlender),
+  executarBench: (id) => ipcRenderer.invoke(CANAIS.executarBench, id),
+  cancelarBench: () => ipcRenderer.invoke(CANAIS.cancelarBench),
+  // Só o dado vai pra página (o `event` do Electron não sai daqui).
+  aoProgressoBench: (aviso) => {
+    const ouvinte = (_evento: unknown, p: unknown) => aviso(p);
+    ipcRenderer.on(CANAIS.progressoBench, ouvinte);
+    return () => {
+      ipcRenderer.removeListener(CANAIS.progressoBench, ouvinte);
+    };
+  },
 };
 
 contextBridge.exposeInMainWorld('benchmaxxing', ponte);

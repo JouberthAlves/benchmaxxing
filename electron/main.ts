@@ -5,6 +5,7 @@
  * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e a procura dos arquivos de hoje.
  */
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent, type OpenDialogOptions } from 'electron';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -27,6 +28,21 @@ import {
   resolverPastaLog,
   type LocaisProcura,
 } from './arquivos';
+import {
+  argsBlender,
+  ARGS_FURMARK,
+  backendGpuDe,
+  baixarLauncher,
+  executar,
+  IDS_EXECUTAVEIS,
+  LAUNCHER,
+  launcherPronto,
+  lerResultadoBlender,
+  TEMPO_LIMITE,
+  VERSAO_BLENDER,
+  type IdExecutavel,
+} from './benchs';
+import { iniciarTelemetria } from './telemetria';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { criarLog } from './log';
@@ -349,6 +365,177 @@ function pastaDoCyberpunk(): string {
 
 const PASTAS_PROGRAMA: readonly PastaPrograma[] = ['log', 'furmark', 'cyberpunk'];
 
+/* v0.9.0: benchmarks automáticos ------------------------------------------------------------- */
+
+/** O que está rodando agora (download ou teste): um por vez. */
+let execucaoAtual: AbortController | null = null;
+
+function pastaDosBenchs(): string {
+  return path.join(app.getPath('userData'), 'benchmarks');
+}
+function pastaDoLauncher(): string {
+  return path.join(pastaDosBenchs(), 'blender-launcher', LAUNCHER.versao);
+}
+/** Marca gravada quando o Blender e as 3 cenas terminaram de baixar. */
+function marcaBlenderPronto(): string {
+  return path.join(pastaDosBenchs(), `blender-${VERSAO_BLENDER}-pronto`);
+}
+/** O launcher guarda o Blender e as cenas no %LOCALAPPDATA%: aponta pra pasta de dados do app. */
+function ambienteDoLauncher(): NodeJS.ProcessEnv {
+  return { ...process.env, LOCALAPPDATA: path.join(pastaDosBenchs(), 'blender-dados') };
+}
+function exeDoFurmark(): string | null {
+  for (const pasta of pastasDoFurmark()) {
+    const exe = path.join(pasta, 'furmark.exe');
+    if (fs.existsSync(exe)) return exe;
+  }
+  return null;
+}
+function blenderPronto(): string | null {
+  const exe = launcherPronto(pastaDoLauncher());
+  return exe && fs.existsSync(marcaBlenderPronto()) ? exe : null;
+}
+
+function avisarProgresso(evento: IpcMainInvokeEvent, id: string, texto: string, fracao?: number): void {
+  if (!evento.sender.isDestroyed()) evento.sender.send(CANAIS.progressoBench, { id, texto: texto.slice(0, 200), ...(fracao === undefined ? {} : { fracao }) });
+}
+
+/** Começa uma execução (recusa se já tem outra rodando). */
+function comecarExecucao(canal: string): AbortController {
+  if (execucaoAtual) {
+    registrar(`ipc: ${canal} recusado (já tem um teste rodando)`);
+    throw new Error('Já tem um teste rodando. Espere ele terminar ou cancele.');
+  }
+  execucaoAtual = new AbortController();
+  return execucaoAtual;
+}
+
+const MENSAGEM_FIM: Record<'tempo' | 'cancelado' | 'falhou', string> = {
+  tempo: 'O teste passou do tempo limite e foi encerrado.',
+  cancelado: 'Teste cancelado.',
+  falhou: 'O programa fechou com erro. Feche outros programas pesados e tente de novo.',
+};
+
+async function baixarBlenderCompleto(evento: IpcMainInvokeEvent, sinal: AbortSignal): Promise<{ ok: true } | { ok: false; erro: string }> {
+  avisarProgresso(evento, 'blender', 'Baixando o Blender Benchmark…', 0);
+  const launcher = await baixarLauncher(pastaDoLauncher(), { sinal, aoProgresso: (f) => avisarProgresso(evento, 'blender', 'Baixando o Blender Benchmark…', f * 0.1) });
+  if (!launcher.ok) return launcher;
+  const etapas = [
+    { args: argsBlender.baixarBlender(), texto: `Baixando o Blender ${VERSAO_BLENDER} (cerca de 400 MB)…`, fracao: 0.15 },
+    { args: argsBlender.baixarCenas(), texto: 'Baixando as 3 cenas do teste (cerca de 500 MB)…', fracao: 0.6 },
+  ];
+  for (const etapa of etapas) {
+    avisarProgresso(evento, 'blender', etapa.texto, etapa.fracao);
+    const fim = await executar(launcher.exe, etapa.args, { timeoutMs: TEMPO_LIMITE.baixar, sinal, env: ambienteDoLauncher(), cwd: pastaDoLauncher() });
+    if (fim.motivo !== 'ok') {
+      registrar(`benchs: download do Blender terminou (${fim.motivo}, código ${fim.codigo})`);
+      return { ok: false, erro: fim.motivo === 'falhou' ? 'O download do Blender falhou. Confira a internet e o espaço livre, e tente de novo.' : MENSAGEM_FIM[fim.motivo] };
+    }
+  }
+  fs.writeFileSync(marcaBlenderPronto(), `${new Date().toISOString()}\n`);
+  avisarProgresso(evento, 'blender', 'Blender Benchmark pronto.', 1);
+  return { ok: true };
+}
+
+async function rodarBlender(evento: IpcMainInvokeEvent, id: 'blenderCpu' | 'blenderGpu', sinal: AbortSignal): Promise<unknown> {
+  const exe = blenderPronto();
+  if (!exe) return { ok: false, erro: 'Baixe o Blender Benchmark primeiro (botão "Baixar benchmarks").' };
+  const opcoes = { env: ambienteDoLauncher(), cwd: pastaDoLauncher(), sinal };
+  let backend: 'CPU' | 'OPTIX' | 'HIP' | 'ONEAPI' = 'CPU';
+  if (id === 'blenderGpu') {
+    avisarProgresso(evento, id, 'Procurando a placa de vídeo…');
+    const lista = await executar(exe, argsBlender.dispositivos(), { ...opcoes, timeoutMs: 60_000 });
+    const gpu = lista.motivo === 'ok' ? backendGpuDe(lista.saida) : null;
+    if (!gpu) return { ok: false, erro: 'O Blender não achou uma placa de vídeo compatível (OptiX, HIP ou oneAPI). Atualize o driver e tente de novo.' };
+    backend = gpu.backend;
+  }
+  avisarProgresso(evento, id, 'Renderizando as 3 cenas (alguns minutos)…');
+  const telemetria = iniciarTelemetria();
+  const fim = await executar(exe, argsBlender.rodar(backend), {
+    ...opcoes,
+    timeoutMs: TEMPO_LIMITE.rodarBlender,
+    aoLinha: (linha) => {
+      const cena = /\b(monster|junkshop|classroom)\b/i.exec(linha)?.[1];
+      if (cena) avisarProgresso(evento, id, `Renderizando a cena ${cena.toLowerCase()}…`);
+    },
+  });
+  const serie = await telemetria.parar();
+  if (fim.motivo !== 'ok') {
+    registrar(`benchs: ${id} terminou (${fim.motivo}, código ${fim.codigo})`);
+    return { ok: false, erro: MENSAGEM_FIM[fim.motivo] };
+  }
+  const lido = lerResultadoBlender(fim.saida);
+  if (!lido.ok) {
+    registrar(`benchs: ${id} sem resultado legível`);
+    return lido;
+  }
+  const r = lido.resultado;
+  return {
+    ok: true,
+    resultado: {
+      bench: id,
+      origem: 'executado',
+      valores: { pontuacao: r.pontuacao, ...r.porCena },
+      blender: { backend: r.backend, versao: r.versaoBlender, dispositivo: r.dispositivo },
+      serie,
+    },
+  };
+}
+
+async function rodarFurmark(evento: IpcMainInvokeEvent, sinal: AbortSignal): Promise<unknown> {
+  const exe = exeDoFurmark();
+  if (!exe) return { ok: false, erro: 'O FurMark 2 não está instalado. Instale pelo site oficial e tente de novo.' };
+  avisarProgresso(evento, 'furmark2', 'FurMark 2 rodando por 60 segundos…');
+  const telemetria = iniciarTelemetria();
+  const fim = await executar(exe, ARGS_FURMARK, { timeoutMs: TEMPO_LIMITE.furmark, sinal, cwd: path.dirname(exe) });
+  const serie = await telemetria.parar();
+  if (fim.motivo !== 'ok') {
+    registrar(`benchs: furmark2 terminou (${fim.motivo}, código ${fim.codigo})`);
+    return { ok: false, erro: MENSAGEM_FIM[fim.motivo] };
+  }
+  // O resultado sai no _scores.csv da pasta do FurMark: a tela pega pela procura, como o arquivo de hoje.
+  return { ok: true, serie };
+}
+
+function registrarIpcBenchs(): void {
+  ipcMain.handle(CANAIS.estadoBenchs, (evento) => {
+    conferirRemetente(evento, 'benchs:estado');
+    return { blender: blenderPronto() !== null, furmark: exeDoFurmark() !== null, rodando: execucaoAtual !== null };
+  });
+
+  ipcMain.handle(CANAIS.baixarBlender, async (evento) => {
+    conferirRemetente(evento, 'benchs:baixar');
+    const controle = comecarExecucao('benchs:baixar');
+    try {
+      return await baixarBlenderCompleto(evento, controle.signal);
+    } catch (erro) {
+      registrar('benchs: download do Blender falhou', erro);
+      return { ok: false, erro: 'O download do Blender falhou.' };
+    } finally {
+      execucaoAtual = null;
+    }
+  });
+
+  ipcMain.handle(CANAIS.executarBench, async (evento, id: unknown) => {
+    conferirRemetente(evento, 'benchs:executar');
+    if (!IDS_EXECUTAVEIS.includes(id as IdExecutavel)) throw new Error('Teste desconhecido.');
+    const controle = comecarExecucao('benchs:executar');
+    try {
+      return id === 'furmark2' ? await rodarFurmark(evento, controle.signal) : await rodarBlender(evento, id as 'blenderCpu' | 'blenderGpu', controle.signal);
+    } catch (erro) {
+      registrar(`benchs: ${String(id)} falhou`, erro);
+      return { ok: false, erro: 'O teste falhou.' };
+    } finally {
+      execucaoAtual = null;
+    }
+  });
+
+  ipcMain.handle(CANAIS.cancelarBench, (evento) => {
+    conferirRemetente(evento, 'benchs:cancelar');
+    execucaoAtual?.abort();
+  });
+}
+
 function registrarIpcTutoriais(): void {
   ipcMain.handle(CANAIS.abrirSiteOficial, async (evento, url: unknown) => {
     conferirRemetente(evento, 'abrir:siteOficial');
@@ -448,6 +635,7 @@ function registrarIpcTutoriais(): void {
 function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
+  registrarIpcBenchs();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     if (!veioDaJanelaPrincipal(evento)) {
       registrar('ipc: perfil:ler recusado (fora da janela principal)');
@@ -575,6 +763,7 @@ function iniciar(): void {
   });
 
   app.on('will-quit', () => {
+    execucaoAtual?.abort();
     fecharOBanco();
   });
 

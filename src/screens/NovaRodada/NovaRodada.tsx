@@ -13,7 +13,7 @@ import { lerNumero } from '../../domain/formato';
 import { avisoTesteAntigo, dataLocal } from '../../domain/importar/avisoFurmark';
 import { mudancasDaTela, rascunhoInicial, type MudancasRascunho } from '../../domain/mudancas';
 import { medicaoCompleta, montarRodada } from '../../domain/rodada';
-import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, Rodada, TrechoBateria } from '../../domain/tipos';
+import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, ResultadoBench, Rodada, TrechoBateria } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
 import {
@@ -24,6 +24,7 @@ import {
   type TesteAchado,
 } from '../../platform/plataforma';
 import { Achados, type ItemAchado } from './Achados';
+import { BenchsAutomaticos } from './BenchsAutomaticos';
 import { BATERIA, rotuloEstado } from './bateria';
 import { ConferirTrechos } from './ConferirTrechos';
 import { estadoDoJogo, ID_CYBERPUNK, type EstadoJogo } from './estadoJogo';
@@ -230,6 +231,8 @@ export function NovaRodada() {
   const [estados, setEstados] = useEstadoGuardado<Record<IdBateria, EstadoItem>>('nova.estados', estadosIniciais);
   const [versoes, setVersoes] = useEstadoGuardado<Partial<Record<IdBench, string>>>('nova.versoes', {});
   const [nome, setNome] = useEstadoGuardado('nova.nome', '');
+  // v0.9.0: o Blender rodado pelo app (um resultado por teste; rodar de novo troca).
+  const [executados, setExecutados] = useEstadoGuardado<ResultadoBench[]>('nova.executados', []);
   const [estadosJogos, setEstadosJogos] = useEstadoGuardado<Record<string, EstadoJogo>>('nova.jogos', {});
   // Os arquivos soltos ficam em memória (por chave: id do bench ou jogo:<id>) até salvar a rodada. O
   // Cyberpunk 2077 pode ter dois (summary.json e frames.csv).
@@ -749,6 +752,7 @@ export function NovaRodada() {
       jogos: jogos.map((jogo) => ({ jogo, estado: estadoDoJogo(jogo, estadosJogos) })),
       condicoes: condicoesFinais(condicoes, versaoWindows),
       mudancas: mudancasDaRodada,
+      executados,
     });
     // Todo arquivo solto vai pra pasta da rodada, até o que não deu pra ler (o item ficou pendente),
     // menos o que passa do teto da cópia (o item já avisou).
@@ -1094,6 +1098,12 @@ export function NovaRodada() {
                   );
                 })}
               </ul>
+              <BenchsAutomaticos
+                plataforma={plataforma}
+                executados={executados}
+                aoResultado={(r) => setExecutados((antes) => [...antes.filter((x) => x.bench !== r.bench), r])}
+                aoFurmarkTerminar={() => void procurarDeNovo()}
+              />
               <div className="botoes">
                 <Button type="button" variant="outline" onClick={() => irParaPasso(1)}>
                   Voltar

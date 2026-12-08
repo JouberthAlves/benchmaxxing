@@ -1,6 +1,16 @@
 import { createContext, useContext } from 'react';
 import type { Perfil, Rodada, SpecsPerfil } from '../domain/tipos';
-import type { ArquivoAchado, ArquivoDaRodada, GrupoAchado, PastaPrograma, PedidoProcura } from './ponte';
+import type {
+  ArquivoAchado,
+  ArquivoDaRodada,
+  EstadoBenchs,
+  FimBench,
+  GrupoAchado,
+  IdExecutavel,
+  PastaPrograma,
+  PedidoProcura,
+  ProgressoBench,
+} from './ponte';
 
 export type { ArquivoAchado, ArquivoDaRodada, GrupoAchado, PastaPrograma, PedidoProcura, TesteAchado } from './ponte';
 
@@ -53,6 +63,15 @@ export interface Plataforma {
   lerArquivoAchado?(arquivo: ArquivoAchado): Promise<File>;
   /** Abre a pasta onde o arquivo de um programa sai ("Abrir a pasta" do "Como pegar o arquivo"). */
   abrirPastaDoPrograma?(qual: PastaPrograma, pastaLog?: string): Promise<void>;
+  /*
+   * v0.9.0 (benchmarks automáticos). Só no desktop: no navegador ficam de fora e a tela segue com a
+   * importação de arquivos.
+   */
+  estadoBenchs?(): Promise<EstadoBenchs>;
+  baixarBlender?(): Promise<{ ok: true } | { ok: false; erro: string }>;
+  executarBench?(id: IdExecutavel): Promise<FimBench>;
+  cancelarBench?(): Promise<void>;
+  aoProgressoBench?(aviso: (p: ProgressoBench) => void): () => void;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);
