@@ -11,7 +11,7 @@
 <br><br>
 
 **Mexeu no PC? Prove no placar.**<br>
-Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num ranking.
+Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o ranking ainda estão em demonstração.
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.8.0_beta-1fb8a8?style=flat-square" alt="Versão 0.8.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
@@ -21,13 +21,15 @@ Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe
 
 ---
 
-Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita, mostra o que mudou em %, dá uma nota de 0 a 10.000 para cada peça e para o PC inteiro, coloca o seu PC entre 15 builds de referência e estima o FPS nos jogos mais jogados.
+Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. Dá nota por peça e geral (0 a 10.000) a partir de uma base de peças pesquisada, compara cada peça com a média do mesmo modelo e põe o seu PC num placar de 15 builds. O FPS estimado por jogo ainda não está pronto.
 
-> **Beta.** Hoje é a interface, no navegador ou no app de desktop (Electron), com **dados de exemplo** (tudo que aparece marcado como EXEMPLO). Só o perfil é salvo de verdade (no desktop, num banco SQLite local). Nada é medido ainda: os importadores e a leitura do PC estão em [Próximos passos](#próximos-passos).
+> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota real ainda depende da base de peças prevista para a 0.9.0. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
 ## O que ele faz
+
+As imagens abaixo ilustram também recursos em modo de demonstração. A comparação de medições, a nota real e o placar já funcionam; o FPS estimado por jogo ainda não está pronto.
 
 <table>
   <tr>
@@ -48,8 +50,8 @@ Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? 
     <td width="50%" valign="top">
       <b>E mais</b><br>
       <ul>
-        <li><b>Ranking</b> com 15 builds de referência. Na escala, 10.000 é a melhor build do mundo hoje.</li>
-        <li><b>FPS estimado</b> em faixas, em 1080p, 1440p e 4K: Fortnite, Cyberpunk 2077, PUBG, Warzone, CS2, Minecraft e Death Stranding.</li>
+        <li><b>Ranking</b> com 15 builds montadas com a base de peças, do Ryzen 3 3200G com vídeo integrado ao 9950X3D2 com RTX 5090, e uma Threadripper acima do topo ("+10.000").</li>
+        <li><b>Acima ou abaixo da média</b>: cada peça testada comparada com a média pública do mesmo modelo.</li>
         <li><b>Histórico</b> de todas as rodadas, cada uma com as condições e a nota.</li>
         <li><b>Meu PC</b> com as peças e a troca por uma similar quando a sua não está na base.</li>
       </ul>
@@ -68,15 +70,15 @@ Feito:
 - [x] Lista de programas e dos formatos que cada um exporta
 - [x] Boas-vindas na primeira abertura: iniciais em 3 caixas, peças do PC e jogos (logo com o nome em máscara de água)
 - [x] Jogos acompanhados: FPS médio, 1% low, 0,1% low e mínimo por rodada, no Comparar e no FPS estimado
-- [x] Perfil salvo no navegador (no app de desktop vai pro SQLite)
+- [x] Perfil e rodadas salvos no navegador (no app de desktop vão pro SQLite)
 - [x] Testes automáticos (Vitest) das funções puras e CI no GitHub (typecheck, lint, testes e build no Windows)
 
 App de desktop:
 
 - [x] Empacotar com Electron Forge 8 (janela, `.zip` com ícone `.ico`; o instalador fica pra depois)
-- [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): por enquanto guarda o perfil
-- [ ] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos)
-- [ ] Salvar cada rodada numa pasta, com os arquivos originais copiados e um resumo
+- [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): guarda o perfil e as rodadas
+- [x] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos; a fonte continua manual)
+- [x] Salvar cada rodada numa pasta, com os arquivos originais copiados e um `resumo.json`
 - [x] Processador só com o CPU-Z: o Cinebench saiu da bateria (o app não roda programa pela linha de comando)
 
 Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
@@ -92,17 +94,17 @@ Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US
 
 Base de dados e nota:
 
-- [ ] Base de peças (só DDR4 por enquanto)
-- [ ] As 15 builds com nota tirada de médias públicas (pelo menos 3 fontes, mediana, fontes guardadas)
-- [ ] Definir a build de menor pontuação da escala
-- [ ] Pesos definitivos da nota (hoje são provisórios)
-- [ ] "Procurar uma peça com desempenho parecido" quando a sua não está na base
-- [ ] FPS estimado com dados de vídeos e reviews, calibrado pelo Cyberpunk medido
+- [x] Base de peças: 93 Ryzen, 83 placas de vídeo, 23 vídeos integrados e 71 discos, com selo (firme, fonte única, estimativa)
+- [x] As 15 builds com nota calculada da base, mais uma Threadripper acima do topo
+- [x] Pesos e regras da nota definidos (ver "Como a nota funciona")
+- [x] "Procurar uma peça com desempenho parecido" quando a sua não está na base
+- [ ] "Entre iguais": melhor que X% das placas do mesmo modelo (0.9.1)
+- [ ] Processadores Intel
+- [ ] FPS estimado com dados de vídeos e reviews, calibrado pelo Cyberpunk medido (0.9.2)
 
 Depois:
 
 - [ ] Temas: um seletor com o mesmo layout e outras cores (todas as cores já ficam em `src/styles/tokens.css`)
-- [ ] Suporte a DDR5
 - [ ] Letreiro do logo desenhado letra por letra
 
 Verificação que falta:
@@ -117,7 +119,7 @@ Todos os programas são gratuitos.
 | Programa | Mede | Como entra no app |
 |---|---|---|
 | HWiNFO | Temperatura, uso e consumo durante a bateria toda | Log em CSV (um só, ligado do começo ao fim) |
-| CPU-Z bench | CPU (single e multi) | Digitado (aba Bench, "This Processor") |
+| CPU-Z bench + stress | CPU (single e multi, seguido de 10 min de stress) | Pontuação digitada (aba Bench, "This Processor"); temperatura pelo HWiNFO |
 | FurMark 2 | GPU (OpenGL, 1920×1080, 60 s) | `_scores.csv` |
 | CrystalDiskMark | Leitura e escrita do disco (1 GiB, 3 passadas) | TXT |
 | Cyberpunk 2077 (jogo acompanhado, opcional) | FPS real num jogo | `summary.json` e `frames.csv`; fica fora da nota |
@@ -126,13 +128,13 @@ O 3DMark ficou de fora: a versão grátis não salva o resultado em arquivo.
 
 ## Como a nota funciona
 
-Cada peça recebe uma nota de 0 a 10.000. A nota geral é a média ponderada:
+Cada peça recebe uma nota de 0 a 10.000, comparando a sua medição com a melhor peça comum da base (CPU: Ryzen 9 9950X3D e 9950X3D2; GPU: RTX 5090; disco: Samsung 9100 PRO). A escala é comprimida pela raiz quadrada: metade do desempenho do topo vale 7.071, e um PC que funciona nunca fica perto de 0. A nota geral é a média ponderada:
 
 ```text
 nota geral = soma(peso × nota da peça) ÷ soma dos pesos
 ```
 
-| Peça | Peso (provisório) | De onde vem a nota |
+| Peça | Peso | De onde vem a nota |
 |---|---|---|
 | CPU | 25% | CPU-Z bench |
 | GPU | 30% | FurMark 2 |
@@ -140,9 +142,9 @@ nota geral = soma(peso × nota da peça) ÷ soma dos pesos
 | RAM | 10% | Quantidade, frequência e dual channel |
 | Fonte | 5% | Folga de potência e certificação 80 Plus |
 | Placa-mãe | 5% | PCIe, M.2 e chipset |
-| Temperatura | 15% | Picos no log do HWiNFO |
+| Temperatura | 15% | Pico do processador no stress do CPU-Z (log do HWiNFO), pela distância até o limite do modelo |
 
-A nota só vale com a bateria inteira. Se faltar um teste, o app avisa que a nota sai afetada.
+Quando falta um teste, a peça usa a média pública do modelo (selo "pela base") e a nota avisa que está incompleta. A base de peças fica em `docs/pesquisa-base/` (pesquisa com as fontes) e vira `src/data/base/base.json` com `npm run base`.
 
 ## Como rodar
 
@@ -150,7 +152,7 @@ Precisa do Node.js.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173 (só a interface, no navegador)
+npm run dev          # http://localhost:5173 (versão de navegador)
 npm start            # app de desktop em desenvolvimento (Electron)
 npm run make         # app de desktop em .zip, em out/make/zip/win32/x64/
 npm run build        # checa os tipos e gera dist/
@@ -180,7 +182,7 @@ _spec/spec.md             o spec que guia o código
 
 ## Versões
 
-O app segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Enquanto for beta, fica em `0.x`: o número do meio sobe quando entra coisa nova e o último, quando é só correção. A `1.0.0` sai quando ele medir de verdade (app de desktop, importadores e a base de peças).
+O app segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Enquanto for beta, fica em `0.x`: o número do meio sobe quando entra coisa nova e o último, quando é só correção. A `1.0.0` sai quando a coleta e a pontuação real estiverem prontas (app de desktop, importadores e a base de peças).
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md). Cada versão tem uma tag no git (`v0.3.0`), e o número aparece no pé da coluna de abas do app.
 

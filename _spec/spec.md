@@ -3,15 +3,23 @@
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
 
-A base é a da 0.3.0 (v1.2). Cada versão seguinte entra numa seção própria no fim (`# v0.4.0`, `# v0.5.0`,
-`# v0.5.1`) e vale por cima do que vem antes. As linhas da base que ficaram velhas foram corrigidas no lugar.
+A base é a da 0.3.0 (v1.2). Cada versão seguinte entra numa seção própria no fim (da `# v0.4.0`
+até a `# v0.9.0`) e vale por cima do que vem antes. As seções da base registram o contexto histórico.
+
+## Estado atual (0.9.0)
+- Desktop Windows: Electron, perfil e rodadas no SQLite, originais e `resumo.json` por rodada, leitura das peças (exceto fonte).
+- Navegador: importação de resultados e armazenamento local de perfil e rodadas, sem guardar os originais.
+- Bateria: HWiNFO (CSV), CPU-Z (pontuação digitada e stress de 10 min), FurMark 2 (CSV) e CrystalDiskMark (TXT).
+- Cyberpunk 2077: importação de `summary.json` e `frames.csv`, fora da nota. Outros jogos continuam digitados.
+- Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota, médias e placar reais pela base de peças (v0.9.0, ver o fim); FPS estimado por jogo ainda não existe.
+- Os detalhes e as limitações dos importadores estão nas seções da v0.8.0 abaixo; a nota, na v0.9.0.
 
 ## O que é
 App de desktop (Electron, depois) que compara rodadas de benchmark do PC (antes × depois), guarda o
 histórico, dá nota por peça e geral (0 a 10.000), põe o PC num ranking de 15 builds prontas e estima
 FPS em jogos. Público: quem monta e mexe no próprio PC (pasta térmica, SSD, BIOS, driver).
 
-## O que é esta v1
+## O que era a v1 (base histórica)
 - **Só a interface, rodando no navegador** (`npm run dev`), com **dados de exemplo**. Nada de
   importador real, nada de Electron ainda.
 - Todo dado de exemplo aparece com o selo **EXEMPLO** (pequeno, no canto do painel), pra ninguém
