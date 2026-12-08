@@ -13,6 +13,8 @@ interface Props {
   plataforma: Plataforma;
   /** Resultados do Blender já rodados nesta rodada. */
   executados: ResultadoBench[];
+  /** O item do FurMark 2 da bateria já tem números (o FurMark rodado aqui é lido de lá). */
+  furmarkFeito?: boolean;
   aoResultado: (r: ResultadoBench) => void;
   /** O FurMark terminou: a tela procura o _scores.csv de hoje e importa no item da bateria. */
   aoFurmarkTerminar: () => void;
@@ -40,7 +42,7 @@ function resumoComparacao(r: ResultadoBench, peca: PecaPontuada): string {
   return partes.join(' · ');
 }
 
-export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurmarkTerminar }: Props) {
+export function BenchsAutomaticos({ plataforma, executados, furmarkFeito = false, aoResultado, aoFurmarkTerminar }: Props) {
   const [estado, setEstado] = useState<EstadoBenchs | null>(null);
   const [rodando, setRodando] = useState<string | null>(null);
   const [progresso, setProgresso] = useState<ProgressoBench | null>(null);
@@ -176,6 +178,7 @@ export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurma
       <ul className="bateria">
         {TESTES.map((t) => {
           const feito = executados.find((r) => r.bench === t.id);
+          const pronto = feito !== undefined || (t.id === 'furmark2' && furmarkFeito);
           const disponivel = t.id === 'furmark2' ? estado?.furmark === true : blenderPronto;
           return (
             <li key={t.id} className="bench">
@@ -185,8 +188,8 @@ export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurma
                   <p className="bench-mede">{t.mede}</p>
                 </div>
                 <p className="bench-estado">
-                  <span className={`etiqueta ${feito ? 'etiqueta--ok' : 'etiqueta--mudo'}`}>
-                    {rodando === t.id ? 'rodando…' : feito ? 'feito' : 'pendente'}
+                  <span className={`etiqueta ${pronto ? 'etiqueta--ok' : 'etiqueta--mudo'}`}>
+                    {rodando === t.id ? 'rodando…' : pronto ? 'feito' : 'pendente'}
                   </span>
                 </p>
               </div>
@@ -203,7 +206,7 @@ export function BenchsAutomaticos({ plataforma, executados, aoResultado, aoFurma
               ) : null}
               <div className="bench-acoes">
                 <Button type="button" variant="outline" disabled={ocupado || !disponivel} onClick={() => void rodar(t.id)}>
-                  {feito ? 'Rodar de novo' : 'Rodar'}
+                  {pronto ? 'Rodar de novo' : 'Rodar'}
                 </Button>
                 {!disponivel ? (
                   <span className="mudo bench-marca-texto">
