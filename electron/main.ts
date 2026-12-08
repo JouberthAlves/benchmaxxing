@@ -31,6 +31,8 @@ import {
 import {
   argsBlender,
   ARGS_FURMARK,
+  fracaoDoDownload,
+  furmarkConcluiu,
   backendGpuDe,
   baixarLauncher,
   executar,
@@ -427,13 +429,32 @@ async function baixarBlenderCompleto(evento: IpcMainInvokeEvent, sinal: AbortSig
     registrar(`benchs: launcher do Blender não instalado (${launcher.erro})`);
     return launcher;
   }
+  // Tamanho que cada parte ocupa no disco depois de pronta (medido no Windows com o launcher 3.3.0).
   const etapas = [
-    { args: argsBlender.baixarBlender(), texto: `Baixando o Blender ${VERSAO_BLENDER} (cerca de 400 MB)…`, fracao: 0.15 },
-    { args: argsBlender.baixarCenas(), texto: 'Baixando as 3 cenas do teste (cerca de 500 MB)…', fracao: 0.6 },
+    { args: argsBlender.baixarBlender(), texto: `Baixando o Blender ${VERSAO_BLENDER} (ocupa cerca de 950 MB)…`, de: 0.1, ate: 0.6, bytes: 933_000_000 },
+    { args: argsBlender.baixarCenas(), texto: 'Baixando as 3 cenas do teste (ocupam cerca de 600 MB)…', de: 0.6, ate: 1, bytes: 611_000_000 },
   ];
+  const dados = path.join(pastaDosBenchs(), 'blender-dados');
   for (const etapa of etapas) {
-    avisarProgresso(evento, 'blender', etapa.texto, etapa.fracao);
+    avisarProgresso(evento, 'blender', etapa.texto, etapa.de);
+    const inicio = await tamanhoDaPasta(dados);
+    // Uma contagem por vez: com a pasta grande, ela pode levar mais que o intervalo.
+    let medindo = false;
+    let terminou = false;
+    const relogio = setInterval(() => {
+      if (medindo) return;
+      medindo = true;
+      void tamanhoDaPasta(dados)
+        .then((bytes) => {
+          if (!terminou) avisarProgresso(evento, 'blender', etapa.texto, fracaoDoDownload(bytes, inicio, etapa.bytes, etapa.de, etapa.ate));
+        })
+        .finally(() => {
+          medindo = false;
+        });
+    }, 2000);
     const fim = await executar(launcher.exe, etapa.args, { timeoutMs: TEMPO_LIMITE.baixar, sinal, env: ambienteDoLauncher(), cwd: pastaDoLauncher() });
+    terminou = true;
+    clearInterval(relogio);
     if (fim.motivo !== 'ok') {
       registrar(`benchs: download do Blender terminou (${fim.motivo}, código ${fim.codigo})`);
       return { ok: false, erro: fim.motivo === 'falhou' ? 'O download do Blender falhou. Confira a internet e o espaço livre, e tente de novo.' : MENSAGEM_FIM[fim.motivo] };
@@ -489,16 +510,50 @@ async function rodarBlender(evento: IpcMainInvokeEvent, id: 'blenderCpu' | 'blen
   };
 }
 
+/**
+ * Soma dos tamanhos dos arquivos de uma pasta e subpastas; o que não der pra ler conta 0. Assíncrona:
+ * com o Blender extraído são milhares de arquivos e a versão síncrona travava o app por segundos.
+ */
+async function tamanhoDaPasta(pasta: string): Promise<number> {
+  let itens: fs.Dirent[];
+  try {
+    itens = await fs.promises.readdir(pasta, { withFileTypes: true, recursive: true });
+  } catch {
+    return 0;
+  }
+  let total = 0;
+  for (const item of itens) {
+    if (!item.isFile()) continue;
+    try {
+      total += (await fs.promises.stat(path.join(item.parentPath, item.name))).size;
+    } catch {
+      // Arquivo apagado no meio da contagem (o .zip depois de extrair).
+    }
+  }
+  return total;
+}
+
+/** Linhas com conteúdo de um arquivo de texto; 0 se ele não existe. */
+function linhasDoArquivo(arquivo: string): number {
+  try {
+    return fs.readFileSync(arquivo, 'utf8').split('\n').filter((l) => l.trim()).length;
+  } catch {
+    return 0;
+  }
+}
+
 async function rodarFurmark(evento: IpcMainInvokeEvent, sinal: AbortSignal): Promise<unknown> {
   const exe = exeDoFurmark();
   if (!exe) return { ok: false, erro: 'O FurMark 2 não está instalado. Instale pelo site oficial e tente de novo.' };
   avisarProgresso(evento, 'furmark2', 'FurMark 2 rodando por 60 segundos…');
+  const scores = path.join(path.dirname(exe), '_scores.csv');
+  const linhasAntes = linhasDoArquivo(scores);
   const telemetria = iniciarTelemetria();
   const fim = await executar(exe, ARGS_FURMARK, { timeoutMs: TEMPO_LIMITE.furmark, sinal, cwd: path.dirname(exe) });
   const serie = await telemetria.parar();
-  if (fim.motivo !== 'ok') {
+  if (!furmarkConcluiu(fim, linhasAntes, linhasDoArquivo(scores))) {
     registrar(`benchs: furmark2 terminou (${fim.motivo}, código ${fim.codigo})`);
-    return { ok: false, erro: MENSAGEM_FIM[fim.motivo] };
+    return { ok: false, erro: MENSAGEM_FIM[fim.motivo === 'ok' ? 'falhou' : fim.motivo] };
   }
   // O resultado sai no _scores.csv da pasta do FurMark: a tela pega pela procura, como o arquivo de hoje.
   return { ok: true, serie };

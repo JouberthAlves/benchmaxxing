@@ -7,6 +7,8 @@ import { PassThrough } from 'node:stream';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ARGS_FURMARK,
+  fracaoDoDownload,
+  furmarkConcluiu,
   argsBlender,
   aspasPs,
   backendGpuDe,
@@ -80,8 +82,8 @@ describe('argumentos fixos', () => {
     expect([...CENAS]).toEqual(REFERENCIAS.cenas);
     expect(argsBlender.rodar('HIP')).toEqual(['benchmark', '--blender-version', '4.5.0', '--device-type', 'HIP', '--json', 'monster', 'junkshop', 'classroom']);
   });
-  it('o FurMark segue o protocolo da bateria (OpenGL, 1920×1080, 60 s)', () => {
-    expect(ARGS_FURMARK.join(' ')).toBe('--demo furmark-gl --width 1920 --height 1080 --max-time 60 --benchmark --no-score-box');
+  it('o FurMark segue o protocolo da bateria (OpenGL, 1920×1080 em tela cheia, 60 s): em janela a altura cai pra 1061', () => {
+    expect(ARGS_FURMARK.join(' ')).toBe('--demo furmark-gl --width 1920 --height 1080 --fullscreen --max-time 60 --benchmark --no-score-box');
   });
   it('aspas simples do PowerShell não deixam o caminho escapar', () => {
     expect(aspasPs("C:\\Users\\O'Brien\\x.zip")).toBe("'C:\\Users\\O''Brien\\x.zip'");
@@ -93,6 +95,40 @@ function processoFalso() {
   const filho = Object.assign(new EventEmitter(), { stdout: new PassThrough(), stderr: new PassThrough(), pid: 123, kill: () => true });
   return filho;
 }
+
+describe('fracaoDoDownload', () => {
+  it('anda da fração do começo até perto da do fim conforme a pasta cresce', () => {
+    expect(fracaoDoDownload(1000, 1000, 2000, 0.1, 0.5)).toBe(0.1);
+    expect(fracaoDoDownload(2000, 1000, 2000, 0.1, 0.5)).toBeCloseTo(0.3);
+  });
+
+  it('nunca chega no fim da etapa nem volta pra trás (pasta que encolhe ao apagar o .zip)', () => {
+    expect(fracaoDoDownload(9000, 1000, 2000, 0.1, 0.5)).toBeCloseTo(0.49);
+    expect(fracaoDoDownload(500, 1000, 2000, 0.1, 0.5)).toBe(0.1);
+  });
+});
+
+describe('furmarkConcluiu', () => {
+  const fim = (motivo: 'ok' | 'tempo' | 'cancelado' | 'falhou', codigo: number | null) => ({ codigo, saida: '', motivo });
+
+  it('o FurMark 2 sai com código 1 mesmo depois de um teste bom: vale se gravou uma linha nova no _scores.csv', () => {
+    expect(furmarkConcluiu(fim('falhou', 1), 3, 4)).toBe(true);
+  });
+
+  it('código diferente de zero sem linha nova é falha de verdade', () => {
+    expect(furmarkConcluiu(fim('falhou', 1), 4, 4)).toBe(false);
+    expect(furmarkConcluiu(fim('falhou', null), 3, 4)).toBe(false);
+  });
+
+  it('tempo esgotado ou cancelado nunca vale, mesmo com linha nova', () => {
+    expect(furmarkConcluiu(fim('tempo', null), 3, 4)).toBe(false);
+    expect(furmarkConcluiu(fim('cancelado', null), 3, 4)).toBe(false);
+  });
+
+  it('código 0 vale', () => {
+    expect(furmarkConcluiu(fim('ok', 0), 3, 3)).toBe(true);
+  });
+});
 
 describe('executar', () => {
   it('junta a saída, avisa linha a linha e termina ok com código 0', async () => {
