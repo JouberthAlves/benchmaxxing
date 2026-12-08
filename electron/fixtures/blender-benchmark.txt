@@ -1,0 +1,40 @@
+Downloading scenes...
+Running benchmark for monster, junkshop, classroom
+[
+  {
+    "timestamp": "2026-12-08T13:00:00.000000+00:00",
+    "blender_version": { "version": "4.5.0", "label": "4.5.0" },
+    "benchmark_launcher": { "label": "3.3.0" },
+    "scene": { "label": "monster" },
+    "device_info": {
+      "device_type": "CPU",
+      "compute_devices": [{ "type": "CPU", "name": "AMD Ryzen 7 5700X 8-Core Processor             " }],
+      "num_cpu_threads": 16
+    },
+    "stats": { "samples_per_minute": 98.51, "number_of_samples": 50, "time_limit": 30 }
+  },
+  {
+    "timestamp": "2026-12-08T13:01:00.000000+00:00",
+    "blender_version": { "version": "4.5.0", "label": "4.5.0" },
+    "benchmark_launcher": { "label": "3.3.0" },
+    "scene": { "label": "junkshop" },
+    "device_info": {
+      "device_type": "CPU",
+      "compute_devices": [{ "type": "CPU", "name": "AMD Ryzen 7 5700X 8-Core Processor" }],
+      "num_cpu_threads": 16
+    },
+    "stats": { "samples_per_minute": 64.12, "number_of_samples": 33, "time_limit": 30 }
+  },
+  {
+    "timestamp": "2026-12-08T13:02:00.000000+00:00",
+    "blender_version": { "version": "4.5.0", "label": "4.5.0" },
+    "benchmark_launcher": { "label": "3.3.0" },
+    "scene": { "label": "classroom" },
+    "device_info": {
+      "device_type": "CPU",
+      "compute_devices": [{ "type": "CPU", "name": "AMD Ryzen 7 5700X 8-Core Processor" }],
+      "num_cpu_threads": 16
+    },
+    "stats": { "samples_per_minute": 47.6, "number_of_samples": 24, "time_limit": 30 }
+  }
+]

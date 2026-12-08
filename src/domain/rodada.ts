@@ -11,6 +11,7 @@ import type {
   Condicoes,
   IdBateria,
   IdBench,
+  IdBlender,
   JogoAcompanhado,
   MedicaoJogo,
   Mudancas,
@@ -28,8 +29,11 @@ import type {
  */
 export const IDS_BENCH: readonly IdBateria[] = ['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark'];
 
+/** v0.9.0: o Blender Benchmark rodado pelo app (opcional: não conta pra rodada completa). */
+export const IDS_BLENDER: readonly IdBlender[] = ['blenderCpu', 'blenderGpu'];
+
 /** Todos os ids que uma rodada gravada pode ter: a bateria e o 'cinebench2024' das rodadas antigas. */
-export const IDS_BENCH_CONHECIDOS: readonly IdBench[] = [...IDS_BENCH, 'cinebench2024'];
+export const IDS_BENCH_CONHECIDOS: readonly IdBench[] = [...IDS_BENCH, 'cinebench2024', ...IDS_BLENDER];
 
 /**
  * Teto da rodada gravada, em caracteres do JSON. Sem o log do HWiNFO, uma rodada fica em poucos KB;
@@ -89,6 +93,8 @@ export interface EntradaRodada {
    * (nenhuma salva) é sempre a "linha de base", seja o que for que venha aqui.
    */
   mudancas: Mudancas;
+  /** v0.9.0: resultados do Blender rodado pelo app (`origem: 'executado'`). */
+  executados?: readonly ResultadoBench[];
 }
 
 function dois(n: number): string {
@@ -171,6 +177,10 @@ export function montarRodada(e: EntradaRodada): Rodada {
     if (versao) versoesProgramas[bench] = versao.slice(0, MAX_TEXTO_RODADA);
   }
 
+  for (const r of e.executados ?? []) {
+    if (IDS_BLENDER.includes(r.bench as IdBlender) && !resultados.some((x) => x.bench === r.bench)) resultados.push(r);
+  }
+
   const jogos: MedicaoJogo[] = [];
   for (const { jogo, estado } of e.jogos) {
     if (estado.estado === 'pendente') continue;
@@ -229,6 +239,10 @@ function ehOrigem(v: unknown): v is 'importado' | 'digitado' {
   return v === 'importado' || v === 'digitado';
 }
 
+function ehMedicaoBlender(v: unknown): boolean {
+  return ehObjeto(v) && ehTexto(v.backend, 20) && ehTexto(v.versao, 40) && ehTexto(v.dispositivo, 200);
+}
+
 function ehNumeroOpcional(v: unknown): boolean {
   return v === undefined || ehNumero(v);
 }
@@ -278,11 +292,12 @@ function ehTrecho(v: unknown): v is TrechoBateria {
   );
 }
 
-function ehResultado(v: unknown): v is ResultadoBench {
+export function ehResultado(v: unknown): v is ResultadoBench {
   return (
     ehObjeto(v) &&
     ehIdBench(v.bench) &&
-    ehOrigem(v.origem) &&
+    (ehOrigem(v.origem) || v.origem === 'executado') &&
+    (v.blender === undefined || ehMedicaoBlender(v.blender)) &&
     ehObjeto(v.valores) &&
     Object.entries(v.valores).every(([k, n]) => k.length <= 40 && ehNumero(n)) &&
     ehTextoOpcional(v.arquivo) &&
@@ -357,6 +372,7 @@ export function limparRodada(r: Rodada): Rodada {
       origem: x.origem,
       valores: { ...x.valores },
       ...(x.arquivo === undefined ? {} : { arquivo: x.arquivo }),
+      ...(x.blender === undefined ? {} : { blender: { backend: x.blender.backend, versao: x.blender.versao, dispositivo: x.blender.dispositivo } }),
       ...(x.serie === undefined
         ? {}
         : {

@@ -61,3 +61,15 @@ na versão instalada. Os avisos de licença que vêm dentro do código (`/*! @li
   (`node_modules/class-variance-authority/LICENSE`). https://github.com/joe-bell/cva
 - **Tailwind CSS** 4.3.5 (o CSS gerado, com o preflight): Tailwind Labs, Inc. "Copyright (c) Tailwind Labs, Inc.",
   licença MIT (`node_modules/tailwindcss/LICENSE`). https://tailwindcss.com
+
+## Blender Open Data (dados de referência)
+
+- **O que é:** os resultados públicos do Blender Benchmark, publicados pela Blender Foundation em https://opendata.blender.org.
+- **Licença:** CC0 1.0 (domínio público). O app leva só um resumo por modelo (`src/data/referencias/blender-opendata.json`,
+  gerado por `scripts/agregar-opendata.mjs`), com a data do snapshot gravada no próprio arquivo.
+
+## Programas externos (baixados, não incluídos)
+
+O app não leva nenhum benchmark no bundle. O **Blender Benchmark Launcher** (GPL, Blender Foundation) é baixado do
+site oficial do Blender só quando o usuário clica em "Baixar benchmarks", e o arquivo é conferido pelo hash antes de
+ser usado. O **FurMark 2** (Geeks3D) é instalado pelo próprio usuário pelo site oficial; o app só o executa.

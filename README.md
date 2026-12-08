@@ -11,7 +11,7 @@
 <br><br>
 
 **Mexeu no PC? Prove no placar.**<br>
-Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o ranking ainda estão em demonstração.
+Compara suas rodadas de benchmark antes × depois e coloca cada peça no ranking mundial do Blender Open Data. A nota de 0 a 10.000 e o ranking ainda estão em demonstração.
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.8.0_beta-1fb8a8?style=flat-square" alt="Versão 0.8.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
@@ -21,15 +21,15 @@ Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o rank
 
 ---
 
-Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. A nota por peça e geral, o ranking de 15 builds de referência e o FPS estimado ainda fazem parte da demonstração.
+Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. No app de desktop, ele também roda o Blender Benchmark sozinho e mostra onde cada peça fica no mundo e entre as iguais. A nota geral, o ranking de 15 builds de referência e o FPS estimado ainda fazem parte da demonstração.
 
-> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota real ainda depende da base de peças prevista para a 0.9.0. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
+> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks, roda o Blender Benchmark e o FurMark 2 pela própria tela e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota real ainda depende da base de peças prevista para a 0.9.0. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
 ## O que ele faz
 
-As imagens abaixo ilustram também recursos em modo de demonstração. A comparação de medições importadas já funciona; a nota real, o ranking de referência e o FPS estimado ainda não estão prontos.
+As imagens abaixo ilustram também recursos em modo de demonstração. A comparação de medições e a posição de cada peça no benchmark já funcionam; a nota real, o ranking de referência e o FPS estimado ainda não estão prontos.
 
 <table>
   <tr>
@@ -79,7 +79,8 @@ App de desktop:
 - [x] Banco SQLite local (`node:sqlite` do Electron, sem módulo nativo): guarda o perfil e as rodadas
 - [x] Ler as peças do PC sozinho (CPU, GPU, placa-mãe, RAM, discos; a fonte continua manual)
 - [x] Salvar cada rodada numa pasta, com os arquivos originais copiados e um `resumo.json`
-- [x] Processador só com o CPU-Z: o Cinebench saiu da bateria (o app não roda programa pela linha de comando)
+- [x] Processador só com o CPU-Z: o Cinebench saiu da bateria
+- [x] Testes automáticos: o app baixa e roda o Blender Benchmark (processador e placa de vídeo) e o FurMark 2, lê o resultado e a telemetria e compara com o Blender Open Data
 
 Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US):
 

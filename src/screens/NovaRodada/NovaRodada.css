@@ -796,3 +796,76 @@
   color: var(--muted);
   scale: 1;
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.9.0: testes automáticos (Blender e FurMark rodados pelo app)   */
+/* ---------------------------------------------------------------- */
+
+.automaticos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.automaticos-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.automaticos-avancado {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.automaticos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.automaticos-lista > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.automaticos-progresso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.automaticos-progresso > p {
+  flex: 1 1 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.automaticos-progresso > progress {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 8px;
+  accent-color: var(--fg);
+}
+
+.automaticos-resultado {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

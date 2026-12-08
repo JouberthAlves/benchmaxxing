@@ -1,4 +1,4 @@
-import type { Perfil, Rodada } from '../domain/tipos';
+import type { Perfil, PontoSerie, ResultadoBench, Rodada } from '../domain/tipos';
 
 /** Um arquivo solto na Nova rodada (v0.7.0): `chave` = id do bench ou `jogo:<id>`. */
 export interface ArquivoDaRodada {
@@ -52,6 +52,28 @@ export interface PedidoProcura {
 /** As pastas que o "Abrir a pasta" do "Como pegar o arquivo" abre (o processo principal resolve o caminho). */
 export type PastaPrograma = 'log' | 'furmark' | 'cyberpunk';
 
+/** v0.9.0: os testes que o app roda sozinho. */
+export type IdExecutavel = 'blenderCpu' | 'blenderGpu' | 'furmark2';
+
+export interface EstadoBenchs {
+  /** Blender Benchmark baixado (launcher, Blender e as 3 cenas). */
+  blender: boolean;
+  /** FurMark 2 instalado numa das pastas comuns. */
+  furmark: boolean;
+  /** Algum download ou teste rodando agora. */
+  rodando: boolean;
+}
+
+export interface ProgressoBench {
+  id: string;
+  texto: string;
+  /** 0 a 1, quando dá pra saber. */
+  fracao?: number;
+}
+
+/** O fim de um teste: o resultado do Blender, ou só a telemetria (o FurMark sai no _scores.csv). */
+export type FimBench = { ok: true; resultado?: ResultadoBench; serie: PontoSerie[] } | { ok: false; erro: string };
+
 /**
  * O que o preload do Electron expõe em `window.benchmaxxing` (v0.6.0; rodadas e peças na v0.7.0).
  * Só tipos: o preload implementa, o renderer usa. Cada método é um `ipcRenderer.invoke` para o
@@ -85,6 +107,15 @@ export interface PonteBenchmaxxing {
   lerArquivoAchado(caminho: string): Promise<unknown>;
   /** v0.8.0: abre a pasta onde o arquivo de um programa sai. */
   abrirPastaDoPrograma(qual: PastaPrograma, pastaLog?: string): Promise<void>;
+  /** v0.9.0: o que já está baixado/instalado (cru: o renderer confere). */
+  estadoBenchs(): Promise<unknown>;
+  /** v0.9.0: baixa o Blender Benchmark, o Blender e as cenas; `{ ok }` ou `{ ok: false, erro }`. */
+  baixarBlender(): Promise<unknown>;
+  /** v0.9.0: roda um teste com argumentos fixos (cru: o renderer confere). */
+  executarBench(id: IdExecutavel): Promise<unknown>;
+  cancelarBench(): Promise<void>;
+  /** v0.9.0: avisa o progresso; devolve a função que para de avisar. */
+  aoProgressoBench(aviso: (p: unknown) => void): () => void;
 }
 
 declare global {

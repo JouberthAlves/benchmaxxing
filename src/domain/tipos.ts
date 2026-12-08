@@ -34,10 +34,22 @@ export interface Specs {
  * v0.8.0: o Cinebench 2024 saiu da bateria (processador só com o CPU-Z); 'cinebench2024' continua
  * aqui só pra ler rodada antiga (exemplo ou salva).
  */
-export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo';
+export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo' | IdBlender;
 
 /** Os testes que a Nova rodada pede (v0.8.0): a bateria sem o Cinebench. */
-export type IdBateria = Exclude<IdBench, 'cinebench2024'>;
+export type IdBateria = 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo';
+
+/** v0.9.0: Blender Benchmark rodado pelo app, na CPU ou na GPU (opcional; fora da regra de rodada completa). */
+export type IdBlender = 'blenderCpu' | 'blenderGpu';
+
+/** v0.9.0: de onde veio a medição do Blender (pra comparar com a base certa). */
+export interface MedicaoBlender {
+  /** CPU, OPTIX, HIP ou ONEAPI. */
+  backend: string;
+  versao: string;
+  /** Nome do dispositivo como o Blender viu. */
+  dispositivo: string;
+}
 
 /**
  * Um ponto do log do HWiNFO (v0.8.0): `t` em segundos desde o início do log; cada sensor em null
@@ -71,13 +83,16 @@ export interface TrechoBateria {
 
 export interface ResultadoBench {
   bench: IdBench;
-  origem: 'importado' | 'digitado';
+  /** v0.9.0: `executado` = rodado pelo próprio app. */
+  origem: 'importado' | 'digitado' | 'executado';
   valores: Record<string, number>;
   arquivo?: string;
   /** v0.8.0, só do HWiNFO importado: a série reduzida do log (pro Comparar). */
   serie?: PontoSerie[];
   /** v0.8.0, só do HWiNFO importado: o trecho de cada teste no log. */
   trechos?: TrechoBateria[];
+  /** v0.9.0, só do Blender executado. */
+  blender?: MedicaoBlender;
 }
 
 export interface Condicoes {

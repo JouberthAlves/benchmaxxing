@@ -1,11 +1,36 @@
 import { basePecas } from '../data/exemplo';
 import { specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
-import { conferirRodada } from '../domain/rodada';
+import { conferirRodada, ehResultado } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
 import { conferirAchados } from './achados';
 import type { Plataforma } from './plataforma';
-import type { ArquivoAchadoDaRodada, ArquivoDaRodada, LeituraDoPc, PonteBenchmaxxing } from './ponte';
+import type { ArquivoAchadoDaRodada, ArquivoDaRodada, FimBench, LeituraDoPc, PonteBenchmaxxing, ProgressoBench } from './ponte';
+
+type Objeto = Record<string, unknown>;
+const ehObjeto = (v: unknown): v is Objeto => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** O fim de um teste que veio da ponte: resultado só do Blender executado; erro sempre em texto. */
+export function conferirFimBench(v: unknown): FimBench {
+  if (!ehObjeto(v)) return { ok: false, erro: 'O teste terminou sem resposta.' };
+  if (v.ok !== true) return { ok: false, erro: typeof v.erro === 'string' && v.erro ? v.erro.slice(0, 300) : 'O teste falhou.' };
+  // A série vai junto com o resultado (a conferência da rodada já cobre a forma dela).
+  const serie = Array.isArray(v.serie) ? v.serie : [];
+  const resultado = v.resultado === undefined ? undefined : { ...(v.resultado as Objeto), serie };
+  if (resultado !== undefined && !(ehResultado(resultado) && resultado.origem === 'executado' && resultado.blender)) {
+    return { ok: false, erro: 'O resultado do teste veio num formato que o app não reconhece.' };
+  }
+  if (resultado === undefined && !ehResultado({ bench: 'furmark2', origem: 'executado', valores: {}, serie })) {
+    return { ok: false, erro: 'A telemetria do teste veio num formato que o app não reconhece.' };
+  }
+  return { ok: true, ...(resultado ? { resultado } : {}), serie: resultado?.serie ?? serie };
+}
+
+export function conferirProgresso(v: unknown): ProgressoBench | null {
+  if (!ehObjeto(v) || typeof v.id !== 'string' || typeof v.texto !== 'string') return null;
+  const fracao = typeof v.fracao === 'number' && v.fracao >= 0 && v.fracao <= 1 ? v.fracao : undefined;
+  return { id: v.id.slice(0, 20), texto: v.texto.slice(0, 200), ...(fracao === undefined ? {} : { fracao }) };
+}
 
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
@@ -99,6 +124,28 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     },
     async abrirPastaDoPrograma(qual, pastaLog) {
       await ponte.abrirPastaDoPrograma(qual, pastaLog);
+    },
+    async estadoBenchs() {
+      const e = await ponte.estadoBenchs();
+      const o = ehObjeto(e) ? e : {};
+      return { blender: o.blender === true, furmark: o.furmark === true, rodando: o.rodando === true };
+    },
+    async baixarBlender() {
+      const r = await ponte.baixarBlender();
+      if (ehObjeto(r) && r.ok === true) return { ok: true };
+      return { ok: false, erro: ehObjeto(r) && typeof r.erro === 'string' && r.erro ? r.erro.slice(0, 300) : 'O download falhou.' };
+    },
+    async executarBench(id) {
+      return conferirFimBench(await ponte.executarBench(id));
+    },
+    async cancelarBench() {
+      await ponte.cancelarBench();
+    },
+    aoProgressoBench(aviso) {
+      return ponte.aoProgressoBench((p) => {
+        const conferido = conferirProgresso(p);
+        if (conferido) aviso(conferido);
+      });
     },
     async lerPerfil() {
       try {

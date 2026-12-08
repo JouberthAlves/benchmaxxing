@@ -9,32 +9,144 @@ import { useDados, useRodadasDaTela } from '../../dados';
 import { rodadaPorId } from '../../data/derivados';
 import { ID_RODADA_ATUAL, modelosSeuPc, notasPorRodada, testesFaltando } from '../../data/exemplo';
 import { fmt } from '../../domain/formato';
+import { avaliarRodada, type PecaPontuada } from '../../domain/metodologia';
 import { calcularNotaGeral, NOTA_MAXIMA, ORDEM_NOTA, PESOS, ROTULO_NOTA } from '../../domain/nota';
+import { AMOSTRA_MINIMA, REFERENCIAS } from '../../domain/referencias';
 import './Nota.css';
 
 interface Props {
   rodadaInicial?: string;
 }
 
-/** Nota do seu PC. Com dados reais (v0.7.0), o estado vazio: a nota só existe na 0.9.0. */
+/**
+ * Nota do seu PC. Com dados reais (v0.9.0): cada peça na escala absoluta e na relativa do Blender
+ * rodado pelo app na Nova rodada. A nota de 0 a 10.000 (a harmonia) ainda não sai com dados reais.
+ */
 export function Nota({ rodadaInicial }: Props) {
   const { verExemplo } = useDados();
-  if (!verExemplo) {
+  if (!verExemplo) return <NotaReal rodadaInicial={rodadaInicial} />;
+  return <NotaExemplo rodadaInicial={rodadaInicial} />;
+}
+
+const ROTULO_REAL: Readonly<Record<PecaPontuada, string>> = { cpu: 'Processador', gpu: 'Placa de vídeo' };
+
+function NotaReal({ rodadaInicial }: Props) {
+  const { rodadas } = useRodadasDaTela();
+  const comBlender = rodadas.filter((r) => r.resultados.some((x) => x.bench === 'blenderCpu' || x.bench === 'blenderGpu'));
+  const [rodadaId, setRodadaId] = useEstadoGuardado<string>(
+    'nota.rodadaReal',
+    comBlender.at(-1)?.id ?? '',
+    rodadaPorId(comBlender, rodadaInicial) ? (rodadaInicial as string) : undefined,
+  );
+  const rodada = rodadaPorId(comBlender, rodadaId) ?? comBlender.at(-1);
+
+  if (!rodada) {
     return (
       <div className="tela">
         <div className="tela-cab">
           <div>
             <h1 className="tela-titulo">Nota do seu PC</h1>
-            <p className="tela-sub">De 0 a 10.000, por peça e geral.</p>
+            <p className="tela-sub">Cada peça no ranking do próprio benchmark.</p>
           </div>
         </div>
-        <Painel titulo="Nota por peça">
+        <Painel titulo="Suas peças no benchmark">
           <NotaAindaNaoExiste />
         </Painel>
       </div>
     );
   }
-  return <NotaExemplo rodadaInicial={rodadaInicial} />;
+
+  const { pecas } = avaliarRodada(rodada);
+  return (
+    <div className="tela">
+      <Painel rotulo="Nota do seu PC" className="nota-cab">
+        <div className="nota-cab-grade">
+          <div className="nota-cab-valor">
+            <h1 className="nota-cab-titulo">Nota do seu PC</h1>
+            <p className="tela-sub">
+              A nota de 0 a 10.000 ainda não sai com dados reais. Abaixo, onde cada peça fica no benchmark.
+            </p>
+          </div>
+          <CampoSelect
+            className="nota-cab-seletor"
+            rotulo="Rodada"
+            valor={rodada.id}
+            aoMudar={setRodadaId}
+            opcoes={comBlender.map((r) => ({ valor: r.id, rotulo: r.nome }))}
+          />
+        </div>
+      </Painel>
+
+      <div className="grade-2">
+        <Painel titulo="Suas peças no benchmark">
+          <ul className="nota-lista">
+            {(['cpu', 'gpu'] as const).map((peca) => {
+              const a = pecas[peca];
+              return (
+                <li key={peca} className="nota-item" style={estiloCorPeca(peca)}>
+                  <div className="nota-item-nome">
+                    <span className="nota-item-cab">
+                      <span className="marca-peca" aria-hidden="true" />
+                      <span className="nota-item-tipo">{ROTULO_REAL[peca]}</span>
+                    </span>
+                    <span className="nota-item-modelo">{a?.modelo?.modelo ?? (a ? 'modelo fora da base' : 'sem teste do Blender')}</span>
+                  </div>
+                  <div className="barra-h" aria-hidden="true">
+                    <div className="barra-h-cheia" style={{ width: `${a?.nivel ?? 0}%` }} />
+                  </div>
+                  <span className="nota-item-num">{a ? fmt(Math.round(a.pontuacao)) : '—'}</span>
+                  <span className="nota-item-peso">amostras/min</span>
+                  {a ? (
+                    <div className="nota-item-expl">
+                    <dl className="nota-escalas">
+                      <dt>No mundo</dt>
+                      <dd>
+                        {a.posicao}º de {a.totalModelos} modelos (acima de {fmt(a.nivel)}% deles)
+                      </dd>
+                      <dt>Entre iguais</dt>
+                      <dd>
+                        {a.percentil !== null && a.modelo
+                          ? `melhor que ${a.percentil}% dos ${a.modelo.modelo}`
+                          : 'sem resultados suficientes do mesmo modelo'}
+                      </dd>
+                    </dl>
+                    {a.avisos.map((t) => (
+                      <p key={t} className="mudo">
+                        {t}
+                      </p>
+                    ))}
+                    </div>
+                  ) : (
+                    <p className="nota-item-expl">Rode o Blender Benchmark na Nova rodada pra ver essa peça.</p>
+                  )}
+                </li>
+              );
+            })}
+            {(['armazenamento', 'ram'] as const).map((tipo) => (
+              <li key={tipo} className="nota-item" style={estiloCorPeca(tipo)}>
+                <div className="nota-item-nome">
+                  <span className="nota-item-cab">
+                    <span className="marca-peca" aria-hidden="true" />
+                    <span className="nota-item-tipo">{ROTULO_NOTA[tipo]}</span>
+                  </span>
+                  <span className="nota-item-modelo">sem referência pública</span>
+                </div>
+                <p className="nota-item-expl">Sem referência pública compatível: os números ficam no Comparar, comparados só com as suas rodadas.</p>
+              </li>
+            ))}
+          </ul>
+        </Painel>
+
+        <Painel titulo="Como é calculado">
+          <p className="nota-formula">
+            Cada peça é comparada com os resultados públicos do Blender Open Data ({REFERENCIAS.fonte.snapshot}, Blender{' '}
+            {REFERENCIAS.versaoBlender}) em duas escalas: no mundo (a posição entre todos os modelos com pelo menos{' '}
+            {AMOSTRA_MINIMA} resultados) e entre iguais (contra outros PCs com o mesmo modelo).
+          </p>
+        </Painel>
+      </div>
+    </div>
+  );
 }
 
 function NotaExemplo({ rodadaInicial }: Props) {

@@ -14,6 +14,12 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+### Adicionado
+- Base de referências real: o snapshot público do Blender Open Data (licença CC0), agregado por modelo de processador e de placa de vídeo, na versão 4.5.0 do Blender e nas cenas monster, junkshop e classroom. Cada modelo guarda quantas amostras tem e a distribuição dos resultados.
+- Metodologia de comparação (`docs/metodologia.md`): cada peça fica com a pontuação do próprio benchmark em duas escalas, no mundo ("37º de 506 modelos") e entre iguais ("melhor que 62% dos Ryzen 7 5700X").
+- Testes automáticos na Nova rodada (só no app de desktop): "Baixar benchmarks" baixa o Blender Benchmark do site oficial (conferido pelo hash), e "Rodar" executa o teste do processador e o da placa de vídeo, lê o resultado e compara na hora. O FurMark 2, se instalado, roda no padrão da bateria e o resultado entra sozinho no item dele.
+- Telemetria durante os testes automáticos: uso do processador e da placa de vídeo pelos contadores do Windows, uma amostra por segundo. Temperatura e consumo continuam vindo do log do HWiNFO.
+
 ## [0.8.0] - 2026-11-26
 
 Soltar o arquivo de um programa agora preenche os números sozinho, e o app ensina a pegar cada arquivo.

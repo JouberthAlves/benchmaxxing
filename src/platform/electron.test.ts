@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Perfil, Rodada } from '../domain/tipos';
-import { criarPlataformaElectron } from './electron';
+import { conferirFimBench, conferirProgresso, criarPlataformaElectron } from './electron';
 import type { PonteBenchmaxxing } from './ponte';
 
 function perfilValido(): Perfil {
@@ -52,6 +52,11 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     procurarArquivos: async () => [],
     lerArquivoAchado: async () => new Uint8Array(),
     abrirPastaDoPrograma: async () => undefined,
+    estadoBenchs: async () => ({ blender: false, furmark: false, rodando: false }),
+    baixarBlender: async () => ({ ok: true }),
+    executarBench: async () => ({ ok: false, erro: 'teste' }),
+    cancelarBench: async () => undefined,
+    aoProgressoBench: () => () => undefined,
     ...mudar,
   };
 }
@@ -218,5 +223,35 @@ describe('criarPlataformaElectron · arquivos achados (v0.8.0)', () => {
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 'D:\\logs' })).escolherPasta?.()).toBe('D:\\logs');
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 42 })).escolherPasta?.()).toBeNull();
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => null })).escolherPasta?.()).toBeNull();
+  });
+});
+
+describe('testes automáticos (v0.9.0)', () => {
+  const resultado = {
+    bench: 'blenderCpu',
+    origem: 'executado',
+    valores: { pontuacao: 210.23 },
+    blender: { backend: 'CPU', versao: '4.5.0', dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor' },
+  };
+
+  it('aceita o resultado do Blender com a série junto', () => {
+    const fim = conferirFimBench({ ok: true, resultado, serie: [] });
+    expect(fim.ok).toBe(true);
+    if (fim.ok) expect(fim.resultado?.blender?.backend).toBe('CPU');
+  });
+
+  it('recusa resultado sem a medição do Blender ou com origem errada', () => {
+    expect(conferirFimBench({ ok: true, resultado: { ...resultado, blender: undefined } }).ok).toBe(false);
+    expect(conferirFimBench({ ok: true, resultado: { ...resultado, origem: 'digitado' } }).ok).toBe(false);
+  });
+
+  it('erro vira mensagem curta; resposta estranha não estoura', () => {
+    expect(conferirFimBench({ ok: false, erro: 'x'.repeat(500) })).toEqual({ ok: false, erro: 'x'.repeat(300) });
+    expect(conferirFimBench(null)).toEqual({ ok: false, erro: 'O teste terminou sem resposta.' });
+  });
+
+  it('progresso: fração fora de 0 a 1 é ignorada', () => {
+    expect(conferirProgresso({ id: 'blender', texto: 'Baixando', fracao: 2 })).toEqual({ id: 'blender', texto: 'Baixando' });
+    expect(conferirProgresso({ id: 1 })).toBeNull();
   });
 });
