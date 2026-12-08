@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { caminhoDoPowershell, SCRIPT_PECAS, specsDoWindows } from './pecas';
 
 /**
@@ -109,9 +109,18 @@ describe('o PowerShell e o script', () => {
     const padrao = String.raw`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`;
     expect(caminhoDoPowershell(String.raw`C:\Windows`)).toBe(padrao);
     expect(caminhoDoPowershell(String.raw`D:\WINDOWS`)).toBe(String.raw`D:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`);
-    // Sem SystemRoot, relativo ou de rede: o padrão.
-    for (const ruim of [undefined, '', 'Windows', String.raw`\\host\share`]) {
+    // Vazio, relativo ou de rede: o padrão.
+    for (const ruim of ['', 'Windows', String.raw`\\host\share`]) {
       expect(caminhoDoPowershell(ruim)).toBe(padrao);
+    }
+  });
+
+  it('sem SystemRoot no ambiente: o padrão (não depende do Windows de quem roda o teste)', () => {
+    vi.stubEnv('SystemRoot', undefined);
+    try {
+      expect(caminhoDoPowershell()).toBe(String.raw`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`);
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 

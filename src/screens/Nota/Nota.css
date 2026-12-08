@@ -156,3 +156,33 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+/* Tela estreita (celular): nome, número e barra em linhas próprias, sem espremer o nome. */
+@media (max-width: 760px) {
+  .nota-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'nome nome'
+      'num peso'
+      'barra barra'
+      'expl expl';
+  }
+
+  .nota-item-num,
+  .nota-item-peso {
+    text-align: left;
+  }
+
+  .nota-item-peso {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .nota-escalas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nota-escalas dd + dt {
+    margin-top: 4px;
+  }
+}

@@ -49,7 +49,7 @@ function NotaReal({ rodadaInicial }: Props) {
             <p className="tela-sub">A harmonia do PC e cada peça no ranking do próprio benchmark.</p>
           </div>
         </div>
-        <Painel titulo="Nota por peça">
+        <Painel titulo="Suas peças no benchmark">
           <NotaAindaNaoExiste />
         </Painel>
       </div>
@@ -97,7 +97,7 @@ function NotaReal({ rodadaInicial }: Props) {
       ) : null}
 
       <div className="grade-2">
-        <Painel titulo="Nota por peça">
+        <Painel titulo="Suas peças no benchmark">
           <ul className="nota-lista">
             {(['cpu', 'gpu'] as const).map((peca) => {
               const a = pecas[peca];

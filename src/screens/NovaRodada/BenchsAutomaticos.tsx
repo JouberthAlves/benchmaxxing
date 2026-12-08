@@ -25,7 +25,7 @@ const TESTES: { id: IdExecutavel; nome: string; mede: string; peca?: PecaPontuad
 ];
 
 /** "melhor que 62% dos AMD Ryzen 7 5700X · 37º de 506 modelos" */
-export function resumoComparacao(r: ResultadoBench, peca: PecaPontuada): string {
+function resumoComparacao(r: ResultadoBench, peca: PecaPontuada): string {
   if (!r.blender) return '';
   const a = avaliarPeca(peca, {
     pontuacao: r.valores.pontuacao ?? 0,

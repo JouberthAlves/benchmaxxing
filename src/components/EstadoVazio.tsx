@@ -88,8 +88,8 @@ export function NotaAindaNaoExiste({ compacto = false }: { compacto?: boolean })
       }
     >
       <p>
-        {semRodada ? 'Nenhuma rodada salva ainda.' : 'Sua rodada está salva.'} A nota de cada peça sai quando você roda o
-        Blender Benchmark nos testes automáticos da Nova rodada (app de desktop). Enquanto isso, veja como fica com os
+        {semRodada ? 'Nenhuma rodada salva ainda.' : 'Sua rodada está salva.'} A harmonia do PC sai quando você roda o
+        Blender Benchmark (processador e placa de vídeo) nos testes automáticos da Nova rodada (app de desktop). Enquanto isso, veja como fica com os
         dados de exemplo.
       </p>
     </EstadoVazio>

@@ -5,7 +5,7 @@ import { AmostraRodada } from '../../components/AmostraRodada';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
 import { Diferenca } from '../../components/Diferenca';
-import { BotaoVerExemplo, EstadoVazio, NotaAindaNaoExiste } from '../../components/EstadoVazio';
+import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { GraficoTemperatura, type SerieTemperatura } from '../../components/GraficoTemperatura';
 import { Painel } from '../../components/Painel';
 import { TabelaJogo } from '../../components/jogos/TabelaJogo';
@@ -15,6 +15,7 @@ import { CATEGORIAS_BARRAS, nomeCurto, rodadaPorId, serieBarras } from '../../da
 import { DURACAO_BATERIA_MIN, faixasBateria, temperaturaPorRodada } from '../../data/exemplo';
 import { fmt, fmtData } from '../../domain/formato';
 import { condicaoJogo, JOGOS_CONHECIDOS, idDoJogo, medicaoDe, mesmasCondicoes } from '../../domain/jogos';
+import { avaliarRodada } from '../../domain/metodologia';
 import { textoMudancas } from '../../domain/mudancas';
 import type { MedicaoJogo } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
@@ -272,7 +273,7 @@ function CompararRodadas({
               ) : null}
             </Painel>
 
-            <Painel titulo="Nota por peça" exemplo={exemplo}>
+            <Painel titulo={exemplo ? 'Nota por peça' : 'Harmonia'} exemplo={exemplo}>
               {exemplo ? (
                 <BarrasRodadas
                   categorias={CATEGORIAS_BARRAS}
@@ -280,7 +281,7 @@ function CompararRodadas({
                   descricao="Nota por peça das rodadas escolhidas, de 0 a 10.000"
                 />
               ) : (
-                <NotaAindaNaoExiste compacto />
+                <HarmoniaDasRodadas rodadas={b ? [a, b] : [a]} />
               )}
             </Painel>
           </div>
@@ -395,5 +396,41 @@ function JogosComparados({ a, b, exemplo }: { a: Rodada; b: Rodada | undefined; 
       )}
       <p className="comparar-nota">Os jogos ficam fora da nota.</p>
     </Painel>
+  );
+}
+
+const NOME_PECA = { cpu: 'processador', gpu: 'placa de vídeo' } as const;
+
+/** v0.9.0: a harmonia (0 a 10.000) de cada rodada escolhida, pelo Blender rodado pelo app. */
+function HarmoniaDasRodadas({ rodadas }: { rodadas: readonly Rodada[] }) {
+  const linhas = rodadas.map((r) => ({ r, h: avaliarRodada(r).harmonia }));
+  return (
+    <>
+      <table className="tabela">
+        <caption className="sr-only">Harmonia de cada rodada escolhida, de 0 a 10.000</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rodada</th>
+            <th scope="col" className="direita">
+              Harmonia
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map(({ r, h }) => (
+            <tr key={r.id}>
+              <th scope="row">
+                {nomeCurto(r)}
+                {h?.gargalo ? <span className="comparar-gargalo">gargalo: {NOME_PECA[h.gargalo]}</span> : null}
+              </th>
+              <td className="direita">{h ? fmt(h.nota) : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {linhas.some((l) => !l.h) ? (
+        <p className="comparar-nota">Traço (—): rodada sem os dois testes do Blender (processador e placa de vídeo).</p>
+      ) : null}
+    </>
   );
 }
