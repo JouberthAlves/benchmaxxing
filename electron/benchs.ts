@@ -25,14 +25,14 @@ export const LAUNCHER = {
 export const VERSAO_BLENDER = '4.5.0';
 export const CENAS = ['monster', 'junkshop', 'classroom'] as const;
 
-/** Teto de cada etapa: o download do Blender (~400 MB) e as 3 cenas são as mais longas. */
+/** Teto de cada etapa: o download do Blender (~930 MB no disco) e as 3 cenas são as mais longas. */
 export const TEMPO_LIMITE = { baixar: 30 * 60_000, rodarBlender: 20 * 60_000, furmark: 3 * 60_000 } as const;
 
 export type IdExecutavel = 'blenderCpu' | 'blenderGpu' | 'furmark2';
 export const IDS_EXECUTAVEIS: readonly IdExecutavel[] = ['blenderCpu', 'blenderGpu', 'furmark2'];
 
-/** Argumentos fixos do FurMark 2: o protocolo da bateria (OpenGL, 1920×1080, 60 s, com pontuação). */
-export const ARGS_FURMARK = ['--demo', 'furmark-gl', '--width', '1920', '--height', '1080', '--max-time', '60', '--benchmark', '--no-score-box'];
+/** Argumentos fixos do FurMark 2: o protocolo da bateria (OpenGL, 1920×1080 em tela cheia, 60 s, com pontuação). */
+export const ARGS_FURMARK = ['--demo', 'furmark-gl', '--width', '1920', '--height', '1080', '--fullscreen', '--max-time', '60', '--benchmark', '--no-score-box'];
 
 export const argsBlender = {
   baixarBlender: () => ['blender', 'download', VERSAO_BLENDER],
@@ -131,6 +131,24 @@ export function lerResultadoBlender(saida: string): { ok: true; resultado: Resul
 /* ------------------------------------------------------------------ */
 
 export type FimExecucao = { codigo: number | null; saida: string; motivo: 'ok' | 'tempo' | 'cancelado' | 'falhou' };
+
+/**
+ * Progresso de uma etapa de download do launcher, que não informa porcentagem: pelo quanto a pasta
+ * de dados cresceu em relação ao tamanho esperado. Fica entre `de` e um pouco antes de `ate`.
+ */
+export function fracaoDoDownload(bytesAgora: number, bytesInicio: number, bytesEsperados: number, de: number, ate: number): number {
+  const parte = bytesEsperados > 0 ? (bytesAgora - bytesInicio) / bytesEsperados : 0;
+  return de + Math.min(Math.max(parte, 0), 1) * (ate - 0.01 - de);
+}
+
+/**
+ * O FurMark 2 sai com código 1 mesmo depois de um teste completo. Vale como concluído quando saiu
+ * sozinho (nem tempo esgotado nem cancelado) e gravou uma linha nova no _scores.csv.
+ */
+export function furmarkConcluiu(fim: FimExecucao, linhasAntes: number, linhasDepois: number): boolean {
+  if (fim.motivo === 'ok') return true;
+  return fim.motivo === 'falhou' && fim.codigo !== null && linhasDepois > linhasAntes;
+}
 
 export interface OpcoesExecucao {
   timeoutMs: number;

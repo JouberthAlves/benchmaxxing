@@ -1101,6 +1101,7 @@ export function NovaRodada() {
               <BenchsAutomaticos
                 plataforma={plataforma}
                 executados={executados}
+                furmarkFeito={estados.furmark2.estado !== 'pendente'}
                 aoResultado={(r) => setExecutados((antes) => [...antes.filter((x) => x.bench !== r.bench), r])}
                 aoFurmarkTerminar={() => void procurarDeNovo()}
               />
