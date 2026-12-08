@@ -4,10 +4,9 @@
  *
  * Por peça não existe nota de 0 a 10.000: cada peça tem a pontuação do próprio benchmark (CPU e GPU
  * pelo Blender Open Data) em duas escalas. Absoluta: a posição entre todos os modelos do mundo.
- * Relativa: a sua peça contra outras do mesmo modelo. O 0 a 10.000 é só a HARMONIA do PC: 10.000 =
- * peças equilibradas entre si, 0 = totalmente gargalado.
+ * Relativa: a sua peça contra outras do mesmo modelo. A nota de 0 a 10.000 é a harmonia do PC
+ * (README, "Como a nota funciona"), que não é calculada aqui.
  */
-import { NOTA_MAXIMA } from './nota';
 import {
   AMOSTRA_MINIMA,
   BACKENDS_GPU,
@@ -119,28 +118,6 @@ export function avaliarPeca(
   };
 }
 
-export interface Harmonia {
-  /** 0 a 10.000: 10.000 = equilibrado, 0 = totalmente gargalado. */
-  nota: number;
-  /** A peça que segura o PC (a de nível mais baixo); null se estão empatadas. */
-  gargalo: PecaPontuada | null;
-}
-
-/**
- * Harmonia do PC: o nível mundial da peça mais fraca dividido pelo da mais forte, de 0 a 10.000.
- * Peças no mesmo nível = 10.000; uma peça no fundo do ranking com a outra no topo = perto de 0.
- * Precisa de CPU e GPU medidas: com uma peça só não dá pra falar de equilíbrio (null).
- */
-export function harmonia(avaliacoes: readonly Pick<AvaliacaoPeca, 'peca' | 'nivel'>[]): Harmonia | null {
-  const cpu = avaliacoes.find((a) => a.peca === 'cpu');
-  const gpu = avaliacoes.find((a) => a.peca === 'gpu');
-  if (!cpu || !gpu) return null;
-  const forte = Math.max(cpu.nivel, gpu.nivel);
-  const fraca = Math.min(cpu.nivel, gpu.nivel);
-  const nota = forte > 0 ? Math.round((NOTA_MAXIMA * fraca) / forte) : NOTA_MAXIMA;
-  return { nota, gargalo: cpu.nivel === gpu.nivel ? null : cpu.nivel < gpu.nivel ? 'cpu' : 'gpu' };
-}
-
 /** O teste do Blender que mede cada peça. */
 export const BENCH_DA_PECA: Readonly<Record<PecaPontuada, 'blenderCpu' | 'blenderGpu'>> = { cpu: 'blenderCpu', gpu: 'blenderGpu' };
 
@@ -148,7 +125,7 @@ export const BENCH_DA_PECA: Readonly<Record<PecaPontuada, 'blenderCpu' | 'blende
 export function avaliarRodada(
   rodada: Pick<Rodada, 'resultados'>,
   base: BaseReferencias = REFERENCIAS,
-): { pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>>; harmonia: Harmonia | null } {
+): { pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>> } {
   const pecas: Partial<Record<PecaPontuada, AvaliacaoPeca>> = {};
   for (const peca of Object.keys(BENCH_DA_PECA) as PecaPontuada[]) {
     const r = rodada.resultados.find((x) => x.bench === BENCH_DA_PECA[peca]);
@@ -161,5 +138,5 @@ export function avaliarRodada(
     );
     if (a) pecas[peca] = a;
   }
-  return { pecas, harmonia: harmonia(Object.values(pecas)) };
+  return { pecas };
 }

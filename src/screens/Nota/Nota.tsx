@@ -19,8 +19,8 @@ interface Props {
 }
 
 /**
- * Nota do seu PC. Com dados reais (v0.9.0): a harmonia (0 a 10.000) do PC e, por peça, a escala
- * absoluta e a relativa do Blender rodado pelo app na Nova rodada.
+ * Nota do seu PC. Com dados reais (v0.9.0): cada peça na escala absoluta e na relativa do Blender
+ * rodado pelo app na Nova rodada. A nota de 0 a 10.000 (a harmonia) ainda não sai com dados reais.
  */
 export function Nota({ rodadaInicial }: Props) {
   const { verExemplo } = useDados();
@@ -46,7 +46,7 @@ function NotaReal({ rodadaInicial }: Props) {
         <div className="tela-cab">
           <div>
             <h1 className="tela-titulo">Nota do seu PC</h1>
-            <p className="tela-sub">A harmonia do PC e cada peça no ranking do próprio benchmark.</p>
+            <p className="tela-sub">Cada peça no ranking do próprio benchmark.</p>
           </div>
         </div>
         <Painel titulo="Suas peças no benchmark">
@@ -56,22 +56,15 @@ function NotaReal({ rodadaInicial }: Props) {
     );
   }
 
-  const { pecas, harmonia } = avaliarRodada(rodada);
+  const { pecas } = avaliarRodada(rodada);
   return (
     <div className="tela">
       <Painel rotulo="Nota do seu PC" className="nota-cab">
         <div className="nota-cab-grade">
           <div className="nota-cab-valor">
             <h1 className="nota-cab-titulo">Nota do seu PC</h1>
-            <p className="nota-cab-numero">
-              {harmonia ? (
-                <>
-                  <Odometro texto={fmt(harmonia.nota)} rotulo={`Harmonia ${fmt(harmonia.nota)}`} className="nota-cab-odometro" />
-                  <span className="nota-cab-de">de 10.000 de harmonia</span>
-                </>
-              ) : (
-                <span className="nota-cab-de">Harmonia: falta medir o processador e a placa de vídeo</span>
-              )}
+            <p className="tela-sub">
+              A nota de 0 a 10.000 ainda não sai com dados reais. Abaixo, onde cada peça fica no benchmark.
             </p>
           </div>
           <CampoSelect
@@ -83,18 +76,6 @@ function NotaReal({ rodadaInicial }: Props) {
           />
         </div>
       </Painel>
-
-      {harmonia?.gargalo ? (
-        <Aviso>
-          <strong className="cor-aviso">Gargalo:</strong> {ROTULO_REAL[harmonia.gargalo].toLowerCase()} está mais abaixo no ranking
-          mundial e segura o resto do PC.
-        </Aviso>
-      ) : !harmonia ? (
-        <Aviso>
-          <strong className="cor-aviso">Sem harmonia ainda:</strong> ela compara o processador com a placa de vídeo. Rode os dois
-          testes do Blender na Nova rodada.
-        </Aviso>
-      ) : null}
 
       <div className="grade-2">
         <Painel titulo="Suas peças no benchmark">
@@ -148,9 +129,9 @@ function NotaReal({ rodadaInicial }: Props) {
                     <span className="marca-peca" aria-hidden="true" />
                     <span className="nota-item-tipo">{ROTULO_NOTA[tipo]}</span>
                   </span>
-                  <span className="nota-item-modelo">fora da harmonia</span>
+                  <span className="nota-item-modelo">sem referência pública</span>
                 </div>
-                <p className="nota-item-expl">Sem referência pública compatível: os números ficam no Comparar, mas ainda não entram na harmonia.</p>
+                <p className="nota-item-expl">Sem referência pública compatível: os números ficam no Comparar, comparados só com as suas rodadas.</p>
               </li>
             ))}
           </ul>
@@ -161,10 +142,6 @@ function NotaReal({ rodadaInicial }: Props) {
             Cada peça é comparada com os resultados públicos do Blender Open Data ({REFERENCIAS.fonte.snapshot}, Blender{' '}
             {REFERENCIAS.versaoBlender}) em duas escalas: no mundo (a posição entre todos os modelos com pelo menos{' '}
             {AMOSTRA_MINIMA} resultados) e entre iguais (contra outros PCs com o mesmo modelo).
-          </p>
-          <p className="nota-formula">
-            A harmonia, de 0 a 10.000, diz se as peças estão equilibradas: é o nível no mundo da peça mais fraca dividido pelo
-            da mais forte. 10.000 = equilibrado; perto de 0 = uma peça segura a outra (gargalo).
           </p>
         </Painel>
       </div>

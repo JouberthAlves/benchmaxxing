@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   avaliarPeca,
   avaliarRodada,
-  harmonia,
   nivelMundial,
   percentilMesmoModelo,
   posicaoEntreModelos,
@@ -136,20 +135,6 @@ describe('avaliarPeca', () => {
   });
 });
 
-describe('harmonia', () => {
-  it('peças no mesmo nível = 10.000, sem gargalo', () => {
-    expect(harmonia([{ peca: 'cpu', nivel: 70 }, { peca: 'gpu', nivel: 70 }])).toEqual({ nota: 10000, gargalo: null });
-  });
-  it('a peça mais fraca segura o PC: nível fraco ÷ forte', () => {
-    expect(harmonia([{ peca: 'cpu', nivel: 90 }, { peca: 'gpu', nivel: 45 }])).toEqual({ nota: 5000, gargalo: 'gpu' });
-    expect(harmonia([{ peca: 'cpu', nivel: 0 }, { peca: 'gpu', nivel: 100 }])).toEqual({ nota: 0, gargalo: 'cpu' });
-  });
-  it('sem CPU e GPU medidas não dá pra falar de equilíbrio', () => {
-    expect(harmonia([{ peca: 'cpu', nivel: 80 }])).toBeNull();
-    expect(harmonia([])).toBeNull();
-  });
-});
-
 describe('avaliarRodada', () => {
   const blender = (bench: 'blenderCpu' | 'blenderGpu', pontuacao: number, backend: string, dispositivo: string, versao = '4.5.0') => ({
     bench,
@@ -158,24 +143,22 @@ describe('avaliarRodada', () => {
     blender: { backend, versao, dispositivo },
   });
 
-  it('avalia CPU e GPU e calcula a harmonia com as duas', () => {
+  it('avalia CPU e GPU', () => {
     const r = avaliarRodada(
       { resultados: [blender('blenderCpu', 500, 'CPU', 'Media 5000'), blender('blenderGpu', 1600, 'HIP', 'AMD Radeon RX 9060 XT')] },
       BASE,
     );
     expect(r.pecas.cpu?.percentil).toBe(50);
     expect(r.pecas.gpu?.modelo?.modelo).toBe('AMD Radeon RX 9060 XT');
-    expect(r.harmonia).not.toBeNull();
   });
 
-  it('sem Blender ou noutra versão a peça fica de fora, e sem as duas não tem harmonia', () => {
+  it('sem Blender ou noutra versão a peça fica de fora', () => {
     const r = avaliarRodada(
       { resultados: [blender('blenderCpu', 500, 'CPU', 'Media 5000'), blender('blenderGpu', 1600, 'HIP', 'AMD Radeon RX 9060 XT', '4.2.0')] },
       BASE,
     );
     expect(r.pecas.gpu).toBeUndefined();
     expect(r.pecas.cpu).toBeDefined();
-    expect(r.harmonia).toBeNull();
-    expect(avaliarRodada({ resultados: [] }, BASE).harmonia).toBeNull();
+    expect(avaliarRodada({ resultados: [] }, BASE).pecas).toEqual({});
   });
 });

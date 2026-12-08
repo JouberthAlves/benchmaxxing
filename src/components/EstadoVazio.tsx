@@ -55,7 +55,7 @@ export function CarregandoRodadas() {
 }
 
 /**
- * O que depende de nota, com dados reais: a nota sai do Blender rodado pelo app (v0.9.0). `compacto`:
+ * O que depende de nota, com dados reais: a nota só existe na 0.9.0 (base de peças). `compacto`:
  * uma linha só, pra painéis menores (as barras de nota por peça).
  */
 export function NotaAindaNaoExiste({ compacto = false }: { compacto?: boolean }) {
@@ -68,14 +68,14 @@ export function NotaAindaNaoExiste({ compacto = false }: { compacto?: boolean })
   if (compacto) {
     return (
       <EstadoVazio acoes={<BotaoVerExemplo tamanho="sm" />}>
-        <p className="mudo">Ainda sem nota: ela sai quando você roda o Blender Benchmark na Nova rodada.</p>
+        <p className="mudo">A nota ainda não existe: ela sai com a base de peças (versão 0.9.0).</p>
       </EstadoVazio>
     );
   }
 
   return (
     <EstadoVazio
-      titulo="Ainda sem nota"
+      titulo="A nota ainda não existe"
       acoes={
         <>
           {semRodada ? (
@@ -88,9 +88,8 @@ export function NotaAindaNaoExiste({ compacto = false }: { compacto?: boolean })
       }
     >
       <p>
-        {semRodada ? 'Nenhuma rodada salva ainda.' : 'Sua rodada está salva.'} A harmonia do PC sai quando você roda o
-        Blender Benchmark (processador e placa de vídeo) nos testes automáticos da Nova rodada (app de desktop). Enquanto isso, veja como fica com os
-        dados de exemplo.
+        {semRodada ? 'Nenhuma rodada salva ainda.' : 'Sua rodada está salva.'} A nota de cada peça sai quando a base de
+        peças estiver pronta (versão 0.9.0). Até lá, veja como vai ficar com os dados de exemplo.
       </p>
     </EstadoVazio>
   );

@@ -1,9 +1,6 @@
 # Metodologia (versão 1)
 
-O app compara o seu PC com resultados públicos, sem inventar valor. São duas coisas diferentes:
-
-- **Por peça:** a pontuação do próprio benchmark, em duas escalas (no mundo e entre iguais). Peça não tem nota de 0 a 10.000.
-- **Do PC:** a **harmonia**, de 0 a 10.000. 10.000 = peças equilibradas entre si; 0 = totalmente gargalado.
+O app compara cada peça do seu PC com resultados públicos, sem inventar valor: a pontuação do próprio benchmark, em duas escalas (no mundo e entre iguais). Peça não tem nota de 0 a 10.000; a nota de 0 a 10.000 é a do PC, descrita no README.
 
 ## Fonte
 
@@ -30,16 +27,6 @@ O app nunca consulta a rede para comparar: usa o retrato fixo, gerado por `node 
 1. **Absoluta (no mundo):** a posição da sua pontuação entre as medianas de todos os modelos com pelo menos 5 resultados ("37º de 506 modelos"), e o nível de 0 a 100: quanto desses modelos ela supera.
 2. **Relativa (entre iguais):** o percentil da sua pontuação na distribuição do mesmo modelo ("melhor que 62% das RTX 3070 Ti"). Modelo com menos de 5 resultados mostra "amostra insuficiente"; modelo fora da base mostra só a escala absoluta.
 
-## Harmonia (0 a 10.000)
-
-```text
-harmonia = 10.000 × nível no mundo da peça mais fraca ÷ nível no mundo da peça mais forte
-```
-
-- Processador e placa de vídeo no mesmo nível: 10.000. Um no topo e o outro no fundo do ranking: perto de 0.
-- A peça de nível mais baixo é apontada como o **gargalo**.
-- Precisa das duas peças medidas: com uma só não dá para falar de equilíbrio, e a tela pede o outro teste.
-
 GPUs de fabricantes diferentes usam backends diferentes (OptiX, HIP, oneAPI), então a comparação entre marcas é aproximada e a tela avisa.
 
 ## Regras
@@ -48,7 +35,7 @@ GPUs de fabricantes diferentes usam backends diferentes (OptiX, HIP, oneAPI), en
 - Peça sem medição fica fora da comparação, nunca vira zero.
 - Mesma pontuação, mesmo retrato e mesma versão da metodologia dão sempre o mesmo resultado (`VERSAO_METODOLOGIA` em `src/domain/metodologia.ts`).
 
-## Fora da harmonia (por enquanto)
+## Sem referência pública
 
 - **RAM e armazenamento:** não há base pública compatível (mesmo teste e parâmetros). A tela diz isso e compara só com as suas rodadas.
 - **FurMark 2:** teste térmico e de estabilidade. Sem base pública licenciada, compara só com as suas rodadas.

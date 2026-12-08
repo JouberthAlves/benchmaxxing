@@ -1166,9 +1166,8 @@ pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua v�
   CPU, OPTIX, HIP e ONEAPI. Por modelo: `n` e 21 quantis da soma das amostras por minuto.
 - Metodologia em `docs/metodologia.md` e `domain/metodologia.ts` (funções puras, `VERSAO_METODOLOGIA`):
   por peça, escala relativa (percentil entre PCs do mesmo modelo, n ≥ 5) e absoluta (posição entre os modelos com n ≥ 5 e
-  nível 0–100). Peça não tem nota 0–10.000. Harmonia do PC (0–10.000) = 10.000 × nível da peça mais fraca ÷ nível da mais
-  forte, com o gargalo apontado; precisa de CPU e GPU. RAM e armazenamento: sem referência pública compatível, fora da
-  harmonia.
+  nível 0–100). Peça não tem nota 0–10.000; a nota do PC (harmonia) segue a seção "Nota" e ainda não sai com dados reais.
+  RAM e armazenamento: sem referência pública compatível.
 
 ## Testes automáticos (só desktop)
 - Nova rodada, passo da bateria: "Testes automáticos (opcional)". "Baixar benchmarks" baixa o launcher oficial do Blender
@@ -1178,5 +1177,4 @@ pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua v�
   CIM do Windows, uma amostra por segundo.
 - O Blender entra na rodada como `blenderCpu` e `blenderGpu` (`origem: 'executado'`, com `blender: {backend, versao,
   dispositivo}`), sem mudar a regra de rodada completa.
-- Nota, com dados reais: a harmonia no topo e, por peça, "No mundo" e "Entre iguais". Comparar mostra as linhas do
-  Blender.
+- Nota, com dados reais: por peça, "No mundo" e "Entre iguais". Comparar mostra as linhas do Blender.

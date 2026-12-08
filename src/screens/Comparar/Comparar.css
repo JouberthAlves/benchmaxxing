@@ -50,11 +50,3 @@
   color: var(--muted);
   font-size: 0.8125rem;
 }
-
-/* v0.9.0: a peça que segura o PC, embaixo do nome da rodada na tabela da harmonia. */
-.comparar-gargalo {
-  display: block;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
