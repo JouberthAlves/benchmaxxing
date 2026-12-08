@@ -59,6 +59,18 @@ describe('migrarPerfil', () => {
     expect(ddr5?.specs.ram.ddr).toBe('DDR5');
     expect(migrarPerfil({ ...p, specs: { ...specs, ram: { gb: 32, mhz: 6000, modulos: 2, ddr: 'DDR3' } } })).toBeNull();
   });
+
+  it('v0.9.0: aceita e mantém o baseId das peças e dos discos; baseId vazio ou que não é texto é recusado', () => {
+    const p = perfilValido();
+    const specs = p.specs as Record<string, unknown>;
+    const cpu = { tipo: 'cpu', nome: 'Ryzen 7 5700X', detalhes: {}, baseId: 'amd-ryzen-7-5700x' };
+    const disco = { nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000, baseId: 'kingston-nv3-1tb' };
+    const lido = migrarPerfil({ ...p, specs: { ...specs, cpu, armazenamento: [disco] } });
+    expect(lido?.specs.cpu.baseId).toBe('amd-ryzen-7-5700x');
+    expect(lido?.specs.armazenamento[0]?.baseId).toBe('kingston-nv3-1tb');
+    expect(migrarPerfil({ ...p, specs: { ...specs, cpu: { ...cpu, baseId: '' } } })).toBeNull();
+    expect(migrarPerfil({ ...p, specs: { ...specs, armazenamento: [{ ...disco, baseId: 7 }] } })).toBeNull();
+  });
 });
 
 describe('preparacao (v0.8.0)', () => {

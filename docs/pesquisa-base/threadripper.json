@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "amd-ryzen-threadripper-pro-9985wx",
+  "modelo": "AMD Ryzen Threadripper PRO 9985WX",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "WRX90 (8 canais DDR5 RDIMM)",
+   "nucleos": 64,
+   "threads": 128,
+   "paginaValidadorNThreads": "/bench/33 (36+), mas o modelo NÃO aparece no agregado",
+   "papelNaEscala": "MAIOR CPU-Z multi de Threadripper com número aberto e versão confirmada (envios individuais do validador). Candidato à linha \"+10.000\".",
+   "specFonte": "Núcleos e threads lidos nas páginas dos envios (\"1 CPU - 64 Core - 128 Threads\"). Página da AMD não aberta.",
+   "ancoraThreadripper": {
+    "decisao": "Decisão do usuário (08/12/2026): a referência do topo Threadripper ('+10.000') é o TR PRO 9985WX.",
+    "valor": 62020,
+    "metrica": "cpuz_mt",
+    "amostraPequena": true,
+    "ressalva": "Fonte única (envios individuais do validador, ~2 PCs; 3 dos 5 envios da mesma máquina). O 9980X (56499, 3 reviews) tem confirmação mais forte, mas não é o maior."
+   }
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 62020,
+    "unidade": "pontos CPU-Z 17.01.64 multi (128T)",
+    "metodo": "mediana_calculada",
+    "n": 5,
+    "faixa": {
+     "min": 55389,
+     "max": 67876
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Mediana de 5 envios individuais do validador (valid.x86.fr), todos com \"Version 2017.1 (x64)\" e \"Multi-Thread (128T)\" na página. O agregado /bench/33 (36+ threads) não lista o 9985WX, por isso abri envio a envio (IDs achados por buscador). Ressalvas: (1) todos anônimos e na mesma placa; pelos totais de RAM são provavelmente só 2 máquinas (256 GB: cr7ynm, t0yxi8, sj17zr; 512 GB: rkccsh, eviung), então a amostra real é de ~2 sistemas; (2) os 3 envios da máquina de 256 GB, com clock abaixo do boost, dão 61809 a 62058, muito consistentes; (3) eviung (67876) parece PBO/OC e rkccsh (55389) tem condição incerta, mas os dois ficam nas pontas e não mexem na mediana. Excluí o envio vmpg1k (45939) porque rodou com 64 threads (SMT desligado), não 128. Fonte única (validador), aceita pelo usuário e marcada. Âncora do Threadripper (decisão do usuário em 08/12/2026). Os 6 envios (cr7ynm, t0yxi8, sj17zr, rkccsh, eviung, vmpg1k) foram reabertos em 08/12/2026 e os números batem.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/cr7ynm",
+      "valor": 62058,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio cr7ynm, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-5990, clock lido 4692 MHz, CPU-Z 2.16.0, 64C/128T. Clock abaixo do boost de 5,4 GHz: parece configuração de fábrica.",
+      "dataPublicacao": "2025-10-18",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_cr7ynm.html"
+     },
+     {
+      "url": "https://valid.x86.fr/t0yxi8",
+      "valor": 62020,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio t0yxi8, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-6386, clock lido 4690 MHz, CPU-Z 2.16.0, 64C/128T. Mesma máquina provável do cr7ynm (mesma placa e RAM total, anônimo).",
+      "dataPublicacao": "2025-10-14",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_t0yxi8.html"
+     },
+     {
+      "url": "https://valid.x86.fr/sj17zr",
+      "valor": 61809,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio sj17zr, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-5990, clock lido 4692 MHz, CPU-Z 2.16.0, 64C/128T. Mesma máquina provável do cr7ynm.",
+      "dataPublicacao": "2025-10-26",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_sj17zr.html"
+     },
+     {
+      "url": "https://valid.x86.fr/rkccsh",
+      "valor": 55389,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio rkccsh, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 512 GB, DDR5-4792, clock lido 5415 MHz (acima do boost oficial de 5,4 GHz), CPU-Z 2.16.0, 64C/128T. Multi baixo para o clock: condição incerta.",
+      "dataPublicacao": "2025-10-28",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_rkccsh.html"
+     },
+     {
+      "url": "https://valid.x86.fr/eviung",
+      "valor": 67876,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio eviung, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 512 GB, DDR5-6402, CPU-Z 2.16.0, 64C/128T. Single 879 é alto para um chip de 5,4 GHz (o 9980X dá 845 a 856 nas reviews): provável PBO ou OC.",
+      "dataPublicacao": "2025-08-24",
+      "dataDado": "2025-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_eviung.html"
+     },
+     {
+      "url": "https://valid.x86.fr/vmpg1k",
+      "valor": 45939,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio vmpg1k, linha \"Multi-Thread (64T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "EXCLUÍDO da mediana: rodou com 64 threads (SMT desligado, \"64 Core - 64 Threads\"). WRX90E-SAGE SE, 512 GB, DDR5-5588, CPU-Z 2.18.0.",
+      "dataPublicacao": "2026-01-26",
+      "dataDado": "2026-01",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_vmpg1k.html"
+     },
+     {
+      "url": "https://gadgetversus.com/processor/amd-ryzen-threadripper-pro-9985wx-specs/",
+      "valor": 67888,
+      "papel": "conferencia",
+      "origem": "trecho_busca",
+      "idNaFonte": "CPU-Z multi thread 67,888 (trecho do buscador)",
+      "versaoTeste": "não informada",
+      "versaoConfirmada": false,
+      "condicoes": "Agregador. O número coincide quase exatamente com o envio eviung (67876): parece copiado do validador, não é fonte independente. Página não aberta.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 822,
+    "unidade": "pontos CPU-Z 17.01.64 single",
+    "metodo": "mediana_calculada",
+    "n": 5,
+    "faixa": {
+     "min": 761,
+     "max": 879
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Single dos mesmos 5 envios de 128T. Dispersão grande (761 a 879): os 2 envios de 761/764 parecem ter rodado com o sistema ocupado ou em perfil econômico; 879 parece PBO. Interpretar com cuidado. Não entra na âncora do Threadripper (que é só multi).",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/cr7ynm",
+      "valor": 761,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio cr7ynm, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-5990, clock lido 4692 MHz, CPU-Z 2.16.0, 64C/128T. Clock abaixo do boost de 5,4 GHz: parece configuração de fábrica.",
+      "dataPublicacao": "2025-10-18",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_cr7ynm.html"
+     },
+     {
+      "url": "https://valid.x86.fr/t0yxi8",
+      "valor": 764,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio t0yxi8, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-6386, clock lido 4690 MHz, CPU-Z 2.16.0, 64C/128T. Mesma máquina provável do cr7ynm (mesma placa e RAM total, anônimo).",
+      "dataPublicacao": "2025-10-14",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_t0yxi8.html"
+     },
+     {
+      "url": "https://valid.x86.fr/sj17zr",
+      "valor": 822,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio sj17zr, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 256 GB, DDR5-5990, clock lido 4692 MHz, CPU-Z 2.16.0, 64C/128T. Mesma máquina provável do cr7ynm.",
+      "dataPublicacao": "2025-10-26",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_sj17zr.html"
+     },
+     {
+      "url": "https://valid.x86.fr/rkccsh",
+      "valor": 824,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio rkccsh, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 512 GB, DDR5-4792, clock lido 5415 MHz (acima do boost oficial de 5,4 GHz), CPU-Z 2.16.0, 64C/128T. Multi baixo para o clock: condição incerta.",
+      "dataPublicacao": "2025-10-28",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_rkccsh.html"
+     },
+     {
+      "url": "https://valid.x86.fr/eviung",
+      "valor": 879,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio eviung, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 512 GB, DDR5-6402, CPU-Z 2.16.0, 64C/128T. Single 879 é alto para um chip de 5,4 GHz (o 9980X dá 845 a 856 nas reviews): provável PBO ou OC.",
+      "dataPublicacao": "2025-08-24",
+      "dataDado": "2025-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_eviung.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-9980x",
+  "modelo": "AMD Ryzen Threadripper 9980X",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "TRX50 (4 canais DDR5 RDIMM)",
+   "nucleos": 64,
+   "threads": 128,
+   "papelNaEscala": "Threadripper (não PRO) com a confirmação MAIS FORTE: 3 reviews independentes, versão 17.01.64 escrita, valores a menos de 2% entre si.",
+   "specFonte": "Print do CPU-Z na LanOC: \"AMD Ryzen Threadripper 9980X 64-Cores\", Socket TR5, 64 cores / 128 threads."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 56499,
+    "unidade": "pontos CPU-Z 17.01.64 multi (128T)",
+    "metodo": "mediana_calculada",
+    "n": 3,
+    "faixa": {
+     "min": 56108,
+     "max": 57304
+    },
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Mediana de 3 reviews independentes, todas com o benchmark 17.01.64 declarado e plataforma TRX50 com DDR5-6400 RDIMM. Não aparece no agregado do validador (/bench/33) nem achei envio individual dele.",
+    "fontes": [
+     {
+      "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+      "valor": 56499,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"The Threadripper 9980X scored an impressive 56499\"; gráfico graph08.png \"CPUz Benchmark - Multi Thread\" (lido: 56499)",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-SAGE WIFI, G.Skill DDR5-6400 RDIMM 128 GB (4x32), RTX 4090, Windows 11 Pro. Tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Print do CPU-Z 2.16.0 x64 com o 9980X. Configuração de fábrica presumida (review de lançamento; PBO não citado). Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/lanoc.org/7967d2f951.html"
+     },
+     {
+      "url": "https://hardwareand.co/dossiers/cpu/test-des-ryzen-threadripper-9970x-et-9980x-le-top-pour-la-production-et-creation?start=3",
+      "valor": 56108,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "tabela \"CPU-Z - Threadripper 9000\", linha \"Threadripper 9980X ... 854 56108\" (colunas 1 thread / x threads)",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-SAGE WiFi (BIOS 9942), G.Skill T5 Neo 4x32 GB DDR5-6400 (EXPO), Windows 11 24H2. Tabela em texto no HTML com subtítulo \"17.01.64\". Configuração de fábrica presumida. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/hardwareand.co/bbbd578b35.html"
+     },
+     {
+      "url": "https://overclocking.com/test-amd-ryzen-threadripper-9980x-64-coeurs-et-9970x-32-coeurs/8/",
+      "valor": 57304,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "gráfico cpuz-multi-amd-ryzen-threadripper-9980x-9970x-tests-cpu-overclocking.jpg, barra \"Threadripper 9980X\" = 57304",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-Sage (BIOS 9942), 128 GB G.Skill 6400 MT/s CL32, RTX 5050. Gráfico \"CPU-Z Bench - Multi Thread (v17.01.64)\"; texto da página: \"La version du benchmark que nous avons utilisé est la 17.01.64\". Configuração de fábrica presumida (as marcas de OC do gráfico só valem para Intel). Snapshot v1 perdido (snapshots/threadripper/overclockingcom_fr_9980x_p8.html; C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad); a página não pôde ser baixada de novo em 08/12/2026 (HTTP 403). O número foi conferido pelas verificações, mas falta cópia local.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 854,
+    "unidade": "pontos CPU-Z 17.01.64 single",
+    "metodo": "mediana_calculada",
+    "n": 3,
+    "faixa": {
+     "min": 845.2,
+     "max": 856
+    },
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Mesmas 3 reviews.",
+    "fontes": [
+     {
+      "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+      "valor": 845.2,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "gráfico graph07.png \"CPUz Benchmark - Single Thread\", barra \"AMD Threadripper 9980X\" = 845.2",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-SAGE WIFI, G.Skill DDR5-6400 RDIMM 128 GB (4x32), RTX 4090, Windows 11 Pro. Tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Print do CPU-Z 2.16.0 x64 com o 9980X. Configuração de fábrica presumida (review de lançamento; PBO não citado). Snapshot v1 perdido; página baixada de novo em 08/12/2026, mas o número não aparece no texto (provavelmente em gráfico/imagem ou a página mudou); não relido nesta cópia.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/lanoc.org/7967d2f951.html"
+     },
+     {
+      "url": "https://hardwareand.co/dossiers/cpu/test-des-ryzen-threadripper-9970x-et-9980x-le-top-pour-la-production-et-creation?start=3",
+      "valor": 854,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "tabela \"CPU-Z - Threadripper 9000\", linha \"Threadripper 9980X\", coluna 1 thread",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-SAGE WiFi (BIOS 9942), G.Skill T5 Neo 4x32 GB DDR5-6400 (EXPO), Windows 11 24H2. Tabela em texto no HTML com subtítulo \"17.01.64\". Configuração de fábrica presumida. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/hardwareand.co/bbbd578b35.html"
+     },
+     {
+      "url": "https://overclocking.com/test-amd-ryzen-threadripper-9980x-64-coeurs-et-9970x-32-coeurs/8/",
+      "valor": 856,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "gráfico cpuz-single-...jpg, barra \"Threadripper 9980X\" = 856",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-Sage (BIOS 9942), 128 GB G.Skill 6400 MT/s CL32, RTX 5050. Gráfico \"CPU-Z Bench - Multi Thread (v17.01.64)\"; texto da página: \"La version du benchmark que nous avons utilisé est la 17.01.64\". Configuração de fábrica presumida (as marcas de OC do gráfico só valem para Intel). Snapshot v1 perdido (snapshots/threadripper/img/occom_cpuz-single.jpg); a página não pôde ser baixada de novo em 08/12/2026 (HTTP 403). O número foi conferido pelas verificações, mas falta cópia local.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-pro-7995wx",
+  "modelo": "AMD Ryzen Threadripper PRO 7995WX",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "nucleos": 96,
+   "threads": 192,
+   "descobertaPiloto": "O 62620 da Tom's Hardware (25/07/2024), que o piloto não conseguiu confirmar, bate EXATAMENTE com o envio tbwu5q do validador (27/02/2024, usuário \"MK\", Asus TRX50-SAGE, clock lido 5341,75 MHz, acima do boost oficial de 5,1 GHz). É quase certamente a origem do número da Tom's (inferência minha: a Tom's não cita a fonte). Ou seja: é envio com overclock, não valor típico.",
+   "specFonte": "Núcleos e threads lidos nas páginas dos envios (\"96 Core - 192 Threads\")."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 56619,
+    "unidade": "pontos CPU-Z 17.01.64 multi (192T)",
+    "metodo": "mediana_calculada",
+    "n": 4,
+    "faixa": {
+     "min": 53453,
+     "max": 61394
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Mediana de 4 máquinas diferentes no validador, com clock lido dentro do boost de fábrica (5,1 GHz). Envios abertos um a um (o agregado /bench/33 não lista o 7995WX). Regras: (a) t58vuh e 0xrqaw são o mesmo PC (mesma data, 4 minutos de diferença, mesmo usuário GUIDO) e contam uma vez só (usei t58vuh, 53904; o outro deu 53753); (b) EXCLUÍDOS por overclock: tbwu5q 62620 (5341 MHz, acima do boost) e xdciub 77921 (5141 MHz + DDR5-7188, Gigabyte TRX50 AI TOP); (c) EXCLUÍDOS por defeito: x5pvpm 6091 e 50qiiu 6062 (single 211-214, execução quebrada). Se contar todos os 7 envios válidos com OC, a mediana vira 59334. Conferência: review PC Unboxing com o benchmark 17.01.64 visível no print dá 60259,5, mas é amostra de engenharia (ES) e memória DDR5-6400 OC em 8 canais. Fonte única (validador), marcada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/w9krbh",
+      "valor": 53453,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio w9krbh, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, DDR5-6400, CPU-Z 2.08.0. Clock lido 2162 MHz (leitura em ocioso). Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-04-11",
+      "dataDado": "2024-04",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/7a59a4fc51.html"
+     },
+     {
+      "url": "https://valid.x86.fr/2j59kr",
+      "valor": 59334,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 2j59kr, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "HP 8B24 (workstation HP Z6 G5 A), DDR5-5194, CPU-Z 2.08.0, clock lido 3471 MHz. Workstation de marca: provável configuração de fábrica. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2023-11-28",
+      "dataDado": "2023-11",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/412870e789.html"
+     },
+     {
+      "url": "https://valid.x86.fr/t58vuh",
+      "valor": 53904,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio t58vuh, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, 192 GB, DDR5-4792, CPU-Z 2.12.0, clock lido 4689 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-12-22",
+      "dataDado": "2024-12",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/d8f887d064.html"
+     },
+     {
+      "url": "https://valid.x86.fr/86rr85",
+      "valor": 61394,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 86rr85, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS TRX50-SAGE WIFI, DDR5-5188, CPU-Z 2.16.0, clock lido 2474 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-08-13",
+      "dataDado": "2025-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/dc6d517ebc.html"
+     },
+     {
+      "url": "https://valid.x86.fr/0xrqaw",
+      "valor": 53753,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 0xrqaw, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Mesmo PC do t58vuh (GUIDO20241209, 4 minutos depois). Não entra duas vezes na mediana. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-12-22",
+      "dataDado": "2024-12",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/31d0dd31a5.html"
+     },
+     {
+      "url": "https://valid.x86.fr/tbwu5q",
+      "valor": 62620,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio tbwu5q, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "EXCLUÍDO (OC): clock lido 5341,75 MHz, acima do boost de 5,1 GHz. Asus TRX50-SAGE, DDR5-4800, CPU-Z 2.08.0. Mesmo número da tabela da Tom's Hardware. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-02-27",
+      "dataDado": "2024-02",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/4cb62cf9bc.html"
+     },
+     {
+      "url": "https://valid.x86.fr/xdciub",
+      "valor": 77921,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio xdciub, linha \"Multi-Thread (192T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "EXCLUÍDO (OC): clock lido 5141 MHz, memória DDR5-7188, Gigabyte TRX50 AI TOP, CPU-Z 2.15.0. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-05",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/28469e16c7.html"
+     },
+     {
+      "url": "https://pcunboxing.com/en/amd-ryzen-threadripper-pro-7995wx/",
+      "valor": 60259.5,
+      "papel": "conferencia",
+      "origem": "imagem_lida",
+      "idNaFonte": "print 7995WX-17.jpg, aba Bench: \"Version 17.01.64\", \"All Cores\", multi 60259.5, single 715.3; texto da página repete os números",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "AMOSTRA DE ENGENHARIA (\"AMD Eng Sample ... (ES)\" no print e \"7995WX(ES)\" no texto), ASRock WRX90 WS EVO BIOS 5.01, DDR5 OC R-DIMM 6400 8x32 GB, AIO 360, CPU-Z 2.09.0. Não entra na mediana por ser ES. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-06-08",
+      "dataDado": "2024-06",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/pcunboxing.com/50d8e279c4.html"
+     },
+     {
+      "url": "https://www.tomshardware.com/pc-components/cpus/amd-128-core-epyc-cpu-becomes-the-multi-threaded-performance-champ-in-cpu-z",
+      "valor": 62620,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "tabela \"CPU-Z Multi-Thread Score\", linha grafada \"Ryzen Threadripper Pro 7955WX Zen 4 | 96C/192T 62,620\" (erro de digitação: é o 7995WX)",
+      "versaoTeste": "não informada",
+      "versaoConfirmada": false,
+      "condicoes": "Sem condições. Valor idêntico ao envio OC tbwu5q. Não usar como típico. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-07-25",
+      "dataDado": null,
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/tomshardware.com/8b81e811ec.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 680,
+    "unidade": "pontos CPU-Z 17.01.64 single",
+    "metodo": "mediana_calculada",
+    "n": 4,
+    "faixa": {
+     "min": 613,
+     "max": 717
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Single das mesmas 4 máquinas (w9krbh 717, 2j59kr 679, t58vuh 613, 86rr85 681). Conferência: PC Unboxing (ES) 715,3.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/w9krbh",
+      "valor": 717,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio w9krbh, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "ver cpuz_mt Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-04-11",
+      "dataDado": "2024-04",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/7a59a4fc51.html"
+     },
+     {
+      "url": "https://valid.x86.fr/2j59kr",
+      "valor": 679,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 2j59kr, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "ver cpuz_mt Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2023-11-28",
+      "dataDado": "2023-11",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/412870e789.html"
+     },
+     {
+      "url": "https://valid.x86.fr/t58vuh",
+      "valor": 613,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio t58vuh, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "ver cpuz_mt Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-12-22",
+      "dataDado": "2024-12",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/d8f887d064.html"
+     },
+     {
+      "url": "https://valid.x86.fr/86rr85",
+      "valor": 681,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 86rr85, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "ver cpuz_mt Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-08-13",
+      "dataDado": "2025-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/dc6d517ebc.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-7980x",
+  "modelo": "AMD Ryzen Threadripper 7980X",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "TRX50",
+   "nucleos": 64,
+   "threads": 128,
+   "specFonte": "Print do CPU-Z (驱动之家): \"AMD Ryzen Threadripper 7980X 64-Cores\", 64 núcleos / 128 threads."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 48792.75,
+    "unidade": "pontos CPU-Z 17.01.64 multi (128T)",
+    "metodo": "mediana_calculada",
+    "n": 4,
+    "faixa": {
+     "min": 47466.8,
+     "max": 49935
+    },
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Mediana de 4 reviews em configuração de fábrica (sem PBO). Com PBO as mesmas reviews chinesas dão 55420 (驱动之家) e 54592,8 (微型计算机); com OC a 5,0 GHz, 61266,8 (微型计算机). No validador, o envio 3lh3f8 dá 58587 (DDR5-6784, clock 4966 MHz: provável PBO) e o 0y772g dá 42010 (condição estranha); ficaram fora. O texto do smzdm (post a3x6n8m7) é cópia do 驱动之家 e não conta como fonte.",
+    "fontes": [
+     {
+      "url": "https://news.qq.com/rain/a/20231120A0A8ZD00",
+      "valor": 47466.8,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "驱动之家 (MyDrivers), seção \"1、CPU-Z\", print \"默认设置\": 47466.8 multi / 742.7 single, \"Version 17.01.64\"",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Configuração padrão de BIOS (limite de 350 W). CPU-Z 2.08.0 x64. Snapshot v1 perdido; página baixada de novo em 08/12/2026, mas o número não aparece no texto (provavelmente em gráfico/imagem ou a página mudou); não relido nesta cópia.",
+      "dataPublicacao": "2023-11-20",
+      "dataDado": "2023-11",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/news.qq.com/d965e4f993.html"
+     },
+     {
+      "url": "https://news.qq.com/rain/a/20231120A0A7TZ00",
+      "valor": 47729.5,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "微型计算机 (MC): \"在没开启PBO的状态下 ... 它的分数“只有”47729.5分\"",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Sem PBO, ~349 W. Texto diz que usa o \"古老\"测试模块17.01.64. Memória G.Skill Zeta R5 Neo DDR5-6400 128 GB 4 canais. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2023-11-20",
+      "dataDado": "2023-11",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/news.qq.com/13e17bad23.html"
+     },
+     {
+      "url": "https://overclocking.com/test-amd-ryzen-threadripper-9980x-64-coeurs-et-9970x-32-coeurs/8/",
+      "valor": 49856,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "gráfico \"CPU-Z Bench - Multi Thread (v17.01.64)\", barra \"Threadripper 7980X\" = 49856",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "O cabeçalho do gráfico só descreve a plataforma sTR5 da rodada do 9980X (TRX50-Sage, 6400 MT/s); a configuração do 7980X (medido antes) não é descrita no gráfico. Snapshot v1 perdido (snapshots/threadripper/img/occom_cpuz-multi.jpg); a página não pôde ser baixada de novo em 08/12/2026 (HTTP 403). O número foi conferido pelas verificações, mas falta cópia local.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": null,
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     },
+     {
+      "url": "https://hardwareand.co/dossiers/cpu/test-des-ryzen-threadripper-9970x-et-9980x-le-top-pour-la-production-et-creation?start=3",
+      "valor": 49935,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "tabela \"CPU-Z - Threadripper 9000\", linha \"Threadripper 7980X ... 767 49935\"",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Gigabyte TRX50 AI TOP (BIOS F4), Kingston Fury RDIMM 4x32 GB DDR5-4800. Medido antes da review de 2025. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": null,
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/hardwareand.co/bbbd578b35.html"
+     },
+     {
+      "url": "https://valid.x86.fr/3lh3f8",
+      "valor": 58587,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 3lh3f8, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "EXCLUÍDO: Asus Pro WS TRX50-SAGE WIFI, DDR5-6784 (memória em OC), clock lido 4966 MHz, CPU-Z 2.15.0. Provável PBO. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-02",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/02e29ac7fe.html"
+     },
+     {
+      "url": "https://valid.x86.fr/0y772g",
+      "valor": 42010,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio 0y772g, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "EXCLUÍDO: Asus Pro WS TRX50-SAGE WIFI, DDR5-5990, clock lido 5366 MHz (acima do boost de 5,1 GHz), mas multi baixo. Condição incoerente. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-05-29",
+      "dataDado": "2025-05",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/2ea2e09f9f.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 767,
+    "unidade": "pontos CPU-Z 17.01.64 single",
+    "metodo": "mediana_calculada",
+    "n": 3,
+    "faixa": {
+     "min": 742.7,
+     "max": 788
+    },
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "O 微型计算机 não publica o single do 7980X em número (só \"720分以上\").",
+    "fontes": [
+     {
+      "url": "https://news.qq.com/rain/a/20231120A0A8ZD00",
+      "valor": 742.7,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "print \"默认设置\", 這個處理器 single 742.7",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Padrão de BIOS. Snapshot v1 perdido; página baixada de novo em 08/12/2026, mas o número não aparece no texto (provavelmente em gráfico/imagem ou a página mudou); não relido nesta cópia.",
+      "dataPublicacao": "2023-11-20",
+      "dataDado": "2023-11",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/news.qq.com/d965e4f993.html"
+     },
+     {
+      "url": "https://hardwareand.co/dossiers/cpu/test-des-ryzen-threadripper-9970x-et-9980x-le-top-pour-la-production-et-creation?start=3",
+      "valor": 767,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "tabela CPU-Z, linha \"Threadripper 7980X\", coluna 1 thread",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Gigabyte TRX50 AI TOP, DDR5-4800. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": null,
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/hardwareand.co/bbbd578b35.html"
+     },
+     {
+      "url": "https://overclocking.com/test-amd-ryzen-threadripper-9980x-64-coeurs-et-9970x-32-coeurs/8/",
+      "valor": 788,
+      "papel": "principal",
+      "origem": "imagem_lida",
+      "idNaFonte": "gráfico \"CPU-Z Bench - Single Thread (v17.01.64)\", barra \"Threadripper 7980X\" = 788",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Não descritas para o 7980X. Snapshot v1 perdido (snapshots/threadripper/img/occom_cpuz-single.jpg); a página não pôde ser baixada de novo em 08/12/2026 (HTTP 403). O número foi conferido pelas verificações, mas falta cópia local.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": null,
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-pro-7985wx",
+  "modelo": "AMD Ryzen Threadripper PRO 7985WX",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "WRX90",
+   "nucleos": 64,
+   "threads": 128,
+   "specFonte": "Páginas dos envios: \"64 Core - 128 Threads\"."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 45585,
+    "unidade": "pontos CPU-Z 17.01.64 multi (128T)",
+    "metodo": "mediana_calculada",
+    "n": 3,
+    "faixa": {
+     "min": 43218,
+     "max": 47678
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Mediana de 3 envios individuais do validador, 3 máquinas distintas (2 placas Asus e 1 Dell), clock dentro do boost. Nenhuma review com CPU-Z achada. O envio mscm1q (2026-01-20) não tem benchmark. Gadgetversus (45596 / 713) parece copiar o validador e não conta. Fonte única, amostra pequena.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/mvc164",
+      "valor": 45585,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio mvc164, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, DDR5-6000, CPU-Z 2.08.0, clock lido 3170 MHz, usuário CYCLONE. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-02-22",
+      "dataDado": "2024-02",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/bfd83fab05.html"
+     },
+     {
+      "url": "https://valid.x86.fr/bfx7ml",
+      "valor": 43218,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio bfx7ml, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, DDR5-4800, CPU-Z 2.09.0, clock lido 4218 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-09-03",
+      "dataDado": "2024-09",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/85f7470081.html"
+     },
+     {
+      "url": "https://valid.x86.fr/u880yv",
+      "valor": 47678,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio u880yv, linha \"Multi-Thread (128T)\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Dell 00RP38 (workstation Dell Precision), DDR5-4794, CPU-Z 2.10.0, clock lido 3843 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-08-22",
+      "dataDado": "2024-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/11cf15346f.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 724,
+    "unidade": "pontos CPU-Z 17.01.64 single",
+    "metodo": "mediana_calculada",
+    "n": 3,
+    "faixa": {
+     "min": 716,
+     "max": 724
+    },
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Mesmos 3 envios.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/mvc164",
+      "valor": 716,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio mvc164, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, DDR5-6000, CPU-Z 2.08.0, clock lido 3170 MHz, usuário CYCLONE. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-02-22",
+      "dataDado": "2024-02",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/bfd83fab05.html"
+     },
+     {
+      "url": "https://valid.x86.fr/bfx7ml",
+      "valor": 724,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio bfx7ml, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Asus Pro WS WRX90E-SAGE SE, DDR5-4800, CPU-Z 2.09.0, clock lido 4218 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-09-03",
+      "dataDado": "2024-09",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/85f7470081.html"
+     },
+     {
+      "url": "https://valid.x86.fr/u880yv",
+      "valor": 724,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "envio u880yv, linha \"Single-Thread\"",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Dell 00RP38 (workstation Dell Precision), DDR5-4794, CPU-Z 2.10.0, clock lido 3843 MHz. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-08-22",
+      "dataDado": "2024-08",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/valid.x86.fr/11cf15346f.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-pro-9995wx",
+  "modelo": "AMD Ryzen Threadripper PRO 9995WX",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "WRX90",
+   "nucleos": 96,
+   "threads": 192,
+   "papelNaEscala": "MAIOR Threadripper PROVÁVEL, mas sem nenhum CPU-Z publicado. Fica como ESTIMATIVA.",
+   "ondeProcurei": "valid.x86.fr e valid.cpuid.com /bench/33 (e /bench/48, 64, 128, 192, que repetem a lista de 15 linhas); world-records e records (só frequência); buscador por títulos de envio \"CPU-Z Benchmark for AMD Threadripper PRO 9995WX\" e \"... 9995WX @ ... MHz - CPU-Z VALIDATOR\" (só achei o envio q3m8q2, que é validação de frequência a 5608 MHz, SEM benchmark); reviews em inglês, francês, chinês e coreano (só Cinebench, PassMark, Geekbench); YouTube: busca por \"9995WX CPU-Z\" e reviews (Geekerwan GentRZjF7C8, 1800만원 LJXGkXasHGQ, Vo3hhvgvIpQ, ptHB2uoPzLk, tJWbYsxfa_s, 44KP0vp2Wvg, QcmZ6bYA2tM, ZIzEBl4eMgM, nRJXSbFztZI): nenhuma descrição ou capítulo cita CPU-Z, e as legendas/transcrições vieram vazias (o YouTube exige token). Não tirei número de miniatura nem de vídeo.",
+   "specFonte": "Envio q3m8q2: \"AMD Ryzen Threadripper PRO 9995WX 96-Cores\", \"96 Core - 192 Threads\"."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64 multi (192T)",
+    "metodo": "agregado_nao_documentado",
+    "n": 0,
+    "faixa": {
+     "min": 64000,
+     "max": 77000
+    },
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": 68500,
+    "amostraPequena": true,
+    "estimativa": true,
+    "observacao": "SEM MEDIÇÃO PUBLICADA. medianaProvisoria = mediana de 3 extrapolações feitas por mim, não um dado: 7995WX típico (56619) x ganho de geração no CPU-Z (1,137) = 64376; 7995WX ES da PC Unboxing (60259,5) x 1,137 = 68515; 9985WX (62020) x razão 7995WX/7985WX do validador (56619/45585 = 1,242) = 77031. O ganho de geração 1,137 é a média de 9980X/7980X medida no MESMO laboratório: overclocking.com 57304/49856 = 1,149 e Hardware & Co 56108/49935 = 1,124 (bate com os +12 a +15% que as duas reviews escrevem). A terceira conta supõe que o 9995WX escala sobre o 9985WX como o 7995WX escalou sobre o 7985WX. Faixa provável: 64 mil a 77 mil. Não usar como nota confirmada; trocar assim que aparecer um envio no validador ou uma review com print da aba Bench. O metodo \"agregado_nao_documentado\" aqui só preenche o campo: o valor é null. 2ª varredura (08/12/2026): procurado de novo CPU-Z do 9995WX na web (só PassMark, Cinebench R23 e Geekbench publicados), na CPU-Monkey (página sem CPU-Z) e no YouTube (o vídeo ZIzEBl4eMgM \"RYZEN THREADRIPPER PRO 9995WX Performance Test\" é só de jogos em 4K). Segue estimativa.",
+    "fontes": [
+     {
+      "url": "https://overclocking.com/test-amd-ryzen-threadripper-9980x-64-coeurs-et-9970x-32-coeurs/8/",
+      "valor": 57304,
+      "papel": "faixa",
+      "origem": "imagem_lida",
+      "idNaFonte": "base da extrapolação: 9980X 57304 e 7980X 49856 no mesmo gráfico (razão 1,149)",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Número de OUTRO modelo, usado só para calcular o ganho de geração. Snapshot v1 perdido (snapshots/threadripper/img/occom_cpuz-multi.jpg); a página não pôde ser baixada de novo em 08/12/2026 (HTTP 403). O número foi conferido pelas verificações, mas falta cópia local.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": "2025-07",
+      "dataAcesso": "2026-11-27",
+      "snapshot": null
+     },
+     {
+      "url": "https://hardwareand.co/dossiers/cpu/test-des-ryzen-threadripper-9970x-et-9980x-le-top-pour-la-production-et-creation?start=3",
+      "valor": 56108,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "base da extrapolação: 9980X 56108 e 7980X 49935 na mesma tabela (razão 1,124)",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Número de OUTRO modelo, usado só para calcular o ganho de geração. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-07-30",
+      "dataDado": null,
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/hardwareand.co/bbbd578b35.html"
+     },
+     {
+      "url": "https://pcunboxing.com/en/amd-ryzen-threadripper-pro-7995wx/",
+      "valor": 60259.5,
+      "papel": "faixa",
+      "origem": "imagem_lida",
+      "idNaFonte": "base da extrapolação 2: 7995WX ES, aba Bench 17.01.64",
+      "versaoTeste": "17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Amostra de engenharia, DDR5-6400 OC. Número de OUTRO modelo. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2024-06-08",
+      "dataDado": "2024-06",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/refeito/pcunboxing.com/50d8e279c4.html"
+     },
+     {
+      "url": "https://valid.x86.fr/cr7ynm",
+      "valor": 62058,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "base da extrapolação 3: 9985WX (mediana dos 5 envios = 62020; ver registro do 9985WX)",
+      "versaoTeste": "17.01.64 (validador: \"2017.1 (x64)\")",
+      "versaoConfirmada": true,
+      "condicoes": "Número de OUTRO modelo. Snapshot v1 perdido; página baixada de novo em 08/12/2026 e o número aparece no texto dela.",
+      "dataPublicacao": "2025-10-18",
+      "dataDado": "2025-10",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/threadripper/x86fr_cr7ynm.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-9960x",
+  "modelo": "AMD Ryzen Threadripper 9960X",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "plataforma": "TRX50",
+   "nucleos": 24,
+   "threads": 48,
+   "linhaNaFonte": "AMD Threadripper 9960X s (48T)"
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64 multi (48T)",
+    "metodo": "agregado_nao_documentado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem single do 9960X: nenhum Threadripper aparece no /bench/1 do validador (reconferido em 08/12/2026), a CPU-Monkey não tem CPU-Z dele, a busca na web não achou envio individual no validador nem review com CPU-Z do 9960X (as reviews achadas testam 9970X/9980X), e o vídeo do YouTube tlXlnTAxkrg (ProX PC, \"Threadripper 9960X Build\") não mostra o CPU-Z.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 25274,
+    "unidade": "pontos CPU-Z 17.01.64 multi (48T)",
+    "metodo": "agregado_nao_documentado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem single: nenhum Threadripper aparece em /bench/1 (baixado em 27/11/2026, snapshot x86fr_bench1.html). Único Threadripper Zen 5 no agregado do validador. Mesmo valor nos dois domínios. O site não diz se é melhor envio, média ou mediana (título \"Best\"). Era o único TR confirmado no piloto.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/33",
+      "valor": 25274,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "/bench/33 (36+), linha \"AMD Threadripper 9960X s (48T)\", 1ª posição",
+      "versaoTeste": "17.01.64 (\"x64 - 2017.1\")",
+      "versaoConfirmada": true,
+      "condicoes": "Agregado não documentado, \"December 2026\". Reconferido em 08/12/2026 (edição 'December 2026'): mesmo valor.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/cpus/validador/valid_x86_fr_bench_33.html"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/33",
+      "valor": 25274,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Threadripper 9960X s (48T)', posição 1, /bench/33",
+      "versaoTeste": "17.01.64 (\"x64 - 2017.1\")",
+      "versaoConfirmada": true,
+      "condicoes": "Mesma base (espelho), não é fonte independente. Reconferido em 08/12/2026 (edição 'December 2026'): mesmo valor.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-08",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/cpus/validador/valid_cpuid_com_bench_33.html"
+     }
+    ]
+   }
+  ]
+ }
+]

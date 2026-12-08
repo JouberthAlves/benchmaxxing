@@ -54,43 +54,40 @@ export function CarregandoRodadas() {
   );
 }
 
+/** v0.9.0: a nota sai da primeira rodada (texto do estado vazio da Nota e das barras). */
+export const TEXTO_NOTA_SEM_RODADA = 'A nota sai da sua primeira rodada.';
+
 /**
- * O que depende de nota, com dados reais: a nota só existe na 0.9.0 (base de peças). `compacto`:
- * uma linha só, pra painéis menores (as barras de nota por peça).
+ * O que depende de nota quando não há nenhuma rodada (v0.9.0; no lugar do antigo "a nota ainda não
+ * existe"). `texto` troca a frase (o Ranking diz como o PC entra no placar). `compacto`: só o botão
+ * pequeno de ver o exemplo, pra painéis menores.
  */
-export function NotaAindaNaoExiste({ compacto = false }: { compacto?: boolean }) {
-  const { rodadas, carregando } = useDados();
+export function NotaSemRodada({ texto = TEXTO_NOTA_SEM_RODADA, compacto = false }: { texto?: string; compacto?: boolean }) {
+  const { carregando, verExemplo } = useDados();
   const irPara = useIrPara();
-  const semRodada = rodadas.length === 0;
 
   if (carregando && !compacto) return <CarregandoRodadas />;
 
   if (compacto) {
     return (
-      <EstadoVazio acoes={<BotaoVerExemplo tamanho="sm" />}>
-        <p className="mudo">A nota ainda não existe: ela sai com a base de peças (versão 0.9.0).</p>
+      <EstadoVazio acoes={verExemplo ? undefined : <BotaoVerExemplo tamanho="sm" />}>
+        <p className="mudo">{texto}</p>
       </EstadoVazio>
     );
   }
 
   return (
     <EstadoVazio
-      titulo="A nota ainda não existe"
       acoes={
         <>
-          {semRodada ? (
-            <Button type="button" onClick={() => irPara('nova-rodada')}>
-              Fazer a primeira rodada
-            </Button>
-          ) : null}
-          <BotaoVerExemplo variante={semRodada ? 'outline' : 'default'} />
+          <Button type="button" onClick={() => irPara('nova-rodada')}>
+            Fazer a primeira rodada
+          </Button>
+          {verExemplo ? null : <BotaoVerExemplo />}
         </>
       }
     >
-      <p>
-        {semRodada ? 'Nenhuma rodada salva ainda.' : 'Sua rodada está salva.'} A nota de cada peça sai quando a base de
-        peças estiver pronta (versão 0.9.0). Até lá, veja como vai ficar com os dados de exemplo.
-      </p>
+      <p>{texto}</p>
     </EstadoVazio>
   );
 }

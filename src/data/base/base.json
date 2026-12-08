@@ -1,0 +1,6531 @@
+{
+ "versao": "2026-12-08",
+ "ancoras": {
+  "cpuzSingle": {
+   "id": "topo-amd-ryzen-9-9950x3d",
+   "valor": 869
+  },
+  "cpuzMulti": {
+   "id": "topo-amd-ryzen-9-9950x3d2",
+   "valor": 17182
+  },
+  "furmark": {
+   "id": "geforce-rtx-5090",
+   "valor": 30172.5
+  },
+  "disco": {
+   "id": "samsung-9100-pro-1tb",
+   "leituraSeq": 14661.23,
+   "escritaSeq": 13491.5,
+   "leitura4k": 80.22,
+   "escrita4k": 225.92
+  }
+ },
+ "cpus": [
+  {
+   "id": "amd-ryzen-3-1200",
+   "nome": "Ryzen 3 1200",
+   "apelidos": [
+    "AMD Ryzen 3 1200"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 375,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 1328,
+     "selo": "firme",
+     "fontes": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-1300x",
+   "nome": "Ryzen 3 1300X",
+   "apelidos": [
+    "AMD Ryzen 3 1300X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 434.4,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 1594,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-2200g",
+   "nome": "Ryzen 3 2200G",
+   "apelidos": [
+    "AMD Ryzen 3 2200G with Radeon Vega 8 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-8-ryzen-3-2200g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 411,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 1475,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-3100",
+   "nome": "Ryzen 3 3100",
+   "apelidos": [
+    "AMD Ryzen 3 3100"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 464.95,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 2504,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-3200g",
+   "nome": "Ryzen 3 3200G",
+   "apelidos": [
+    "AMD Ryzen 3 3200G with Radeon Vega 8 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-8-ryzen-3-3200g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 426,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 1571,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-3300x",
+   "nome": "Ryzen 3 3300X",
+   "apelidos": [
+    "AMD Ryzen 3 3300X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 514.35,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 2715,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-4100",
+   "nome": "Ryzen 3 4100",
+   "apelidos": [
+    "AMD Ryzen 3 4100"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2651,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-4300g",
+   "nome": "Ryzen 3 4300G",
+   "apelidos": [
+    "AMD Ryzen 3 4300G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-3-4300g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2606,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-4300ge",
+   "nome": "Ryzen 3 4300GE",
+   "apelidos": [
+    "AMD Ryzen 3 4300GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2674,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-5300g",
+   "nome": "Ryzen 3 5300G",
+   "apelidos": [
+    "AMD Ryzen 3 5300G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2904,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-pro-2200g",
+   "nome": "Ryzen 3 PRO 2200G",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 2200G with Radeon Vega 8 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-8-ryzen-3-pro-2200g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 1424,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-3-pro-4350g",
+   "nome": "Ryzen 3 PRO 4350G",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 4350G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-3-pro-4350g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2565,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-1400",
+   "nome": "Ryzen 5 1400",
+   "apelidos": [
+    "AMD Ryzen 5 1400"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 357,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 1903,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-1500x",
+   "nome": "Ryzen 5 1500X",
+   "apelidos": [
+    "AMD Ryzen 5 1500X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 431.2,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 2142,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-1600",
+   "nome": "Ryzen 5 1600",
+   "apelidos": [
+    "AMD Ryzen 5 1600"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 389,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 3043,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-1600-af",
+   "nome": "Ryzen 5 1600 (AF)",
+   "apelidos": [
+    "AMD Ryzen 5 1600 (AF)"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 389,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 3043,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-1600x",
+   "nome": "Ryzen 5 1600X",
+   "apelidos": [
+    "AMD Ryzen 5 1600X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 428.9,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 3341,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-2400g",
+   "nome": "Ryzen 5 2400G",
+   "apelidos": [
+    "AMD Ryzen 5 2400G with Radeon RX Vega 11 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-2400g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 404,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 2131,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-2400ge",
+   "nome": "Ryzen 5 2400GE",
+   "apelidos": [
+    "AMD Ryzen 5 2400GE with Radeon RX Vega 11 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-2400ge",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 1957,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-2600",
+   "nome": "Ryzen 5 2600",
+   "apelidos": [
+    "AMD Ryzen 5 2600"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 424,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 3267,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-2600x",
+   "nome": "Ryzen 5 2600X",
+   "apelidos": [
+    "AMD Ryzen 5 2600X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 446,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 3478,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3400g",
+   "nome": "Ryzen 5 3400G",
+   "apelidos": [
+    "AMD Ryzen 5 3400G with Radeon RX Vega 11 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-3400g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 423,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 2219,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3400ge",
+   "nome": "Ryzen 5 3400GE",
+   "apelidos": [
+    "AMD Ryzen 5 3400GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2162,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3500",
+   "nome": "Ryzen 5 3500",
+   "apelidos": [
+    "AMD Ryzen 5 3500"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 6,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 491.35,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 2623,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3500x",
+   "nome": "Ryzen 5 3500X",
+   "apelidos": [],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 6,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 481,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 2693,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3600",
+   "nome": "Ryzen 5 3600",
+   "apelidos": [
+    "AMD Ryzen 5 3600"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 488,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 3886,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3600x",
+   "nome": "Ryzen 5 3600X",
+   "apelidos": [
+    "AMD Ryzen 5 3600X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 502,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 3983,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-3600xt",
+   "nome": "Ryzen 5 3600XT",
+   "apelidos": [
+    "AMD Ryzen 5 3600XT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 520,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4051,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-4500",
+   "nome": "Ryzen 5 4500",
+   "apelidos": [
+    "AMD Ryzen 5 4500"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 481,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 3980,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-4600g",
+   "nome": "Ryzen 5 4600G",
+   "apelidos": [
+    "AMD Ryzen 5 4600G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-4600g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 492,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4054,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5500",
+   "nome": "Ryzen 5 5500",
+   "apelidos": [
+    "AMD Ryzen 5 5500"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 90,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 556,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4418,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5500f",
+   "nome": "Ryzen 5 5500F",
+   "apelidos": [
+    "AMD Ryzen 5 5500F"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4719.6,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5500gt",
+   "nome": "Ryzen 5 5500GT",
+   "apelidos": [
+    "AMD Ryzen 5 5500GT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-7-ryzen-5-5500gt",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4459,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5500x3d",
+   "nome": "Ryzen 5 5500X3D",
+   "apelidos": [
+    "AMD Ryzen 5 5500X3D"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 507,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4183,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600",
+   "nome": "Ryzen 5 5600",
+   "apelidos": [
+    "AMD Ryzen 5 5600"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 90,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 599,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 4675,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600g",
+   "nome": "Ryzen 5 5600G",
+   "apelidos": [
+    "AMD Ryzen 5 5600G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-7-ryzen-5-5600g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 583,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4455,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600gt",
+   "nome": "Ryzen 5 5600GT",
+   "apelidos": [
+    "AMD Ryzen 5 5600GT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-7-ryzen-5-5600gt",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 600,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4656,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600t",
+   "nome": "Ryzen 5 5600T",
+   "apelidos": [
+    "AMD Ryzen 5 5600T"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4739,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600x",
+   "nome": "Ryzen 5 5600X",
+   "apelidos": [
+    "AMD Ryzen 5 5600X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 623,
+     "selo": "firme",
+     "fontes": 3
+    },
+    "cpuzMulti": {
+     "valor": 4696,
+     "selo": "firme",
+     "fontes": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600x3d",
+   "nome": "Ryzen 5 5600X3D",
+   "apelidos": [
+    "AMD Ryzen 5 5600X3D"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 589.16,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 4568,
+     "selo": "firme",
+     "fontes": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-5600xt",
+   "nome": "Ryzen 5 5600XT",
+   "apelidos": [
+    "AMD Ryzen 5 5600XT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 641.17,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 4764,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-2400g",
+   "nome": "Ryzen 5 PRO 2400G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 2400G with Radeon Vega 11 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-pro-2400g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2136,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-2400ge",
+   "nome": "Ryzen 5 PRO 2400GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 2400GE with Radeon Vega 11 Graphics"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-pro-2400ge",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 1789,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-3350g",
+   "nome": "Ryzen 5 PRO 3350G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 3350G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2117,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-3400g",
+   "nome": "Ryzen 5 PRO 3400G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 3400G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-rx-vega-11-ryzen-5-pro-3400g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2236,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-3400ge",
+   "nome": "Ryzen 5 PRO 3400GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 3400GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 2047,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-3600",
+   "nome": "Ryzen 5 PRO 3600",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 3600"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 3940,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-4650g",
+   "nome": "Ryzen 5 PRO 4650G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 4650G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-pro-4650g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 507,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4019,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-4650ge",
+   "nome": "Ryzen 5 PRO 4650GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 4650GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 3899,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-4655g",
+   "nome": "Ryzen 5 PRO 4655G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 4655G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-pro-4655g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 3934,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-5650g",
+   "nome": "Ryzen 5 PRO 5650G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 5650G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4545,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-5650ge",
+   "nome": "Ryzen 5 PRO 5650GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 5650GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 3998,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-pro-5655g",
+   "nome": "Ryzen 5 PRO 5655G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 5655G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-7-ryzen-5-pro-5655g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4616,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-1700",
+   "nome": "Ryzen 7 1700",
+   "apelidos": [
+    "AMD Ryzen 7 1700"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 390,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 3846,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-1700x",
+   "nome": "Ryzen 7 1700X",
+   "apelidos": [
+    "AMD Ryzen 7 1700X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 403,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 4248,
+     "selo": "firme",
+     "fontes": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-1800x",
+   "nome": "Ryzen 7 1800X",
+   "apelidos": [
+    "AMD Ryzen 7 1800X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 439,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4458,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-2700",
+   "nome": "Ryzen 7 2700",
+   "apelidos": [
+    "AMD Ryzen 7 2700"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 432.8,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 4009,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-2700x",
+   "nome": "Ryzen 7 2700X",
+   "apelidos": [
+    "AMD Ryzen 7 2700X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 85,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 456,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 4674,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-3700x",
+   "nome": "Ryzen 7 3700X",
+   "apelidos": [
+    "AMD Ryzen 7 3700X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 509,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 5312,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-3800x",
+   "nome": "Ryzen 7 3800X",
+   "apelidos": [
+    "AMD Ryzen 7 3800X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 514,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5400,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-3800xt",
+   "nome": "Ryzen 7 3800XT",
+   "apelidos": [
+    "AMD Ryzen 7 3800XT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 527,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5593,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-4700g",
+   "nome": "Ryzen 7 4700G",
+   "apelidos": [
+    "AMD Ryzen 7 4700G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5519,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5700",
+   "nome": "Ryzen 7 5700",
+   "apelidos": [
+    "AMD Ryzen 7 5700"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 585,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 6004,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5700g",
+   "nome": "Ryzen 7 5700G",
+   "apelidos": [
+    "AMD Ryzen 7 5700G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-vega-8-ryzen-7-5700g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 599,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 6060,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5700x",
+   "nome": "Ryzen 7 5700X",
+   "apelidos": [
+    "AMD Ryzen 7 5700X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 90,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 625,
+     "selo": "firme",
+     "fontes": 3
+    },
+    "cpuzMulti": {
+     "valor": 5898,
+     "selo": "firme",
+     "fontes": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5700x3d",
+   "nome": "Ryzen 7 5700X3D",
+   "apelidos": [
+    "AMD Ryzen 7 5700X3D"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 526,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5697,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5800",
+   "nome": "Ryzen 7 5800",
+   "apelidos": [
+    "AMD Ryzen 7 5800"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5706,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5800x",
+   "nome": "Ryzen 7 5800X",
+   "apelidos": [
+    "AMD Ryzen 7 5800X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 639,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 6346,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5800x3d",
+   "nome": "Ryzen 7 5800X3D",
+   "apelidos": [
+    "AMD Ryzen 7 5800X3D"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 591,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 6193,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-5800xt",
+   "nome": "Ryzen 7 5800XT",
+   "apelidos": [
+    "AMD Ryzen 7 5800XT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 633,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 6534,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-1700",
+   "nome": "Ryzen 7 PRO 1700",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 1700"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 3877,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-1700x",
+   "nome": "Ryzen 7 PRO 1700X",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 1700X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 95,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4196,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-2700",
+   "nome": "Ryzen 7 PRO 2700",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 2700"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4061,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-4750g",
+   "nome": "Ryzen 7 PRO 4750G",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 4750G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-7-pro-4750g",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5519,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-4750ge",
+   "nome": "Ryzen 7 PRO 4750GE",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 4750GE"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4994,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-pro-5750g",
+   "nome": "Ryzen 7 PRO 5750G",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 5750G"
+   ],
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 6306,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-3900",
+   "nome": "Ryzen 9 3900",
+   "apelidos": [
+    "AMD Ryzen 9 3900"
+   ],
+   "soquete": "AM4",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 525,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 7478,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-3900x",
+   "nome": "Ryzen 9 3900X",
+   "apelidos": [
+    "AMD Ryzen 9 3900X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 521,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 7976,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-3900xt",
+   "nome": "Ryzen 9 3900XT",
+   "apelidos": [],
+   "soquete": "AM4",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 542,
+     "selo": "estimativa",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 7965,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-3950x",
+   "nome": "Ryzen 9 3950X",
+   "apelidos": [
+    "AMD Ryzen 9 3950X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 531.35,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 10627,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-5900",
+   "nome": "Ryzen 9 5900",
+   "apelidos": [
+    "AMD Ryzen 9 5900"
+   ],
+   "soquete": "AM4",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 7746,
+     "selo": "estimativa",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-5900x",
+   "nome": "Ryzen 9 5900X",
+   "apelidos": [
+    "AMD Ryzen 9 5900X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 647,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 9141,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-5900xt",
+   "nome": "Ryzen 9 5900XT",
+   "apelidos": [
+    "AMD Ryzen 9 5900XT"
+   ],
+   "soquete": "AM4",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 631,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 11279,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-5950x",
+   "nome": "Ryzen 9 5950X",
+   "apelidos": [
+    "AMD Ryzen 9 5950X"
+   ],
+   "soquete": "AM4",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 90,
+   "tdpW": 105,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 646,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 11348,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-7980x",
+   "nome": "Ryzen Threadripper 7980X",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 64,
+   "threads": 128,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 767,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 48792.75,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-9960x",
+   "nome": "Ryzen Threadripper 9960X",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 24,
+   "threads": 48,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 25274,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-9980x",
+   "nome": "Ryzen Threadripper 9980X",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 64,
+   "threads": 128,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 854,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 56499,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-pro-7985wx",
+   "nome": "Ryzen Threadripper PRO 7985WX",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 64,
+   "threads": 128,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 724,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 3
+    },
+    "cpuzMulti": {
+     "valor": 45585,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-pro-7995wx",
+   "nome": "Ryzen Threadripper PRO 7995WX",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 96,
+   "threads": 192,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 680,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 4
+    },
+    "cpuzMulti": {
+     "valor": 56619,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-pro-9985wx",
+   "nome": "Ryzen Threadripper PRO 9985WX",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 64,
+   "threads": 128,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 822,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 5
+    },
+    "cpuzMulti": {
+     "valor": 62020,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-threadripper-pro-9995wx",
+   "nome": "Ryzen Threadripper PRO 9995WX",
+   "apelidos": [],
+   "soquete": "sTR5",
+   "nucleos": 96,
+   "threads": 192,
+   "tjmaxC": 95,
+   "tdpW": 350,
+   "threadripper": true,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 68500,
+     "selo": "estimativa",
+     "fontes": 0
+    }
+   }
+  },
+  {
+   "id": "topo-amd-ryzen-9-9950x3d",
+   "nome": "Ryzen 9 9950X3D",
+   "apelidos": [
+    "AMD Ryzen 9 9950X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 869,
+     "selo": "estimativa",
+     "fontes": 2
+    },
+    "cpuzMulti": {
+     "valor": 17017,
+     "selo": "estimativa",
+     "fontes": 2
+    }
+   }
+  },
+  {
+   "id": "topo-amd-ryzen-9-9950x3d2",
+   "nome": "Ryzen 9 9950X3D2",
+   "apelidos": [
+    "AMD Ryzen 9 9950X3D2 Dual Edition"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 200,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 853,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 17182,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  }
+ ],
+ "gpus": [
+  {
+   "id": "amd-radeon-rx-5500-xt",
+   "nome": "Radeon RX 5500 XT",
+   "apelidos": [
+    "1002:7340"
+   ],
+   "fabricante": "AMD",
+   "metricas": {
+    "furmark": {
+     "valor": 4221,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 85
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-5600-xt",
+   "nome": "Radeon RX 5600 XT",
+   "apelidos": [
+    "1002:731F"
+   ],
+   "fabricante": "AMD",
+   "vram": 6,
+   "metricas": {
+    "furmark": {
+     "valor": 6275,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 40
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-570",
+   "nome": "Radeon RX 570",
+   "apelidos": [
+    "1002:67DF"
+   ],
+   "fabricante": "AMD",
+   "tbpW": 150,
+   "metricas": {
+    "furmark": {
+     "valor": 3510,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 30
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-5700",
+   "nome": "Radeon RX 5700",
+   "apelidos": [
+    "1002:731F"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 7226.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 26
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-5700-xt",
+   "nome": "Radeon RX 5700 XT",
+   "apelidos": [
+    "1002:731F"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 8354,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 60
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-580",
+   "nome": "Radeon RX 580",
+   "apelidos": [
+    "1002:67DF"
+   ],
+   "fabricante": "AMD",
+   "tbpW": 185,
+   "metricas": {
+    "furmark": {
+     "valor": 3849.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 48
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-580-2048sp",
+   "nome": "Radeon RX 580 2048SP",
+   "apelidos": [
+    "1002:6FDF"
+   ],
+   "fabricante": "AMD",
+   "metricas": {
+    "furmark": {
+     "valor": 3319,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 85
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-590",
+   "nome": "Radeon RX 590",
+   "apelidos": [
+    "1002:67DF"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 3870,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 9
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6400",
+   "nome": "Radeon RX 6400",
+   "apelidos": [
+    "1002:743F"
+   ],
+   "fabricante": "AMD",
+   "vram": 4,
+   "metricas": {
+    "furmark": {
+     "valor": 3131.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 32
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6500-xt",
+   "nome": "Radeon RX 6500 XT",
+   "apelidos": [
+    "1002:743F"
+   ],
+   "fabricante": "AMD",
+   "metricas": {
+    "furmark": {
+     "valor": 5141.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 68
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6600",
+   "nome": "Radeon RX 6600",
+   "apelidos": [
+    "1002:73FF"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "tbpW": 132,
+   "metricas": {
+    "furmark": {
+     "valor": 6512.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 58
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6600-xt",
+   "nome": "Radeon RX 6600 XT",
+   "apelidos": [
+    "1002:73FF"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "tbpW": 160,
+   "metricas": {
+    "furmark": {
+     "valor": 8669,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 33
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6650-xt",
+   "nome": "Radeon RX 6650 XT",
+   "apelidos": [
+    "1002:73EF"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 8772,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 86
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6700-xt",
+   "nome": "Radeon RX 6700 XT",
+   "apelidos": [
+    "1002:73DF"
+   ],
+   "fabricante": "AMD",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 10321,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 55
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6750-xt",
+   "nome": "Radeon RX 6750 XT",
+   "apelidos": [
+    "1002:73DF"
+   ],
+   "fabricante": "AMD",
+   "vram": 12,
+   "tbpW": 250,
+   "metricas": {
+    "furmark": {
+     "valor": 10911,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 39
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6800",
+   "nome": "Radeon RX 6800",
+   "apelidos": [
+    "1002:73BF"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 12492,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 31
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6800-xt",
+   "nome": "Radeon RX 6800 XT",
+   "apelidos": [
+    "1002:73BF"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 15078.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 52
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6900-xt",
+   "nome": "Radeon RX 6900 XT",
+   "apelidos": [
+    "1002:73BF",
+    "1002:73AF"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 17673,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 69
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-6950-xt",
+   "nome": "Radeon RX 6950 XT",
+   "apelidos": [
+    "1002:73A5"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 17046,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 96
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7600",
+   "nome": "Radeon RX 7600",
+   "apelidos": [
+    "1002:7480"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "tbpW": 165,
+   "metricas": {
+    "furmark": {
+     "valor": 8736,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 74
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7600-xt",
+   "nome": "Radeon RX 7600 XT",
+   "apelidos": [
+    "1002:7480"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 9103.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 26
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7700-xt",
+   "nome": "Radeon RX 7700 XT",
+   "apelidos": [
+    "1002:747E"
+   ],
+   "fabricante": "AMD",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 11911,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 39
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7800-xt",
+   "nome": "Radeon RX 7800 XT",
+   "apelidos": [
+    "1002:747E"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "tbpW": 263,
+   "metricas": {
+    "furmark": {
+     "valor": 12881,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 60
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7900-gre",
+   "nome": "Radeon RX 7900 GRE",
+   "apelidos": [
+    "1002:744C"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 16258,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 32
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7900-xt",
+   "nome": "Radeon RX 7900 XT",
+   "apelidos": [
+    "1002:744C"
+   ],
+   "fabricante": "AMD",
+   "vram": 20,
+   "metricas": {
+    "furmark": {
+     "valor": 18444.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 36
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-7900-xtx",
+   "nome": "Radeon RX 7900 XTX",
+   "apelidos": [
+    "1002:744C"
+   ],
+   "fabricante": "AMD",
+   "vram": 24,
+   "tbpW": 355,
+   "metricas": {
+    "furmark": {
+     "valor": 22599,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 45
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-9060-xt-16gb",
+   "nome": "Radeon RX 9060 XT 16 GB",
+   "apelidos": [
+    "1002:7590"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "tbpW": 160,
+   "metricas": {
+    "furmark": {
+     "valor": 11915,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 45
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-9060-xt-8gb",
+   "nome": "Radeon RX 9060 XT 8 GB",
+   "apelidos": [
+    "1002:7590"
+   ],
+   "fabricante": "AMD",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 11097,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 15
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-9070",
+   "nome": "Radeon RX 9070",
+   "apelidos": [
+    "1002:7550"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 17963,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 33
+    }
+   }
+  },
+  {
+   "id": "amd-radeon-rx-9070-xt",
+   "nome": "Radeon RX 9070 XT",
+   "apelidos": [
+    "1002:7550"
+   ],
+   "fabricante": "AMD",
+   "vram": 16,
+   "tbpW": 304,
+   "metricas": {
+    "furmark": {
+     "valor": 21126.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 76
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1050-ti",
+   "nome": "GeForce GTX 1050 Ti",
+   "apelidos": [
+    "10DE:1C82"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 4,
+   "tbpW": 75,
+   "metricas": {
+    "furmark": {
+     "valor": 2099,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 99
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1060-3gb",
+   "nome": "GeForce GTX 1060 3 GB",
+   "apelidos": [
+    "10DE:1C02",
+    "10DE:1B84"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 3,
+   "metricas": {
+    "furmark": {
+     "valor": 3425,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 200
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1060-6gb",
+   "nome": "GeForce GTX 1060 6 GB",
+   "apelidos": [
+    "10DE:1C03",
+    "10DE:1C06",
+    "10DE:1B83"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 6,
+   "tbpW": 120,
+   "metricas": {
+    "furmark": {
+     "valor": 3638,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 299
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1070",
+   "nome": "GeForce GTX 1070",
+   "apelidos": [
+    "10DE:1B81"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 4901,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 98
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1070-ti",
+   "nome": "GeForce GTX 1070 Ti",
+   "apelidos": [
+    "10DE:1B82"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 5126.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 98
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1080",
+   "nome": "GeForce GTX 1080",
+   "apelidos": [
+    "10DE:1B80"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 6028.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1080-ti",
+   "nome": "GeForce GTX 1080 Ti",
+   "apelidos": [
+    "10DE:1B06"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 11,
+   "metricas": {
+    "furmark": {
+     "valor": 7604.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1650",
+   "nome": "GeForce GTX 1650",
+   "apelidos": [
+    "10DE:1F82",
+    "10DE:1F0A",
+    "10DE:2188"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 4,
+   "tbpW": 75,
+   "metricas": {
+    "furmark": {
+     "valor": 2986,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 297
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1650-super",
+   "nome": "GeForce GTX 1650 SUPER",
+   "apelidos": [
+    "10DE:2187"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 4,
+   "metricas": {
+    "furmark": {
+     "valor": 3184.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1660",
+   "nome": "GeForce GTX 1660",
+   "apelidos": [
+    "10DE:2184"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 6,
+   "metricas": {
+    "furmark": {
+     "valor": 3767,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 99
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1660-super",
+   "nome": "GeForce GTX 1660 SUPER",
+   "apelidos": [
+    "10DE:21C4",
+    "10DE:1F09"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 6,
+   "tbpW": 125,
+   "metricas": {
+    "furmark": {
+     "valor": 4738.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-gtx-1660-ti",
+   "nome": "GeForce GTX 1660 Ti",
+   "apelidos": [
+    "10DE:2182"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 6,
+   "metricas": {
+    "furmark": {
+     "valor": 4701,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2060",
+   "nome": "GeForce RTX 2060",
+   "apelidos": [
+    "10DE:1F08",
+    "10DE:1E89"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 6,
+   "metricas": {
+    "furmark": {
+     "valor": 6423,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 197
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2060-super",
+   "nome": "GeForce RTX 2060 SUPER",
+   "apelidos": [
+    "10DE:1F06",
+    "10DE:1F42",
+    "10DE:1F47"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 6950,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 208
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2070",
+   "nome": "GeForce RTX 2070",
+   "apelidos": [
+    "10DE:1F02",
+    "10DE:1F07"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 6836,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 193
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2070-super",
+   "nome": "GeForce RTX 2070 SUPER",
+   "apelidos": [
+    "10DE:1E84",
+    "10DE:1EC2",
+    "10DE:1EC7"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 8809,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 197
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2080",
+   "nome": "GeForce RTX 2080",
+   "apelidos": [
+    "10DE:1E82",
+    "10DE:1E87"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 8970,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 198
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2080-super",
+   "nome": "GeForce RTX 2080 SUPER",
+   "apelidos": [
+    "10DE:1E81"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 9696.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-2080-ti",
+   "nome": "GeForce RTX 2080 Ti",
+   "apelidos": [
+    "10DE:1E04",
+    "10DE:1E07"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 11,
+   "metricas": {
+    "furmark": {
+     "valor": 9982,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 195
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3050-8gb",
+   "nome": "GeForce RTX 3050 8 GB",
+   "apelidos": [
+    "10DE:2507",
+    "10DE:2582"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 4452,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 199
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3060-12gb",
+   "nome": "GeForce RTX 3060 12 GB",
+   "apelidos": [
+    "10DE:2503",
+    "10DE:2504",
+    "10DE:2509"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "tbpW": 170,
+   "metricas": {
+    "furmark": {
+     "valor": 6272,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 200
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3060-8gb",
+   "nome": "GeForce RTX 3060 8 GB",
+   "apelidos": [
+    "10DE:24C7",
+    "10DE:2544"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 4671,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 163
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3060-ti",
+   "nome": "GeForce RTX 3060 Ti",
+   "apelidos": [
+    "10DE:2486",
+    "10DE:2489",
+    "10DE:2414"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "tbpW": 200,
+   "metricas": {
+    "furmark": {
+     "valor": 7673,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 300
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3070",
+   "nome": "GeForce RTX 3070",
+   "apelidos": [
+    "10DE:2484",
+    "10DE:2488"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 9296,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 199
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3070-ti",
+   "nome": "GeForce RTX 3070 Ti",
+   "apelidos": [
+    "10DE:2482"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 10201,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 98
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3080-10gb",
+   "nome": "GeForce RTX 3080 10 GB",
+   "apelidos": [
+    "10DE:2206",
+    "10DE:2216"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 10,
+   "metricas": {
+    "furmark": {
+     "valor": 8434,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 199
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3080-ti",
+   "nome": "GeForce RTX 3080 Ti",
+   "apelidos": [
+    "10DE:2208"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 9643.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3090",
+   "nome": "GeForce RTX 3090",
+   "apelidos": [
+    "10DE:2204"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 24,
+   "metricas": {
+    "furmark": {
+     "valor": 11602,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-3090-ti",
+   "nome": "GeForce RTX 3090 Ti",
+   "apelidos": [
+    "10DE:2203"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 24,
+   "metricas": {
+    "furmark": {
+     "valor": 15618,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4060",
+   "nome": "GeForce RTX 4060",
+   "apelidos": [
+    "10DE:2882",
+    "10DE:2808"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "tbpW": 115,
+   "metricas": {
+    "furmark": {
+     "valor": 6973,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 200
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4060-ti-16gb",
+   "nome": "GeForce RTX 4060 Ti 16 GB",
+   "apelidos": [
+    "10DE:2805"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 10371,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 99
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4060-ti-8gb",
+   "nome": "GeForce RTX 4060 Ti 8 GB",
+   "apelidos": [
+    "10DE:2803"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "tbpW": 160,
+   "metricas": {
+    "furmark": {
+     "valor": 10266.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4070",
+   "nome": "GeForce RTX 4070",
+   "apelidos": [
+    "10DE:2786",
+    "10DE:2709"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "tbpW": 200,
+   "metricas": {
+    "furmark": {
+     "valor": 12279.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 200
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4070-super",
+   "nome": "GeForce RTX 4070 SUPER",
+   "apelidos": [
+    "10DE:2783"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 14971,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4070-ti",
+   "nome": "GeForce RTX 4070 Ti",
+   "apelidos": [
+    "10DE:2782"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 16999,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4070-ti-super",
+   "nome": "GeForce RTX 4070 Ti SUPER",
+   "apelidos": [
+    "10DE:2705",
+    "10DE:2689"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "tbpW": 285,
+   "metricas": {
+    "furmark": {
+     "valor": 17036,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 199
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4080",
+   "nome": "GeForce RTX 4080",
+   "apelidos": [
+    "10DE:2704",
+    "10DE:2687"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 21211,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4080-super",
+   "nome": "GeForce RTX 4080 SUPER",
+   "apelidos": [
+    "10DE:2702",
+    "10DE:2703"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 20664.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-4090",
+   "nome": "GeForce RTX 4090",
+   "apelidos": [
+    "10DE:2684"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 24,
+   "tbpW": 450,
+   "metricas": {
+    "furmark": {
+     "valor": 25416,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 99
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5050",
+   "nome": "GeForce RTX 5050",
+   "apelidos": [
+    "10DE:2D83"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 7603,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5060",
+   "nome": "GeForce RTX 5060",
+   "apelidos": [
+    "10DE:2D05",
+    "10DE:2F06"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "tbpW": 145,
+   "metricas": {
+    "furmark": {
+     "valor": 9050,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 199
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5060-ti-16gb",
+   "nome": "GeForce RTX 5060 Ti 16 GB",
+   "apelidos": [
+    "10DE:2D04"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 11360.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5060-ti-8gb",
+   "nome": "GeForce RTX 5060 Ti 8 GB",
+   "apelidos": [
+    "10DE:2D04"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 11360.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5070",
+   "nome": "GeForce RTX 5070",
+   "apelidos": [
+    "10DE:2F04",
+    "10DE:2C09"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 12,
+   "tbpW": 250,
+   "metricas": {
+    "furmark": {
+     "valor": 16901,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 133
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5070-ti",
+   "nome": "GeForce RTX 5070 Ti",
+   "apelidos": [
+    "10DE:2C05"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 17351.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5080",
+   "nome": "GeForce RTX 5080",
+   "apelidos": [
+    "10DE:2C02"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 16,
+   "metricas": {
+    "furmark": {
+     "valor": 21785.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "geforce-rtx-5090",
+   "nome": "GeForce RTX 5090",
+   "apelidos": [
+    "10DE:2B85"
+   ],
+   "fabricante": "NVIDIA",
+   "vram": 32,
+   "tbpW": 575,
+   "metricas": {
+    "furmark": {
+     "valor": 30172.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 100
+    }
+   }
+  },
+  {
+   "id": "intel-arc-a380",
+   "nome": "Intel Arc A380",
+   "apelidos": [
+    "8086:56A5"
+   ],
+   "fabricante": "Intel",
+   "vram": 6,
+   "metricas": {
+    "furmark": {
+     "valor": 2606.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 96
+    }
+   }
+  },
+  {
+   "id": "intel-arc-a580",
+   "nome": "Intel Arc A580",
+   "apelidos": [
+    "8086:56A2"
+   ],
+   "fabricante": "Intel",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 7425,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 98
+    }
+   }
+  },
+  {
+   "id": "intel-arc-a750",
+   "nome": "Intel Arc A750",
+   "apelidos": [
+    "8086:56A1"
+   ],
+   "fabricante": "Intel",
+   "vram": 8,
+   "metricas": {
+    "furmark": {
+     "valor": 9415,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 97
+    }
+   }
+  },
+  {
+   "id": "intel-arc-a770",
+   "nome": "Intel Arc A770",
+   "apelidos": [
+    "8086:56A0"
+   ],
+   "fabricante": "Intel",
+   "metricas": {
+    "furmark": {
+     "valor": 10997,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 97
+    }
+   }
+  },
+  {
+   "id": "intel-arc-b570",
+   "nome": "Intel Arc B570",
+   "apelidos": [
+    "8086:E20C"
+   ],
+   "fabricante": "Intel",
+   "vram": 10,
+   "metricas": {
+    "furmark": {
+     "valor": 7668,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 99
+    }
+   }
+  },
+  {
+   "id": "intel-arc-b580",
+   "nome": "Intel Arc B580",
+   "apelidos": [
+    "8086:E20B"
+   ],
+   "fabricante": "Intel",
+   "vram": 12,
+   "metricas": {
+    "furmark": {
+     "valor": 8918.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 96
+    }
+   }
+  }
+ ],
+ "igpus": [
+  {
+   "id": "radeon-graphics-ryzen-3-4300g",
+   "nome": "Radeon Graphics (Ryzen 3 4300G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 3 4300G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 3 4300G",
+   "metricas": {
+    "furmark": {
+     "valor": 811,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-3-pro-4350g",
+   "nome": "Radeon Graphics (Ryzen 3 PRO 4350G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 3 PRO 4350G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 3 PRO 4350G",
+   "metricas": {
+    "furmark": {
+     "valor": 626,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-4600g",
+   "nome": "Radeon Graphics (Ryzen 5 4600G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 4600G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 4600G",
+   "umPente": 464.5,
+   "metricas": {
+    "furmark": {
+     "valor": 931,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 12
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-pro-4650g",
+   "nome": "Radeon Graphics (Ryzen 5 PRO 4650G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 4650G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 4650G",
+   "umPente": 381,
+   "metricas": {
+    "furmark": {
+     "valor": 814,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 7
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-pro-4655g",
+   "nome": "Radeon Graphics (Ryzen 5 PRO 4655G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 4655G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 4655G",
+   "metricas": {
+    "furmark": {
+     "valor": 973,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-pro-4750g",
+   "nome": "Radeon Graphics (Ryzen 7 PRO 4750G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 PRO 4750G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 7 PRO 4750G",
+   "metricas": {
+    "furmark": {
+     "valor": 756,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-2400g",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 2400G)",
+   "apelidos": [
+    "AMD Radeon(TM) RX Vega 11 Graphics",
+    "AMD Ryzen 5 2400G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 2400G",
+   "umPente": 385.5,
+   "metricas": {
+    "furmark": {
+     "valor": 715.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 12
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-2400ge",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 2400GE)",
+   "apelidos": [
+    "AMD Radeon(TM) RX Vega 11 Graphics",
+    "AMD Ryzen 5 2400GE with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 2400GE",
+   "umPente": 362,
+   "metricas": {
+    "furmark": {
+     "valor": 593,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-3400g",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 3400G)",
+   "apelidos": [
+    "AMD Radeon(TM) RX Vega 11 Graphics",
+    "AMD Ryzen 5 3400G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 3400G",
+   "umPente": 407,
+   "metricas": {
+    "furmark": {
+     "valor": 727.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 24
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-pro-2400g",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 PRO 2400G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 11 Graphics",
+    "AMD Ryzen 5 PRO 2400G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 2400G",
+   "umPente": 333,
+   "metricas": {
+    "furmark": {
+     "valor": 677,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-pro-2400ge",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 PRO 2400GE)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 11 Graphics",
+    "AMD Radeon(TM) RX Vega 11 Graphics",
+    "AMD Ryzen 5 PRO 2400GE w/ Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 2400GE",
+   "umPente": 352,
+   "metricas": {
+    "furmark": {
+     "valor": 591,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "radeon-rx-vega-11-ryzen-5-pro-3400g",
+   "nome": "Radeon RX Vega 11 (Ryzen 5 PRO 3400G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 11 Graphics",
+    "AMD Ryzen 5 PRO 3400G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 3400G",
+   "metricas": {
+    "furmark": {
+     "valor": 830,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-3-athlon-200ge",
+   "nome": "Radeon Vega 3 (Athlon 200GE)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 3 Graphics",
+    "AMD Athlon 200GE with Radeon Vega Graphics"
+   ],
+   "cpu": "Athlon 200GE",
+   "metricas": {
+    "furmark": {
+     "valor": 350,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-3-athlon-3000g",
+   "nome": "Radeon Vega 3 (Athlon 3000G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 3 Graphics",
+    "AMD Athlon 3000G with Radeon Vega Graphics"
+   ],
+   "cpu": "Athlon 3000G",
+   "metricas": {
+    "furmark": {
+     "valor": 322,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-7-ryzen-5-5500gt",
+   "nome": "Radeon Vega 7 (Ryzen 5 5500GT)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 5500GT with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 5500GT",
+   "metricas": {
+    "furmark": {
+     "valor": 961,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-7-ryzen-5-5600g",
+   "nome": "Radeon Vega 7 (Ryzen 5 5600G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 5600G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 5600G",
+   "umPente": 428.5,
+   "metricas": {
+    "furmark": {
+     "valor": 941,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 39
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-7-ryzen-5-5600gt",
+   "nome": "Radeon Vega 7 (Ryzen 5 5600GT)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 5600GT with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 5600GT",
+   "umPente": 477,
+   "metricas": {
+    "furmark": {
+     "valor": 823,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 17
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-7-ryzen-5-pro-5655g",
+   "nome": "Radeon Vega 7 (Ryzen 5 PRO 5655G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 5655G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 5 PRO 5655G",
+   "metricas": {
+    "furmark": {
+     "valor": 958.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-8-ryzen-3-2200g",
+   "nome": "Radeon Vega 8 (Ryzen 3 2200G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 8 Graphics",
+    "AMD Ryzen 3 2200G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 3 2200G",
+   "umPente": 388,
+   "metricas": {
+    "furmark": {
+     "valor": 695,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 19
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-8-ryzen-3-3200g",
+   "nome": "Radeon Vega 8 (Ryzen 3 3200G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 8 Graphics",
+    "AMD Ryzen 3 3200G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 3 3200G",
+   "umPente": 382,
+   "metricas": {
+    "furmark": {
+     "valor": 745,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 18
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-8-ryzen-3-pro-2200g",
+   "nome": "Radeon Vega 8 (Ryzen 3 PRO 2200G)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 8 Graphics",
+    "AMD Ryzen 3 PRO 2200G with Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 3 PRO 2200G",
+   "metricas": {
+    "furmark": {
+     "valor": 607,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-8-ryzen-3-pro-2200ge",
+   "nome": "Radeon Vega 8 (Ryzen 3 PRO 2200GE)",
+   "apelidos": [
+    "AMD Radeon(TM) Vega 8 Graphics",
+    "AMD Ryzen 3 PRO 2200GE w/ Radeon Vega Graphics"
+   ],
+   "cpu": "Ryzen 3 PRO 2200GE",
+   "metricas": {
+    "furmark": {
+     "valor": 696,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "radeon-vega-8-ryzen-7-5700g",
+   "nome": "Radeon Vega 8 (Ryzen 7 5700G)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics"
+   ],
+   "cpu": "Ryzen 7 5700G",
+   "umPente": 459,
+   "metricas": {
+    "furmark": {
+     "valor": 837,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 27
+    }
+   }
+  }
+ ],
+ "discos": [
+  {
+   "id": "adata-legend-710-1tb",
+   "nome": "ADATA Legend 710 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 2701.67,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 2054.71,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 54.96,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 142.55,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "adata-legend-710-512gb",
+   "nome": "ADATA Legend 710 512 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 512,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 2492.82,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 1264.43,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 52.07,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 143.44,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "adata-su650-480gb",
+   "nome": "ADATA Ultimate SU650 480 GB",
+   "apelidos": [
+    "ASU650SS-480GT-R"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 480,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 552.3,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 479.6,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 26.7,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 76.16,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "adata-su650-512gb",
+   "nome": "ADATA Ultimate SU650 512 GB",
+   "apelidos": [
+    "ASU650SS-512GT-R"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 512,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 540.19,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 470.15,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 21.77,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 79.72,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "adata-su800-512gb",
+   "nome": "ADATA Ultimate SU800 512 GB",
+   "apelidos": [
+    "ASU800SS-512GT-C"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 512,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 562.2,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 518.2,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 37.25,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 144.75,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "classe-hd-5400",
+   "nome": "Classe HD 5400 rpm",
+   "apelidos": [],
+   "tipo": "HD",
+   "classe": "hd_5400",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 127.675,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 122.27,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 0.483,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 1.058,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "classe-hd-7200",
+   "nome": "Classe HD 7200 rpm",
+   "apelidos": [],
+   "tipo": "HD",
+   "classe": "hd_7200",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 212.34,
+     "selo": "estimativa",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 188.13,
+     "selo": "estimativa",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 0.71,
+     "selo": "estimativa",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 1.489,
+     "selo": "estimativa",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "classe-nvme-gen3",
+   "nome": "Classe NVMe Gen3",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3456.44,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "escritaSeq": {
+     "valor": 3052.22,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "leitura4k": {
+     "valor": 58.11,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "escrita4k": {
+     "valor": 176.66,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    }
+   }
+  },
+  {
+   "id": "classe-nvme-gen4",
+   "nome": "Classe NVMe Gen4",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 6930.39,
+     "selo": "firme",
+     "fontes": 14,
+     "amostra": 14
+    },
+    "escritaSeq": {
+     "valor": 5306.24,
+     "selo": "firme",
+     "fontes": 14,
+     "amostra": 14
+    },
+    "leitura4k": {
+     "valor": 78.7,
+     "selo": "firme",
+     "fontes": 14,
+     "amostra": 14
+    },
+    "escrita4k": {
+     "valor": 238.07,
+     "selo": "firme",
+     "fontes": 14,
+     "amostra": 14
+    }
+   }
+  },
+  {
+   "id": "classe-nvme-gen5",
+   "nome": "Classe NVMe Gen5",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 12592.43,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 9910.02,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 83.16,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 261.85,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "classe-sata-ssd",
+   "nome": "Classe SATA SSD",
+   "apelidos": [],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "classeMedia": true,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 552.158,
+     "selo": "estimativa",
+     "fontes": 20,
+     "amostra": 20
+    },
+    "escritaSeq": {
+     "valor": 484.105,
+     "selo": "estimativa",
+     "fontes": 21,
+     "amostra": 21
+    },
+    "leitura4k": {
+     "valor": 35.315,
+     "selo": "estimativa",
+     "fontes": 21,
+     "amostra": 21
+    },
+    "escrita4k": {
+     "valor": 91.8,
+     "selo": "estimativa",
+     "fontes": 21,
+     "amostra": 21
+    }
+   }
+  },
+  {
+   "id": "corsair-mp700-1tb",
+   "nome": "Corsair MP700 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 9618.82,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 8796.38,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 85.11,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 325,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "crucial-bx500-1tb",
+   "nome": "Crucial BX500 1 TB",
+   "apelidos": [
+    "CT1000BX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 551.19,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 476.37,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 35.55,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 94.77,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-bx500-240gb",
+   "nome": "Crucial BX500 240 GB",
+   "apelidos": [
+    "CT240BX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 240,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 550.815,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 484.105,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 34.86,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 85.31,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "crucial-bx500-480gb",
+   "nome": "Crucial BX500 480 GB",
+   "apelidos": [
+    "CT480BX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 480,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 550.31,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 475.83,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 35.99,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 108.7,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-bx500-960gb",
+   "nome": "Crucial BX500 960 GB",
+   "apelidos": [
+    "CT960BX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 960,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 560.1,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 520.6,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 32.165,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 83.165,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "crucial-mx500-1tb",
+   "nome": "Crucial MX500 1 TB",
+   "apelidos": [
+    "CT1000MX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 557.945,
+     "selo": "firme",
+     "fontes": 10,
+     "amostra": 10
+    },
+    "escritaSeq": {
+     "valor": 504.84,
+     "selo": "firme",
+     "fontes": 10,
+     "amostra": 10
+    },
+    "leitura4k": {
+     "valor": 41.15,
+     "selo": "firme",
+     "fontes": 13,
+     "amostra": 13
+    },
+    "escrita4k": {
+     "valor": 90.58,
+     "selo": "firme",
+     "fontes": 11,
+     "amostra": 11
+    }
+   }
+  },
+  {
+   "id": "crucial-mx500-500gb",
+   "nome": "Crucial MX500 500 GB",
+   "apelidos": [
+    "CT500MX500SSD1"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 560.95,
+     "selo": "firme",
+     "fontes": 9,
+     "amostra": 9
+    },
+    "escritaSeq": {
+     "valor": 516.55,
+     "selo": "firme",
+     "fontes": 9,
+     "amostra": 9
+    },
+    "leitura4k": {
+     "valor": 41.485,
+     "selo": "firme",
+     "fontes": 10,
+     "amostra": 10
+    },
+    "escrita4k": {
+     "valor": 94.99,
+     "selo": "firme",
+     "fontes": 9,
+     "amostra": 9
+    }
+   }
+  },
+  {
+   "id": "crucial-p3-1tb",
+   "nome": "Crucial P3 1 TB",
+   "apelidos": [
+    "CT1000P3SSD8"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3497.77,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 3191.78,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 57.47,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 185.91,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-p3-500gb",
+   "nome": "Crucial P3 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3667.57,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escritaSeq": {
+     "valor": 1923.89,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "leitura4k": {
+     "valor": 52.28,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 168.53,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "crucial-p3-plus-1tb",
+   "nome": "Crucial P3 Plus 1 TB",
+   "apelidos": [
+    "CT1000P3PSSD8"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 5048.81,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 3651.68,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 62.68,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 257.51,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-p3-plus-500gb",
+   "nome": "Crucial P3 Plus 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 4864.89,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 2991.04,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 72.59,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 285.71,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "crucial-t500-1tb",
+   "nome": "Crucial T500 1 TB",
+   "apelidos": [
+    "CT1000T500SSD8"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7095.91,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 6752.57,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 86,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 237.94,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "crucial-t500-500gb",
+   "nome": "Crucial T500 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7172.49,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 5738.04,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 85.35,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 225.38,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "crucial-t700-1tb",
+   "nome": "Crucial T700 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 11646.79,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 9625.9,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 81.21,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 278.01,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "crucial-t705-1tb",
+   "nome": "Crucial T705 1 TB",
+   "apelidos": [
+    "CT1000T705SSD3",
+    "CT1000T705SSD5"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 13538.06,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 10194.14,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 89.41,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 245.68,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-a2000-1tb",
+   "nome": "Kingston A2000 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 2244.2,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 2181.44,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 69.52,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 190.77,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "kingston-a2000-500gb",
+   "nome": "Kingston A2000 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 2277.92,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 2059.17,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 65.33,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 174,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "kingston-a400-240gb",
+   "nome": "Kingston A400 240 GB",
+   "apelidos": [
+    "SA400S37/240G",
+    "SA400S37240G",
+    "KINGSTON SA400S37240G"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 240,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 552.015,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 500,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 32.375,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 92.755,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "kingston-a400-480gb",
+   "nome": "Kingston A400 480 GB",
+   "apelidos": [
+    "SA400S37/480G",
+    "SA400S37480G",
+    "KINGSTON SA400S37480G"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 480,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 549.69,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 473.44,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 32.99,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 91.8,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "kingston-a400-960gb",
+   "nome": "Kingston A400 960 GB",
+   "apelidos": [
+    "SA400S37/960G",
+    "SA400S37960G",
+    "KINGSTON SA400S37960G"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 960,
+   "metricas": {
+    "escritaSeq": {
+     "valor": 476.44,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 34.02,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 78.86,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "kingston-kc3000-1tb",
+   "nome": "Kingston KC3000 1 TB",
+   "apelidos": [
+    "SKC3000S/1024G",
+    "SKC3000S1024G",
+    "KINGSTON SKC3000S1024G"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7260.77,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 6088.03,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 80.07,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 241.8,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-kc3000-512gb",
+   "nome": "Kingston KC3000 512 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 512,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7369.29,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 4013.36,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 82.65,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 227.55,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "kingston-kc600-1tb",
+   "nome": "Kingston KC600 1 TB",
+   "apelidos": [
+    "SKC600/1024G"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 564.05,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 518.35,
+     "selo": "estimativa",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 47.4,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 112.3,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-nv2-1tb",
+   "nome": "Kingston NV2 1 TB",
+   "apelidos": [
+    "SNV2S/1000G",
+    "SNV2S1000G",
+    "KINGSTON SNV2S1000G"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3672.43,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 2581.15,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 64.48,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 186.35,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-nv2-500gb",
+   "nome": "Kingston NV2 500 GB",
+   "apelidos": [
+    "SNV2S/500G",
+    "SNV2S500G",
+    "KINGSTON SNV2S500G"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3756.05,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 2363.92,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 63.54,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 173.22,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-nv3-1tb",
+   "nome": "Kingston NV3 1 TB",
+   "apelidos": [
+    "SNV3S/1000G",
+    "SNV3S1000G",
+    "KINGSTON SNV3S1000G"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 6092.38,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 5337.51,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 78.82,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 247.72,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "kingston-nv3-500gb",
+   "nome": "Kingston NV3 500 GB",
+   "apelidos": [
+    "SNV3S/500G",
+    "SNV3S500G",
+    "KINGSTON SNV3S500G"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 5848.5,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 4472.27,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 72.88,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 192.74,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "lexar-nm790-1tb",
+   "nome": "Lexar NM790 1 TB",
+   "apelidos": [
+    "LNM790X001T-RNNNU",
+    "Lexar SSD NM790 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7453.28,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 6613.45,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 76.54,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 180.1,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "netac-nv3000-1tb",
+   "nome": "Netac NV3000 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3415.1,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 2912.66,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 58.76,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 167,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "netac-nv5000-t-1tb",
+   "nome": "Netac NV5000-t 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 4785.38,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 4442.39,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 56.57,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 140.94,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "netac-nv7000-1tb",
+   "nome": "Netac NV7000 1 TB",
+   "apelidos": [
+    "NT01NV7000-1T0-E4X"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7318.12,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 5274.96,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 74.01,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 209.19,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "samsung-870-evo-1tb",
+   "nome": "Samsung 870 EVO 1 TB",
+   "apelidos": [
+    "MZ-77E1T0",
+    "MZ-77E1T0BW",
+    "MZ-77E1T0B/AM",
+    "Samsung SSD 870 EVO 1TB"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 562.73,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 529.87,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 46.7,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 97.84,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "samsung-870-evo-2tb",
+   "nome": "Samsung 870 EVO 2 TB",
+   "apelidos": [
+    "MZ-77E2T0"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 554,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 495.16,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 46.5,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 96.17,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "samsung-9100-pro-1tb",
+   "nome": "Samsung 9100 PRO 1 TB",
+   "apelidos": [
+    "MZ-VAP1T0",
+    "MZ-VAP1T0BW",
+    "MZ-VAP1T0B/AM",
+    "Samsung SSD 9100 PRO 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14661.23,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 13491.5,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 80.22,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 225.92,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "samsung-970-evo-plus-1tb",
+   "nome": "Samsung 970 EVO Plus 1 TB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3571.05,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 3338.86,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 47.14,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "escrita4k": {
+     "valor": 167.4,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    }
+   }
+  },
+  {
+   "id": "samsung-970-evo-plus-500gb",
+   "nome": "Samsung 970 EVO Plus 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3312.42,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 3113.64,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 46.12,
+     "selo": "firme",
+     "fontes": 9,
+     "amostra": 9
+    },
+    "escrita4k": {
+     "valor": 122.51,
+     "selo": "firme",
+     "fontes": 9,
+     "amostra": 9
+    }
+   }
+  },
+  {
+   "id": "samsung-980-pro-1tb",
+   "nome": "Samsung 980 PRO 1 TB",
+   "apelidos": [
+    "MZ-V8P1T0",
+    "MZ-V8P1T0BW",
+    "MZ-V8P1T0B/AM",
+    "Samsung SSD 980 PRO 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 6764.86,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 4975.5,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 87.12,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 206.99,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "samsung-980-pro-500gb",
+   "nome": "Samsung 980 PRO 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 6782.13,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escritaSeq": {
+     "valor": 4864.86,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "leitura4k": {
+     "valor": 84.97,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 201.94,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "samsung-990-evo-plus-1tb",
+   "nome": "Samsung 990 EVO Plus 1 TB",
+   "apelidos": [
+    "MZ-V9S1T0",
+    "MZ-V9S1T0BW",
+    "MZ-V9S1T0B/AM",
+    "Samsung SSD 990 EVO Plus 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7108.66,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escritaSeq": {
+     "valor": 5850.81,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "leitura4k": {
+     "valor": 81.56,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 273.58,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "samsung-990-pro-1tb",
+   "nome": "Samsung 990 PRO 1 TB",
+   "apelidos": [
+    "MZ-V9P1T0",
+    "MZ-V9P1T0BW",
+    "MZ-V9P1T0B/AM",
+    "Samsung SSD 990 PRO 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7456.83,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 6897,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 74.82,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 248,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "sandisk-ssd-plus-1tb",
+   "nome": "SanDisk SSD Plus 1 TB",
+   "apelidos": [
+    "SDSSDA-1T00-G26"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 531.48,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 315.61,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 22.98,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 39.84,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "sandisk-ssd-plus-480gb",
+   "nome": "SanDisk SSD Plus 480 GB",
+   "apelidos": [
+    "SDSSDA-480G-G26"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 480,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 546.86,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 470.88,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 29,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 63.7,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "sandisk-ultra-3d-1tb",
+   "nome": "SanDisk Ultra 3D 1 TB",
+   "apelidos": [
+    "SDSSDH3-1T00-G25"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 525.2,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 483,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 40.25,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 90.23,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "sandisk-ultra-3d-500gb",
+   "nome": "SanDisk Ultra 3D 500 GB",
+   "apelidos": [
+    "SDSSDH3-500G-G25"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 552.405,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 488.51,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 38.245,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 102.05,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "seagate-barracuda-1tb-st1000dm010",
+   "nome": "Seagate BarraCuda 1 TB ST1000DM010",
+   "apelidos": [
+    "ST1000DM010",
+    "ST1000DM010-2EP102"
+   ],
+   "tipo": "HD",
+   "classe": "hd_7200",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 212.34,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 201.1,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 0.66,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 1.115,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "seagate-barracuda-2-5-1tb-st1000lm048",
+   "nome": "Seagate BarraCuda 2,5\" 1 TB ST1000LM048",
+   "apelidos": [
+    "ST1000LM048"
+   ],
+   "tipo": "HD",
+   "classe": "hd_5400",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 141.98,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 137.41,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 0.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 1.45,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "seagate-barracuda-2tb-st2000dm008",
+   "nome": "Seagate BarraCuda 2 TB ST2000DM008",
+   "apelidos": [
+    "ST2000DM008",
+    "ST2000DM008-2FR102",
+    "ST2000DM008-2UB102"
+   ],
+   "tipo": "HD",
+   "classe": "hd_7200",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 224.2,
+     "selo": "estimativa",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escritaSeq": {
+     "valor": 188,
+     "selo": "estimativa",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "leitura4k": {
+     "valor": 0.71,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 1.489,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "seagate-mobile-hdd-1tb-st1000lm035",
+   "nome": "Seagate Mobile HDD 1 TB ST1000LM035",
+   "apelidos": [
+    "ST1000LM035"
+   ],
+   "tipo": "HD",
+   "classe": "hd_5400",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 111.935,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 107.13,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 0.445,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 0.665,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "wd-blue-1tb-wd10ezex",
+   "nome": "WD Blue 1 TB WD10EZEX",
+   "apelidos": [
+    "WD10EZEX",
+    "WDC WD10EZEX",
+    "WDC WD10EZEX-00WN4A0",
+    "WDC WD10EZEX-08WN4A0"
+   ],
+   "tipo": "HD",
+   "classe": "hd_7200",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 199.15,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 188.13,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 0.73,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 1.82,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-blue-2tb-wd20ezaz",
+   "nome": "WD Blue 2 TB WD20EZAZ (5400 rpm)",
+   "apelidos": [
+    "WD20EZAZ"
+   ],
+   "tipo": "HD",
+   "classe": "hd_5400",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 159.725,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 165.515,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 0.465,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 9.815,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "wd-blue-500gb-wd5000lpcx",
+   "nome": "WD Blue 500 GB 2,5\" WD5000LPCX (5400 rpm)",
+   "apelidos": [
+    "WD5000LPCX"
+   ],
+   "tipo": "HD",
+   "classe": "hd_5400",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 113.37,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 106.96,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 0.54,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 0.47,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-blue-sa510-1tb",
+   "nome": "WD Blue SA510 1 TB",
+   "apelidos": [
+    "WDS100T3B0A"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 557.1,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 531.72,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 35.315,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 100.34,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "wd-blue-sa510-500gb",
+   "nome": "WD Blue SA510 500 GB",
+   "apelidos": [
+    "WDS500G3B0A"
+   ],
+   "tipo": "SATA SSD",
+   "classe": "sata",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 551.35,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 477.71,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 34.05,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 85.76,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-sn570-1tb",
+   "nome": "WD Blue SN570 1 TB",
+   "apelidos": [
+    "WDS100T3B0C",
+    "WD Blue SN570 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3607.51,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 3194.44,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 68.75,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 205.69,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "wd-sn570-500gb",
+   "nome": "WD Blue SN570 500 GB",
+   "apelidos": [
+    "WDS500G3B0C",
+    "WD Blue SN570 500GB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen3",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 3560.19,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "escritaSeq": {
+     "valor": 2462.83,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "leitura4k": {
+     "valor": 57.7,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "escrita4k": {
+     "valor": 190.59,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    }
+   }
+  },
+  {
+   "id": "wd-sn580-1tb",
+   "nome": "WD Blue SN580 1 TB",
+   "apelidos": [
+    "WDS100T3B0E",
+    "WD Blue SN580 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 4176.48,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 4122.54,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 78.58,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escrita4k": {
+     "valor": 262.23,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "wd-sn580-500gb",
+   "nome": "WD Blue SN580 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 4042.67,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 3555.11,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 59.72,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 217.57,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-sn770-1tb",
+   "nome": "WD Black SN770 1 TB",
+   "apelidos": [
+    "WDS100T3X0E",
+    "WD_BLACK SN770 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 5223.58,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "escritaSeq": {
+     "valor": 4978.96,
+     "selo": "firme",
+     "fontes": 6,
+     "amostra": 6
+    },
+    "leitura4k": {
+     "valor": 83.85,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    },
+    "escrita4k": {
+     "valor": 233.21,
+     "selo": "firme",
+     "fontes": 5,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "wd-sn770-500gb",
+   "nome": "WD Black SN770 500 GB",
+   "apelidos": [],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 500,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 5050.25,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 3978.73,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 70.6,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 218.82,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "wd-sn850x-1tb",
+   "nome": "WD Black SN850X 1 TB",
+   "apelidos": [
+    "WDS100T2X0E",
+    "WDS100T2XHE",
+    "WD_BLACK SN850X 1000GB",
+    "WD_BLACK SN850X 1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen4",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 7265.44,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "escritaSeq": {
+     "valor": 6369.56,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "leitura4k": {
+     "valor": 80.3,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    },
+    "escrita4k": {
+     "valor": 238.19,
+     "selo": "firme",
+     "fontes": 7,
+     "amostra": 7
+    }
+   }
+  }
+ ]
+}

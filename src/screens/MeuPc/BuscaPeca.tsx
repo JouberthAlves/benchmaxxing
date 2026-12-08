@@ -1,20 +1,32 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoTexto } from '../../components/Campo';
-import { basePecas, type PecaBase } from '../../data/exemplo';
-import type { TipoPeca } from '../../domain/tipos';
+import { BASE, cpusDaBase, discosDaBase, gpusDaBase, type PecaDaBase } from '../../domain/base';
+import { detalheDaPecaBase, pecasSimilares } from '../../domain/pecas';
+
+/** As peças que têm busca na base (v0.9.0): placa-mãe, RAM e fonte são digitadas. */
+export type TipoBusca = 'cpu' | 'gpu' | 'armazenamento';
 
 interface Props {
   id: string;
-  tipo: TipoPeca;
+  tipo: TipoBusca;
   rotuloTipo: string;
-  nomeAtual: string;
-  /** v0.7.0: a peça atual (lida do PC) não está na base: oferece logo as de desempenho parecido. */
+  /** A peça atual: o nome (pra mostrar) e o id da base, quando ela casou ou foi escolhida. */
+  atual: { nome: string; baseId?: string } | null;
+  /** A peça atual não está na base (sem `baseId`): oferece logo as de desempenho parecido. */
   foraDaBase?: boolean;
-  aoEscolher: (peca: PecaBase) => void;
+  /**
+   * Fora da base: o valor medido na última rodada (CPU-Z multi, FurMark, 4K de leitura), que serve de
+   * referência para os "similares". Sem ele (e sem a peça na base), a busca não oferece similares.
+   */
+  referencia?: number;
+  aoEscolher: (peca: PecaDaBase) => void;
 }
 
-function normalizar(s: string): string {
+/** Quantas peças a lista mostra de uma vez (a base tem perto de 100 de cada tipo). */
+const MAX_LISTA = 25;
+
+function normalizarBusca(s: string): string {
   return s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -23,21 +35,27 @@ function normalizar(s: string): string {
     .trim();
 }
 
-/** Busca na base de peças (exemplo). Sem resultado: oferece peças de desempenho parecido. */
-export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, foraDaBase = false, aoEscolher }: Props) {
+function pecasDoTipo(tipo: TipoBusca): readonly PecaDaBase[] {
+  if (tipo === 'cpu') return cpusDaBase();
+  if (tipo === 'gpu') return gpusDaBase();
+  return discosDaBase();
+}
+
+/** Busca na base de peças real (v0.9.0). Sem resultado: oferece peças de desempenho parecido. */
+export function BuscaPeca({ id, tipo, rotuloTipo, atual, foraDaBase = false, referencia, aoEscolher }: Props) {
   const [busca, setBusca] = useState('');
   const [verSimilares, setVerSimilares] = useState(false);
 
-  const daBase = basePecas.filter((p) => p.tipo === tipo);
-  const termo = normalizar(busca);
-  const achadas = termo ? daBase.filter((p) => normalizar(`${p.nome} ${p.detalhe}`).includes(termo)) : daBase;
-  const atual = daBase.find((p) => p.nome === nomeAtual);
-  const referencia =
-    atual?.desempenho ?? (daBase.length ? daBase.reduce((s, p) => s + p.desempenho, 0) / daBase.length : 0);
-  const similares = daBase
-    .filter((p) => p.nome !== nomeAtual)
-    .sort((a, b) => Math.abs(a.desempenho - referencia) - Math.abs(b.desempenho - referencia))
-    .slice(0, 3);
+  const daBase = pecasDoTipo(tipo);
+  const termo = normalizarBusca(busca);
+  const achadas = termo
+    ? daBase.filter((p) => normalizarBusca(`${p.nome} ${detalheDaPecaBase(p)} ${p.apelidos.join(' ')}`).includes(termo))
+    : daBase;
+  const parecidas = pecasSimilares(daBase, atual?.baseId, referencia);
+  const contagem =
+    achadas.length === 0
+      ? 'Nenhuma peça encontrada.'
+      : `${achadas.length} ${achadas.length === 1 ? 'peça' : 'peças'} na base (versão ${BASE.versao}).`;
 
   return (
     <div className="busca" id={id}>
@@ -53,15 +71,13 @@ export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, foraDaBase = false,
         placeholder="Digite o modelo"
       />
       <p className="busca-contagem" role="status">
-        {achadas.length === 0
-          ? 'Nenhuma peça encontrada.'
-          : `${achadas.length} ${achadas.length === 1 ? 'peça' : 'peças'} na base de exemplo.`}
+        {contagem}
       </p>
-      {foraDaBase && achadas.length > 0 ? (
+      {foraDaBase && achadas.length > 0 && parecidas.length > 0 ? (
         <div className="busca-vazia">
           <p>A sua peça não está na base. Gostaria de procurar por uma com desempenho similar?</p>
           {verSimilares ? (
-            <ListaPecas pecas={similares} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
+            <ListaPecas pecas={parecidas} atualId={atual?.baseId} aoEscolher={aoEscolher} />
           ) : (
             <div className="botoes">
               <Button type="button" variant="outline" size="sm" onClick={() => setVerSimilares(true)}>
@@ -72,12 +88,19 @@ export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, foraDaBase = false,
         </div>
       ) : null}
       {achadas.length > 0 ? (
-        <ListaPecas pecas={achadas} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
-      ) : (
+        <>
+          <ListaPecas pecas={achadas.slice(0, MAX_LISTA)} atualId={atual?.baseId} aoEscolher={aoEscolher} />
+          {achadas.length > MAX_LISTA ? (
+            <p className="busca-contagem">
+              Mostrando {MAX_LISTA} de {achadas.length}: digite o modelo pra achar as outras.
+            </p>
+          ) : null}
+        </>
+      ) : parecidas.length > 0 ? (
         <div className="busca-vazia">
           <p>Não achou a sua peça? Gostaria de procurar por uma com desempenho similar?</p>
           {verSimilares ? (
-            <ListaPecas pecas={similares} nomeAtual={nomeAtual} aoEscolher={aoEscolher} />
+            <ListaPecas pecas={parecidas} atualId={atual?.baseId} aoEscolher={aoEscolher} />
           ) : (
             <div className="botoes">
               <Button type="button" variant="outline" size="sm" onClick={() => setVerSimilares(true)}>
@@ -86,29 +109,29 @@ export function BuscaPeca({ id, tipo, rotuloTipo, nomeAtual, foraDaBase = false,
             </div>
           )}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
 
 function ListaPecas({
   pecas,
-  nomeAtual,
+  atualId,
   aoEscolher,
 }: {
-  pecas: readonly PecaBase[];
-  nomeAtual: string;
-  aoEscolher: (peca: PecaBase) => void;
+  pecas: readonly PecaDaBase[];
+  atualId: string | undefined;
+  aoEscolher: (peca: PecaDaBase) => void;
 }) {
   return (
     <ul className="busca-lista">
       {pecas.map((p) => {
-        const ehAtual = p.nome === nomeAtual;
+        const ehAtual = p.id === atualId;
         return (
-          <li key={p.nome} className="busca-item">
+          <li key={p.id} className="busca-item">
             <span className="busca-item-texto">
               <span className="busca-item-nome">{p.nome}</span>
-              <span className="busca-item-detalhe">{p.detalhe}</span>
+              <span className="busca-item-detalhe">{detalheDaPecaBase(p)}</span>
             </span>
             <Button
               type="button"

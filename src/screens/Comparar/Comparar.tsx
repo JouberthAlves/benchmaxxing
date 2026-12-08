@@ -5,15 +5,16 @@ import { AmostraRodada } from '../../components/AmostraRodada';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
 import { Diferenca } from '../../components/Diferenca';
-import { BotaoVerExemplo, EstadoVazio, NotaAindaNaoExiste } from '../../components/EstadoVazio';
+import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { GraficoTemperatura, type SerieTemperatura } from '../../components/GraficoTemperatura';
 import { Painel } from '../../components/Painel';
 import { TabelaJogo } from '../../components/jogos/TabelaJogo';
 import '../../components/jogos/jogos.css';
-import { useRodadasDaTela } from '../../dados';
+import { useNotasDaTela } from '../../dados';
 import { CATEGORIAS_BARRAS, nomeCurto, rodadaPorId, serieBarras } from '../../data/derivados';
 import { DURACAO_BATERIA_MIN, faixasBateria, temperaturaPorRodada } from '../../data/exemplo';
 import { fmt, fmtData } from '../../domain/formato';
+import { textoNotaGeral, type NotaDaRodada } from '../../domain/nota';
 import { condicaoJogo, JOGOS_CONHECIDOS, idDoJogo, medicaoDe, mesmasCondicoes } from '../../domain/jogos';
 import { textoMudancas } from '../../domain/mudancas';
 import type { MedicaoJogo } from '../../domain/tipos';
@@ -21,7 +22,7 @@ import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
 import type { Rodada } from '../../domain/tipos';
 import { duracaoDoEixo } from '../../components/eixoTempo';
-import { LINHAS, linhasReaisPara } from './linhas';
+import { LINHAS, linhaNotaGeral, linhasReaisPara } from './linhas';
 import { alinhamento, faixasDaRodada, logDoHwinfo, minutosDoLog, NOME_TRECHO, serieDaRodada } from './temperatura';
 import './Comparar.css';
 
@@ -32,6 +33,8 @@ interface Props {
 
 function mostrar(v: number | null, unidade: string): ReactNode {
   if (v === null) return '—';
+  // A nota geral (sem unidade) acima do topo: "+10.000".
+  if (!unidade) return textoNotaGeral(v);
   return unidade ? (
     <>
       {fmt(v)} <span className="unidade-tab">{unidade}</span>
@@ -45,11 +48,11 @@ function mostrar(v: number | null, unidade: string): ReactNode {
 const NENHUMA = 'nenhuma';
 
 /**
- * Comparar rodadas. Com dados de exemplo, como sempre. Com dados reais (v0.7.0): os valores medidos
- * (e a diferença em %) e os jogos; a nota por peça e a curva de temperatura ainda não existem.
+ * Comparar rodadas. Os valores medidos (e a diferença em %), a nota geral e a nota por peça (v0.9.0:
+ * calculadas nos dois modos), a curva de temperatura e os jogos.
  */
 export function Comparar({ inicialA, inicialB }: Props) {
-  const { rodadas, exemplo, carregando } = useRodadasDaTela();
+  const { rodadas, exemplo, carregando, notas } = useNotasDaTela();
   const irPara = useIrPara();
 
   if (!exemplo && carregando) {
@@ -93,6 +96,7 @@ export function Comparar({ inicialA, inicialB }: Props) {
       // Trocar entre exemplo e dados reais recomeça a escolha.
       key={exemplo ? 'exemplo' : 'real'}
       rodadas={rodadas}
+      notas={notas}
       exemplo={exemplo}
       inicialA={inicialA}
       inicialB={inicialB}
@@ -102,10 +106,11 @@ export function Comparar({ inicialA, inicialB }: Props) {
 
 function CompararRodadas({
   rodadas,
+  notas,
   exemplo,
   inicialA,
   inicialB,
-}: Props & { rodadas: readonly Rodada[]; exemplo: boolean }) {
+}: Props & { rodadas: readonly Rodada[]; notas: ReadonlyMap<string, NotaDaRodada>; exemplo: boolean }) {
   const prefixo = exemplo ? 'comparar' : 'comparar.real';
   // Padrão: as duas mais recentes (nos exemplos, a rodada 1 e a 2); com uma rodada só, ela e "nenhuma".
   const padraoA = exemplo ? 'r1' : ((rodadas[rodadas.length - 2] ?? rodadas[rodadas.length - 1])?.id ?? '');
@@ -134,7 +139,10 @@ function CompararRodadas({
 
   const a = rodadaPorId(rodadas, idA);
   const b = idB !== NENHUMA ? rodadaPorId(rodadas, idB) : undefined;
-  const linhas = exemplo ? LINHAS : linhasReaisPara([a, b]);
+  const linhas = [
+    ...(exemplo ? LINHAS : linhasReaisPara([a, b])),
+    linhaNotaGeral((r) => notas.get(r.id)?.geral ?? null),
+  ];
   const temTraco = a ? linhas.some((l) => l.valor(a) === null || (b ? l.valor(b) === null : false)) : false;
 
   function mudarA(novo: string) {
@@ -145,8 +153,10 @@ function CompararRodadas({
   const rotuloRodada = (r: Rodada) => `${nomeCurto(r)} (${fmtData(r.data)})`;
 
   const series: SerieBarras[] = [];
-  if (a) series.push(serieBarras(a, b ? 'listrada' : 'cheia'));
-  if (b) series.push(serieBarras(b, 'cheia'));
+  const notaA = a ? notas.get(a.id) : undefined;
+  const notaB = b ? notas.get(b.id) : undefined;
+  if (a && notaA) series.push(serieBarras(a, notaA, b ? 'listrada' : 'cheia'));
+  if (b && notaB) series.push(serieBarras(b, notaB, 'cheia'));
 
   const comLog = [a, b].filter((r): r is Rodada => r !== undefined && logDoHwinfo(r) !== null);
   const semLog = [a, b].filter((r): r is Rodada => r !== undefined && logDoHwinfo(r) === null);
@@ -273,15 +283,11 @@ function CompararRodadas({
             </Painel>
 
             <Painel titulo="Nota por peça" exemplo={exemplo}>
-              {exemplo ? (
-                <BarrasRodadas
-                  categorias={CATEGORIAS_BARRAS}
-                  series={series}
-                  descricao="Nota por peça das rodadas escolhidas, de 0 a 10.000"
-                />
-              ) : (
-                <NotaAindaNaoExiste compacto />
-              )}
+              <BarrasRodadas
+                categorias={CATEGORIAS_BARRAS}
+                series={series}
+                descricao="Nota por peça das rodadas escolhidas, de 0 a 10.000"
+              />
             </Painel>
           </div>
 

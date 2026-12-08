@@ -1,0 +1,427 @@
+{
+ "data": "2026-12-08",
+ "cpus": {
+  "topo-amd-ryzen-9-9950x3d": {
+   "tdpW": 170,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+   "fonteOficial": true
+  },
+  "topo-amd-ryzen-9-9950x3d2": {
+   "tdpW": 200,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "fonteOficial": true,
+   "obs": "Produto oficial da AMD: \"AMD Ryzen 9 9950X3D2 Dual Edition\" (3D V-Cache nos dois chiplets), lançado em 22/04/2026 segundo o newsroom da AMD (https://newsroom.amd.com/news/amd-launches-ryzen-9-9950x3d2-dual-edition-processor/)."
+  },
+  "amd-ryzen-threadripper-pro-9985wx": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/9000-wx-series/amd-ryzen-threadripper-pro-9985wx.html",
+   "fonteOficial": true
+  },
+  "amd-ryzen-threadripper-9980x": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/ryzen-threadripper/9000-series/amd-ryzen-threadripper-9980x.html",
+   "fonteOficial": true
+  },
+  "amd-ryzen-threadripper-pro-7995wx": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper-pro/amd-ryzen-threadripper-pro-7000-wx-series/amd-ryzen-threadripper-pro-7995wx.html",
+   "fonteOficial": true,
+   "obs": "Página de suporte/especificações da AMD (a série 7000 não tem mais página de produto); os mesmos valores aparecem no buscador oficial https://www.amd.com/en/products/specifications/processors.html"
+  },
+  "amd-ryzen-threadripper-7980x": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-7000-series/amd-ryzen-threadripper-7980x.html",
+   "fonteOficial": true,
+   "obs": "Página de suporte/especificações da AMD (a série 7000 não tem mais página de produto); os mesmos valores aparecem no buscador oficial https://www.amd.com/en/products/specifications/processors.html"
+  },
+  "amd-ryzen-threadripper-pro-7985wx": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper-pro/amd-ryzen-threadripper-pro-7000-wx-series/amd-ryzen-threadripper-pro-7985wx.html",
+   "fonteOficial": true,
+   "obs": "Página de suporte/especificações da AMD (a série 7000 não tem mais página de produto); os mesmos valores aparecem no buscador oficial https://www.amd.com/en/products/specifications/processors.html"
+  },
+  "amd-ryzen-threadripper-pro-9995wx": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/9000-wx-series/amd-ryzen-threadripper-pro-9995wx.html",
+   "fonteOficial": true
+  },
+  "amd-ryzen-threadripper-9960x": {
+   "tdpW": 350,
+   "tjmaxC": 95,
+   "url": "https://www.amd.com/en/products/processors/ryzen-threadripper/9000-series/amd-ryzen-threadripper-9960x.html",
+   "fonteOficial": true
+  }
+ },
+ "gpus": {
+  "geforce-gtx-1050-ti": {
+   "tbpW": 75,
+   "url": "https://www.techpowerup.com/gpu-specs/geforce-gtx-1050-ti.c2885",
+   "fonteOficial": false,
+   "obs": "A NVIDIA retirou as páginas da série 10 (redirecionam para a série 50). Valor do campo \"TDP\" do TechPowerUp GPU Database."
+  },
+  "geforce-gtx-1060-6gb": {
+   "tbpW": 120,
+   "url": "https://www.techpowerup.com/gpu-specs/geforce-gtx-1060-6-gb.c2862",
+   "fonteOficial": false,
+   "obs": "A NVIDIA retirou as páginas da série 10 (redirecionam para a série 50). Valor do campo \"TDP\" do TechPowerUp GPU Database."
+  },
+  "amd-radeon-rx-580": {
+   "tbpW": 185,
+   "url": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-580.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-gtx-1660-super": {
+   "tbpW": 125,
+   "url": "https://www.nvidia.com/en-ph/geforce/graphics-cards/gtx-1660-super/",
+   "fonteOficial": true,
+   "obs": "Página oficial da NVIDIA (região Filipinas, inglês); a versão en-us não existe mais. Campo \"Graphics Card Power (W)\"."
+  },
+  "amd-radeon-rx-6600": {
+   "tbpW": 132,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-rtx-3060-12gb": {
+   "tbpW": 170,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+   "fonteOficial": true,
+   "obs": "Campo \"Graphics Card Power (W)\", coluna RTX 3060 (a página lista memória \"12 GB / 8 GB\" na mesma coluna)."
+  },
+  "amd-radeon-rx-6750-xt": {
+   "tbpW": 250,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-rtx-4070": {
+   "tbpW": 200,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\", coluna RTX 4070."
+  },
+  "amd-radeon-rx-7800-xt": {
+   "tbpW": 263,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-rtx-4070-ti-super": {
+   "tbpW": 285,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\", coluna RTX 4070 Ti SUPER."
+  },
+  "amd-radeon-rx-7900-xtx": {
+   "tbpW": 355,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-rtx-4090": {
+   "tbpW": 450,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\"."
+  },
+  "geforce-rtx-5090": {
+   "tbpW": 575,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\"."
+  },
+  "geforce-rtx-3060-ti": {
+   "tbpW": 200,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+   "fonteOficial": true,
+   "obs": "Campo \"Graphics Card Power (W)\", coluna RTX 3060 Ti."
+  },
+  "geforce-rtx-4060": {
+   "tbpW": 115,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\", coluna RTX 4060."
+  },
+  "geforce-rtx-4060-ti-8gb": {
+   "tbpW": 160,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "fonteOficial": true,
+   "obs": "A página mostra \"165 or 160\" W na coluna RTX 4060 Ti, com memória \"16 GB or 8 GB\" na mesma ordem: 160 W = versão de 8 GB."
+  },
+  "amd-radeon-rx-6600-xt": {
+   "tbpW": 160,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "amd-radeon-rx-7600": {
+   "tbpW": 165,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "amd-radeon-rx-9060-xt-16gb": {
+   "tbpW": 160,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+   "fonteOficial": true,
+   "obs": "Página \"AMD Radeon RX 9060 XT\" com Max Memory Size 16 GB; a versão de 8 GB tem página própria com 150 W."
+  },
+  "geforce-rtx-5060": {
+   "tbpW": 145,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\", coluna RTX 5060."
+  },
+  "geforce-rtx-5070": {
+   "tbpW": 250,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "fonteOficial": true,
+   "obs": "Campo \"Total Graphics Power (W)\", coluna RTX 5070."
+  },
+  "amd-radeon-rx-9070-xt": {
+   "tbpW": 304,
+   "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  },
+  "geforce-gtx-1650": {
+   "tbpW": 75,
+   "url": "https://www.nvidia.com/en-my/geforce/graphics-cards/gtx-1650/",
+   "fonteOficial": true,
+   "obs": "Página oficial da NVIDIA (região Malásia, inglês); a versão en-us não existe mais. \"Graphics Card Power (W)\" = 75 nas duas versões (GDDR5 e GDDR6)."
+  },
+  "amd-radeon-rx-570": {
+   "tbpW": 150,
+   "url": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-570.html",
+   "fonteOficial": true,
+   "obs": "Campo \"Typical Board Power (Desktop)\"."
+  }
+ },
+ "apelidosDisco": {
+  "kingston-nv3-1tb": [
+   "SNV3S/1000G",
+   "SNV3S1000G",
+   "KINGSTON SNV3S1000G"
+  ],
+  "kingston-nv3-500gb": [
+   "SNV3S/500G",
+   "SNV3S500G",
+   "KINGSTON SNV3S500G"
+  ],
+  "kingston-nv2-1tb": [
+   "SNV2S/1000G",
+   "SNV2S1000G",
+   "KINGSTON SNV2S1000G"
+  ],
+  "kingston-nv2-500gb": [
+   "SNV2S/500G",
+   "SNV2S500G",
+   "KINGSTON SNV2S500G"
+  ],
+  "kingston-a400-240gb": [
+   "SA400S37/240G",
+   "SA400S37240G",
+   "KINGSTON SA400S37240G"
+  ],
+  "kingston-a400-480gb": [
+   "SA400S37/480G",
+   "SA400S37480G",
+   "KINGSTON SA400S37480G"
+  ],
+  "kingston-a400-960gb": [
+   "SA400S37/960G",
+   "SA400S37960G",
+   "KINGSTON SA400S37960G"
+  ],
+  "kingston-kc3000-1tb": [
+   "SKC3000S/1024G",
+   "SKC3000S1024G",
+   "KINGSTON SKC3000S1024G"
+  ],
+  "crucial-mx500-500gb": [
+   "CT500MX500SSD1"
+  ],
+  "crucial-mx500-1tb": [
+   "CT1000MX500SSD1"
+  ],
+  "crucial-bx500-240gb": [
+   "CT240BX500SSD1"
+  ],
+  "crucial-bx500-480gb": [
+   "CT480BX500SSD1"
+  ],
+  "crucial-bx500-1tb": [
+   "CT1000BX500SSD1"
+  ],
+  "crucial-p3-1tb": [
+   "CT1000P3SSD8"
+  ],
+  "crucial-p3-plus-1tb": [
+   "CT1000P3PSSD8"
+  ],
+  "crucial-t500-1tb": [
+   "CT1000T500SSD8"
+  ],
+  "crucial-t705-1tb": [
+   "CT1000T705SSD3",
+   "CT1000T705SSD5"
+  ],
+  "wd-sn570-500gb": [
+   "WDS500G3B0C",
+   "WD Blue SN570 500GB"
+  ],
+  "wd-sn570-1tb": [
+   "WDS100T3B0C",
+   "WD Blue SN570 1TB"
+  ],
+  "wd-sn580-1tb": [
+   "WDS100T3B0E",
+   "WD Blue SN580 1TB"
+  ],
+  "wd-sn770-1tb": [
+   "WDS100T3X0E",
+   "WD_BLACK SN770 1TB"
+  ],
+  "wd-sn850x-1tb": [
+   "WDS100T2X0E",
+   "WDS100T2XHE",
+   "WD_BLACK SN850X 1000GB",
+   "WD_BLACK SN850X 1TB"
+  ],
+  "samsung-980-pro-1tb": [
+   "MZ-V8P1T0",
+   "MZ-V8P1T0BW",
+   "MZ-V8P1T0B/AM",
+   "Samsung SSD 980 PRO 1TB"
+  ],
+  "samsung-990-pro-1tb": [
+   "MZ-V9P1T0",
+   "MZ-V9P1T0BW",
+   "MZ-V9P1T0B/AM",
+   "Samsung SSD 990 PRO 1TB"
+  ],
+  "samsung-990-evo-plus-1tb": [
+   "MZ-V9S1T0",
+   "MZ-V9S1T0BW",
+   "MZ-V9S1T0B/AM",
+   "Samsung SSD 990 EVO Plus 1TB"
+  ],
+  "samsung-9100-pro-1tb": [
+   "MZ-VAP1T0",
+   "MZ-VAP1T0BW",
+   "MZ-VAP1T0B/AM",
+   "Samsung SSD 9100 PRO 1TB"
+  ],
+  "samsung-870-evo-1tb": [
+   "MZ-77E1T0",
+   "MZ-77E1T0BW",
+   "MZ-77E1T0B/AM",
+   "Samsung SSD 870 EVO 1TB"
+  ],
+  "wd-blue-1tb-wd10ezex": [
+   "WD10EZEX",
+   "WDC WD10EZEX",
+   "WDC WD10EZEX-00WN4A0",
+   "WDC WD10EZEX-08WN4A0"
+  ],
+  "seagate-barracuda-1tb-st1000dm010": [
+   "ST1000DM010",
+   "ST1000DM010-2EP102"
+  ],
+  "seagate-barracuda-2tb-st2000dm008": [
+   "ST2000DM008",
+   "ST2000DM008-2FR102",
+   "ST2000DM008-2UB102"
+  ],
+  "lexar-nm790-1tb": [
+   "LNM790X001T-RNNNU",
+   "Lexar SSD NM790 1TB"
+  ],
+  "netac-nv7000-1tb": [
+   "NT01NV7000-1T0-E4X"
+  ],
+  "_fontes": {
+   "kingston-nv3-1tb": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd",
+   "kingston-nv3-500gb": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd",
+   "kingston-nv2-1tb": "https://www.kingston.com/datasheets/SNV2S_us.pdf",
+   "kingston-nv2-500gb": "https://www.kingston.com/datasheets/SNV2S_us.pdf",
+   "kingston-a400-240gb": "https://www.kingston.com/en/ssd/a400-solid-state-drive",
+   "kingston-a400-480gb": "https://www.kingston.com/en/ssd/a400-solid-state-drive",
+   "kingston-a400-960gb": "https://www.kingston.com/en/ssd/a400-solid-state-drive",
+   "kingston-kc3000-1tb": "https://www.kingston.com/datasheets/KC3000_us.pdf",
+   "crucial-mx500-500gb": "https://assets.micron.com/adobe/assets/urn:aaid:aem:3c743a1f-9319-4b34-9b20-15cdad1ee2ce/renditions/original/as/crucial-mx500-ssd-productflyer-en.pdf",
+   "crucial-mx500-1tb": "https://assets.micron.com/adobe/assets/urn:aaid:aem:3c743a1f-9319-4b34-9b20-15cdad1ee2ce/renditions/original/as/crucial-mx500-ssd-productflyer-en.pdf",
+   "crucial-bx500-240gb": "https://www.crucial.com/ssd/bx1000/ct240bx500ssd1",
+   "crucial-bx500-480gb": "https://www.crucial.com/ssd/bx1000/ct480bx500ssd1",
+   "crucial-bx500-1tb": "https://www.crucial.com/ssd/bx1000/ct1000bx500ssd1",
+   "crucial-p3-1tb": "https://www.crucial.com/ssd/p3/ct1000p3ssd8",
+   "crucial-p3-plus-1tb": "https://www.crucial.com/ssd/p3-plus/ct1000p3pssd8",
+   "crucial-t500-1tb": "https://www.crucial.com/ssd/t500/ct1000t500ssd8",
+   "crucial-t705-1tb": "https://www.crucial.com/ssd/t705/ct1000t705ssd3",
+   "wd-sn570-500gb": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-nvme-ssd/product-brief-wd-blue-sn570-nvme-ssd.pdf",
+   "wd-sn570-1tb": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-nvme-ssd/product-brief-wd-blue-sn570-nvme-ssd.pdf",
+   "wd-sn580-1tb": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-ssd/product-brief-wd-blue-sn580-nvme-ssd.pdf",
+   "wd-sn770-1tb": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/product-brief-wd-black-sn770-nvme-ssd.pdf",
+   "wd-sn850x-1tb": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS100T2X0E",
+   "samsung-980-pro-1tb": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf",
+   "samsung-990-pro-1tb": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
+   "samsung-990-evo-plus-1tb": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
+   "samsung-9100-pro-1tb": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
+   "samsung-870-evo-1tb": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf",
+   "wd-blue-1tb-wd10ezex": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd?sku=WD10EZEX",
+   "seagate-barracuda-1tb-st1000dm010": "https://seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-2-US2411-en_US.pdf",
+   "seagate-barracuda-2tb-st2000dm008": "https://seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-2-US2411-en_US.pdf",
+   "lexar-nm790-1tb": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
+   "netac-nv7000-1tb": "https://www.netac.com/uploads/20260331/4d3789d1f57275371a710328235f432c.pdf"
+  },
+  "_fontesNomeWindows": {
+   "kingston-nv3-1tb": "https://smarthdd.com/database/KINGSTON-SNV3S1000G/",
+   "kingston-nv3-500gb": "https://smarthdd.com/database/KINGSTON-SNV3S500G/",
+   "kingston-nv2-1tb": "https://smarthdd.com/database/KINGSTON-SNV2S1000G/",
+   "kingston-nv2-500gb": "https://smarthdd.com/database/KINGSTON-SNV2S500G/",
+   "kingston-a400-240gb": "https://smarthdd.com/database/KINGSTON-SA400S37240G/",
+   "kingston-a400-480gb": "https://smarthdd.com/database/KINGSTON-SA400S37480G/",
+   "kingston-a400-960gb": "https://smarthdd.com/database/KINGSTON-SA400S37960G/",
+   "kingston-kc3000-1tb": "https://smarthdd.com/database/KINGSTON-SKC3000S1024G/",
+   "crucial-mx500-500gb": "https://smarthdd.com/database/CT500MX500SSD1/",
+   "crucial-mx500-1tb": "https://smarthdd.com/database/CT1000MX500SSD1/",
+   "crucial-bx500-240gb": "https://smarthdd.com/database/CT240BX500SSD1/",
+   "crucial-bx500-480gb": "https://smarthdd.com/database/CT480BX500SSD1/",
+   "crucial-bx500-1tb": "https://smarthdd.com/database/CT1000BX500SSD1/",
+   "crucial-p3-1tb": "https://smarthdd.com/database/CT1000P3SSD8/",
+   "crucial-p3-plus-1tb": "https://smarthdd.com/database/CT1000P3PSSD8/",
+   "crucial-t500-1tb": "https://smarthdd.com/database/CT1000T500SSD8/",
+   "wd-sn570-500gb": "https://smarthdd.com/database/WD-Blue-SN570-500GB/",
+   "wd-sn570-1tb": "https://smarthdd.com/database/WD-Blue-SN570-1TB/",
+   "wd-sn580-1tb": "https://smarthdd.com/database/WD-Blue-SN580-1TB/",
+   "wd-sn770-1tb": "https://smarthdd.com/database/WD_BLACK-SN770-1TB/",
+   "wd-sn850x-1tb": "https://smarthdd.com/database/WD_BLACK-SN850X-1000GB/",
+   "samsung-980-pro-1tb": "https://smarthdd.com/database/Samsung-SSD-980-PRO-1TB/ (o nome \"Samsung SSD 980 PRO 1TB\" também é o \"Model Name\" da ficha oficial)",
+   "samsung-990-pro-1tb": "https://smarthdd.com/database/Samsung-SSD-990-PRO-1TB/ (o nome também é o \"Model Name\" da ficha oficial)",
+   "samsung-990-evo-plus-1tb": "https://smarthdd.com/database/Samsung-SSD-990-EVO-Plus-1TB/ (o nome também é o \"Model Name\" da ficha oficial)",
+   "wd-blue-1tb-wd10ezex": "https://smarthdd.com/database/WDC-WD10EZEX-08WN4A0/ e https://smarthdd.com/database/WDC-WD10EZEX-00WN4A0/",
+   "seagate-barracuda-1tb-st1000dm010": "https://smarthdd.com/database/ST1000DM010-2EP102/",
+   "seagate-barracuda-2tb-st2000dm008": "https://smarthdd.com/database/ST2000DM008-2FR102/ e https://smarthdd.com/database/ST2000DM008-2UB102/",
+   "lexar-nm790-1tb": "https://smarthdd.com/database/Lexar-SSD-NM790-1TB/",
+   "samsung-9100-pro-1tb": "nome \"Samsung SSD 9100 PRO 1TB\" = \"Model Name\" da ficha oficial (url em _fontes)",
+   "samsung-870-evo-1tb": "nome \"Samsung SSD 870 EVO 1TB\" = \"Model Name\" da ficha oficial (url em _fontes)"
+  }
+ },
+ "naoAchei": [
+  "geforce-gtx-1050-ti e geforce-gtx-1060-6gb: a NVIDIA retirou as páginas oficiais da série 10 (todas as regiões redirecionam para a série 50); usei o TechPowerUp GPU Database (fonteOficial: false).",
+  "netac-nv7000-1tb: nome que o Windows mostra não confirmado para 1TB (o TechPowerUp diz \"Netac NVMe SSD 2TB\" para o modelo de 2TB; para 1TB seria \"Netac NVMe SSD 1TB\", mas não achei fonte, e esse nome genérico serve para outros discos Netac).",
+  "crucial-t705-1tb: nome no Windows não confirmado por fonte (o smarthdd bloqueou o acesso); nos outros Crucial NVMe o Windows mostra o próprio part number. CT1000T705SSD5 = versão com dissipador.",
+  "lexar-nm790-1tb: o site oficial (americas.lexar.com) só mostra o código LNM790X001T-RNNNU; a variante LNM790X001T-RNNNG aparece só em lojas, não no site da Lexar.",
+  "wd-blue-1tb-wd10ezex: há outros sufixos de firmware (ex.: -00BBHA0, -60WN4A0) que não consegui confirmar; deixei a forma \"WDC WD10EZEX\" para casar por prefixo.",
+  "crucial-mx500: as páginas de produto em crucial.com dão 404; part numbers tirados do folheto oficial (assets.micron.com, linkado pela página de suporte do MX500 em crucial.com)."
+ ]
+}

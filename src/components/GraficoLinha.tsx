@@ -33,6 +33,8 @@ interface Props {
   teto?: number;
   /** Legenda da tabela de dados (leitor de tela). */
   descricao: string;
+  /** Como escrever um valor (padrão: o número formatado). A nota usa "+10.000" acima do topo. */
+  formatar?: (v: number) => string;
 }
 
 const ALTURA = 210;
@@ -40,8 +42,8 @@ const MARGEM = { topo: 18, direita: 44, base: 26, esquerda: 50 };
 /** Distância mínima entre os valores do último ponto de duas séries (o texto tem ~11,5 px). */
 const DISTANCIA_ROTULOS = 13;
 
-function comUnidade(v: number, unidade: string): string {
-  return unidade === '°C' ? `${fmt(v)} °C` : `${fmt(v)} ${unidade}`;
+function comUnidade(texto: string, unidade: string): string {
+  return unidade === '°C' ? `${texto} °C` : `${texto} ${unidade}`;
 }
 
 /**
@@ -50,7 +52,7 @@ function comUnidade(v: number, unidade: string): string {
  * melhor ponto ganha um anel. A linha se desenha em 400 ms (stroke-dashoffset), instantânea com
  * movimento reduzido.
  */
-export function GraficoLinha({ rodadas, series, unidade, melhor, passoMinimo, teto, descricao }: Props) {
+export function GraficoLinha({ rodadas, series, unidade, melhor, passoMinimo, teto, descricao, formatar = fmt }: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>(300);
   const w = Math.max(220, largura);
   const area: AreaLinha = {
@@ -128,12 +130,12 @@ export function GraficoLinha({ rodadas, series, unidade, melhor, passoMinimo, te
                 {destaque ? <circle className="linha-melhor" cx={destaque.x} cy={destaque.y} r={7} /> : null}
                 {pontos.map((p) => (
                   <circle key={p.indice} className="linha-ponto" cx={p.x} cy={p.y} r={3.5}>
-                    <title>{`${rodadas[p.indice]?.completo ?? ''} · ${serie.rotulo}: ${comUnidade(p.valor, unidade)}`}</title>
+                    <title>{`${rodadas[p.indice]?.completo ?? ''} · ${serie.rotulo}: ${comUnidade(formatar(p.valor), unidade)}`}</title>
                   </circle>
                 ))}
                 {ultimo ? (
                   <text className="linha-valor" x={ultimo.x + 9} y={yDosRotulos[indiceSerie] ?? ultimo.y} dominantBaseline="middle">
-                    {fmt(ultimo.valor)}
+                    {formatar(ultimo.valor)}
                   </text>
                 ) : null}
               </g>
@@ -164,7 +166,7 @@ export function GraficoLinha({ rodadas, series, unidade, melhor, passoMinimo, te
                   const ehMelhor = desenhos.find((d) => d.serie.id === s.id)?.melhor?.indice === i;
                   return (
                     <td key={s.id}>
-                      {v === null || v === undefined ? 'sem valor' : fmt(v)}
+                      {v === null || v === undefined ? 'sem valor' : formatar(v)}
                       {ehMelhor ? ' (melhor)' : ''}
                     </td>
                   );

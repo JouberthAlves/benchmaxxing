@@ -1,34 +1,6 @@
-.fps-seletor {
-  width: min(100%, 20rem);
-}
+/* v0.9.0: a tabela estimada saiu (pesquisa de FPS por jogo numa próxima versão). */
 
-.fps-col-jogo {
-  width: 40%;
-}
-
-.fps-jogo {
-  display: block;
-  font-weight: 500;
-}
-
-.fps-preset {
-  display: block;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.fps-celula {
-  font-variant-numeric: tabular-nums;
-}
-
-.fps-nota {
-  max-width: 60rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-/* Conferência (v0.4.0): uma linha por jogo acompanhado medido na rodada atual. */
+/* Jogos medidos (v0.4.0): uma linha por jogo acompanhado, com a medição mais recente. */
 .fps-conferencia-sub {
   margin-bottom: 8px;
   font-size: 0.875rem;

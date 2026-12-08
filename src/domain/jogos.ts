@@ -2,8 +2,8 @@
 import type { JogoAcompanhado, MedicaoJogo, Resolucao, Rodada } from './tipos';
 
 /**
- * Os 7 jogos que o FPS estimado conhece, com o preset da tabela de estimativa. É a fonte única dos
- * presets: a tabela do FPS estimado (`jogosFps`, em data/exemplo.ts) lê o preset daqui.
+ * Os 7 jogos sugeridos, com o preset de cada um. É a fonte única dos presets (v0.9.0: a tabela do FPS
+ * estimado saiu; ela volta com a pesquisa de FPS por jogo).
  */
 export const JOGOS_CONHECIDOS: readonly { nome: string; preset: string; trecho: string }[] = [
   { nome: 'Fortnite', preset: 'Épico', trecho: '1 minuto fixo de jogo' },

@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.5.1)
+# Benchmaxxing: spec (atual: 0.9.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -1149,3 +1149,274 @@ livre** e **por peça** (a pasta térmica pode ter sido trocada só na GPU; deta
 ### Testes
 Validação (tipos, peças, limites, "Outro" exige detalhes); `montarRodada` com cada forma; a trava do botão (função
 pura que diz se o passo 1 pode seguir); rodada antiga sem `mudancas` continua válida.
+
+---
+
+# v0.9.0: base de peças e nota de verdade (2026-12-08, PC de casa)
+Aprovada pelo usuário em 2026-12-08 ("Aprovo"). Pronto quando: **nenhum número digitado chega à tela.** Toda nota, build e média vem da base de peças (pesquisa de
+27/11 e 08/12/2026, em `docs/pesquisa-base/`) ou das medições da rodada, por regras escritas aqui.
+
+Decisões do usuário (nota do vault, 2026-11-19 a 2026-12-08; resumo em `docs/pesquisa-base/decisoes.json`):
+- **Escala de 0 a 10.000; o 0 é inexistente** ("é impossível um PC ter nota 0 se ele consegue funcionar"): toda peça que
+  funciona tem nota acima de 0. Única exceção, pedida pelo usuário: a temperatura no limite do processador vale 0.
+- **10.000 = o PC de peças comuns que tiraria a maior pontuação na bateria.** Uma build **Threadripper** entra no
+  ranking acima do topo, mostrada como **"+10.000"** (fora da escala).
+- **Pesos mantidos:** CPU 25, GPU 30, armazenamento 10, RAM 10, temperatura 15, fonte 5, placa-mãe 5.
+- **Âncoras:** CPU = topo AMD de PC comum na base (single 9950X3D, multi 9950X3D2); GPU = RTX 5090; disco = Samsung
+  9100 PRO 1 TB; Threadripper = TR PRO 9985WX (amostra pequena).
+- **Fonte única aceita, marcada na tela** (validador do CPU-Z, gpumagick, ssd-tester). **Menos de 3 fontes = selo
+  "estimativa".** Os valores com selo aparecem; o selo fica visível.
+- **Temperatura = a do processador**, pelo pico no Stress do CPU-Z e pelo limite (TjMax) do modelo: 20 °C ou mais
+  abaixo do limite = 10.000; 10 °C abaixo = 5.000; no limite ou acima = 0; proporcional no meio. As builds do ranking
+  recebem **5.000 de referência**, marcado "referência".
+- **Peças sem bench:** fonte pela folga + selo 80 Plus; placa-mãe pelo chipset (PCIe, M.2); RAM por quantidade,
+  frequência e dual channel.
+- **Vídeo integrado:** build ou PC sem placa de vídeo usa a nota do vídeo integrado (valor do grupo "2 pentes").
+- **"Acima ou abaixo da média"** por peça com teste (CPU, GPU, disco): ±3% "na média"; abaixo de −10% vira aviso.
+- **FurMark ≠ jogos:** a ordem do FurMark difere da dos jogos em vários pares; a tela avisa.
+- **Ryzen primeiro**, Intel depois. Peça fora da base continua medida e com nota; só some a comparação com a média.
+- **FPS estimado** precisa de uma pesquisa própria (por jogo e resolução), que não entra na 0.9.0.
+
+Continua igual: bateria (HWiNFO, CPU-Z, FurMark 2, CrystalDiskMark), Cyberpunk e jogos fora da nota, leitores,
+tutoriais, "O que você mudou?", banco (sem migração nova), visual e regras de interface das versões anteriores.
+
+## 1. Base de peças no app
+### 1.1 Gerador (`scripts/gerar-base.mjs`, Node puro, sem dependência nova)
+Lê `docs/pesquisa-base/{cpus,threadripper,gpus-nvidia,gpus-amd,igpus,discos-nvme,discos-sata}.json` e
+`docs/pesquisa-base/complementos.json` (abaixo) e escreve, **ordenado e determinístico** (rodar duas vezes dá o mesmo
+arquivo), `src/data/base/base.json`:
+```
+{ versao: "2026-12-08", ancoras: {...}, cpus: [...], gpus: [...], igpus: [...], discos: [...] }
+```
+Cada peça: `{ id, nome, apelidos: string[], ...campos do tipo, metricas: Record<IdMetrica, MetricaBase> }` com
+`MetricaBase = { valor: number; selo: 'firme' | 'fonte-unica' | 'estimativa'; fontes: number; amostra?: number }`.
+- `valor` = `valor` da pesquisa ou, se null, `medianaProvisoria`. Métrica sem nenhum dos dois **não entra**.
+- `selo`: `'estimativa'` se `estimativa === true` ou se veio da `medianaProvisoria`; senão `'fonte-unica'` se
+  `fonteUnica` existe ou `nFontesIndependentes === 1`; senão `'firme'` (3 ou mais fontes).
+- `fontes` = `nFontesIndependentes`; `amostra` = `n` quando existir.
+- Nomes curtos e limpos (`"Ryzen 7 5700X"`, `"GeForce RTX 3060 12 GB"`, `"Radeon RX 6600"`, `"Kingston NV3 1 TB"`):
+  tirar "AMD ", "NVIDIA ", "Processor"; capacidade de disco e VRAM com espaço antes de "GB"/"TB".
+- `apelidos` (para casar com o que o Windows lê): CPU = `extras.nomeAmd` sem "Processor"; GPU = `extras.deviceIds` /
+  `extras.pciDevice` normalizados como `"10DE:2504"`; iGPU = `extras.nomeNoWindows` e o nome do CPU (`extras.cpu`);
+  disco = `extras.sku` e o código do modelo quando a pesquisa tiver.
+- Campos por tipo:
+  - CPU: `soquete`, `nucleos`, `threads`, `tjmaxC`, `tdpW`, `igpuId?` (id da iGPU da base, quando houver),
+    `threadripper?: true`. Métricas `cpuzSingle` (de `cpuz_st`) e `cpuzMulti` (de `cpuz_mt`).
+  - GPU: `fabricante`, `vram?`, `tbpW?`. Métrica `furmark` (de `furmark2_gl_1080p`).
+  - iGPU: `cpu` (nome), `umPente?: number` (mediana do grupo de 1 pente, se houver). Métrica `furmark` (valor do grupo
+    de 2 pentes).
+  - Disco: `tipo: 'NVMe' | 'SATA SSD' | 'HD'`, `classe` (`nvme_gen3|nvme_gen4|nvme_gen5|sata|hd_7200|hd_5400`),
+    `gb`, `classeMedia?: true` nas linhas "Classe …". Métricas `leituraSeq`, `escritaSeq`, `leitura4k`, `escrita4k`
+    (de `cdm_seq_q8t1_r/_w`, `cdm_rnd4k_q1t1_r/_w`).
+- **Só entram** peças com pelo menos uma métrica, e as linhas de classe dos discos. CPUs PRO, GE e OEM entram igual
+  (servem pra casar o nome), mesmo sem single.
+- `ancoras` (calculadas, nunca digitadas): `cpuzSingle` = maior single entre CPUs não-Threadripper; `cpuzMulti` =
+  maior multi entre não-Threadripper; `furmark` = valor da peça com `extras.ancoraGpu` (RTX 5090); `disco` = as 4
+  métricas da peça com `extras.ancoraDisco` (9100 PRO 1 TB). Guardar também o `id` de cada âncora. O gerador falha
+  (sai com erro) se alguma âncora não existir.
+- Corrigir no gerador: no `threadripper.json`, o 9960X tem `cpuz_st` com unidade "multi (48T)" e o valor está no
+  `cpuz_mt`; a unidade não entra no app, só conferir que o single fica vazio.
+- Sem `fontes[]`, `observacao`, `extras` crus nem caminhos de snapshot no app. Alvo: `base.json` abaixo de 300 kB.
+- `npm run base` roda o gerador. O `base.json` gerado **vai pro git** (o CI não roda o gerador).
+
+### 1.2 Complementos (`docs/pesquisa-base/complementos.json`, escrito pelo orquestrador)
+Dados oficiais que a pesquisa não coletou, cada um com URL do fabricante:
+- `tdpW` e `tjmaxC` dos 2 topos AM5 e dos 7 Threadripper (os AM4 já têm `tdp_w` e `tjmax_c`);
+- `tbpW` (potência da placa) das GPUs usadas nas builds (seção 4);
+- `apelidosDisco`: códigos de modelo que o Windows mostra (ex.: `"SNV3S1000G"` → `kingston-nv3-1tb`), para os discos
+  das builds e os mais vendidos no Brasil.
+O arquivo já existe (pesquisado em 2026-12-08). Além dos campos acima ele tem `url`, `fonteOficial`, `obs` por item,
+`naoAchei` e, dentro de `apelidosDisco`, as chaves `_fontes` e `_fontesNomeWindows` (pular chaves que começam com "_").
+Quem coda **não inventa** número que falte aqui: a peça fica sem o campo, e a regra que usaria o campo segue a
+alternativa escrita na seção 2.
+
+### 1.3 Módulo (`src/domain/base.ts`)
+- Tipos `PecaBaseCpu`, `PecaBaseGpu`, `PecaBaseIgpu`, `PecaBaseDisco`, `MetricaBase`, `Ancoras`, `BaseDePecas`.
+- `import base from '../data/base/base.json'` (JSON no bundle, com `resolveJsonModule`), exposto como `BASE` tipado
+  e conferido na carga por uma função `ehBase(x: unknown): x is BaseDePecas` (teste garante que o arquivo passa).
+- Casamento:
+  - `normalizar(nome: string): string` (minúsculas, sem "(r)", "(tm)", "processor", "with radeon … graphics",
+    "-core", "nvidia", "amd", "geforce" opcional, espaços e hífens únicos).
+  - `acharCpu(nomeLido: string): PecaBaseCpu | null`, `acharGpu(nomeLido: string, deviceId?: string, vramGb?: number)`,
+    `acharIgpu(nomeCpu: string)`, `acharDisco(nomeLido: string, gb?: number)`.
+  - Ordem: id de hardware exato (device PCI da GPU, código do disco) → apelido exato → todas as palavras do nome da base
+    presentes no nome lido (o mais específico vence: "5700X3D" não casa com "5700X", "Ti" e "SUPER" contam, VRAM
+    desempata) → `null`. Linhas "Classe …" **nunca** casam por nome.
+- `pecaPorId(id)` e listas por tipo para a busca do Meu PC.
+
+## 2. Nota (`src/domain/nota.ts`, funções puras)
+Notação: `r(x, ref) = √(min(x/ref, …))` — a escala é **comprimida pela raiz quadrada** (metade do desempenho do topo dá
+7.071, não 5.000; um PC fraco que funciona nunca chega perto de 0). Toda nota de peça é arredondada ao inteiro e tem
+**mínimo 1** (exceto temperatura). `NotaPeca` ganha:
+```
+{ tipo; nota: number; peso; explicacao: string; selo: 'medida' | 'pela-base' | 'estimativa' | 'referencia' | 'sem-dado';
+  detalhes: { rotulo: string; valor: string }[] }
+```
+- `'medida'`: veio das medições da rodada. `'pela-base'`: teste faltou e o valor veio da mediana pública do modelo.
+  `'estimativa'`: pela base, mas a métrica tem selo estimativa. `'referencia'`: só builds (temperatura). `'sem-dado'`:
+  não há medição nem base; a peça fica fora da conta e os pesos das outras são reescalados (ver 2.9).
+
+### 2.1 CPU (peso 25)
+`nota = 5.000 × r(single, âncora single) + 5.000 × r(multi, âncora multi)`, sem teto (um Threadripper passa de 10.000
+na parte do multi; é o que leva a build dele ao "+10.000"). Fonte dos números: CPU-Z da rodada (`single`, `multi`);
+faltando, o modelo casado na base.
+
+### 2.2 GPU (peso 30)
+`nota = 10.000 × r(pontos FurMark, âncora furmark)`, sem teto. Sem placa de vídeo (o Windows só lê a iGPU, ou a peça é
+uma iGPU da base): o FurMark medido já é o do vídeo integrado; pela base, usar a iGPU casada pelo CPU. A explicação
+cita o FurMark e o aviso fixo: **"O FurMark mede a placa no limite, não em jogo: algumas placas ficam em ordem diferente
+nos jogos."**
+
+### 2.3 Armazenamento (peso 10)
+Do CrystalDiskMark da rodada (o disco testado), cada métrica contra a âncora de disco, **com teto 1 por métrica**:
+`nota = 10.000 × (0,25 × r(leituraSeq) + 0,15 × r(escritaSeq) + 0,40 × r(leitura4k) + 0,20 × r(escrita4k))`.
+O 4K de fila 1 pesa mais porque é o que se sente no uso (abrir programa, carregar jogo). Faltando o teste: o disco do
+sistema casado na base; sem casar, a linha "Classe …" do tipo lido (NVMe sem geração conhecida = Gen3; SATA SSD =
+`sata`; HD = `hd_7200`), com selo `'pela-base'`/`'estimativa'` conforme a métrica.
+
+### 2.4 RAM (peso 10)
+Do perfil: `nota = 10.000 × capacidade × velocidade × canais`, com
+- capacidade: até 4 GB 0,25 · 8 GB 0,45 · 16 GB 0,70 · 32 GB 0,90 · 64 GB ou mais 1,00 (degrau pelo total, o
+  menor degrau que o total alcança);
+- velocidade: `√(min(MT/s ÷ 6.000, 1))` (DDR5-6000 é a referência; DDR4-3200 dá 0,73);
+- canais: 2 pentes ou mais 1,00 · 1 pente 0,60.
+O perfil passa a aceitar **DDR5** (tirar "Por enquanto só DDR4" e o `AVISO_DDR5`; `ramDaBase` não força DDR4).
+
+### 2.5 Placa-mãe (peso 5)
+Pelo chipset, tirado do nome lido (`/\b(A320|B350|X370|B450|X470|A520|B550|X570|A620|B650E?|X670E?|B850|X870E?|TRX50|WRX90)\b/i`)
+ou escolhido no Meu PC:
+A320 0,45 · B350 0,55 · A520 0,55 · X370 0,65 · B450 0,65 · X470 0,72 · B550 0,82 · X570 0,88 · A620 0,70 · B650
+0,90 · B650E 0,94 · X670 0,94 · X670E 0,97 · B850 0,95 · X870 0,97 · X870E 1,00 · TRX50 1,00 · WRX90 1,00.
+`nota = 10.000 × fator`. A explicação diz por quê (PCIe 3.0/4.0/5.0 e M.2 de cada chipset, tabela fixa no código com
+uma frase por chipset). Chipset desconhecido: `'sem-dado'` com o texto "Escolha o chipset da placa no Meu PC".
+
+### 2.6 Fonte (peso 5)
+`nota = 10.000 × folga × selo80Plus`:
+- consumo: `pptMaxCpu + potMaxGpu + 75` (HWiNFO da rodada, em W); faltando algum, `tdpW` do CPU da base + `tbpW` da
+  GPU da base + 75; faltando ainda, folga neutra 0,80 com selo `'estimativa'`;
+- `u = consumo ÷ watts da fonte`; folga: `u ≤ 0,6` → 1,00; até 0,8 → `1 − (u − 0,6)`; até 1,0 → `0,8 − 2,5 × (u − 0,8)`;
+  acima de 1,0 → 0,20;
+- selo 80 Plus: sem selo 0,70 · White 0,80 · Bronze 0,85 · Silver 0,88 · Gold 0,92 · Platinum 0,96 · Titanium 1,00.
+Sem fonte no perfil: `'sem-dado'` com "Informe a fonte no Meu PC".
+
+### 2.7 Temperatura (peso 15)
+Pico do processador no Stress do CPU-Z (`tempMaxCpu` do trecho CPU-Z do HWiNFO; digitado vale) e `tjmaxC` do CPU
+casado. `d = tjmax − pico`: `d ≥ 20` → 10.000; `10 ≤ d < 20` → `5.000 + 500 × (d − 10)`; `0 < d < 10` → `500 × d`;
+`d ≤ 0` → 0. CPU fora da base ou sem `tjmaxC`: usar 95 °C com o aviso "Limite do processador não confirmado (usei
+95 °C)". Sem pico na rodada: `'sem-dado'`. Explicação: "Pico de X °C no stress; o limite do Ryzen Y é Z °C (N °C de
+folga)". Builds: 5.000 com selo `'referencia'` e o texto "Temperatura de referência: o ranking não sabe o cooler de
+cada build."
+
+### 2.8 Média pública ("acima ou abaixo da média")
+`compararComMedia(medido, base): { delta: number; faixa: 'acima' | 'na-media' | 'abaixo' | 'muito-abaixo' } | null`:
+`delta = medido ÷ base − 1`; |delta| ≤ 3% → `'na-media'`; > 3% → `'acima'`; < −3% → `'abaixo'`; < −10% →
+`'muito-abaixo'`. Por peça: CPU (single e multi, separados), GPU (FurMark), disco (as 4 métricas; a faixa da peça é a
+da **média dos deltas**). Null quando a peça não casou ou a métrica não existe na base (e linhas "Classe …" não contam
+como média do modelo). Texto: "Na média do Ryzen 7 5700X (+1%)", "14% acima da média", e para `'muito-abaixo'` o
+aviso "Bem abaixo da média deste modelo: confira temperatura, plano de energia e BIOS." Se a métrica da base tiver selo
+estimativa, a frase termina com "(média estimada)".
+
+### 2.9 Nota geral
+`calcularNotaGeral(notas)`: média ponderada só das peças que não são `'sem-dado'` (pesos reescalados para somar 100),
+**sem teto em 10.000**. A tela mostra "+10.000" quando passar. Se alguma peça for `'sem-dado'` ou `'pela-base'`, a
+nota vem com o aviso "Nota incompleta: faltou X" (lista). `notaDaRodada(rodada, pecas, base)` monta tudo; nenhuma nota
+é guardada no banco (é sempre recalculada, assim a base nova vale para as rodadas antigas).
+
+## 3. Peças na rodada e no perfil
+- `Peca` e `Armazenamento` ganham `baseId?: string` (id da base casado ou escolhido). `ehPeca`/`ehDisco`/`limparPerfil`
+  (electron/banco.ts) e `migrarPerfil` aceitam e copiam o campo. `Specs.placa` ganha `detalhes.chipset` quando achado.
+- `Rodada` ganha `pecas?: SpecsPerfil` (cópia das peças do perfil na hora de salvar). `montarRodada` preenche;
+  `ehRodada`/`limparRodada`/`conferirRodada` validam e copiam (cabe nos 256 kB). Rodada antiga sem `pecas`: a nota usa o
+  perfil atual, com o aviso "Peças do perfil atual (esta rodada é de antes da 0.9.0)".
+- `electron/pecas.ts`: ler também `PNPDeviceID` do `Win32_VideoController` e guardar `detalhes.deviceId` como
+  `"10DE:2504"`; quando houver GPU dedicada, não escolher a iGPU AMD (corrige `pecas.test.ts:62`); RAM DDR5 lida pelo
+  SMBIOS já existe. `specsComBase` passa a usar `BASE` (casamento da seção 1.3) e grava `baseId`.
+
+## 4. Builds do ranking (`src/data/builds.json` + `src/domain/builds.ts`)
+Arquivo digitado **só com ids e especificações** (nenhuma nota): `{ id, nome, faixa, cpu, gpu?, igpu?, disco, ram: {
+gb, mts, pentes, ddr }, placa: { nome, chipset }, fonte: { watts, selo } }`. A nota de cada build é calculada com as
+mesmas regras da seção 2 (valores da base, temperatura 5.000 de referência). Quem coda confere num teste que todo id
+existe na base e que a ordem por nota é a da lista. As 15 builds + a Threadripper:
+
+| # | Build | CPU | Vídeo | RAM | Disco | Placa | Fonte |
+|---|---|---|---|---|---|---|---|
+| 1 | Básico (vídeo integrado) | Ryzen 3 3200G | Vega 8 | 8 GB DDR4-2666, 1 pente | WD Blue 1 TB (HD) | A320 | 400 W sem selo |
+| 2 | Básico com placa | Ryzen 3 1200 | GTX 1050 Ti | 8 GB DDR4-2400, 1 pente | A400 240 GB | A320 | 400 W sem selo |
+| 3 | Entrada com integrado | Ryzen 5 5600G | Vega 7 | 16 GB DDR4-3200, 2 | BX500 480 GB | A520 | 450 W White |
+| 4 | Entrada antiga | Ryzen 5 1600 | GTX 1060 6 GB | 16 GB DDR4-2666, 2 | A400 480 GB | B350 | 500 W White |
+| 5 | Entrada | Ryzen 5 2600 | RX 580 | 16 GB DDR4-3000, 2 | MX500 500 GB | B450 | 550 W Bronze |
+| 6 | Entrada mais | Ryzen 5 3600 | GTX 1660 SUPER | 16 GB DDR4-3200, 2 | SN570 500 GB | B450 | 550 W Bronze |
+| 7 | Custo-benefício | Ryzen 5 5500 | RX 6600 | 16 GB DDR4-3200, 2 | NV2 500 GB | B550 | 550 W Bronze |
+| 8 | Médio menos | Ryzen 5 5600 | RTX 3060 12 GB | 16 GB DDR4-3200, 2 | NV3 1 TB | B550 | 600 W Bronze |
+| 9 | Médio | Ryzen 7 5700X | RX 6750 XT | 32 GB DDR4-3200, 2 | SN770 1 TB | B550 | 650 W Bronze |
+| 10 | Médio mais | Ryzen 7 5700X3D | RTX 4070 | 32 GB DDR4-3600, 2 | SN850X 1 TB | B550 | 650 W Gold |
+| 11 | Alto menos | Ryzen 7 5800X3D | RX 7800 XT | 32 GB DDR4-3600, 2 | 990 PRO 1 TB | X570 | 750 W Gold |
+| 12 | Alto | Ryzen 9 5900X | RTX 4070 Ti SUPER | 32 GB DDR4-3600, 2 | 990 PRO 1 TB | X570 | 750 W Gold |
+| 13 | Alto mais | Ryzen 9 5950X | RX 7900 XTX | 32 GB DDR4-3600, 2 | 990 PRO 1 TB | X570 | 850 W Gold |
+| 14 | Entusiasta | Ryzen 9 9950X3D | RTX 4090 | 64 GB DDR5-6000, 2 | T705 1 TB | X870E | 1000 W Gold |
+| 15 | Topo | Ryzen 9 9950X3D2 | RTX 5090 | 64 GB DDR5-6000, 2 | 9100 PRO 1 TB | X870E | 1200 W Platinum |
+| + | Threadripper | TR PRO 9985WX | RTX 5090 | 256 GB DDR5-6400, 8 | 9100 PRO 1 TB | WRX90 | 1600 W Platinum |
+
+(15 de PC comum + 1 Threadripper. A "Topo" fica perto de 9.200, não
+10.000: a temperatura de referência é 5.000 e a fonte não está na folga ideal. O 10.000 é o teto teórico.)
+- Cada build mostra no detalhe a nota de cada peça com o selo da métrica que usou, e a frase "Notas calculadas da base
+  de peças (versão AAAA-MM-DD)".
+- `faixa` sai da nota: < 4.000 entrada · < 6.000 médio · < 7.500 alto · < 9.000 entusiasta · resto topo; a
+  Threadripper é `'acima'` e mostra "+10.000".
+
+## 5. Telas
+Regra geral: o modo real e o modo "Dados de exemplo" usam **as mesmas funções**. O exemplo só troca as rodadas (e as
+peças, `specsExemplo`); notas, builds, médias e placar saem das contas em ambos. Some de `src/data/exemplo.ts`:
+`notasPorRodada`, `notas()`, `ID_RODADA_ATUAL`, `testesFaltando`, `modelosSeuPc`, `DefBuild`/`montar`/`buildsExemplo`,
+`FAIXAS_FPS`/`jogosFps`/`fatorFps`, `PecaBase`/`basePecas`. Ficam as rodadas, as specs e a série sintética do Comparar.
+- **Selos** (componente `SeloNota`, mesmo estilo do `.selo` atual, texto curto): "fonte única", "estimativa", "pela
+  base", "referência". Cada um com `title` explicando ("Valor de uma fonte só", "Menos de 3 fontes: estimativa",
+  "Esta rodada não mediu; usei a média pública do modelo", "A build não tem medição de temperatura"). O selo EXEMPLO
+  continua onde a rodada é de exemplo.
+- **Nota:** a mesma tela nos dois modos. Rodada escolhida (padrão: a última); odômetro com a geral ("de 10.000", ou
+  "+10.000"); por peça: rótulo, modelo do perfil da rodada, barra, número, "peso N%", selo, explicação, os `detalhes` e,
+  em CPU/GPU/disco, a linha da média (2.8). Painel "Como a nota é calculada": os pesos (sem "provisórios"), a escala
+  pela raiz em uma frase, e as tabelas de RAM, placa e fonte. Aviso de nota incompleta.
+- **Ranking/Placar:** as 15 builds da seção 4 e o "Seu PC" (nota da última rodada). Caption: "Placar: 15 builds
+  montadas com a base de peças e o seu PC." A linha do Threadripper mostra "+10.000". "Posição N de 17" (15 builds, a Threadripper e o seu PC).
+  `VariacaoRodada1` compara a última rodada com a primeira (ids reais, não 'r1'/'r2'). Sem rodada: o estado vazio
+  atual, com texto novo: "Faça uma rodada para o seu PC entrar no placar."
+- **Rodadas e Comparar:** "Nota geral" e as barras por peça (`BarrasRodadas`, eixo até 10.000, valores acima passam do
+  fim com "+") agora reais. `serieBarras` e `linhas.ts` recebem a nota calculada.
+- **Gráfico do Ranking:** "Evolução da nota" real.
+- **Meu PC:** embaixo de cada peça com teste, a linha da média da **última rodada** (some sem rodada ou fora da
+  base); a placa mostra o chipset (Select com a lista da 2.5 quando não for achado); a RAM aceita DDR5; a "Trocar peça"
+  busca na base real (CPU, GPU, disco; placa por chipset; RAM e fonte digitadas como hoje). "Fora da base" usa
+  `baseId` ausente, não o nome exato.
+- **BuscaPeca:** lista da base real; "Similares" ordenados pela métrica principal (CPU: multi; GPU: FurMark; disco:
+  4K leitura); texto "N peças na base (versão AAAA-MM-DD)."
+- **FPS estimado:** some a tabela estimada (nos dois modos). Fica o painel "Jogos medidos" e um estado vazio honesto:
+  "A estimativa de FPS por jogo chega numa próxima versão: ela precisa de uma pesquisa de FPS por jogo e por placa,
+  que ainda não foi feita." Some o texto `NotaFps`.
+- **Nova rodada:** o botão final é "Salvar rodada" nos dois modos (no exemplo ele só leva à aba Nota, como hoje, mas
+  com o texto "Ver a nota"); "testes da nota feitos" e "Sua nota será afetada" seguem, agora verdadeiros.
+- **Textos que somem:** `NotaAindaNaoExiste` (trocar pelo estado vazio sem rodada: "A nota sai da sua primeira
+  rodada."), "Pesos provisórios…", "base de exemplo", "15 builds de exemplo", os comentários "até a 0.9.0".
+
+## Testes (Vitest)
+- Gerador: rodar sobre uma mini pasta de fixtures (`scripts/fixtures/pesquisa-mini/`) e conferir selos, nomes,
+  apelidos, âncoras, ordem determinística e o erro de âncora faltando. E um teste que o `base.json` versionado passa no
+  `ehBase` e tem as âncoras esperadas (869, 17182, 30172,5, 9100 PRO).
+- Casamento: nomes reais do Windows (`"AMD Ryzen 7 5700X 8-Core Processor"`, `"AMD Ryzen 7 5700X3D 8-Core Processor"`,
+  `"NVIDIA GeForce RTX 4060 Ti"` com 8 e 16 GB, `"AMD Radeon RX 9060 XT"` 16 GB, `"AMD Radeon(TM) Graphics"` com o CPU
+  5600G, `"KINGSTON SNV3S1000G"`, device `"10DE:2504"`), e que "Classe …" nunca casa.
+- Cada regra da seção 2 com números à mão (incluindo: raiz, teto por métrica do disco, sem teto na CPU/GPU, mínimo 1,
+  temperatura em 0/5/10/20 °C de folga, RAM 1 pente, folga da fonte em 0,5/0,7/0,9/1,1, chipset desconhecido, pesos
+  reescalados com `'sem-dado'`).
+- `compararComMedia` nas 4 faixas e nos limites (±3%, −10%).
+- Builds: todo id existe; ordem crescente na lista; a Threadripper passa de 10.000; a "Topo" fica entre 9.000 e 10.000.
+- Rodada com `pecas` (validação, cópia, rodada antiga sem o campo).
+- Os testes presos ao exemplo (`pecas.test.ts`, `nota.test.ts`, `linhas.test.ts`, `mudancas.test.ts`) são reescritos
+  para a base real.
+
+## O que quem coda NÃO faz
+- Não edita `docs/pesquisa-base/` (exceto rodar o gerador, que só lê) nem inventa número que falte na base ou nos
+  complementos.
+- Não roda `npm start`, `package` nem `make`; não abre navegador nem tira print; não commita; não mexe em
+  `CHANGELOG.md`, na versão do `package.json` nem em `_spec/`.
+- Fecha com typecheck, lint, test e build passando.

@@ -6,7 +6,13 @@ export type TipoNota = TipoPeca | 'temperatura';
 export interface Peca {
   tipo: TipoPeca;
   nome: string;
+  /**
+   * Texto de cada linha do Meu PC. Chaves com papel na nota (v0.9.0): `deviceId` da GPU ("10DE:2504",
+   * lido do Windows) e `chipset` da placa ("B550").
+   */
   detalhes: Record<string, string>;
+  /** v0.9.0: id da peça na base de peças (casado com o nome lido ou escolhido na busca). */
+  baseId?: string;
 }
 
 export type TipoArmazenamento = 'NVMe' | 'SATA SSD' | 'HD';
@@ -15,9 +21,11 @@ export interface Armazenamento {
   nome: string;
   tipo: TipoArmazenamento;
   gb: number;
+  /** v0.9.0: id do disco na base de peças (casado com o nome lido ou escolhido na busca). */
+  baseId?: string;
 }
 
-/** v0.7.0: DDR5 é aceita (lida do PC), mas ainda sem nota: a base é só DDR4. */
+/** v0.9.0: DDR4 e DDR5 têm nota (a RAM é pontuada por quantidade, velocidade e canais). */
 export type TipoDdr = 'DDR4' | 'DDR5';
 
 export interface Specs {
@@ -133,28 +141,62 @@ export interface Rodada {
   jogos?: MedicaoJogo[];
   /** v0.8.0 (Parte 3): o que mudou desde a última rodada. Rodadas antigas não têm; as novas sempre têm. */
   mudancas?: Mudancas;
+  /**
+   * v0.9.0: cópia das peças do perfil na hora de salvar (a nota é sempre recalculada com elas).
+   * Rodadas de antes da 0.9.0 não têm: a nota usa o perfil atual.
+   */
+  pecas?: SpecsPerfil;
+}
+
+/**
+ * De onde veio a nota de uma peça (v0.9.0). medida = das medições da rodada (ou, em RAM, placa e
+ * fonte, do perfil); pela-base = o teste faltou e o valor é a mediana pública do modelo; estimativa =
+ * pela base, mas a métrica é estimativa; referencia = só nas builds (temperatura); sem-dado = nem
+ * medição nem base: a peça fica fora da conta.
+ */
+export type SeloNota = 'medida' | 'pela-base' | 'estimativa' | 'referencia' | 'sem-dado';
+
+/** Faixa da peça contra a média pública do modelo (v0.9.0). */
+export type FaixaMedia = 'acima' | 'na-media' | 'abaixo' | 'muito-abaixo';
+
+/** Uma linha "acima ou abaixo da média" (CPU: single e multi; GPU; disco: a média das 4 métricas). */
+export interface LinhaMedia {
+  /** "Single", "Multi", "FurMark", "CrystalDiskMark". */
+  rotulo: string;
+  delta: number;
+  faixa: FaixaMedia;
+  /** "Na média do Ryzen 7 5700X (+1%)", "14% acima da média"… */
+  texto: string;
+  /** Só em 'muito-abaixo'. */
+  aviso?: string;
 }
 
 export interface NotaPeca {
   tipo: TipoNota;
-  /** 0 a 10.000 */
+  /** 0 a 10.000 na escala; CPU e GPU passam de 10.000 (sem teto). Mínimo 1, exceto a temperatura. */
   nota: number;
   peso: number;
   explicacao: string;
+  selo: SeloNota;
+  detalhes: { rotulo: string; valor: string }[];
+  /** Nome do modelo usado na conta (o do perfil, ou o da base). */
+  modelo?: string;
+  /** O selo mais fraco das métricas da base usadas ('fonte-unica' ou 'estimativa'); ausente se firme ou sem base. */
+  seloBase?: 'fonte-unica' | 'estimativa';
+  /** CPU, GPU e disco medidos e casados na base: a comparação com a média pública. */
+  medias?: LinhaMedia[];
+  /** Avisos da peça ("Limite do processador não confirmado (usei 95 °C)"). */
+  avisos?: string[];
+  /**
+   * De onde veio o número quando não foi a média pública do modelo: a linha "Classe …" do disco
+   * (disco fora da base), o TDP/TBP das peças na base (fonte) ou a folga neutra (fonte, consumo
+   * desconhecido). O `title` dos selos usa isso.
+   */
+  origemBase?: 'classe' | 'tdp' | 'folga-neutra';
 }
 
-export type FaixaBuild = 'entrada' | 'médio' | 'alto' | 'entusiasta' | 'topo';
-
-export interface Build {
-  id: string;
-  nome: string;
-  faixa: FaixaBuild;
-  pecas: Peca[];
-  nota: number;
-  fontes: string[];
-  /** Build que define o topo da escala (10.000). */
-  referencia?: boolean;
-}
+/** v0.9.0: 'acima' = a build Threadripper, fora da escala ("+10.000"). */
+export type FaixaBuild = 'entrada' | 'médio' | 'alto' | 'entusiasta' | 'topo' | 'acima';
 
 export type Resolucao = '1080p' | '1440p' | '4K';
 

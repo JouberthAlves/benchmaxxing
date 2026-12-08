@@ -266,4 +266,21 @@ describe('banco', () => {
     salvarPerfil(db, comPreparacao);
     expect(lerPerfil(db)?.preparacao).toEqual({ ...preparacao, feitos: ['hwinfo', 'furmark2'] });
   });
+
+  it('v0.9.0: o baseId das peças e dos discos grava e volta igual', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    const base = perfilValido();
+    const comBaseId: Perfil = {
+      ...base,
+      specs: {
+        ...base.specs,
+        cpu: { ...base.specs.cpu, baseId: 'amd-ryzen-7-5700x' },
+        gpu: { ...base.specs.gpu, baseId: 'amd-radeon-rx-9060-xt-16gb', detalhes: { deviceId: '1002:7590' } },
+        armazenamento: [{ nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000, baseId: 'kingston-nv3-1tb' }],
+      },
+    };
+    salvarPerfil(db, comBaseId);
+    expect(lerPerfil(db)).toEqual(comBaseId);
+  });
 });

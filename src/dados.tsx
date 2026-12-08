@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { rodadasExemplo } from './data/exemplo';
-import { emOrdemDeData } from './data/derivados';
-import type { Rodada } from './domain/tipos';
+import { rodadasExemplo, specsExemplo } from './data/exemplo';
+import { emOrdemDeData, notasDasRodadas } from './data/derivados';
+import type { NotaDaRodada } from './domain/nota';
+import type { Rodada, SpecsPerfil } from './domain/tipos';
+import { usePerfil } from './perfil';
 import type { ArquivoDaRodada, Plataforma } from './platform/plataforma';
 
 /**
@@ -36,6 +38,26 @@ export function useRodadasDaTela(): { rodadas: readonly Rodada[]; exemplo: boole
   return verExemplo
     ? { rodadas: rodadasExemplo, exemplo: true, carregando: false }
     : { rodadas, exemplo: false, carregando };
+}
+
+/**
+ * v0.9.0: as rodadas da tela com a nota de cada uma, calculada com as mesmas funções nos dois modos.
+ * As peças de reserva (rodada de antes da 0.9.0, sem `pecas`) são as do perfil; no exemplo, as do
+ * PC de exemplo.
+ */
+export function useNotasDaTela(): {
+  rodadas: readonly Rodada[];
+  exemplo: boolean;
+  carregando: boolean;
+  /** As peças que valem quando a rodada não tem as dela. */
+  pecas: SpecsPerfil;
+  notas: ReadonlyMap<string, NotaDaRodada>;
+} {
+  const { rodadas, exemplo, carregando } = useRodadasDaTela();
+  const { perfil } = usePerfil();
+  const pecas = exemplo ? specsExemplo : perfil.specs;
+  const notas = useMemo(() => notasDasRodadas(rodadas, pecas), [rodadas, pecas]);
+  return { rodadas, exemplo, carregando, pecas, notas };
 }
 
 /** Monta o valor do contexto (o App provê). */

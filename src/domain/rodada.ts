@@ -6,7 +6,7 @@
 import { lerNumero } from './formato';
 import { ehResolucao } from './jogos';
 import { ehMudancas, limparMudancas, normalizarMudancas } from './mudancas';
-import { ehListaDensa, ehNumero, ehObjeto } from './perfil';
+import { ehListaDensa, ehNumero, ehObjeto, ehSpecsPerfil, limparSpecsPerfil } from './perfil';
 import type {
   Condicoes,
   IdBateria,
@@ -18,6 +18,7 @@ import type {
   Resolucao,
   ResultadoBench,
   Rodada,
+  SpecsPerfil,
   TesteTrecho,
   TrechoBateria,
 } from './tipos';
@@ -89,6 +90,11 @@ export interface EntradaRodada {
    * (nenhuma salva) é sempre a "linha de base", seja o que for que venha aqui.
    */
   mudancas: Mudancas;
+  /**
+   * v0.9.0: as peças do perfil na hora de salvar (a rodada guarda uma cópia; a nota é recalculada
+   * com elas). Sem isto, a rodada sai sem `pecas` (como as de antes da 0.9.0).
+   */
+  pecas?: SpecsPerfil;
 }
 
 function dois(n: number): string {
@@ -205,6 +211,7 @@ export function montarRodada(e: EntradaRodada): Rodada {
     completa: completaPelosTestes(resultados),
     jogos,
     mudancas: e.quantasSalvas === 0 ? { tipo: 'linhaDeBase' } : normalizarMudancas(e.mudancas),
+    ...(e.pecas ? { pecas: limparSpecsPerfil(e.pecas) } : {}),
   };
 }
 
@@ -313,7 +320,7 @@ function ehMedicao(v: unknown): v is MedicaoJogo {
 /** Confere a forma da rodada inteira (o que vem do renderer, do banco ou de um arquivo). */
 export function ehRodada(dado: unknown): dado is Rodada {
   if (!ehObjeto(dado)) return false;
-  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas } = dado;
+  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas, pecas } = dado;
   if (typeof id !== 'string' || !ID_VALIDO.test(id)) return false;
   if (typeof data !== 'string' || !DATA_VALIDA.test(data)) return false;
   if (!ehTexto(nome, MAX_NOME_RODADA) || nome.trim() === '') return false;
@@ -323,6 +330,8 @@ export function ehRodada(dado: unknown): dado is Rodada {
   if (new Set(resultados.map((r) => r.bench)).size !== resultados.length) return false;
   // v0.8.0 (Parte 3): opcional (as rodadas de antes não têm).
   if (mudancas !== undefined && !ehMudancas(mudancas)) return false;
+  // v0.9.0: opcional (as rodadas de antes não têm).
+  if (pecas !== undefined && !ehSpecsPerfil(pecas)) return false;
   return jogos === undefined || (ehListaDensa(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
 }
 
@@ -397,6 +406,7 @@ export function limparRodada(r: Rodada): Rodada {
           })),
         }),
     ...(r.mudancas === undefined ? {} : { mudancas: limparMudancas(r.mudancas) }),
+    ...(r.pecas === undefined ? {} : { pecas: limparSpecsPerfil(r.pecas) }),
   };
 }
 

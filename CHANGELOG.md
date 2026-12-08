@@ -14,6 +14,24 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.9.0] - 2026-12-08
+
+A nota agora é de verdade: cada número da tela sai da base de peças ou das suas medições.
+
+### Adicionado
+- **Base de peças** pesquisada em reviews, nos validadores do CPU-Z e do FurMark, em vídeos do YouTube e em fotos de compradores: 93 processadores Ryzen (AM4, os topos AM5 e os Threadripper), 83 placas de vídeo (da GTX 1050 Ti e RX 570 à RTX 5090), 23 vídeos integrados e 71 discos (NVMe, SATA e HD). Cada número tem selo: firme, fonte única ou estimativa.
+- **Nota por peça e geral, de 0 a 10.000**, pela raiz quadrada (um PC que funciona nunca fica perto de 0): processador pelo CPU-Z (single e multi), placa de vídeo pelo FurMark 2, disco pelo CrystalDiskMark (o 4K pesa mais), RAM pela quantidade, velocidade e pentes, placa-mãe pelo chipset, fonte pela folga e pelo selo 80 Plus, temperatura pela distância até o limite do processador. Teste que faltou usa a média pública do modelo, com o selo "pela base".
+- **"Acima ou abaixo da média"** embaixo de cada peça com teste, comparando com a mediana pública do mesmo modelo; bem abaixo da média vira aviso.
+- **Placar com 15 builds montadas com a base de peças**, do Ryzen 3 3200G com vídeo integrado ao Ryzen 9 9950X3D2 com RTX 5090, e uma Threadripper acima do topo ("+10.000").
+- O app reconhece as peças lidas do Windows na base (inclusive pelo código do disco e pelo ID da placa de vídeo) e aceita DDR5.
+
+### Mudado
+- A aba FPS estimado mostra só os jogos medidos; a estimativa por jogo volta quando a pesquisa de FPS estiver pronta.
+- Os dados de exemplo usam as mesmas contas da nota real.
+
+### Removido
+- Todas as notas, builds, fatores de FPS e desempenhos digitados à mão.
+
 ## [0.8.0] - 2026-11-26
 
 Soltar o arquivo de um programa agora preenche os números sozinho, e o app ensina a pegar cada arquivo.

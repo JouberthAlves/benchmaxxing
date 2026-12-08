@@ -62,7 +62,7 @@
   grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 5.5rem 4.75rem;
   grid-template-areas:
     'nome barra num peso'
-    'expl expl expl expl';
+    'corpo corpo corpo corpo';
   align-items: center;
   gap: 4px 14px;
   padding: 10px 0;
@@ -121,10 +121,83 @@
   white-space: nowrap;
 }
 
+/* v0.9.0: selos, explicação, os números usados, a média pública e os avisos da peça. */
+.nota-item-corpo {
+  grid-area: corpo;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
 .nota-item-expl {
-  grid-area: expl;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
+}
+
+.nota-item-detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.nota-item-detalhes > div {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nota-item-detalhes dt::after {
+  content: ':';
+}
+
+.nota-item-detalhes dd {
+  margin: 0;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.nota-item-media,
+.nota-item-aviso {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.nota-item-media-aviso {
+  font-weight: 600;
+}
+
+.nota-subtitulo {
+  margin: 16px 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.nota-tabelas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.nota-tabela {
+  margin-bottom: 12px;
+}
+
+.nota-tabelas .nota-tabela {
+  margin-bottom: 0;
+}
+
+.nota-tabela-titulo {
+  caption-side: top;
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: left;
 }
 
 .nota-formula {
@@ -133,9 +206,4 @@
 
 .nota-pesos {
   margin-bottom: 12px;
-}
-
-.nota-provisorio {
-  color: var(--aviso);
-  font-weight: 500;
 }

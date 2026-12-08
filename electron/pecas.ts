@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import type { Armazenamento, Peca, SpecsPerfil, TipoArmazenamento, TipoDdr } from '../src/domain/tipos';
+import { ehNomeDeIgpu } from '../src/domain/videoIntegrado';
 
 /** Tempo limite do PowerShell (o Get-PhysicalDisk pode demorar com disco dormindo). */
 export const TEMPO_LIMITE_MS = 20_000;
@@ -25,7 +26,7 @@ export const SCRIPT_PECAS = [
   '$placa = try { @(Get-CimInstance Win32_BaseBoard | ForEach-Object { [pscustomobject]@{ Manufacturer = $_.Manufacturer; Product = $_.Product } }) } catch { @() }',
   '$ram = try { @(Get-CimInstance Win32_PhysicalMemory | ForEach-Object { [pscustomobject]@{ Capacity = [uint64]$_.Capacity; ConfiguredClockSpeed = $_.ConfiguredClockSpeed; SMBIOSMemoryType = $_.SMBIOSMemoryType } }) } catch { @() }',
   "$discos = try { @(Get-PhysicalDisk | ForEach-Object { [pscustomobject]@{ FriendlyName = $_.FriendlyName; BusType = [int]$_.CimInstanceProperties['BusType'].Value; MediaType = [int]$_.CimInstanceProperties['MediaType'].Value; Size = [uint64]$_.Size } }) } catch { @() }",
-  '$gpus = try { @(Get-CimInstance Win32_VideoController | ForEach-Object { [pscustomobject]@{ Name = $_.Name } }) } catch { @() }',
+  '$gpus = try { @(Get-CimInstance Win32_VideoController | ForEach-Object { [pscustomobject]@{ Name = $_.Name; PNPDeviceID = $_.PNPDeviceID } }) } catch { @() }',
   "$vram = try { @(Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0*' -ErrorAction SilentlyContinue | Where-Object { $null -ne $_.'HardwareInformation.qwMemorySize' } | ForEach-Object { [pscustomobject]@{ DriverDesc = $_.DriverDesc; MemorySize = [uint64]$_.'HardwareInformation.qwMemorySize' } }) } catch { @() }",
   '[pscustomobject]@{ cpu = $cpu; placa = $placa; ram = $ram; discos = $discos; gpus = $gpus; vram = $vram } | ConvertTo-Json -Depth 4 -Compress',
 ].join('\n');
@@ -82,6 +83,15 @@ function fabricanteCurto(nome: string): string {
 const SMBIOS_DDR: Record<number, TipoDdr> = { 26: 'DDR4', 34: 'DDR5' };
 
 /**
+ * v0.9.0: o device PCI da placa de vídeo, do PNPDeviceID ("PCI\VEN_10DE&DEV_2504&SUBSYS_…" →
+ * "10DE:2504"). Só o fabricante e o modelo: o resto do PNPDeviceID (subsistema, instância) nunca é guardado.
+ */
+export function deviceIdDoPnp(pnp: string): string | null {
+  const m = /VEN_([0-9A-F]{4})&DEV_([0-9A-F]{4})/i.exec(pnp);
+  return m?.[1] && m[2] ? `${m[1].toUpperCase()}:${m[2].toUpperCase()}` : null;
+}
+
+/**
  * BusType 17 = NVMe; os outros pelo MediaType (3 = HD, 4 = SSD). USB, SD, MMC e discos virtuais ficam
  * de fora. RAID (8, como o NVMe atrás do Intel RST/VMD aparece) também: dali não dá pra saber se é
  * NVMe ou SATA, e a pessoa escolhe o disco no "Escolher".
@@ -113,23 +123,32 @@ export function specsDoWindows(json: unknown): { specs: SpecsPerfil; avisos: str
     nucleos && threads ? { núcleos: `${nucleos} núcleos, ${threads} threads` } : {},
   );
 
-  // GPU: sem o adaptador básico da Microsoft; havendo duas, a de mais VRAM.
+  // GPU: sem o adaptador básico da Microsoft nem os adaptadores virtuais (Parsec, área de trabalho
+  // remota, Sunshine, DisplayLink: o PNPDeviceID deles não é PCI); havendo placa de vídeo, o vídeo
+  // integrado sai (v0.9.0); havendo duas, a de mais VRAM. PNPDeviceID vazio (leitura sem o campo)
+  // continua aceito.
   const vram = lista(dado.vram);
-  const gpus = lista(dado.gpus)
-    .map((g) => texto(g.Name))
-    .filter((nome) => nome !== '' && !/microsoft basic (display|render)/i.test(nome))
-    .map((nome) => {
-      const bytes = numero(vram.find((v) => texto(v.DriverDesc) === nome)?.MemorySize) ?? 0;
-      return { nome, gb: Math.round(bytes / GIB) };
-    })
-    .sort((a, b) => b.gb - a.gb);
+  const todas = lista(dado.gpus)
+    .map((g) => ({ nome: texto(g.Name), pnp: texto(g.PNPDeviceID) }))
+    .filter(
+      (g) =>
+        g.nome !== '' &&
+        !/microsoft basic (display|render)/i.test(g.nome) &&
+        !/\b(virtual display|remote display)\b/i.test(g.nome) &&
+        (g.pnp === '' || /^PCI\\/i.test(g.pnp)),
+    )
+    .map((g) => {
+      const bytes = numero(vram.find((v) => texto(v.DriverDesc) === g.nome)?.MemorySize) ?? 0;
+      return { nome: g.nome, deviceId: deviceIdDoPnp(g.pnp), gb: Math.round(bytes / GIB) };
+    });
+  const dedicadas = todas.filter((g) => !ehNomeDeIgpu(g.nome));
+  const gpus = (dedicadas.length > 0 ? dedicadas : todas).sort((a, b) => b.gb - a.gb);
   const gpuLida = gpus[0];
   if (!gpuLida) return null;
-  const gpu = peca(
-    'gpu',
-    gpuLida.gb > 0 ? `${gpuLida.nome} ${gpuLida.gb} GB` : gpuLida.nome,
-    gpuLida.gb > 0 ? { memória: `${gpuLida.gb} GB` } : {},
-  );
+  const detalhesGpu: Record<string, string> = {};
+  if (gpuLida.gb > 0) detalhesGpu['memória'] = `${gpuLida.gb} GB`;
+  if (gpuLida.deviceId) detalhesGpu.deviceId = gpuLida.deviceId;
+  const gpu = peca('gpu', gpuLida.gb > 0 ? `${gpuLida.nome} ${gpuLida.gb} GB` : gpuLida.nome, detalhesGpu);
 
   // RAM: soma dos módulos; MHz = o configurado; DDR pelo SMBIOSMemoryType.
   const modulos = lista(dado.ram).filter((m) => (numero(m.Capacity) ?? 0) > 0);

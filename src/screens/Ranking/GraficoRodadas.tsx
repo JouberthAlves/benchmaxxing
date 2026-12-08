@@ -1,12 +1,11 @@
 import { useId } from 'react';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { NotaAindaNaoExiste } from '../../components/EstadoVazio';
 import { GraficoLinha, NotaGrafico, type SerieLinha } from '../../components/GraficoLinha';
 import { Painel } from '../../components/Painel';
-import { emOrdemDeData, notaDaRodada, valorBench } from '../../data/derivados';
+import { emOrdemDeData, valorBench } from '../../data/derivados';
 import { fmtData } from '../../domain/formato';
-import { NOTA_MAXIMA } from '../../domain/nota';
+import { NOTA_MAXIMA, textoNotaGeral, type NotaDaRodada } from '../../domain/nota';
 import type { Rodada } from '../../domain/tipos';
 import { useEstadoGuardado } from '../../estadoGuardado';
 
@@ -24,9 +23,17 @@ function ehOpcao(v: string): v is Opcao {
 /**
  * Painel do gráfico de linha do Ranking (v0.7.0), com 2 opções que o usuário escolhe: a nota geral
  * de cada rodada ou a temperatura máxima da CPU e da GPU (do HWiNFO). A escolha fica guardada como as
- * outras do app.
+ * outras do app. v0.9.0: a nota é a calculada (`notas`, pelo id da rodada), nos dois modos.
  */
-export function GraficoRodadas({ rodadas, exemplo }: { rodadas: readonly Rodada[]; exemplo: boolean }) {
+export function GraficoRodadas({
+  rodadas,
+  notas,
+  exemplo,
+}: {
+  rodadas: readonly Rodada[];
+  notas: ReadonlyMap<string, NotaDaRodada>;
+  exemplo: boolean;
+}) {
   const id = useId();
   const [opcao, setOpcao] = useEstadoGuardado<Opcao>('ranking.linha', 'nota');
   const ordenadas = emOrdemDeData(rodadas);
@@ -34,19 +41,19 @@ export function GraficoRodadas({ rodadas, exemplo }: { rodadas: readonly Rodada[
   const eixo = ordenadas.map((r, i) => ({ curto: `R${i + 1}`, completo: `${r.nome} (${fmtData(r.data)})` }));
 
   let conteudo;
-  if (opcao === 'nota' && !exemplo) {
-    conteudo = <NotaAindaNaoExiste />;
-  } else if (ordenadas.length === 0) {
+  if (ordenadas.length === 0) {
     conteudo = <p className="mudo">Nenhuma rodada salva ainda.</p>;
   } else {
     const series: SerieLinha[] =
       opcao === 'nota'
-        ? [{ id: 'nota', rotulo: 'Nota geral', cor: 'var(--brand)', valores: ordenadas.map((r) => notaDaRodada(r.id)) }]
+        ? [{ id: 'nota', rotulo: 'Nota geral', cor: 'var(--brand)', valores: ordenadas.map((r) => notas.get(r.id)?.geral ?? null) }]
         : [
             { id: 'cpu', rotulo: 'CPU', cor: 'var(--peca-cpu)', valores: ordenadas.map((r) => valorBench(r, 'hwinfo', 'tempMaxCpu')) },
             { id: 'gpu', rotulo: 'GPU', cor: 'var(--peca-gpu)', valores: ordenadas.map((r) => valorBench(r, 'hwinfo', 'tempMaxGpu')) },
           ];
     const comValor = ordenadas.filter((_, i) => series.some((s) => s.valores[i] !== null)).length;
+    // Nota acima do topo (Threadripper): sem o teto, a escala sobe até ela.
+    const ateOTopo = series.every((s) => s.valores.every((v) => v === null || v <= NOTA_MAXIMA));
     conteudo =
       comValor === 0 ? (
         <p className="mudo">
@@ -60,7 +67,8 @@ export function GraficoRodadas({ rodadas, exemplo }: { rodadas: readonly Rodada[
             unidade={opcao === 'nota' ? 'pts' : '°C'}
             melhor={opcao === 'nota' ? 'maior' : 'menor'}
             passoMinimo={opcao === 'nota' ? 100 : 5}
-            teto={opcao === 'nota' ? NOTA_MAXIMA : undefined}
+            teto={opcao === 'nota' && ateOTopo ? NOTA_MAXIMA : undefined}
+            formatar={opcao === 'nota' ? textoNotaGeral : undefined}
             descricao={
               opcao === 'nota'
                 ? 'Nota geral de cada rodada, de 0 a 10.000, em ordem de data'

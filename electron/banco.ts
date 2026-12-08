@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
-import type { Peca, Perfil, Preparacao } from '../src/domain/tipos';
+import { limparSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
+import type { Perfil, Preparacao } from '../src/domain/tipos';
 
 /** Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`). */
 const MIGRACOES: readonly string[] = [
@@ -110,10 +110,6 @@ export function lerPerfil(db: DatabaseSync): Perfil | null {
 /** Teto do perfil gravado, em caracteres do JSON (um perfil de verdade fica em poucos KB). */
 export const LIMITE_PERFIL_BYTES = 256 * 1024;
 
-function limparPeca(peca: Peca): Peca {
-  return { tipo: peca.tipo, nome: peca.nome, detalhes: { ...peca.detalhes } };
-}
-
 function limparPreparacao(p: Preparacao): Preparacao {
   return {
     feitos: [...new Set(p.feitos)],
@@ -127,7 +123,6 @@ function limparPreparacao(p: Preparacao): Preparacao {
  * desconhecidos, e o que vem do renderer não pode levar extras pro banco. Quem chama já conferiu.
  */
 export function limparPerfil(perfil: Perfil): Perfil {
-  const { specs } = perfil;
   return {
     versao: VERSAO_PERFIL,
     iniciais: perfil.iniciais,
@@ -135,14 +130,8 @@ export function limparPerfil(perfil: Perfil): Perfil {
     ...(perfil.specsDeExemplo === undefined ? {} : { specsDeExemplo: perfil.specsDeExemplo }),
     ...(perfil.preparacao === undefined ? {} : { preparacao: limparPreparacao(perfil.preparacao) }),
     jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
-    specs: {
-      cpu: limparPeca(specs.cpu),
-      gpu: limparPeca(specs.gpu),
-      placa: specs.placa === null ? null : limparPeca(specs.placa),
-      fonte: specs.fonte === null ? null : { watts: specs.fonte.watts, certificacao: specs.fonte.certificacao },
-      ram: { gb: specs.ram.gb, mhz: specs.ram.mhz, modulos: specs.ram.modulos, ddr: specs.ram.ddr },
-      armazenamento: specs.armazenamento.map(({ nome, tipo, gb }) => ({ nome, tipo, gb })),
-    },
+    // v0.9.0: as peças levam o `baseId` (limparSpecsPerfil copia).
+    specs: limparSpecsPerfil(perfil.specs),
   };
 }
 

@@ -1,75 +1,144 @@
 import { useRef, useState } from 'react';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import { Button } from '@/components/ui/button';
-import { Aviso } from '../../components/Aviso';
 import { Painel } from '../../components/Painel';
 import { AcompanharJogoDialogo, PararDeAcompanharDialogo } from '../../components/jogos/DialogosJogos';
-import { basePecas, CERTIFICACOES, type PecaBase } from '../../data/exemplo';
+import { useNotasDaTela } from '../../dados';
+import { mediasDoPerfil, referenciasDoPerfil, ultimaRodada } from '../../data/derivados';
+import { CERTIFICACOES } from '../../data/exemplo';
+import type { PecaDaBase } from '../../domain/base';
 import { descricaoJogo } from '../../domain/jogos';
+import { chipsetDaPlaca } from '../../domain/nota';
 import {
-  AVISO_DDR5,
   chaveDisco,
   comPecaDaBase,
   detalhePeca,
   detalheRam,
   ERRO_WATTS,
-  foraDaBase,
   lerWatts,
   nomeFonte,
   nomeRam,
+  placaDigitada,
+  placaRelida,
+  semBaseId,
 } from '../../domain/pecas';
-import type { SpecsPerfil, TipoPeca } from '../../domain/tipos';
+import type { LinhaMedia, SpecsPerfil } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
 import { usePlataforma } from '../../platform/plataforma';
-import { BuscaPeca } from './BuscaPeca';
+import { BuscaPeca, type TipoBusca } from './BuscaPeca';
+import { CampoChipset, EditarPlaca, EditarRam } from './EditarPecas';
 import '../../components/jogos/jogos.css';
 import './MeuPc.css';
 
 interface ItemPc {
   chave: string;
-  tipo: TipoPeca;
+  /** CPU, GPU e discos: busca na base. Placa-mãe e RAM: digitadas (v0.9.0). */
+  edicao: TipoBusca | 'placa' | 'ram';
   rotulo: string;
   nome: string;
   detalhe: string;
-  /** v0.7.0: peça lida do PC que não casou com a base (ainda sem desempenho pra nota). */
+  /** v0.9.0: peça sem `baseId` (não casou com a base nem foi escolhida nela). Só CPU, GPU e discos. */
   fora: boolean;
+  /** A placa sem chipset conhecido: o Select de chipset aparece na linha. */
+  semChipset?: boolean;
+  /** "Acima ou abaixo da média" da última rodada (CPU, GPU e o disco testado). */
+  medias?: LinhaMedia[];
+  /** A peça atual (pra a busca marcar a "Atual"). */
+  atual?: { nome: string; baseId?: string };
+  /** Valor medido na última rodada (referência dos "similares" quando a peça está fora da base). */
+  referencia?: number;
 }
 
-function itensDe(s: SpecsPerfil): ItemPc[] {
-  const fora = (nome: string, tipo: TipoPeca) => foraDaBase(nome, tipo, basePecas);
+function itensDe(
+  s: SpecsPerfil,
+  medias: ReturnType<typeof mediasDoPerfil>,
+  referencias: ReturnType<typeof referenciasDoPerfil>,
+): ItemPc[] {
+  const chipset = chipsetDaPlaca(s.placa);
   return [
-    { chave: 'cpu', tipo: 'cpu', rotulo: 'CPU', nome: s.cpu.nome, detalhe: detalhePeca(s.cpu), fora: fora(s.cpu.nome, 'cpu') },
-    { chave: 'gpu', tipo: 'gpu', rotulo: 'GPU', nome: s.gpu.nome, detalhe: detalhePeca(s.gpu), fora: fora(s.gpu.nome, 'gpu') },
+    {
+      chave: 'cpu',
+      edicao: 'cpu',
+      rotulo: 'CPU',
+      nome: s.cpu.nome,
+      detalhe: detalhePeca(s.cpu),
+      fora: semBaseId(s.cpu),
+      medias: medias.cpu,
+      atual: s.cpu,
+      referencia: referencias.cpu,
+    },
+    {
+      chave: 'gpu',
+      edicao: 'gpu',
+      rotulo: 'GPU',
+      nome: s.gpu.nome,
+      detalhe: detalhePeca(s.gpu),
+      fora: semBaseId(s.gpu),
+      medias: medias.gpu,
+      atual: s.gpu,
+      referencia: referencias.gpu,
+    },
     {
       chave: 'placa',
-      tipo: 'placa',
+      edicao: 'placa',
       rotulo: 'Placa-mãe',
       nome: s.placa?.nome ?? 'Não sei',
-      detalhe: s.placa ? detalhePeca(s.placa) : 'Escolha na base quando souber.',
-      fora: s.placa ? fora(s.placa.nome, 'placa') : false,
+      detalhe: chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: escolha abaixo.',
+      fora: false,
+      semChipset: !chipset,
     },
     {
       chave: 'ram',
-      tipo: 'ram',
+      edicao: 'ram',
       rotulo: 'RAM',
       nome: nomeRam(s.ram),
       detalhe: detalheRam(s.ram),
-      fora: fora(nomeRam(s.ram), 'ram'),
+      fora: false,
     },
     ...s.armazenamento.map((a, i) => ({
       chave: chaveDisco(i),
-      tipo: 'armazenamento' as const,
+      edicao: 'armazenamento' as const,
       rotulo: 'Armazenamento',
       nome: a.nome,
       detalhe: a.tipo,
-      fora: fora(a.nome, 'armazenamento'),
+      fora: semBaseId(a),
+      // A nota testa o primeiro disco (o do sistema).
+      medias: i === 0 ? medias.disco : undefined,
+      atual: a,
+      referencia: i === 0 ? referencias.disco : undefined,
     })),
   ];
+}
+
+/** "Na média do Ryzen 7 5700X (+1%)"; na CPU, "Single: … · Multi: …". Bem abaixo: em aviso. */
+function LinhaDaMedia({ medias }: { medias: readonly LinhaMedia[] }) {
+  const muitoAbaixo = medias.find((m) => m.aviso);
+  return (
+    <span className={muitoAbaixo ? 'meupc-media cor-aviso' : 'meupc-media'}>
+      {medias.map((m) => (medias.length > 1 ? `${m.rotulo}: ${m.texto}` : m.texto)).join(' · ')}
+      {muitoAbaixo ? (
+        <>
+          {'. '}
+          <strong>{muitoAbaixo.aviso}</strong>
+        </>
+      ) : null}
+    </span>
+  );
 }
 
 export function MeuPc() {
   const { perfil, atualizarPerfil, abrirBoasVindas, abrirPreparacao } = usePerfil();
   const specs = perfil.specs;
+  // A linha da média é da última rodada da tela (as de exemplo ou as salvas). Com "Dados de exemplo"
+  // ligado e as peças já trocadas (perfil real, sem o selo EXEMPLO), a média da rodada de exemplo não
+  // aparece nas peças reais.
+  const { rodadas, notas, exemplo } = useNotasDaTela();
+  const ultima = ultimaRodada(rodadas);
+  const misturada = exemplo && !perfil.specsDeExemplo;
+  const notaUltima = ultima ? notas.get(ultima.id) : undefined;
+  const medias = misturada ? {} : mediasDoPerfil(notaUltima, specs);
+  // Peça fora da base: o valor medido na última rodada é a referência dos "similares" da busca.
+  const referencias = misturada ? {} : referenciasDoPerfil(ultima, notaUltima, specs);
   const [aberta, setAberta] = useState<string | null>(null);
   const acompanharRef = useRef<HTMLButtonElement>(null);
   // O campo guarda o texto digitado (pode estar vazio ou errado no meio da edição); o perfil só
@@ -97,7 +166,7 @@ export function MeuPc() {
           setAvisoLeitura('Não deu pra ler as peças deste PC. Escolha cada uma na base.');
           return;
         }
-        mudarSpecs((s) => ({ ...lidas, placa: lidas.placa ?? s.placa, fonte: s.fonte }));
+        mudarSpecs((s) => ({ ...lidas, placa: placaRelida(lidas.placa, s.placa), fonte: s.fonte }));
         setAvisoLeitura('Peças lidas do PC e atualizadas.');
       })
       .catch(() => setAvisoLeitura('Não deu pra ler as peças deste PC. Escolha cada uma na base.'))
@@ -109,19 +178,8 @@ export function MeuPc() {
     atualizarPerfil((p) => ({ ...p, specs: mudar(p.specs), specsDeExemplo: false }));
   }
 
-  function trocar(chave: string, peca: PecaBase) {
-    if (chave === 'fonte') {
-      const novosWatts = peca.watts ?? (typeof lidos === 'number' ? lidos : null);
-      const novaCertificacao = peca.certificacao ?? certificacao;
-      if (novosWatts !== null) setWatts(String(novosWatts));
-      setCertificacao(novaCertificacao);
-      mudarSpecs((s) => ({
-        ...s,
-        fonte: novosWatts !== null ? { watts: novosWatts, certificacao: novaCertificacao } : s.fonte,
-      }));
-    } else {
-      mudarSpecs((s) => comPecaDaBase(s, chave, peca));
-    }
+  function trocar(chave: string, peca: PecaDaBase) {
+    mudarSpecs((s) => comPecaDaBase(s, chave, peca));
     setAberta(null);
   }
 
@@ -137,7 +195,7 @@ export function MeuPc() {
     if (specs.fonte) mudarSpecs((s) => ({ ...s, fonte: s.fonte ? { ...s.fonte, certificacao: c } : null }));
   }
 
-  const itens = itensDe(specs);
+  const itens = itensDe(specs, medias, referencias);
   const textoFonte = nomeFonte(specs.fonte);
 
   return (
@@ -150,7 +208,6 @@ export function MeuPc() {
           </p>
         </div>
         <div className="meupc-topo">
-          <p className="meupc-ddr4">Por enquanto só DDR4.</p>
           {plataforma.tipo === 'desktop' ? (
             <Button type="button" variant="outline" onClick={lerDoPc} disabled={lendo} aria-busy={lendo}>
               {lendo ? 'Lendo as peças…' : 'Ler do PC de novo'}
@@ -168,12 +225,11 @@ export function MeuPc() {
         {avisoLeitura}
       </p>
 
-      {specs.ram.ddr === 'DDR5' ? <Aviso>{AVISO_DDR5}</Aviso> : null}
-
       <Painel titulo="Peças" exemplo={Boolean(perfil.specsDeExemplo)}>
         <ul className="meupc-lista">
           {itens.map((item) => {
             const idBusca = `busca-${item.chave}`;
+            const fechar = () => setAberta(null);
             return (
               <li key={item.chave} className="meupc-item">
                 <div className="meupc-linha">
@@ -182,12 +238,13 @@ export function MeuPc() {
                     <span className="meupc-nome">
                       {item.nome}
                       {item.fora ? (
-                        <span className="etiqueta etiqueta--aviso meupc-fora" title="Esta peça ainda não está na base de peças">
+                        <span className="etiqueta etiqueta--aviso meupc-fora" title="Esta peça não está na base de peças">
                           fora da base
                         </span>
                       ) : null}
                     </span>
                     <span className="meupc-detalhe">{item.detalhe}</span>
+                    {item.medias ? <LinhaDaMedia medias={item.medias} /> : null}
                   </span>
                   <Button
                     type="button"
@@ -201,15 +258,44 @@ export function MeuPc() {
                     Trocar peça
                   </Button>
                 </div>
-                {aberta === item.chave ? (
-                  <BuscaPeca
-                    id={idBusca}
-                    tipo={item.tipo}
-                    rotuloTipo={item.rotulo}
-                    nomeAtual={item.nome}
-                    foraDaBase={item.fora}
-                    aoEscolher={(p) => trocar(item.chave, p)}
+                {item.semChipset ? (
+                  <CampoChipset
+                    className="meupc-chipset"
+                    valor=""
+                    aoMudar={(c) => mudarSpecs((s) => ({ ...s, placa: placaDigitada(s.placa?.nome ?? '', c) }))}
+                    dica="A nota da placa-mãe vem do chipset."
                   />
+                ) : null}
+                {aberta === item.chave ? (
+                  item.edicao === 'ram' ? (
+                    <EditarRam
+                      id={idBusca}
+                      atual={specs.ram}
+                      aoEscolher={(ram) => {
+                        mudarSpecs((s) => ({ ...s, ram }));
+                        fechar();
+                      }}
+                    />
+                  ) : item.edicao === 'placa' ? (
+                    <EditarPlaca
+                      id={idBusca}
+                      atual={specs.placa}
+                      aoEscolher={(placa) => {
+                        mudarSpecs((s) => ({ ...s, placa }));
+                        fechar();
+                      }}
+                    />
+                  ) : (
+                    <BuscaPeca
+                      id={idBusca}
+                      tipo={item.edicao}
+                      rotuloTipo={item.rotulo}
+                      atual={item.atual ?? null}
+                      foraDaBase={item.fora}
+                      referencia={item.referencia}
+                      aoEscolher={(p) => trocar(item.chave, p)}
+                    />
+                  )
                 ) : null}
               </li>
             );
@@ -222,17 +308,6 @@ export function MeuPc() {
                 <span className="meupc-nome">{textoFonte}</span>
                 <span className="meupc-detalhe">Edite os watts e a certificação se não bater com a sua.</span>
               </span>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-expanded={aberta === 'fonte'}
-                aria-controls={aberta === 'fonte' ? 'busca-fonte' : undefined}
-                aria-label="Editar: Fonte"
-                onClick={() => setAberta(aberta === 'fonte' ? null : 'fonte')}
-              >
-                Editar
-              </Button>
             </div>
             <div className="meupc-fonte-campos">
               <CampoNumero
@@ -251,15 +326,6 @@ export function MeuPc() {
                 opcoes={CERTIFICACOES.map((c) => ({ valor: c, rotulo: c }))}
               />
             </div>
-            {aberta === 'fonte' ? (
-              <BuscaPeca
-                id="busca-fonte"
-                tipo="fonte"
-                rotuloTipo="Fonte"
-                nomeAtual={specs.fonte ? textoFonte : ''}
-                aoEscolher={(p) => trocar('fonte', p)}
-              />
-            ) : null}
           </li>
         </ul>
       </Painel>

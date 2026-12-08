@@ -1,0 +1,860 @@
+{
+ "grupo": "cpus-gpus",
+ "verificador": "verificacao-cpus-gpus",
+ "dataVerificacao": "2026-11-27",
+ "arquivosConferidos": [
+  "cpus.json",
+  "threadripper.json",
+  "gpus-nvidia.json",
+  "gpus-amd.json",
+  "igpus.json"
+ ],
+ "cobertura": {
+  "cpus": "100% dos números (110 valores + 8 provisórias) e os 2 topos",
+  "threadripper": "7 de 7 registros, 13 métricas",
+  "gpusDedicadas": "72 de 72",
+  "igpus": "9 de 9 (8 com número)"
+ },
+ "confirmacoes": {
+  "cpus": "Todos os 221 números do validador citados em cpus.json (fontes principal e conferência, x86.fr e V3) foram reconferidos por script nos snapshots: valor, nome exato da linha e página de threads nativos batem (209 por nome exato + 12 com sufixo do CPU-Z: '4-Core', 'w/', 3350G). Nenhum erro de leitura. Wccftech (5600X3D 623/4666; 9950X3D linha 'Default' 910/17260, e não a linha PBO 915/18084; 5700G 613/6128; 5800X/5900X/5950X/5800X3D/5600X) conferida nos snapshots. Topo AMD: 9950X3D single 869 (maior AMD na /bench/1; 9950X 863) e 9950X3D2 multi 17182 (/bench/32; EPYC 4585PX 17269 fica fora por ser servidor) conferidos. Ressalva: no multi, 9950X3D2 17182, 9950X 17019 e 9950X3D 17017 estão a menos de 1% entre si, dentro do ruído do agregado.",
+  "threadripper": "Todos os 13 números de threadripper.json conferidos: 29 páginas de envio do validador relidas por script (versão '2017.1 (x64)', threads, single, multi, clock, placa e RAM batem com o registro); imagens abertas e lidas de novo: overclocking.com multi (9980X 57304, 7980X 49856) e single (856, 788), LanOC graph07 (845,2) e graph08 (56499), 驱动之家 7980X padrão (47466,8 / 742,7, 'Version 17.01.64'), PC Unboxing 7995WX ES (60259,5 / 715,3, 'All Cores', 17.01.64); tabela Hardware & Co em texto (9980X 854/56108; 7980X 767/49935, subtítulo 17.01.64). Medianas recalculadas: 9985WX 62020/822, 9980X 56499/854, 7995WX 56619/680, 7980X 48792,75/767, 7985WX 45585/724, todas certas. Os envios 3lh3f8 e 0y772g (nome genérico 'AMD Ryzen Threadripper') são mesmo 7980X ('CPU Name AMD Ryzen Threadripper 7980X 64-Cores'). 9995WX segue estimativa (nova busca na web também não achou CPU-Z dele; só Cinebench, PassMark e Geekbench).",
+  "gpus": "Todas as 72 GPUs dedicadas (40 NVIDIA + 32 AMD/Intel) recalculadas a partir das 9.011 páginas de envio salvas: mediana, n e faixa batem 100%; todos os envios usados são FurMark (GL), OpenGL, 1920x1080, 60000 ms, Windows, do device ID declarado. Device IDs NVIDIA conferidos no pci.ids (todos de desktop; 2C09 é 'GB203 GeForce RTX 5070'; 2544 é 'GA106 GeForce RTX 3060' sem VRAM, por isso a 3060 8 GB segue estimativa). Conferência Geeks3D (5090 29743, 5070 Ti 16850, 5070 16508, 3080 8308, 7900 XTX 21070) bate no snapshot. As inversões 3080 < 3070 Ti, 4080 SUPER < 4080, 4070 Ti = 4070 Ti SUPER e 5070 = 5070 Ti aparecem também na média da Geeks3D: são do próprio FurMark 2 (limite de potência), não erro de coleta. Topo GPU: RTX 5090 30172,5 confirmado.",
+  "igpus": "As 8 medianas de iGPU recalculadas das 400 páginas de envio: medianas gerais e dos grupos 'alto' batem exatamente (2200G 724, 2400G 715,5, 3200G 745, 3400G 701, 4600G 911, 5600G 942, 5600GT 823, 5700G 845). Clock máximo do iGPU de cada envio conferido (OC excluído certo). Resposta para o usuário ('saiu abaixo em qual teste?'): é no FurMark 2 OpenGL 1080p da gpumagick. O 3400G fica abaixo do 3200G na mediana geral (662 x 741 com todos os envios válidos) e no grupo alto (701 x 745). Já o 2400G fica ACIMA do 2200G na mediana geral (675,5 x 616) e só cai abaixo depois do corte em 2 grupos (715,5 x 724), ou seja, a inversão 2400G/2200G é efeito do método, não do dado bruto. Em todos os casos a diferença está dentro do IC95% e a causa provável é memória (canal único/duplo, frequência), que a gpumagick não mostra."
+ },
+ "correcoes": [
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-7-2700",
+   "metrica": "cpuz_st",
+   "veredito": "derrubado",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": 394
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 432.8,
+    "nFontes": 2,
+    "faixa": {
+     "min": 394,
+     "max": 471.6
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "DERRUBADA a provisória 394 como fonte única: além de vir só da CPU-Monkey, é implausível (o 2700 é Zen+ a 4,1 GHz e ficaria abaixo do 2600 de 3,9 GHz, que tem 424 no validador, e do 1700X de 3,8 GHz, que tem 403 na própria CPU-Monkey). O número 394 existe sim na página (confirmado no snapshot da página do 2700 e na do 1700), mas a LanOC, com 17.01.64 declarado, dá 471,6. Nova provisória = mediana das duas (432,8), com faixa larga. Continua estimativa.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_7_2700",
+     "valor": 394,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 7 2700 394'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_7_2700.html"
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 471.6,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R7 2700' = 471.6"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-5600x3d",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": 623
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 593.5,
+    "nFontes": 2,
+    "faixa": {
+     "min": 564,
+     "max": 623
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "O 623 da Wccftech foi conferido no snapshot (está certo), mas a bancada da Wccftech roda acima do validador nos X3D (5800X3D 640 x 591). A CPU-Monkey, que acompanha o validador quase 1:1, dá 564. Coerência: 5700X3D 526 (4,1 GHz) < 5600X3D (4,4 GHz) < 5800X3D 591 (4,5 GHz), o que favorece algo perto de 565-580. Nova provisória = mediana 593,5 (faixa 564-623). Continua estimativa.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://wccftech.com/review/amd-ryzen-5-5600x3d-cpu-review-the-best-budget-gaming-chip-for-am4/3/",
+     "valor": 623,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 5600X3D' (data-text 'Single-Thread 623')",
+     "versaoTeste": "CPU-Z (versão não informada)",
+     "versaoConfirmada": false,
+     "condicoes": "Bancada Wccftech; nessa bancada o 5800X3D dá 640 contra 591 no validador (+8%).",
+     "dataPublicacao": "2023-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/cpus/reviews/wccf-5600x3d-p3.html"
+    },
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_5600x3d",
+     "valor": 564,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 5600X3D 564'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_5600x3d.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-3-3300x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": 490
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 503.75,
+    "nFontes": 2,
+    "faixa": {
+     "min": 490,
+     "max": 517.5
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "O 490 da Digital Citizen não pôde ser conferido (snapshot é a tela do Cloudflare). A LanOC (17.01.64 declarado) dá 517,5. Nova provisória = mediana 503,75.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.digitalcitizen.life/amd-ryzen-3-3300x-review/",
+     "valor": 490,
+     "papel": "faixa",
+     "origem": "trecho_busca",
+     "idNaFonte": "texto da review (Digital Citizen)",
+     "versaoTeste": "CPU-Z (versão não informada no trecho)",
+     "versaoConfirmada": false,
+     "condicoes": "Página com desafio anti-robô (o snapshot do coletor é a página do Cloudflare, sem o número). NÃO VERIFICÁVEL pelo verificador.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": null
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 517.5,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen 3 3300X' = 517.5"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-3-3100",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": 457
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 464.95,
+    "nFontes": 2,
+    "faixa": {
+     "min": 457,
+     "max": 472.9
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "457 confirmado no snapshot da CPU-Monkey do coletor. Somada a LanOC (472,9, 17.01.64). Nova provisória = mediana 464,95.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_3_3100",
+     "valor": 457,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 3 3100 457'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Página aberta pelo coletor; valor reconferido no snapshot dele. Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/cpus/reviews/cpumonkey-3100.html"
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 472.9,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen 3 3100' = 472.9"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-9-3950x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "metadado_fonte",
+   "antes": {
+    "medianaProvisoria": 523,
+    "origem": "trecho_busca",
+    "snapshot": null
+   },
+   "depois": {
+    "medianaProvisoria": 523,
+    "origem": "pagina_aberta",
+    "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_9_3950x.html"
+   },
+   "evidencia": "Valor 523 CONFIRMADO na página aberta pelo verificador (seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 9 3950X 523'). Só muda a origem para pagina_aberta e o snapshot. Coerente com 3900X 521 e 3800X 514 do validador.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_9_3950x",
+     "valor": 523,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 9 3950X 523'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_9_3950x.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-7-1700",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "metadado_fonte",
+   "antes": {
+    "medianaProvisoria": 390,
+    "origem": "trecho_busca",
+    "snapshot": null
+   },
+   "depois": {
+    "medianaProvisoria": 390,
+    "origem": "pagina_aberta",
+    "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_7_1700.html"
+   },
+   "evidencia": "Valor 390 CONFIRMADO na página do 1700 baixada pelo verificador. Muda só origem e snapshot. A LanOC não tem o 1700 (tem o 1700X com 428).",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_7_1700",
+     "valor": 390,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 7 1700 390'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_7_1700.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-pro-3350g",
+   "metrica": "cpuz_mt",
+   "veredito": "corrigido",
+   "tipo": "marcar_estimativa",
+   "antes": {
+    "valor": 2117,
+    "estimativa": false
+   },
+   "depois": {
+    "valor": 2117,
+    "estimativa": true
+   },
+   "evidencia": "O 2117 está na /bench/8 (posição 52), mas na linha 'AMD Ryzen 5 3350G', SEM 'PRO'. O CPU-Z lê o nome gravado no chip; os chips PRO normalmente aparecem com 'PRO' (ex.: 'AMD Ryzen 5 PRO 3400GE w/' na mesma página). O casamento com o PRO 3350G é inferência do coletor, por isso deve ficar estimativa=true.",
+   "fontesNovasOuAtualizadas": []
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-3600xt",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 520,
+    "nFontes": 1,
+    "faixa": {
+     "min": 520,
+     "max": 520
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. CPU-Monkey (página aberta) dá 520; também aparece como vizinho na página do 3950X. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_3600xt",
+     "valor": 520,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 3600XT 520'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_3600xt.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-7-3800xt",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 527,
+    "nFontes": 1,
+    "faixa": {
+     "min": 527,
+     "max": 527
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. CPU-Monkey dá 527. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_7_3800xt",
+     "valor": 527,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 7 3800XT 527'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_7_3800xt.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-1600x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 428.9,
+    "nFontes": 2,
+    "faixa": {
+     "min": 415,
+     "max": 442.8
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. Duas pistas: CPU-Monkey 415 e LanOC 442,8. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_1600x",
+     "valor": 415,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 1600X 415'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_1600x.html"
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 442.8,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R5 1600X' = 442.8"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-7-1700x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 415.5,
+    "nFontes": 2,
+    "faixa": {
+     "min": 403,
+     "max": 428
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. CPU-Monkey 403 e LanOC 428. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_7_1700x",
+     "valor": 403,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 7 1700X 403'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_7_1700x.html"
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 428,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R7 1700X' = 428"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-7-1800x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 439,
+    "nFontes": 1,
+    "faixa": {
+     "min": 439,
+     "max": 439
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador e sem single na página da CPU-Monkey. Só LanOC: 439. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 439,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R7 1800X' = 439"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-1500x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 431.2,
+    "nFontes": 1,
+    "faixa": {
+     "min": 431.2,
+     "max": 431.2
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. Só LanOC: 431,2. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 431.2,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R5 1500X' = 431.2"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-3-1300x",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 434.4,
+    "nFontes": 1,
+    "faixa": {
+     "min": 434.4,
+     "max": 434.4
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha no validador. Só LanOC: 434,4. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 434.4,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R3 1300X' = 434.4"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-3-1300x",
+   "metrica": "cpuz_mt",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 1594,
+    "nFontes": 1,
+    "faixa": {
+     "min": 1594,
+     "max": 1594
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha na /bench/4 do validador. CPU-Monkey dá 1594 (o multi da CPU-Monkey fica ~2% acima do validador nos modelos que os dois têm). Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_3_1300x",
+     "valor": 1594,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Multi-Core', linha 'AMD Ryzen 3 1300X 1594'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_3_1300x.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-3-1200",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 379.9,
+    "nFontes": 2,
+    "faixa": {
+     "min": 375,
+     "max": 384.8
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha na /bench/1. CPU-Monkey 375 e LanOC 384,8. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_3_1200",
+     "valor": 375,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 3 1200 375'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_3_1200.html"
+    },
+    {
+     "url": "https://lanoc.org/review/cpus/amd-threadripper-9980x-and-9970x?showall=1",
+     "papel": "faixa",
+     "origem": "imagem_lida",
+     "versaoTeste": "17.01.64",
+     "versaoConfirmada": true,
+     "condicoes": "Gráfico 'CPUz Benchmark - Single Thread' (graph07.png) da review do 9980X/9970X. Procedimento declarado: \"CPUz's built-in benchmark on 17.01.64 version\". Os chips AM4 foram medidos em sessões antigas do laboratório e repetidos no gráfico; plataforma/BIOS/memória dos AM4 não descritas. Um laboratório só; fica em geral 0 a 8% acima do validador (2600: 424,9 x 424; 5600X: 645,2 x 623; 2700X: 492,1 x 456).",
+     "dataPublicacao": "2025-07-30",
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/threadripper/img/lanoc9k_graph07.png",
+     "valor": 384.8,
+     "idNaFonte": "gráfico graph07.png, barra 'AMD Ryzen R3 1200' = 384.8"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-1400",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 357,
+    "nFontes": 1,
+    "faixa": {
+     "min": 357,
+     "max": 357
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha na /bench/1. CPU-Monkey 357. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_1400",
+     "valor": 357,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 1400 357'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_1400.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-2400g",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 404,
+    "nFontes": 1,
+    "faixa": {
+     "min": 404,
+     "max": 404
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha na /bench/1. CPU-Monkey 404. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_2400g",
+     "valor": 404,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 2400G 404'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_2400g.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "cpus.json",
+   "id": "amd-ryzen-5-3500",
+   "metrica": "cpuz_st",
+   "veredito": "corrigido",
+   "tipo": "preencher_mediana_provisoria",
+   "antes": {
+    "valor": null,
+    "medianaProvisoria": null
+   },
+   "depois": {
+    "valor": null,
+    "medianaProvisoria": 483,
+    "nFontes": 1,
+    "faixa": {
+     "min": 483,
+     "max": 483
+    },
+    "amostraPequena": true,
+    "estimativa": true,
+    "metodo": "review"
+   },
+   "evidencia": "Sem linha na /bench/1. CPU-Monkey 483. Proposta: valor continua null; preencher medianaProvisoria, amostraPequena=true, estimativa=true.",
+   "fontesNovasOuAtualizadas": [
+    {
+     "url": "https://www.cpu-monkey.com/en/cpu-amd_ryzen_5_3500",
+     "valor": 483,
+     "papel": "faixa",
+     "origem": "pagina_aberta",
+     "idNaFonte": "seção 'CPU-Z Benchmark 17 Single-Core', linha 'AMD Ryzen 5 3500 483'",
+     "versaoTeste": "'CPU-Z Benchmark 17' (rótulo da CPU-Monkey)",
+     "versaoConfirmada": false,
+     "condicoes": "Agregador CPU-Monkey, método não documentado. Baixado pelo verificador com curl + User-Agent de navegador (HTTP 200; o bloqueio citado pelo coletor não se repetiu). Nos modelos que também estão no validador, o single da CPU-Monkey bate quase igual (5600X 624 x 623; 3600 488 x 488; 2600 424 x 424; 2700X 457 x 456): parece derivar da mesma base, então NÃO é fonte independente do validador, mas é a melhor pista para quem não tem linha lá.",
+     "dataPublicacao": null,
+     "dataDado": null,
+     "dataAcesso": "2026-11-27",
+     "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/cpumonkey/cm_cpu-amd_ryzen_5_3500.html"
+    }
+   ]
+  }
+ ],
+ "notas": [
+  "CPU-Monkey NÃO bloqueia scripts hoje: com curl + User-Agent de navegador, as 29 páginas pedidas voltaram 200 (snapshots em snapshots/verificacao-cpus-gpus/cpumonkey/). A observação 'CPU-Monkey (bloqueou scripts)' repetida nos registros vazios de cpus.json está desatualizada; dá para usar a CPU-Monkey como pista (faixa/estimativa) para os single-thread vazios, sabendo que ela parece espelhar o validador.",
+  "A LanOC (graph07/graph08 da review do 9980X, 17.01.64 declarado) tem o single de 20 Ryzen AM4, inclusive vários vazios em cpus.json. O coletor de CPU não usou essa fonte. Os multi dos AM4 menores estão cortados na imagem (1300X, 1200, 3400G etc.) e não foram usados.",
+  "FurMark ROG e build x32 entraram nas medianas de GPU (ROG: 14 de 100 envios na RTX 5090, 7 na 4070 Ti, 3 na 7900 XTX). Tirar ROG, x32 e versões < 2.9 muda no máximo 1,4% (7900 XTX 22599 -> 22292; 5090 30172,5 -> 30310,5 sem ROG). Não mudei nada; vale decidir uma regra única de versão antes de consolidar.",
+  "9985WX (maior Threadripper com número, 62020): números certos, mas 3 dos 5 envios são da mesma máquina, com TODOS os núcleos lidos a 4690-4692 MHz (clock fixo, talvez ajuste manual); a amostra real é de ~2 PCs. amostraPequena=true está certo. O 9980X (56499, 3 reviews independentes) é o Threadripper com a confirmação mais forte.",
+  "7980X: o print 'padrão' do 驱动之家 mostra 5512 MHz no núcleo 0 (acima do boost oficial de 5,1 GHz), mas a nota (47466,8) é a menor das 4; parece leitura instantânea de clock, não OC. Mantido.",
+  "Multi do 5600T (4739) acima do 5600X (4696) e PRO 4750G = 4700G (5519) no x86.fr: os valores estão mesmo nas páginas; é o agregado do validador, não erro de coleta.",
+  "NÃO VERIFICÁVEIS (fonte bloqueia script; o snapshot salvo é a tela do Cloudflare): Digital Citizen 3300X 490 st e 2699 mt, 5600X 637, 5600 613, 3600 470, 3600X 502, 3100 2535. Todas são só faixa/conferência; o único caso em que eram a base de uma provisória (3300X st) foi tratado nas correções."
+ ],
+ "scriptsVerificador": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/verif-cg/ (parse.cjs, chk.cjs, subs.cjs, wccf.cjs, ig.cjs, gp.cjs, gpchk.cjs, cm.cjs)",
+ "snapshotsNovos": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/verificacao-cpus-gpus/"
+}

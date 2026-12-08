@@ -12,9 +12,10 @@ import {
 } from '@/components/ui/dialog';
 import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
-import { useDados, useRodadasDaTela } from '../../dados';
-import { emOrdemDeData, nomeCurto, notaDaRodada } from '../../data/derivados';
+import { useDados, useNotasDaTela } from '../../dados';
+import { emOrdemDeData, nomeCurto } from '../../data/derivados';
 import { fmt, fmtData, fmtDataHora } from '../../domain/formato';
+import { textoNotaGeral, type NotaDaRodada } from '../../domain/nota';
 import { textoMudancas } from '../../domain/mudancas';
 import { IDS_BENCH } from '../../domain/rodada';
 import type { Condicoes, Rodada } from '../../domain/tipos';
@@ -58,6 +59,16 @@ function resumoTestes(r: Rodada): string {
     soArquivo ? `${soArquivo} só com o arquivo` : null,
   ].filter(Boolean);
   return `${daBateria.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+}
+
+/** v0.9.0: a nota geral calculada da rodada, ao lado do nome (nos dois modos). */
+function NotaDaLinha({ nota }: { nota: NotaDaRodada | undefined }) {
+  return (
+    <p className="rodada-nota">
+      <span className="rodada-nota-num">{nota ? textoNotaGeral(nota.geral) : '—'}</span>
+      <span className="rodada-nota-rotulo">nota</span>
+    </p>
+  );
 }
 
 /** v0.8.0 (Parte 3): "Mudou: pasta térmica (GPU), …" / "Nada mudou" / "Linha de base". Rodada antiga: nada. */
@@ -137,13 +148,13 @@ function CompararCom({ rodada, outras }: { rodada: Rodada; outras: readonly Roda
 
 function RodadasExemplo() {
   const irPara = useIrPara();
-  const rodadas = emOrdemDeData(useRodadasDaTela().rodadas);
+  const { rodadas: daTela, notas } = useNotasDaTela();
+  const rodadas = emOrdemDeData(daTela);
 
   return (
     <Painel titulo="Histórico" exemplo>
       <ul className="rodadas-lista">
         {rodadas.map((r) => {
-          const nota = notaDaRodada(r.id);
           const faltam = testesQueFaltam(r);
           return (
             <li key={r.id} className="rodada">
@@ -162,10 +173,7 @@ function RodadasExemplo() {
                   <LinhaMudancas rodada={r} />
                   <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
                 </div>
-                <p className="rodada-nota">
-                  <span className="rodada-nota-num">{nota === null ? '—' : fmt(nota)}</span>
-                  <span className="rodada-nota-rotulo">nota</span>
-                </p>
+                <NotaDaLinha nota={notas.get(r.id)} />
               </div>
               <div className="botoes">
                 <Button type="button" variant="outline" size="sm" onClick={() => irPara('nota', { rodadaId: r.id })}>
@@ -182,7 +190,8 @@ function RodadasExemplo() {
 }
 
 function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDepoisDeExcluir: () => void }) {
-  const { rodadas, carregando, abrirPastaRodada } = useDados();
+  const { carregando, abrirPastaRodada } = useDados();
+  const { rodadas, notas } = useNotasDaTela();
   const irPara = useIrPara();
   const [mensagem, setMensagem] = useState('');
   const focoRef = useRef<HTMLHeadingElement>(null);
@@ -270,8 +279,18 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                   <LinhaMudancas rodada={r} />
                   <p className="rodada-condicoes">{resumoCondicoes(r.condicoes)}</p>
                 </div>
+                <NotaDaLinha nota={notas.get(r.id)} />
               </div>
               <div className="botoes">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-label={`Ver a nota da ${r.nome}`}
+                  onClick={() => irPara('nota', { rodadaId: r.id })}
+                >
+                  Ver nota
+                </Button>
                 {abrirPastaRodada ? (
                   <Button
                     type="button"

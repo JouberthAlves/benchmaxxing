@@ -118,7 +118,7 @@ function lowDe(ordenadosDesc: readonly number[], fracao: number): number {
 /**
  * Nome do PC "bate" com o do arquivo: as palavras de um estão todas no outro (sem marca e sem "16 GB"),
  * sem sobrar de um lado um sufixo de linha que o outro não tem (a RTX 4060 Ti não é a RTX 4060: a
- * mesma regra do `casarComBase`).
+ * mesma regra do casamento com a base, em `domain/base.ts`).
  */
 export function mesmoNomeDePeca(doPerfil: string, doArquivo: string): boolean {
   const limpar = (n: string) => palavrasDoNome(n.replace(/\b\d+\s*gb\b/gi, ' ')).filter((p) => p !== 'radeon' && p !== 'geforce');

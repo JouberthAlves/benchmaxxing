@@ -1,0 +1,3458 @@
+[
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 1700X Processor",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3800.0",
+  "tdp": "95",
+  "title": "AMDRyzen7PRO1700XProcessor",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 1200",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3400.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO1200",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 1700",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO1700",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 1600",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3600.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO1600",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 1500",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO1500",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 1300",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/29/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO1300",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 5355GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "9/5/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO5355GE",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-3-pro-5355ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 5755G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "9/5/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO5755G",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-7-pro-5755g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 5350GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO5350GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-3-pro-5350ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 5650GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO5650GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 5750GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "35",
+  "title": "AMDRyzen7PRO5750GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-7-pro-5750ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 5655G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "5/7/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO5655G",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-5-pro-5655g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 5650G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO5650G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 5355G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "9/5/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO5355G",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-3-pro-5355g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 5645",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO5645",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 5750G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO5750G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-7-pro-5750g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 5655GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "5/7/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO5655GE",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-5-pro-5655ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 PRO 5945",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "95.0",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "65",
+  "title": "AMDRyzen9PRO5945",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 5845",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO5845",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 5755GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "9/5/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "35",
+  "title": "AMDRyzen7PRO5755GE",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/5000-series/amd-ryzen-7-pro-5755ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 5350G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "6/1/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO5350G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-3-pro-5350g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 4650G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO4650G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-5-pro-4650g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 4750GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "35",
+  "title": "AMDRyzen7PRO4750GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-7-pro-4750ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 4350GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 6 Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO4350GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-3-pro-4350ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 4655GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "11/11/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO4655GE",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 4750G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO4750G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-7-pro-4750g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 4650GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO4650GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-5-pro-4650ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 4355GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 6 Graphics",
+  "lancamento": "Q4 2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO4355GE",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 4655G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "11/11/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO4655G",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 4350G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO4350G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-4000-series/amd-ryzen-3-pro-4350g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 4355G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "Q4 2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO4355G",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 3350G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO3350G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-3000-series/amd-ryzen-5-pro-3350g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 3400GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 11 Graphics",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO3400GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-3000-series/amd-ryzen-5-pro-3400ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 PRO 3900",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "65",
+  "title": "AMDRyzen9PRO3900",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 3400G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 11 Graphics",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO3400G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-3000-series/amd-ryzen-5-pro-3400g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 3700",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO3700",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 3200G",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO3200G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-3000-series/amd-ryzen-3-pro-3200g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 3600",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO3600",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 3200GE",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "9/30/2019",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3800.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO3200GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-3000-series/amd-ryzen-3-pro-3200ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 2600",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3900.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO2600",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 2700X",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "95",
+  "title": "AMDRyzen7PRO2700X",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 PRO 2700",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "65",
+  "title": "AMDRyzen7PRO2700",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 2200GE with Radeon™ Vega 8 Graphics",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "5/10/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3600.0",
+  "tdp": "35",
+  "title": "AMDRyzen3PRO2200GEwithRadeonVega8Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-2000-series/amd-ryzen-3-pro-2200ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 2400GE with Radeon™ Vega 11 Graphics",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 11 Graphics",
+  "lancamento": "5/10/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3800.0",
+  "tdp": "35",
+  "title": "AMDRyzen5PRO2400GEwithRadeonVega11Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-2000-series/amd-ryzen-5-pro-2400ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 PRO 2400G with Radeon™ Vega 11 Graphics",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 11 Graphics",
+  "lancamento": "5/10/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "boost": "3900.0",
+  "tdp": "65",
+  "title": "AMDRyzen5PRO2400GwithRadeonVega11Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-2000-series/amd-ryzen-5-pro-2400g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 PRO 2200G with Radeon™ Vega 8 Graphics",
+  "family": [
+   "Ryzen PRO"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "5/10/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen3PRO2200GwithRadeonVega8Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-2000-series/amd-ryzen-3-pro-2200g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 1600X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/11/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "95",
+  "title": "AMDRyzen51600X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-5-1600x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 1200",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/27/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3400.0",
+  "tdp": "65",
+  "title": "AMDRyzen31200",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-3-1200.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 1800X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "3/2/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "95",
+  "title": "AMDRyzen71800X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-7-1800x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 1700X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "3/2/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3800.0",
+  "tdp": "95",
+  "title": "AMDRyzen71700X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-7-1700x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 1500X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/11/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen51500X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-5-1500x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 1600 (AF)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3600.0",
+  "tdp": "65",
+  "title": "AMDRyzen51600AF",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-5-1600.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 1600",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/11/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3600.0",
+  "tdp": "65",
+  "title": "AMDRyzen51600",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-5-1600.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 1300X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/27/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen31300X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-3-1300x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 1700 Processor",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "3/2/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen71700Processor",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-7-1700.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 1400",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Summit Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/11/2017",
+  "processo": [
+   "14nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3400.0",
+  "tdp": "65",
+  "title": "AMDRyzen51400",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-1000-series/amd-ryzen-5-1400.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 5300G (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen35300GOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-3-5300g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5700",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "01/31/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen75700",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 5300GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen35300GEOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-3-5300ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 5900X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "11/5/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4800.0",
+  "tdp": "105",
+  "title": "AMDRyzen95900X",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "11/5/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600X",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600XT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "10/31/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600XT",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600xt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5605GE",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "35",
+  "title": "AMD Ryzen™ 5 5605GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5605ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 5305G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 3 5305G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-3-5305g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5800X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "11/5/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "105",
+  "title": "AMDRyzen75800X",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5800XT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Boxed Processor",
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/31/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4800.0",
+  "tdp": "105",
+  "title": "AMD Ryzen™ 7 5800XT",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800xt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5700X3D",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "01/08/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "105",
+  "title": "AMDRyzen75700X3D",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5705GE",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "35",
+  "title": "AMD Ryzen™ 7 5705GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5705ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5700X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/04/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen75700X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600GE",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "35",
+  "title": "AMDRyzen55600GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600F",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/16/25",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 5 5600F",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600f.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/04/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 5900XT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Boxed Processor",
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 16,
+  "threads": 32,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/31/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4800.0",
+  "tdp": "105",
+  "title": "AMD Ryzen™ 9 5900XT",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900xt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 5950X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 16,
+  "threads": 32,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "11/5/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4900.0",
+  "tdp": "105",
+  "title": "AMDRyzen95950X",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5950x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5500GT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "01/08/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen55500GT",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500gt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5500F",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/10/2026",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 5 5500F",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500f.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600T",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "10/31/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4500.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600T",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600t.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 5305GE",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMD Ryzen™ 3 5305GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-3-5305ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 5900 (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "1/12/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "65",
+  "title": "AMDRyzen95900OEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5800X3D",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/20/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4500.0",
+  "tdp": "105",
+  "title": "AMDRyzen75800X3D",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5500",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/04/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen55500",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5700GE",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "35",
+  "title": "AMDRyzen75700GE",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600GT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "01/08/2024",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen55600GT",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600gt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5605G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 5 5605G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5605g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5600X3D",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/07/2023",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "105",
+  "title": "AMDRyzen55600X3D",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600x3d.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5705G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 7 5705G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5705g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 5500X3D",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "90.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "6/5/2025",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "105",
+  "title": "AMD Ryzen™ 5 5500X3D",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5800 (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Vermeer"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "1/12/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen75800OEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 5700G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Cezanne"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "4/13/2021",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "65",
+  "title": "AMDRyzen75700G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 4600GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "35",
+  "title": "AMDRyzen54600GEOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-5-4600ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 4300G (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen34300GOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-3-4300g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 4700LE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "3/25/2026",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMD Ryzen™ 7 4700LE (OEM Only)",
+  "pagina": "https://www.amd.com/en/products/processors/desktops/ryzen/4000-series/amd-ryzen-7-4700le.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 4500",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/04/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "65",
+  "title": "AMDRyzen54500",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 4700G (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen74700GOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-7-4700g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 4600G",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen54600G",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-5-4600g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 4100",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/04/2022",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen34100",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 4300GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "35",
+  "title": "AMDRyzen34300GEOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-3-4300ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 4700GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Renoir"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Radeon™  Graphics",
+  "lancamento": "7/21/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "35",
+  "title": "AMDRyzen74700GEOEMOnly",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-7-4700ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3600",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen53600",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 3300X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "65",
+  "title": "AMDRyzen33300X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3300x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 3100",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "04/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3900.0",
+  "tdp": "65",
+  "title": "AMDRyzen33100",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3100.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 3200G with Radeon™ Vega 8 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen33200GwithRadeonVega8Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3200g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 3800X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4500.0",
+  "tdp": "105",
+  "title": "AMDRyzen73800X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3800x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3400G with Radeon™ RX Vega 11 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ RX Vega 11 Graphics",
+  "lancamento": "07/07/2019",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "65",
+  "title": "AMDRyzen53400GwithRadeonRXVega11Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3400g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3500 Processor (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 6,
+  "threads": 6,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "65",
+  "title": "AMDRyzen53500ProcessorOEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3600X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "95",
+  "title": "AMDRyzen53600X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3600XT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4500.0",
+  "tdp": "95",
+  "title": "AMDRyzen53600XT",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600xt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 3800XT",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/2020",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "105",
+  "title": "AMDRyzen73800XT",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3800xt.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 3200GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "12nm"
+  ],
+  "boost": "3800.0",
+  "tdp": "35",
+  "title": "AMDRyzen33200GEOEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 3950X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 16,
+  "threads": 32,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "07/07/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4700.0",
+  "tdp": "105",
+  "title": "AMDRyzen93950X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3950x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 3400GE (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Picasso"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 11 Graphics",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "12nm"
+  ],
+  "boost": "4000.0",
+  "tdp": "35",
+  "title": "AMDRyzen53400GEOEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 3900X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4600.0",
+  "tdp": "105",
+  "title": "AMDRyzen93900X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3900x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 3700X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "7/7/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4400.0",
+  "tdp": "65",
+  "title": "AMDRyzen73700X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3700x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 9 3900 Processor (OEM Only)",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Matisse"
+  ],
+  "nucleos": 12,
+  "threads": 24,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/24/2019",
+  "processo": [
+   "TSMC 7nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "65",
+  "title": "AMDRyzen93900ProcessorOEMOnly",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2600",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3900.0",
+  "tdp": "65",
+  "title": "AMDRyzen52600",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2400G with Radeon™ RX Vega 11 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ RX Vega 11 Graphics",
+  "lancamento": "2/12/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3900.0",
+  "tdp": "65",
+  "title": "AMDRyzen52400GwithRadeonRXVega11Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2400g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 2300X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/10/2018",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen32300X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-3-2300x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 2200GE with Radeon™ Vega 8 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3600.0",
+  "tdp": "35",
+  "title": "AMDRyzen32200GEwithRadeonVega8Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-3-2200ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 2700",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4100.0",
+  "tdp": "65",
+  "title": "AMDRyzen72700",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 2700E Processor",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "09/2018",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "45",
+  "title": "AMDRyzen72700EProcessor",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 3 2200G with Radeon™ Vega 8 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 4,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ Vega 8 Graphics",
+  "lancamento": "2/12/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3700.0",
+  "tdp": "65",
+  "title": "AMDRyzen32200GwithRadeonVega8Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-3-2200g.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2600E",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "09/2018",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "45",
+  "title": "AMDRyzen52600E",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2500X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "9/10/2018",
+  "processo": [
+   "12nm"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4000.0",
+  "tdp": "65",
+  "title": "AMDRyzen52500X",
+  "pagina": null
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2400GE with Radeon™ RX Vega 11 Graphics",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops"
+  ],
+  "codinome": [
+   "Raven Ridge"
+  ],
+  "nucleos": 4,
+  "threads": 8,
+  "tjmax": "95.0",
+  "igpu": "Radeon™ RX Vega 11 Graphics",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "14nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "3800.0",
+  "tdp": "35",
+  "title": "AMDRyzen52400GEwithRadeonRXVega11Graphics",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2400ge.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 5 2600X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 6,
+  "threads": 12,
+  "tjmax": "95.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4200.0",
+  "tdp": "95",
+  "title": "AMDRyzen52600X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600x.html"
+ },
+ {
+  "nomeAmd": "AMD Ryzen™ 7 2700X",
+  "family": [
+   "Ryzen"
+  ],
+  "formFactor": [
+   "Desktops",
+   "Boxed Processor"
+  ],
+  "codinome": [
+   "Pinnacle Ridge"
+  ],
+  "nucleos": 8,
+  "threads": 16,
+  "tjmax": "85.0",
+  "igpu": "Discrete Graphics Card Required",
+  "lancamento": "4/19/2018",
+  "processo": [
+   "12nm FinFET"
+  ],
+  "memoria": [
+   "DDR4"
+  ],
+  "boost": "4300.0",
+  "tdp": "105",
+  "title": "AMDRyzen72700X",
+  "pagina": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700x.html"
+ }
+]

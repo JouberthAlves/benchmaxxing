@@ -5,13 +5,13 @@
  */
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao } from './jogos';
-import type { IdPreparacao, Perfil, Preparacao, SpecsPerfil } from './tipos';
+import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil } from './tipos';
 
 /** Versão do formato do perfil gravado. */
 export const VERSAO_PERFIL = 1;
 
 const TIPOS_DISCO: readonly string[] = ['NVMe', 'SATA SSD', 'HD'];
-/** v0.7.0: DDR5 é aceita (o PC pode ter); ela só não tem nota ainda (a base é só DDR4). */
+/** DDR4 e DDR5 (v0.9.0: as duas têm nota). */
 const TIPOS_DDR: readonly string[] = ['DDR4', 'DDR5'];
 
 export function ehObjeto(v: unknown): v is Record<string, unknown> {
@@ -26,13 +26,22 @@ export function ehListaDensa(v: unknown): v is unknown[] {
   return Array.isArray(v) && Object.keys(v).length === v.length;
 }
 
+/** Teto do `baseId` (os ids da base têm menos de 60 caracteres). */
+export const MAX_BASE_ID = 80;
+
+/** v0.9.0: o `baseId`, quando há, é um texto curto que não é vazio. */
+function ehBaseIdOpcional(v: unknown): boolean {
+  return v === undefined || (typeof v === 'string' && v !== '' && v.length <= MAX_BASE_ID);
+}
+
 /** Peça (CPU, GPU, placa): objeto com nome string e detalhes de texto (detalhePeca lê os valores). */
 function ehPeca(v: unknown): boolean {
   return (
     ehObjeto(v) &&
     typeof v.nome === 'string' &&
     ehObjeto(v.detalhes) &&
-    Object.values(v.detalhes).every((d) => typeof d === 'string')
+    Object.values(v.detalhes).every((d) => typeof d === 'string') &&
+    ehBaseIdOpcional(v.baseId)
   );
 }
 
@@ -45,7 +54,13 @@ function ehRam(v: unknown): boolean {
 }
 
 function ehDisco(v: unknown): boolean {
-  return ehObjeto(v) && typeof v.nome === 'string' && TIPOS_DISCO.includes(v.tipo as string) && ehNumero(v.gb);
+  return (
+    ehObjeto(v) &&
+    typeof v.nome === 'string' &&
+    TIPOS_DISCO.includes(v.tipo as string) &&
+    ehNumero(v.gb) &&
+    ehBaseIdOpcional(v.baseId)
+  );
 }
 
 function ehFonte(v: unknown): boolean {
@@ -103,10 +118,38 @@ export function ehSpecsPerfil(specs: unknown): specs is SpecsPerfil {
     ehPeca(specs.gpu) &&
     (specs.placa === null || ehPeca(specs.placa)) &&
     ehRam(specs.ram) &&
-    Array.isArray(specs.armazenamento) &&
+    ehListaDensa(specs.armazenamento) &&
     specs.armazenamento.every(ehDisco) &&
     ehFonte(specs.fonte)
   );
+}
+
+function limparPeca(peca: Peca): Peca {
+  return {
+    tipo: peca.tipo,
+    nome: peca.nome,
+    detalhes: { ...peca.detalhes },
+    ...(peca.baseId === undefined ? {} : { baseId: peca.baseId }),
+  };
+}
+
+function limparDisco(d: Armazenamento): Armazenamento {
+  return { nome: d.nome, tipo: d.tipo, gb: d.gb, ...(d.baseId === undefined ? {} : { baseId: d.baseId }) };
+}
+
+/**
+ * Cópia só com os campos das peças (quem chama já conferiu com `ehSpecsPerfil`): extras não vão pro
+ * banco. Usada no perfil e nas peças gravadas na rodada (v0.9.0).
+ */
+export function limparSpecsPerfil(specs: SpecsPerfil): SpecsPerfil {
+  return {
+    cpu: limparPeca(specs.cpu),
+    gpu: limparPeca(specs.gpu),
+    placa: specs.placa === null ? null : limparPeca(specs.placa),
+    fonte: specs.fonte === null ? null : { watts: specs.fonte.watts, certificacao: specs.fonte.certificacao },
+    ram: { gb: specs.ram.gb, mhz: specs.ram.mhz, modulos: specs.ram.modulos, ddr: specs.ram.ddr },
+    armazenamento: specs.armazenamento.map(limparDisco),
+  };
 }
 
 /**

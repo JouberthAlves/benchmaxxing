@@ -1,32 +1,19 @@
 /**
- * Contas feitas em cima das rodadas (usadas por mais de uma tela). v0.7.0: as rodadas vêm sempre por
- * parâmetro (as de exemplo ou as salvas, conforme o `verExemplo`); notas, builds e o placar continuam
- * de exemplo até a 0.9.0.
+ * Contas feitas em cima das rodadas (usadas por mais de uma tela). As rodadas vêm sempre por
+ * parâmetro (as de exemplo ou as salvas, conforme o `verExemplo`). v0.9.0: notas, placar e barras
+ * saem das contas do domínio (`domain/nota.ts`, `domain/builds.ts`) com a base de peças, nos dois
+ * modos; nenhuma nota é digitada nem guardada.
  */
 import type { EstiloRodada } from '../components/AmostraRodada';
 import type { CategoriaBarras, SerieBarras } from '../components/BarrasRodadas';
-import type { LinhaPlacar } from '../components/Placar';
+import type { BuildDaBase } from '../domain/builds';
 import { medicaoDe } from '../domain/jogos';
-import { calcularNotaGeral } from '../domain/nota';
-import type { IdBench, MedicaoJogo, Rodada } from '../domain/tipos';
-import { buildsExemplo, ID_RODADA_ATUAL, ID_SEU_PC, notasPorRodada } from './exemplo';
+import { medidasDaRodada, notaDaRodada, pecasNaBase, type NotaDaRodada } from '../domain/nota';
+import { nomeFonte, nomeRam } from '../domain/pecas';
+import type { IdBench, LinhaMedia, MedicaoJogo, NotaPeca, Rodada, SpecsPerfil } from '../domain/tipos';
 
-/** Nota geral de uma rodada de exemplo (rodada real ainda não tem nota: null). */
-export function notaDaRodada(id: string): number | null {
-  const notas = notasPorRodada[id];
-  return notas ? calcularNotaGeral(notas) : null;
-}
-
-export function notaAtualSeuPc(): number {
-  return notaDaRodada(ID_RODADA_ATUAL) ?? 0;
-}
-
-/** As 15 builds mais o seu PC, da maior para a menor pontuação. */
-export function linhasPlacar(): LinhaPlacar[] {
-  const linhas: LinhaPlacar[] = buildsExemplo.map((b) => ({ id: b.id, nome: b.nome, nota: b.nota, build: b }));
-  linhas.push({ id: ID_SEU_PC, nome: 'Seu PC', nota: notaAtualSeuPc() });
-  return linhas.sort((a, b) => b.nota - a.nota);
-}
+/** Id da linha do seu PC no placar. */
+export const ID_SEU_PC = 'seu-pc';
 
 export function rodadaPorId(rodadas: readonly Rodada[], id: string | null | undefined): Rodada | undefined {
   return id ? rodadas.find((r) => r.id === id) : undefined;
@@ -42,6 +29,78 @@ export function valorBench(r: Rodada, bench: IdBench, chave: string): number | n
   return typeof v === 'number' ? v : null;
 }
 
+/** Da mais antiga pra mais nova (a data ISO ordena como texto). */
+export function emOrdemDeData(rodadas: readonly Rodada[]): Rodada[] {
+  return [...rodadas].sort((a, b) => a.data.localeCompare(b.data));
+}
+
+/** A rodada mais recente (por data), completa ou não: é a que vale para a nota do seu PC. */
+export function ultimaRodada(rodadas: readonly Rodada[]): Rodada | undefined {
+  const ordenadas = emOrdemDeData(rodadas);
+  return ordenadas[ordenadas.length - 1];
+}
+
+/** A primeira rodada (por data): a base do "acima da primeira rodada" do Ranking. */
+export function primeiraRodada(rodadas: readonly Rodada[]): Rodada | undefined {
+  return emOrdemDeData(rodadas)[0];
+}
+
+/* ------------------------------------------------------------------ */
+/* Notas (v0.9.0)                                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A nota de cada rodada, pelo id: as peças gravadas na rodada (ou, numa rodada de antes da 0.9.0,
+ * as do perfil) e os números medidos. Sempre recalculada: a base nova vale para as rodadas antigas.
+ */
+export function notasDasRodadas(rodadas: readonly Rodada[], pecasDoPerfil: SpecsPerfil): Map<string, NotaDaRodada> {
+  return new Map(rodadas.map((r) => [r.id, notaDaRodada(r, pecasDoPerfil)]));
+}
+
+/** Uma linha do placar: uma build da base ou o seu PC (nota da última rodada). */
+export interface LinhaPlacar {
+  id: string;
+  nome: string;
+  nota: number;
+  /** A nota passou de 10.000 (a Threadripper): a tela mostra "+10.000". */
+  acimaDoTopo: boolean;
+  /** Ausente na linha do seu PC. */
+  build?: BuildDaBase;
+}
+
+/**
+ * As builds e o seu PC, da maior para a menor nota. Sem nota do seu PC (nenhuma rodada), só as
+ * builds. Empate: a build fica na frente (o seu PC precisa passar dela).
+ */
+export function linhasPlacar(builds: readonly BuildDaBase[], notaSeuPc: number | null): LinhaPlacar[] {
+  const linhas: LinhaPlacar[] = builds.map((b) => ({
+    id: b.id,
+    nome: b.nome,
+    nota: b.nota,
+    acimaDoTopo: b.acimaDoTopo,
+    build: b,
+  }));
+  if (notaSeuPc !== null) {
+    linhas.push({ id: ID_SEU_PC, nome: 'Seu PC', nota: notaSeuPc, acimaDoTopo: notaSeuPc > 10000 });
+  }
+  return linhas.sort((a, b) => b.nota - a.nota || Number(a.id === ID_SEU_PC) - Number(b.id === ID_SEU_PC));
+}
+
+/** Posição do seu PC no placar (1 = primeiro), ou null quando ele não está. */
+export function posicaoSeuPc(linhas: readonly LinhaPlacar[]): number | null {
+  const i = linhas.findIndex((l) => l.id === ID_SEU_PC);
+  return i === -1 ? null : i + 1;
+}
+
+/**
+ * Variação da nota atual sobre a da primeira rodada, em %; null sem as duas (ou com a mesma rodada,
+ * ou com a primeira valendo 0).
+ */
+export function variacaoSobrePrimeira(atual: number | null, primeira: number | null): number | null {
+  if (atual === null || primeira === null || primeira === 0) return null;
+  return ((atual - primeira) / primeira) * 100;
+}
+
 /** Categorias das barras por peça (Ranking e Comparar). */
 export const CATEGORIAS_BARRAS: readonly CategoriaBarras[] = [
   { tipo: 'cpu', rotulo: 'CPU' },
@@ -51,24 +110,133 @@ export const CATEGORIAS_BARRAS: readonly CategoriaBarras[] = [
   { tipo: 'temperatura', rotulo: 'Temp.' },
 ];
 
-export function serieBarras(r: Rodada, estilo: EstiloRodada): SerieBarras {
-  const notas = notasPorRodada[r.id] ?? [];
+/** As barras de uma rodada com a nota calculada. Peça sem dado: null (sem barra). */
+export function serieBarras(r: Rodada, nota: NotaDaRodada, estilo: EstiloRodada): SerieBarras {
   return {
     rotulo: nomeCurto(r),
     estilo,
-    total: notaDaRodada(r.id) ?? 0,
-    valores: CATEGORIAS_BARRAS.map((c) => notas.find((n) => n.tipo === c.tipo)?.nota ?? 0),
+    total: nota.geral,
+    valores: CATEGORIAS_BARRAS.map((c) => {
+      const n = nota.pecas.find((p) => p.tipo === c.tipo);
+      return n && n.selo !== 'sem-dado' ? n.nota : null;
+    }),
   };
 }
 
-/** Da mais antiga pra mais nova (a data ISO ordena como texto). */
-export function emOrdemDeData(rodadas: readonly Rodada[]): Rodada[] {
-  return [...rodadas].sort((a, b) => a.data.localeCompare(b.data));
+/**
+ * O modelo mostrado ao lado da nota de cada item: o nome da peça nas peças da rodada (ou da build).
+ * Temperatura: o processador (é a temperatura dele).
+ */
+export function modeloDaNota(n: NotaPeca, s: SpecsPerfil): string {
+  switch (n.tipo) {
+    case 'cpu':
+    case 'temperatura':
+      return s.cpu.nome;
+    case 'gpu':
+      return s.gpu.nome;
+    case 'armazenamento':
+      return s.armazenamento[0]?.nome ?? 'Nenhum disco';
+    case 'ram':
+      return nomeRam(s.ram);
+    case 'fonte':
+      return nomeFonte(s.fonte);
+    case 'placa':
+      return s.placa?.nome ?? 'Não sei';
+  }
+}
+
+/** A linha da média de cada peça com teste no Meu PC (o disco é o primeiro, o testado). */
+export interface MediasDoPerfil {
+  cpu?: LinhaMedia[];
+  gpu?: LinhaMedia[];
+  disco?: LinhaMedia[];
+}
+
+/**
+ * Meu PC: a comparação com a média pública da **última rodada**, peça por peça. Só vale quando a
+ * peça da rodada é a mesma do perfil (o mesmo modelo da base): trocou a peça depois da rodada, ou a
+ * peça está fora da base, a linha some. Sem rodada: nada.
+ */
+export function mediasDoPerfil(nota: NotaDaRodada | undefined, perfil: SpecsPerfil): MediasDoPerfil {
+  if (!nota) return {};
+  const daRodada = pecasNaBase(nota.specs);
+  const doPerfil = pecasNaBase(perfil);
+  const medias = (tipo: NotaPeca['tipo']) => {
+    const m = nota.pecas.find((p) => p.tipo === tipo)?.medias;
+    return m && m.length > 0 ? m : undefined;
+  };
+  const saida: MediasDoPerfil = {};
+  if (daRodada.cpu && daRodada.cpu.id === doPerfil.cpu?.id) saida.cpu = medias('cpu');
+  if (daRodada.gpu && daRodada.gpu.id === doPerfil.gpu?.id) saida.gpu = medias('gpu');
+  if (daRodada.disco && daRodada.disco.id === doPerfil.disco?.id) saida.disco = medias('armazenamento');
+  return Object.fromEntries(Object.entries(saida).filter(([, v]) => v !== undefined)) as MediasDoPerfil;
+}
+
+/**
+ * Meu PC, peça fora da base: o valor medido na última rodada que serve de referência para os
+ * "similares" da busca (CPU: multi do CPU-Z; GPU: FurMark; disco do sistema: 4K de leitura). Só
+ * quando a peça da rodada é a mesma do perfil (mesmo nome); trocou a peça depois, some.
+ */
+export function referenciasDoPerfil(
+  rodada: Rodada | undefined,
+  nota: NotaDaRodada | undefined,
+  perfil: SpecsPerfil,
+): { cpu?: number; gpu?: number; disco?: number } {
+  if (!rodada || !nota) return {};
+  const m = medidasDaRodada(rodada);
+  const s = nota.specs;
+  const saida: { cpu?: number; gpu?: number; disco?: number } = {};
+  if (m.multi !== undefined && s.cpu.nome === perfil.cpu.nome) saida.cpu = m.multi;
+  if (m.pontos !== undefined && s.gpu.nome === perfil.gpu.nome) saida.gpu = m.pontos;
+  if (m.leitura4k !== undefined && s.armazenamento[0] && s.armazenamento[0].nome === perfil.armazenamento[0]?.nome) {
+    saida.disco = m.leitura4k;
+  }
+  return saida;
+}
+
+/** Selos que aparecem ao lado da nota de uma peça (componente `SeloNota`). */
+export type TipoSelo = 'fonte-unica' | 'estimativa' | 'pela-base' | 'referencia';
+
+/**
+ * Os selos de uma nota de peça. Numa rodada: "pela base" quando o teste faltou, mais "fonte única"
+ * ou "estimativa" conforme a métrica da base usada. Numa build (tudo vem da base por definição): só
+ * o da métrica, e "referência" na temperatura. Medida e sem dado: nenhum.
+ */
+export function selosDaNota(n: NotaPeca, opcoes: { build?: boolean } = {}): TipoSelo[] {
+  const selos: TipoSelo[] = [];
+  if (n.selo === 'referencia') return ['referencia'];
+  if (n.selo === 'medida' || n.selo === 'sem-dado') return selos;
+  // Fonte: não há métrica pública do modelo. "pela base" = TDP/TBP das peças; "estimativa" = folga neutra.
+  if (n.tipo === 'fonte') {
+    if (n.selo === 'estimativa') return ['estimativa'];
+    return opcoes.build ? [] : ['pela-base'];
+  }
+  if (!opcoes.build) selos.push('pela-base');
+  if (n.selo === 'estimativa' || n.seloBase === 'estimativa') selos.push('estimativa');
+  else if (n.seloBase === 'fonte-unica') selos.push('fonte-unica');
+  return selos;
+}
+
+/**
+ * O `title` dos selos quando o número não veio da média pública do modelo (o texto padrão do
+ * `SeloNota` diria outra coisa): fonte pelo TDP/TBP ou pela folga neutra; disco pela classe.
+ */
+export function titulosDosSelos(n: NotaPeca): Partial<Record<TipoSelo, string>> {
+  switch (n.origemBase) {
+    case 'tdp':
+      return { 'pela-base': 'Esta rodada não tem o consumo do HWiNFO; usei o TDP das peças na base' };
+    case 'folga-neutra':
+      return { estimativa: 'Consumo desconhecido: folga neutra de 0,80' };
+    case 'classe':
+      return { 'pela-base': 'Esta rodada não mediu; usei a média da classe do disco' };
+    default:
+      return {};
+  }
 }
 
 /**
  * A base da comparação: a rodada completa mais recente (por data). Nos exemplos, a Rodada 2 (a
- * Rodada 3 está incompleta). Usada no passo 1 da Nova rodada e na Conferência do FPS estimado.
+ * Rodada 3 está incompleta). Usada no passo 1 da Nova rodada.
  */
 export function rodadaBase(rodadas: readonly Rodada[]): Rodada | undefined {
   return [...rodadas].filter((r) => r.completa).sort((a, b) => b.data.localeCompare(a.data))[0];

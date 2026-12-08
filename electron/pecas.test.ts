@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { caminhoDoPowershell, SCRIPT_PECAS, specsDoWindows } from './pecas';
+import { caminhoDoPowershell, deviceIdDoPnp, SCRIPT_PECAS, specsDoWindows } from './pecas';
 
 /**
  * JSON no formato real que o SCRIPT_PECAS devolve neste PC (Ryzen 7 5700X, RX 9060 XT 16 GB, MSI
@@ -18,7 +18,7 @@ describe('specsDoWindows', () => {
     expect(lido?.avisos).toEqual([]);
     expect(lido?.specs).toEqual({
       cpu: { tipo: 'cpu', nome: 'AMD Ryzen 7 5700X 8-Core Processor', detalhes: { núcleos: '8 núcleos, 16 threads' } },
-      gpu: { tipo: 'gpu', nome: 'AMD Radeon RX 9060 XT 16 GB', detalhes: { memória: '16 GB' } },
+      gpu: { tipo: 'gpu', nome: 'AMD Radeon RX 9060 XT 16 GB', detalhes: { memória: '16 GB', deviceId: '1002:7590' } },
       placa: { tipo: 'placa', nome: 'MSI B550M-A PRO (MS-7C96)', detalhes: {} },
       fonte: null,
       ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
@@ -53,6 +53,48 @@ describe('specsDoWindows', () => {
     const soBasica = amostra();
     soBasica.gpus = [{ Name: 'Microsoft Basic Display Adapter' }];
     expect(specsDoWindows(soBasica)).toBeNull();
+  });
+
+  it('v0.9.0: havendo placa de vídeo, a iGPU nunca é escolhida (nem com a placa sem VRAM no registro)', () => {
+    const semVram = amostra();
+    semVram.gpus = [{ Name: 'AMD Radeon(TM) Graphics' }, { Name: 'NVIDIA GeForce RTX 4070' }];
+    semVram.vram = [{ DriverDesc: 'AMD Radeon(TM) Graphics', MemorySize: 536870912 }];
+    expect(specsDoWindows(semVram)?.specs.gpu.nome).toBe('NVIDIA GeForce RTX 4070');
+  });
+
+  it('adaptador virtual (Parsec, área de trabalho remota) nunca vence o vídeo integrado nem a placa', () => {
+    const comIgpu = amostra();
+    comIgpu.gpus = [
+      { Name: 'AMD Radeon(TM) Graphics', PNPDeviceID: String.raw`PCI\VEN_1002&DEV_1638&SUBSYS_1` },
+      { Name: 'Parsec Virtual Display Adapter', PNPDeviceID: String.raw`ROOT\DISPLAY\0000` },
+    ];
+    comIgpu.vram = [{ DriverDesc: 'AMD Radeon(TM) Graphics', MemorySize: 536870912 }];
+    expect(specsDoWindows(comIgpu)?.specs.gpu.nome).toBe('AMD Radeon(TM) Graphics 1 GB');
+
+    const rdp = amostra();
+    rdp.gpus = [{ Name: 'Microsoft Remote Display Adapter' }, { Name: 'AMD Radeon(TM) Graphics' }];
+    rdp.vram = [{ DriverDesc: 'AMD Radeon(TM) Graphics', MemorySize: 2147483648 }];
+    expect(specsDoWindows(rdp)?.specs.gpu.nome).toBe('AMD Radeon(TM) Graphics 2 GB');
+
+    const placaSemVram = amostra();
+    placaSemVram.gpus = [
+      { Name: 'NVIDIA GeForce RTX 4070', PNPDeviceID: String.raw`PCI\VEN_10DE&DEV_2786&SUBSYS_1` },
+      { Name: 'Parsec Virtual Display Adapter', PNPDeviceID: String.raw`ROOT\DISPLAY\0000` },
+    ];
+    placaSemVram.vram = [];
+    expect(specsDoWindows(placaSemVram)?.specs.gpu.nome).toBe('NVIDIA GeForce RTX 4070');
+  });
+
+  it('v0.9.0: o device PCI vai pra detalhes.deviceId ("10DE:2504"), sem o resto do PNPDeviceID', () => {
+    const comPnp = amostra();
+    comPnp.gpus = [
+      { Name: 'AMD Radeon RX 9060 XT', PNPDeviceID: String.raw`PCI\VEN_1002&DEV_7590&SUBSYS_E3301DA2&REV_C0\6&2A0C2B5E&0&00000019` },
+    ];
+    const gpu = specsDoWindows(comPnp)?.specs.gpu;
+    expect(gpu?.detalhes).toEqual({ memória: '16 GB', deviceId: '1002:7590' });
+    expect(JSON.stringify(gpu)).not.toContain('SUBSYS');
+    expect(deviceIdDoPnp(String.raw`PCI\VEN_10de&DEV_2504&SUBSYS_0`)).toBe('10DE:2504');
+    expect(deviceIdDoPnp(String.raw`ROOT\BasicDisplay\0000`)).toBeNull();
   });
 
   it('GPU integrada sozinha (sem VRAM no registro) entra sem o tamanho', () => {
@@ -116,6 +158,7 @@ describe('o PowerShell e o script', () => {
   });
 
   it('cada seção do script tem o seu try (uma que falha não derruba as outras) e nada de número de série', () => {
+    expect(SCRIPT_PECAS).toContain('PNPDeviceID = $_.PNPDeviceID');
     for (const secao of ['cpu', 'placa', 'ram', 'discos', 'gpus', 'vram']) {
       const linha = SCRIPT_PECAS.split('\n').find((l) => l.startsWith(`$${secao} = `));
       expect(linha?.startsWith(`$${secao} = try { `)).toBe(true);

@@ -1,0 +1,440 @@
+[
+ {
+  "id": "samsung-9100-pro-1tb",
+  "modelo": "Samsung 9100 PRO 1TB",
+  "grupo": "discos-nvme",
+  "extras": {
+   "classe": "nvme_gen5",
+   "ancoraDisco": {
+    "decisao": "x"
+   }
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 14661.23,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 13491.5,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 80.22,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 225.92,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kingston-nv3-1tb",
+  "modelo": "Kingston NV3 1TB",
+  "grupo": "discos-nvme",
+  "extras": {
+   "classe": "nvme_gen4"
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 6092.38,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 5337.51,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 78.82,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 247.72,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lexar-nm790-1tb",
+  "modelo": "Lexar NM790 1TB",
+  "grupo": "discos-nvme",
+  "extras": {
+   "classe": "nvme_gen4"
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 7453.28,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "fonteUnica": "ssd-tester",
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 6613.45,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "fonteUnica": "ssd-tester",
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 76.54,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "fonteUnica": "ssd-tester",
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 180.1,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "fonteUnica": "ssd-tester",
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adata-legend-700-1tb",
+  "modelo": "ADATA Legend 700 1TB",
+  "grupo": "discos-nvme",
+  "extras": {
+   "classe": "nvme_gen3"
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "classe-nvme-gen3",
+  "modelo": "Classe nvme_gen3",
+  "grupo": "discos-nvme",
+  "extras": {
+   "tipo": "classe",
+   "classe": "nvme_gen3"
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 3456.44,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 6,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 3052.22,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 6,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 58.11,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 6,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 176.66,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 6,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ }
+]

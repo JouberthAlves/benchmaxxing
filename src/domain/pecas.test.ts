@@ -1,58 +1,145 @@
 import { describe, expect, it } from 'vitest';
-import { basePecas, type PecaBase } from '../data/exemplo';
+import { cpuPorId, cpusDaBase, discoPorId, discosDaBase, gpuPorId, gpusDaBase, igpuPorId, metricaPrincipal } from './base';
 import {
-  casarComBase,
   comPecaDaBase,
+  detalheDaPecaBase,
+  detalhePeca,
   detalheRam,
-  discoDaBase,
-  foraDaBase,
+  discoDeBase,
+  lerRam,
   lerWatts,
   nomeFonte,
   nomeRam,
   palavrasDoNome,
-  ramDaBase,
+  pecaDeBase,
+  pecasSimilares,
+  placaDigitada,
+  placaRelida,
+  comBaseIdPeloNome,
+  perfilComBaseId,
+  semBaseId,
   specsComBase,
+  textosDaRam,
   type PecasTrocaveis,
 } from './pecas';
 import type { SpecsPerfil } from './tipos';
 
-const ram = (nome: string): PecaBase => ({ tipo: 'ram', nome, detalhe: '', desempenho: 0 });
-const disco = (nome: string, detalhe: string): PecaBase => ({ tipo: 'armazenamento', nome, detalhe, desempenho: 0 });
-
-describe('ramDaBase', () => {
-  it('lê módulos, GB por módulo e MHz do nome', () => {
-    expect(ramDaBase(ram('2×16 GB DDR4 3200 MHz'))).toEqual({ modulos: 2, gb: 32, mhz: 3200, ddr: 'DDR4' });
-    expect(ramDaBase(ram('1×8 GB DDR4 2666 MHz'))).toEqual({ modulos: 1, gb: 8, mhz: 2666, ddr: 'DDR4' });
+describe('lerRam (memória digitada, v0.9.0)', () => {
+  it('total, velocidade, pentes e tipo viram a RAM do perfil (DDR5 também)', () => {
+    expect(lerRam({ gb: '32', mts: '3200', pentes: '2', ddr: 'DDR4' })).toEqual({
+      ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
+    });
+    expect(lerRam({ gb: '64', mts: '6000', pentes: '2', ddr: 'DDR5' })).toEqual({
+      ram: { gb: 64, mhz: 6000, modulos: 2, ddr: 'DDR5' },
+    });
   });
 
-  it('nome fora do padrão cai no padrão 1×8 GB 3200', () => {
-    expect(ramDaBase(ram('Memória qualquer'))).toEqual({ modulos: 1, gb: 8, mhz: 3200, ddr: 'DDR4' });
+  it('campo vazio, quebrado ou fora do limite dá erro naquele campo (nada é gravado)', () => {
+    const r = lerRam({ gb: '', mts: '3200,5', pentes: '0', ddr: 'DDR4' });
+    expect('erros' in r).toBe(true);
+    if ('erros' in r) {
+      expect(Object.keys(r.erros).sort()).toEqual(['gb', 'mts', 'pentes']);
+      expect(r.erros.pentes).toBe('Use de 1 a 16 pentes.');
+    }
+  });
+
+  it('textosDaRam preenche com a memória atual, ou vazio com 2 pentes e DDR4', () => {
+    expect(textosDaRam({ gb: 16, mhz: 3600, modulos: 2, ddr: 'DDR4' })).toEqual({ gb: '16', mts: '3600', pentes: '2', ddr: 'DDR4' });
+    expect(textosDaRam(null)).toEqual({ gb: '', mts: '', pentes: '2', ddr: 'DDR4' });
   });
 });
 
-describe('discoDaBase', () => {
-  it('separa NVMe, SATA e HD e converte TB pra GB', () => {
-    expect(discoDaBase(disco('Kingston NV3 1 TB', 'NVMe PCIe 4.0'))).toEqual({
-      nome: 'Kingston NV3 1 TB',
-      tipo: 'NVMe',
-      gb: 1000,
-    });
-    expect(discoDaBase(disco('Kingston A400 480 GB', 'SATA 3')).tipo).toBe('SATA SSD');
-    expect(discoDaBase(disco('Seagate Barracuda 2 TB', 'HD 7200 rpm'))).toMatchObject({ tipo: 'HD', gb: 2000 });
+describe('placaDigitada (placa-mãe pelo chipset, v0.9.0)', () => {
+  it('o chipset escolhido vence; sem escolha, vale o do nome', () => {
+    expect(placaDigitada('B550M-A PRO', null)).toEqual({ tipo: 'placa', nome: 'B550M-A PRO', detalhes: { chipset: 'B550' } });
+    expect(placaDigitada('Placa qualquer', 'X570')).toEqual({ tipo: 'placa', nome: 'Placa qualquer', detalhes: { chipset: 'X570' } });
+  });
+
+  it('sem modelo: "Placa-mãe B550"; sem nada: sem chipset (a nota pede pra escolher)', () => {
+    expect(placaDigitada('  ', 'B550').nome).toBe('Placa-mãe B550');
+    expect(placaDigitada('Placa qualquer', null).detalhes).toEqual({});
+  });
+});
+
+describe('placaRelida ("Ler do PC de novo")', () => {
+  const oem = { tipo: 'placa' as const, nome: 'Dell 0K240Y', detalhes: {} };
+  const escolhida = { ...oem, detalhes: { chipset: 'B550' } };
+
+  it('a mesma placa sem chipset no nome mantém o chipset escolhido', () => {
+    expect(placaRelida(oem, escolhida)).toEqual(escolhida);
+  });
+
+  it('outra placa, ou o nome lido já diz o chipset: vale a lida; sem leitura, fica a atual', () => {
+    const outra = { tipo: 'placa' as const, nome: 'HP 8A2B', detalhes: {} };
+    expect(placaRelida(outra, escolhida)).toEqual(outra);
+    const comChipset = { tipo: 'placa' as const, nome: 'Dell 0K240Y', detalhes: { chipset: 'X570' } };
+    const lidaB450 = { tipo: 'placa' as const, nome: 'MSI B450 TOMAHAWK', detalhes: {} };
+    expect(placaRelida(lidaB450, { ...lidaB450, detalhes: { chipset: 'X570' } })).toEqual(lidaB450);
+    expect(placaRelida(null, comChipset)).toBe(comChipset);
+  });
+});
+
+describe('busca na base real (Meu PC)', () => {
+  it('detalheDaPecaBase: núcleos e soquete, VRAM, vídeo integrado, tipo do disco', () => {
+    const cpu = cpuPorId('amd-ryzen-7-5700x');
+    const gpu = gpuPorId('amd-radeon-rx-9060-xt-16gb');
+    const igpu = igpuPorId('radeon-vega-7-ryzen-5-5600g');
+    const disco = discoPorId('kingston-nv3-1tb');
+    if (!cpu || !gpu || !igpu || !disco) throw new Error('peça da base sumiu');
+    expect(detalheDaPecaBase(cpu)).toBe('8 núcleos, 16 threads · AM4');
+    expect(detalheDaPecaBase(gpu)).toBe('16 GB');
+    expect(detalheDaPecaBase(igpu)).toBe('Vídeo integrado do Ryzen 5 5600G');
+    expect(detalheDaPecaBase(disco)).toBe('NVMe');
+  });
+
+  it('similares: as 3 de métrica principal mais perto da atual (CPU pelo multi), sem a atual', () => {
+    const cpus = cpusDaBase();
+    const atual = cpuPorId('amd-ryzen-7-5700x');
+    const ref = atual ? metricaPrincipal(atual) : null;
+    if (ref === null) throw new Error('o 5700X precisa do multi');
+    const achadas = pecasSimilares(cpus, 'amd-ryzen-7-5700x');
+    expect(achadas).toHaveLength(3);
+    expect(achadas.some((p) => p.id === 'amd-ryzen-7-5700x')).toBe(false);
+    const distancias = achadas.map((p) => Math.abs((metricaPrincipal(p) ?? 0) - ref));
+    expect([...distancias].sort((a, b) => a - b)).toEqual(distancias);
+    // Ninguém de fora da lista está mais perto que a última escolhida.
+    const pior = distancias[distancias.length - 1] ?? 0;
+    const maisPerto = cpus.filter(
+      (p) => p.id !== 'amd-ryzen-7-5700x' && !achadas.includes(p) && metricaPrincipal(p) !== null,
+    );
+    for (const p of maisPerto) expect(Math.abs((metricaPrincipal(p) ?? 0) - ref)).toBeGreaterThanOrEqual(pior);
+  });
+
+  it('similares de peça fora da base: perto do valor medido (GPU pelo FurMark, disco pelo 4K); sem medida, nenhum', () => {
+    const gpus = pecasSimilares(gpusDaBase(), undefined, 30000);
+    expect(gpus).toHaveLength(3);
+    expect(gpus.map((p) => p.id)).toContain('geforce-rtx-5090');
+    const discos = pecasSimilares(discosDaBase(), 'nao-existe', 80);
+    expect(discos).toHaveLength(3);
+    for (const d of discos) expect(Math.abs((metricaPrincipal(d) ?? 0) - 80)).toBeLessThan(15);
+    expect(pecasSimilares(gpusDaBase(), undefined)).toEqual([]);
+    expect(pecasSimilares(discosDaBase(), 'nao-existe', 0)).toEqual([]);
+    expect(pecasSimilares([], undefined, 100)).toEqual([]);
   });
 });
 
 describe('comPecaDaBase', () => {
   const vazio: PecasTrocaveis = { cpu: null, gpu: null, placa: null, ram: null, armazenamento: [null, null] };
 
-  it('troca só o disco da chave disco-N', () => {
-    const s = comPecaDaBase(vazio, 'disco-1', disco('Kingston NV3 1 TB', 'NVMe PCIe 4.0'));
+  it('troca só o disco da chave disco-N, com o baseId', () => {
+    const disco = discoPorId('kingston-nv3-1tb');
+    if (!disco) throw new Error('peça da base sumiu');
+    const s = comPecaDaBase(vazio, 'disco-1', disco);
     expect(s.armazenamento[0]).toBeNull();
-    expect(s.armazenamento[1]?.tipo).toBe('NVMe');
+    expect(s.armazenamento[1]).toMatchObject({ tipo: 'NVMe', baseId: 'kingston-nv3-1tb' });
   });
 
-  it('troca a RAM convertendo o nome', () => {
-    expect(comPecaDaBase(vazio, 'ram', ram('2×8 GB DDR4 3600 MHz')).ram).toMatchObject({ gb: 16, mhz: 3600 });
+  it('não troca peça de outro tipo (CPU na chave da GPU, disco na da CPU)', () => {
+    const cpu = cpuPorId('amd-ryzen-7-5700x');
+    const disco = discoPorId('kingston-nv3-1tb');
+    if (!cpu || !disco) throw new Error('peça da base sumiu');
+    expect(comPecaDaBase(vazio, 'gpu', cpu)).toBe(vazio);
+    expect(comPecaDaBase(vazio, 'cpu', disco)).toBe(vazio);
   });
 });
 
@@ -86,57 +173,133 @@ describe('textos das peças', () => {
   });
 });
 
-describe('casar o nome lido do Windows com a base (v0.7.0)', () => {
+describe('palavrasDoNome (usado pelo Cyberpunk)', () => {
   it('tira marca, "Processor", "-Core", "(R)", "(TM)" e "Graphics"', () => {
     expect(palavrasDoNome('AMD Ryzen 7 5700X 8-Core Processor   ')).toEqual(['ryzen', '7', '5700x', '8']);
     expect(palavrasDoNome('12th Gen Intel(R) Core(TM) i5-12400F')).toEqual(['12th', 'gen', 'core', 'i5-12400f']);
     expect(palavrasDoNome('AMD Radeon(TM) Graphics')).toEqual(['radeon']);
   });
+});
 
-  it('acha a peça da base cujas palavras estão todas no nome lido', () => {
-    expect(casarComBase('AMD Ryzen 7 5700X 8-Core Processor', 'cpu', basePecas)?.nome).toBe('Ryzen 7 5700X');
-    expect(casarComBase('12th Gen Intel(R) Core(TM) i5-12400F', 'cpu', basePecas)?.nome).toBe('Core i5-12400F');
-    expect(casarComBase('AMD Radeon RX 9060 XT 16 GB', 'gpu', basePecas)?.nome).toBe('RX 9060 XT 16 GB');
-    expect(casarComBase('MSI B550M-A PRO (MS-7C96)', 'placa', basePecas)?.nome).toBe('B550M-A PRO');
+describe('peças da base real (v0.9.0)', () => {
+  it('pecaDeBase e discoDeBase levam o baseId e o detalhe', () => {
+    const cpu = cpuPorId('amd-ryzen-7-5700x');
+    const gpu = gpuPorId('amd-radeon-rx-9060-xt-16gb');
+    const igpu = igpuPorId('radeon-vega-7-ryzen-5-5600g');
+    const disco = discoPorId('kingston-nv3-1tb');
+    if (!cpu || !gpu || !igpu || !disco) throw new Error('peça da base sumiu');
+    expect(pecaDeBase(cpu)).toEqual({
+      tipo: 'cpu',
+      nome: 'Ryzen 7 5700X',
+      detalhes: { núcleos: '8 núcleos, 16 threads' },
+      baseId: 'amd-ryzen-7-5700x',
+    });
+    expect(pecaDeBase(gpu)).toEqual({
+      tipo: 'gpu',
+      nome: 'Radeon RX 9060 XT 16 GB',
+      detalhes: { memória: '16 GB' },
+      baseId: 'amd-radeon-rx-9060-xt-16gb',
+    });
+    expect(pecaDeBase(igpu).baseId).toBe('radeon-vega-7-ryzen-5-5600g');
+    expect(discoDeBase(disco)).toEqual({ nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000, baseId: 'kingston-nv3-1tb' });
   });
 
-  it('prefere a mais específica e não confunde modelo parecido', () => {
-    expect(casarComBase('AMD Ryzen 7 5700X3D 8-Core Processor', 'cpu', basePecas)?.nome).toBe('Ryzen 7 5700X3D');
-    expect(casarComBase('AMD Ryzen 5 5600X 6-Core Processor', 'cpu', basePecas)?.nome).toBe('Ryzen 5 5600X');
-    expect(casarComBase('NVIDIA GeForce RTX 4060 Ti 8 GB', 'gpu', basePecas)?.nome).toBe('GeForce RTX 4060 Ti 8 GB');
-    expect(casarComBase('NVIDIA GeForce RTX 4060 8 GB', 'gpu', basePecas)?.nome).toBe('GeForce RTX 4060 8 GB');
+  it('comPecaDaBase aceita a peça da base real (CPU, GPU, disco)', () => {
+    const vazio: PecasTrocaveis = { cpu: null, gpu: null, placa: null, ram: null, armazenamento: [null, null] };
+    const cpu = cpuPorId('amd-ryzen-7-5700x3d');
+    const disco = discoPorId('wd-sn770-1tb');
+    if (!cpu || !disco) throw new Error('peça da base sumiu');
+    expect(comPecaDaBase(vazio, 'cpu', cpu).cpu?.baseId).toBe('amd-ryzen-7-5700x3d');
+    expect(comPecaDaBase(vazio, 'disco-1', disco).armazenamento[1]?.baseId).toBe('wd-sn770-1tb');
+    expect(comPecaDaBase(vazio, 'ram', cpu)).toBe(vazio);
   });
 
-  it('variante com sufixo de linha em palavra separada (XT, Ti, SUPER) não cai no modelo base', () => {
-    expect(casarComBase('AMD Radeon RX 6600 XT 8 GB', 'gpu', basePecas)).toBeNull();
-    expect(casarComBase('NVIDIA GeForce RTX 4070 SUPER 12 GB', 'gpu', basePecas)).toBeNull();
-    expect(casarComBase('NVIDIA GeForce RTX 4070 Ti 12 GB', 'gpu', basePecas)).toBeNull();
-    expect(casarComBase('AMD Radeon RX 7800 XTX 16 GB', 'gpu', basePecas)).toBeNull();
+  it('detalhePeca não mostra o device PCI', () => {
+    expect(detalhePeca({ tipo: 'gpu', nome: 'x', detalhes: { memória: '16 GB', deviceId: '1002:7590' } })).toBe('16 GB');
   });
 
-  it('sem par fica null (e a peça aparece como "fora da base")', () => {
-    expect(casarComBase('AMD Radeon RX 9060 XT', 'gpu', basePecas)).toBeNull();
-    expect(casarComBase('KINGSTON SNV3S1000G', 'armazenamento', basePecas)).toBeNull();
-    expect(casarComBase('Ryzen 7 5700X', 'gpu', basePecas)).toBeNull();
-    expect(foraDaBase('KINGSTON SNV3S1000G', 'armazenamento', basePecas)).toBe(true);
-    expect(foraDaBase('Ryzen 7 5700X', 'cpu', basePecas)).toBe(false);
+  it('semBaseId: "fora da base" é a falta do baseId, não o nome', () => {
+    expect(semBaseId({ baseId: 'amd-ryzen-7-5700x' })).toBe(false);
+    expect(semBaseId({})).toBe(true);
+    expect(semBaseId(null)).toBe(true);
   });
+});
 
-  it('specsComBase troca pelos nomes da base o que casa e mantém o resto como lido', () => {
-    const lidas: SpecsPerfil = {
-      cpu: { tipo: 'cpu', nome: 'AMD Ryzen 7 5700X 8-Core Processor', detalhes: { núcleos: '8 núcleos, 16 threads' } },
-      gpu: { tipo: 'gpu', nome: 'AMD Radeon RX 9060 XT 16 GB', detalhes: { memória: '16 GB' } },
-      placa: { tipo: 'placa', nome: 'Placa Desconhecida X1', detalhes: {} },
-      fonte: null,
-      ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
-      armazenamento: [{ nome: 'KINGSTON SNV3S1000G', tipo: 'NVMe', gb: 1000 }],
-    };
-    const s = specsComBase(lidas, basePecas);
-    expect(s.cpu).toEqual({ tipo: 'cpu', nome: 'Ryzen 7 5700X', detalhes: { detalhe: '8 núcleos, 16 threads' } });
-    expect(s.gpu.nome).toBe('RX 9060 XT 16 GB');
-    expect(s.placa?.nome).toBe('Placa Desconhecida X1');
-    expect(s.armazenamento).toEqual(lidas.armazenamento);
+describe('specsComBase (peças lidas do PC × base real)', () => {
+  const lidas: SpecsPerfil = {
+    cpu: { tipo: 'cpu', nome: 'AMD Ryzen 7 5700X 8-Core Processor', detalhes: { núcleos: '8 núcleos, 16 threads' } },
+    gpu: { tipo: 'gpu', nome: 'AMD Radeon RX 9060 XT 16 GB', detalhes: { memória: '16 GB', deviceId: '1002:7590' } },
+    placa: { tipo: 'placa', nome: 'MSI B550M-A PRO (MS-7C96)', detalhes: {} },
+    fonte: null,
+    ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
+    armazenamento: [
+      { nome: 'KINGSTON SNV3S1000G', tipo: 'NVMe', gb: 1000 },
+      { nome: 'KODAK X120 PRO 512GB', tipo: 'SATA SSD', gb: 512 },
+    ],
+  };
+
+  it('casa CPU, GPU (device PCI + VRAM) e disco pelo código, com o nome da base e o baseId; placa ganha o chipset', () => {
+    const s = specsComBase(lidas);
+    expect(s.cpu).toEqual({
+      tipo: 'cpu',
+      nome: 'Ryzen 7 5700X',
+      detalhes: { núcleos: '8 núcleos, 16 threads' },
+      baseId: 'amd-ryzen-7-5700x',
+    });
+    expect(s.gpu).toMatchObject({ nome: 'Radeon RX 9060 XT 16 GB', baseId: 'amd-radeon-rx-9060-xt-16gb' });
+    expect(s.gpu.detalhes.deviceId).toBe('1002:7590');
+    expect(s.placa).toEqual({ tipo: 'placa', nome: 'MSI B550M-A PRO (MS-7C96)', detalhes: { chipset: 'B550' } });
+    expect(s.armazenamento[0]).toEqual({ nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000, baseId: 'kingston-nv3-1tb' });
+    // Fora da base: fica como lido, sem baseId.
+    expect(s.armazenamento[1]).toEqual(lidas.armazenamento[1]);
     expect(s.ram).toEqual(lidas.ram);
     expect(s.fonte).toBeNull();
+  });
+
+  it('PC só com vídeo integrado: a iGPU do processador', () => {
+    const s = specsComBase({
+      ...lidas,
+      cpu: { tipo: 'cpu', nome: 'AMD Ryzen 5 5600G with Radeon Graphics', detalhes: {} },
+      gpu: { tipo: 'gpu', nome: 'AMD Radeon(TM) Graphics', detalhes: {} },
+    });
+    expect(s.gpu.baseId).toBe('radeon-vega-7-ryzen-5-5600g');
+  });
+
+  it('sem par: fica o nome lido, sem baseId', () => {
+    const s = specsComBase({ ...lidas, cpu: { tipo: 'cpu', nome: '12th Gen Intel(R) Core(TM) i5-12400F', detalhes: {} } });
+    expect(s.cpu).toEqual({ tipo: 'cpu', nome: '12th Gen Intel(R) Core(TM) i5-12400F', detalhes: {} });
+  });
+});
+
+describe('comBaseIdPeloNome (perfil gravado antes da 0.9.0)', () => {
+  // Como a 0.8.0 gravava o PC de casa: nomes da base antiga, nenhum baseId.
+  const antigo: SpecsPerfil = {
+    cpu: { tipo: 'cpu', nome: 'Ryzen 7 5700X', detalhes: {} },
+    gpu: { tipo: 'gpu', nome: 'RX 9060 XT 16 GB', detalhes: { memória: '16 GB' } },
+    placa: { tipo: 'placa', nome: 'MSI B550M-A PRO (MS-7C96)', detalhes: {} },
+    fonte: { watts: 600, certificacao: '80 Plus Bronze' },
+    ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
+    armazenamento: [
+      { nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000 },
+      { nome: 'KODAK X120 PRO 512GB', tipo: 'SATA SSD', gb: 512 },
+    ],
+  };
+
+  it('as peças que casam pelo nome ganham o baseId, sem trocar o nome; nenhuma fica "fora da base"', () => {
+    const s = comBaseIdPeloNome(antigo);
+    expect(s.cpu).toEqual({ ...antigo.cpu, baseId: 'amd-ryzen-7-5700x' });
+    expect(s.gpu).toEqual({ ...antigo.gpu, baseId: 'amd-radeon-rx-9060-xt-16gb' });
+    expect(s.armazenamento[0]).toEqual({ ...antigo.armazenamento[0], baseId: 'kingston-nv3-1tb' });
+    // O KODAK não está na base: continua sem baseId.
+    expect(s.armazenamento[1]).toEqual(antigo.armazenamento[1]);
+    expect([s.cpu, s.gpu, s.armazenamento[0] ?? null].some(semBaseId)).toBe(false);
+  });
+
+  it('nada a casar (ou já com baseId): o mesmo objeto, e o perfil não é regravado', () => {
+    const s = comBaseIdPeloNome(antigo);
+    expect(comBaseIdPeloNome(s)).toBe(s);
+    const perfil = { iniciais: 'ABC', specs: s };
+    expect(perfilComBaseId(perfil)).toBe(perfil);
+    expect(perfilComBaseId({ iniciais: 'ABC', specs: antigo }).specs).toEqual(s);
   });
 });

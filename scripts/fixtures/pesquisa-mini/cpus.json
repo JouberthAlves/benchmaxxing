@@ -1,0 +1,216 @@
+[
+ {
+  "id": "amd-ryzen-7-5700x",
+  "modelo": "AMD Ryzen 7 5700X",
+  "grupo": "cpus",
+  "extras": {
+   "soquete": "AM4",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmax_c": 90,
+   "tdp_w": 65,
+   "nomeAmd": "AMD Ryzen 7 5700X Processor",
+   "tjmax_fonte": {
+    "snapshot": "C:/x.html"
+   }
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 625,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5898,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-5600g",
+  "modelo": "AMD Ryzen 5 5600G",
+  "grupo": "cpus",
+  "extras": {
+   "soquete": "AM4",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmax_c": 95,
+   "tdp_w": 65,
+   "nomeAmd": "AMD Ryzen 5 5600G"
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 583,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 4455,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-3-pro-1200",
+  "modelo": "AMD Ryzen 3 PRO 1200",
+  "grupo": "cpus",
+  "extras": {
+   "soquete": "AM4",
+   "nucleos": 4,
+   "threads": 4,
+   "tjmax_c": 95,
+   "tdp_w": 65,
+   "nomeAmd": "AMD Ryzen 3 PRO 1200"
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "topo-amd-ryzen-9-9950x3d",
+  "modelo": "AMD Ryzen 9 9950X3D",
+  "grupo": "topo_amd",
+  "extras": {
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmax_c": 95,
+   "nomeAmd": "AMD Ryzen 9 9950X3D"
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 869,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 17017,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ }
+]

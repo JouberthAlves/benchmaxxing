@@ -243,3 +243,19 @@
     animation: none;
   }
 }
+
+/* v0.9.0: a nota de cada peça da build, com o selo da métrica que usou. */
+.detalhe-nota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.detalhe-nota .num {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}

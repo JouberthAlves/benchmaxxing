@@ -1,0 +1,129 @@
+CRÍTICA DA VARREDURA base-v1 (27/11/2026). Li os 7 arquivos de coleta e as 2 verificações em C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/. Não editei nada.
+
+ATENÇÃO LOGO DE INÍCIO: as correções do verificador NÃO foram aplicadas nos arquivos de coleta. Por exemplo, o cpus.json ainda tem 2700 = (394) e 5600X3D = (623), e o discos-nvme.json ainda tem SN770 SEQ leitura = 5223. Antes de usar a base, alguém tem que fazer essa fusão.
+
+1. COBERTURA
+- cpus: 129 registros AM4 e mais 2 de topo AM5. 106 de 258 métricas preenchidas.
+  - Varejo (61 modelos): 32 com single e 51 com multi.
+  - Os vazios são quase todos PRO, GE e OEM (nenhum PRO tem single).
+  - O single é o ponto fraco. O /bench/1 do validador mostra só 200 modelos, escolhidos por popularidade, e por isso falta a série 1000, os XT, o 3950X, o 4100, o 5500GT, o 5600T, o 5600X3D etc.
+  - Esses viraram provisórios (1 a 2 fontes, CPU-Monkey e LanOC).
+  - Sem nada: 1300X (single, e o multi só com a provisória 1594 do verificador), 5600F, 5500F, 5605G/GE, 5705G/GE e 5305G/GE.
+  - O 1600 AF não tem linha própria.
+  - O 5600XT vem só da V3 (619).
+- threadripper: 7 modelos, 11 de 12 métricas. Fica vazio o 9995WX (só estimativa de 68500). O 9960X não tem single.
+- gpus-nvidia: 40 de 40 métricas, n de 99 a 300. Estimativas: 3060 8 GB (device misturado) e 5060 Ti 8 GB e 16 GB (mesmos envios, valor idêntico de 11360,5).
+- gpus-amd (inclui Intel Arc): 32 de 32 métricas.
+  - Amostra pequena (n<30) em 9 modelos: 5600 XT, 5700, 6400, 6750 XT, 6900 XT, 7600 XT, 7900 GRE, 9070 e 9060 XT 8 GB.
+  - O 9060 XT 8 GB e 16 GB é estimativa (VRAM deduzida).
+- igpus: 8 de 9 métricas, todas estimativa e amostra pequena (n de 9 a 20). O 4600GE ficou null (0 envios).
+- discos-nvme: 34 de 164 métricas.
+  - Firmes nas 4 métricas: só 7 modelos (SN570, SN580, KC3000, P3 Plus, SN770, 980 PRO e 990 PRO). O A2000 tem só o RND4K firme.
+  - 500/512 GB e Gen5: nada firme. As reviews testam 2 TB e o ssd-tester é fonte única.
+  - Classes Gen3 e Gen5: null. Gen4: preenchida.
+  - Legend 700: 0 fontes.
+- discos-sata: 28 de 124 métricas, 20 delas estimativa.
+  - Firmes de verdade: só os RND4K de MX500 1 TB, 870 EVO 2 TB, KC600 e Ultra 3D 500 GB.
+  - Os sequenciais "preenchidos" são estimativa (Q32T1 do CDM 5/6 ou kakaku).
+  - Kodak X120 PRO e ST500LM034: 0 fontes. HDs só com dados de usuário. Classe hd_5400: null.
+- Falta de cobertura que vale apontar (não estava no escopo, mas pesa para o público BR): nenhuma GTX 10 (1060, 1070, 1080) nem Polaris (RX 570, 580) na base de GPU.
+
+2. ORDEM DE DESEMPENHO, O QUE ESTÁ FORA DO ESPERADO
+CPU:
+- X3D abaixo no single (real, clock menor): 5800X3D 591 < 5700X 625; 5700X3D 526; 5500X3D 507. No multi o 5800X3D fica acima (6193 > 5898). Responde o "saiu abaixo em qual teste": é o CPU-Z single.
+- 5700 (Cezanne, 6004) e 5700G (6060) acima do 5700X (5898) no multi. É estranho, porque o 5700X tem 32 MB de L3. Ninguém apontou isso.
+- 5600T 4739 > 5600X 4696 (multi), e 3900XT 7965 ≈ 3900X 7976.
+- 5800XT single 633 < 5800X 639, e 3200G 426 > 3400G 423 (inversões pequenas).
+- PRO 4750G = 4700G = 5519 (possível linha repetida).
+- 5600XT 619 é da V3, e a V3 fica de 1,6% a 4% ABAIXO do x86.fr nos Zen 3 (5600X 613 contra 623, 5800X 613 contra 639). No AM5 é o contrário (9950X3D 879 contra 869). Misturar os dois domínios distorce: o 5600XT provavelmente vale de 630 a 640 no x86.fr.
+- Provisórias de review (LanOC, Wccftech) tendem a ficar acima do validador. A LanOC entra no single de 1600X, 1700X, 1800X, 1500X, 1300X e 1200, então esses Zen 1 podem ficar inflados frente ao 1600 (389, validador).
+
+GPU (vem do próprio FurMark: a Geeks3D mostra a mesma ordem, não é erro de coleta):
+- GA102 baixo: 3080 10 GB 8434 < 2070 SUPER 8809; 3080 Ti 9643 < 3070 Ti 10201 e < 2080 SUPER 9696; 3090 11602 < 4070 12279.
+- 4080 SUPER 20664 < 4080 21211; 4070 Ti 16999 ≈ 4070 Ti SUPER 17036 ≈ 5070 16901.
+- Outras inversões: 2070 6836 < 2060 SUPER 6950; 5050 7603 > 4060 6973; GTX 1660 Ti 4701 < 1660 SUPER 4738.
+- Arc: A770 10997 e A750 9415 > B580 8918.
+- 6800 XT 15078 fica 17% acima da 7800 XT 12881 (em jogos empatam). A 6650 XT 8772 fica só 1% acima da 6600 XT 8669.
+- 9060 XT: 8 GB 11097 < 16 GB 11915. É a mesma GPU; 8 de 9 envios da versão de 8 GB são de uma placa básica.
+
+iGPU:
+- Vega 11 abaixo do Vega 8: 3400G 701 < 3200G 745 (grupo alto) e 2400G 715,5 < 2200G 724.
+- Explicação achada: não é real.
+  - No 3400G × 3200G é ruído (p=0,32) num teste que não escala com CUs. O FurMark 2 em 1080p é limitado pela banda de DDR4 e pelos ROPs, que segundo a TechPowerUp são os mesmos 8 nos dois (a nanoreview diz 16 para o Vega 11).
+  - Nos 2000, a inversão nasce do MÉTODO: na mediana geral o 2400G fica ACIMA (675,5 contra 616) e só cai depois do corte em 2 grupos.
+  - Todos os iGPUs têm 2 picos (cerca de 300-490 e 620-1000, razão de 1,7 a 2,1x). A hipótese é 1 canal contra 2 canais de RAM: a mesma máquina aparece nos dois grupos, e a Tom's mostra o mesmo efeito em jogos. A gpumagick não mostra a RAM, então o "canal duplo" é só inferência.
+  - 5600G 942 > 5700G 845 também é ruído (p=0,48).
+
+Discos:
+- Q1T1 não separa gerações: T705 Gen5 tem RND4K leitura 74,99, abaixo do T500 Gen4 (84,79).
+- A TweakTown infla o RND4K de escrita (de 1,5 a 2,7x). O 990 EVO Plus tem 379,72 de escrita com 1 fonte (CDRLabs).
+- Ultra 3D 500 GB: leitura 355,89 < escrita 488,51 no ssd-tester (anômalo).
+- P3 500 GB > P3 1 TB (TLC contra QLC).
+- SanDisk SSD Plus 1 TB com escrita de 315,61 e RND4K de escrita 39,84 (1 fonte, baixo demais para conferir).
+- A400 960 GB: leitura 467 < escrita 476 (1 fonte).
+
+3. TOPOS
+- Melhor AMD de PC comum (AM5, fora da base AM4):
+  - Single: Ryzen 9 9950X3D, 869 (x86.fr; V3 879).
+  - Multi: Ryzen 9 9950X3D2 "Dual Edition", 17182 (x86.fr /bench/32; V3 17383).
+  - Ressalva: 9950X3D2, 9950X e 9950X3D ficam a menos de 1% um do outro no multi. A âncora pode trocar com nova coleta.
+  - EPYC 4585PX (17269) ficou excluído (servidor).
+  - Topo AM4: 5900X single 647 (≈ 5950X 646) e 5950X multi 11348.
+- Threadripper "+10.000":
+  - Maior CONFIRMADO: TR PRO 9985WX, 62020. Fonte única (validador), 5 envios de cerca de 2 PCs, amostra pequena. ≈ 36.096 se o 10.000 for 17182.
+  - Confirmação mais forte: TR 9980X, 56499. São 3 reviews independentes com 17.01.64; ≈ 32.883.
+  - 9995WX: só ESTIMATIVA, 68500 (faixa de 64000 a 77000). É conta minha, sem nenhum CPU-Z publicado. O único envio no validador não tem bench.
+  - No single nenhum TR passa o 9950X3D (o 9980X dá 854).
+- GPU:
+  - Topo geral: RTX 5090, 30172,5 (n=100).
+  - Topo AMD: RX 7900 XTX, 22599 (n=45).
+  - Topo Intel: Arc A770, 10997.
+- Disco:
+  - Topo firme: Samsung 990 PRO 1 TB. SEQ 7456,83 / 6897; RND4K 74,82 / 248.
+  - Maior RND4K firme: leitura 980 PRO 87,12; escrita SN580 262,23.
+  - Topo provisório: 9100 PRO 1 TB, 14504,76 / 13463,06, com 2 fontes.
+  - SATA: KC600 1 TB, 564,05 / 518 (estimativa); RND4K firme 47,4 / 112,3.
+  - HD: ST2000DM008, 226,25 (só usuários, estimativa).
+
+4. O QUE O VERIFICADOR DERRUBOU OU CORRIGIU
+- CPU/GPU: 211 conferidos, 206 confirmados. Nenhum valor principal caiu.
+  - Derrubado: 2700 provisório 394 → 432,8 (CPU-Monkey + LanOC).
+  - Refeitos: 5600X3D 623 → 593,5; 3300X 490 → 503,75; 3100 457 → 464,95.
+  - Só origem corrigida: 3950X 523 e 1700 390 (agora página aberta).
+  - PRO 3350G 2117: a linha é "3350G" sem PRO, então passa a estimativa.
+  - Novas provisórias: 3600XT 520, 3800XT 527, 1600X 428,9, 1700X 415,5, 1800X 439, 1500X 431,2, 1300X 434,4 e mt 1594, 1200 379,9, 1400 357, 2400G 404 e 3500 483.
+  - Digital Citizen: não verificável (só entra como faixa).
+  - Achados: a CPU-Monkey voltou a responder 200 (o "bloqueou" está desatualizado), e o gráfico da LanOC tem 20 Ryzen AM4 que o coletor não usou.
+  - Todas as 72 GPUs e as 8 iGPUs recalculadas batem 100%.
+- Discos: 276 conferidos, 270 confirmados.
+  - SN770 SEQ 5223 / 4974,92 → 5223,58 / 4978,96: a Tech Advisor usou arquivo de 32 GiB e saiu da conta.
+  - Classe Gen4 → 5994,22 / 4977,23.
+  - KC600 SEQ escrita 518 → 518,35 (4 fontes, deixa de ser amostra pequena).
+  - Tech Advisor do KC3000 era 2 TB (o valor não muda).
+  - MX500 RND4K escrita 103,95 passa a estimativa (rótulo Q32T1 na Wccftech; sem ela daria 95,3).
+  - Ultra 3D 500 GB: a SEQ leitura 459,45 não deve ser usada.
+  - 9100 PRO: não verificável. Pode ter sido medido em "full power mode", o que inflaria o RND4K (97,38 / 353,12).
+  - Pedidos de flag: classe Gen4 como estimativa e provisórias só com Q32T1 marcadas como estimativa.
+- Muda algum topo? Nenhum topo firme muda (9950X3D, 9950X3D2, 9985WX/9980X, 5090, 7900 XTX e 990 PRO continuam). Só o topo PROVISÓRIO de disco (9100 PRO) fica sob suspeita.
+
+5. O QUE FALTA ANTES DE VIRAR BASE NO APP
+Dados:
+- Fundir as correções do verificador nos JSONs de coleta e regerar as classes.
+- Refazer o single da CPU-Monkey por script (ela voltou) e usar o gráfico da LanOC. Isso cobre os nulls de single.
+- Separar V3 de x86.fr (o 5600XT precisa de linha no x86.fr ou de um ajuste documentado).
+- Discos: NVMe 1 TB precisa da 3ª fonte em NV2, NV3, SN850X, NM790, NV7000, T500, 990 EVO Plus e Gen5. O 9100 PRO precisa confirmar o modo de energia. HDs precisam de review de laboratório.
+- Recoletar a gpumagick periodicamente e acumular IDs (a listagem guarda só os 100 últimos). Vale sobretudo para os iGPUs e os n<30.
+- Usar IQR, e não a faixa min/max, como limite (há lixo nas pontas: 34961 numa 2070 SUPER, 751 numa 6700 XT).
+- Se o público é BR, considerar incluir GTX 10 e RX 570/580.
+
+Decisões do usuário:
+a) Âncora 10.000 de GPU e de disco (5090? 7900 XTX, como "melhor AMD"? 990 PRO ou 9100 PRO?). Hoje só a CPU tem âncora decidida.
+b) Threadripper "+10.000": usar 9985WX (maior confirmado, fonte única, cerca de 2 PCs) ou 9980X (3 reviews)? E se o 9995WX aparece como estimativa.
+c) O app mostra valores provisórios (null + medianaProvisoria) com selo "estimativa", ou só firmes? Sem provisórios, a base de discos fica quase vazia.
+d) Aceitar o ssd-tester como fonte única nos discos, como já se aceita o validador e a gpumagick? Hoje a regra de 3 fontes trava NVMe 500 GB e Gen5 inteiros.
+e) Zen 1 (23 modelos série 1000 e 2200G/2400G) entra ou não? Entram PRO, GE e OEM sem single?
+f) Regra única de versão do FurMark: aceitar ROG e x32? Versão mínima 2.9? O efeito é de no máximo 1,4%.
+g) Fundir 5060 Ti 8 GB e 16 GB num registro só? Tratar a 3060 8 GB e o 9060 XT 8 GB como estimativa permanente?
+h) iGPU: usar o grupo alto ("2 pentes") ou a mediana geral? É isso que decide se o Vega 11 aparece abaixo do Vega 8 nos 2000. Junto vem o aviso "use 2 pentes de RAM".
+i) Aviso de "FurMark ≠ jogos" com índice de FPS de reviews/YouTube ao lado, como o usuário sugeriu, porque as inversões GA102, 4080 × 4080S e Arc são do teste. Falta definir a fonte e o formato.
+j) Intel (CPU) fica para a próxima rodada, como decidido.

@@ -1,5 +1,5 @@
 /** Linhas da tabela "valores medidos" do Comparar (exemplo e dados reais). */
-import { notaDaRodada, valorBench } from '../../data/derivados';
+import { valorBench } from '../../data/derivados';
 import type { IdBench, Rodada } from '../../domain/tipos';
 
 export interface LinhaComparacao {
@@ -38,19 +38,26 @@ const TEMPERATURAS: readonly LinhaComparacao[] = [
   linha('Temperatura máx. GPU', '°C', 'hwinfo', 'tempMaxGpu', true),
 ];
 
-/** Com dados de exemplo: como na v0.6.0 (com a nota geral), sem o Cinebench (v0.8.0). */
+/** Com dados de exemplo: como na v0.6.0, sem o Cinebench (v0.8.0). A nota geral entra no fim (`linhaNotaGeral`). */
 export const LINHAS: readonly LinhaComparacao[] = [
   ...CPUZ,
   linha('FurMark 2 pontos', 'pts', 'furmark2', 'pontos'),
   linha('CrystalDiskMark leitura seq.', 'MB/s', 'crystaldiskmark', 'leituraSeq'),
   linha('CrystalDiskMark escrita seq.', 'MB/s', 'crystaldiskmark', 'escritaSeq'),
   ...TEMPERATURAS,
-  { rotulo: 'Nota geral', unidade: '', valor: (r) => notaDaRodada(r.id) },
 ];
 
 /**
- * Com dados reais (v0.7.0): todos os valores que a bateria pede pra digitar (a nota geral só existe
- * na 0.9.0), inclusive o FPS médio do FurMark 2 e o 4K do CrystalDiskMark.
+ * v0.9.0: a linha "Nota geral" (a última da tabela, nos dois modos), com a nota calculada de cada
+ * rodada (`nota`; null quando não há).
+ */
+export function linhaNotaGeral(nota: (r: Rodada) => number | null): LinhaComparacao {
+  return { rotulo: 'Nota geral', unidade: '', valor: nota };
+}
+
+/**
+ * Com dados reais (v0.7.0): todos os valores que a bateria pede pra digitar, inclusive o FPS médio do
+ * FurMark 2 e o 4K do CrystalDiskMark. A nota geral entra no fim (`linhaNotaGeral`).
  */
 export const LINHAS_REAIS: readonly LinhaComparacao[] = [
   ...CPUZ,

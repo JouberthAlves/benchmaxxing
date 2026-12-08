@@ -1,0 +1,102 @@
+[
+ {
+  "id": "amd-ryzen-threadripper-pro-9985wx",
+  "modelo": "AMD Ryzen Threadripper PRO 9985WX",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "nucleos": 64,
+   "threads": 128
+  },
+  "metricas": [
+   {
+    "id": "cpuz_mt",
+    "valor": 62020,
+    "unidade": "pontos multi (128T)",
+    "metodo": "mediana_calculada",
+    "n": 5,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_st",
+    "valor": 900,
+    "unidade": "pontos single",
+    "metodo": "mediana_calculada",
+    "n": 5,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-threadripper-9960x",
+  "modelo": "AMD Ryzen Threadripper 9960X",
+  "grupo": "threadripper",
+  "extras": {
+   "soquete": "sTR5",
+   "nucleos": 24,
+   "threads": 48
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 25274,
+    "unidade": "pontos multi (48T)",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 25274,
+    "unidade": "pontos multi (48T)",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ }
+]

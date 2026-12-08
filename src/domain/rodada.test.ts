@@ -8,7 +8,7 @@ import {
   montarRodada,
   type EntradaRodada,
 } from './rodada';
-import type { JogoAcompanhado, PontoSerie, TrechoBateria } from './tipos';
+import type { JogoAcompanhado, PontoSerie, SpecsPerfil, TrechoBateria } from './tipos';
 
 const cyberpunk: JogoAcompanhado = {
   id: 'cyberpunk-2077',
@@ -451,5 +451,50 @@ describe('"O que você mudou?" na rodada (v0.8.0, Parte 3)', () => {
     delete antiga.mudancas;
     expect(ehRodada(antiga)).toBe(true);
     expect(conferirRodada(antiga)).not.toHaveProperty('mudancas');
+  });
+});
+
+describe('peças na rodada (v0.9.0)', () => {
+  const pecas: SpecsPerfil = {
+    cpu: { tipo: 'cpu', nome: 'Ryzen 7 5700X', detalhes: { núcleos: '8 núcleos, 16 threads' }, baseId: 'amd-ryzen-7-5700x' },
+    gpu: { tipo: 'gpu', nome: 'Radeon RX 9060 XT 16 GB', detalhes: { deviceId: '1002:7590' }, baseId: 'amd-radeon-rx-9060-xt-16gb' },
+    placa: { tipo: 'placa', nome: 'MSI B550M-A PRO', detalhes: { chipset: 'B550' } },
+    fonte: { watts: 600, certificacao: '80 Plus' },
+    ram: { gb: 32, mhz: 3200, modulos: 2, ddr: 'DDR4' },
+    armazenamento: [{ nome: 'Kingston NV3 1 TB', tipo: 'NVMe', gb: 1000, baseId: 'kingston-nv3-1tb' }],
+  };
+
+  it('montarRodada guarda uma cópia das peças (com o baseId), e a rodada continua válida', () => {
+    const r = montarRodada(entrada({ pecas }));
+    expect(r.pecas).toEqual(pecas);
+    expect(r.pecas).not.toBe(pecas);
+    expect(ehRodada(r)).toBe(true);
+    expect(conferirRodada(r)?.pecas).toEqual(pecas);
+  });
+
+  it('peças erradas recusam a rodada; campo a mais nas peças não vai pro banco', () => {
+    const r = montarRodada(entrada({ pecas })) as unknown as Record<string, unknown>;
+    expect(ehRodada({ ...r, pecas: { ...pecas, cpu: { nome: 1 } } })).toBe(false);
+    expect(ehRodada({ ...r, pecas: { ...pecas, cpu: { ...pecas.cpu, baseId: '' } } })).toBe(false);
+    expect(ehRodada({ ...r, pecas: 'Ryzen' })).toBe(false);
+    // Lista de discos esparsa (o clone do IPC mantém o buraco; o JSON gravaria null e a rodada sumiria).
+    const esparso: unknown[] = [];
+    esparso[1] = { nome: 'D', tipo: 'NVMe', gb: 1000 };
+    expect(ehRodada({ ...r, pecas: { ...pecas, armazenamento: esparso } })).toBe(false);
+    const comExtra = { ...r, pecas: { ...pecas, extra: 1, cpu: { ...pecas.cpu, extra: 2 } } };
+    expect(ehRodada(comExtra)).toBe(true);
+    expect(JSON.stringify(conferirRodada(comExtra))).not.toContain('extra');
+  });
+
+  it('rodada antiga, sem pecas, continua válida (e segue sem); sem pecas na entrada, a rodada sai sem', () => {
+    const antiga = montarRodada(entrada({ pecas })) as unknown as Record<string, unknown>;
+    delete antiga.pecas;
+    expect(ehRodada(antiga)).toBe(true);
+    expect(conferirRodada(antiga)).not.toHaveProperty('pecas');
+    expect(montarRodada(entrada())).not.toHaveProperty('pecas');
+  });
+
+  it('com as peças, a rodada cabe nos 256 kB', () => {
+    expect(JSON.stringify(montarRodada(entrada({ pecas }))).length).toBeLessThan(LIMITE_RODADA_BYTES);
   });
 });

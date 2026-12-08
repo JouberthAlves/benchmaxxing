@@ -1,0 +1,354 @@
+[
+ {
+  "id": "kingston-a400-240gb",
+  "modelo": "Kingston A400 240 GB",
+  "grupo": "discos-sata",
+  "extras": {
+   "sku": "SA400S37/240G",
+   "interface": "SATA III 6 Gb/s, 2,5\""
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 552.015,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 500,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 32.375,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 92.755,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 4,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wd-blue-1tb-wd10ezex",
+  "modelo": "WD Blue 1 TB WD10EZEX",
+  "grupo": "discos-sata",
+  "extras": {
+   "sku": "WD10EZEX",
+   "interface": "SATA III, 3,5\", 7200 rpm, 64 MB de cache, CMR"
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 199.15,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 188.13,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 0.73,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": null,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 1.82,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "classe-sata-ssd",
+  "modelo": "sata_ssd",
+  "grupo": "discos-sata",
+  "extras": {
+   "tipo": "CLASSE",
+   "membros": [
+    "kingston-a400-240gb"
+   ]
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 552.158,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 20,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 484.105,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 20,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 35.315,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 20,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 91.8,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 20,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "classe-hd-7200",
+  "modelo": "hd_7200",
+  "grupo": "discos-sata",
+  "extras": {
+   "tipo": "CLASSE",
+   "membros": [
+    "wd-blue-1tb-wd10ezex"
+   ]
+  },
+  "metricas": [
+   {
+    "id": "cdm_seq_q8t1_r",
+    "valor": 212.34,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_seq_q8t1_w",
+    "valor": 188.13,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_r",
+    "valor": 0.71,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   },
+   {
+    "id": "cdm_rnd4k_q1t1_w",
+    "valor": 1.489,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 3,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ }
+]

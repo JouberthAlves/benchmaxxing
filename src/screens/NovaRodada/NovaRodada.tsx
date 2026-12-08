@@ -749,6 +749,8 @@ export function NovaRodada() {
       jogos: jogos.map((jogo) => ({ jogo, estado: estadoDoJogo(jogo, estadosJogos) })),
       condicoes: condicoesFinais(condicoes, versaoWindows),
       mudancas: mudancasDaRodada,
+      // v0.9.0: a rodada guarda as peças do perfil (a nota é recalculada com elas).
+      pecas: perfil.specs,
     });
     // Todo arquivo solto vai pra pasta da rodada, até o que não deu pra ler (o item ficou pendente),
     // menos o que passa do teto da cópia (o item já avisou).
@@ -1194,8 +1196,9 @@ export function NovaRodada() {
                   Voltar
                 </Button>
                 {exemplo ? (
+                  // Com dados de exemplo nada é salvo: o botão só leva à nota (v0.9.0: calculada de verdade).
                   <Button type="button" onClick={() => irPara('nota')}>
-                    Calcular nota
+                    Ver a nota
                   </Button>
                 ) : (
                   <Button

@@ -1,19 +1,13 @@
 import { Fragment, useState, type AnimationEvent, type CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
+import { modeloDaNota, selosDaNota, titulosDosSelos, type LinhaPlacar } from '../data/derivados';
+import { textoFonteDasBuilds, type BuildDaBase } from '../domain/builds';
 import { fmt, fmtPosicao } from '../domain/formato';
-import { NOTA_MAXIMA } from '../domain/nota';
-import type { Build, TipoPeca } from '../domain/tipos';
+import { NOTA_MAXIMA, ROTULO_NOTA, textoNotaGeral } from '../domain/nota';
 import { estiloCorPeca } from './corPeca';
 import { usePrefereMenosMovimento } from './movimento';
+import { SelosNota } from './SeloNota';
 import './Placar.css';
-
-export interface LinhaPlacar {
-  id: string;
-  nome: string;
-  nota: number;
-  /** Ausente na linha do seu PC. */
-  build?: Build;
-}
 
 interface Props {
   linhas: readonly LinhaPlacar[];
@@ -21,19 +15,9 @@ interface Props {
   iniciais: string;
 }
 
-const ROTULO_PECA: Record<TipoPeca, string> = {
-  cpu: 'CPU',
-  gpu: 'GPU',
-  ram: 'RAM',
-  armazenamento: 'Armazenamento',
-  fonte: 'Fonte',
-  placa: 'Placa-mãe',
-};
-
-const ORDEM_PECAS: TipoPeca[] = ['cpu', 'gpu', 'ram', 'armazenamento', 'fonte'];
-
 /**
- * Placar de 16 linhas. A sua linha entra uma vez: desliza da última posição até a dela,
+ * Placar: as builds da base (15 de PC comum e a Threadripper, v0.9.0) e o seu PC, quando ele tem
+ * nota. A sua linha entra uma vez: desliza da última posição até a dela,
  * empurrando as de baixo (translateY; o estado final é o normal da linha).
  */
 export function Placar({ linhas, idSeuPc, iniciais }: Props) {
@@ -54,7 +38,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
       className={['placar', animar ? 'placar--entrando' : ''].filter(Boolean).join(' ')}
       style={{ '--saltos': saltos } as CSSProperties}
     >
-      <caption className="sr-only">Placar: 15 builds de exemplo e o seu PC, da maior para a menor pontuação</caption>
+      <caption className="sr-only">Placar: 15 builds montadas com a base de peças e o seu PC.</caption>
       <colgroup>
         <col className="placar-col-pos" />
         <col />
@@ -109,7 +93,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
                     <span className="placar-nome-texto">{seu ? `${iniciais} · seu PC` : l.nome}</span>
                   )}
                 </th>
-                <td className="placar-pts">{fmt(l.nota)}</td>
+                <td className="placar-pts">{l.acimaDoTopo ? textoNotaGeral(l.nota) : fmt(l.nota)}</td>
               </tr>
               {l.build && estaAberta ? (
                 <tr className="placar-detalhe">
@@ -126,28 +110,29 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
   );
 }
 
-function Detalhe({ build }: { build: Build }) {
-  const pecas = ORDEM_PECAS.flatMap((tipo) => build.pecas.filter((p) => p.tipo === tipo));
+/** As peças da build com a nota de cada uma (e o selo da métrica que usou) e a versão da base. */
+function Detalhe({ build }: { build: BuildDaBase }) {
   return (
     <div className="detalhe">
-      {build.referencia ? <p className="detalhe-ref">Referência da escala</p> : null}
+      {build.acimaDoTopo ? <p className="detalhe-ref">Acima da escala (+10.000)</p> : null}
       <dl className="detalhe-pecas">
-        {pecas.map((p) => (
-          <div key={`${p.tipo}-${p.nome}`} className="detalhe-peca">
+        {build.notas.map((n) => (
+          <div key={n.tipo} className="detalhe-peca">
             <dt>
-              <span className="marca-peca" style={estiloCorPeca(p.tipo)} aria-hidden="true" />
-              {ROTULO_PECA[p.tipo]}
+              <span className="marca-peca" style={estiloCorPeca(n.tipo)} aria-hidden="true" />
+              {ROTULO_NOTA[n.tipo]}
             </dt>
-            <dd>{p.nome}</dd>
+            <dd>
+              {n.tipo === 'temperatura' ? n.explicacao : modeloDaNota(n, build.specs)}
+              <span className="detalhe-nota">
+                <span className="num">{n.selo === 'sem-dado' ? '—' : fmt(n.nota)}</span>
+                <SelosNota tipos={selosDaNota(n, { build: true })} titulos={titulosDosSelos(n)} />
+              </span>
+            </dd>
           </div>
         ))}
       </dl>
-      <p className="detalhe-subtitulo">Fontes da nota</p>
-      <ul className="detalhe-fontes">
-        {build.fontes.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
+      <p className="detalhe-subtitulo">{textoFonteDasBuilds()}</p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { perfilComBaseId } from '../domain/pecas';
 import { migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
@@ -32,8 +33,14 @@ function lerPerfilSalvo(): Perfil | null {
   try {
     const bruto = window.localStorage.getItem(CHAVE_PERFIL);
     if (!bruto) return null;
-    const perfil = migrarPerfil(JSON.parse(bruto));
-    if (!perfil) window.localStorage.removeItem(CHAVE_PERFIL);
+    const lido = migrarPerfil(JSON.parse(bruto));
+    if (!lido) {
+      window.localStorage.removeItem(CHAVE_PERFIL);
+      return null;
+    }
+    // Perfil de antes da 0.9.0: as peças que casam com a base pelo nome ganham o `baseId`.
+    const perfil = perfilComBaseId(lido);
+    if (perfil !== lido) gravarPerfil(perfil);
     return perfil;
   } catch {
     // JSON quebrado ou sem localStorage: descarta e começa do perfil de exemplo.

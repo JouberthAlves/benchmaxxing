@@ -2,24 +2,55 @@ import { useEstadoGuardado } from '../../estadoGuardado';
 import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
 import { estiloCorPeca } from '../../components/corPeca';
+import { NotaSemRodada } from '../../components/EstadoVazio';
 import { Odometro } from '../../components/Odometro';
-import { NotaAindaNaoExiste } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
-import { useDados, useRodadasDaTela } from '../../dados';
-import { rodadaPorId } from '../../data/derivados';
-import { ID_RODADA_ATUAL, modelosSeuPc, notasPorRodada, testesFaltando } from '../../data/exemplo';
+import { SelosNota } from '../../components/SeloNota';
+import { useNotasDaTela } from '../../dados';
+import { emOrdemDeData, modeloDaNota, rodadaPorId, selosDaNota, titulosDosSelos } from '../../data/derivados';
+import { CERTIFICACOES } from '../../data/exemplo';
 import { fmt } from '../../domain/formato';
-import { calcularNotaGeral, NOTA_MAXIMA, ORDEM_NOTA, PESOS, ROTULO_NOTA } from '../../domain/nota';
+import {
+  CHIPSETS,
+  fator80Plus,
+  fatorCanais,
+  fatorCapacidade,
+  fatorVelocidade,
+  NOTA_MAXIMA,
+  ORDEM_NOTA,
+  PESOS,
+  raiz,
+  ROTULO_NOTA,
+  textoNotaGeral,
+  type NotaDaRodada,
+} from '../../domain/nota';
+import type { NotaPeca, SpecsPerfil } from '../../domain/tipos';
 import './Nota.css';
 
 interface Props {
   rodadaInicial?: string;
 }
 
-/** Nota do seu PC. Com dados reais (v0.7.0), o estado vazio: a nota só existe na 0.9.0. */
+const fmtFator = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/**
+ * Nota do seu PC (v0.9.0): a mesma tela nos dois modos. A rodada escolhida (padrão: a última), a
+ * geral no odômetro e a nota de cada peça, calculada das medições da rodada e da base de peças.
+ */
 export function Nota({ rodadaInicial }: Props) {
-  const { verExemplo } = useDados();
-  if (!verExemplo) {
+  const { rodadas, exemplo, notas } = useNotasDaTela();
+  const ordenadas = emOrdemDeData(rodadas);
+  const ultima = ordenadas[ordenadas.length - 1];
+  const [guardado, setRodadaId] = useEstadoGuardado<string>(
+    exemplo ? 'nota.rodada' : 'nota.rodada.real',
+    ultima?.id ?? '',
+    rodadaPorId(rodadas, rodadaInicial) ? rodadaInicial : undefined,
+  );
+  // Rodada guardada que foi excluída (ou de antes da primeira leitura): volta à última.
+  const rodada = rodadaPorId(rodadas, guardado) ?? ultima;
+  const nota = rodada ? notas.get(rodada.id) : undefined;
+
+  if (!rodada || !nota) {
     return (
       <div className="tela">
         <div className="tela-cab">
@@ -29,45 +60,41 @@ export function Nota({ rodadaInicial }: Props) {
           </div>
         </div>
         <Painel titulo="Nota por peça">
-          <NotaAindaNaoExiste />
+          <NotaSemRodada />
         </Painel>
+        <ComoECalculada />
       </div>
     );
   }
-  return <NotaExemplo rodadaInicial={rodadaInicial} />;
-}
 
-function NotaExemplo({ rodadaInicial }: Props) {
-  // As rodadas vêm do contexto (com verExemplo, as de exemplo), não de data/exemplo.ts direto.
-  const { rodadas } = useRodadasDaTela();
-  const [rodadaId, setRodadaId] = useEstadoGuardado<string>(
-    'nota.rodada',
-    ID_RODADA_ATUAL,
-    rodadaPorId(rodadas, rodadaInicial) ? (rodadaInicial as string) : undefined,
-  );
-  const rodada = rodadaPorId(rodadas, rodadaId);
-  const notas = notasPorRodada[rodadaId] ?? [];
-  const geral = calcularNotaGeral(notas);
-  const faltando = testesFaltando[rodadaId] ?? [];
-  const itens = ORDEM_NOTA.flatMap((tipo) => notas.filter((n) => n.tipo === tipo));
+  const textoGeral = textoNotaGeral(nota.geral);
 
   return (
     <div className="tela">
-      <Painel exemplo rotulo="Nota do seu PC" className="nota-cab">
+      <Painel exemplo={exemplo} rotulo="Nota do seu PC" className="nota-cab">
         <div className="nota-cab-grade">
           <div className="nota-cab-valor">
             <h1 className="nota-cab-titulo">Nota do seu PC</h1>
             <p className="nota-cab-numero">
-              <Odometro texto={fmt(geral)} rotulo={fmt(geral)} className="nota-cab-odometro" />
-              <span className="nota-cab-de">de 10.000</span>
+              <Odometro
+                key={rodada.id}
+                texto={textoGeral}
+                rotulo={nota.acimaDoTopo ? `${textoGeral}, acima da escala` : `${textoGeral} de 10.000`}
+                className="nota-cab-odometro"
+              />
+              {nota.acimaDoTopo ? null : (
+                <span className="nota-cab-de" aria-hidden="true">
+                  de 10.000
+                </span>
+              )}
             </p>
           </div>
           <CampoSelect
             className="nota-cab-seletor"
             rotulo="Rodada"
-            valor={rodadaId}
+            valor={rodada.id}
             aoMudar={setRodadaId}
-            opcoes={rodadas.map((r) => ({
+            opcoes={ordenadas.map((r) => ({
               valor: r.id,
               rotulo: `${r.nome}${r.completa ? '' : ' (incompleta)'}`,
             }))}
@@ -75,63 +102,250 @@ function NotaExemplo({ rodadaInicial }: Props) {
         </div>
       </Painel>
 
-      {rodada && !rodada.completa ? (
-        <Aviso>
-          <strong className="cor-aviso">Sua nota será afetada:</strong> faltam testes da bateria (
-          {faltando.join(', ')}). Rode a bateria inteira pra entrar no ranking com a nota certa.
-        </Aviso>
-      ) : null}
+      <AvisosDaNota nota={nota} />
 
       <div className="grade-2">
-        <Painel titulo="Nota por peça" exemplo>
+        <Painel titulo="Nota por peça" exemplo={exemplo}>
           <ul className="nota-lista">
-            {itens.map((n) => (
-              <li key={n.tipo} className="nota-item" style={estiloCorPeca(n.tipo)}>
-                <div className="nota-item-nome">
-                  <span className="nota-item-cab">
-                    <span className="marca-peca" aria-hidden="true" />
-                    <span className="nota-item-tipo">{ROTULO_NOTA[n.tipo]}</span>
-                  </span>
-                  <span className="nota-item-modelo">{modelosSeuPc[n.tipo]}</span>
-                </div>
-                <div className="barra-h" aria-hidden="true">
-                  <div className="barra-h-cheia" style={{ width: `${(n.nota / NOTA_MAXIMA) * 100}%` }} />
-                </div>
-                <span className="nota-item-num">{fmt(n.nota)}</span>
-                <span className="nota-item-peso">peso {n.peso}%</span>
-                <p className="nota-item-expl">{n.explicacao}</p>
-              </li>
+            {nota.pecas.map((n) => (
+              <ItemNota key={n.tipo} n={n} specs={nota.specs} />
             ))}
           </ul>
         </Painel>
 
-        <Painel titulo="Como a nota é calculada">
-          <p className="nota-formula">
-            Nota geral = soma de (peso × nota de cada item) ÷ soma dos pesos. Cada item vai de 0 a 10.000 e o
-            resultado é arredondado.
-          </p>
-          <table className="tabela nota-pesos">
-            <caption className="sr-only">Pesos de cada item na nota geral</caption>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col" className="direita">
-                  Peso
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {ORDEM_NOTA.map((tipo) => (
-                <tr key={tipo}>
-                  <th scope="row">{ROTULO_NOTA[tipo]}</th>
-                  <td className="direita">{PESOS[tipo]}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="nota-provisorio">Pesos provisórios: vão mudar quando a base de peças estiver pronta.</p>
-        </Painel>
+        <ComoECalculada />
       </div>
     </div>
+  );
+}
+
+/** "Nota incompleta: faltou …" e, numa rodada de antes da 0.9.0, de onde vieram as peças. */
+function AvisosDaNota({ nota }: { nota: NotaDaRodada }) {
+  const [cabeca, ...resto] = (nota.aviso ?? '').split(': ');
+  return (
+    <>
+      {nota.aviso ? (
+        <Aviso>
+          <strong className="cor-aviso">{cabeca}:</strong> {resto.join(': ')}.
+        </Aviso>
+      ) : null}
+      {nota.avisoPecas ? <Aviso tipo="info">{nota.avisoPecas}.</Aviso> : null}
+    </>
+  );
+}
+
+/** Uma peça: rótulo, modelo, barra, número, peso, selos, explicação, os números usados e a média. */
+function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
+  const semDado = n.selo === 'sem-dado';
+  const largura = semDado ? 0 : Math.min(1, Math.max(0, n.nota / NOTA_MAXIMA)) * 100;
+  return (
+    <li className="nota-item" style={estiloCorPeca(n.tipo)}>
+      <div className="nota-item-nome">
+        <span className="nota-item-cab">
+          <span className="marca-peca" aria-hidden="true" />
+          <span className="nota-item-tipo">{ROTULO_NOTA[n.tipo]}</span>
+        </span>
+        <span className="nota-item-modelo">{modeloDaNota(n, specs)}</span>
+      </div>
+      <div className="barra-h" aria-hidden="true">
+        <div className="barra-h-cheia" style={{ width: `${largura}%` }} />
+      </div>
+      <span className="nota-item-num">
+        {semDado ? (
+          <>
+            <span aria-hidden="true">—</span>
+            <span className="sr-only">sem dado</span>
+          </>
+        ) : (
+          fmt(n.nota)
+        )}
+      </span>
+      <span className="nota-item-peso">peso {n.peso}%</span>
+      <div className="nota-item-corpo">
+        <SelosNota tipos={selosDaNota(n)} titulos={titulosDosSelos(n)} />
+        <p className="nota-item-expl">{n.explicacao}</p>
+        {n.detalhes.length > 0 ? (
+          <dl className="nota-item-detalhes">
+            {n.detalhes.map((d) => (
+              <div key={d.rotulo}>
+                <dt>{d.rotulo}</dt>
+                <dd>{d.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {n.medias?.map((m) => (
+          <p key={m.rotulo} className={m.faixa === 'muito-abaixo' ? 'nota-item-media cor-aviso' : 'nota-item-media'}>
+            {n.medias && n.medias.length > 1 ? `${m.rotulo}: ` : ''}
+            {m.texto}.
+          </p>
+        ))}
+        {/* O aviso de "bem abaixo" sai uma vez só, mesmo com single e multi os dois muito abaixo. */}
+        {n.medias?.find((m) => m.aviso) ? (
+          <p className="nota-item-media cor-aviso">
+            <strong className="nota-item-media-aviso">{n.medias.find((m) => m.aviso)?.aviso}</strong>
+          </p>
+        ) : null}
+        {n.avisos?.map((a) => (
+          <p key={a} className="nota-item-aviso cor-aviso">
+            {a}.
+          </p>
+        ))}
+      </div>
+    </li>
+  );
+}
+
+/** Pesos, a escala pela raiz e as tabelas das peças sem bench (RAM, placa-mãe e fonte). */
+function ComoECalculada() {
+  const degrausRam = [4, 8, 16, 32, 64];
+  const velocidades = [2666, 3200, 3600, 4800, 6000];
+  return (
+    <Painel titulo="Como a nota é calculada">
+      <p className="nota-formula">
+        Nota geral = soma de (peso × nota de cada item) ÷ soma dos pesos. Item sem dado fica de fora e os pesos dos outros
+        são reescalados.
+      </p>
+      <table className="tabela nota-pesos">
+        <caption className="sr-only">Pesos de cada item na nota geral</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" className="direita">
+              Peso
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {ORDEM_NOTA.map((tipo) => (
+            <tr key={tipo}>
+              <th scope="row">{ROTULO_NOTA[tipo]}</th>
+              <td className="direita">{PESOS[tipo]}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="nota-formula">
+        A escala é comprimida pela raiz quadrada: metade do desempenho do topo dá{' '}
+        {fmt(Math.round(NOTA_MAXIMA * raiz(1, 2)))}, não {fmt(NOTA_MAXIMA / 2)}, e um PC fraco que funciona nunca chega
+        perto de 0.
+      </p>
+
+      <h3 className="nota-subtitulo">RAM</h3>
+      <p className="nota-formula">Nota = 10.000 × capacidade × velocidade × canais.</p>
+      <div className="nota-tabelas">
+        <table className="tabela nota-tabela">
+          <caption className="nota-tabela-titulo">Capacidade (total)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Total</th>
+              <th scope="col" className="direita">
+                Fator
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {degrausRam.map((gb, i) => (
+              <tr key={gb}>
+                <th scope="row">
+                  {i === 0 ? `até ${gb} GB` : i === degrausRam.length - 1 ? `${gb} GB ou mais` : `${gb} GB`}
+                </th>
+                <td className="direita">{fmtFator.format(fatorCapacidade(gb))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <table className="tabela nota-tabela">
+          <caption className="nota-tabela-titulo">Velocidade (DDR5-6000 = 1,00)</caption>
+          <thead>
+            <tr>
+              <th scope="col">MT/s</th>
+              <th scope="col" className="direita">
+                Fator
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {velocidades.map((mts) => (
+              <tr key={mts}>
+                <th scope="row">{fmt(mts)}</th>
+                <td className="direita">{fmtFator.format(fatorVelocidade(mts))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <table className="tabela nota-tabela">
+          <caption className="nota-tabela-titulo">Canais</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pentes</th>
+              <th scope="col" className="direita">
+                Fator
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1 pente</th>
+              <td className="direita">{fmtFator.format(fatorCanais(1))}</td>
+            </tr>
+            <tr>
+              <th scope="row">2 ou mais</th>
+              <td className="direita">{fmtFator.format(fatorCanais(2))}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 className="nota-subtitulo">Placa-mãe</h3>
+      <p className="nota-formula">Nota = 10.000 × o fator do chipset (PCIe e M.2 de cada um).</p>
+      <div className="tabela-caixa">
+        <table className="tabela nota-tabela nota-chipsets">
+          <caption className="sr-only">Fator de cada chipset</caption>
+          <thead>
+            <tr>
+              <th scope="col">Chipset</th>
+              <th scope="col" className="direita">
+                Fator
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {CHIPSETS.map((c) => (
+              <tr key={c.chipset}>
+                <th scope="row">{c.chipset}</th>
+                <td className="direita">{fmtFator.format(c.fator)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 className="nota-subtitulo">Fonte</h3>
+      <p className="nota-formula">
+        Nota = 10.000 × folga × selo 80 Plus. O consumo é o do processador mais o da placa de vídeo (HWiNFO da rodada, ou o
+        TDP das peças na base) mais 75 W do resto. Até 60% de uso da fonte, folga 1,00; depois ela cai até 0,20 acima de
+        100%.
+      </p>
+      <table className="tabela nota-tabela">
+        <caption className="sr-only">Fator de cada selo 80 Plus</caption>
+        <thead>
+          <tr>
+            <th scope="col">Selo</th>
+            <th scope="col" className="direita">
+              Fator
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {CERTIFICACOES.map((c) => (
+            <tr key={c}>
+              <th scope="row">{c}</th>
+              <td className="direita">{fmtFator.format(fator80Plus(c))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Painel>
   );
 }

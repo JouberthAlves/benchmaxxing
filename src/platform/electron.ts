@@ -1,5 +1,4 @@
-import { basePecas } from '../data/exemplo';
-import { specsComBase } from '../domain/pecas';
+import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
@@ -53,7 +52,8 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     async lerSpecsDoPc() {
       const lido = await lerOPc();
       if (!lido || !ehSpecsPerfil(lido.specs)) return null;
-      return specsComBase(lido.specs, basePecas);
+      // v0.9.0: casamento com a base real (grava o baseId).
+      return specsComBase(lido.specs);
     },
     async versaoDoWindows() {
       if (windows !== null) return windows;
@@ -103,7 +103,15 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     async lerPerfil() {
       try {
         // O renderer não confia no que vem: perfil que não passa na conferência vira null (boas-vindas).
-        perfil = migrarPerfil(await ponte.lerPerfil());
+        const lido = migrarPerfil(await ponte.lerPerfil());
+        // Perfil de antes da 0.9.0: as peças que casam com a base pelo nome ganham o `baseId` (e o
+        // perfil é gravado de novo, uma vez).
+        perfil = lido ? perfilComBaseId(lido) : null;
+        if (lido && perfil && perfil !== lido) {
+          await ponte.salvarPerfil({ ...perfil, versao: VERSAO_PERFIL }).catch((erro: unknown) => {
+            console.warn('Não deu pra gravar o id da base nas peças do perfil; fica só em memória.', erro);
+          });
+        }
       } catch (erro) {
         console.warn('Não deu pra ler o perfil do banco; segue com o que está em memória.', erro);
       }

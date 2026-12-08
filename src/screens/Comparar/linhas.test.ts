@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BATERIA } from '../NovaRodada/bateria';
-import { LINHAS, LINHAS_REAIS, linhasReaisPara } from './linhas';
+import { LINHAS, LINHAS_REAIS, linhaNotaGeral, linhasReaisPara } from './linhas';
 
 describe('linhas do Comparar', () => {
   it('com dados reais, todo campo que a bateria pede pra digitar tem a sua linha (com a unidade)', () => {
@@ -49,7 +49,7 @@ describe('linhas do Comparar', () => {
     expect(comAntiga[0]?.valor(antiga)).toBe(842);
   });
 
-  it('com dados de exemplo, as linhas da v0.6.0 sem o Cinebench (com a nota geral no fim)', () => {
+  it('com dados de exemplo, as linhas da v0.6.0 sem o Cinebench (a nota geral entra à parte, no fim)', () => {
     expect(LINHAS.map((l) => l.rotulo)).toEqual([
       'CPU-Z multi',
       'CPU-Z single',
@@ -58,7 +58,24 @@ describe('linhas do Comparar', () => {
       'CrystalDiskMark escrita seq.',
       'Temperatura máx. CPU',
       'Temperatura máx. GPU',
-      'Nota geral',
     ]);
+    expect([...LINHAS, ...LINHAS_REAIS].some((l) => l.rotulo === 'Nota geral')).toBe(false);
+  });
+
+  it('v0.9.0: "Nota geral" recebe a nota calculada (sem unidade e sem campo de bench)', () => {
+    const notas = new Map([['a', 6123]]);
+    const l = linhaNotaGeral((r) => notas.get(r.id) ?? null);
+    const rodada = {
+      id: 'a',
+      data: '2026-12-08T21:30:00-03:00',
+      nome: 'Rodada 1',
+      condicoes: { gabineteFechado: true, planoEnergia: '', versaoDriverGpu: '', perfilBios: '', programasFechados: true },
+      resultados: [],
+      completa: false,
+    };
+    expect(l).toMatchObject({ rotulo: 'Nota geral', unidade: '' });
+    expect(l.campo).toBeUndefined();
+    expect(l.valor(rodada)).toBe(6123);
+    expect(l.valor({ ...rodada, id: 'b' })).toBeNull();
   });
 });

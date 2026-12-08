@@ -1,27 +1,42 @@
 /** Peças do perfil: converte uma peça da base ("Trocar") no formato de `Specs` e monta o texto de cada linha. */
-import type { PecaBase } from '../data/exemplo';
+import {
+  acharCpu,
+  acharDisco,
+  acharGpu,
+  acharIgpu,
+  BASE,
+  ehNomeDeIgpu,
+  metricaPrincipal,
+  SUFIXOS_DE_LINHA,
+  type BaseDePecas,
+  type PecaBaseCpu,
+  type PecaBaseDisco,
+  type PecaBaseGpu,
+  type PecaBaseIgpu,
+  type PecaDaBase,
+} from './base';
 import { fmt, lerNumero } from './formato';
-import type { Armazenamento, Peca, Specs, SpecsPerfil, TipoArmazenamento } from './tipos';
+import { chipsetDaPlaca, vramDaPeca } from './nota';
+import type { Armazenamento, Peca, Specs, SpecsPerfil, TipoDdr } from './tipos';
 
-export function pecaDaBase(p: PecaBase): Peca {
-  return { tipo: p.tipo, nome: p.nome, detalhes: { detalhe: p.detalhe } };
+export { SUFIXOS_DE_LINHA };
+
+/**
+ * v0.9.0: peça da base real (CPU, placa de vídeo ou iGPU) no formato do perfil, com o `baseId`.
+ * "Trocar peça" no Meu PC e na boas-vindas.
+ */
+export function pecaDeBase(p: PecaBaseCpu | PecaBaseGpu | PecaBaseIgpu): Peca {
+  if ('soquete' in p) {
+    const detalhes: Record<string, string> = p.nucleos > 0 ? { núcleos: `${p.nucleos} núcleos, ${p.threads} threads` } : {};
+    return { tipo: 'cpu', nome: p.nome, detalhes, baseId: p.id };
+  }
+  if ('cpu' in p) return { tipo: 'gpu', nome: p.nome, detalhes: { vídeo: 'Integrado ao processador' }, baseId: p.id };
+  return { tipo: 'gpu', nome: p.nome, detalhes: p.vram ? { memória: `${p.vram} GB` } : {}, baseId: p.id };
 }
 
-/** "2×16 GB DDR4 3200 MHz" → { modulos: 2, gb: 32, mhz: 3200 } */
-export function ramDaBase(p: PecaBase): SpecsPerfil['ram'] {
-  const m = /^(\d+)\s*×\s*(\d+)\s*GB.*?(\d{3,5})\s*MHz/i.exec(p.nome);
-  const modulos = m ? Number(m[1]) : 1;
-  const porModulo = m ? Number(m[2]) : 8;
-  const mhz = m ? Number(m[3]) : 3200;
-  return { modulos, gb: modulos * porModulo, mhz, ddr: 'DDR4' };
-}
-
-/** "Kingston NV3 1 TB" + "NVMe PCIe 4.0" → { nome, tipo: 'NVMe', gb: 1000 } */
-export function discoDaBase(p: PecaBase): Armazenamento {
-  const tipo: TipoArmazenamento = /nvme/i.test(p.detalhe) ? 'NVMe' : /\bHD\b/.test(p.detalhe) ? 'HD' : 'SATA SSD';
-  const m = /(\d+)\s*(TB|GB)\b/i.exec(p.nome);
-  const gb = m ? Number(m[1]) * (m[2]?.toUpperCase() === 'TB' ? 1000 : 1) : 0;
-  return { nome: p.nome, tipo, gb };
+/** v0.9.0: disco da base real no formato do perfil, com o `baseId`. */
+export function discoDeBase(p: PecaBaseDisco): Armazenamento {
+  return { nome: p.nome, tipo: p.tipo, gb: p.gb ?? 0, baseId: p.id };
 }
 
 /** As peças que se trocam pela base, no Meu PC (todas escolhidas) e na boas-vindas (podem faltar). */
@@ -39,16 +54,81 @@ export function chaveDisco(i: number): string {
 }
 
 /**
- * Troca uma peça pela escolhida na base ("Trocar" no Meu PC e na boas-vindas). `chave` é 'cpu',
- * 'gpu', 'placa', 'ram' ou 'disco-N'. A fonte não passa por aqui: os watts são digitados.
+ * Troca uma peça pela escolhida na base real ("Trocar peça" no Meu PC e na boas-vindas), com o
+ * `baseId`. `chave` é 'cpu', 'gpu' ou 'disco-N'. Placa-mãe (pelo chipset), RAM e fonte não vêm da
+ * base: são digitadas.
  */
-export function comPecaDaBase<T extends PecasTrocaveis>(s: T, chave: string, p: PecaBase): T {
-  if (chave === 'cpu') return { ...s, cpu: pecaDaBase(p) };
-  if (chave === 'gpu') return { ...s, gpu: pecaDaBase(p) };
-  if (chave === 'placa') return { ...s, placa: pecaDaBase(p) };
-  if (chave === 'ram') return { ...s, ram: ramDaBase(p) };
-  const i = Number(chave.replace('disco-', ''));
-  return { ...s, armazenamento: s.armazenamento.map((d, j) => (j === i ? discoDaBase(p) : d)) };
+export function comPecaDaBase<T extends PecasTrocaveis>(s: T, chave: string, p: PecaDaBase): T {
+  if ('classe' in p) {
+    if (!chave.startsWith('disco-')) return s;
+    const i = Number(chave.replace('disco-', ''));
+    return { ...s, armazenamento: s.armazenamento.map((d, j) => (j === i ? discoDeBase(p) : d)) };
+  }
+  if (chave === 'cpu' && 'soquete' in p) return { ...s, cpu: pecaDeBase(p) };
+  if (chave === 'gpu' && !('soquete' in p)) return { ...s, gpu: pecaDeBase(p) };
+  return s;
+}
+
+/** Texto curto de uma peça da base na busca do Meu PC: núcleos e soquete, VRAM, tipo do disco. */
+export function detalheDaPecaBase(p: PecaDaBase): string {
+  if ('soquete' in p) return p.nucleos > 0 ? `${p.nucleos} núcleos, ${p.threads} threads · ${p.soquete}` : p.soquete;
+  if ('classe' in p) return p.tipo;
+  if ('cpu' in p) return `Vídeo integrado do ${p.cpu}`;
+  return p.vram ? `${p.vram} GB` : p.fabricante;
+}
+
+/**
+ * "Similares" da busca do Meu PC: as peças de desempenho mais parecido com a de referência, pela
+ * métrica principal (CPU: multi do CPU-Z; GPU: FurMark; disco: 4K de leitura). A referência é a peça
+ * atual na base ou, fora da base, `medida` (o valor da última rodada); sem nenhuma, lista vazia. Peça
+ * sem a métrica não entra.
+ */
+export function pecasSimilares(
+  pecas: readonly PecaDaBase[],
+  atualId: string | undefined,
+  medida?: number,
+  quantas = 3,
+): PecaDaBase[] {
+  const comMetrica = pecas.flatMap((p) => {
+    const m = metricaPrincipal(p);
+    return m === null ? [] : [{ p, m }];
+  });
+  // A referência é a métrica da peça atual na base ou, fora da base, o valor medido na última rodada.
+  // Sem nenhum dos dois não há "similar" a oferecer.
+  const daBase = comMetrica.find((x) => x.p.id === atualId)?.m;
+  const referencia = daBase ?? (typeof medida === 'number' && Number.isFinite(medida) && medida > 0 ? medida : undefined);
+  if (referencia === undefined) return [];
+  return comMetrica
+    .filter((x) => x.p.id !== atualId)
+    .sort((a, b) => Math.abs(a.m - referencia) - Math.abs(b.m - referencia) || a.p.nome.localeCompare(b.p.nome))
+    .slice(0, quantas)
+    .map((x) => x.p);
+}
+
+/**
+ * Placa-mãe digitada no Meu PC e na boas-vindas (v0.9.0: a placa vale pelo chipset). Sem modelo, o
+ * nome é "Placa-mãe B550"; sem chipset escolhido, vale o que o nome disser.
+ */
+export function placaDigitada(nome: string, chipset: string | null): Peca {
+  const limpo = nome.trim();
+  const doNome = limpo ? chipsetDaPlaca({ tipo: 'placa', nome: limpo, detalhes: {} }) : null;
+  const escolhido = chipset ?? doNome;
+  return {
+    tipo: 'placa',
+    nome: limpo || (escolhido ? `Placa-mãe ${escolhido}` : 'Placa-mãe'),
+    detalhes: escolhido ? { chipset: escolhido } : {},
+  };
+}
+
+/**
+ * A placa depois de "Ler do PC de novo": a lida, mas a mesma placa cujo nome não diz o chipset (placa
+ * OEM, "Dell 0K240Y") mantém o chipset escolhido no Meu PC. Placa que não deu pra ler fica a atual.
+ */
+export function placaRelida(lida: Peca | null, atual: Peca | null): Peca | null {
+  if (!lida) return atual;
+  const escolhido = atual?.detalhes.chipset;
+  if (!escolhido || chipsetDaPlaca(lida) || lida.nome !== atual.nome) return lida;
+  return { ...lida, detalhes: { ...lida.detalhes, chipset: escolhido } };
 }
 
 export function nomeRam(r: SpecsPerfil['ram']): string {
@@ -60,18 +140,24 @@ export function detalheRam(r: SpecsPerfil['ram']): string {
   return r.modulos >= 2 ? 'Dual channel' : 'Single channel';
 }
 
+/** Chaves de `detalhes` que não são texto de tela (v0.9.0: o device PCI da placa de vídeo). */
+const DETALHES_OCULTOS: ReadonlySet<string> = new Set(['deviceId']);
+
 export function detalhePeca(p: Peca): string {
-  return Object.values(p.detalhes).join(' · ');
+  return Object.entries(p.detalhes)
+    .filter(([k]) => !DETALHES_OCULTOS.has(k))
+    .map(([, v]) => v)
+    .join(' · ');
 }
 
 /* ------------------------------------------------------------------ */
-/* v0.7.0: peças lidas do PC × base de peças                           */
+/* Peças lidas do PC × base de peças                                   */
 /* ------------------------------------------------------------------ */
 
-/** O que não ajuda a casar o nome lido do Windows com a base (marca, "Processor", "(R)"…). */
+/** O que não ajuda a comparar nomes de peças (marca, "Processor", "(R)"…). */
 const RUIDO_NOME = [/\(r\)/g, /\(tm\)/g, /[®™]/g, /-core\b/g, /\b(amd|intel|nvidia|processor|graphics)\b/g];
 
-/** Palavras do nome em minúsculas, sem marca, "Processor", "-Core", "(R)", "(TM)" e "Graphics". */
+/** Palavras do nome em minúsculas, sem marca, "Processor", "-Core", "(R)", "(TM)" e "Graphics" (usado pelo Cyberpunk). */
 export function palavrasDoNome(nome: string): string[] {
   let t = nome.toLowerCase();
   for (const r of RUIDO_NOME) t = t.replace(r, ' ');
@@ -79,60 +165,80 @@ export function palavrasDoNome(nome: string): string[] {
 }
 
 /**
- * Sufixo de linha que vem como palavra separada ("RX 6600 XT", "RTX 4070 SUPER", "RTX 4070 Ti"): é
- * outro modelo. Se sobra no nome lido sem estar na peça da base, a peça não serve.
+ * v0.9.0: peças lidas do PC casadas com a base real (seção 1.3 do spec). CPU, placa de vídeo (pelo
+ * device PCI, nome e VRAM; sem placa de vídeo, a iGPU do processador) e discos ganham o nome da base
+ * e o `baseId`. A placa-mãe ganha `detalhes.chipset` quando o nome diz. Sem par, a peça fica como
+ * lida, sem `baseId` (o Meu PC mostra "fora da base").
  */
-export const SUFIXOS_DE_LINHA: ReadonlySet<string> = new Set(['ti', 'super', 'xt', 'xtx', 'gre', 'x3d']);
-
-/**
- * A peça da base cujas palavras estão todas no nome lido ("AMD Ryzen 7 5700X 8-Core Processor" →
- * "Ryzen 7 5700X"), sem que sobre no nome lido um sufixo de linha que a base não tem (a RX 6600 XT
- * não é a RX 6600). Havendo mais de uma, a de mais palavras (a mais específica). Sem par: null.
- */
-export function casarComBase(nomeLido: string, tipo: PecaBase['tipo'], base: readonly PecaBase[]): PecaBase | null {
-  const lidas = new Set(palavrasDoNome(nomeLido));
-  let melhor: PecaBase | null = null;
-  let tamanho = 0;
-  for (const p of base) {
-    if (p.tipo !== tipo) continue;
-    const palavras = palavrasDoNome(p.nome);
-    if (palavras.length <= tamanho || !palavras.every((w) => lidas.has(w))) continue;
-    const daBase = new Set(palavras);
-    if ([...lidas].some((w) => SUFIXOS_DE_LINHA.has(w) && !daBase.has(w))) continue;
-    melhor = p;
-    tamanho = palavras.length;
+export function specsComBase(s: SpecsPerfil, base: BaseDePecas = BASE): SpecsPerfil {
+  const cpuAchado = acharCpu(s.cpu.nome, base);
+  const cpu: Peca = cpuAchado ? { ...s.cpu, nome: cpuAchado.nome, baseId: cpuAchado.id } : s.cpu;
+  const gpuAchada = ehNomeDeIgpu(s.gpu.nome)
+    ? acharIgpu(s.cpu.nome, base)
+    : acharGpu(s.gpu.nome, s.gpu.detalhes.deviceId, undefined, base);
+  const gpu: Peca = gpuAchada ? { ...s.gpu, nome: gpuAchada.nome, baseId: gpuAchada.id } : s.gpu;
+  let placa = s.placa;
+  if (placa && !placa.detalhes.chipset) {
+    const chipset = chipsetDaPlaca(placa);
+    if (chipset) placa = { ...placa, detalhes: { ...placa.detalhes, chipset } };
   }
-  return melhor;
-}
-
-/**
- * Peças lidas do PC com os nomes da base quando casam (CPU, GPU, placa e discos). Sem par, fica o
- * nome lido: o Meu PC mostra a peça como "fora da base".
- */
-export function specsComBase(s: SpecsPerfil, base: readonly PecaBase[]): SpecsPerfil {
-  const trocar = (p: Peca): Peca => {
-    const achada = casarComBase(p.nome, p.tipo, base);
-    return achada ? pecaDaBase(achada) : p;
-  };
   return {
     ...s,
-    cpu: trocar(s.cpu),
-    gpu: trocar(s.gpu),
-    placa: s.placa ? trocar(s.placa) : null,
+    cpu,
+    gpu,
+    placa,
     armazenamento: s.armazenamento.map((d) => {
-      const achado = casarComBase(d.nome, 'armazenamento', base);
+      const achado = acharDisco(d.nome, d.gb, base);
       // O tipo e o tamanho continuam os lidos do disco.
-      return achado ? { ...d, nome: achado.nome } : d;
+      return achado ? { ...d, nome: achado.nome, baseId: achado.id } : d;
     }),
   };
 }
 
-/** Meu PC e boas-vindas (v0.7.0): PC com DDR5 funciona, mas a memória ainda não tem nota. */
-export const AVISO_DDR5 = 'Memória DDR5: ainda sem nota (a base é só DDR4 por enquanto). O resto funciona.';
+/**
+ * v0.9.0, perfis gravados antes da 0.9.0 (sem `baseId`): CPU, placa de vídeo (ou a iGPU) e discos
+ * que casam com a base pelo nome ganham o `baseId`, sem trocar o nome. Devolve o mesmo objeto quando
+ * nada muda (quem carrega o perfil só grava de novo se mudou).
+ */
+export function comBaseIdPeloNome(s: SpecsPerfil, base: BaseDePecas = BASE): SpecsPerfil {
+  let mudou = false;
+  let cpu = s.cpu;
+  if (!cpu.baseId) {
+    const achado = acharCpu(cpu.nome, base);
+    if (achado) {
+      cpu = { ...cpu, baseId: achado.id };
+      mudou = true;
+    }
+  }
+  let gpu = s.gpu;
+  if (!gpu.baseId) {
+    const achada = ehNomeDeIgpu(gpu.nome)
+      ? acharIgpu(s.cpu.nome, base)
+      : acharGpu(gpu.nome, gpu.detalhes.deviceId, vramDaPeca(gpu), base);
+    if (achada) {
+      gpu = { ...gpu, baseId: achada.id };
+      mudou = true;
+    }
+  }
+  const armazenamento = s.armazenamento.map((d) => {
+    if (d.baseId) return d;
+    const achado = acharDisco(d.nome, d.gb, base);
+    if (!achado) return d;
+    mudou = true;
+    return { ...d, baseId: achado.id };
+  });
+  return mudou ? { ...s, cpu, gpu, armazenamento } : s;
+}
 
-/** A peça (pelo nome) não está na base de peças: ainda sem desempenho pra nota. */
-export function foraDaBase(nome: string, tipo: PecaBase['tipo'], base: readonly PecaBase[]): boolean {
-  return !base.some((p) => p.tipo === tipo && p.nome === nome);
+/** O perfil com `comBaseIdPeloNome` aplicado; o mesmo objeto quando nada muda. */
+export function perfilComBaseId<P extends { specs: SpecsPerfil }>(perfil: P, base: BaseDePecas = BASE): P {
+  const specs = comBaseIdPeloNome(perfil.specs, base);
+  return specs === perfil.specs ? perfil : { ...perfil, specs };
+}
+
+/** v0.9.0: "fora da base" = a peça não tem `baseId` (não casou nem foi escolhida na busca). */
+export function semBaseId(p: { baseId?: string } | null): boolean {
+  return !p?.baseId;
 }
 
 /* ------------------------------------------------------------------ */
@@ -157,4 +263,52 @@ export function lerWatts(texto: string): number | null | 'invalido' {
 /** "600 W · 80 Plus", ou "Não sei". */
 export function nomeFonte(fonte: Specs['fonte'] | null): string {
   return fonte ? `${fmt(fonte.watts)} W · ${fonte.certificacao}` : 'Não sei';
+}
+
+/* ------------------------------------------------------------------ */
+/* RAM: digitada (v0.9.0)                                              */
+/* ------------------------------------------------------------------ */
+
+/** Limites dos campos da memória (total em GB, velocidade em MT/s, quantidade de pentes). */
+export const LIMITES_RAM = {
+  gb: { min: 1, max: 2048 },
+  mts: { min: 800, max: 12000 },
+  pentes: { min: 1, max: 16 },
+} as const;
+
+export interface TextosRam {
+  gb: string;
+  mts: string;
+  pentes: string;
+  ddr: TipoDdr;
+}
+
+export type ErrosRam = Partial<Record<'gb' | 'mts' | 'pentes', string>>;
+
+function inteiroEntre(texto: string, min: number, max: number): number | null {
+  const n = lerNumero(texto);
+  return n !== null && Number.isInteger(n) && n >= min && n <= max ? n : null;
+}
+
+/**
+ * Os campos da memória no Meu PC e na boas-vindas: a RAM do perfil, ou os erros de cada campo
+ * (nada é gravado com erro).
+ */
+export function lerRam(t: TextosRam): { ram: SpecsPerfil['ram'] } | { erros: ErrosRam } {
+  const gb = inteiroEntre(t.gb, LIMITES_RAM.gb.min, LIMITES_RAM.gb.max);
+  const mts = inteiroEntre(t.mts, LIMITES_RAM.mts.min, LIMITES_RAM.mts.max);
+  const pentes = inteiroEntre(t.pentes, LIMITES_RAM.pentes.min, LIMITES_RAM.pentes.max);
+  if (gb !== null && mts !== null && pentes !== null) return { ram: { gb, mhz: mts, modulos: pentes, ddr: t.ddr } };
+  const erros: ErrosRam = {};
+  if (gb === null) erros.gb = `Use um número inteiro entre ${LIMITES_RAM.gb.min} e ${fmt(LIMITES_RAM.gb.max)} GB.`;
+  if (mts === null) erros.mts = `Use um número inteiro entre ${fmt(LIMITES_RAM.mts.min)} e ${fmt(LIMITES_RAM.mts.max)} MT/s.`;
+  if (pentes === null) erros.pentes = `Use de ${LIMITES_RAM.pentes.min} a ${LIMITES_RAM.pentes.max} pentes.`;
+  return { erros };
+}
+
+/** Os campos preenchidos com a memória atual (ou vazios). */
+export function textosDaRam(r: SpecsPerfil['ram'] | null): TextosRam {
+  return r
+    ? { gb: String(r.gb), mts: String(r.mhz), pentes: String(r.modulos), ddr: r.ddr }
+    : { gb: '', mts: '', pentes: '2', ddr: 'DDR4' };
 }

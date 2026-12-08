@@ -1,19 +1,23 @@
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
-import { NotaAindaNaoExiste } from '../../components/EstadoVazio';
+import { NotaSemRodada } from '../../components/EstadoVazio';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
 import { Placar } from '../../components/Placar';
-import { useRodadasDaTela } from '../../dados';
+import { useNotasDaTela } from '../../dados';
 import {
   CATEGORIAS_BARRAS,
+  ID_SEU_PC,
   linhasPlacar,
-  notaAtualSeuPc,
-  notaDaRodada,
-  rodadaPorId,
+  nomeCurto,
+  posicaoSeuPc,
+  primeiraRodada,
   serieBarras,
+  ultimaRodada,
+  variacaoSobrePrimeira,
 } from '../../data/derivados';
-import { ID_SEU_PC } from '../../data/exemplo';
-import { fmt, fmtPct } from '../../domain/formato';
+import { BUILDS } from '../../domain/builds';
+import { fmtPct } from '../../domain/formato';
+import { textoNotaGeral } from '../../domain/nota';
 import { GraficoRodadas } from './GraficoRodadas';
 import { Iniciais } from './Iniciais';
 import './Ranking.css';
@@ -23,57 +27,75 @@ interface Props {
   aoConfirmarIniciais: (iniciais: string) => void;
 }
 
-/** "+6,1% acima da rodada 1" (ou "−x% abaixo"), da nota atual sobre a nota da rodada 1. */
-function VariacaoRodada1({ atual, base }: { atual: number; base: number | null }) {
-  if (base === null || base === 0) return null;
-  const pct = ((atual - base) / base) * 100;
+/** Sem rodada, o seu PC não tem nota: a Pontuação diz como entrar no placar. */
+const TEXTO_SEM_RODADA = 'Faça uma rodada para o seu PC entrar no placar.';
+
+/**
+ * "+6,1% acima da primeira rodada" (ou "−x% abaixo"): a última rodada sobre a primeira por data. O
+ * nome da rodada é livre e a "Rodada 1" pode ter sido excluída, por isso o texto não cita o nome.
+ */
+function VariacaoRodada1({ pct }: { pct: number | null }) {
+  if (pct === null) return null;
   const arred = Math.round(pct * 10) / 10;
-  if (arred === 0) return <p className="pontuacao-variacao">igual à rodada 1</p>;
+  if (arred === 0) return <p className="pontuacao-variacao">igual à primeira rodada</p>;
   const subiu = arred > 0;
   return (
     <p className="pontuacao-variacao">
-      <strong className={subiu ? 'cor-ok' : 'cor-erro'}>{fmtPct(pct)}</strong> {subiu ? 'acima' : 'abaixo'} da rodada 1
+      <strong className={subiu ? 'cor-ok' : 'cor-erro'}>{fmtPct(pct)}</strong> {subiu ? 'acima' : 'abaixo'} da primeira rodada
     </p>
   );
 }
 
 /**
- * Ranking. Com dados de exemplo, como sempre; com dados reais (v0.7.0), pontuação, placar e barras
- * de nota mostram o estado vazio da nota (ela só existe na 0.9.0). As iniciais e a temperatura de
- * pico já são reais.
+ * Ranking (v0.9.0): o placar com as builds da base e o seu PC (nota da última rodada), as barras por
+ * peça da primeira × última rodada e o gráfico de linha. As mesmas contas nos dois modos; o exemplo
+ * só troca as rodadas (e as peças).
  */
 export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
-  const { rodadas, exemplo } = useRodadasDaTela();
-  const nota = notaAtualSeuPc();
-  const linhas = linhasPlacar();
-  const posicao = linhas.findIndex((l) => l.id === ID_SEU_PC) + 1;
-  const r1 = rodadaPorId(rodadas, 'r1');
-  const r2 = rodadaPorId(rodadas, 'r2');
+  const { rodadas, exemplo, notas } = useNotasDaTela();
+  const ultima = ultimaRodada(rodadas);
+  const primeira = primeiraRodada(rodadas);
+  const notaUltima = ultima ? notas.get(ultima.id) : undefined;
+  const notaPrimeira = primeira ? notas.get(primeira.id) : undefined;
+  const nota = notaUltima?.geral ?? null;
+  const linhas = linhasPlacar(BUILDS, nota);
+  const posicao = posicaoSeuPc(linhas);
+  const variacao =
+    primeira && ultima && primeira.id !== ultima.id
+      ? variacaoSobrePrimeira(nota, notaPrimeira?.geral ?? null)
+      : null;
+
   const series: SerieBarras[] = [];
-  if (r1) series.push(serieBarras(r1, r2 ? 'listrada' : 'cheia'));
-  if (r2) series.push(serieBarras(r2, 'cheia'));
+  const comparando = Boolean(primeira && ultima && primeira.id !== ultima.id);
+  if (primeira && notaPrimeira && comparando) series.push(serieBarras(primeira, notaPrimeira, 'listrada'));
+  if (ultima && notaUltima) series.push(serieBarras(ultima, notaUltima, 'cheia'));
+  const tituloBarras =
+    comparando && primeira && ultima ? `${nomeCurto(primeira)} × ${nomeCurto(ultima)}` : 'Nota por peça';
 
   return (
     <div className="tela">
       <h1 className="sr-only">Ranking</h1>
       <div className="ranking-grade">
-        {exemplo ? (
-          <Painel exemplo rotulo="Pontuação" className="ranking-pontuacao">
+        {nota !== null && posicao !== null ? (
+          <Painel exemplo={exemplo} rotulo="Pontuação" className="ranking-pontuacao">
             <p className="pontuacao-rotulo rotulo-caps">Pontuação</p>
             <p className="pontuacao-numero">
-              <Odometro texto={fmt(nota)} rotulo={`${fmt(nota)} pontos de 10.000`} />
+              <Odometro
+                texto={textoNotaGeral(nota)}
+                rotulo={nota > 10000 ? `${textoNotaGeral(nota)} pontos, acima da escala` : `${textoNotaGeral(nota)} pontos de 10.000`}
+              />
               <span className="unidade" aria-hidden="true">
                 pts
               </span>
             </p>
             <p className="pontuacao-posicao">
-              posição <span className="pontuacao-posicao-num">{posicao}</span> de {linhas.length}
+              Posição <span className="pontuacao-posicao-num">{posicao}</span> de {linhas.length}
             </p>
-            <VariacaoRodada1 atual={nota} base={r1 ? notaDaRodada(r1.id) : null} />
+            <VariacaoRodada1 pct={variacao} />
           </Painel>
         ) : (
           <Painel titulo="Pontuação" className="ranking-pontuacao">
-            <NotaAindaNaoExiste />
+            <NotaSemRodada texto={TEXTO_SEM_RODADA} />
           </Painel>
         )}
 
@@ -82,30 +104,27 @@ export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
         </Painel>
 
         <Painel titulo="Placar" exemplo={exemplo} className="ranking-placar">
-          {exemplo ? (
-            <>
-              <Placar linhas={linhas} idSeuPc={ID_SEU_PC} iniciais={iniciais} />
-              <p className="ranking-dica">Clique numa build para ver as peças e as fontes da nota.</p>
-            </>
-          ) : (
-            // A Pontuação, logo acima, já explica por inteiro: aqui vai a versão curta.
-            <NotaAindaNaoExiste compacto />
-          )}
+          <Placar linhas={linhas} idSeuPc={ID_SEU_PC} iniciais={iniciais} />
+          <p className="ranking-dica">Clique numa build para ver as peças e a nota de cada uma.</p>
         </Painel>
 
         <div className="ranking-lado">
-          <Painel titulo="Rodada 1 × Rodada 2" exemplo={exemplo} className="ranking-grafico">
-            {exemplo ? (
+          <Painel titulo={tituloBarras} exemplo={exemplo} className="ranking-grafico">
+            {series.length > 0 ? (
               <BarrasRodadas
                 categorias={CATEGORIAS_BARRAS}
                 series={series}
-                descricao="Nota por peça na rodada 1 e na rodada 2, de 0 a 10.000"
+                descricao={
+                  comparando
+                    ? 'Nota por peça na primeira e na última rodada, de 0 a 10.000'
+                    : 'Nota por peça na última rodada, de 0 a 10.000'
+                }
               />
             ) : (
-              <NotaAindaNaoExiste compacto />
+              <NotaSemRodada compacto />
             )}
           </Painel>
-          <GraficoRodadas rodadas={rodadas} exemplo={exemplo} />
+          <GraficoRodadas rodadas={rodadas} notas={notas} exemplo={exemplo} />
         </div>
       </div>
     </div>

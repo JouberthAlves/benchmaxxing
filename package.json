@@ -2,7 +2,7 @@
   "name": "benchmaxxing",
   "productName": "Benchmaxxing",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Compara rodadas de benchmark do PC (antes × depois), dá nota de 0 a 10.000 e põe o seu PC num ranking.",
   "author": "JouberthAlves",
   "type": "module",
@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p electron",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "base": "node scripts/gerar-base.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

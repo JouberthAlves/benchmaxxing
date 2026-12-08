@@ -1,0 +1,2654 @@
+{
+  "gerado": "2026-11-27",
+  "fonte": "workflow piloto-base-pecas (1 validador, 3 coletores, 3 verificadores, 1 crítico; Opus 5.5 high)",
+  "validador": "RELATÓRIO: validador do CPU-Z como fonte de nota típica por CPU (pesquisa feita em 27/11/2026)\n\nOs dois domínios responderam 200 a curl e a WebFetch, sem 403. Nenhum repositório foi editado. Salvei os HTML de trabalho em C:\\Users\\alves\\AppData\\Local\\Temp\\claude\\e1a984586be7f29f\\1084024d-9e25-4308-b2f7-5819c06d2235\\scratchpad\\cpuz\n\n== 1. O que o ranking mostra (melhor, média ou mediana? quantos envios? versão?) ==\n\n- URLs abertas:\n  - single: https://valid.x86.fr/bench/1\n  - multi: https://valid.x86.fr/bench/N\n  - espelho V3: https://valid.cpuid.com/bench/1 e https://valid.cpuid.com/bench/16\n- Cabeçalho da página: \"CPU-Z Benchmark (x64 - 2017.1)\" e \"Best CPU performance - 64-bit - November 2026\".\n- \"2017.1 (x64)\" é como o validador chama o benchmark 17.01.64. A página de cada envio mostra \"Version 2017.1 (x64)\" (exemplo: https://valid.x86.fr/ztcdv5). Portanto o ranking já é só da versão 17.01.64. Não há seletor de outras versões nas páginas atuais. A versão antiga aparece com rótulo próprio, \"x64 - 2015.1\", em URLs antigas.\n- Melhor, média ou mediana: o site NÃO diz.\n  - Não há texto de metodologia na página do ranking, no \"introducing-v3\" (https://valid.cpuid.com/introducing-v3/) nem em estatísticas.\n  - Cada linha tem só nome do modelo e um número. Nenhuma coluna de contagem.\n  - Inferência minha, não documentada: os valores parecem tendência central, não recorde. O título diz \"Best\", mas o 5700X aparece com 625 no single, abaixo das reviews de fábrica (646 na Gizbot). O 9950X aparece com 17019 no multi de 32 threads, que é valor de fábrica, não de overclock.\n- Quantos envios: não aparece em lugar nenhum. A única pista é a página https://valid.x86.fr/statistics.html: o 5700X é o 2º CPU mais comum entre as validações (\"RATIO 3.2%\", \"CHANGE +42.8%\"). A amostra deve ser grande, mas o número absoluto não é publicado.\n- Pegadinha importante sobre o multi: o botão \"Multi Threads\" leva a /bench/8. O N da URL é o NÚMERO DE THREADS usado no teste.\n  - Os seletores disponíveis são 2, 4, 6, 8, 12, 16, 20, 24, 32 e 36+ (no cpuid.com o 36+ é /bench/33).\n  - /bench/8 só lista resultados com 8 threads. O 5700X não aparece lá.\n  - O 5700X aparece em /bench/16 (5898) e também em /bench/12 (4460, execução com 12 threads).\n  - Para a nota \"multi\" de cada modelo, use a página com N igual ao número de threads nativo do CPU.\n  - Validei com /bench/32, onde o 9950X tem 17019, enquanto em /bench/16 tem 11771.\n\n== 2. Existe página por modelo com a lista de envios? Dá para filtrar overclock? ==\n\n- Não existe.\n  - No HTML do ranking, as linhas são só <span> com nome e nota, sem link.\n  - O 1º lugar do HTML do /bench/16 é \"AMD Ryzen 9 9950X = 11771\". Nenhuma linha leva a uma página do modelo.\n  - Não há busca pública: valid.x86.fr/search.html redireciona (302). A home só tem login e \"my-account/validations\" (só os envios da própria conta).\n- Cada envio tem página própria (ex.: https://valid.x86.fr/ztcdv5 e https://valid.cpuid.com/5leu75mn). A página traz:\n  - data do envio;\n  - versão do CPU-Z;\n  - versão do benchmark;\n  - single e multi, com o número de threads (ex.: \"Multi-Thread (64T) 18686\");\n  - frequência no momento, com multiplicador × BCLK (ex.: \"3499.18 MHz (35 * 99.98 MHz)\"). Na V3 aparece também \"Max Turbo\".\n- A página /bench/<id>/<N> mostra só a posição daquele envio no ranking (\"YOU\"), não a lista do modelo.\n- Conclusão: não dá para calcular a mediana nós mesmos nem filtrar overclock no ranking. O filtro por clock acima do boost de fábrica só seria possível envio a envio, com IDs achados em buscadores. Essa amostra seria pequena e viciada, então não recomendo.\n\n== 3. Outras fontes públicas de CPU-Z por modelo ==\n\n- Sites de comparação: não têm CPU-Z. cpu-monkey, technical.city, nanoreview e notebookcheck (páginas do 5700X) não têm nenhuma menção a \"CPU-Z\" no HTML.\n- Reviews com número em texto:\n  - Gizbot, https://www.gizbot.com/computer/reviews/amd-ryzen-7-5700x-review-benchmarks-pros-cons-082240.html, publicada em 18/08/2022 (datePublished):\n    - texto: \"the Ryzen 7 5700X posted 646 and 6182 points\" (single e multi);\n    - placa MSI MPG X570S Edge Max Wi-Fi, HyperX DDR4 2×8 GB;\n    - versão do CPU-Z e PBO não informados.\n  - PCGuide, https://www.pcguide.com/cpu/review/amd-ryzen-7-5700x/:\n    - NÃO VERIFICADO. O site deu 403 e o web.archive.org está bloqueado neste ambiente;\n    - o trecho do buscador diz single 640 e multi 6066;\n    - data e versão desconhecidas.\n  - LANOC, https://lanoc.org/review/cpus/amd-ryzen-5600-and-5700x?showall=1:\n    - roda o benchmark embutido do CPU-Z, mas os números estão só em imagens (cpuz_1.jpg e cpuz_2.jpg);\n    - não baixei as imagens, então não tenho os valores.\n  - TechPowerUp e Profesional Review: nenhum texto de CPU-Z no HTML.\n- O próprio CPU-Z traz pontuações de referência na aba Bench. Não é fonte web, então não verifiquei.\n- Ressalva de fórum, não verificada: um usuário do TechPowerUp diz que o 17.01.64 tem comportamento estranho no single-thread.\n\n== 4. Ryzen 7 5700X: números por caminho ==\n\n| Caminho | Single | Multi (16T) | Observações |\n|---|---|---|---|\n| A. valid.x86.fr (banco clássico) | 625 (/bench/1) | 5898 (/bench/16) | Página datada \"November 2026\", acessada em 27/11/2026, versão \"x64 - 2017.1\" |\n| B. valid.cpuid.com (V3 beta) | 616 (/bench/1, posição 92) | 5946 (/bench/16, posição 54, \"Show all 157 results\") | Mesmo rótulo e data |\n| C. Gizbot | 646 | 6182 | 18/08/2022, configuração de fábrica presumida |\n| C. PCGuide | 640 | 6066 | Não verificado |\n\nSobre o caminho B:\n- Os números divergem do caminho A. Na V3, o 5800X tem 613 no single, ABAIXO do 5700X (616). No x86.fr, o 5800X tem 639.\n- O \"introducing-v3\" diz que as estatísticas serão ligadas \"as soon as we have enough validations on the V3 database\". Indício de que a base V3 ainda é menor.\n\n== Recomendação para a nota \"típica\" ==\n\n- Usar o caminho A, valid.x86.fr, como fonte única marcada (as regras permitem fonte única para CPU-Z):\n  - single: https://valid.x86.fr/bench/1\n  - multi: https://valid.x86.fr/bench/<threads nativos do modelo>\n  - Para o 5700X: single 625, multi 5898.\n- Registrar em cada número:\n  - URL exata;\n  - \"November 2026\" e a data de acesso;\n  - versão \"2017.1 x64 = 17.01.64\";\n  - para o multi, o número de threads.\n- Marcar também que o método do agregado não é documentado (melhor, média ou mediana), não há contagem de envios e não há filtro de overclock.\n- As reviews (646/6182 e 640/6066) só servem como checagem de faixa. Bater com elas mostra que o valor do validador é plausível como típico, e não um recorde.",
+  "coletas": [
+    {
+      "lote": "cpus",
+      "itens": [
+        {
+          "modelo": "AMD Ryzen 7 5700X",
+          "valores": [
+            {
+              "metrica": "cpuz_single",
+              "valor": 625,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Fonte única marcada: ranking agregado do validador do CPU-Z. O site não diz se o número é o melhor envio, a média ou a mediana, nem quantos envios entram na conta. Também não há filtro de overclock. A base V3 (valid.cpuid.com) dá 616 e foi usada só como conferência.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 625,
+                  "condicoes": "Ranking '1 Thread', 'CPU-Z Benchmark (x64 - 2017.1)' (= 17.01.64), envios de usuários, configuração variada",
+                  "tipo": "unico",
+                  "data": "página datada 'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/1",
+                  "valor": 616,
+                  "condicoes": "Base V3 beta, posição 92. Só conferência, não entra no valor",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_multi",
+              "valor": 5898,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Página com 16 threads (o nativo do chip). O mesmo chip aparece com 4460 em /bench/12, mas esse valor é de execução com 12 threads e não deve ser usado. A V3 dá 5946. Método do agregado não documentado.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/16",
+                  "valor": 5898,
+                  "condicoes": "Multi Threads, 16 threads, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/16",
+                  "valor": 5946,
+                  "condicoes": "Base V3, 16 threads. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "tjmax_c": 90,
+            "tjmax_url": "https://www.amd.com/en/products/specifications/processors.html",
+            "tjmax_obs": "A página própria do 5700X na AMD dá 404, e a URL antiga redireciona para a home. O valor vem do banco de especificações da AMD embutido nessa página (campo maxOperatingTemp = 90.0).",
+            "soquete": "AM4",
+            "memoria": "DDR4",
+            "nucleos": 8,
+            "threads": 16,
+            "lancamento_amd": "04/04/2022"
+          }
+        },
+        {
+          "modelo": "AMD Ryzen 7 5800X3D",
+          "valores": [
+            {
+              "metrica": "cpuz_single",
+              "valor": 591,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Fonte única marcada. Fica abaixo do 5700X (625), o que é coerente com o clock menor do X3D. A V3 dá 584. Método do agregado não documentado.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 591,
+                  "condicoes": "1 Thread, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/1",
+                  "valor": 584,
+                  "condicoes": "Base V3. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_multi",
+              "valor": 6193,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Página com 16 threads, o nativo do chip. A V3 dá 6208.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/16",
+                  "valor": 6193,
+                  "condicoes": "Multi Threads, 16 threads, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/16",
+                  "valor": 6208,
+                  "condicoes": "Base V3, 16 threads. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "tjmax_c": 90,
+            "tjmax_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html",
+            "tjmax_obs": "A página própria da AMD mostra 'Max. Operating Temperature (Tjmax) 90°C'.",
+            "soquete": "AM4",
+            "memoria": "DDR4",
+            "nucleos": 8,
+            "threads": 16,
+            "lancamento_amd": "20/04/2022"
+          }
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600",
+          "valores": [
+            {
+              "metrica": "cpuz_single",
+              "valor": 599,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Fonte única marcada. Cuidado para não confundir com as linhas vizinhas '5600GT' (600), '5600X' (623) e '5600T'. A V3 dá 588.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 599,
+                  "condicoes": "1 Thread, x64 - 2017.1, linha 'AMD Ryzen 5 5600'",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/1",
+                  "valor": 588,
+                  "condicoes": "Base V3, posição 102. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_multi",
+              "valor": 4675,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Página com 12 threads, o nativo do chip. A V3 dá 4666.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/12",
+                  "valor": 4675,
+                  "condicoes": "Multi Threads, 12 threads, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/12",
+                  "valor": 4666,
+                  "condicoes": "Base V3, 12 threads. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "tjmax_c": 90,
+            "tjmax_url": "https://www.amd.com/en/products/specifications/processors.html",
+            "tjmax_obs": "A página própria do 5600 na AMD dá 404. O valor vem do banco de especificações da AMD (maxOperatingTemp = 90.0).",
+            "soquete": "AM4",
+            "memoria": "DDR4",
+            "nucleos": 6,
+            "threads": 12,
+            "lancamento_amd": "04/04/2022"
+          }
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600G",
+          "valores": [
+            {
+              "metrica": "cpuz_single",
+              "valor": 583,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Fonte única marcada. Não confundir com o 5600GT (600). A V3 dá 565.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 583,
+                  "condicoes": "1 Thread, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/1",
+                  "valor": 565,
+                  "condicoes": "Base V3. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_multi",
+              "valor": 4455,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Página com 12 threads, o nativo do chip. A V3 dá 4507.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/12",
+                  "valor": 4455,
+                  "condicoes": "Multi Threads, 12 threads, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/12",
+                  "valor": 4507,
+                  "condicoes": "Base V3, 12 threads. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "tjmax_c": 95,
+            "tjmax_url": "https://www.amd.com/en/products/specifications/processors.html",
+            "tjmax_obs": "A página própria do 5600G na AMD dá 404. O valor vem do banco de especificações da AMD (maxOperatingTemp = 95.0). É uma APU, por isso o Tjmax é diferente do 5600.",
+            "soquete": "AM4",
+            "memoria": "DDR4",
+            "nucleos": 6,
+            "threads": 12,
+            "lancamento_amd": "13/04/2021"
+          }
+        },
+        {
+          "modelo": "AMD Ryzen 9 9950X3D",
+          "valores": [
+            {
+              "metrica": "cpuz_single",
+              "valor": 869,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Fonte única marcada. A review da Wccftech dá 910 em configuração padrão. O validador fica uns 4% abaixo, o que é coerente com tendência central de envios de usuários, e não com recorde. A V3 dá 879.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 869,
+                  "condicoes": "1 Thread, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/1",
+                  "valor": 879,
+                  "condicoes": "Base V3. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                },
+                {
+                  "url": "https://wccftech.com/review/amd-ryzen-9-9950x3d-3d-v-cache-cpu-review-ultimate-multi-threading-gaming-combo/5/",
+                  "valor": 910,
+                  "condicoes": "Review, linha 'AMD Ryzen 9 9950X3D (Default)'. Com PBO deu 915. Versão do CPU-Z não informada. Só checagem de faixa",
+                  "tipo": "review",
+                  "data": "data de publicação não encontrada no HTML"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_multi",
+              "valor": 17017,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Página com 32 threads, o nativo do chip. Em /bench/16 ele aparece com 11343, mas esse valor é de execução com 16 threads. A V3 dá 17129 e a Wccftech dá 17260 (Default).",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/32",
+                  "valor": 17017,
+                  "condicoes": "Multi Threads, 32 threads, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/32",
+                  "valor": 17129,
+                  "condicoes": "Base V3, 32 threads. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                },
+                {
+                  "url": "https://wccftech.com/review/amd-ryzen-9-9950x3d-3d-v-cache-cpu-review-ultimate-multi-threading-gaming-combo/5/",
+                  "valor": 17260,
+                  "condicoes": "Review, 'Default'. Com PBO deu 18084. Versão do CPU-Z não informada. Só checagem de faixa",
+                  "tipo": "review",
+                  "data": "data de publicação não encontrada no HTML"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "tjmax_c": 95,
+            "tjmax_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+            "tjmax_obs": "A página própria da AMD mostra 'Max. Operating Temperature (Tjmax) 95°C'.",
+            "soquete": "AM5",
+            "memoria": "DDR5",
+            "nucleos": 16,
+            "threads": 32,
+            "lancamento_amd": "12/03/2025",
+            "obs_topo": "Não é o maior multi de PC comum: no validador ele perde para o Core Ultra 7 270K Plus (18811), o Core Ultra 9 285K (18375) e o 9950X3D2 (17182)."
+          }
+        },
+        {
+          "modelo": "Intel Core Ultra 7 270K Plus (maior CPU-Z multi típico de PC comum)",
+          "valores": [
+            {
+              "metrica": "cpuz_multi",
+              "valor": 18811,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "1º lugar de /bench/24. Nenhuma outra página de PC comum passa disso: o topo da /bench/32 é o EPYC 4585PX (17269, que é servidor e fica excluído), seguido pelo 9950X3D2 (17182). O topo da /bench/20 é o 265KF (15318). O 285K tem 18375 no validador. Uma review (Wccftech) dá 19258 ao 285K no perfil 'Extreme', mas esse é perfil de review, não valor típico. A V3 dá 18929 ao 270K Plus. A especificação da Intel foi vista só pelo resumo do buscador (24 núcleos 8P+16E, 24 threads, LGA1851, DDR5): a página não foi aberta.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/24",
+                  "valor": 18811,
+                  "condicoes": "Multi Threads, 24 threads (o nativo do chip), x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                },
+                {
+                  "url": "https://valid.cpuid.com/bench/24",
+                  "valor": 18929,
+                  "condicoes": "Base V3, 24 threads, 1º lugar. Só conferência",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64"
+                }
+              ]
+            },
+            {
+              "metrica": "cpuz_single",
+              "valor": 893,
+              "unidade": "pontos CPU-Z 17.01.64",
+              "fonteUnica": true,
+              "observacao": "Para referência. O topo do single no validador é o i9-14900KS (949), que é LGA1700.",
+              "fontes": [
+                {
+                  "url": "https://valid.x86.fr/bench/1",
+                  "valor": 893,
+                  "condicoes": "1 Thread, x64 - 2017.1",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "soquete": "LGA1851",
+            "memoria": "DDR5",
+            "nucleos": 24,
+            "threads": 24,
+            "spec_url": "https://www.intel.com/content/www/us/en/products/sku/245692/specifications.html",
+            "spec_obs": "Página da Intel não aberta. Dados vistos só no resumo do buscador."
+          }
+        },
+        {
+          "modelo": "AMD Ryzen Threadripper PRO 7995WX (candidato à linha '+10.000')",
+          "valores": [
+            {
+              "metrica": "cpuz_multi",
+              "valor": 62620,
+              "unidade": "pontos CPU-Z (versão não informada)",
+              "fonteUnica": true,
+              "observacao": "É o maior CPU-Z multi de Threadripper com número público que achei. A tabela da matéria grafa '7955WX', mas indica 96C/192T e o texto diz 7995WX. O 7955WX real tem 16 núcleos, e um comentário da própria página aponta o erro. A versão do CPU-Z e as condições não são informadas. Não achei CPU-Z do 9995WX (96C Zen 5) nem do 9980X: buscas só trazem PassMark, Cinebench e Geekbench. Na página 36+ do validador (/bench/33), o maior Threadripper é o 9960X com 48 threads (25274). Essa lista tem só 15 linhas e nenhum TR acima de 64 threads.",
+              "fontes": [
+                {
+                  "url": "https://www.tomshardware.com/pc-components/cpus/amd-128-core-epyc-cpu-becomes-the-multi-threaded-performance-champ-in-cpu-z",
+                  "valor": 62620,
+                  "condicoes": "Tabela 'CPU-Z Multi-Thread Score', 96C/192T, estado de fábrica ou OC não informado. Na mesma tabela, o EPYC 9755 (servidor) tem 108093",
+                  "tipo": "review",
+                  "data": "publicada em 25/07/2024 (datePublished)",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://valid.x86.fr/bench/33",
+                  "valor": 25274,
+                  "condicoes": "Página 36+ threads, linha 'AMD Threadripper 9960X s (48T)'. É o maior Threadripper do validador, mas outro modelo (9960X)",
+                  "tipo": "unico",
+                  "data": "'November 2026', acessada em 27/11/2026",
+                  "versao": "2017.1 x64 (17.01.64)"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "soquete": "sTR5",
+            "nucleos": 96,
+            "threads": 192,
+            "obs": "Soquete e núcleos/threads vêm do conhecimento geral e da própria matéria (96C/192T). Não conferi na página da AMD."
+          }
+        }
+      ],
+      "notas": "Pesquisa feita em 27/11/2026. Nenhum repositório foi editado. Baixei de novo as páginas do validador para conferir o relatório anterior; os HTML estão em C:\\Users\\alves\\AppData\\Local\\Temp\\claude\\e1a984586be7f29f\\1084024d-9e25-4308-b2f7-5819c06d2235\\scratchpad\\cpuz2\n\n1) Confirmei os números do relatório anterior: 5700X tem 625 no single e 5898 em /bench/16. O N da URL é mesmo o número de threads. Usei a página com os threads nativos de cada chip: /bench/16 para 5700X e 5800X3D, /bench/12 para 5600 e 5600G, /bench/32 para o 9950X3D. O seletor 36+ é /bench/33 nos dois domínios. Fonte principal: valid.x86.fr ('x64 - 2017.1' = 17.01.64, página 'November 2026'). A V3 (valid.cpuid.com) entra só como conferência. Ressalvas que valem para todos: o site não documenta se o agregado é melhor, média ou mediana; não publica quantos envios usa; não filtra overclock.\n\n2) Tjmax: as páginas próprias do 5800X3D (90 °C) e do 9950X3D (95 °C) abriram e mostram o valor. As de 5700X, 5600 e 5600G dão 404 hoje. Para elas, tirei o campo maxOperatingTemp do banco de especificações da AMD embutido em https://www.amd.com/en/products/specifications/processors.html: 5700X 90 °C, 5600 90 °C, 5600G 95 °C. Soquete, memória e núcleos/threads vêm da mesma fonte.\n\n3) Maior CPU-Z multi típico de PC comum (AM5/LGA1851): Intel Core Ultra 7 270K Plus, com 18811 em https://valid.x86.fr/bench/24 (V3: 18929). Ele passa o 285K (18375) e o melhor AM5 de consumo, o Ryzen 9 9950X3D2 (17182 em /bench/32). O EPYC 4585PX (17269) é AM5, mas é linha de servidor e ficou de fora. No single, o melhor LGA1851 é o 285K (890); o topo absoluto é o i9-14900KS (949, LGA1700).\n\n4) Threadripper para a linha '+10.000': o maior número público de CPU-Z que achei é o do TR PRO 7995WX, 62620 no multi (Tom's Hardware, 25/07/2024, versão do CPU-Z não informada; a tabela grafa '7955WX' por erro). O 9995WX deve ser maior, mas não achei nenhum número de CPU-Z dele. Busquei no validador (/bench/33 só vai até o TR 9960X com 48 threads, 25274), na página de records (só tem recordes de frequência) e em buscadores, que só trazem PassMark, Cinebench e Geekbench. Por isso o valor do 9995WX ficou vazio."
+    },
+    {
+      "lote": "gpus",
+      "itens": [
+        {
+          "modelo": "Radeon RX 9060 XT 16 GB",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 11678,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Mediana de 93 envios, calculada por mim a partir da listagem oficial da gpumagick, que traz só os últimos 100 envios do device ID 1002-7590 (envios de 24/11/2026 a 27/11/2026). Removi 5 envios de placas com '8G' no nome (PowerColor Reaper 8G, mediana 11267), 1 RX 9050 e 1 iGPU. O banco não separa 8 GB de 16 GB, porque as duas usam o mesmo device ID. Os 93 restantes podem incluir algumas de 8 GB sem rótulo. Com todos os 98 envios de 9060 XT a mediana é 11650. Faixa: 8085 a 13283. O gráfico da Geeks3D (média) dá 11301. As duas fontes vêm da mesma base Geeks3D, por isso marquei fonte única.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=30096&presetname=1920x1080",
+                  "valor": 11678,
+                  "condicoes": "FurMark (GL), preset 1920x1080, OpenGL, 60000 ms (conferido página a página). Versões 2.11.0.4 (73), 2.10.2.0 (23), 2.8.x (4). n=93 após filtro",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-24 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.8.0 a 2.11.0.4"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 11301,
+                  "condicoes": "Gráfico OpenGL P1080, entrada 'Radeon RX 9060 XT' (187 FPS). Média aritmética com alguns outliers removidos, só FurMark >= 2.0.8. Não separa 8 GB de 16 GB. O número de envios não é informado",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base de dados 2026-11-09 12:28)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": 159.8,
+              "base": "RTX 3060 12 GB = 100",
+              "metodo": "Mediana de 3 fontes de desempenho médio em 1080p (rasterização)",
+              "fontes": [
+                {
+                  "fonte": "TechPowerUp",
+                  "url": "https://www.techpowerup.com/review/msi-geforce-rtx-5060-gaming-oc/33.html",
+                  "grafico": "https://tpucdn.com/review/msi-geforce-rtx-5060-gaming-oc/images/relative-performance-1920-1080.png",
+                  "data": "2025-07-14",
+                  "dado": "RX 9060 XT 16 GB 106% / RTX 3060 12 GB 67%",
+                  "indice": 158.2
+                },
+                {
+                  "fonte": "Tom's Hardware GPU Benchmarks Hierarchy (raster, 1080p Ultra, média geométrica de 11 jogos, Ryzen 7 9800X3D)",
+                  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+                  "data": "modificado em 2026-11-18",
+                  "dado": "98.3 fps / RTX 3060 12GB 61.5 fps",
+                  "indice": 159.8
+                },
+                {
+                  "fonte": "Hardware Unboxed (via TechSpot), média de 18 jogos em 1080p",
+                  "url": "https://www.techspot.com/review/2996-amd-radeon-9060-xt-16gb/",
+                  "grafico": "https://www.techspot.com/articles-info/2996/bench/1080.png",
+                  "data": "2025-06-04",
+                  "dado": "98 fps / RTX 3060 60 fps",
+                  "indice": 163.3
+                }
+              ]
+            },
+            "furmark_amostras_n": 93,
+            "furmark_mediana_com_8gb_incluida": 11650
+          }
+        },
+        {
+          "modelo": "GeForce RTX 3060 12 GB",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 6271,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Mediana de 200 envios: os últimos 100 de cada um dos dois device IDs da RTX 3060 12 GB GA106 (10DE-2503 com mediana 6275.5, e 10DE-2504 LHR com mediana 6268.5). Envios de 19/11/2026 a 27/11/2026. Não usei o 10DE-2544: a mediana dele é 4637, o que sugere a 3060 de 8 GB, mas isso é uma dedução minha e não está escrito no banco. O 10DE-2487 (GA104, mediana 6336.5) também ficou de fora. Faixa: 142 a 6952, sem remover outliers. O gráfico da Geeks3D não tem entrada '12 GB': ele mostra 'RTX 3060 (GA106)' com 6111 e 'GA106 LHR' com 6089 (médias). Mesma base Geeks3D, por isso marquei fonte única.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=9475&presetname=1920x1080",
+                  "valor": 6275.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, device 10DE-2503, n=100. A listagem não mostra a versão do FurMark",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-19 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.x (não exibida na listagem)"
+                },
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=9476&presetname=1920x1080",
+                  "valor": 6268.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, device 10DE-2504 (LHR), n=100",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-25 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.x (não exibida na listagem)"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 6111,
+                  "condicoes": "Gráfico OpenGL P1080, entrada 'GeForce RTX 3060 (GA106)' (101 FPS). Média com alguns outliers removidos. O número de envios não é informado",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base 2026-11-09)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": 100,
+              "base": "referência (RTX 3060 12 GB = 100)",
+              "fontes": [
+                {
+                  "fonte": "TechPowerUp",
+                  "url": "https://www.techpowerup.com/review/msi-geforce-rtx-5060-gaming-oc/33.html",
+                  "dado": "67%"
+                },
+                {
+                  "fonte": "Tom's Hardware",
+                  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+                  "dado": "61.5 fps (1080p Ultra)"
+                },
+                {
+                  "fonte": "Hardware Unboxed/TechSpot",
+                  "url": "https://www.techspot.com/review/2996-amd-radeon-9060-xt-16gb/",
+                  "dado": "60 fps (média de 18 jogos)"
+                }
+              ]
+            },
+            "furmark_amostras_n": 200
+          }
+        },
+        {
+          "modelo": "GeForce RTX 4070 SUPER",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 14954.5,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Mediana dos últimos 100 envios do device 10DE-2783 (envios de 18/11/2026 a 27/11/2026). Faixa: 2582 a 16695, sem remover outliers. O gráfico da Geeks3D (média) dá 14385. Mesma base Geeks3D, por isso marquei fonte única.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=10115&presetname=1920x1080",
+                  "valor": 14954.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, device 10DE-2783, n=100",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-18 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.x (não exibida na listagem)"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 14385,
+                  "condicoes": "Gráfico OpenGL P1080, 'GeForce RTX 4070 SUPER' (239 FPS). Média com alguns outliers removidos",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base 2026-11-09)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": 214.4,
+              "base": "RTX 3060 12 GB = 100",
+              "metodo": "Mediana de 3 fontes. O valor do HUB é ENCADEADO (estimado), porque não achei um gráfico do HUB com a 4070 SUPER e a 3060 juntas",
+              "fontes": [
+                {
+                  "fonte": "TechPowerUp",
+                  "url": "https://www.techpowerup.com/review/msi-geforce-rtx-5060-gaming-oc/33.html",
+                  "data": "2025-07-14",
+                  "dado": "146% / 67%",
+                  "indice": 217.9
+                },
+                {
+                  "fonte": "Tom's Hardware GPU hierarchy, 1080p Ultra",
+                  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+                  "data": "2026-11-18",
+                  "dado": "126.7 fps / 61.5 fps",
+                  "indice": 206
+                },
+                {
+                  "fonte": "Hardware Unboxed/TechSpot (encadeado)",
+                  "url": "https://www.techspot.com/review/2944-nvidia-geforce-rtx-5090/",
+                  "grafico": "https://www.techspot.com/articles-info/2944/bench/1080p.png",
+                  "data": "2025-01-23",
+                  "dado": "4070 SUPER 145 fps / RTX 4070 124 fps (17 jogos). Ancorado em RTX 4070 = 110 e RTX 3060 = 60 na review da 9060 XT (https://www.techspot.com/review/2996-amd-radeon-9060-xt-16gb/)",
+                  "indice": 214.4
+                }
+              ]
+            },
+            "furmark_amostras_n": 100
+          }
+        },
+        {
+          "modelo": "Radeon RX 6600",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 6512.5,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Mediana de 58 envios com nome exato 'AMD Radeon RX 6600', tirados dos últimos 100 envios do device 1002-73FF (envios de 25/11/2026 a 27/11/2026). Esse device ID também aparece em RX 6600 XT, 6750 GRE 10GB e 6600M, que filtrei pelo nome. Faixa: 1495 a 7453. O gráfico da Geeks3D (média) dá 6511. Mesma base Geeks3D, por isso marquei fonte única.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=29695&presetname=1920x1080",
+                  "valor": 6512.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, device 1002-73FF, filtrado pelo nome 'AMD Radeon RX 6600', n=58",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-25 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.x (não exibida na listagem)"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 6511,
+                  "condicoes": "Gráfico OpenGL P1080, 'Radeon RX 6600' (108 FPS). Média com alguns outliers removidos",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base 2026-11-09)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": 84.4,
+              "base": "RTX 3060 12 GB = 100",
+              "metodo": "Mediana de 3 fontes",
+              "fontes": [
+                {
+                  "fonte": "TechPowerUp (review da Arc B570; as reviews de 2025 em diante não testam mais a RX 6600)",
+                  "url": "https://www.techpowerup.com/review/asrock-arc-b570-challenger/",
+                  "grafico": "https://tpucdn.com/review/asrock-arc-b570-challenger/images/relative-performance-1920-1080.png",
+                  "data": "2025-01-16",
+                  "dado": "RX 6600 79% / RTX 3060 12 GB 92%",
+                  "indice": 85.9
+                },
+                {
+                  "fonte": "Tom's Hardware GPU hierarchy, 1080p Ultra",
+                  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+                  "data": "2026-11-18",
+                  "dado": "51.9 fps / 61.5 fps",
+                  "indice": 84.4
+                },
+                {
+                  "fonte": "Hardware Unboxed/TechSpot",
+                  "url": "https://www.techspot.com/review/2996-amd-radeon-9060-xt-16gb/",
+                  "grafico": "https://www.techspot.com/articles-info/2996/bench/1080.png",
+                  "data": "2025-06-04",
+                  "dado": "50 fps / 60 fps",
+                  "indice": 83.3
+                }
+              ]
+            },
+            "furmark_amostras_n": 58
+          }
+        },
+        {
+          "modelo": "GeForce RTX 5090",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 30172.5,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Mediana dos últimos 100 envios do device 10DE-2B85 (envios de 11/11/2026 a 27/11/2026). Faixa: 9895 a 32828. O gráfico da Geeks3D (média) dá 29743. As variantes 5090 D (29664) e D v2 (29035) são entradas separadas no gráfico. Mesma base Geeks3D, por isso marquei fonte única.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=11141&presetname=1920x1080",
+                  "valor": 30172.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, device 10DE-2B85, n=100",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-11 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.x (não exibida na listagem)"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 29743,
+                  "condicoes": "Gráfico OpenGL P1080, 'GeForce RTX 5090' (495 FPS). Média com alguns outliers removidos",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base 2026-11-09)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": 331.4,
+              "base": "RTX 3060 12 GB = 100",
+              "metodo": "Mediana de 3 fontes. Em 1080p a 5090 fica limitada pela CPU, por isso as fontes divergem muito (302 a 376). O valor do HUB é encadeado (estimado)",
+              "fontes": [
+                {
+                  "fonte": "TechPowerUp",
+                  "url": "https://www.techpowerup.com/review/msi-geforce-rtx-5060-gaming-oc/33.html",
+                  "data": "2025-07-14",
+                  "dado": "252% / 67%",
+                  "indice": 376.1
+                },
+                {
+                  "fonte": "Tom's Hardware GPU hierarchy, 1080p Ultra",
+                  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+                  "data": "2026-11-18",
+                  "dado": "203.8 fps / 61.5 fps",
+                  "indice": 331.4
+                },
+                {
+                  "fonte": "Hardware Unboxed/TechSpot (encadeado)",
+                  "url": "https://www.techspot.com/review/2944-nvidia-geforce-rtx-5090/",
+                  "grafico": "https://www.techspot.com/articles-info/2944/bench/1080p.png",
+                  "data": "2025-01-23",
+                  "dado": "5090 204 fps / RTX 4070 124 fps (17 jogos). Ancorado em 4070 = 110 e 3060 = 60 (https://www.techspot.com/review/2996-amd-radeon-9060-xt-16gb/)",
+                  "indice": 301.6
+                }
+              ]
+            },
+            "furmark_amostras_n": 100
+          }
+        },
+        {
+          "modelo": "Radeon Vega 8 (Ryzen 3 3200G)",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 737,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "O gráfico da Geeks3D não tem uma entrada específica do 3200G. Ele só tem 'Radeon Vega 8' = 897, uma média que mistura desktop e notebooks (3500U, 3550H) que usam o mesmo nome. Por isso calculei a mediana a partir do banco oficial: listagem do device 1002-15D8 (Picasso; últimos 100 envios, de 06/11/2026 a 27/11/2026). Abri cada página de resultado e filtrei pela CPU 'AMD Ryzen 3 3200G'. Ficaram 13 envios: 299, 355, 356, 623, 730, 730, 737, 745, 745, 804, 824, 850, 859. Distribuição bimodal (~300-360 e ~620-860), provavelmente RAM em canal único ou duplo (isso é inferência). Amostra pequena.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=5592&presetname=1920x1080",
+                  "valor": 737,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, 60000 ms. Device 1002-15D8, CPU 'AMD Ryzen 3 3200G with Radeon Vega Graphics' (lida em cada página /scores/<id>), n=13. Versões na listagem 15D8: 2.11.0.4 (75), 2.10.2.0 (17), outras (8)",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-06 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.7 a 2.11.0.4"
+                },
+                {
+                  "url": "https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/",
+                  "valor": 897,
+                  "condicoes": "Gráfico OpenGL P1080, entrada genérica 'Radeon Vega 8' (14 FPS). Média que mistura APUs desktop e mobile. Não é específica do 3200G",
+                  "tipo": "media",
+                  "data": "atualizado em 2026-11-10 (base 2026-11-09)",
+                  "versao": "FurMark >= 2.0.8"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": null,
+              "motivo": "Não encontrado. O gráfico de desempenho relativo 1080p da TechPowerUp, a hierarquia da Tom's Hardware e as médias do HUB/TechSpot consultados não incluem vídeo integrado Vega."
+            },
+            "furmark_amostras_n": 13,
+            "exemplo_envio": "https://www.gpumagick.com/scores/3446579"
+          }
+        },
+        {
+          "modelo": "Radeon Vega 8 (Ryzen 7 5700G)",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 830.5,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "No Windows o iGPU do 5700G aparece como 'AMD Radeon(TM) Graphics' (device 1002-1638, Cezanne), não como 'Vega 8'. Não tem entrada no gráfico da Geeks3D. Calculei a mediana a partir do banco oficial: últimos 100 envios do device 1638 (de 10/11/2026 a 27/11/2026), filtrados pela CPU 'AMD Ryzen 7 5700G' em cada página. Ficaram 18 envios: 351, 458, 460, 673, 698, 767, 798, 801, 824, 837, 845, 865, 945, 969, 971, 975, 984, 990. Amostra pequena e dispersa.",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=5688&presetname=1920x1080",
+                  "valor": 830.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, 60000 ms. Device 1002-1638, CPU 'AMD Ryzen 7 5700G with Radeon Graphics', n=18. Versões na listagem 1638: 2.11.0.4 (69), 2.10.2.0 (26), outras (5)",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-10 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.3 a 2.11.0.4"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": null,
+              "motivo": "Não encontrado nas 3 fontes (nenhuma inclui iGPU)."
+            },
+            "furmark_amostras_n": 18
+          }
+        },
+        {
+          "modelo": "Radeon Vega 7 (Ryzen 5 5600G)",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 810.5,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Aparece como 'AMD Radeon(TM) Graphics' (device 1002-1638). Não tem entrada no gráfico da Geeks3D. Mediana de 26 envios com CPU 'AMD Ryzen 5 5600G', tirados dos últimos 100 do device 1638 (de 10/11/2026 a 27/11/2026). Faixa: 306 a 995. Ficou praticamente igual ao 5700G (830.5), dentro do ruído de amostras tão pequenas. Não incluí o 5600GT (16 envios, mediana 806.5).",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=5688&presetname=1920x1080",
+                  "valor": 810.5,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, 60000 ms. Device 1002-1638, CPU 'AMD Ryzen 5 5600G with Radeon Graphics', n=26",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-10 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.3 a 2.11.0.4"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": null,
+              "motivo": "Não encontrado nas 3 fontes (nenhuma inclui iGPU)."
+            },
+            "furmark_amostras_n": 26
+          }
+        },
+        {
+          "modelo": "Radeon Vega 11 (Ryzen 5 3400G)",
+          "valores": [
+            {
+              "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+              "valor": 662,
+              "unidade": "pontos",
+              "fonteUnica": true,
+              "observacao": "Aparece como 'AMD Radeon(TM) RX Vega 11 Graphics' (device 1002-15D8, Picasso). Não tem entrada no gráfico da Geeks3D. Mediana de 28 envios com CPU 'AMD Ryzen 5 3400G', tirados dos últimos 100 do device 15D8 (de 06/11/2026 a 27/11/2026): 25 com nome 'RX Vega 11', 2 com nome 'AMD 15D8:C8' e 1 no Linux. Faixa: 313 a 935, também bimodal. Não incluí o PRO 3400G/3400GE (761 e 692).",
+              "fontes": [
+                {
+                  "url": "https://www.gpumagick.com/scores/?benchmarkid=100&sorting=0&vendorid=0&gpuid=5592&presetname=1920x1080",
+                  "valor": 662,
+                  "condicoes": "FurMark (GL), 1920x1080, OpenGL, 60000 ms. Device 1002-15D8, CPU 'AMD Ryzen 5 3400G with Radeon Vega Graphics', n=28",
+                  "tipo": "mediana",
+                  "data": "envios de 2026-11-06 a 2026-11-27; coleta em 2026-11-27",
+                  "versao": "FurMark 2.7 a 2.11.0.4"
+                }
+              ]
+            }
+          ],
+          "extras": {
+            "indice_jogo": {
+              "valor": null,
+              "motivo": "Não encontrado nas 3 fontes (nenhuma inclui iGPU)."
+            },
+            "furmark_amostras_n": 28,
+            "exemplo_envio": "https://www.gpumagick.com/scores/3447364"
+          }
+        }
+      ],
+      "notas": "Como coletei: (1) Gráfico P1080 da Geeks3D (https://geeks3d.com/20250113/furmark-2-benchmark-charts-for-p1080-scores/, atualizado em 10/11/2026, base de 09/11/2026). Ele usa a MÉDIA aritmética, remove alguns outliers, considera só FurMark >= 2.0.8 e NÃO informa quantos envios tem cada GPU. (2) Banco oficial gpumagick: a listagem aceita filtro por device PCI em decimal (parâmetro gpuid), por benchmark FurMark (GL) e pelo preset 1920x1080. Ela mostra só os 100 envios mais recentes, sem paginação e sem ordenação útil. Calculei a MEDIANA desses envios sem remover outliers (a mediana já é robusta a eles), em coleta feita em 27/11/2026. Quem refizer a coleta vai obter números um pouco diferentes. Coloquei como valor principal a mediana da gpumagick, porque o projeto usa mediana, e deixei a média da Geeks3D como conferência. As duas vêm da mesma base, por isso fonteUnica=true. Nos discretos a diferença entre mediana e média foi de 0% a 4%. Vídeos integrados: o gráfico da Geeks3D só tem uma entrada genérica 'Radeon Vega 8' (897), que mistura APUs de desktop e de notebook. Não tem Vega 7, Vega 11 nem 'Radeon Graphics'. A saída que usei: na listagem oficial filtrada pelo device ID (15D8 para 3200G/3400G, 1638 para 5600G/5700G), abri cada página /scores/<id> e filtrei pelo nome da CPU. Resultado: amostras pequenas (13 a 28 envios) e bimodais, provavelmente por RAM em canal único ou duplo (inferência). Proposta para o app: guardar o n e marcar 'amostra pequena'; repetir a coleta periodicamente e acumular os IDs de envio, já que a listagem só mostra os últimos 100; opcionalmente, quando houver medição do próprio usuário, dar peso a ela. RTX 3060 12 GB: usei os devices 2503 e 2504. O 2544 tem mediana 4637, provavelmente a versão de 8 GB (dedução minha, não está no banco). RX 9060 XT: o banco não separa 8 GB de 16 GB (mesmo device 7590). Tirei só as placas rotuladas '8G'. indice_jogo: TechPowerUp (gráfico de 1080p da review MSI RTX 5060 Gaming OC, 14/07/2025; para a RX 6600, review da Arc B570, 16/01/2025, já que as reviews mais novas não incluem a 6600), Tom's Hardware (hierarquia raster 1080p Ultra, modificada em 18/11/2026) e Hardware Unboxed via TechSpot (RX 9060 XT 16GB, 04/06/2025; RTX 5090, 23/01/2025). Para 4070 SUPER e 5090 o valor do HUB é encadeado pela RTX 4070, porque não achei um gráfico do HUB em 1080p com essas placas e a 3060 juntas: trate como estimativa. Os gráficos da TPU e da TechSpot são imagens, então li os números diretamente nelas. Os iGPUs não aparecem nessas três fontes, por isso o indice_jogo deles ficou vazio. Nenhum repositório foi editado. Arquivos de trabalho (dados brutos em JSON): C:\\Users\\alves\\AppData\\Local\\Temp\\claude\\e1a984586be7f29f\\1084024d-9e25-4308-b2f7-5819c06d2235\\scratchpad\\gm\\data.json"
+    },
+    {
+      "lote": "discos",
+      "itens": [
+        {
+          "modelo": "Samsung 990 PRO 1 TB",
+          "extras": {
+            "interface": "NVMe PCIe Gen4 x4",
+            "capacidadeTestada": "1 TB em todas as fontes usadas na mediana. A HardwareZone não diz a capacidade.",
+            "tamanhoTeste": "Nenhuma fonte informa o tamanho do teste do CDM (1 GiB, que é o padrão, não confirmado).",
+            "controladoraMemoria": "Samsung Pascal (S4LV008) com TLC, segundo o ssd-tester.",
+            "avisoLote": "Não achei relato de troca de controladora ou memória entre lotes.",
+            "fontesDescartadas": "A TechRadar (https://techradar.com/reviews/samsung-990-pro-review-a-pro-ssd-champ-to-fill-that-next-gen-gap, 12/12/2022) dá 7465,49/6887,68 MB/s sequencial, mas não diz a capacidade nem a fila. O Gamerevolution usa CDM 6 e devolveu 403. O TweakTown 1 TB devolveu 403. No cdrinfo os números estão só em imagens."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 7465,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 3 fontes com 1 TB (7456,83; 7465; 7471).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 7456.83,
+                  "condicoes": "1 TB, Pascal S4LV008, TLC. Tamanho do teste não informado.",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "CDM: versão não informada (rótulos do CDM 7 ou mais novo)"
+                },
+                {
+                  "url": "https://www.xda-developers.com/samsung-990-pro-ssd-review/",
+                  "valor": 7465,
+                  "condicoes": "1 TB comprado pela XDA. Ryzen 9 7900X, ROG Strix B650E-I, Windows 11. Tamanho do teste não informado.",
+                  "tipo": "review",
+                  "data": "sem data de publicação; página atualizada em 2023-11-24",
+                  "versao": "CrystalDiskMark 8"
+                },
+                {
+                  "url": "https://www.thefpsreview.com/2024/05/27/samsung-990-pro-with-heatsink-1tb-pcie-gen4-m-2-nvme-ssd-review/4",
+                  "valor": 7471,
+                  "condicoes": "990 PRO with Heatsink 1 TB, teste SEQ1M Q8T1. O valor saiu do trecho indexado na busca, porque a página devolveu 403 quando tentei abrir.",
+                  "tipo": "review",
+                  "data": "2024-05-27",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 6897,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 3 fontes com 1 TB (6855,83; 6897; 6920).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 6855.83,
+                  "condicoes": "1 TB, Pascal, TLC. Tamanho do teste não informado.",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.xda-developers.com/samsung-990-pro-ssd-review/",
+                  "valor": 6897,
+                  "condicoes": "1 TB. Ryzen 9 7900X, B650E-I.",
+                  "tipo": "review",
+                  "data": "sem data de publicação; atualizada em 2023-11-24",
+                  "versao": "CrystalDiskMark 8"
+                },
+                {
+                  "url": "https://www.thefpsreview.com/2024/05/27/samsung-990-pro-with-heatsink-1tb-pcie-gen4-m-2-nvme-ssd-review/4",
+                  "valor": 6920,
+                  "condicoes": "990 PRO with Heatsink 1 TB. Valor do trecho indexado (a página devolveu 403).",
+                  "tipo": "review",
+                  "data": "2024-05-27",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 74.82,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 3 fontes com 1 TB (72; 74,82; 82). A HardwareZone (86 MB/s, capacidade não informada) ficou fora porque já havia 3 fontes com 1 TB. Se ela entrar, a mediana vai para 78,41.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 74.82,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.xda-developers.com/samsung-990-pro-ssd-review/",
+                  "valor": 72,
+                  "condicoes": "1 TB, Ryzen 9 7900X",
+                  "tipo": "review",
+                  "data": "atualizada em 2023-11-24",
+                  "versao": "CrystalDiskMark 8"
+                },
+                {
+                  "url": "https://www.thefpsreview.com/2024/05/27/samsung-990-pro-with-heatsink-1tb-pcie-gen4-m-2-nvme-ssd-review/4",
+                  "valor": 82,
+                  "condicoes": "With Heatsink 1 TB. Valor do trecho indexado (a página devolveu 403).",
+                  "tipo": "review",
+                  "data": "2024-05-27",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": 248,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 3 fontes (180,84; 248; 290). Atenção: a HardwareZone não diz a capacidade testada. O 1 TB e o 2 TB têm a mesma especificação de fábrica, e os números sequenciais dela batem exatamente com os da XDA, o que pede cautela. Sem a HardwareZone, a mediana das 2 fontes com 1 TB é 214,42. A FPS Review não mostra o valor de escrita no texto.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 180.84,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.xda-developers.com/samsung-990-pro-ssd-review/",
+                  "valor": 248,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "atualizada em 2023-11-24",
+                  "versao": "CrystalDiskMark 8"
+                },
+                {
+                  "url": "https://www.hardwarezone.com.sg/review-samsung-990-pro-review-best-last-gen-pcie-40-ssd",
+                  "valor": 290,
+                  "condicoes": "Capacidade NÃO informada. i9-12900K, ROG Maximus Z690 Hero. Unidade não escrita na tabela (MB/s presumido).",
+                  "tipo": "review",
+                  "data": "2023-05-17 (primeira publicação; página datada de 2024-04-10)",
+                  "versao": "CrystalDiskMark 8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "WD Black SN770 1 TB",
+          "extras": {
+            "interface": "NVMe PCIe Gen4 x4 (sem DRAM, HMB)",
+            "capacidadeTestada": "1 TB em todas as fontes",
+            "tamanhoTeste": "32 GiB na Tech Advisor. As outras fontes não informam.",
+            "controladoraMemoria": "Controladora WD 20-82-10081-A1 com TLC, segundo o ssd-tester.",
+            "avisoLote": "Não achei relato de troca de controladora ou memória entre lotes.",
+            "fontesNaoUsadas": "O TweakTown (https://www.tweaktown.com/reviews/10040/wd-black-sn770-1tb-ssd-performance-that-matters/index.html) mostra cerca de 99 MB/s em 4K Q1T1 de leitura, segundo o resumo da busca, mas a página devolveu 403 e não confirmei o número. A APH Networks e a Club386 têm o CDM 8 só em imagens."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 5221.97,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 4 fontes (5189; 5220,93; 5223; 5227), com o meio arredondado de 5221,965.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 5220.93,
+                  "condicoes": "1 TB (WDS100T3X0E). Tamanho do teste não informado.",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/wd-black-sn770-1tb-ssd-review/all/1",
+                  "valor": 5227,
+                  "condicoes": "1 TB, perfil padrão do CDM, cuja primeira linha é SEQ1M Q8T1. Tamanho do teste não informado.",
+                  "tipo": "review",
+                  "data": "2022-02-02",
+                  "versao": "CrystalDiskMark 8.0"
+                },
+                {
+                  "url": "https://www.techadvisor.com/article/723087/wd-black-sn770-review.html",
+                  "valor": 5189,
+                  "condicoes": "1 TB, perfil padrão, arquivo de 32 GiB. O rótulo SEQ1M Q8T1 não aparece no texto.",
+                  "tipo": "review",
+                  "data": "2022-03-16",
+                  "versao": "CrystalDiskMark 8.0.4"
+                },
+                {
+                  "url": "https://lanoc.org/review/storage/wd-black-sn770-1tb?start=3",
+                  "valor": 5223,
+                  "condicoes": "1 TB. Média de várias execuções. O texto não diz fila nem threads.",
+                  "tipo": "review",
+                  "data": "22 de março (ano não exibido, provavelmente 2022)",
+                  "versao": "Crystal Disk Mark 8"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 4946,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 4 fontes (4858,71; 4909; 4983; 4993).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 4858.71,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/wd-black-sn770-1tb-ssd-review/all/1",
+                  "valor": 4993,
+                  "condicoes": "1 TB, perfil padrão",
+                  "tipo": "review",
+                  "data": "2022-02-02",
+                  "versao": "CrystalDiskMark 8.0"
+                },
+                {
+                  "url": "https://www.techadvisor.com/article/723087/wd-black-sn770-review.html",
+                  "valor": 4909,
+                  "condicoes": "1 TB, perfil padrão, 32 GiB",
+                  "tipo": "review",
+                  "data": "2022-03-16",
+                  "versao": "CrystalDiskMark 8.0.4"
+                },
+                {
+                  "url": "https://lanoc.org/review/storage/wd-black-sn770-1tb?start=3",
+                  "valor": 4983,
+                  "condicoes": "1 TB, média de execuções",
+                  "tipo": "review",
+                  "data": "22 de março (ano não exibido)",
+                  "versao": "Crystal Disk Mark 8"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 2 fontes verificadas, e o mínimo é 3. A mediana provisória delas seria 72,57. O TweakTown (cerca de 99) não foi confirmado.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 61.28,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/wd-black-sn770-1tb-ssd-review/all/1",
+                  "valor": 83.85,
+                  "condicoes": "1 TB, 4K QD1 T1 do CDM",
+                  "tipo": "review",
+                  "data": "2022-02-02",
+                  "versao": "CrystalDiskMark 8.0"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 2 fontes. A mediana provisória seria 224,17.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 216.34,
+                  "condicoes": "1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/wd-black-sn770-1tb-ssd-review/all/1",
+                  "valor": 232,
+                  "condicoes": "1 TB, 4K QD1 do CDM",
+                  "tipo": "review",
+                  "data": "2022-02-02",
+                  "versao": "CrystalDiskMark 8.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "Kingston NV3 1 TB",
+          "extras": {
+            "interface": "NVMe PCIe Gen4 x4 (sem DRAM)",
+            "capacidadeTestada": "1 TB nas 2 fontes usadas",
+            "tamanhoTeste": "Não informado em nenhuma fonte",
+            "avisoLote": "ATENÇÃO: a controladora e a memória MUDAM entre lotes. Nas reviews achei Phison E27T (ssd-tester 1 TB; Lowyat 2 TB), Silicon Motion SM2268XT2 (iXBT 1 TB; Geektopia 1 TB 2230; TechPowerUp), SM2268XG (PCWorld e PCWelt 2 TB) e TenaFe TC2201 (Back2Gaming 2 TB; Migovi 1 TB). As memórias citadas são Kioxia BiCS6 162 camadas QLC, YMTC 232 camadas QLC (Back2Gaming) e TLC da Kingston (Tavesper 2 TB). O Tom's Hardware avisa que o drive comprado pode não ser igual ao testado. Por isso a nota do NV3 deve ser tratada como faixa, e os resultados reais podem variar bastante.",
+            "fontesConsultadasSemNumeroUtil": "iXBT 1 TB (https://www.ixbt.com/data/kingston-nv3-1tb-review.html) usa outra ferramenta (128K Q8T8 e IOPS), não CDM. Geektopia 1 TB 2230 traz o CDM 9 só em imagem. PCWorld, PCWelt, Back2Gaming, Digital Reg, TechARX, Lowyat e Tavesper testaram 2 TB e/ou só têm imagens. GSMGoTech (2230) dá só valores aproximados (cerca de 5950 e 'pouco mais de 5000'). A página da Vivid Repairs não tem teste próprio."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 2 fontes com 1 TB, e com controladoras diferentes (E27T e TC2201). A mediana provisória seria 6081,44.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 6097.87,
+                  "condicoes": "1 TB. A página lista Phison PS5027-E27T com QLC.",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://migovi.com/en/kingston-nv3-1tb-review/",
+                  "valor": 6065,
+                  "condicoes": "1 TB 2280. TenaFe TC2201 com Kioxia BiCS6 QLC (tabela de especificações). Core Ultra 9 285K, Z890 Hero. O texto diz só 'sequential read'; supus que seja a linha SEQ1M Q8T1 do perfil padrão.",
+                  "tipo": "review",
+                  "data": "2026-11-16",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 2 fontes. A mediana provisória seria 5484,80. Os dois valores passam da especificação de 4000 MB/s, efeito do cache SLC.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 5324.59,
+                  "condicoes": "1 TB, E27T, QLC",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://migovi.com/en/kingston-nv3-1tb-review/",
+                  "valor": 5645,
+                  "condicoes": "1 TB, TC2201, QLC. Rótulo do teste não citado.",
+                  "tipo": "review",
+                  "data": "2026-11-16",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte de CDM. O 63,75 MB/s da Migovi vem do Anvil, não do CDM, e foi descartado.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 82.37,
+                  "condicoes": "1 TB, E27T",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 247.72,
+                  "condicoes": "1 TB, E27T",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "Crucial MX500 1 TB",
+          "extras": {
+            "interface": "SATA III 6 Gb/s (2,5\")",
+            "capacidadeTestada": "1 TB em todas as fontes",
+            "tamanhoTeste": "Não informado",
+            "avisoLote": "ATENÇÃO: há revisão de hardware. Segundo a ComputerBase, os firmwares M3CR010 e M3CR023 usam SM2258H com Micron 64 camadas TLC (256 Gbit). A partir do M3CR033 o drive usa SM2259H com Micron 96 camadas TLC (512 Gbit) e menos pacotes. O ssd-tester testou uma unidade SM2259AB. O desempenho em 4K Q1T1 cai um pouco na revisão nova (leitura de 42,2 para 37,3 MB/s na ComputerBase).",
+            "observacaoVersao": "A ComputerBase usa CDM 6.0.0, que não tem SEQ1M Q8T1 (usa 'Sequentiell Q32T1'). O 4KiB Q1T1 do CDM 6 equivale ao padrão RND4K Q1T1."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte com SEQ1M Q8T1 e 1 com Seq Q32T1 (teste diferente). A mediana provisória seria 542,35. CDRLabs (CDM 5.1.2), ocinside, Hexus e Guru3D trazem o CDM só em imagens.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 534.49,
+                  "condicoes": "1 TB, SM2259AB, TLC",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "CDM: versão não informada (rótulos do CDM 7 ou mais novo)"
+                },
+                {
+                  "url": "https://www.computerbase.de/artikel/storage/crucial-mx500-m3cr033-test.75957/",
+                  "valor": 550.2,
+                  "condicoes": "1 TB, revisão M3CR033 (SM2259H). Teste 'Sequentiell (Q32T1)', NÃO é SEQ1M Q8T1.",
+                  "tipo": "review",
+                  "data": "2021-04-07",
+                  "versao": "CrystalDiskMark 6.0.0"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: mesmo caso da leitura. A mediana provisória seria 473,70.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 469.3,
+                  "condicoes": "1 TB, SM2259AB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.computerbase.de/artikel/storage/crucial-mx500-m3cr033-test.75957/",
+                  "valor": 478.1,
+                  "condicoes": "1 TB M3CR033, Seq Q32T1",
+                  "tipo": "review",
+                  "data": "2021-04-07",
+                  "versao": "CrystalDiskMark 6.0.0"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 42.93,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 3 fontes (37,3; 42,93; 46). As versões do CDM variam entre as fontes.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 42.93,
+                  "condicoes": "1 TB, SM2259AB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.computerbase.de/artikel/storage/crucial-mx500-m3cr033-test.75957/",
+                  "valor": 37.3,
+                  "condicoes": "1 TB, revisão M3CR033, 'Wahlfrei 4KiB/Q1T1'. Na mesma página: M3CR010 = 42,2 e M3CR023 = 43,7.",
+                  "tipo": "review",
+                  "data": "2021-04-07",
+                  "versao": "CrystalDiskMark 6.0.0"
+                },
+                {
+                  "url": "https://www.funkykit.com/reviews/storage/crucial-mx500-1tb-sata-2-5-ssd-review/3/",
+                  "valor": 46,
+                  "condicoes": "1 TB, 4KiB Q1T1 (o texto diz '46MB/s and every couple of runs even 47MB/s'). Firmware da época de lançamento.",
+                  "tipo": "review",
+                  "data": "2018-01-10",
+                  "versao": "CDM: versão não informada (provavelmente 5.x, pela data)"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 2 fontes. A mediana provisória seria 91,64. Na ComputerBase, o M3CR010 dá 102,3 e o M3CR023 dá 97,9 (mesma publicação, não contam como fontes independentes).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 90.58,
+                  "condicoes": "1 TB, SM2259AB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "CDM: versão não informada"
+                },
+                {
+                  "url": "https://www.computerbase.de/artikel/storage/crucial-mx500-m3cr033-test.75957/",
+                  "valor": 92.7,
+                  "condicoes": "1 TB M3CR033, 4KiB Q1T1",
+                  "tipo": "review",
+                  "data": "2021-04-07",
+                  "versao": "CrystalDiskMark 6.0.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "Kingston A400 480 GB",
+          "extras": {
+            "interface": "SATA III 6 Gb/s (2,5\")",
+            "capacidadeTestada": "480 GB (SA400S37/480G)",
+            "tamanhoTeste": "Não informado no ssd-tester. A overclockers.ru usou 1000 MB, mas no CDM 3.0.3 e com números só em gráfico.",
+            "avisoLote": "ATENÇÃO: o tipo de memória é incerto. O ssd-tester lista Phison PS3111-S11T com NAND QLC, e a PCMENA descreve TLC. A overclockers.ru marca 'phison s11'. Não confirmei com fonte outras controladoras nesta coleta, mas a divergência de NAND indica que o A400 deve ser tratado como modelo que muda entre lotes.",
+            "fontesConsultadasSemNumero": "PCMENA (rodou o CDM, sem números), overclockers.ru 480 GB (CDM 3.0.3, gráficos em JavaScript), HDDMag (503), digitalcitizen (capacidade não informada), UserBenchmark (não é CDM)."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte (mínimo 3).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 549.69,
+                  "condicoes": "480 GB, Phison S11T, NAND listada como QLC",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "CDM: versão não informada (rótulos do CDM 7 ou mais novo)"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 473.44,
+                  "condicoes": "480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 32.99,
+                  "condicoes": "480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio: só 1 fonte.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 91.8,
+                  "condicoes": "480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "CDM: versão não informada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "CLASSE: HD 7200 rpm",
+          "extras": {
+            "interface": "SATA (HDD)",
+            "proposta": "Sem mediana. Não achei review com SEQ1M Q8T1 e RND4K Q1T1 de HD de 7200 rpm. A KitGuru (WD Red Pro 22 TB, Toshiba MG10 22 TB, Ultrastar HC560 20 TB) usa CDM 6 e publica só 4K QD32. A Guru3D tem o CDM em imagem. O resto são guias genéricos e números de usuários."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio. Referência sem fonte de review válida: a KitGuru dá para o Ultrastar DC HC560 20 TB (7200 rpm, CDM 6.0.0) 272 MB/s de leitura sequencial, sem dizer o perfil (https://kitguru.net/components/hard-drives/simon-crisp/wd-ultrastar-dc-hc560-20tb-hdd-review/4, 2022-04-11). É um HD enterprise de alta densidade e não representa um HD 7200 de desktop.",
+              "fontes": []
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio (mesmo motivo). O HC560 dá 268 MB/s na mesma página da KitGuru.",
+              "fontes": []
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio. Nenhuma review com Q1T1 de HD encontrada.",
+              "fontes": []
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": null,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Vazio.",
+              "fontes": []
+            }
+          ]
+        },
+        {
+          "modelo": "CLASSE: SATA SSD",
+          "extras": {
+            "interface": "SATA III 6 Gb/s",
+            "metodo": "Mediana de 4 modelos medidos no MESMO laboratório (ssd-tester.com, mesma bancada), para a comparação ser coerente: MX500 1 TB, A400 480 GB, Samsung 870 EVO 1 TB e Crucial BX500 1 TB. Ressalva: é um único laboratório."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 549.82,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 534,49; 549,69; 549,94; 551,19 (meio arredondado de 549,815).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 534.49,
+                  "condicoes": "MX500 1 TB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 549.69,
+                  "condicoes": "A400 480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_870_evo_1tb.html",
+                  "valor": 549.94,
+                  "condicoes": "870 EVO 1 TB",
+                  "tipo": "review",
+                  "data": "2021-08-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_bx500_1tb.html",
+                  "valor": 551.19,
+                  "condicoes": "BX500 1 TB",
+                  "tipo": "review",
+                  "data": "2021-10-20",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 474.91,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 469,30; 473,44; 476,37; 485,30 (meio arredondado de 474,905).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 469.3,
+                  "condicoes": "MX500 1 TB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 473.44,
+                  "condicoes": "A400 480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_870_evo_1tb.html",
+                  "valor": 485.3,
+                  "condicoes": "870 EVO 1 TB",
+                  "tipo": "review",
+                  "data": "2021-08-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_bx500_1tb.html",
+                  "valor": 476.37,
+                  "condicoes": "BX500 1 TB",
+                  "tipo": "review",
+                  "data": "2021-10-20",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 40.55,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 32,99; 38,17; 42,93; 46,70.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 42.93,
+                  "condicoes": "MX500 1 TB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 32.99,
+                  "condicoes": "A400 480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_870_evo_1tb.html",
+                  "valor": 46.7,
+                  "condicoes": "870 EVO 1 TB",
+                  "tipo": "review",
+                  "data": "2021-08-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_bx500_1tb.html",
+                  "valor": 38.17,
+                  "condicoes": "BX500 1 TB",
+                  "tipo": "review",
+                  "data": "2021-10-20",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": 93.29,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 90,58; 91,80; 94,77; 97,84 (meio arredondado de 93,285).",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_mx500_1tb.html",
+                  "valor": 90.58,
+                  "condicoes": "MX500 1 TB",
+                  "tipo": "review",
+                  "data": "2024-03-12",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a400_480gb.html",
+                  "valor": 91.8,
+                  "condicoes": "A400 480 GB",
+                  "tipo": "review",
+                  "data": "2021-03-29",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_870_evo_1tb.html",
+                  "valor": 97.84,
+                  "condicoes": "870 EVO 1 TB",
+                  "tipo": "review",
+                  "data": "2021-08-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_bx500_1tb.html",
+                  "valor": 94.77,
+                  "condicoes": "BX500 1 TB",
+                  "tipo": "review",
+                  "data": "2021-10-20",
+                  "versao": "não informada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen3",
+          "extras": {
+            "interface": "NVMe PCIe 3.0 x4",
+            "metodo": "Mediana de 3 modelos de 1 TB no mesmo laboratório (ssd-tester.com): Samsung 970 EVO Plus, Crucial P3 e Kingston A2000. Ressalva: um único laboratório."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 3571.05,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 2280,22; 3571,05; 3665,84.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_970_evo_plus_1tb.html",
+                  "valor": 3571.05,
+                  "condicoes": "970 EVO Plus 1 TB",
+                  "tipo": "review",
+                  "data": "2023-04-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_p3_1tb.html",
+                  "valor": 3665.84,
+                  "condicoes": "Crucial P3 1 TB",
+                  "tipo": "review",
+                  "data": "2023-01-18",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a2000_1tb.html",
+                  "valor": 2280.22,
+                  "condicoes": "Kingston A2000 1 TB",
+                  "tipo": "review",
+                  "data": "2021-02-11",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 3216.67,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 2177,70; 3216,67; 3338,86.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_970_evo_plus_1tb.html",
+                  "valor": 3338.86,
+                  "condicoes": "970 EVO Plus 1 TB",
+                  "tipo": "review",
+                  "data": "2023-04-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_p3_1tb.html",
+                  "valor": 3216.67,
+                  "condicoes": "Crucial P3 1 TB",
+                  "tipo": "review",
+                  "data": "2023-01-18",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a2000_1tb.html",
+                  "valor": 2177.7,
+                  "condicoes": "Kingston A2000 1 TB",
+                  "tipo": "review",
+                  "data": "2021-02-11",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 57.47,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 49,51; 57,47; 66,08.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_970_evo_plus_1tb.html",
+                  "valor": 49.51,
+                  "condicoes": "970 EVO Plus 1 TB",
+                  "tipo": "review",
+                  "data": "2023-04-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_p3_1tb.html",
+                  "valor": 57.47,
+                  "condicoes": "Crucial P3 1 TB",
+                  "tipo": "review",
+                  "data": "2023-01-18",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a2000_1tb.html",
+                  "valor": 66.08,
+                  "condicoes": "Kingston A2000 1 TB",
+                  "tipo": "review",
+                  "data": "2021-02-11",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": 185.91,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 178,42; 185,91; 192,99.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_970_evo_plus_1tb.html",
+                  "valor": 192.99,
+                  "condicoes": "970 EVO Plus 1 TB",
+                  "tipo": "review",
+                  "data": "2023-04-20",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_p3_1tb.html",
+                  "valor": 185.91,
+                  "condicoes": "Crucial P3 1 TB",
+                  "tipo": "review",
+                  "data": "2023-01-18",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_a2000_1tb.html",
+                  "valor": 178.42,
+                  "condicoes": "Kingston A2000 1 TB",
+                  "tipo": "review",
+                  "data": "2021-02-11",
+                  "versao": "não informada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen4",
+          "extras": {
+            "interface": "NVMe PCIe 4.0 x4",
+            "metodo": "Mediana de 3 modelos de 1 TB no mesmo laboratório (ssd-tester.com): Samsung 990 PRO, WD Black SN770 e Kingston NV3. Ressalva: um único laboratório. A amostra mistura topo de linha e modelos de entrada sem DRAM."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 6097.87,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 5220,93; 6097,87; 7456,83.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 7456.83,
+                  "condicoes": "990 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 5220.93,
+                  "condicoes": "SN770 1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 6097.87,
+                  "condicoes": "NV3 1 TB (E27T)",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 5324.59,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 4858,71; 5324,59; 6855,83.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 6855.83,
+                  "condicoes": "990 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 4858.71,
+                  "condicoes": "SN770 1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 5324.59,
+                  "condicoes": "NV3 1 TB",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 74.82,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 61,28; 74,82; 82,37.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 74.82,
+                  "condicoes": "990 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 61.28,
+                  "condicoes": "SN770 1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 82.37,
+                  "condicoes": "NV3 1 TB",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": 216.34,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 180,84; 216,34; 247,72.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/samsung_990_pro_1tb.html",
+                  "valor": 180.84,
+                  "condicoes": "990 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2022-12-05",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/western_digital_sn770_1tb.html",
+                  "valor": 216.34,
+                  "condicoes": "SN770 1 TB",
+                  "tipo": "review",
+                  "data": "2023-10-15",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/kingston_nv3_1tb.html",
+                  "valor": 247.72,
+                  "condicoes": "NV3 1 TB",
+                  "tipo": "review",
+                  "data": "2024-09-24",
+                  "versao": "não informada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen5",
+          "extras": {
+            "interface": "NVMe PCIe 5.0 x4",
+            "metodo": "Mediana de 3 modelos de 1 TB no mesmo laboratório (ssd-tester.com): Crucial T700, Crucial T705 e Samsung 9100 PRO. Ressalva: um único laboratório."
+          },
+          "valores": [
+            {
+              "metrica": "SEQ1M Q8T1 leitura",
+              "valor": 13612.4,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 11729,60; 13612,40; 14742,30.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_t700_1tb.html",
+                  "valor": 11729.6,
+                  "condicoes": "T700 1 TB",
+                  "tipo": "review",
+                  "data": "2023-08-09",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_t705_1tb.html",
+                  "valor": 13612.4,
+                  "condicoes": "T705 1 TB",
+                  "tipo": "review",
+                  "data": "2025-07-11",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_9100_pro_1tb.html",
+                  "valor": 14742.3,
+                  "condicoes": "9100 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2025-09-23",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "SEQ1M Q8T1 escrita",
+              "valor": 10226.4,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 9645,54; 10226,40; 13491,50.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_t700_1tb.html",
+                  "valor": 9645.54,
+                  "condicoes": "T700 1 TB",
+                  "tipo": "review",
+                  "data": "2023-08-09",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_t705_1tb.html",
+                  "valor": 10226.4,
+                  "condicoes": "T705 1 TB",
+                  "tipo": "review",
+                  "data": "2025-07-11",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_9100_pro_1tb.html",
+                  "valor": 13491.5,
+                  "condicoes": "9100 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2025-09-23",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 leitura",
+              "valor": 80.22,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 74,99; 80,22; 84,39.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_t700_1tb.html",
+                  "valor": 84.39,
+                  "condicoes": "T700 1 TB",
+                  "tipo": "review",
+                  "data": "2023-08-09",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_t705_1tb.html",
+                  "valor": 74.99,
+                  "condicoes": "T705 1 TB",
+                  "tipo": "review",
+                  "data": "2025-07-11",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_9100_pro_1tb.html",
+                  "valor": 80.22,
+                  "condicoes": "9100 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2025-09-23",
+                  "versao": "não informada"
+                }
+              ]
+            },
+            {
+              "metrica": "RND4K Q1T1 escrita",
+              "valor": 245.68,
+              "unidade": "MB/s",
+              "fonteUnica": false,
+              "observacao": "Mediana de 225,92; 245,68; 323,85.",
+              "fontes": [
+                {
+                  "url": "https://ssd-tester.com/crucial_t700_1tb.html",
+                  "valor": 323.85,
+                  "condicoes": "T700 1 TB",
+                  "tipo": "review",
+                  "data": "2023-08-09",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/crucial_t705_1tb.html",
+                  "valor": 245.68,
+                  "condicoes": "T705 1 TB",
+                  "tipo": "review",
+                  "data": "2025-07-11",
+                  "versao": "não informada"
+                },
+                {
+                  "url": "https://ssd-tester.com/samsung_9100_pro_1tb.html",
+                  "valor": 225.92,
+                  "condicoes": "9100 PRO 1 TB",
+                  "tipo": "review",
+                  "data": "2025-09-23",
+                  "versao": "não informada"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notas": "Coleta para os 5 discos e para as classes. Nenhum repositório foi editado.\n\nRegra aplicada: o valor só foi preenchido quando havia 3 fontes ou mais. Com 1 ou 2 fontes, o valor ficou vazio (null), as fontes ficaram listadas e a mediana provisória está na observação.\n\nPor modelo:\n- 990 PRO 1 TB: 4 métricas preenchidas. O RND4K de escrita usa a HardwareZone, que não diz a capacidade (está marcado).\n- SN770 1 TB: as duas métricas sequenciais estão preenchidas, com 4 fontes. As duas de RND4K têm só 2 fontes.\n- MX500 1 TB: só o RND4K de leitura está preenchido.\n- NV3 1 TB: vazio, com 2 fontes no sequencial e 1 no RND4K.\n- A400 480 GB: vazio, só 1 fonte (ssd-tester).\n\nAvisos de lote:\n- NV3: 4 controladoras diferentes entre as reviews (E27T, SM2268XT2, SM2268XG, TC2201) e memória TLC ou QLC.\n- MX500: revisão M3CR033 com SM2259H e NAND de 96 camadas.\n- A400: NAND QLC ou TLC, conforme a fonte.\n\nClasses: a proposta usa um único laboratório (ssd-tester.com) com 3 ou 4 modelos por classe, para a comparação sair da mesma bancada. A classe HD 7200 ficou vazia porque não achei review com SEQ1M Q8T1 e RND4K Q1T1 de HD.\n\nLimitações:\n- O ssd-tester.com não informa a versão do CDM nem o tamanho do teste. Os rótulos que ele usa (SEQ1M Q8T1, RND4K Q32T16) indicam CDM 7 ou mais novo.\n- Quase nenhuma fonte informa o tamanho do teste. A exceção é a Tech Advisor, com 32 GiB.\n- A ComputerBase usa CDM 6, que mede o sequencial em Q32T1.\n- Os valores da FPS Review saíram do trecho indexado na busca, porque a página devolveu 403.\n\nOnde procurei sem conseguir número em texto:\n- Devolveram 403: TweakTown, FPS Review, Gamerevolution, Igor's Lab.\n- Números só em imagem: Geektopia, PCWorld, PCWelt, Club386, APH Networks, CDRLabs, ocinside, cdrinfo, Guru3D, overclockers.ru.\n- Outra ferramenta, não CDM: iXBT, NotebookCheck (990 PRO), Tom's Hardware, TechPowerUp.\n- Sem teste próprio: Vivid Repairs, PCMENA.\n- Sem Q1T1 de HD: KitGuru HDD, que publica só 4K QD32.\n\nPara completar as métricas vazias, vale tentar ler as capturas de tela (Geektopia NV3 1 TB, APH e Club386 SN770, ocinside e CDRLabs MX500) ou rodar o CDM localmente."
+    }
+  ],
+  "verificacoes": [
+    {
+      "lote": "cpus",
+      "conferidos": [
+        {
+          "modelo": "AMD Ryzen 7 5700X",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 625,
+          "evidencia": "Baixei https://valid.x86.fr/bench/1 em 27/11/2026. O cabeçalho diz 'CPU-Z Benchmark (x64 - 2017.1)' e 'Best CPU performance - 64-bit - November 2026', aba '1 Thread'. A linha 'AMD Ryzen 7 5700X' dá 625 (posição 85), logo acima do 5600X (623). A V3 (https://valid.cpuid.com/bench/1) dá 616, como foi informado. A ordem de grandeza é de chip em configuração de fábrica: o topo é o 14900KS com 949, abaixo dos recordes de OC. Ressalva: o título 'Best CPU performance' não explica como o agregado é calculado (melhor envio, média ou mediana). A marcação de fonte única é necessária."
+        },
+        {
+          "modelo": "AMD Ryzen 7 5700X",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 5898,
+          "evidencia": "Em https://valid.x86.fr/bench/16 (x64 - 2017.1, November 2026), a linha 'AMD Ryzen 7 5700X' dá 5898 (posição 54). O 4460 em /bench/12 também confere: é execução com 12 threads e foi descartada certo. A V3 /bench/16 dá 5946, confere. Mesma ressalva: o método do agregado não é documentado."
+        },
+        {
+          "modelo": "AMD Ryzen 7 5700X",
+          "metrica": "tjmax_c (extra)",
+          "veredito": "confirmado",
+          "valorCorreto": 90,
+          "evidencia": "No banco embutido em https://www.amd.com/en/products/specifications/processors.html, o registro 'AMD Ryzen 7 5700X' traz maxOperatingTemperatureTjmax=90, numOfCpuCores=8, numOfThreads=16 e launchDate=04/04/2022. Bate com os extras."
+        },
+        {
+          "modelo": "AMD Ryzen 7 5800X3D",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 591,
+          "evidencia": "Em https://valid.x86.fr/bench/1, a linha 'AMD Ryzen 7 5800X3D' dá 591 (posição 91). Não confundi com o 5700X3D, que dá 526 na posição 109. A V3 /bench/1 dá 584, confere. O método do agregado não é documentado."
+        },
+        {
+          "modelo": "AMD Ryzen 7 5800X3D",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 6193,
+          "evidencia": "Em https://valid.x86.fr/bench/16, a linha 'AMD Ryzen 7 5800X3D' dá 6193 (posição 42). A V3 /bench/16 dá 6208, confere."
+        },
+        {
+          "modelo": "AMD Ryzen 7 5800X3D",
+          "metrica": "tjmax_c (extra)",
+          "veredito": "confirmado",
+          "valorCorreto": 90,
+          "evidencia": "A página da AMD (amd-ryzen-7-5800x3d.html, HTTP 200) mostra 'Max. Operating Temperature (Tjmax) 90°C', 'Launch Date 4/20/2022', AM4, DDR4, 8 núcleos e 16 threads."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 599,
+          "evidencia": "Em https://valid.x86.fr/bench/1, a linha exata 'AMD Ryzen 5 5600' dá 599 (posição 89). As vizinhas são 5600GT (600, pos. 88) e 5600X (623, pos. 86), e não houve confusão. A V3 /bench/1 dá 588, confere."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 4675,
+          "evidencia": "Em https://valid.x86.fr/bench/12, a linha 'AMD Ryzen 5 5600' dá 4675 (posição 24). Não confundi com 5600X (4696), 5600T (4739), 5600XT (4764) ou 5600GT (4656). A V3 /bench/12 dá 4666, confere."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600",
+          "metrica": "tjmax_c (extra)",
+          "veredito": "confirmado",
+          "valorCorreto": 90,
+          "evidencia": "No banco de especificações da AMD, o registro 'AMD Ryzen 5 5600' traz maxOperatingTemperatureTjmax=90, 6 núcleos, 12 threads e launchDate=04/04/2022."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600G",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 583,
+          "evidencia": "Em https://valid.x86.fr/bench/1, a linha 'AMD Ryzen 5 5600G' dá 583 (posição 94). Não confundi com o 5600GT (600). A V3 /bench/1 dá 565, confere."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600G",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 4455,
+          "evidencia": "Em https://valid.x86.fr/bench/12, a linha 'AMD Ryzen 5 5600G' dá 4455 (posição 36). A V3 /bench/12 dá 4507, confere."
+        },
+        {
+          "modelo": "AMD Ryzen 5 5600G",
+          "metrica": "tjmax_c (extra)",
+          "veredito": "confirmado",
+          "valorCorreto": 95,
+          "evidencia": "No banco de especificações da AMD, o registro 'AMD Ryzen 5 5600G' traz maxOperatingTemperatureTjmax=95, 6 núcleos, 12 threads e launchDate=4/13/2021."
+        },
+        {
+          "modelo": "AMD Ryzen 9 9950X3D",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 869,
+          "evidencia": "Em https://valid.x86.fr/bench/1, a linha 'AMD Ryzen 9 9950X3D' dá 869 (posição 10). Não confundi com o 9950X3D2 (853). A V3 dá 879, confere. A Wccftech (página 5 da review) mostra 910 em 'Default' e 915 com 'PBO', sem versão do CPU-Z, como foi informado. Correção de metadado: a página mostra a data 'July 12, 2025' (Hassan Mujtaba). Essa data pode ser de atualização, e não está 'não encontrada'."
+        },
+        {
+          "modelo": "AMD Ryzen 9 9950X3D",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 17017,
+          "evidencia": "Em https://valid.x86.fr/bench/32, a linha 'AMD Ryzen 9 9950X3D' dá 17017 (posição 4). Acima dele estão EPYC 4585PX 17269, 9950X3D2 17182 e 9950X 17019. O 11343 em /bench/16 confere e é de execução com 16 threads. A V3 /bench/32 dá 17129 e a Wccftech dá 17260 em Default (18084 com PBO). Tudo confere."
+        },
+        {
+          "modelo": "AMD Ryzen 9 9950X3D",
+          "metrica": "tjmax_c (extra)",
+          "veredito": "confirmado",
+          "valorCorreto": 95,
+          "evidencia": "A página da AMD (amd-ryzen-9-9950x3d.html, HTTP 200) mostra 'Max. Operating Temperature (Tjmax) 95°C', 'Launch Date 03/12/2025', AM5, DDR5, 16 núcleos e 32 threads. Também confere o obs_topo: no validador, 270K Plus 18811 (/bench/24), 285K 18375 (/bench/24) e 9950X3D2 17182 (/bench/32)."
+        },
+        {
+          "modelo": "Intel Core Ultra 7 270K Plus",
+          "metrica": "cpuz_multi",
+          "veredito": "confirmado",
+          "valorCorreto": 18811,
+          "evidencia": "Em https://valid.x86.fr/bench/24, o 1º lugar é 'Intel Core Ultra 7 270K Plus' com 18811, e o 2º é o 285K com 18375. A V3 /bench/24 dá 18929, confere. Também conferem o topo de /bench/20 (265KF 15318) e o topo de /bench/32 (EPYC 4585PX 17269, depois 9950X3D2 17182). A URL da Intel (SKU 245692) redireciona para 'intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz', o que confirma o SKU. Núcleos, threads, soquete e memória não foram abertos nem conferidos. Ressalva: 'maior multi de PC comum' vale só entre as páginas por número de threads do validador, não como valor absoluto."
+        },
+        {
+          "modelo": "Intel Core Ultra 7 270K Plus",
+          "metrica": "cpuz_single",
+          "veredito": "confirmado",
+          "valorCorreto": 893,
+          "evidencia": "Em https://valid.x86.fr/bench/1, a linha 'Intel Core Ultra 7 270K Plus' dá 893 (posição 6). O topo é o i9-14900KS com 949, confere. A V3 /bench/1 também dá 893 a ele."
+        },
+        {
+          "modelo": "AMD Ryzen Threadripper PRO 7995WX",
+          "metrica": "cpuz_multi",
+          "veredito": "nao_verificavel",
+          "valorCorreto": null,
+          "evidencia": "O número existe: a tabela de https://www.tomshardware.com/pc-components/cpus/amd-128-core-epyc-cpu-becomes-the-multi-threaded-performance-champ-in-cpu-z (datePublished 2024-07-25) mostra 'Ryzen Threadripper Pro 7955WX, Zen 4 | 96C/192T, 62,620'. O texto diz 7995WX, e a conta bate: 108093/62620 = +73%, como o texto afirma. Mesmo assim, não dá para usar como valor típico. A matéria trata de um recorde vazado por um leaker (YuuKi_AnS). Ela não informa a versão do CPU-Z nem se a máquina estava em fábrica ou com OC, e o nome na tabela está errado. Não dá para descartar que seja recorde ou envio isolado. O dado do validador (/bench/33, 'AMD Threadripper 9960X s (48T)' 25274) confere, mas é outro modelo e não substitui. Sugestão: deixar vazio ou marcar como estimativa sem fonte válida."
+        }
+      ]
+    },
+    {
+      "lote": "gpus",
+      "conferidos": [
+        {
+          "modelo": "Radeon RX 9060 XT 16 GB",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 11678,
+          "veredito": "confirmado",
+          "valorCorreto": 11678,
+          "evidencia": "Baixei a listagem gpuid=30096 (100 envios, device 1002-7590, de 24/11 a 27/11/2026) e abri as 100 páginas /scores/<id>. Todos são FurMark (GL), 1920x1080, Duration 60000 ms. Versões: 2.11.0.4 (73), 2.10.2.0 (23), 2.8.2.0 (3), 2.8.0.0 (1), batendo com o informado. Existem 5 envios 'PowerColor RX 9060 XT Reaper 8G' (11267, 11534, 10693, 11603, 8875), 1 RX 9050 (5455) e 1 iGPU 'AMD Radeon(TM) Graphics' (979). Tirando esses, sobram n=93, com mediana 11678 e faixa de 8085 a 13283. Tudo confere. Um detalhe no extra 'furmark_mediana_com_8gb_incluida': com os 98 envios de 9060 XT (Linux incluído) a mediana dá 11648, não 11650. O 11650 aparece com 97 envios, ou seja, sem o envio mais recente (score 3455485, de 27/11 14:34) ou sem o de Linux. A diferença é mínima, vem de foto diferente da listagem e não afeta o valor principal. Geeks3D P1080 OpenGL: 'Radeon RX 9060 XT' 11301 (187 FPS), confirmado. Página atualizada em 2026-11-10, base 2026.11.09 @ 12:28. A página diz que é a média com alguns outliers removidos e só FurMark >= 2.0.8. Ressalva já declarada e verdadeira: a listagem não separa 8 GB de 16 GB, porque o device ID é o mesmo."
+        },
+        {
+          "modelo": "Radeon RX 9060 XT 16 GB",
+          "metrica": "indice_jogo (RTX 3060 12 GB = 100, 1080p raster)",
+          "valor": 159.8,
+          "veredito": "confirmado",
+          "valorCorreto": 159.8,
+          "evidencia": "TPU (review MSI RTX 5060 Gaming OC, publicada em 2025-07-14, imagem relative-performance-1920-1080.png): 'RX 9060 XT 16 GB: 106 %' e 'RTX 3060 12 GB: 67 %', o que dá 158.2. Tom's Hardware (dateModified 2026-11-18, tabela de rasterização, 1080p Ultra, média geométrica de 11 jogos, Ryzen 7 9800X3D): RX 9060 XT 16GB 98.3 e RTX 3060 12GB 61.5, o que dá 159.8. TechSpot 2996 (publicada em 2025-06-04, gráfico '18 Game Average [1080p]'): RX 9060 XT 16G 98 e GeForce RTX 3060 60, o que dá 163.3. Mediana das três: 159.8. Tudo confere."
+        },
+        {
+          "modelo": "GeForce RTX 3060 12 GB",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 6271,
+          "veredito": "confirmado",
+          "valorCorreto": 6271,
+          "evidencia": "gpuid=9475: todos os 100 envios são do DEV 10DE-2503, com renderer 'NVIDIA GeForce RTX 3060/PCIe/SSE2', de 19/11 a 27/11/2026. Mediana 6275.5, faixa de 142 a 6952. gpuid=9476: todos os 100 são do DEV 10DE-2504, de 25/11 a 27/11. Mediana 6268.5. Juntando os 200, a mediana dá 6271.0. Todos os envios têm 60000 ms e 1920x1080. A listagem não mostra a versão, mas as páginas individuais mostram: 2503 tem 2.11.0.4 (82), 2.10.2.0 (14) e outras 2.5 a 2.8; 2504 tem 2.11.0.4 (74), 2.10.2.0 (23) e outras. Geeks3D OpenGL: 'GeForce RTX 3060 (GA106)' 6111 (101 FPS) e 'GA106 LHR' 6089, confirmados. Não confirmei as medianas citadas do 10DE-2544 e do 10DE-2487, que ficaram de fora do valor."
+        },
+        {
+          "modelo": "GeForce RTX 3060 12 GB",
+          "metrica": "indice_jogo (RTX 3060 12 GB = 100, 1080p raster)",
+          "valor": 100,
+          "veredito": "confirmado",
+          "valorCorreto": 100,
+          "evidencia": "É a referência. Os dados de base conferem: TPU 'RTX 3060 12 GB: 67 %', Tom's 'GeForce RTX 3060 12GB' 61.5 fps em 1080p Ultra, e TechSpot 2996 'GeForce RTX 3060' 60 fps (média de 18 jogos; o gráfico não diz '12GB')."
+        },
+        {
+          "modelo": "GeForce RTX 4070 SUPER",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 14954.5,
+          "veredito": "confirmado",
+          "valorCorreto": 14954.5,
+          "evidencia": "gpuid=10115: todos os 100 envios são do DEV 10DE-2783, com renderer 'NVIDIA GeForce RTX 4070 SUPER/PCIe/SSE2', de 18/11 a 27/11/2026, todos com 60000 ms e 1920x1080. Mediana 14954.5, faixa de 2582 a 16695, conferidas. Versões: 2.11.0.4 (64), 2.10.2.0 (31), 2.9 (3), 2.8.2 (1), 2.4.3 (1). Geeks3D OpenGL: 'GeForce RTX 4070 SUPER' 14385 (239 FPS), confirmado."
+        },
+        {
+          "modelo": "GeForce RTX 4070 SUPER",
+          "metrica": "indice_jogo (RTX 3060 12 GB = 100, 1080p raster)",
+          "valor": 214.4,
+          "veredito": "confirmado",
+          "valorCorreto": 214.4,
+          "evidencia": "TPU 5060: 'RTX 4070 Super 12 GB: 146 %' contra 67 %, o que dá 217.9. Tom's: 126.7 contra 61.5, o que dá 206.0. TechSpot 2944 (2025-01-23, '17 Game Average [1080p]'): 4070 Super 145 e RTX 4070 124. Encadeando com a RTX 4070 = 110 e a RTX 3060 = 60 da review 2996: 145/124 x 110 / 60 = 214.4. Mediana: 214.4. O valor do HUB é estimado por encadeamento (suítes de jogos e plataformas diferentes), e isso está declarado na observação."
+        },
+        {
+          "modelo": "Radeon RX 6600",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 6512.5,
+          "veredito": "confirmado",
+          "valorCorreto": 6512.5,
+          "evidencia": "gpuid=29695: todos os 100 envios são do DEV 1002-73FF, de 25/11 a 27/11/2026. Renderers: 'AMD Radeon RX 6600' (58), 'RX 6600 XT' (33), 'RX 6750 GRE 10GB' (4), 'RX 6600M' (4) e iGPU (1). Com o nome exato 'AMD Radeon RX 6600' ficam n=58, mediana 6512.5 e faixa de 1495 a 7453, conferidas. Todos com 60000 ms. Geeks3D OpenGL: 'Radeon RX 6600' 6511 (108 FPS), confirmado."
+        },
+        {
+          "modelo": "Radeon RX 6600",
+          "metrica": "indice_jogo (RTX 3060 12 GB = 100, 1080p raster)",
+          "valor": 84.4,
+          "veredito": "confirmado",
+          "valorCorreto": 84.4,
+          "evidencia": "TPU (review ASRock Arc B570 Challenger, publicada em 2025-01-16, relative-performance-1920-1080.png): 'RX 6600 8 GB: 79 %' e 'RTX 3060 12 GB: 92 %', o que dá 85.9. Tom's: 51.9 contra 61.5, o que dá 84.4. TechSpot 2996: RX 6600 50 contra RTX 3060 60, o que dá 83.3. Mediana: 84.4. Confere."
+        },
+        {
+          "modelo": "GeForce RTX 5090",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 30172.5,
+          "veredito": "confirmado",
+          "valorCorreto": 30172.5,
+          "evidencia": "gpuid=11141: todos os 100 envios são do DEV 10DE-2B85, com renderer 'NVIDIA GeForce RTX 5090/PCIe/SSE2', de 11/11 a 27/11/2026, todos com 60000 ms. Mediana 30172.5, faixa de 9895 a 32828, conferidas. Versões: 2.11.0.4 (64), 2.10.2.0 (21) e 14 envios da edição 'FurMark ROG 2.11.0.4'. É o mesmo teste, mas a edição é outra. No topo da faixa há placas de fábrica overclockadas (ex.: ASUS RTX 5090 Matrix Platinum, 32396), mas a mediana não é afetada de forma relevante. Geeks3D OpenGL: 'GeForce RTX 5090' 29743 (495 FPS), '5090 D' 29664 e 'D v2' 29035, confirmados."
+        },
+        {
+          "modelo": "GeForce RTX 5090",
+          "metrica": "indice_jogo (RTX 3060 12 GB = 100, 1080p raster)",
+          "valor": 331.4,
+          "veredito": "confirmado",
+          "valorCorreto": 331.4,
+          "evidencia": "TPU 5060: 'RTX 5090 32 GB: 252 %' contra 67 %, o que dá 376.1. Tom's: 203.8 contra 61.5, o que dá 331.4. TechSpot 2944: 5090 204 e RTX 4070 124. Encadeando: 204/124 x 110 / 60 = 301.6. Mediana: 331.4. Os números conferem. A ressalva declarada é correta: em 1080p a placa fica limitada pela CPU e o valor do HUB é encadeado."
+        },
+        {
+          "modelo": "Radeon Vega 8 (Ryzen 3 3200G)",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 737,
+          "veredito": "confirmado",
+          "valorCorreto": 737,
+          "evidencia": "gpuid=5592: todos os 100 envios são do DEV 1002-15D8, de 06/11 a 27/11/2026. Versões: 2.11.0.4 (75), 2.10.2.0 (17), 2.9 (4), 2.8.2 (3), 2.7 (1). Abri cada página. Com CPU 'AMD Ryzen 3 3200G with Radeon Vega Graphics' há exatamente 13 envios, todos com renderer 'AMD Radeon(TM) Vega 8 Graphics': 299, 355, 356, 623, 730, 730, 737, 745, 745, 804, 824, 850, 859. Mediana 737, todos com 60000 ms. Geeks3D OpenGL 'Radeon Vega 8' = 897 (14 FPS), confirmado. É uma entrada genérica que não serve para o 3200G em específico. Amostra pequena (n=13)."
+        },
+        {
+          "modelo": "Radeon Vega 8 (Ryzen 7 5700G)",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 830.5,
+          "veredito": "confirmado",
+          "valorCorreto": 830.5,
+          "evidencia": "gpuid=5688: todos os 100 envios são do DEV 1002-1638, de 10/11 a 27/11/2026. Versões: 2.11.0.4 (69), 2.10.2.0 (26) e outras (5). Com CPU 'AMD Ryzen 7 5700G with Radeon Graphics' há exatamente 18 envios: 351, 458, 460, 673, 698, 767, 798, 801, 824, 837, 845, 865, 945, 969, 971, 975, 984, 990. Mediana 830.5, todos com 60000 ms. Amostra pequena e dispersa, como já foi declarado."
+        },
+        {
+          "modelo": "Radeon Vega 7 (Ryzen 5 5600G)",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 810.5,
+          "veredito": "confirmado",
+          "valorCorreto": 810.5,
+          "evidencia": "gpuid=5688 (DEV 1002-1638): com CPU 'AMD Ryzen 5 5600G with Radeon Graphics' há exatamente 26 envios, faixa de 306 a 995 e mediana 810.5, conferidas. O 5600GT tem 17 envios no total. Tirando 1 envio de Linux (renderer 'radeonsi renoir', 434), sobram 16, com mediana 806.5, o que bate com a observação."
+        },
+        {
+          "modelo": "Radeon Vega 11 (Ryzen 5 3400G)",
+          "metrica": "FurMark 2 - Benchmark 1920x1080 OpenGL (60 s)",
+          "valor": 662,
+          "veredito": "confirmado",
+          "valorCorreto": 662,
+          "evidencia": "gpuid=5592 (DEV 1002-15D8): com CPU 'AMD Ryzen 5 3400G with Radeon Vega Graphics' (sem PRO) há 28 envios. Renderers: 25 'AMD Radeon(TM) RX Vega 11 Graphics', 2 'AMD 15D8:C8' e 1 Linux ('radeonsi raven'). Faixa de 313 a 935 e mediana 662, conferidas, todos com 60000 ms. O PRO 3400G (1 envio) e o PRO 3400GE (1 envio) existem e foram excluídos, conforme dito."
+        }
+      ]
+    },
+    {
+      "lote": "discos",
+      "conferidos": [
+        {
+          "modelo": "Samsung 990 PRO 1 TB",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 7465,
+          "evidencia": "Abri o ssd-tester: 7456,83 MB/s, 1024 GB, Pascal S4LV008, TLC, data 05/12/2022, versão do CDM e tamanho do teste não informados. Abri a XDA: 7465 MB/s em SEQ1M Q8T1, 1 TB comprado pela XDA, CrystalDiskMark 8 com perfis default e NVMe, Ryzen 9 7900X e B650E-I, página atualizada em 24/11/2023. A FPS Review devolveu 403 para mim também. A busca confirma 7471 MB/s em SEQ1M Q8T1 no perfil NVMe, que inclui SEQ1M Q8T1. A mediana de 7456,83, 7465 e 7471 é 7465. Ressalva: o valor da FPS Review vem só do resumo da busca, mas a mediana continua 7465 enquanto esse valor for de 7465 ou mais."
+        },
+        {
+          "modelo": "Samsung 990 PRO 1 TB",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 6897,
+          "evidencia": "ssd-tester: 6855,83 (conferido). XDA: 6897 (conferido, 1 TB, CDM 8). FPS Review: a busca dá 6920 MB/s (página com 403). A mediana é 6897. Ressalva: o valor da FPS Review não foi aberto diretamente."
+        },
+        {
+          "modelo": "Samsung 990 PRO 1 TB",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 74.82,
+          "evidencia": "ssd-tester: 74,82 (conferido). XDA: 72 em RND4K Q1T1 (conferido). FPS Review: o trecho da busca diz 'read performance at 82MB/s' em RND4K Q1T1 (página com 403). A mediana de 72, 74,82 e 82 é 74,82. A exclusão da HardwareZone (86 MB/s, capacidade não informada) foi correta."
+        },
+        {
+          "modelo": "Samsung 990 PRO 1 TB",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "derrubado",
+          "valorCorreto": null,
+          "evidencia": "ssd-tester 180,84 e XDA 248 foram conferidos e são de 1 TB. A terceira fonte, a HardwareZone (290), não diz qual capacidade testou (o texto só diz que existem 1 TB e 2 TB) e não escreve a unidade na tabela. Os sequenciais dela, 7465/6897, são idênticos aos da XDA numa bancada diferente (i9-12900K/Z690). Isso contraria o próprio critério do lote, de usar só 1 TB. A busca na FPS Review não achou o valor de escrita Q1T1, só a frase de que foi 'o mais lento'. Com só 2 fontes válidas, a regra de 3 fontes manda deixar vazio. A mediana provisória seria 214,42."
+        },
+        {
+          "modelo": "WD Black SN770 1 TB",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 5221.97,
+          "evidencia": "ssd-tester: 5220,93 (1024 GB, controladora WD 20-82-10081-A1, TLC, 15/10/2023). KitGuru: 'test results of 5,227MB/s' no perfil default, v8.0, 02/02/2022. Tech Advisor: 5189, CDM 8.0.4, perfil default, arquivo de 32 GiB, 1 TB, 16/03/2022. LanOC: 'averaged 5223 MB/s', CDM 8, sem fila nem threads informadas, data '22.Mar' sem ano. A mediana é (5220,93+5223)/2 = 5221,965, arredondada para 5221,97. Ressalvas: a Tech Advisor usou 32 GiB em vez do 1 GiB padrão, e a LanOC não diz o perfil."
+        },
+        {
+          "modelo": "WD Black SN770 1 TB",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 4946,
+          "evidencia": "ssd-tester 4858,71; KitGuru 4993 (default); Tech Advisor 4909; LanOC 4983. Todos conferidos. A mediana é (4909+4983)/2 = 4946."
+        },
+        {
+          "modelo": "WD Black SN770 1 TB",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: só há 2 fontes. ssd-tester 61,28 conferido. KitGuru 'read score of 83.85MB/s' no 4K QD1 Thread 1, CDM v8.0, conferido. A mediana provisória (61,28+83,85)/2 = 72,565, que arredonda para 72,57, está correta. A Tech Advisor não tem 4K medido, e a LanOC só traz 4K Q32T1 em imagem."
+        },
+        {
+          "modelo": "WD Black SN770 1 TB",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: há 2 fontes. ssd-tester 216,34 e KitGuru 'write score of 232MB/s' conferidos. A mediana provisória de 224,17 está correta."
+        },
+        {
+          "modelo": "Kingston NV3 1 TB",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester: 6097,87, Phison PS5027-E27T, QLC, 1024 GB, 24/09/2024 (conferido). Migovi: 'sequential read speed of 6,065 MB/s', 1 TB, TenaFe TC2201 com Kioxia BiCS6 QLC, Core Ultra 9 285K com Z890 Hero, datada de 16/11/2026, sem perfil nem versão do CDM (conferido). A mediana provisória de 6081,44 está correta. O aviso de controladoras diferentes entre lotes se confirma nessas duas fontes."
+        },
+        {
+          "modelo": "Kingston NV3 1 TB",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester 5324,59 e Migovi 5645 ('about 41% above spec') conferidos. A mediana provisória de 5484,80 está correta."
+        },
+        {
+          "modelo": "Kingston NV3 1 TB",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: só 1 fonte de CDM (ssd-tester 82,37, conferido). O 63,75 MB/s da Migovi é do Anvil e nem diz a fila, então o descarte está certo."
+        },
+        {
+          "modelo": "Kingston NV3 1 TB",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: só o ssd-tester, com 247,72 (conferido)."
+        },
+        {
+          "modelo": "Crucial MX500 1 TB",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester: 534,49, SM2259AB, TLC, 1024 GB, 12/03/2024 (conferido). ComputerBase: CDM 6.0.0, Seq Q32T1, M3CR033 = 550,2 (conferido; é outro teste). A mediana provisória de 542,35 está correta."
+        },
+        {
+          "modelo": "Crucial MX500 1 TB",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester 469,30 e ComputerBase M3CR033 Seq Q32T1 478,1 conferidos. A mediana provisória de 473,70 está correta."
+        },
+        {
+          "modelo": "Crucial MX500 1 TB",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 42.93,
+          "evidencia": "ssd-tester: 42,93 (conferido). ComputerBase: 4KiB Q1T1 do M3CR033 = 37,3, com M3CR010 = 42,2 e M3CR023 = 43,7. O artigo é de 07/04/2021, CDM 6.0.0, e confirma SM2258H com 64 camadas (256 Gbit) e SM2259H com 96 camadas (512 Gbit). FunkyKit: 'Here we see 46MB/s and every couple of runs even 47MB/s', sem versão do CDM, 10/01/2018. A mediana de 37,3, 42,93 e 46 é 42,93. Ressalva: as 3 fontes medem revisões de hardware e versões de CDM diferentes."
+        },
+        {
+          "modelo": "Crucial MX500 1 TB",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: há 2 fontes. ssd-tester 90,58 e ComputerBase M3CR033 92,7 conferidos (M3CR010 102,3 e M3CR023 97,9 também batem). A FunkyKit não traz a escrita no texto. A mediana provisória de 91,64 está correta."
+        },
+        {
+          "modelo": "Kingston A400 480 GB",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto: só 1 fonte. ssd-tester: 549,69, Phison PS3111-S11T, NAND listada como QLC, 480 GB, 29/03/2021, versão do CDM não informada (conferido)."
+        },
+        {
+          "modelo": "Kingston A400 480 GB",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester 473,44 conferido."
+        },
+        {
+          "modelo": "Kingston A400 480 GB",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester 32,99 conferido."
+        },
+        {
+          "modelo": "Kingston A400 480 GB",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. ssd-tester 91,80 conferido."
+        },
+        {
+          "modelo": "CLASSE: HD 7200 rpm",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. A referência da KitGuru se confirma: HC560 20 TB, 'Sequential read result of 272MB/s', V6.0.0, perfil não informado, 11/04/2022. Não serve como fonte de SEQ1M Q8T1."
+        },
+        {
+          "modelo": "CLASSE: HD 7200 rpm",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. A KitGuru dá 268 MB/s para o HC560 em CDM 6, conferido."
+        },
+        {
+          "modelo": "CLASSE: HD 7200 rpm",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto. A KitGuru publica só 4K QD32T1 (leitura 3,451 e escrita 7,92 MB/s), não Q1T1."
+        },
+        {
+          "modelo": "CLASSE: HD 7200 rpm",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": null,
+          "evidencia": "Deixar vazio está correto (mesmo motivo)."
+        },
+        {
+          "modelo": "CLASSE: SATA SSD",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 549.82,
+          "evidencia": "Os 4 valores do ssd-tester foram conferidos: MX500 534,49, A400 549,69, 870 EVO 549,94 (20/08/2021) e BX500 551,19 (20/10/2021). A mediana é (549,69+549,94)/2 = 549,815, arredondada para 549,82. Ressalva: um único laboratório."
+        },
+        {
+          "modelo": "CLASSE: SATA SSD",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 474.91,
+          "evidencia": "Conferidos: 469,30, 473,44, 485,30 (870 EVO) e 476,37 (BX500). A mediana é (473,44+476,37)/2 = 474,905, arredondada para 474,91."
+        },
+        {
+          "modelo": "CLASSE: SATA SSD",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 40.55,
+          "evidencia": "Conferidos: 42,93, 32,99, 46,70 e 38,17. A mediana é (38,17+42,93)/2 = 40,55."
+        },
+        {
+          "modelo": "CLASSE: SATA SSD",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 93.29,
+          "evidencia": "Conferidos: 90,58, 91,80, 97,84 e 94,77. A mediana é (91,80+94,77)/2 = 93,285, arredondada para 93,29."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen3",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 3571.05,
+          "evidencia": "ssd-tester conferido: 970 EVO Plus 3571,05 (20/04/2023), P3 3665,84 (PCIe 3.0 x4, 18/01/2023), A2000 2280,22 (11/02/2021), todos com 1 TB. A mediana é 3571,05. Ressalva: um único laboratório, e o P3 usa QLC."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen3",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 3216.67,
+          "evidencia": "Conferidos: 3338,86, 3216,67 e 2177,70. A mediana é 3216,67."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen3",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 57.47,
+          "evidencia": "Conferidos: 49,51, 57,47 e 66,08. A mediana é 57,47."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen3",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 185.91,
+          "evidencia": "Conferidos: 192,99, 185,91 e 178,42. A mediana é 185,91."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen4",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 6097.87,
+          "evidencia": "Os mesmos valores do ssd-tester conferidos acima: 7456,83, 5220,93 e 6097,87. A mediana é 6097,87. Ressalva: o NV3 testado usa E27T, e outros lotes usam outras controladoras."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen4",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 5324.59,
+          "evidencia": "Conferidos: 6855,83, 4858,71 e 5324,59. A mediana é 5324,59."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen4",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 74.82,
+          "evidencia": "Conferidos: 74,82, 61,28 e 82,37. A mediana é 74,82."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen4",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 216.34,
+          "evidencia": "Conferidos: 180,84, 216,34 e 247,72. A mediana é 216,34."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen5",
+          "metrica": "SEQ1M Q8T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 13612.4,
+          "evidencia": "ssd-tester conferido, todos com 1 TB e PCIe 5.0 x4: T700 11729,60 (09/08/2023), T705 13612,40 (11/07/2025), 9100 PRO 14742,30 (23/09/2025). A mediana é 13612,40."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen5",
+          "metrica": "SEQ1M Q8T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 10226.4,
+          "evidencia": "Conferidos: 9645,54, 10226,40 e 13491,50. A mediana é 10226,40."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen5",
+          "metrica": "RND4K Q1T1 leitura",
+          "veredito": "confirmado",
+          "valorCorreto": 80.22,
+          "evidencia": "Conferidos: 84,39, 74,99 e 80,22. A mediana é 80,22."
+        },
+        {
+          "modelo": "CLASSE: NVMe Gen5",
+          "metrica": "RND4K Q1T1 escrita",
+          "veredito": "confirmado",
+          "valorCorreto": 245.68,
+          "evidencia": "Conferidos: 323,85, 245,68 e 225,92. A mediana é 245,68."
+        }
+      ]
+    }
+  ],
+  "critica": "CRÍTICA DO PILOTO (Benchmaxxing). Base: coletas e verificações de 27/11/2026. Não abri nenhuma fonte nova e não editei nenhum repositório.\n\n== 1. As fontes servem para a varredura completa? ==\n\nCPU (cerca de 25 Ryzen): SERVE.\n- valid.x86.fr respondeu 200, tem página por número de threads e versão 2017.1 x64 (= 17.01.64).\n- Cerca de 10 páginas (/bench/1 e /bench/N) cobrem todos os modelos. É a parte mais barata.\n- Onde trava:\n  - O agregado não é documentado: o título diz \"Best\", e não há contagem de envios nem filtro de overclock. Isso vai para todos os registros como ressalva fixa.\n  - Threadripper e tudo com 36 threads ou mais caem na mesma página /bench/33, que tem 15 linhas e nenhum TR acima de 64 threads. 7995WX, 9995WX e 9980X ficam sem dado.\n  - Modelo que não aparece na página dos seus threads nativos fica vazio.\n  - Nomes vizinhos se confundem fácil (5600, 5600G, 5600GT, 5600T, 5600X, 5600XT). É preciso casar o nome exato.\n\nGPU (cerca de 45): SERVE, com trabalho extra.\n- A gpumagick filtra por device ID, preset 1920x1080 e 60 s, e a mediana é calculável.\n- Onde trava:\n  - A listagem mostra só os últimos 100 envios, sem paginação, então a coleta não se reproduz depois.\n  - Há device IDs compartilhados: 9060 XT de 8 e 16 GB no 7590; RX 6600, 6600 XT, 6750 GRE e 6600M no 73FF; e a 3060 de 8 GB provavelmente no 2544 (dedução, não confirmada).\n  - Nos iGPUs é preciso abrir cada um dos 100 envios para filtrar pela CPU. Sobram de 13 a 28 amostras, com distribuição bimodal.\n  - A Geeks3D é a mesma base e usa média, então não conta como 2ª fonte.\n  - indice_jogo: iGPUs e placas antigas não aparecem nas 3 fontes, e a 4070 SUPER e a 5090 precisaram de valor encadeado.\n\nDISCO (cerca de 25): NÃO SERVE com a regra atual de 3 fontes.\n- No piloto, 6 de 20 métricas por modelo foram preenchidas (30%):\n  - 990 PRO: 3 de 4 (a verificação derrubou o RND4K de escrita);\n  - SN770: 2 de 4;\n  - MX500: 1 de 4;\n  - NV3: 0;\n  - A400: 0.\n- A classe HD 7200 ficou toda vazia.\n- O que trava:\n  - 403: TweakTown, FPS Review, Gamerevolution, Igor's Lab e PCGuide.\n  - Números só em imagem: Geektopia, PCWorld, Club386, APH, CDRLabs, ocinside, Guru3D e outros.\n  - CDM 6 mede Q32T1 em vez de SEQ1M Q8T1 (ComputerBase, KitGuru HDD).\n  - Só o ssd-tester é consistente, e é um único laboratório.\n- Projeção: com 25 discos, cerca de 30 das 100 métricas preenchidas.\n\n\"Só melhor nota\": o validador (título \"Best\", método desconhecido) e o número do TR na Tom's (recorde vazado por leaker).\n\n== 2. Os números fazem sentido entre si? ==\n\nO que está coerente:\n- CPU single: 270K Plus 893 > 9950X3D 869 >> 5700X 625 > 5600 599 > 5800X3D 591 > 5600G 583.\n- CPU multi: 270K Plus 18811 > 285K 18375 > 9950X3D2 17182 > 9950X3D 17017 >> 5800X3D 6193 > 5700X 5898 > 5600 4675 > 5600G 4455.\n- GPU discreta no FurMark: 5090 30172 > 4070S 14954 > 9060 XT 11678 > RX 6600 6512 > 3060 6271.\n\nO que está estranho:\n- RX 6600 passa a 3060 no FurMark (+4%), mas fica 16% atrás em jogos (índice 84). O FurMark favorece AMD. A 9060 XT tem 1,86x a 3060 no FurMark e 1,60x em jogos, e a 5090 tem 4,8x contra 3,3x. A nota de GPU NÃO vai seguir a ordem de jogos. O usuário precisa saber disso.\n- Vega 11 do 3400G (662) fica ABAIXO da Vega 8 do 3200G (737). Deveria ser o contrário. Amostras pequenas e bimodais (RAM em canal único ou duplo é hipótese), sem confiabilidade.\n- 5700G (830,5) e 5600G (810,5) ficam dentro do ruído.\n- Core Ultra 7 270K Plus acima do Ultra 9 285K: plausível para o refresh, mas a especificação da Intel não foi aberta.\n- Multi de 12 threads: 5600T 4739 > 5600X 4696. Indício de OC ou ruído no agregado do validador.\n- V3 (valid.cpuid.com): 5800X com 613 abaixo do 5700X com 616. Confirma que a V3 é só conferência.\n- Disco RND4K Q1T1: o NV3 QLC (82,37) passa o 990 PRO (74,82) no mesmo laboratório. A Gen5 T705 (74,99) fica abaixo do 990 PRO. Entre laboratórios, o mesmo 990 PRO varia de 72 a 86 na leitura e de 181 a 248 na escrita. O Q1T1 depende mais da plataforma do que do disco, e a diferença entre as classes Gen3, Gen4 e Gen5 (57, 75 e 80) é do tamanho desse ruído.\n\n== 3. O formato serve? O que mudar antes da varredura ==\n\nServe como base. Mudar:\n- Papel da fonte: hoje a V3, a Geeks3D e as reviews de checagem aparecem em \"fontes\" sem dizer se entram na conta. Criar `papel: principal | conferencia | faixa`.\n- `tipo`: os valores misturam conceitos (\"unico\", \"mediana\", \"media\", \"review\"). Separar em:\n  - `metodo: mediana_calculada | media_publicada | agregado_nao_documentado | review`;\n  - `n` e `faixa {min, max}` em campos próprios, não só na observação.\n- Origem do número: `origem: pagina_aberta | trecho_busca | imagem_lida`. A FPS Review veio de trecho de busca e precisa ficar marcada.\n- Datas em ISO e separadas: `dataPublicacao`, `dataDado` e `dataAcesso`. Hoje \"November 2026\" e \"atualizada em\" estão em texto livre.\n- Versão: `versaoTeste` normalizada e `versaoConfirmada: bool`. Valor com \"versão não informada\" (o TR) fica bloqueado para nota.\n- Identificador da linha na fonte, para repetir a coleta:\n  - nome exato da linha no CPU-Z e N da página;\n  - gpuid e device PCI na gpumagick;\n  - capacidade, variante (8/16 GB) e revisão de hardware (controladora, firmware) no disco.\n- Reprodutibilidade:\n  - guardar o HTML ou JSON de cada coleta;\n  - na gpumagick, guardar a lista de IDs de envio e acumular entre coletas;\n  - no validador, guardar o mês.\n- `medianaProvisoria` e `nFontes` como campos, e não dentro da observação, quando o valor for null.\n- Trocar `fonteUnica` por `nFontesIndependentes`, já que gpumagick e Geeks3D são a mesma base.\n- Nomes:\n  - IDs de métrica estáveis (cpuz_st, cpuz_mt, furmark2_gl_1080p, cdm_seq_q8t1_r/w, cdm_rnd4k_q1t1_r/w);\n  - o campo `modelo` sem comentários (\"(candidato...)\", \"(maior...)\");\n  - \"CLASSE:\" numa coleção separada;\n  - iGPU com chave pela CPU (ex.: \"Radeon Graphics (Ryzen 7 5700G)\").\n- Para iGPU, guardar também o IQR ou as duas modas, porque a mediana de uma distribuição bimodal engana.\n\n== 4. Topo de PC comum e Threadripper ==\n\nCPU multi: Intel Core Ultra 7 270K Plus, 18811, em https://valid.x86.fr/bench/24 (verificado; V3 dá 18929).\n- O melhor AMD de consumo é o 9950X3D2, com 17182 em /bench/32.\n- O EPYC 4585PX (17269, AM5) foi excluído por ser de servidor. Essa exclusão precisa de decisão explícita do usuário.\n\nCPU single: i9-14900KS, 949 (LGA1700), em https://valid.x86.fr/bench/1. O melhor LGA1851 é o 270K Plus, com 893.\n- Atenção: o topo é Intel, mas a varredura cobre só Ryzen. A âncora de 10.000 precisa incluir esses modelos.\n\nGPU: RTX 5090, 30172,5 de mediana (gpumagick, n=100, verificado; Geeks3D dá 29743).\n- Não foi checado se alguma placa de consumo passa disso (variantes de fábrica no topo da faixa chegam a 32828).\n- Placas de workstation ficam fora.\n\nDisco: não há topo por modelo com 3 fontes.\n- O maior valor medido é o Samsung 9100 PRO 1 TB: SEQ1M Q8T1 de leitura 14742,3 (fonte única, ssd-tester).\n- Na classe Gen5, a mediana é 13612,4.\n- No RND4K Q1T1 o topo não é Gen5: o T700 dá 84,39 na leitura e 323,85 na escrita, num único laboratório.\n\nThreadripper \"+10.000\":\n- TR PRO 7995WX, 62620 (Tom's Hardware, 25/07/2024). Veredito: NÃO VERIFICÁVEL. É recorde vazado, a versão do CPU-Z e as condições não são informadas, e a tabela grafa o modelo errado. Não usar como nota.\n- O único TR verificado no validador é o 9960X: 25274 em /bench/33, 48 threads, 17.01.64.\n- Com âncora 270K Plus = 10.000:\n  - 9960X ≈ 13.436 (verificável);\n  - 7995WX ≈ 33.289 (não verificável).\n- 9995WX e 9980X: vazios, sem CPU-Z público.\n\n== 5. Riscos e custo ==\n\nRiscos:\n1. Disco: a regra de 3 fontes deixa cerca de 70% vazio. O usuário precisa decidir uma de três saídas:\n   - aceitar 2 fontes marcadas;\n   - ler as imagens (OCR) com a marca origem=imagem_lida;\n   - usar o ssd-tester como base única marcada, com reviews como conferência.\n2. FurMark não segue jogos (o caso RX 6600 contra 3060). Mostrar o indice_jogo ao lado ou avisar na interface.\n3. Dados móveis:\n   - o validador muda todo mês;\n   - a gpumagick só mostra os últimos 100 envios;\n   - sem guardar o snapshot, ninguém confere depois.\n4. Variantes misturadas:\n   - device IDs compartilhados nas GPUs;\n   - discos que mudam entre lotes (NV3 com 4 controladoras; MX500 com a revisão M3CR033; A400 com TLC ou QLC);\n   - capacidades diferentes (HardwareZone).\n5. Versões de teste misturadas: FurMark de 2.3 a 2.11 (mais a edição ROG), CDM 6 contra 8/9. O efeito da versão do FurMark não foi medido.\n6. Agregado do CPU-Z de método desconhecido. Bate com as reviews de fábrica (de 2% a 5% abaixo), mas não é mediana comprovada.\n7. Correções do verificador a aplicar antes de consolidar:\n   - 990 PRO RND4K escrita: null (provisória 214,42);\n   - Wccftech: data \"July 12, 2025\";\n   - 9060 XT com 8 GB incluída: 11648, e não 11650;\n   - TR: vazio.\n8. Risco de bloqueio ao abrir milhares de páginas /scores/<id> da gpumagick.\n\nCusto estimado (relativo ao piloto, que teve 7 CPUs, 9 GPUs e 5 discos, com coleta e verificação):\n- CPU: cerca de 20 páginas no total (2 domínios × cerca de 10 páginas). Custo baixo, cerca de 1x o lote do piloto.\n- GPU: 45 listagens, mais cerca de 100 páginas por device que precise de filtro (iGPUs, IDs compartilhados, checagem de versão). Isso dá de 1.000 a 3.000 requisições. Feito por script (curl com parse), sai barato. Feito por agente com WebFetch, sai caro. O indice_jogo exige ler imagens da TPU e da TechSpot. Cerca de 4 a 5x o piloto.\n- Disco: de 10 a 20 páginas tentadas por modelo, ou seja, de 250 a 500 fetches e muita leitura de imagem. Rendimento baixo. Cerca de 5 a 6x o piloto, e é o maior custo.\n- Total: cerca de 4 a 6 vezes o custo do piloto, com a verificação quase dobrando. Os discos respondem por cerca de metade.\n- Recomendação: rodar CPU e GPU por script já. Segurar os discos até o usuário decidir a regra do risco 1."
+}

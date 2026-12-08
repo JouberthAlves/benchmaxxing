@@ -1,5 +1,5 @@
 import { fmt, fmtPct } from '../domain/formato';
-import { NOTA_MAXIMA } from '../domain/nota';
+import { NOTA_MAXIMA, textoNotaGeral } from '../domain/nota';
 import type { TipoNota } from '../domain/tipos';
 import { AmostraRodada, PadraoListras, type EstiloRodada } from './AmostraRodada';
 import { corPeca } from './corPeca';
@@ -13,7 +13,8 @@ export interface SerieBarras {
   estilo: EstiloRodada;
   /** Nota geral da rodada, mostrada na legenda. */
   total: number;
-  valores: readonly number[];
+  /** Nota de cada peça; null = sem dado (sem barra). Acima de 10.000 a barra passa do fim com "+". */
+  valores: readonly (number | null)[];
 }
 
 export interface CategoriaBarras {
@@ -29,13 +30,13 @@ interface Props {
 }
 
 const ALTURA = 244;
-const MARGEM = { topo: 24, direita: 6, base: 28, esquerda: 48 };
+const MARGEM = { topo: 32, direita: 6, base: 28, esquerda: 48 };
 const MARCAS = [0, 2500, 5000, 7500, 10000];
 const CONTORNO = 1.5;
 
 /** Variação da 2ª série sobre a 1ª, em %. Nas notas, maior é sempre melhor (a de temperatura já vem em 0–10.000). */
-function variacao(a: number | undefined, b: number | undefined): number | null {
-  if (a === undefined || b === undefined || a === 0) return null;
+function variacao(a: number | null | undefined, b: number | null | undefined): number | null {
+  if (a === undefined || b === undefined || a === null || b === null || a === 0) return null;
   return ((b - a) / a) * 100;
 }
 
@@ -46,8 +47,14 @@ function classeVariacao(pct: number): string {
   return 'barra-var';
 }
 
+/** "6.123" ou "sem dado" (no title e na tabela do leitor de tela). */
+function textoValor(v: number | null): string {
+  return v === null ? 'sem dado' : fmt(v);
+}
+
 /**
- * Barras lado a lado por peça (nunca linha ligando categorias), eixo 0 a 10.000 com fios a cada 2.500.
+ * Barras lado a lado por peça (nunca linha ligando categorias), eixo 0 a 10.000 com fios a cada 2.500
+ * (v0.9.0: nota acima de 10.000 passa do fim com "+"; peça sem dado fica sem barra).
  * Cada peça na sua cor fixa: rodada 1 listrada com contorno, rodada 2 cheia, e a variação em % em cima do par.
  * As barras crescem do zero na primeira vez que aparecem (scaleY, keyframe só com `from`); as listras não se movem.
  */
@@ -74,7 +81,7 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
           <span key={k} className="legenda-item">
             <AmostraRodada estilo={s.estilo} />
             <span>
-              {s.rotulo} · <strong className="num">{fmt(s.total)}</strong>
+              {s.rotulo} · <strong className="num">{textoNotaGeral(s.total)}</strong>
             </span>
           </span>
         ))}
@@ -115,17 +122,19 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
             const cor = corPeca(c.tipo);
             const pct = comparando ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
             const topoPar = Math.min(...series.map((s) => y(s.valores[i] ?? 0)));
+            const passou = series.some((s) => (s.valores[i] ?? 0) > NOTA_MAXIMA);
             return (
               <g key={c.tipo}>
                 {series.map((s, k) => {
-                  const v = s.valores[i] ?? 0;
+                  const bruto = s.valores[i] ?? null;
+                  const v = bruto ?? 0;
                   const topo = y(v);
                   const x = x0 + k * (larguraBarra + vao);
                   const altura = Math.max(0, base - topo);
-                  const titulo = <title>{`${c.rotulo}, ${s.rotulo}: ${fmt(v)}`}</title>;
-                  return s.estilo === 'listrada' ? (
+                  const titulo = <title>{`${c.rotulo}, ${s.rotulo}: ${textoValor(bruto)}`}</title>;
+                  const barra =
+                    s.estilo === 'listrada' ? (
                     <rect
-                      key={k}
                       className="barra barra--listrada"
                       x={x + CONTORNO / 2}
                       y={topo + CONTORNO / 2}
@@ -136,16 +145,26 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
                       {titulo}
                     </rect>
                   ) : (
-                    <rect key={k} className="barra" x={x} y={topo} width={larguraBarra} height={altura} style={{ fill: cor }}>
+                    <rect className="barra" x={x} y={topo} width={larguraBarra} height={altura} style={{ fill: cor }}>
                       {titulo}
                     </rect>
+                  );
+                  return (
+                    <g key={k}>
+                      {barra}
+                      {v > NOTA_MAXIMA ? (
+                        <text className="grafico-rotulo" x={x + larguraBarra / 2} y={topo - 3} textAnchor="middle">
+                          +
+                        </text>
+                      ) : null}
+                    </g>
                   );
                 })}
                 {pct !== null ? (
                   <text
                     className={classeVariacao(pct)}
                     x={x0 + larguraGrupo / 2}
-                    y={topoPar - 6}
+                    y={topoPar - (passou ? 16 : 6)}
                     textAnchor="middle"
                   >
                     {fmtPct(pct)}
@@ -186,7 +205,7 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
                 <tr key={c.tipo}>
                   <th scope="row">{c.rotulo}</th>
                   {series.map((s, k) => (
-                    <td key={k}>{fmt(s.valores[i] ?? 0)}</td>
+                    <td key={k}>{textoValor(s.valores[i] ?? null)}</td>
                   ))}
                   {comparando ? <td>{pct === null ? '—' : fmtPct(pct)}</td> : null}
                 </tr>

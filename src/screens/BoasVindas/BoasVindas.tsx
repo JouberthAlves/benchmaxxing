@@ -10,16 +10,16 @@ import {
 } from 'react';
 import { REGEXP_ONLY_CHARS } from 'input-otp';
 import { Button } from '@/components/ui/button';
-import { Aviso } from '../../components/Aviso';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { Label } from '@/components/ui/label';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import { Selo } from '../../components/Selo';
 import { EscolhaJogos } from '../../components/jogos/EscolhaJogos';
-import { CERTIFICACOES, specsExemplo, type PecaBase } from '../../data/exemplo';
+import { CERTIFICACOES, specsExemplo } from '../../data/exemplo';
+import type { PecaDaBase } from '../../domain/base';
 import { limparIniciais } from '../../domain/iniciais';
+import { chipsetDaPlaca } from '../../domain/nota';
 import {
-  AVISO_DDR5,
   chaveDisco,
   comPecaDaBase,
   detalhePeca,
@@ -29,9 +29,10 @@ import {
   nomeFonte,
   nomeRam,
 } from '../../domain/pecas';
-import type { Armazenamento, JogoAcompanhado, Peca, Perfil, SpecsPerfil, TipoPeca } from '../../domain/tipos';
+import type { Armazenamento, JogoAcompanhado, Peca, Perfil, SpecsPerfil } from '../../domain/tipos';
 import { usePlataforma } from '../../platform/plataforma';
-import { BuscaPeca } from '../MeuPc/BuscaPeca';
+import { BuscaPeca, type TipoBusca } from '../MeuPc/BuscaPeca';
+import { EditarPlaca, EditarRam } from '../MeuPc/EditarPecas';
 import { LogoAgua } from '../../components/LogoAgua';
 import '../MeuPc/MeuPc.css';
 import './BoasVindas.css';
@@ -316,9 +317,24 @@ function Passo1({
 /* Passo 2 · Seu PC                                                    */
 /* ------------------------------------------------------------------ */
 
+/** "Chipset B550", ou o aviso de que a placa vale pelo chipset. */
+function textoChipset(placa: Peca): string {
+  const chipset = chipsetDaPlaca(placa);
+  return chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: dá pra escolher depois, no Meu PC.';
+}
+
+/** A peça atual de uma linha da busca (CPU, GPU ou um disco), pra a busca marcar a "Atual". */
+function atualDaLinha(r: Rascunho, chave: string): { nome: string; baseId?: string } | null {
+  if (chave === 'cpu') return r.cpu;
+  if (chave === 'gpu') return r.gpu;
+  if (chave.startsWith('disco-')) return r.armazenamento[Number(chave.replace('disco-', ''))] ?? null;
+  return null;
+}
+
 interface Linha {
   chave: string;
-  tipo: TipoPeca;
+  /** CPU, GPU e discos: busca na base real. Placa-mãe e RAM: digitadas (v0.9.0). */
+  edicao: TipoBusca | 'placa' | 'ram';
   rotulo: string;
   nome: string | null;
   detalhe: string;
@@ -349,26 +365,26 @@ function Passo2({
   const [aberta, setAberta] = useState<string | null>(null);
 
   const linhas: Linha[] = [
-    { chave: 'cpu', tipo: 'cpu', rotulo: 'CPU', nome: r.cpu?.nome ?? null, detalhe: r.cpu ? detalhePeca(r.cpu) : '' },
-    { chave: 'gpu', tipo: 'gpu', rotulo: 'GPU', nome: r.gpu?.nome ?? null, detalhe: r.gpu ? detalhePeca(r.gpu) : '' },
+    { chave: 'cpu', edicao: 'cpu', rotulo: 'CPU', nome: r.cpu?.nome ?? null, detalhe: r.cpu ? detalhePeca(r.cpu) : '' },
+    { chave: 'gpu', edicao: 'gpu', rotulo: 'GPU', nome: r.gpu?.nome ?? null, detalhe: r.gpu ? detalhePeca(r.gpu) : '' },
     {
       chave: 'placa',
-      tipo: 'placa',
+      edicao: 'placa',
       rotulo: 'Placa-mãe',
       nome: r.placa?.nome ?? null,
-      detalhe: r.placa ? detalhePeca(r.placa) : '',
+      detalhe: r.placa ? textoChipset(r.placa) : '',
       opcional: true,
     },
     {
       chave: 'ram',
-      tipo: 'ram',
+      edicao: 'ram',
       rotulo: 'RAM',
       nome: r.ram ? nomeRam(r.ram) : null,
       detalhe: r.ram ? detalheRam(r.ram) : '',
     },
     ...r.armazenamento.map((d, i) => ({
       chave: chaveDisco(i),
-      tipo: 'armazenamento' as const,
+      edicao: 'armazenamento' as const,
       rotulo: r.armazenamento.length > 1 ? `Armazenamento ${i + 1}` : 'Armazenamento',
       nome: d?.nome ?? null,
       detalhe: d?.tipo ?? '',
@@ -389,12 +405,8 @@ function Passo2({
     setR((v) => ({ ...mudar(v), specsDeExemplo: false }));
   }
 
-  function escolher(chave: string, p: PecaBase) {
-    mudarPecas((v) =>
-      chave === 'fonte'
-        ? { ...v, watts: p.watts ? String(p.watts) : v.watts, certificacao: p.certificacao ?? v.certificacao }
-        : comPecaDaBase(v, chave, p),
-    );
+  function escolher(chave: string, p: PecaDaBase) {
+    mudarPecas((v) => comPecaDaBase(v, chave, p));
     setAberta(null);
   }
 
@@ -422,8 +434,6 @@ function Passo2({
           </Button>
         </div>
       ) : null}
-
-      {r.ram?.ddr === 'DDR5' ? <Aviso>{AVISO_DDR5}</Aviso> : null}
 
       <div className="bv-cartao">
         {r.specsDeExemplo ? (
@@ -480,12 +490,31 @@ function Passo2({
                     </Button>
                   </span>
                 </div>
-                {aberta === l.chave ? (
+                {aberta === l.chave && l.edicao === 'ram' ? (
+                  <EditarRam
+                    id={idBusca}
+                    atual={r.ram}
+                    aoEscolher={(ram) => {
+                      mudarPecas((v) => ({ ...v, ram }));
+                      setAberta(null);
+                    }}
+                  />
+                ) : aberta === l.chave && l.edicao === 'placa' ? (
+                  <EditarPlaca
+                    id={idBusca}
+                    atual={r.placa}
+                    aoEscolher={(placa) => {
+                      mudarPecas((v) => ({ ...v, placa }));
+                      setAberta(null);
+                    }}
+                  />
+                ) : aberta === l.chave && l.edicao !== 'ram' && l.edicao !== 'placa' ? (
                   <BuscaPeca
                     id={idBusca}
-                    tipo={l.tipo}
+                    tipo={l.edicao}
                     rotuloTipo={l.rotulo.replace(/ \d+$/, '')}
-                    nomeAtual={l.nome ?? ''}
+                    atual={atualDaLinha(r, l.chave)}
+                    foraDaBase={l.nome !== null && !atualDaLinha(r, l.chave)?.baseId}
                     aoEscolher={(p) => escolher(l.chave, p)}
                   />
                 ) : null}
@@ -517,17 +546,6 @@ function Passo2({
                 <span className="meupc-nome">{textoFonte}</span>
                 <span className="meupc-detalhe">A fonte não dá pra ler sozinha: confira. Pode ficar pra depois.</span>
               </span>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-expanded={aberta === 'fonte'}
-                aria-controls={aberta === 'fonte' ? 'bv-busca-fonte' : undefined}
-                aria-label="Editar: Fonte"
-                onClick={() => setAberta(aberta === 'fonte' ? null : 'fonte')}
-              >
-                Editar
-              </Button>
             </div>
             <div className="meupc-fonte-campos">
               <CampoNumero
@@ -546,15 +564,6 @@ function Passo2({
                 opcoes={CERTIFICACOES.map((c) => ({ valor: c, rotulo: c }))}
               />
             </div>
-            {aberta === 'fonte' ? (
-              <BuscaPeca
-                id="bv-busca-fonte"
-                tipo="fonte"
-                rotuloTipo="Fonte"
-                nomeAtual={typeof watts === 'number' ? textoFonte : ''}
-                aoEscolher={(p) => escolher('fonte', p)}
-              />
-            ) : null}
           </li>
         </ul>
       </div>

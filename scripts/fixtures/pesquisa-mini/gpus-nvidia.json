@@ -1,0 +1,80 @@
+[
+ {
+  "id": "geforce-rtx-5090",
+  "modelo": "GeForce RTX 5090",
+  "grupo": "gpus-nvidia",
+  "extras": {
+   "fabricante": "NVIDIA",
+   "vram": "32 GB",
+   "deviceIds": [
+    "10DE-2B85"
+   ],
+   "deviceIdsFora": {
+    "10DE-2B87": {}
+   },
+   "ancoraGpu": {
+    "decisao": "x"
+   },
+   "idsEnvios": [
+    1,
+    2,
+    3
+   ]
+  },
+  "metricas": [
+   {
+    "id": "furmark2_gl_1080p",
+    "valor": 30172.5,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": 100,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": 30172.5,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geforce-gtx-1060-6gb",
+  "modelo": "GeForce GTX 1060 6GB",
+  "grupo": "gpus-nvidia",
+  "extras": {
+   "fabricante": "NVIDIA",
+   "vram": "6 GB",
+   "deviceIds": [
+    "10DE-1C03",
+    "10de-1b83"
+   ]
+  },
+  "metricas": [
+   {
+    "id": "furmark2_gl_1080p",
+    "valor": 3638,
+    "unidade": "pontos",
+    "metodo": "mediana_calculada",
+    "n": 299,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": true,
+    "observacao": "texto que não entra no app",
+    "fontes": [
+     {
+      "url": "https://exemplo.invalid",
+      "snapshot": "C:/snap.html"
+     }
+    ]
+   }
+  ]
+ }
+]

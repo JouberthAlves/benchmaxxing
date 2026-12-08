@@ -1,0 +1,152 @@
+{
+  "grupo": "discos",
+  "arquivosVerificados": [
+    "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/discos-nvme.json",
+    "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/discos-sata.json"
+  ],
+  "dataVerificacao": "2026-11-27",
+  "resumo": {
+    "registros": 72,
+    "metricasComDado": 276,
+    "metricasConferidas": 276,
+    "valoresCorrigidos": 5,
+    "flagsCorrigidas": 3,
+    "naoVerificaveis": 4
+  },
+  "metodo": [
+    "Script (verif-discos/check.js): recalculou a mediana de todas as 288 métricas a partir das fontes 'principal' e conferiu n e nFontesIndependentes. Nenhuma mediana estava errada.",
+    "Script (verif-discos/sst.js): leu a tabela 'CDM Read/Write [MB/s]' (linhas SEQ1M Q8T1 e RND4K Q1T1) e a capacidade em cada cópia salva do ssd-tester. Os 208 valores do ssd-tester nos dois arquivos batem célula por célula (linha e coluna de leitura/escrita), e a capacidade de cada página bate com o registro.",
+    "Abri com a ferramenta de leitura de imagem 69 capturas e gráficos do CrystalDiskMark (35 NVMe e 34 SATA/HD). Isso cobre todas as fontes 'imagem_lida' que entram em valor final e quase todas as que entram em mediana provisória. Todos os números lidos conferem com o registro: modelo, capacidade em GiB, linha e coluna.",
+    "Textos conferidos nas cópias salvas: ComputerBase (CDM 7.0.0, MX500 1 TB e 870 EVO 2 TB), basic-tutorials (870 EVO 2 TB e Ultra 3D 500 GB), iXBT (SA510 500 GB e Ultra 3D 500 GB) e TechPorn (NM790). XDA (990 PRO), Tech Advisor (SN770 e KC3000) e LanOC (SN770) estavam sem cópia; baixei de novo e salvei em C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/verif-discos/snapshots/."
+  ],
+  "correcoes": [
+    {
+      "id": "wd-sn770-1tb",
+      "metrica": "cdm_seq_q8t1_r",
+      "veredito": "corrigido",
+      "valorAnterior": 5223,
+      "valorCorreto": 5223.58,
+      "n": 6,
+      "motivo": "A Tech Advisor (5189) usou o perfil padrão com arquivo de 32 GiB, e não o teste padrão de 1 GiB. O texto diz 'using the default profile and 32GiB file size'. Ela sai da conta e vira papel 'conferencia'. A mediana das 6 restantes (5197.22; 5220.93; 5223; 5224.15; 5226.59; 5227.69) é 5223.58. A LanOC continua, mas o texto não diz fila nem threads ('averaged 5223 MB/s', CDM 8).",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/verif-discos/snapshots/techadvisor_sn770.html"
+    },
+    {
+      "id": "wd-sn770-1tb",
+      "metrica": "cdm_seq_q8t1_w",
+      "veredito": "corrigido",
+      "valorAnterior": 4974.92,
+      "valorCorreto": 4978.96,
+      "n": 6,
+      "motivo": "Pelo mesmo motivo, sai a Tech Advisor (4909, arquivo de 32 GiB). A mediana de 4858.71; 4951.91; 4974.92; 4983; 4991.22; 4993.48 é 4978.96.",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/verif-discos/snapshots/techadvisor_sn770.html"
+    },
+    {
+      "id": "kingston-kc600-1tb",
+      "metrica": "cdm_seq_q8t1_w",
+      "veredito": "corrigido",
+      "valorAnterior": 518,
+      "valorCorreto": 518.35,
+      "n": 4,
+      "amostraPequena": false,
+      "estimativa": true,
+      "motivo": "Faltou a Hexus. O gráfico 'CrystalDiskMark Sequential Write - Q32T1', já baixado em hexus_kc600_2.png, dá 519.6 para 'Kingston KC600 (SATA 3, 1TB)'. Com 4 fontes (482.9; 518; 518.7; 519.6), a mediana é 518.35. Continua estimativa, porque todas são Seq Q32T1 do CDM 5/6, mas deixa de ser amostra pequena.",
+      "novaFonte": {
+        "url": "https://hexus.net/tech/reviews/storage/137759-kingston-kc600-sata-ssd-1tb/?page=3",
+        "valor": 519.6,
+        "papel": "principal",
+        "origem": "imagem_lida",
+        "idNaFonte": "gráfico 'CrystalDiskMark Sequential Write - Q32T1', barra 'Kingston KC600 (SATA 3, 1TB)'",
+        "versaoTeste": "CrystalDiskMark (versão não informada), linha Seq Q32T1",
+        "versaoConfirmada": false,
+        "condicoes": "Mesma review da Hexus já usada nas outras métricas do KC600.",
+        "dataPublicacao": null,
+        "dataDado": null,
+        "dataAcesso": "2026-11-27",
+        "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v1/snapshots/discos-sata/img/hexus_kc600_2.png"
+      }
+    },
+    {
+      "id": "classe-nvme-gen4",
+      "metrica": "cdm_seq_q8t1_r",
+      "veredito": "corrigido",
+      "valorAnterior": 5993.93,
+      "valorCorreto": 5994.22,
+      "motivo": "Recalculada com o SN770 corrigido (5223.58): mediana de 4176.48; 5048.81; 5223.58; 6764.86; 7260.77; 7456.83."
+    },
+    {
+      "id": "classe-nvme-gen4",
+      "metrica": "cdm_seq_q8t1_w",
+      "veredito": "corrigido",
+      "valorAnterior": 4975.21,
+      "valorCorreto": 4977.23,
+      "motivo": "Recalculada com o SN770 corrigido (4978.96): mediana de 3651.68; 4122.54; 4975.5; 4978.96; 6088.03; 6897."
+    },
+    {
+      "id": "kingston-kc3000-1tb",
+      "metrica": "cdm_seq_q8t1_r / cdm_seq_q8t1_w (fonte de conferência)",
+      "veredito": "corrigido",
+      "valorAnterior": 7260.77,
+      "valorCorreto": 7260.77,
+      "motivo": "A fonte de conferência da Tech Advisor (7405/6908) está marcada como 1 TB, mas a review diz 'My review KC3000 was the 2TB model'. É outra capacidade: trocar a capacidade no idNaFonte para 2 TB ou remover a fonte. O valor não muda, porque ela não entrava na conta.",
+      "snapshot": "C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/verif-discos/snapshots/techadvisor_kc3000.html"
+    },
+    {
+      "id": "crucial-mx500-1tb",
+      "metrica": "cdm_rnd4k_q1t1_w",
+      "veredito": "corrigido",
+      "valorAnterior": 103.95,
+      "valorCorreto": 103.95,
+      "estimativa": true,
+      "motivo": "O número confere. Mas uma das 4 fontes (Wccftech, 112.6) vem da 1ª barra de um gráfico rotulado '4KB Q32T1 Write': o rótulo se repete e não existe barra rotulada 'Q1T1 Write'. Ler essa barra como Q1T1 é inferência, e a observação já avisa isso. Sem ela, a mediana seria 95.3. Marcar estimativa=true. O mesmo vale para o crucial-mx500-500gb (111.7), que já está vazio."
+    },
+    {
+      "id": "sandisk-ultra-3d-500gb",
+      "metrica": "cdm_seq_q8t1_r",
+      "veredito": "corrigido",
+      "valorAnterior": null,
+      "valorCorreto": null,
+      "estimativa": true,
+      "motivo": "O valor do ssd-tester (355.89) confere com a página, mas é anômalo. A leitura é menor que a escrita (488.51) num SSD SATA, enquanto a basic-tutorials dá 563 e o iXBT dá 561.1 (128K Q8T8) para a mesma capacidade. A medianaProvisoria de 459.45 mistura um valor quebrado com um normal e não deve ser usada. Marcar estimativa e avisar. Essa provisória entra na classe sata_ssd: se fosse trocada por 563, a mediana da classe iria de 550.6 para 551.19."
+    }
+  ],
+  "naoVerificaveis": [
+    {
+      "id": "samsung-9100-pro-1tb",
+      "metrica": "todas (fonte TweakTown)",
+      "veredito": "nao_verificavel",
+      "motivo": "A captura tt_9100pro_1tb_12.png confere: 14267.22 / 13434.62 / 114.54 / 480.32, CDM 8.0.5, 931 GiB. Mas o registro diz que a TweakTown ligou o 'full power mode' do Samsung Magician, que não é configuração de fábrica. A página também dá 403 para mim, então não consegui confirmar. Se for verdade, o RND4K Q1T1 da TweakTown (114.54, contra 80.22 no ssd-tester) está inflado, e com ele as provisórias 97.38 e 353.12. Como é o maior Gen5 da base, vale marcar a ressalva."
+    },
+    {
+      "id": "crucial-mx500-1tb",
+      "metrica": "cdm_rnd4k_q1t1_r (FunkyKit, 46)",
+      "veredito": "nao_verificavel",
+      "motivo": "O valor vem de texto ('46MB/s and every couple of runs even 47MB/s') e a versão do CDM não é informada. O texto confere na cópia, a versão não."
+    },
+    {
+      "id": "adata-su800-512gb",
+      "metrica": "cdm_rnd4k_q1t1_r/w (LegitReviews, 37/137)",
+      "veredito": "nao_verificavel",
+      "motivo": "Origem 'trecho_busca': a página dá 502 e não abre. Entra só na mediana provisória."
+    },
+    {
+      "id": "kingston-nv3-1tb",
+      "metrica": "cdm_seq_q8t1_r/w (Migovi, 6065/5645)",
+      "veredito": "nao_verificavel",
+      "motivo": "Não há cópia salva e não reabri a página nesta verificação (ela foi conferida no piloto). Entra só na mediana provisória."
+    }
+  ],
+  "confirmadosDestaque": [
+    "Topos NVMe com valor:\n- 990 PRO 1 TB: SEQ 7456.83/6897; RND4K leitura 74.82 e escrita 248. Fontes: ssd-tester, imagem _12 da TweakTown e XDA reaberta ('SEQ1M, Q8T1 7465/6897 ... RND4K, Q1T1 72/248').\n- 980 PRO 1 TB: RND4K leitura 87.12.\n- SN580: RND4K escrita 262.23.",
+    "Topos provisórios:\n- T700 1 TB: ocinside, captura da esquerda, 932 GiB (11652.97/9606.25/84.86/370.50).\n- T705: ssd-tester 13612.4; PC Gamer 13511 entra só como faixa.\n- 990 EVO Plus 1 TB: CDRL 7178.01/5954.24 no perfil Peak e 90.12/379.72 no Real.\n- KC3000 512 GB: TweakTown, 477 GiB.",
+    "SATA:\n- KC600: KitGuru (954 GiB), Notebookcheck (953 GiB), Hexus e PCWorld (1 TB confirmado no texto).\n- MX500 1 TB: ComputerBase CDM 7.0.0 (550,1/467,3/34,9/95,3) e ocinside CDM 3.0 4K (36.89/121.1).\n- 870 EVO 2 TB: ComputerBase (550,6/487,4/46,5/97,6) e basic-tutorials (561.4/528.9/42.89/93.74).\n- SA510 1 TB: 3 capturas de usuários do kakaku conferidas.\n- ST2000DM008: 4 capturas conferidas (187.7/188.0/0.387/1.010; 224.2/165.8/0.602/0.646; 228.3/215.7/0.797/1.489; 231.72/214.52/0.76/1.56).",
+    "iXBT: os números são do CDM 8.0.1 com perfil próprio. A tabela tem a coluna 'Смешанный режим', que é do CDM 8. A tabela em MB/s publica 111,1 (SA510) e 133,8 (Ultra 3D), e o registro converteu de IOPS para 111.09 e 133.79. A diferença é desprezível e as medianas não mudam."
+  ],
+  "ressalvasDeFormato": [
+    "Flags inconsistentes em registros vazios. Estas provisórias usam só Seq Q32T1 do CDM 5/6 e estão com estimativa=false: crucial-bx500-960gb, adata-su650-480gb, adata-su800-512gb, sandisk-ultra-3d-1tb, sandisk-ultra-3d-500gb e o sequencial do crucial-mx500-500gb. Pelo mesmo motivo, os registros com valor (MX500 1 TB, KC600, 870 EVO 2 TB, ST2000DM008) marcam estimativa=true. Padronizar para true.",
+    "Contagem de fontes nas classes:\n- classe-hd-7200: n=3 e nFontesIndependentes=6, porque conta capturas e não modelos.\n- classe-sata-ssd: n=21 e nFontesIndependentes de 17 a 19.\nEscolher uma regra só. As entradas das classes usam origem 'pagina_aberta' e a url do ssd-tester mesmo quando o valor do membro veio de outra fonte (por exemplo, o MX500 1 TB e o 870 EVO 2 TB vêm da ComputerBase). Os números estão certos.",
+    "A classe-nvme-gen4 tem valor com estimativa=false, mas usa só os 6 modelos que chegaram a 3 fontes; os outros 8 entram como faixa. A mediana depende de quais modelos passaram do mínimo, e não do mercado. Sugiro estimativa=true.",
+    "A TweakTown testa como disco de sistema, em plataforma Intel. O RND4K Q1T1 de escrita dela sai de 1,5 a 2,7 vezes o das outras fontes (no 990 PRO: 489, contra 181 e 248). A mediana absorve isso, mas a dispersão do Q1T1 entre laboratórios é maior que a diferença entre modelos, como o piloto já tinha apontado.",
+    "ST2000DM008: a captura 545145 (partição E: de 439 GiB) não mostra o nome do disco. Se ela sair da conta, as medianas passam a 224.2 / 188 / 0.602 / 1.01. Mantive, porque foi postada na review do próprio modelo, mas fica a ressalva.",
+    "WD10EZEX: a única captura foi feita em caixa USB 3.0 com teste de 256 MiB, o que infla o RND4K de escrita (2.01). Ela entra na classe hd_7200, mas não é o valor central: a mediana da classe é 1.25."
+  ]
+}

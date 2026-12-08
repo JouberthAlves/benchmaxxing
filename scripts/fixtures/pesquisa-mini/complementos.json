@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-08",
+ "cpus": {
+  "topo-amd-ryzen-9-9950x3d": {
+   "tdpW": 170,
+   "tjmaxC": 95,
+   "url": "https://exemplo.invalid"
+  },
+  "amd-ryzen-threadripper-pro-9985wx": {
+   "tdpW": 350,
+   "tjmaxC": 95
+  }
+ },
+ "gpus": {
+  "geforce-rtx-5090": {
+   "tbpW": 575,
+   "url": "https://exemplo.invalid"
+  }
+ },
+ "apelidosDisco": {
+  "kingston-nv3-1tb": [
+   "SNV3S/1000G",
+   "SNV3S1000G",
+   "KINGSTON SNV3S1000G"
+  ],
+  "wd-blue-1tb-wd10ezex": [
+   "WD10EZEX",
+   "WDC WD10EZEX"
+  ],
+  "_fontes": {
+   "kingston-nv3-1tb": "https://exemplo.invalid"
+  },
+  "_fontesNomeWindows": {
+   "kingston-nv3-1tb": "https://exemplo.invalid"
+  }
+ },
+ "naoAchei": [
+  "nada"
+ ]
+}
