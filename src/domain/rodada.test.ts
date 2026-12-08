@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   conferirRodada,
   ehRodada,
+  limparRodada,
   isoLocal,
   LIMITE_RODADA_BYTES,
   medicaoCompleta,
@@ -451,5 +452,39 @@ describe('"O que você mudou?" na rodada (v0.8.0, Parte 3)', () => {
     delete antiga.mudancas;
     expect(ehRodada(antiga)).toBe(true);
     expect(conferirRodada(antiga)).not.toHaveProperty('mudancas');
+  });
+});
+
+describe('Blender rodado pelo app (v0.9.0)', () => {
+  const blender = {
+    bench: 'blenderCpu' as const,
+    origem: 'executado' as const,
+    valores: { pontuacao: 210.23, monster: 98.51, junkshop: 64.12, classroom: 47.6 },
+    blender: { backend: 'CPU', versao: '4.5.0', dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor' },
+  };
+
+  it('entra na rodada sem mudar a regra de rodada completa', () => {
+    const r = montarRodada(entrada({ executados: [blender] }));
+    expect(r.resultados.find((x) => x.bench === 'blenderCpu')).toEqual(blender);
+    expect(r.completa).toBe(montarRodada(entrada()).completa);
+  });
+
+  it('ignora resultado executado que não é do Blender e repetido', () => {
+    const r = montarRodada(entrada({ executados: [blender, blender, { ...blender, bench: 'cpuz' }] }));
+    expect(r.resultados.filter((x) => x.bench === 'blenderCpu')).toHaveLength(1);
+    expect(r.resultados.find((x) => x.bench === 'cpuz')?.origem).toBe('digitado');
+  });
+
+  it('a conferência aceita e a limpeza guarda só os campos da medição', () => {
+    const r = montarRodada(entrada({ executados: [blender] }));
+    expect(ehRodada(r)).toBe(true);
+    const comExtra = structuredClone(r);
+    Object.assign(comExtra.resultados.find((x) => x.bench === 'blenderCpu')!.blender!, { extra: 'x' });
+    expect(limparRodada(comExtra).resultados.find((x) => x.bench === 'blenderCpu')?.blender).toEqual(blender.blender);
+  });
+
+  it('recusa medição do Blender malformada', () => {
+    const r = montarRodada(entrada({ executados: [{ ...blender, blender: { backend: 'CPU', versao: 4.5, dispositivo: '' } as never }] }));
+    expect(ehRodada(r)).toBe(false);
   });
 });
