@@ -76,7 +76,9 @@ const ehObjeto = (v: unknown): v is Objeto => typeof v === 'object' && v !== nul
  * dispositivo: não seria comparável com a base.
  */
 export function lerResultadoBlender(saida: string): { ok: true; resultado: ResultadoBlender } | { ok: false; erro: string } {
-  const inicio = saida.search(/^\s*\[\s*$/m);
+  // O JSON começa em "[" seguido do primeiro objeto. Não exige começo de linha: a barra de progresso
+  // do launcher (na saída de erro, sem quebra de linha no fim) pode chegar grudada antes do "[".
+  const inicio = saida.search(/\[\s*\{\s*"timestamp"/);
   const fim = saida.lastIndexOf(']');
   if (inicio < 0 || fim < inicio) return { ok: false, erro: 'O Blender Benchmark terminou sem mandar o resultado.' };
   let lista: unknown;
@@ -226,33 +228,47 @@ export function launcherPronto(pasta: string): string | null {
  */
 export async function baixarLauncher(
   pasta: string,
-  o: { buscar?: typeof fetch; sinal?: AbortSignal; aoProgresso?: (fracao: number) => void; extrair?: (zip: string, destino: string) => Promise<boolean> },
+  o: {
+    buscar?: typeof fetch;
+    sinal?: AbortSignal;
+    aoProgresso?: (fracao: number) => void;
+    extrair?: (zip: string, destino: string) => Promise<boolean>;
+    /** Só pra teste: o hash e o tamanho esperados (o padrão é o do launcher oficial). */
+    oficial?: { sha256Zip: string; bytes: number };
+  },
 ): Promise<{ ok: true; exe: string } | { ok: false; erro: string }> {
   const pronto = launcherPronto(pasta);
   if (pronto) return { ok: true, exe: pronto };
   fs.mkdirSync(pasta, { recursive: true });
-  const zip = path.join(pasta, 'launcher.zip.part');
-  const limpar = () => fs.rmSync(zip, { force: true });
+  const oficial = o.oficial ?? LAUNCHER;
+  const parcial = path.join(pasta, 'launcher.zip.part');
+  // O Expand-Archive só aceita arquivo terminado em .zip: o download vira .zip depois de conferido.
+  const zip = path.join(pasta, 'launcher.zip');
+  const limpar = () => {
+    fs.rmSync(parcial, { force: true });
+    fs.rmSync(zip, { force: true });
+  };
   try {
     const resposta = await (o.buscar ?? fetch)(LAUNCHER.url, { signal: o.sinal });
     if (!resposta.ok || !resposta.body) return { ok: false, erro: 'O site do Blender não respondeu. Confira a internet e tente de novo.' };
-    const arquivo = fs.createWriteStream(zip);
+    const arquivo = fs.createWriteStream(parcial);
     let recebidos = 0;
     for await (const pedaco of resposta.body as AsyncIterable<Uint8Array>) {
       recebidos += pedaco.byteLength;
-      if (recebidos > LAUNCHER.bytes * 2) throw new Error('grande demais');
+      if (recebidos > oficial.bytes * 2) throw new Error('grande demais');
       arquivo.write(pedaco);
-      o.aoProgresso?.(Math.min(1, recebidos / LAUNCHER.bytes));
+      o.aoProgresso?.(Math.min(1, recebidos / oficial.bytes));
     }
     await new Promise<void>((ok, falha) => arquivo.end((e?: Error | null) => (e ? falha(e) : ok())));
   } catch {
     limpar();
     return { ok: false, erro: o.sinal?.aborted ? 'Download cancelado.' : 'O download do Blender Benchmark falhou. Confira a internet e tente de novo.' };
   }
-  if (sha256De(zip) !== LAUNCHER.sha256Zip) {
+  if (sha256De(parcial) !== oficial.sha256Zip) {
     limpar();
     return { ok: false, erro: 'O arquivo baixado não bate com o oficial do Blender. Nada foi instalado.' };
   }
+  fs.renameSync(parcial, zip);
   const extraiu = await (o.extrair ?? extrairZip)(zip, pasta);
   limpar();
   const exe = launcherPronto(pasta);

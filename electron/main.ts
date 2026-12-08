@@ -423,7 +423,10 @@ const MENSAGEM_FIM: Record<'tempo' | 'cancelado' | 'falhou', string> = {
 async function baixarBlenderCompleto(evento: IpcMainInvokeEvent, sinal: AbortSignal): Promise<{ ok: true } | { ok: false; erro: string }> {
   avisarProgresso(evento, 'blender', 'Baixando o Blender Benchmark…', 0);
   const launcher = await baixarLauncher(pastaDoLauncher(), { sinal, aoProgresso: (f) => avisarProgresso(evento, 'blender', 'Baixando o Blender Benchmark…', f * 0.1) });
-  if (!launcher.ok) return launcher;
+  if (!launcher.ok) {
+    registrar(`benchs: launcher do Blender não instalado (${launcher.erro})`);
+    return launcher;
+  }
   const etapas = [
     { args: argsBlender.baixarBlender(), texto: `Baixando o Blender ${VERSAO_BLENDER} (cerca de 400 MB)…`, fracao: 0.15 },
     { args: argsBlender.baixarCenas(), texto: 'Baixando as 3 cenas do teste (cerca de 500 MB)…', fracao: 0.6 },
