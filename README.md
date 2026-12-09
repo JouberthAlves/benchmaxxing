@@ -11,11 +11,11 @@
 <br><br>
 
 **Mexeu no PC? Prove no placar.**<br>
-Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o ranking ainda estão em demonstração.
+Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num placar.
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.8.0_beta-1fb8a8?style=flat-square" alt="Versão 0.8.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.9.1_beta-1fb8a8?style=flat-square" alt="Versão 0.9.1 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
-[Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
+[Roteiro](#roteiro) · [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -23,7 +23,7 @@ Compara suas rodadas de benchmark antes × depois. A nota de 0 a 10.000 e o rank
 
 Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. Dá nota por peça e geral (0 a 10.000) a partir de uma base de peças pesquisada, compara cada peça com a média do mesmo modelo e põe o seu PC num placar de 15 builds. O FPS estimado por jogo ainda não está pronto.
 
-> **Beta 0.8.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota real ainda depende da base de peças prevista para a 0.9.0. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
+> **Beta 0.9.1.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente (o FurMark ele roda sozinho, se estiver instalado) e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota já sai da base de peças pesquisada (desde a 0.9.0). A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
@@ -58,6 +58,33 @@ As imagens abaixo ilustram também recursos em modo de demonstração. A compara
     </td>
   </tr>
 </table>
+
+## Roteiro
+
+O que já está pensado para as próximas versões, na ordem. Esta seção é atualizada a cada ideia aprovada e a cada versão lançada: se for codar algo, comece por aqui.
+
+| Versão | O que entra | Situação |
+|---|---|---|
+| 0.9.2 | **FPS estimado por jogo.** FPS de uma placa de referência no jogo (medido por um site de review) × quanto a sua placa rende em relação a ela (índice do Tom's Hardware, TechPowerUp para as antigas). Sai em faixa de ±22%, com o Cyberpunk medido por você como segunda estimativa. Sem estimativa para vídeo integrado e Minecraft. | Método aprovado; pesquisa de FPS verificada |
+| 0.10.0 | **Exportar e temas.** Resultados em `.md` (para mandar a um agente de IA) e em PDF com gráficos. 7 temas com o mesmo layout: Padrão, Claro, OCCT, Cerejeira, Mangá, Garagem e Natureza, cada um com logo e efeito próprios no "maxx". | Codada, em revisão |
+| 0.11.0 | **Bateria Blender, opcional.** Quem escolher usa o Blender para CPU e GPU (no lugar de CPU-Z e FurMark), mais o CrystalDiskMark e o log do HWiNFO. O app roda o Blender Benchmark sozinho, e a nota sai de uma base tirada do Blender Open Data. As duas baterias não se misturam: rodadas de baterias diferentes não se comparam. | Planejada |
+| 0.12.0 | **Acabamento.** Leitor de tela, detector do Impeccable, bateria de testes completa e contraste de cada tema. | Planejada |
+| 0.13.0 | **Resumos com IA, opcional.** Com a chave de API do usuário: explica o antes × depois, aponta rodada inválida, diz o que fazer para melhorar, que peça pode estar segurando as outras e qual upgrade cabe na build (só entre as peças da base). Sem chave, o app fica igual. | Spec aberta |
+| 1.0.0 | Sai o "beta", o formato do banco congela e o zip baixado do zero mede uma rodada. | — |
+
+Regra que não muda: o HWiNFO grava o log durante a bateria inteira, nas duas baterias. Temperatura, uso e potência vêm dele, não de leituras do Windows.
+
+Ideias aprovadas, ainda sem versão:
+
+- **Recorde pessoal por teste**, com uma comemoração própria de cada tema quando você bate o recorde (fitas, faíscas, pétalas, linhas de velocidade, bandeira quadriculada, folhas). Toca uma vez; com movimento reduzido, só o selo "NOVO RECORDE!".
+- **Rodada rápida de ajuste:** um teste só, fora da nota e do ranking, para testar ajustes de BIOS e voltagem em minutos.
+- **Pontos por watt e por °C:** mostra se o ajuste deixou o PC mais eficiente, não só mais rápido.
+- **Caçador de instabilidade:** conta os erros de hardware (WHEA) durante a bateria, pelo HWiNFO. Pega overclock instável que passou no teste sem travar.
+- **Linha do tempo do PC:** a nota ao longo do tempo, com cada "o que você mudou?" marcado.
+- **Placar para compartilhar:** imagem do placar com a sua sigla, pronta para Discord ou fórum.
+- **"Quanto falta pra subir?":** a troca de peça que leva o seu PC à próxima posição do ranking.
+
+Depois da 1.0.0: servidor MCP local só de leitura (botão "Ligar ao Claude") e, depois, um MCP que conduz a bateria; processadores Intel; DDR5; CapFrameX e PresentMon.
 
 ## Próximos passos
 
@@ -104,7 +131,7 @@ Base de dados e nota:
 
 Depois:
 
-- [ ] Temas: um seletor com o mesmo layout e outras cores (todas as cores já ficam em `src/styles/tokens.css`)
+- [ ] Temas: um seletor com o mesmo layout e outras cores (todas as cores já ficam em `src/styles/tokens.css`) (0.10.0)
 - [ ] Letreiro do logo desenhado letra por letra
 
 Verificação que falta:
