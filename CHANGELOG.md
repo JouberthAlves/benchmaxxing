@@ -14,6 +14,19 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.9.1] - 2026-12-08
+
+A tela da bateria ficou limpa e ensina com prints reais; a placa de vídeo agora se compara com quem tem a mesma.
+
+### Adicionado
+- **"Entre iguais"** embaixo da placa de vídeo, na Nota e no Meu PC: "Melhor que 62% das GeForce RTX 3060 12 GB (300 resultados)", a partir de 8.931 envios públicos do FurMark 2 (79 placas com 30 ou mais envios). Ideia do Gabriel (PR #2).
+- **FurMark pelo app** (só no app de desktop, com o FurMark 2 já instalado): "Rodar pelo app" abre o teste no padrão da bateria, em tela cheia por 60 s, com "Cancelar", e lê a pontuação sozinho. Ideia e parte do código do Gabriel (PR #2).
+- **Plano de energia e driver da GPU lidos do Windows** na Nova rodada (por exemplo "Desempenho Máximo" e "AMD Software 26.11.2"); o checklist compara sozinho com a rodada anterior.
+
+### Mudado
+- **Bateria com um teste aberto por vez**: o da vez mostra o passo a passo e o print; o feito vira uma linha com o número lido; os outros ficam fechados, com "Ver como".
+- **Prints reais** do HWiNFO, CPU-Z, FurMark 2 e CrystalDiskMark no lugar dos desenhos, com os botões marcados (números de exemplo).
+
 ## [0.9.0] - 2026-12-08
 
 A nota agora é de verdade: cada número da tela sai da base de peças ou das suas medições.

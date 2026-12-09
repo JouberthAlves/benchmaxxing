@@ -20,11 +20,14 @@ import {
   usePlataforma,
   type ArquivoDaRodada,
   type ArquivoLido,
+  type CondicoesDoPc,
   type GrupoAchado,
   type TesteAchado,
 } from '../../platform/plataforma';
 import { Achados, type ItemAchado } from './Achados';
 import { BATERIA, rotuloEstado } from './bateria';
+import { MAX_TEXTO_CONDICAO } from '../../platform/ponte';
+import { comparacaoComLidas, condicoesComLidas, type CampoLido, type CamposDigitados } from './condicoesLidas';
 import { ConferirTrechos } from './ConferirTrechos';
 import { estadoDoJogo, ID_CYBERPUNK, type EstadoJogo } from './estadoJogo';
 import { cabeNaPasta, erroGrandeDemais, inicioDaRodada, MAX_BYTES_LEITURA } from './numerosLidos';
@@ -38,8 +41,10 @@ import {
   type ResultadoUso,
 } from './procura';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
+import { etiquetaDoItem } from './vez';
 import { JogosRodada } from './JogosRodada';
 import { MudancasRodada } from './MudancasRodada';
+import { RodarFurmark } from './RodarFurmark';
 import '../../components/jogos/jogos.css';
 import './NovaRodada.css';
 
@@ -147,6 +152,13 @@ const ERRO_GRANDE_PRA_PASTA =
   'O arquivo é grande demais pra guardar com a rodada (mais de 500 MB). Confira se é o arquivo certo.';
 
 /** O objeto sem a chave. */
+/** O foco vai pro nome do teste da vez (sem vez, tudo feito: pro primeiro item da bateria). */
+function focarTesteDaVez(lista: HTMLUListElement | null) {
+  const alvo =
+    lista?.querySelector<HTMLElement>('.bench--vez .bench-nome') ?? lista?.querySelector<HTMLElement>('.bench-nome');
+  alvo?.focus({ preventScroll: false });
+}
+
 function semChave<T>(registro: Record<string, T>, chave: string): Record<string, T> {
   const copia = { ...registro };
   delete copia[chave];
@@ -246,6 +258,12 @@ export function NovaRodada() {
   // Clicou num botão travado: o bloco leva o foco ao campo que falta (no próximo render do passo 1).
   const [focarMudancas, setFocarMudancas] = useState(false);
   const [windows, setWindows] = useState<string | null>(null);
+  // v0.9.1: plano de energia e driver da GPU lidos do Windows (só no desktop) e os campos que a pessoa
+  // digitou nesta rodada (o lido não passa por cima deles).
+  const [lidas, setLidas] = useState<CondicoesDoPc | null>(null);
+  // Lendo desde a abertura (a leitura começa sozinha), só onde dá pra ler.
+  const [lendoCondicoes, setLendoCondicoes] = useState(() => plataforma.lerCondicoesDoPc !== undefined);
+  const [camposDigitados, setCamposDigitados] = useEstadoGuardado<CamposDigitados>('nova.condDigitadas', {});
   const [salvando, setSalvando] = useState(false);
   const [erroSalvar, setErroSalvar] = useState('');
   const { perfil } = usePerfil();
@@ -255,7 +273,8 @@ export function NovaRodada() {
   const [marcas, setMarcas] = useEstadoGuardado<MarcasRodada>('nova.marcas', {});
   // Os arquivos já mostrados no cartão (usados ou deixados de lado): não voltam na próxima procura.
   const [vistos, setVistos] = useEstadoGuardado<string[]>('nova.achadosVistos', []);
-  // A pessoa já respondeu ao cartão ("Usar" ou "Escolher à mão"): o "Como pegar" do pendente abre sozinho.
+  // A pessoa já respondeu ao cartão ("Usar" ou "Escolher à mão"): o "Como pegar" do Cyberpunk 2077
+  // pendente abre sozinho.
   const [respondeuProcura, setRespondeuProcura] = useEstadoGuardado('nova.respondeuProcura', false);
   // Cada abertura do passo 2 (e o "Procurar de novo") é uma procura nova.
   const [aberturaBateria, setAberturaBateria] = useState(0);
@@ -263,8 +282,11 @@ export function NovaRodada() {
   const [usandoAchados, setUsandoAchados] = useState(false);
   // O que o cartão deu ("Usar" ou "Escolher à mão"), pra região viva do passo 2; some na procura nova.
   const [usoAchados, setUsoAchados] = useState<ResultadoUso | null>(null);
-  // Fechou o cartão: o foco vai pro primeiro item pendente (não cai no <body>).
+  // Fechou o cartão: o foco vai pro teste da vez (não cai no <body>).
   const [focarItens, setFocarItens] = useState(0);
+  // Um item da bateria ficou feito (arquivo lido ou números salvos): a área de soltar ou o formulário
+  // some e, se o foco estava lá, ele vai pro teste da vez.
+  const [conferirFoco, setConferirFoco] = useState(0);
   const listaBateria = useRef<HTMLUListElement>(null);
   const [lendoTrechos, setLendoTrechos] = useState(false);
   const [erroTrechos, setErroTrechos] = useState('');
@@ -302,6 +324,24 @@ export function NovaRodada() {
       vivo = false;
     };
   }, [plataforma]);
+
+  // v0.9.1: o plano de energia e o driver da GPU, lidos uma vez ao abrir (só no desktop). Com os dados
+  // de exemplo, não (o lido seria descartado: as condições nem aparecem).
+  const lerCondicoes = plataforma.lerCondicoesDoPc;
+  useEffect(() => {
+    if (!lerCondicoes || exemplo) return;
+    let vivo = true;
+    void lerCondicoes()
+      .then((lido) => {
+        if (vivo) setLidas(lido);
+      })
+      .finally(() => {
+        if (vivo) setLendoCondicoes(false);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [plataforma, lerCondicoes, exemplo]);
 
   // C · "O app procura sozinho" (só no desktop): ao abrir o passo 2, os arquivos de hoje nos lugares
   // fixos e na pasta do log. O FurMark 2 já é lido aqui: só entra se a última linha é de hoje.
@@ -347,16 +387,20 @@ export function NovaRodada() {
     };
   }, [passoDaBateria, procurar, lerAchado, plataforma, pastaLog, inicioMarcado, aberturaBateria, rodadasSalvas]);
 
-  // O cartão fechou ("Usar" ou "Escolher à mão"): o foco vai pro primeiro item que continua pendente
-  // (senão, pro primeiro item), em vez de cair no <body> com o cartão desmontado.
+  // O cartão fechou ("Usar" ou "Escolher à mão"): o foco vai pro teste da vez (senão, pro primeiro
+  // item), em vez de cair no <body> com o cartão desmontado.
   useEffect(() => {
     if (focarItens === 0) return;
-    const lista = listaBateria.current;
-    const alvo =
-      lista?.querySelector<HTMLElement>('.bench[data-estado="pendente"] .bench-nome') ??
-      lista?.querySelector<HTMLElement>('.bench-nome');
-    alvo?.focus({ preventScroll: false });
+    focarTesteDaVez(listaBateria.current);
   }, [focarItens]);
+
+  // Depois do commit em que o item ficou feito: só move o foco se ele caiu no <body>.
+  useEffect(() => {
+    if (conferirFoco === 0) return;
+    const ativo = document.activeElement;
+    if (ativo && ativo !== document.body) return;
+    focarTesteDaVez(listaBateria.current);
+  }, [conferirFoco]);
 
   /** Uma procura nova (abrir o passo 2 ou "Procurar de novo"). */
   function procurarDeNovo() {
@@ -379,8 +423,13 @@ export function NovaRodada() {
   // A base da comparação: a rodada completa mais recente (a mesma da Conferência do FPS estimado).
   const base = rodadaBase(rodadas);
   const anterior = base ?? rodadas[rodadas.length - 1];
-  const condicoes = condEditadas ?? condicoesDe(anterior);
+  const rascunhoCond = condEditadas ?? condicoesDe(anterior);
+  // Com os dados de exemplo, nada do Windows (as condições nem aparecem).
+  const lidasDaTela = exemplo ? null : lidas;
+  const { condicoes, doWindows } = condicoesComLidas(rascunhoCond, lidasDaTela, camposDigitados);
   const cond = base?.condicoes;
+  // v0.9.1: o plano e o driver de hoje contra os da base: igual marca sozinho; mudou mostra o de hoje.
+  const comparacao = comparacaoComLidas(cond, lidasDaTela);
   const nomeBase = base ? nomeCurto(base).toLowerCase() : 'rodada anterior';
   const checklist = cond
     ? [
@@ -388,8 +437,16 @@ export function NovaRodada() {
           id: 'gabinete',
           texto: `${cond.gabineteFechado ? 'Gabinete fechado' : 'Gabinete aberto'} (como na ${nomeBase})`,
         },
-        { id: 'energia', texto: `Mesmo plano de energia${cond.planoEnergia ? ` (${cond.planoEnergia})` : ''}` },
-        { id: 'driver', texto: `Mesma versão do driver da GPU${cond.versaoDriverGpu ? ` (${cond.versaoDriverGpu})` : ''}` },
+        {
+          id: 'energia',
+          texto: `Mesmo plano de energia${cond.planoEnergia ? ` (${cond.planoEnergia})` : ''}`,
+          lido: comparacao.energia,
+        },
+        {
+          id: 'driver',
+          texto: `Mesma versão do driver da GPU${cond.versaoDriverGpu ? ` (${cond.versaoDriverGpu})` : ''}`,
+          lido: comparacao.driver,
+        },
         { id: 'bios', texto: `Mesmo perfil da BIOS${cond.perfilBios ? ` (${cond.perfilBios})` : ''}` },
         {
           id: 'ambiente',
@@ -398,7 +455,11 @@ export function NovaRodada() {
         { id: 'programas', texto: 'Programas em segundo plano fechados' },
       ]
     : [];
-  const totalConferidos = checklist.filter((c) => conferidos[c.id]).length;
+  /** Marcado: o que a pessoa marcou ou desmarcou; sem isso, o plano e o driver iguais aos da base. */
+  function conferido(c: (typeof checklist)[number]): boolean {
+    return conferidos[c.id] ?? ('lido' in c && c.lido?.igual === true);
+  }
+  const totalConferidos = checklist.filter(conferido).length;
 
   // A bateria inteira conta para a nota (os jogos ficam fora, no passo 3).
   const daNota = BATERIA;
@@ -445,15 +506,14 @@ export function NovaRodada() {
     return estados[a.grupo.teste].estado === 'pendente';
   });
   const procuraFeita = Boolean(procurar) && procura !== null;
-  // Depois da procura (cartão respondido, ou nada achado), o "Como pegar o arquivo" do item que
-  // ficou pendente abre sozinho.
-  const estadoProcura = {
+  // Depois da procura (cartão respondido, ou nada achado), o "Como pegar o arquivo" do Cyberpunk 2077
+  // pendente abre sozinho (passo 3). Na bateria, v0.9.1: abre só o do teste da vez.
+  const depoisDaProcura = comoPegarAbreSozinho({
     procuraFeita,
     usando: usandoAchados,
     respondeu: respondeuProcura,
     visiveis: achadosVisiveis.length,
-  };
-  const depoisDaProcura = comoPegarAbreSozinho({ ...estadoProcura, pendente: true });
+  });
   const cdmAchado = achadosVisiveis.some((a) => a.grupo.teste === 'crystaldiskmark');
   const notaAchados =
     !cdmAchado && estados.crystaldiskmark.estado === 'pendente'
@@ -707,7 +767,28 @@ export function NovaRodada() {
   }
 
   function mudarCondicoes(mudar: Partial<CondicoesRascunho>) {
-    setCondEditadas({ ...condicoes, ...mudar });
+    setCondEditadas({ ...rascunhoCond, ...mudar });
+  }
+
+  /** O plano ou o driver digitado: daqui em diante, nesta rodada, vale o da pessoa. */
+  function digitar(campo: CampoLido, valor: string) {
+    setCamposDigitados((d) => ({ ...d, [campo]: true }));
+    mudarCondicoes({ [campo]: valor });
+  }
+
+  /** "Ler de novo": lê o Windows outra vez e o driver lido volta a valer (o plano digitado fica). */
+  function lerCondicoesDeNovo() {
+    if (!lerCondicoes || lendoCondicoes) return;
+    setLendoCondicoes(true);
+    // Já no clique: o que a pessoa digitar no driver durante a leitura vale (o lido não passa por cima).
+    setCamposDigitados((d) => {
+      const resto = { ...d };
+      delete resto.versaoDriverGpu;
+      return resto;
+    });
+    void lerCondicoes()
+      .then((lido) => setLidas(lido))
+      .finally(() => setLendoCondicoes(false));
   }
 
   function resumo(p: Passo): string {
@@ -872,11 +953,14 @@ export function NovaRodada() {
                           <div className="checklist-item">
                             <Checkbox
                               id={`${idCenario}-${c.id}`}
-                              checked={Boolean(conferidos[c.id])}
+                              checked={conferido(c)}
                               onCheckedChange={(marcado) => setConferidos((v) => ({ ...v, [c.id]: marcado === true }))}
                             />
                             <Label htmlFor={`${idCenario}-${c.id}`} className="checklist-texto">
                               {c.texto}
+                              {'lido' in c && c.lido && !c.lido.igual ? (
+                                <span className="checklist-hoje"> · hoje: {c.lido.hoje}</span>
+                              ) : null}
                             </Label>
                           </div>
                         </li>
@@ -900,15 +984,34 @@ export function NovaRodada() {
                     <CampoTexto
                       rotulo="Plano de energia"
                       valor={condicoes.planoEnergia}
-                      aoMudar={(v) => mudarCondicoes({ planoEnergia: v })}
+                      aoMudar={(v) => digitar('planoEnergia', v)}
+                      maxLength={MAX_TEXTO_CONDICAO}
                       placeholder="Ex.: Alto desempenho"
+                      dica={doWindows.planoEnergia ? 'lido do Windows' : undefined}
                     />
-                    <CampoTexto
-                      rotulo="Versão do driver da GPU"
-                      valor={condicoes.versaoDriverGpu}
-                      aoMudar={(v) => mudarCondicoes({ versaoDriverGpu: v })}
-                      placeholder="Ex.: Adrenalin 25.11.1"
-                    />
+                    <div className="condicoes-driver">
+                      <CampoTexto
+                        rotulo="Versão do driver da GPU"
+                        valor={condicoes.versaoDriverGpu}
+                        aoMudar={(v) => digitar('versaoDriverGpu', v)}
+                        maxLength={MAX_TEXTO_CONDICAO}
+                        placeholder="Ex.: Adrenalin 25.11.1"
+                        dica={doWindows.versaoDriverGpu ? 'lido do Windows' : undefined}
+                      />
+                      {lerCondicoes ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="texto"
+                          className="bench-link condicoes-reler"
+                          disabled={lendoCondicoes}
+                          onClick={lerCondicoesDeNovo}
+                        >
+                          {lendoCondicoes ? 'Lendo…' : 'Ler de novo'}
+                          <span className="sr-only"> o plano de energia e o driver do Windows</span>
+                        </Button>
+                      ) : null}
+                    </div>
                     <CampoTexto
                       rotulo="Perfil da BIOS"
                       valor={condicoes.perfilBios}
@@ -1024,6 +1127,7 @@ export function NovaRodada() {
                     <ItemBateriaView
                       key={item.id}
                       item={item}
+                      etiqueta={etiquetaDoItem(item.id, estados, Boolean(marcas.inicio))}
                       estado={estadoParaMostrar(item.id, e)}
                       arquivoDeExemplo={arquivoDeExemplo}
                       lendo={lendo === item.id}
@@ -1031,7 +1135,7 @@ export function NovaRodada() {
                       aoMudarVersao={(v) => setVersoes((atual) => ({ ...atual, [item.id]: v }))}
                       aoArquivo={(arquivo) => {
                         marcarFeito(item.id);
-                        void importarArquivoDoTeste(item.id, arquivo);
+                        void importarArquivoDoTeste(item.id, arquivo).then(() => setConferirFoco((n) => n + 1));
                       }}
                       aoDigitar={(valores) => {
                         marcarFeito(item.id);
@@ -1050,9 +1154,9 @@ export function NovaRodada() {
                           }
                           return { ...todos, [item.id]: { ...atual, estado: 'digitado', valores, erro: undefined } };
                         });
+                        setConferirFoco((n) => n + 1);
                       }}
                       pastaLog={pastaLog}
-                      abrirComoPegar={comoPegarAbreSozinho({ ...estadoProcura, pendente: e.estado === 'pendente' })}
                       {...(ehCpuz
                         ? {
                             rotuloVersao: 'Versão do benchmark',
@@ -1076,6 +1180,17 @@ export function NovaRodada() {
                               {marcas.inicio ? `Início marcado às ${horaCurta(marcas.inicio)}.` : ''}
                             </span>
                           </div>
+                        ) : item.id === 'furmark2' ? (
+                          // v0.9.1: "Rodar pelo app" (só no desktop, com o FurMark 2 achado). O
+                          // _scores.csv do fim segue o caminho de um arquivo solto no item.
+                          <RodarFurmark
+                            aoArquivo={(arquivo) => {
+                              marcarFeito('furmark2');
+                              void importarArquivoDoTeste('furmark2', arquivo).then(() =>
+                                setConferirFoco((n) => n + 1),
+                              );
+                            }}
+                          />
                         ) : undefined
                       }
                       depoisDosLidos={

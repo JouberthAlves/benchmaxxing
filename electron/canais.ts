@@ -14,4 +14,10 @@ export const CANAIS = {
   escolherPasta: 'benchmaxxing:dialog:escolherPasta',
   abrirSiteOficial: 'benchmaxxing:abrir:siteOficial',
   abrirPastaDoPrograma: 'benchmaxxing:pastas:abrir',
+  // v0.9.1: FurMark 2 rodando pelo app
+  furmarkStatus: 'benchmaxxing:bench:furmarkStatus',
+  rodarFurmark: 'benchmaxxing:bench:rodarFurmark',
+  cancelarFurmark: 'benchmaxxing:bench:cancelarFurmark',
+  // v0.9.1: plano de energia e driver da GPU
+  lerCondicoes: 'benchmaxxing:pc:lerCondicoes',
 } as const;

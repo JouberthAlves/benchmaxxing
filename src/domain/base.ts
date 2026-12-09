@@ -57,6 +57,13 @@ export interface PecaBaseGpu extends PecaBaseComum<IdMetricaGpu> {
   vram?: number;
   /** Potência da placa (TBP/TGP), em W. */
   tbpW?: number;
+  /**
+   * v0.9.1 ("entre iguais"): os 21 quantis (0%, 5%, …, 100%) das pontuações dos envios públicos do
+   * FurMark 2 desta placa. Só quando há 30 envios ou mais.
+   */
+  quantis?: number[];
+  /** Quantos envios entraram nos quantis. */
+  amostra?: number;
 }
 
 export interface PecaBaseIgpu extends PecaBaseComum<IdMetricaGpu> {
@@ -162,8 +169,22 @@ function ehCpu(v: unknown): v is PecaBaseCpu {
   );
 }
 
+/** 21 quantis positivos, em ordem crescente (0% a 100% de 5 em 5). */
+function ehQuantis(v: unknown): boolean {
+  return Array.isArray(v) && v.length === 21 && v.every((q, i) => ehPositivo(q) && (i === 0 || q >= (v[i - 1] as number)));
+}
+
 function ehGpu(v: unknown): v is PecaBaseGpu {
-  return ehComum(v, METRICAS_GPU) && ehTexto(v.fabricante) && ehOpcional(v.vram, ehPositivo) && ehOpcional(v.tbpW, ehPositivo);
+  return (
+    ehComum(v, METRICAS_GPU) &&
+    ehTexto(v.fabricante) &&
+    ehOpcional(v.vram, ehPositivo) &&
+    ehOpcional(v.tbpW, ehPositivo) &&
+    ehOpcional(v.quantis, ehQuantis) &&
+    // A amostra vem junto com os quantis (e só com eles).
+    (v.quantis === undefined) === (v.amostra === undefined) &&
+    ehOpcional(v.amostra, (a) => ehNumero(a) && Number.isInteger(a) && a >= 30)
+  );
 }
 
 function ehIgpu(v: unknown): v is PecaBaseIgpu {

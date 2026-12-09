@@ -30,6 +30,8 @@ export interface ItemBateria {
   id: IdBateria;
   nome: string;
   mede: string;
+  /** v0.9.1: a descrição curta, na linha do item fora da vez. */
+  curta: string;
   /** Formato do arquivo que dá pra importar; null quando só dá pra digitar. */
   importa: { rotulo: string; aceita: string } | null;
   /** Sem arquivo (CPU-Z): onde ler os números pra digitar. */
@@ -46,6 +48,7 @@ export const BATERIA: readonly ItemBateria[] = [
     id: 'hwinfo',
     nome: 'HWiNFO',
     mede: 'Log de sensores (temperatura, uso e consumo) durante toda a bateria. Inicie antes de tudo e só pare depois do último teste.',
+    curta: 'Log de sensores durante a bateria',
     importa: { rotulo: 'CSV', aceita: '.csv' },
     campos: [
       { chave: 'tempMaxCpu', rotulo: 'Temperatura máx. da CPU', unidade: '°C' },
@@ -56,9 +59,10 @@ export const BATERIA: readonly ItemBateria[] = [
     id: 'cpuz',
     nome: 'CPU-Z bench',
     mede: 'Desempenho da CPU em single e multi thread.',
+    curta: 'Processador, single e multi thread',
     importa: null,
     comoDigitar:
-      'O CPU-Z não grava a pontuação do Bench em arquivo: na aba Bench, rode o "Bench CPU" e digite os números de "This Processor" (single e multi).',
+      'O CPU-Z não grava a pontuação do Bench em arquivo: na aba Bench, rode o "Bench CPU", anote os números de "This Processor" (single e multi), faça o "Stress CPU" de 10 minutos e só então digite os números.',
     campos: [
       { chave: 'single', rotulo: 'Single', unidade: 'pts' },
       { chave: 'multi', rotulo: 'Multi', unidade: 'pts' },
@@ -68,6 +72,7 @@ export const BATERIA: readonly ItemBateria[] = [
     id: 'furmark2',
     nome: 'FurMark 2',
     mede: 'Desempenho e temperatura da GPU sob carga pesada (OpenGL, 1920×1080, 60 s).',
+    curta: 'Placa de vídeo, OpenGL 1080p, 60 s',
     importa: { rotulo: '_scores.csv', aceita: '.csv' },
     campos: [
       { chave: 'pontos', rotulo: 'Pontos', unidade: 'pts' },
@@ -78,6 +83,7 @@ export const BATERIA: readonly ItemBateria[] = [
     id: 'crystaldiskmark',
     nome: 'CrystalDiskMark',
     mede: 'Velocidade de leitura e escrita do armazenamento (1 GiB, 3 passadas).',
+    curta: 'Disco, 1 GiB',
     importa: { rotulo: 'TXT', aceita: '.txt' },
     campos: [
       { chave: 'leituraSeq', rotulo: 'Leitura sequencial', unidade: 'MB/s' },
@@ -87,34 +93,3 @@ export const BATERIA: readonly ItemBateria[] = [
     ],
   },
 ];
-
-/**
- * Rótulo e unidade de cada número lido de um arquivo (os campos digitáveis e os que só vêm do
- * arquivo), na ordem em que aparecem embaixo do item. `estrangulou` é sim/não.
- */
-export const NUMEROS_LIDOS: Partial<Record<IdBateria, readonly CampoBench[]>> = {
-  hwinfo: [
-    { chave: 'tempParadoCpu', rotulo: 'CPU parada', unidade: '°C' },
-    { chave: 'tempParadoGpu', rotulo: 'GPU parada', unidade: '°C' },
-    { chave: 'tempMaxCpu', rotulo: 'Temperatura máx. da CPU', unidade: '°C' },
-    { chave: 'tempMediaCpu', rotulo: 'Temperatura média da CPU', unidade: '°C' },
-    { chave: 'pptMaxCpu', rotulo: 'Potência máx. da CPU', unidade: 'W' },
-    { chave: 'tempMaxGpu', rotulo: 'Temperatura máx. da GPU', unidade: '°C' },
-    { chave: 'hotspotMaxGpu', rotulo: 'Hotspot máx. da GPU', unidade: '°C' },
-    { chave: 'potMaxGpu', rotulo: 'Potência máx. da GPU', unidade: 'W' },
-    { chave: 'tempMaxDisco', rotulo: 'Temperatura máx. do disco', unidade: '°C' },
-    { chave: 'estrangulou', rotulo: 'Estrangulamento térmico' },
-  ],
-  furmark2: [
-    { chave: 'pontos', rotulo: 'Pontos', unidade: 'pts' },
-    { chave: 'fpsMedio', rotulo: 'FPS médio', unidade: 'FPS' },
-    { chave: 'fpsMin', rotulo: 'FPS mínimo', unidade: 'FPS' },
-    { chave: 'tempMaxGpu', rotulo: 'Temperatura máx. da GPU', unidade: '°C' },
-  ],
-  crystaldiskmark: [
-    { chave: 'leituraSeq', rotulo: 'Leitura sequencial', unidade: 'MB/s' },
-    { chave: 'escritaSeq', rotulo: 'Escrita sequencial', unidade: 'MB/s' },
-    { chave: 'leitura4k', rotulo: 'Leitura 4K', unidade: 'MB/s' },
-    { chave: 'escrita4k', rotulo: 'Escrita 4K', unidade: 'MB/s' },
-  ],
-};

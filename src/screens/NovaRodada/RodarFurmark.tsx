@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { usePlataforma } from '../../platform/plataforma';
+import { ERRO_FURMARK } from '../../platform/ponte';
+
+type Fase = 'parado' | 'confirmando' | 'rodando' | 'lendo';
+
+/**
+ * v0.9.1: "Rodar pelo app" no item do FurMark 2 (só no desktop e com o FurMark 2 achado nos caminhos
+ * fixos; senão, nada). Pede confirmação, roda (até 60 s em tela cheia, com "Cancelar") e, no fim,
+ * entrega o `_scores.csv` ao mesmo caminho de um arquivo solto no item (o importador de sempre, os
+ * mesmos avisos).
+ * Se o componente sai da tela no meio do teste (troca de passo, ou o item ficou feito por outro
+ * caminho), o FurMark é cancelado: sem isso, ele seguiria rodando sem "Cancelar" na tela e com o
+ * resultado jogado fora.
+ */
+export function RodarFurmark({ aoArquivo }: { aoArquivo: (arquivo: File) => void }) {
+  const plataforma = usePlataforma();
+  const { furmarkStatus, rodarFurmark, cancelarFurmark, lerArquivoAchado } = plataforma;
+  const disponivel = plataforma.tipo === 'desktop' && Boolean(furmarkStatus && rodarFurmark && lerArquivoAchado);
+  const [instalado, setInstalado] = useState(false);
+  const [fase, setFase] = useState<Fase>('parado');
+  const [erro, setErro] = useState('');
+  const montado = useRef(true);
+  // Execução em curso (do clique em "Rodar" até o main responder): trava o segundo clique e diz se
+  // precisa cancelar ao sair da tela.
+  const emCurso = useRef(false);
+  const cancelar = useRef(cancelarFurmark);
+  useEffect(() => {
+    cancelar.current = cancelarFurmark;
+  }, [cancelarFurmark]);
+
+  useEffect(() => {
+    montado.current = true;
+    return () => {
+      montado.current = false;
+      if (emCurso.current) void cancelar.current?.().catch(() => undefined);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!disponivel || !furmarkStatus) return;
+    let vivo = true;
+    void furmarkStatus().then((s) => {
+      if (vivo) setInstalado(s.instalado);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [disponivel, furmarkStatus]);
+
+  if (!disponivel || !instalado) return null;
+
+  async function rodar() {
+    // Clique duplo no "Rodar" (ou Enter segurado) não abre um segundo pedido.
+    if (!rodarFurmark || !lerArquivoAchado || emCurso.current) return;
+    emCurso.current = true;
+    setErro('');
+    setFase('rodando');
+    let fim: Awaited<ReturnType<typeof rodarFurmark>>;
+    try {
+      fim = await rodarFurmark();
+    } finally {
+      emCurso.current = false;
+    }
+    if (!montado.current) return;
+    if (!fim.ok) {
+      setFase('parado');
+      if (!fim.cancelado) setErro(fim.erro ?? ERRO_FURMARK);
+      return;
+    }
+    setFase('lendo');
+    try {
+      const arquivo = await lerArquivoAchado(fim.arquivo);
+      if (!montado.current) return;
+      aoArquivo(arquivo);
+    } catch {
+      if (montado.current) setErro(ERRO_FURMARK);
+    } finally {
+      if (montado.current) setFase('parado');
+    }
+  }
+
+  const ocupado = fase === 'rodando' || fase === 'lendo';
+
+  return (
+    <div className="bench-marca bench-furmark">
+      {ocupado ? (
+        <>
+          <span className="bench-marca-texto" role="status">
+            {fase === 'rodando' ? 'Rodando o FurMark… (até 60 s)' : 'Lendo a pontuação do FurMark…'}
+          </span>
+          {fase === 'rodando' && cancelarFurmark ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => void cancelarFurmark().catch(() => undefined)}
+            >
+              Cancelar
+            </Button>
+          ) : null}
+        </>
+      ) : (
+        <Button type="button" variant="outline" onClick={() => setFase('confirmando')}>
+          Rodar pelo app
+        </Button>
+      )}
+      {erro && !ocupado ? (
+        <p className="campo-erro bench-furmark-erro" role="alert">
+          {erro}
+        </p>
+      ) : null}
+      <Dialog open={fase === 'confirmando'} onOpenChange={(aberto) => !aberto && setFase((f) => (f === 'confirmando' ? 'parado' : f))}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Rodar o FurMark 2 pelo app?</DialogTitle>
+            <DialogDescription>
+              O FurMark vai abrir em tela cheia por 60 s e esquentar a placa de vídeo. Deixe o PC parado até ele fechar.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" onClick={() => void rodar()}>
+              Rodar
+            </Button>
+            <DialogClose asChild>
+              <Button type="button" variant="outline">
+                Cancelar
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

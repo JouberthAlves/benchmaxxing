@@ -150,6 +150,8 @@ export interface MediasDoPerfil {
   cpu?: LinhaMedia[];
   gpu?: LinhaMedia[];
   disco?: LinhaMedia[];
+  /** v0.9.1: a linha "entre iguais" da GPU (mesmas condições da linha da média da GPU). */
+  gpuEntreIguais?: string;
 }
 
 /**
@@ -167,7 +169,10 @@ export function mediasDoPerfil(nota: NotaDaRodada | undefined, perfil: SpecsPerf
   };
   const saida: MediasDoPerfil = {};
   if (daRodada.cpu && daRodada.cpu.id === doPerfil.cpu?.id) saida.cpu = medias('cpu');
-  if (daRodada.gpu && daRodada.gpu.id === doPerfil.gpu?.id) saida.gpu = medias('gpu');
+  if (daRodada.gpu && daRodada.gpu.id === doPerfil.gpu?.id) {
+    saida.gpu = medias('gpu');
+    saida.gpuEntreIguais = nota.pecas.find((p) => p.tipo === 'gpu')?.entreIguais;
+  }
   if (daRodada.disco && daRodada.disco.id === doPerfil.disco?.id) saida.disco = medias('armazenamento');
   return Object.fromEntries(Object.entries(saida).filter(([, v]) => v !== undefined)) as MediasDoPerfil;
 }

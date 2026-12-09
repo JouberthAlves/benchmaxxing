@@ -1,6 +1,6 @@
 /**
  * Preload do app de desktop (v0.6.0; rodadas e peças na v0.7.0; arquivos achados, pastas e sites na
- * v0.8.0). Expõe só `window.benchmaxxing`;
+ * v0.8.0; o FurMark 2 rodando pelo app e as condições lidas do Windows na v0.9.1). Expõe só `window.benchmaxxing`;
  * cada método é um `ipcRenderer.invoke`. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
  * o `File` não tem `.path`: o caminho de cada arquivo solto sai daqui, pelo `webUtils`.
  */
@@ -55,6 +55,12 @@ const ponte: PonteBenchmaxxing = {
   procurarArquivos: (pedido) => ipcRenderer.invoke(CANAIS.procurarArquivos, pedido),
   lerArquivoAchado: (caminho) => ipcRenderer.invoke(CANAIS.lerArquivoAchado, caminho),
   abrirPastaDoPrograma: (qual, pastaLog) => ipcRenderer.invoke(CANAIS.abrirPastaDoPrograma, qual, pastaLog),
+  // v0.9.1: só o comando vai; caminho e argumentos do FurMark saem do processo principal.
+  furmarkStatus: () => ipcRenderer.invoke(CANAIS.furmarkStatus),
+  rodarFurmark: () => ipcRenderer.invoke(CANAIS.rodarFurmark),
+  cancelarFurmark: () => ipcRenderer.invoke(CANAIS.cancelarFurmark),
+  // v0.9.1: só o pedido vai; a GPU (do perfil) e os comandos saem do processo principal.
+  lerCondicoes: () => ipcRenderer.invoke(CANAIS.lerCondicoes),
 };
 
 contextBridge.exposeInMainWorld('benchmaxxing', ponte);

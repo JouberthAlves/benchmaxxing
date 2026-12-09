@@ -185,6 +185,11 @@ export interface NotaPeca {
   seloBase?: 'fonte-unica' | 'estimativa';
   /** CPU, GPU e disco medidos e casados na base: a comparação com a média pública. */
   medias?: LinhaMedia[];
+  /**
+   * v0.9.1, só GPU dedicada medida e casada na base: "Melhor que 62% das GeForce RTX 3060 12 GB (300
+   * resultados)" ou "Poucos resultados desta placa para comparar.".
+   */
+  entreIguais?: string;
   /** Avisos da peça ("Limite do processador não confirmado (usei 95 °C)"). */
   avisos?: string[];
   /**

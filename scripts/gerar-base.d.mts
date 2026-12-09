@@ -7,3 +7,6 @@ export function textoDaBase(base: BaseDePecas): string;
 export function metricaDaPesquisa(m: Record<string, unknown>): MetricaBase | null;
 export function nomeLimpo(modelo: string): string;
 export function idDeHardware(texto: string): string | null;
+export const MIN_ENVIOS_QUANTIS: number;
+export function percentil(ordenados: readonly number[], p: number): number;
+export function quantisDe(pontos: unknown): number[] | null;

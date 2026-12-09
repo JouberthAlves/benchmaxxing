@@ -40,17 +40,17 @@ export const ERRO_ACHADO_GRANDE =
 export const ERRO_ACHADO_SUMIU = 'Não deu pra ler o arquivo achado (sumiu ou mudou). Solte o arquivo à mão.';
 
 /**
- * Depois da procura (cartão respondido, ou nada achado), o "Como pegar o arquivo" do item que ficou
- * pendente abre sozinho. Antes disso, e nos itens já feitos, fica fechado.
+ * Depois da procura (cartão respondido, ou nada achado), o "Como pegar o arquivo" pode abrir sozinho.
+ * Antes disso fica fechado. v0.9.1: só vale pro Cyberpunk 2077 pendente (passo 3, quem chama confere
+ * o pendente); na bateria abre só o teste da vez (`testeDaVez`, em vez.ts).
  */
 export function comoPegarAbreSozinho(e: {
   procuraFeita: boolean;
   usando: boolean;
   respondeu: boolean;
   visiveis: number;
-  pendente: boolean;
 }): boolean {
-  return e.pendente && e.procuraFeita && !e.usando && (e.respondeu || e.visiveis === 0);
+  return e.procuraFeita && !e.usando && (e.respondeu || e.visiveis === 0);
 }
 
 /** O resultado do cartão: os testes cujos arquivos foram usados e os que não deu pra ler ("Escolher à mão": vazio). */

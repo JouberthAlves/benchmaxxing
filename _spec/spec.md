@@ -1428,3 +1428,115 @@ peças, `specsExemplo`); notas, builds, médias e placar saem das contas em ambo
 - Não roda `npm start`, `package` nem `make`; não abre navegador nem tira print; não commita; não mexe em
   `CHANGELOG.md`, na versão do `package.json` nem em `_spec/`.
 - Fecha com typecheck, lint, test e build passando.
+
+---
+
+# v0.9.1: tela da bateria limpa, prints reais, "entre iguais" e FurMark pelo app (2026-12-08, PC de casa)
+Decisões do usuário (2026-12-08):
+- **Do PR #2 do Gabriel (bielxdh3) entram só duas ideias**, reescritas sobre a 0.9.0: o **"entre iguais"** e o
+  **FurMark rodando pelo app**. Blender, download de programas e telemetria ficam fora. Os commits levam
+  `Co-Authored-By: GabrielM <bielxdh3@gmail.com>`.
+- **Prints reais no lugar dos desenhos** dos tutoriais (HWiNFO, CPU-Z, FurMark 2, CrystalDiskMark), tirados no PC do
+  usuário em 2026-12-08, já em `src/assets/tutoriais/*.webp`. O Cyberpunk fica com o desenho (é opcional).
+- **Tela da bateria: opção B, "só o próximo aberto"** (escolhida no artifact
+  https://claude.ai/artifact/X569Kna6K37QMs4ZhiEKv1): o teste da vez abre com o passo a passo e o print; o feito vira
+  uma linha com o número lido; os outros ficam fechados, com "Ver como".
+
+Continua igual: nota, base, builds e tudo da 0.9.0.
+
+## 1. Tela da bateria (Nova rodada, passo 2)
+- Ordem: HWiNFO → CPU-Z → FurMark 2 → CrystalDiskMark (a de `BATERIA`).
+- **Teste da vez** = o primeiro item pendente na ordem, com uma exceção: o HWiNFO conta como "em andamento" (não é o da
+  vez) depois de "Marcar início da bateria"; quando os outros três estiverem feitos, a vez volta pro HWiNFO (parar o log
+  e soltar o CSV). Função pura `testeDaVez(estados, inicioMarcado): IdBateria | null` em `screens/NovaRodada/`, com teste.
+- **Item da vez:** borda `--brand`, etiqueta "agora", o "Como pegar…" aberto (passos + print) e a área de soltar.
+- **Item feito:** uma linha só: nome, etiqueta "feito" (cor `--ok`) e o resumo do que foi lido (CPU-Z "single 559,6 ·
+  multi 6.049,1"; FurMark "11.915 pontos"; CrystalDiskMark "5.786 / 5.207 MB/s · 4K 50,4 / 49,5"; HWiNFO "log de N min ·
+  N trechos"), mais "Editar números" e "Trocar arquivo" como links pequenos. Avisos do item continuam visíveis.
+- **Item pendente fora da vez:** linha com nome, descrição curta, etiqueta "próximo" (o seguinte) ou "pendente", a área
+  de soltar (quem já sabe só solta) e "Ver como ›", que abre o mesmo bloco do item da vez.
+- O `abertoSozinho` atual (abrir todos depois da procura do app) **sai**; abre só o da vez. Abrir/fechar à mão continua
+  valendo e não fecha sozinho enquanto a pessoa lê. Movimento curto (altura e opacidade), instantâneo com movimento
+  reduzido. Sem rolagem lateral de 960 a 1920 px.
+- Jogos (passo 3) e Preparar a bateria mantêm o comportamento de hoje, só trocam desenho por print.
+
+## 2. Prints reais (`src/tutoriais/`)
+- Componente `PrintJanela({ imagem, alt, alvos })`: a imagem (`<img>` com `width`/`height` reais e `loading="lazy"`)
+  e os alvos numerados por cima em `%` da imagem, no estilo do `Alvo` atual. Legenda pequena: "Print real, números de
+  exemplo." O `Desenho` passa a escolher print para hwinfo, cpuz, furmark e crystaldiskmark, e desenho só para cyberpunk.
+- Posição dos alvos (`left%`, `top%`):
+
+| Imagem | Tamanho | Alvo → posição |
+|---|---|---|
+| `hwinfo.webp` | 564×346 (só a parte de baixo da janela) | `log` → 79, 94 |
+| `cpuz-bench.webp` | 417×425 | `aba` → 67, 14 · `bench` → 17, 63 · `numeros` → 60, 40 · `stress` → 42, 63 · `versao` → 72, 89 |
+| `furmark.webp` | 543×760 | `api` → 35, 10 · `preset` → 77, 17 |
+| `cdm-resultado.webp` | 486×345 | `campos` → 54, 19 · `all` → 10, 23 |
+| `cdm-menu.webp` | 486×345 | `salvar` → 14, 24 |
+
+- O CrystalDiskMark mostra as duas imagens quando o passo cita salvar (`alvos.salvar` presente); senão só o resultado.
+- Os números dos alvos continuam vindo de `passos.ts` (o mesmo `alvos` de hoje); conferir que cada texto de passo cita
+  o número certo.
+- `alt` descritivo em português (ex.: "CPU-Z na aba Bench, com Bench CPU, Stress CPU e os números de This Processor").
+- Apagar o código de desenho dos 4 programas que viraram print (fica o do Cyberpunk e o que ele usa).
+
+## 3. "Entre iguais" (placa de vídeo)
+- **Dados:** `scripts/envios-furmark.mjs` lê os envios salvos da pesquisa (pasta passada por argumento; hoje em
+  `C:/Users/alves/AppData/Local/Temp/claude/e1a984586be7f29f/1084024d-9e25-4308-b2f7-5819c06d2235/scratchpad/base-v2/snapshots/gpus/envios/`,
+  9.026 páginas; o parser já existe em `.../base-v2/scripts/gpus/fundir.mjs`) e, para cada GPU dedicada de
+  `gpus-nvidia.json`/`gpus-amd.json`, pega a pontuação de cada envio listado em `extras.idsEnvios`/`idsEnviosUsados`.
+  Grava `docs/pesquisa-base/furmark-envios.json` = `{ "<id da GPU>": number[] }` (só pontuações, ordenadas) e confere
+  que a mediana de cada lista bate com o `valor` da pesquisa (±0,5; se não bater, avisa e não grava aquela GPU).
+- **Gerador:** `gerar-base.mjs` lê esse arquivo (se existir) e põe em cada GPU `quantis?: number[]` (21 valores, de 0%
+  a 100% de 5 em 5) quando houver **30 ou mais** envios, e `amostra` = quantidade. O `base.json` continua abaixo de 300 kB.
+- **Conta:** `percentilEntreIguais(valor, quantis): number` (0 a 100, interpolação linear entre quantis, preso nas
+  pontas) em `src/domain/nota.ts` ou módulo próprio, com teste.
+- **Tela:** embaixo da GPU na Nota e no Meu PC, depois da linha da média: "Melhor que 62% das GeForce RTX 3060 12 GB
+  (300 resultados)". Sem quantis: "Poucos resultados desta placa para comparar." Fora da base: nada. Uma frase fixa no
+  `title`: "Comparação com os envios públicos do FurMark 2 (1080p, OpenGL). Muita gente envia com overclock." Só GPU
+  dedicada (iGPU não tem envios suficientes).
+
+## 4. FurMark rodando pelo app (só desktop)
+- `electron/benchs.ts` (novo, sem `import` de 'electron'): acha o FurMark 2 instalado só em caminhos fixos
+  (`%ProgramFiles%\Geeks3D\FurMark2_x64\furmark.exe` e `FurMark2_x86`), sem download. Argumentos fixos (do PR #2):
+  `['--demo','furmark-gl','--width','1920','--height','1080','--fullscreen','--max-time','60','--benchmark','--no-score-box']`.
+  Tempo limite 3 min; "Cancelar" mata a árvore do processo (`taskkill /PID <pid> /T /F`). O FurMark sai com código 1
+  mesmo num teste completo: vale como concluído se saiu sozinho e o `_scores.csv` (na pasta do executável) ganhou uma
+  linha nova (`furmarkConcluiu` do PR #2).
+- IPC `benchmaxxing:bench:furmarkStatus` (instalado? caminho) e `benchmaxxing:bench:rodarFurmark` / `cancelarFurmark`,
+  com a checagem de remetente de sempre. O renderer só manda o comando; caminho e argumentos saem do main. Ponte
+  `window.benchmaxxing` ganha os 3 métodos; navegador não tem (botão não aparece).
+- **Tela (item FurMark):** botão "Rodar pelo app" ao lado da área de soltar, só no desktop e com o FurMark achado.
+  Antes de rodar, um diálogo: "O FurMark vai abrir em tela cheia por 60 s e esquentar a placa de vídeo. Deixe o PC
+  parado até ele fechar." [Rodar] [Cancelar]. Durante: "Rodando o FurMark… (até 60 s)" com "Cancelar". No fim, o app lê
+  o `_scores.csv` com o importador que já existe (mesmos avisos) e marca o item como importado. Falha: mensagem simples
+  ("O FurMark fechou sem gravar a pontuação. Rode de novo ou solte o arquivo.").
+- Sem FurMark achado: no lugar do botão, nada (o tutorial já ensina a baixar).
+
+## Testes (Vitest)
+`testeDaVez` (ordem, HWiNFO em andamento, volta pro HWiNFO no fim, tudo feito → null); resumo do item feito por teste;
+`PrintJanela` não precisa de teste de tela, mas os alvos de cada programa existem nas posições da tabela (teste de dado);
+`envios-furmark` em fixture pequena; quantis no gerador (≥30 sim, <30 não); `percentilEntreIguais` (pontas, meio,
+interpolação); benchs: argumentos fixos, caminho só da lista, `furmarkConcluiu`, comando de cancelar.
+
+## O que quem coda NÃO faz
+Igual à 0.9.0 (não commita, não roda start/package/make, não abre navegador, não mexe em CHANGELOG, versão, `_spec/`,
+nem edita os JSONs da pesquisa além de gerar `furmark-envios.json` pelo script). Fecha com typecheck, lint, test e build.
+
+## 5. Plano de energia e driver da GPU lidos do PC (pedido do usuário, 2026-12-08)
+- Só desktop. Canal novo `benchmaxxing:pc:lerCondicoes` (checagem de remetente) que roda, a cada chamada, sem admin e
+  com tempo limite de 10 s:
+  - plano: `powercfg /getactivescheme` → o nome entre parênteses (ex.: "Desempenho Máximo"; o Windows devolve no idioma
+    dele, guardar como veio);
+  - driver: a versão do pacote do fabricante na lista de programas instalados (chaves `Uninstall` de HKLM, 64 e 32 bits):
+    `DisplayName` "AMD Software" → "AMD Software 26.11.2"; "NVIDIA Graphics Driver" → "NVIDIA 566.14"; Intel "Intel®
+    Graphics Driver" → "Intel 32.0.101.xxxx". Escolher o da GPU que está no perfil (fabricante pelo nome). Sem pacote
+    achado: `DriverVersion` do `Win32_VideoController` da GPU do perfil, com o texto "driver 32.0.32029.2010".
+  - Devolve `{ planoEnergia: string | null; driverGpu: string | null }`; qualquer falha vira `null` (nunca erro na tela).
+- Nova rodada, passo 1: ao abrir, chama uma vez e **preenche** os campos de plano de energia e driver que a pessoa não
+  digitou nesta rodada (o valor que veio da rodada anterior é trocado pelo de hoje; o digitado nunca é sobrescrito). Ao lado de cada um, a dica pequena "lido do Windows". O checklist que
+  compara com a rodada anterior passa a usar esses valores (marca sozinho quando é igual; quando muda, o item fica desmarcado com " · hoje: X" na cor `--aviso`;
+  driver lido do Windows × pacote do fabricante não se comparam, a pessoa confere à mão). Botão pequeno "Ler de novo" junto do campo do driver.
+- Navegador: igual a hoje (digitado).
+- Testes: parsers puros (`planoDaSaida(texto)`, `driverDoRegistro(lista, nomeGpu)`, com saídas reais em pt-BR e en-US,
+  AMD, NVIDIA, Intel e sem pacote) e o preenchimento que não sobrescreve.

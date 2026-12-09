@@ -75,6 +75,10 @@ export const TEXTO_TEMPERATURA_REFERENCIA = 'Temperatura de referência: o ranki
 export const TEXTO_SEM_CHIPSET = 'Escolha o chipset da placa no Meu PC';
 export const TEXTO_SEM_FONTE = 'Informe a fonte no Meu PC';
 export const AVISO_PECAS_ANTIGAS = 'Peças do perfil atual (esta rodada é de antes da 0.9.0)';
+/** v0.9.1: o `title` da linha "entre iguais" da GPU. */
+export const TITULO_ENTRE_IGUAIS =
+  'Comparação com os envios públicos do FurMark 2 (1080p, OpenGL). Muita gente envia com overclock.';
+export const TEXTO_POUCOS_RESULTADOS = 'Poucos resultados desta placa para comparar.';
 
 /* ------------------------------------------------------------------ */
 /* Formatação                                                          */
@@ -190,6 +194,57 @@ function linhaMedia(rotulo: string, delta: number, modelo: string, estimada: boo
     texto: textoMedia({ delta, faixa }, modelo, estimada),
     ...(faixa === 'muito-abaixo' ? { aviso: AVISO_MUITO_ABAIXO } : {}),
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* "Entre iguais" (v0.9.1)                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Em que percentil (0 a 100) dos envios públicos o valor fica, pelos quantis igualmente espaçados
+ * (21 = de 0% a 100% de 5 em 5): interpolação linear entre os dois quantis vizinhos, preso nas pontas
+ * (abaixo do menor = 0, acima do maior = 100). Valor igual a um ou mais quantis repetidos fica no
+ * meio deles. Menos de 2 quantis (ou valor que não é número): NaN.
+ */
+export function percentilEntreIguais(valor: number, quantis: readonly number[]): number {
+  const n = quantis.length;
+  if (n < 2 || !Number.isFinite(valor)) return Number.NaN;
+  const passo = 100 / (n - 1);
+  const q = (i: number) => quantis[i] as number;
+  if (valor < q(0)) return 0;
+  if (valor > q(n - 1)) return 100;
+  let primeiro = -1;
+  let ultimo = -1;
+  for (let i = 0; i < n; i++) {
+    if (q(i) === valor) {
+      if (primeiro < 0) primeiro = i;
+      ultimo = i;
+    }
+  }
+  if (primeiro >= 0) return ((primeiro + ultimo) / 2) * passo;
+  for (let i = 0; i < n - 1; i++) {
+    if (valor < q(i + 1)) return (i + (valor - q(i)) / (q(i + 1) - q(i))) * passo;
+  }
+  return 100;
+}
+
+/**
+ * A linha "entre iguais" da GPU medida: "Melhor que 62% das GeForce RTX 3060 12 GB (300 resultados)";
+ * sem quantis na base, "Poucos resultados desta placa para comparar.". Só placa dedicada.
+ */
+export function textoEntreIguais(pontos: number, gpu: PecaBaseGpu): string {
+  if (!gpu.quantis || !gpu.amostra) return TEXTO_POUCOS_RESULTADOS;
+  // 0% e 100% só fora da faixa dos envios (no menor ou abaixo; acima do maior): um valor dentro dela
+  // fica entre 1% e 99%, pra não dizer "melhor que 100%" com um envio maior na lista.
+  const menor = gpu.quantis[0] as number;
+  const maior = gpu.quantis[gpu.quantis.length - 1] as number;
+  const pct =
+    pontos > maior
+      ? 100
+      : pontos <= menor
+        ? 0
+        : Math.min(99, Math.max(1, Math.round(percentilEntreIguais(pontos, gpu.quantis))));
+  return `Melhor que ${pct}% das ${gpu.nome} (${fmtInteiro.format(gpu.amostra)} resultados)`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -313,6 +368,9 @@ export function notaGpu(e: EntradaGpu, base: BaseDePecas = BASE): NotaPeca {
       if (c) medias.push(linhaMedia('FurMark', c.delta, e.gpu.nome, e.gpu.metricas.furmark.selo === 'estimativa'));
     }
   }
+  // v0.9.1: "entre iguais", só com o FurMark medido numa placa dedicada da base (não em build).
+  const entreIguais =
+    !pontos.daBase && !e.build && e.gpu && !ehIgpuDaBase(e.gpu) ? textoEntreIguais(pontos.valor, e.gpu) : undefined;
   const seloBase = seloBaseDe([pontos.seloBase]);
   return {
     tipo: 'gpu',
@@ -328,6 +386,7 @@ export function notaGpu(e: EntradaGpu, base: BaseDePecas = BASE): NotaPeca {
     modelo: e.modelo,
     ...(seloBase ? { seloBase } : {}),
     ...(medias.length > 0 ? { medias } : {}),
+    ...(entreIguais ? { entreIguais } : {}),
   };
 }
 

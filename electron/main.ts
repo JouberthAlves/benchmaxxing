@@ -3,6 +3,8 @@
  * modelo do Electron Forge 8 (template vite + typescript), sem o electron-squirrel-startup.
  * v0.7.0: rodadas (pasta + banco), peças lidas do Windows e F11.
  * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e a procura dos arquivos de hoje.
+ * v0.9.1: o FurMark 2 rodando pelo app (caminhos e argumentos fixos, em benchs.ts) e o plano de
+ * energia e o driver da GPU lidos do Windows (condicoes.ts).
  */
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent, type OpenDialogOptions } from 'electron';
 import os from 'node:os';
@@ -11,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { DatabaseSync } from 'node:sqlite';
 import { migrarPerfil } from '../src/domain/perfil';
 import { conferirRodada } from '../src/domain/rodada';
+import { ERRO_FURMARK } from '../src/platform/ponte';
 import type { Perfil } from '../src/domain/tipos';
 import { ehSiteOficial } from '../src/domain/sitesOficiais';
 import type { LeituraDoPc, PastaPrograma } from '../src/platform/ponte';
@@ -27,8 +30,10 @@ import {
   resolverPastaLog,
   type LocaisProcura,
 } from './arquivos';
+import { acharFurmark, matarArvoreAgora, rodarFurmark } from './benchs';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
+import { lerCondicoesDoPc } from './condicoes';
 import { criarLog } from './log';
 import { lerPecasDoPc } from './pecas';
 import { conferirArquivos, descreverErroFs, excluirRodada, listarRodadas, pastaDaRodada, salvarRodada } from './rodadas';
@@ -61,6 +66,10 @@ const achadosPermitidos = new Set<string>();
 const pastasDaProcura = new Set<string>();
 /** v0.8.0: as pastas do log escolhidas no diálogo do sistema nesta abertura do app. */
 const pastasEscolhidas = new Set<string>();
+/** v0.9.1: o FurMark que o app abriu (um por vez); o abort fecha a árvore do processo. */
+let furmarkRodando: AbortController | null = null;
+/** O pid dele, pra matar a árvore de forma síncrona quando o app fecha. */
+let pidFurmark: number | null = null;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -281,6 +290,17 @@ function registrarIpcRodadas(): void {
     conferirRemetente(evento, 'pc:lerSpecs');
     return lerOPc();
   });
+
+  // v0.9.1: lido a cada pedido (o plano e o driver mudam com o app aberto). A GPU é a do perfil: o
+  // renderer só pede. No log, só se cada um foi lido (sem o nome do plano nem a versão).
+  ipcMain.handle(CANAIS.lerCondicoes, async (evento) => {
+    conferirRemetente(evento, 'pc:lerCondicoes');
+    const lidas = await lerCondicoesDoPc(perfilAtual()?.specs.gpu.nome ?? null);
+    registrar(
+      `pc: condições lidas (plano ${lidas.planoEnergia ? 'sim' : 'não'}, driver ${lidas.driverGpu ? 'sim' : 'não'})`,
+    );
+    return lidas;
+  });
 }
 
 /** A pasta padrão do log do HWiNFO (e do texto do CrystalDiskMark): `Documentos\logs`. */
@@ -445,9 +465,63 @@ function registrarIpcTutoriais(): void {
   });
 }
 
+/**
+ * v0.9.1: o FurMark 2 rodando pelo app. O renderer só manda o comando: o caminho sai da lista fixa
+ * (benchs.ts) e os argumentos são fixos. Concluído, o `_scores.csv` vira um arquivo achado (o
+ * `arquivos:ler` e o salvar da rodada aceitam esse caminho, como os da procura).
+ */
+function registrarIpcBenchs(): void {
+  ipcMain.handle(CANAIS.furmarkStatus, (evento) => {
+    conferirRemetente(evento, 'bench:furmarkStatus');
+    const caminho = acharFurmark();
+    return { instalado: caminho !== null, caminho };
+  });
+
+  ipcMain.handle(CANAIS.rodarFurmark, async (evento) => {
+    conferirRemetente(evento, 'bench:rodarFurmark');
+    if (furmarkRodando) {
+      registrar('ipc: bench:rodarFurmark recusado (já tem um rodando)');
+      return { ok: false, erro: 'O FurMark já está rodando.' };
+    }
+    const controle = new AbortController();
+    furmarkRodando = controle;
+    registrar('bench: FurMark 2 aberto pelo app');
+    try {
+      const r = await rodarFurmark(acharFurmark(), {
+        sinal: controle.signal,
+        aoAbrir: (filho) => {
+          pidFurmark = filho.pid ?? null;
+        },
+      });
+      if (r.ok) {
+        achadosPermitidos.add(chaveDoCaminho(r.arquivo.caminho));
+        pastasDaProcura.add(path.dirname(r.arquivo.caminho));
+        registrar('bench: FurMark 2 concluído');
+        return { ok: true, arquivo: r.arquivo };
+      }
+      registrar(`bench: FurMark 2 terminou sem pontuação nova (${r.motivo})`);
+      if (r.motivo === 'cancelado') return { ok: false, cancelado: true };
+      if (r.motivo === 'sem-furmark') return { ok: false, erro: 'O FurMark 2 não foi encontrado neste PC.' };
+      return { ok: false, erro: ERRO_FURMARK };
+    } catch (erro) {
+      registrar(`ipc: bench:rodarFurmark falhou (${descreverErroFs(erro)})`);
+      return { ok: false, erro: ERRO_FURMARK };
+    } finally {
+      furmarkRodando = null;
+      pidFurmark = null;
+    }
+  });
+
+  ipcMain.handle(CANAIS.cancelarFurmark, (evento) => {
+    conferirRemetente(evento, 'bench:cancelarFurmark');
+    furmarkRodando?.abort();
+  });
+}
+
 function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
+  registrarIpcBenchs();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     if (!veioDaJanelaPrincipal(evento)) {
       registrar('ipc: perfil:ler recusado (fora da janela principal)');
@@ -575,6 +649,11 @@ function iniciar(): void {
   });
 
   app.on('will-quit', () => {
+    // O FurMark que o app abriu não fica aberto depois que o app fecha. O taskkill espera aqui: um
+    // assíncrono morreria junto com o app antes de percorrer a árvore (os filhos do FurMark saem do
+    // job do processo e não morrem sozinhos).
+    if (pidFurmark !== null) matarArvoreAgora(pidFurmark);
+    furmarkRodando?.abort();
     fecharOBanco();
   });
 

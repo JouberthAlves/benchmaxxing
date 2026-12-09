@@ -1,0 +1,26 @@
+[
+ {
+  "id": "geforce-teste-a",
+  "modelo": "GeForce Teste A",
+  "extras": { "idsEnvios": [101, 102, 103] },
+  "metricas": [{ "id": "furmark2_gl_1080p", "valor": 6200, "medianaProvisoria": 6200, "n": 3 }]
+ },
+ {
+  "id": "geforce-teste-d",
+  "modelo": "GeForce Teste D",
+  "extras": { "idsEnvios": [101, 102, 103] },
+  "metricas": [{ "id": "furmark2_gl_1080p", "valor": 6200, "medianaProvisoria": 6200, "n": 5 }]
+ },
+ {
+  "id": "geforce-teste-b",
+  "modelo": "GeForce Teste B",
+  "extras": { "idsEnvios": [201, 202] },
+  "metricas": [{ "id": "furmark2_gl_1080p", "valor": 9999, "medianaProvisoria": 9999 }]
+ },
+ {
+  "id": "geforce-sem-envios",
+  "modelo": "GeForce Sem Envios",
+  "extras": {},
+  "metricas": [{ "id": "furmark2_gl_1080p", "valor": 1000 }]
+ }
+]

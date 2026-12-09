@@ -98,7 +98,7 @@ Base de dados e nota:
 - [x] As 15 builds com nota calculada da base, mais uma Threadripper acima do topo
 - [x] Pesos e regras da nota definidos (ver "Como a nota funciona")
 - [x] "Procurar uma peça com desempenho parecido" quando a sua não está na base
-- [ ] "Entre iguais": melhor que X% das placas do mesmo modelo (0.9.1)
+- [x] "Entre iguais": melhor que X% das placas de vídeo do mesmo modelo
 - [ ] Processadores Intel
 - [ ] FPS estimado com dados de vídeos e reviews, calibrado pelo Cyberpunk medido (0.9.2)
 

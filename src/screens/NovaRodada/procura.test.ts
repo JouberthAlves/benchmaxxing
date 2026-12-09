@@ -52,16 +52,15 @@ describe('arquivo achado grande demais', () => {
 });
 
 describe('comoPegarAbreSozinho', () => {
-  const base = { procuraFeita: true, usando: false, respondeu: false, visiveis: 0, pendente: true };
+  const base = { procuraFeita: true, usando: false, respondeu: false, visiveis: 0 };
 
-  it('fechado por padrão: antes da procura, com o cartão aberto, usando, ou item já feito', () => {
+  it('fechado por padrão: antes da procura, com o cartão aberto ou usando', () => {
     expect(comoPegarAbreSozinho({ ...base, procuraFeita: false })).toBe(false);
     expect(comoPegarAbreSozinho({ ...base, visiveis: 2 })).toBe(false);
     expect(comoPegarAbreSozinho({ ...base, respondeu: true, usando: true })).toBe(false);
-    expect(comoPegarAbreSozinho({ ...base, pendente: false })).toBe(false);
   });
 
-  it('abre no item pendente depois da procura (nada achado, ou cartão respondido)', () => {
+  it('abre depois da procura (nada achado, ou cartão respondido)', () => {
     expect(comoPegarAbreSozinho(base)).toBe(true);
     expect(comoPegarAbreSozinho({ ...base, respondeu: true, visiveis: 1 })).toBe(true);
   });

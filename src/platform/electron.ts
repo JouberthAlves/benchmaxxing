@@ -2,15 +2,57 @@ import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
-import { conferirAchados } from './achados';
+import { arquivoAchado, conferirAchados } from './achados';
 import type { Plataforma } from './plataforma';
-import type { ArquivoAchadoDaRodada, ArquivoDaRodada, LeituraDoPc, PonteBenchmaxxing } from './ponte';
+import {
+  ERRO_FURMARK,
+  MAX_TEXTO_CONDICAO,
+  type ArquivoAchadoDaRodada,
+  type ArquivoDaRodada,
+  type CondicoesDoPc,
+  type FimFurmark,
+  type LeituraDoPc,
+  type PonteBenchmaxxing,
+  type StatusFurmark,
+} from './ponte';
+
+function ehObjeto(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/** v0.9.1: o status do FurMark 2 que veio da ponte, conferido. */
+export function conferirStatusFurmark(v: unknown): StatusFurmark {
+  if (!ehObjeto(v) || v.instalado !== true) return { instalado: false, caminho: null };
+  const caminho = typeof v.caminho === 'string' && v.caminho !== '' && v.caminho.length <= 1024 ? v.caminho : null;
+  return { instalado: true, caminho };
+}
+
+/** v0.9.1: o fim do "Rodar pelo app" que veio da ponte, conferido (o `_scores.csv` só com a forma certa). */
+export function conferirFimFurmark(v: unknown): FimFurmark {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_FURMARK };
+  if (v.ok === true) {
+    const arquivo = arquivoAchado(v.arquivo);
+    return arquivo ? { ok: true, arquivo } : { ok: false, erro: ERRO_FURMARK };
+  }
+  if (v.cancelado === true) return { ok: false, cancelado: true };
+  return { ok: false, erro: typeof v.erro === 'string' && v.erro !== '' ? v.erro.slice(0, 300) : ERRO_FURMARK };
+}
+
+/** v0.9.1: o plano de energia e o driver que vieram da ponte, conferidos (texto curto ou null). */
+export function conferirCondicoes(v: unknown): CondicoesDoPc {
+  const curto = (x: unknown): string | null =>
+    typeof x === 'string' && x.trim() !== '' && x.length <= MAX_TEXTO_CONDICAO ? x.trim() : null;
+  if (!ehObjeto(v)) return { planoEnergia: null, driverGpu: null };
+  return { planoEnergia: curto(v.planoEnergia), driverGpu: curto(v.driverGpu) };
+}
 
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
  * do Windows. O renderer não confia no que vem da ponte: confere perfil, rodadas e peças.
  * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e os arquivos achados pela procura.
+ * v0.9.1: o FurMark 2 rodando pelo app (status, rodar, cancelar), com a resposta conferida, e o
+ * plano de energia e o driver da GPU lidos do Windows.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -99,6 +141,35 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     },
     async abrirPastaDoPrograma(qual, pastaLog) {
       await ponte.abrirPastaDoPrograma(qual, pastaLog);
+    },
+    async furmarkStatus() {
+      try {
+        return conferirStatusFurmark(await ponte.furmarkStatus());
+      } catch {
+        return { instalado: false, caminho: null };
+      }
+    },
+    async rodarFurmark() {
+      try {
+        return conferirFimFurmark(await ponte.rodarFurmark());
+      } catch {
+        return { ok: false, erro: ERRO_FURMARK };
+      }
+    },
+    async cancelarFurmark() {
+      try {
+        await ponte.cancelarFurmark();
+      } catch {
+        // O processo principal já registrou; quem chama não tem o que fazer com o erro.
+      }
+    },
+    async lerCondicoesDoPc() {
+      try {
+        return conferirCondicoes(await ponte.lerCondicoes());
+      } catch (erro) {
+        console.warn('Não deu pra ler o plano de energia e o driver do PC.', erro);
+        return { planoEnergia: null, driverGpu: null };
+      }
     },
     async lerPerfil() {
       try {

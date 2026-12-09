@@ -49,6 +49,39 @@ export interface PedidoProcura {
   pastaLog?: string;
 }
 
+/** v0.9.1: o FurMark 2 achado nos caminhos fixos do Program Files (só o desktop procura). */
+export interface StatusFurmark {
+  instalado: boolean;
+  caminho: string | null;
+}
+
+/**
+ * v0.9.1: a mensagem de quando o FurMark não deixou pontuação (e a de quando a resposta vem estranha).
+ * Um lugar só: o processo principal, a plataforma e a tela usam esta.
+ */
+export const ERRO_FURMARK = 'O FurMark fechou sem gravar a pontuação. Rode de novo ou solte o arquivo.';
+
+/**
+ * v0.9.1: o fim do "Rodar pelo app" do FurMark 2. Concluído: o `_scores.csv` (que a tela lê com o
+ * importador de sempre, pelo `lerArquivoAchado`). Cancelado pela pessoa: sem mensagem.
+ */
+export type FimFurmark = { ok: true; arquivo: ArquivoAchado } | { ok: false; cancelado?: true; erro?: string };
+
+/**
+ * v0.9.1: plano de energia e driver da placa de vídeo lidos do Windows (`pc:lerCondicoes`). Cada um é
+ * null quando não deu pra ler (nunca erro na tela).
+ */
+export interface CondicoesDoPc {
+  planoEnergia: string | null;
+  driverGpu: string | null;
+}
+
+/**
+ * v0.9.1: teto de cada texto lido do Windows (plano e driver). O mesmo no processo principal, na
+ * conferência da plataforma e nos dois campos da tela (o lido nunca é cortado ao digitar).
+ */
+export const MAX_TEXTO_CONDICAO = 100;
+
 /** As pastas que o "Abrir a pasta" do "Como pegar o arquivo" abre (o processo principal resolve o caminho). */
 export type PastaPrograma = 'log' | 'furmark' | 'cyberpunk';
 
@@ -85,6 +118,14 @@ export interface PonteBenchmaxxing {
   lerArquivoAchado(caminho: string): Promise<unknown>;
   /** v0.8.0: abre a pasta onde o arquivo de um programa sai. */
   abrirPastaDoPrograma(qual: PastaPrograma, pastaLog?: string): Promise<void>;
+  /** v0.9.1: o FurMark 2 está instalado num dos caminhos fixos? (cru: o renderer confere). */
+  furmarkStatus(): Promise<unknown>;
+  /** v0.9.1: roda o FurMark 2 com os argumentos fixos e espera ele fechar (cru: o renderer confere). */
+  rodarFurmark(): Promise<unknown>;
+  /** v0.9.1: fecha o FurMark que o app abriu (mata a árvore do processo). */
+  cancelarFurmark(): Promise<void>;
+  /** v0.9.1: plano de energia e driver da GPU do perfil, lidos agora do Windows (cru: o renderer confere). */
+  lerCondicoes(): Promise<unknown>;
 }
 
 declare global {

@@ -12,6 +12,11 @@ export const VERSAO_BASE = '2026-12-08';
 
 const ARQUIVOS = ['cpus', 'threadripper', 'gpus-nvidia', 'gpus-amd', 'igpus', 'discos-nvme', 'discos-sata'];
 
+/** v0.9.1 ("entre iguais"): as pontuações dos envios do FurMark 2 por GPU (scripts/envios-furmark.mjs). */
+const ARQUIVO_ENVIOS = 'furmark-envios.json';
+/** Placa com menos envios que isto não ganha quantis (a tela diz "Poucos resultados…"). */
+export const MIN_ENVIOS_QUANTIS = 30;
+
 /** Métrica da pesquisa → métrica do app, por tipo de peça. */
 const METRICAS_CPU = { cpuz_st: 'cpuzSingle', cpuz_mt: 'cpuzMulti' };
 const METRICAS_GPU = { furmark2_gl_1080p: 'furmark' };
@@ -161,11 +166,36 @@ function fabricanteDe(x) {
   return 'NVIDIA';
 }
 
-function gpusDe(pesquisa, complementos) {
+/**
+ * Percentil com interpolação linear entre os pontos ordenados (o mesmo da pesquisa: tipo 7, como o
+ * PERCENTIL.INC do Excel), com 2 casas.
+ */
+export function percentil(ordenados, p) {
+  const n = ordenados.length;
+  const h = (n - 1) * p;
+  const lo = Math.floor(h);
+  const hi = Math.ceil(h);
+  const v = ordenados[lo] + (h - lo) * (ordenados[hi] - ordenados[lo]);
+  return Math.round(v * 100) / 100;
+}
+
+/**
+ * Os 21 quantis (0%, 5%, …, 100%) das pontuações, ou null com menos de `MIN_ENVIOS_QUANTIS` envios
+ * (ou com algo que não é pontuação na lista).
+ */
+export function quantisDe(pontos) {
+  if (!Array.isArray(pontos) || pontos.length < MIN_ENVIOS_QUANTIS) return null;
+  if (!pontos.every((p) => typeof p === 'number' && Number.isFinite(p) && p > 0)) return null;
+  const ordenados = [...pontos].sort((a, b) => a - b);
+  return Array.from({ length: 21 }, (_, i) => percentil(ordenados, i / 20));
+}
+
+function gpusDe(pesquisa, complementos, envios) {
   const extrasGpu = complementos.gpus ?? {};
   return [...pesquisa['gpus-nvidia'], ...pesquisa['gpus-amd']].map((x) => {
     const e = x.extras ?? {};
     const ids = [...(Array.isArray(e.deviceIds) ? e.deviceIds : []), ...(Array.isArray(e.pciDevice) ? e.pciDevice : [])];
+    const quantis = quantisDe(envios[x.id]);
     return semVazios({
       id: x.id,
       nome: nomeLimpo(x.modelo),
@@ -173,9 +203,19 @@ function gpusDe(pesquisa, complementos) {
       fabricante: fabricanteDe(x),
       vram: vramDe(e.vram),
       tbpW: numeroOuNull(extrasGpu[x.id]?.tbpW) ?? undefined,
+      quantis: quantis ?? undefined,
+      amostra: quantis ? envios[x.id].length : undefined,
       metricas: metricasDe(x, METRICAS_GPU),
     });
   });
+}
+
+/** As pontuações dos envios por GPU (`furmark-envios.json`), ou {} quando o arquivo não existe. */
+function lerEnvios(pasta) {
+  const caminho = path.join(pasta, ARQUIVO_ENVIOS);
+  if (!fs.existsSync(caminho)) return {};
+  const dado = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+  return dado && typeof dado === 'object' && !Array.isArray(dado) ? dado : {};
 }
 
 /** "AMD Radeon(TM) Graphics (2 envios aparecem como …)" / "A / B" → ["AMD Radeon(TM) Graphics", …] */
@@ -298,7 +338,7 @@ export function gerarBase(pasta) {
   const complementos = ler(pasta, 'complementos');
 
   const cpus = cpusDe(pesquisa, complementos);
-  const gpus = gpusDe(pesquisa, complementos);
+  const gpus = gpusDe(pesquisa, complementos, lerEnvios(pasta));
   const igpus = igpusDe(pesquisa);
   const discos = discosDe(pesquisa, complementos);
 

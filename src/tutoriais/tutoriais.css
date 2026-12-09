@@ -1,5 +1,5 @@
-/* Tutoriais da bateria (v0.8.0): passos, caminho, "Como pegar o arquivo" e os desenhos das janelas.
-   Referência: docs/tutoriais.html. Só cores dos tokens. */
+/* Tutoriais da bateria (v0.8.0): passos, caminho, "Como pegar o arquivo", os prints reais (v0.9.1) e
+   o desenho do Cyberpunk 2077. Referência: docs/tutoriais.html. Só cores dos tokens. */
 
 /* Passos numerados */
 .tut-passos {
@@ -74,7 +74,7 @@
 
 .como-corpo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
   gap: 16px;
   margin-top: 10px;
   min-width: 0;
@@ -85,7 +85,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Abaixo de ~1100 px de tela, o desenho desce pra baixo dos passos. */
+/* Abaixo de ~1100 px de tela, o print (ou o desenho) desce pra baixo dos passos. */
 @media (max-width: 1099px) {
   .como-corpo {
     grid-template-columns: minmax(0, 1fr);
@@ -93,6 +93,10 @@
 
   .como-corpo .desenho {
     max-width: 360px;
+  }
+
+  .como-corpo .prints {
+    max-width: 400px;
   }
 }
 
@@ -218,12 +222,6 @@
   min-width: 0;
 }
 
-.desenho-linha--topo {
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  padding-top: 4px;
-}
-
 .desenho-rotulo {
   flex: 0 1 9.5em;
   min-width: 0;
@@ -237,25 +235,6 @@
   background: var(--line);
 }
 
-.desenho-barra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.desenho-relogio {
-  font-variant-numeric: tabular-nums;
-}
-
-/* O "+" verde da folha do botão de log do HWiNFO. */
-.desenho-mais {
-  stroke: var(--ok);
-}
-
 .desenho-menu {
   display: flex;
   flex-wrap: wrap;
@@ -267,38 +246,6 @@
   color: var(--fg);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.desenho-submenu {
-  display: flex;
-  padding-left: 6px;
-}
-
-.desenho-submenu-item {
-  display: inline-flex;
-  gap: 10px;
-}
-
-.desenho-atalho {
-  color: var(--muted);
-}
-
-.desenho-grupo {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-}
-
-.desenho-grupo.alvo {
-  padding: 6px 8px;
-}
-
-.desenho-grupo-nome {
-  color: var(--fg);
 }
 
 .desenho-botoes {
@@ -316,49 +263,72 @@
   color: var(--fg);
 }
 
-.desenho-botao--ok {
-  border-color: var(--ok);
-  background: var(--ok);
-  color: var(--bg);
-  font-weight: 600;
-}
+/* ---------------------------------------------------------------- */
+/* v0.9.1: print real de um programa (componente PrintJanela)        */
+/* ---------------------------------------------------------------- */
 
-.desenho-botao--laranja {
-  border-color: var(--peca-cpu);
-  background: var(--peca-cpu);
-  color: var(--bg);
-  font-weight: 600;
-}
-
-.desenho-pe {
-  align-self: flex-start;
-  font-size: 0.6875rem;
-}
-
-.desenho-colunas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 18px;
-  min-width: 0;
-}
-
-.desenho-coluna {
+.prints {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
-.desenho-campos {
-  gap: 4px;
+.print {
+  margin: 0;
+  min-width: 0;
 }
 
-.desenho-campo {
-  display: inline-block;
-  padding: 2px 6px;
+/* O quadro tem o tamanho da imagem: os alvos ficam em % dela. Sem overflow escondido, pro número
+   perto da borda (o botão do log do HWiNFO, embaixo) não ser cortado. */
+.print-quadro {
+  position: relative;
+  min-width: 0;
+}
+
+.print-imagem {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--panel);
-  color: var(--fg);
+  border-radius: var(--raio-controle);
+  background: var(--bg);
+}
+
+/* O alvo: um anel --brand vazado em volta do ponto marcado (o item continua visível por dentro) e o
+   número do passo num selo no canto, no estilo do Alvo dos desenhos. */
+.print-alvo {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  /* translate (não transform): a animação de entrada mexe no transform (scale). */
+  translate: -50% -50%;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--bg),
+    inset 0 0 0 1px var(--bg);
+  pointer-events: none;
+  animation: surgir-escala 160ms var(--curva);
+}
+
+.print-alvo::after {
+  content: attr(data-n);
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 1px var(--bg);
+  color: var(--brand-fg);
+  font: 600 0.6875rem/18px var(--fonte);
+  text-align: center;
+}
+
+.print-legenda {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }

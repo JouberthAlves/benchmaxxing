@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Perfil, Rodada } from '../domain/tipos';
-import { criarPlataformaElectron } from './electron';
-import type { PonteBenchmaxxing } from './ponte';
+import { conferirCondicoes, conferirFimFurmark, conferirStatusFurmark, criarPlataformaElectron } from './electron';
+import { ERRO_FURMARK, type PonteBenchmaxxing } from './ponte';
 
 function perfilValido(): Perfil {
   return {
@@ -52,6 +52,10 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     procurarArquivos: async () => [],
     lerArquivoAchado: async () => new Uint8Array(),
     abrirPastaDoPrograma: async () => undefined,
+    furmarkStatus: async () => ({ instalado: false, caminho: null }),
+    rodarFurmark: async () => ({ ok: false, cancelado: true }),
+    cancelarFurmark: async () => undefined,
+    lerCondicoes: async () => ({ planoEnergia: null, driverGpu: null }),
     ...mudar,
   };
 }
@@ -218,5 +222,97 @@ describe('criarPlataformaElectron · arquivos achados (v0.8.0)', () => {
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 'D:\\logs' })).escolherPasta?.()).toBe('D:\\logs');
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => 42 })).escolherPasta?.()).toBeNull();
     expect(await criarPlataformaElectron(ponteFalsa({ escolherPasta: async () => null })).escolherPasta?.()).toBeNull();
+  });
+});
+
+describe('FurMark 2 rodando pelo app (v0.9.1)', () => {
+  const scores = {
+    caminho: 'C:\\Program Files\\Geeks3D\\FurMark2_x64\\_scores.csv',
+    nome: '_scores.csv',
+    modificadoEm: '2026-12-08T20:00:00.000Z',
+    tamanho: 300,
+  };
+
+  it('status: só "instalado" de verdade passa', () => {
+    const exe = 'C:\\Program Files\\Geeks3D\\FurMark2_x64\\furmark.exe';
+    expect(conferirStatusFurmark({ instalado: true, caminho: exe })).toEqual({ instalado: true, caminho: exe });
+    expect(conferirStatusFurmark({ instalado: 'sim' })).toEqual({ instalado: false, caminho: null });
+    expect(conferirStatusFurmark(null)).toEqual({ instalado: false, caminho: null });
+  });
+
+  it('fim: concluído com o _scores.csv; cancelado sem mensagem; o resto vira a mensagem simples', () => {
+    expect(conferirFimFurmark({ ok: true, arquivo: scores })).toEqual({ ok: true, arquivo: scores });
+    expect(conferirFimFurmark({ ok: true, arquivo: { ...scores, tamanho: -1 } })).toEqual({ ok: false, erro: ERRO_FURMARK });
+    expect(conferirFimFurmark({ ok: false, cancelado: true })).toEqual({ ok: false, cancelado: true });
+    expect(conferirFimFurmark({ ok: false })).toEqual({ ok: false, erro: ERRO_FURMARK });
+    expect(conferirFimFurmark('x')).toEqual({ ok: false, erro: ERRO_FURMARK });
+    expect(ERRO_FURMARK).toBe('O FurMark fechou sem gravar a pontuação. Rode de novo ou solte o arquivo.');
+  });
+
+  it('a plataforma repassa o comando e não estoura se a ponte falhar', async () => {
+    let cancelou = false;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        furmarkStatus: async () => {
+          throw new Error('ipc');
+        },
+        rodarFurmark: async () => ({ ok: true, arquivo: scores }),
+        cancelarFurmark: async () => {
+          cancelou = true;
+        },
+      }),
+    );
+    expect(await plataforma.furmarkStatus?.()).toEqual({ instalado: false, caminho: null });
+    expect(await plataforma.rodarFurmark?.()).toEqual({ ok: true, arquivo: scores });
+    await plataforma.cancelarFurmark?.();
+    expect(cancelou).toBe(true);
+
+    // O cancelar recusado pelo processo principal não vira rejeição sem tratamento no renderer.
+    const recusa = criarPlataformaElectron(
+      ponteFalsa({
+        cancelarFurmark: async () => {
+          throw new Error('ipc');
+        },
+      }),
+    );
+    await expect(recusa.cancelarFurmark?.()).resolves.toBeUndefined();
+  });
+});
+
+describe('condições lidas do Windows (v0.9.1)', () => {
+  it('confere: texto curto passa, o resto vira null', () => {
+    expect(conferirCondicoes({ planoEnergia: 'Desempenho Máximo', driverGpu: 'AMD Software 26.11.2' })).toEqual({
+      planoEnergia: 'Desempenho Máximo',
+      driverGpu: 'AMD Software 26.11.2',
+    });
+    expect(conferirCondicoes({ planoEnergia: '  ', driverGpu: 'x'.repeat(101) })).toEqual({ planoEnergia: null, driverGpu: null });
+    expect(conferirCondicoes({ planoEnergia: 3, driverGpu: null })).toEqual({ planoEnergia: null, driverGpu: null });
+    expect(conferirCondicoes('x')).toEqual({ planoEnergia: null, driverGpu: null });
+  });
+
+  it('lê de novo a cada chamada e não estoura se a ponte falhar', async () => {
+    let chamadas = 0;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        lerCondicoes: async () => {
+          chamadas++;
+          return { planoEnergia: 'Equilibrado', driverGpu: 'NVIDIA 566.14' };
+        },
+      }),
+    );
+    expect(await plataforma.lerCondicoesDoPc?.()).toEqual({ planoEnergia: 'Equilibrado', driverGpu: 'NVIDIA 566.14' });
+    await plataforma.lerCondicoesDoPc?.();
+    expect(chamadas).toBe(2);
+
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const falha = criarPlataformaElectron(
+      ponteFalsa({
+        lerCondicoes: async () => {
+          throw new Error('ipc');
+        },
+      }),
+    );
+    expect(await falha.lerCondicoesDoPc?.()).toEqual({ planoEnergia: null, driverGpu: null });
+    aviso.mockRestore();
   });
 });

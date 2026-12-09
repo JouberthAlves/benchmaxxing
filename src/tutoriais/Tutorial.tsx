@@ -100,9 +100,61 @@ export function BotaoSiteOficial({ programa, nome }: { programa: IdBateria; nome
 }
 
 /**
- * B · "Como pegar o arquivo": bloco recolhível dentro de cada teste da bateria (e no Cyberpunk 2077),
- * fechado por padrão. `abertoSozinho` (o item ficou pendente depois da procura do app) abre de saída.
- * "Abrir a pasta" só no desktop.
+ * O miolo do "Como pegar o arquivo": os passos, o print (ou o desenho) e o pé com "Abrir a pasta" (só
+ * no desktop) e a nota. v0.9.1: separado do recolhível, pro item da bateria abrir o mesmo bloco pelo
+ * gatilho dele ("Ver como ›").
+ */
+export function ComoPegarCorpo({ programa, pastaLog }: { programa: IdBateria | 'cyberpunk'; pastaLog?: string }) {
+  const plataforma = usePlataforma();
+  const tutorial = COMO_PEGAR[programa];
+  const [erroPasta, setErroPasta] = useState('');
+  const abrirPasta = plataforma.abrirPastaDoPrograma;
+  const pasta = tutorial.pasta;
+
+  return (
+    <>
+      <div className={tutorial.desenho ? 'como-corpo' : 'como-corpo como-corpo--so-texto'}>
+        <ListaPassos passos={tutorial.passos} pastaLog={pastaLog} />
+        {tutorial.desenho ? <Desenho desenho={tutorial.desenho} /> : null}
+      </div>
+      {(abrirPasta && pasta) || tutorial.nota ? (
+        <div className="como-pe">
+          {abrirPasta && pasta ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="como-abrir"
+              onClick={() => {
+                setErroPasta('');
+                abrirPasta(pasta, pastaLog).catch(() =>
+                  setErroPasta('Não deu pra abrir a pasta: ela ainda não existe neste PC ou foi movida.'),
+                );
+              }}
+            >
+              {comPastaLog(tutorial.rotuloPasta ?? 'Abrir a pasta', pastaLog)}
+            </Button>
+          ) : null}
+          {tutorial.nota ? (
+            <p className="mudo como-nota">
+              <TextoMarcado texto={tutorial.nota} />
+            </p>
+          ) : null}
+          {erroPasta ? (
+            <p className="campo-erro como-erro" role="alert">
+              {erroPasta}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * B · "Como pegar o arquivo": bloco recolhível, fechado por padrão. `abertoSozinho` (o jogo ficou
+ * pendente depois da procura do app) abre de saída. v0.9.1: a bateria usa o `ComoPegarCorpo` com o
+ * recolhível dela (abre só o teste da vez); aqui fica o do Cyberpunk 2077, no passo dos jogos.
  */
 export function ComoPegarArquivo({
   programa,
@@ -113,7 +165,6 @@ export function ComoPegarArquivo({
   pastaLog?: string;
   abertoSozinho?: boolean;
 }) {
-  const plataforma = usePlataforma();
   const tutorial = COMO_PEGAR[programa];
   const [aberto, setAberto] = useState(abertoSozinho);
   // Quando passa a "abrir sozinho" (a procura terminou e o item continuou pendente), abre; fechar à
@@ -123,9 +174,6 @@ export function ComoPegarArquivo({
     setAbertoSozinhoAntes(abertoSozinho);
     if (abertoSozinho) setAberto(true);
   }
-  const [erroPasta, setErroPasta] = useState('');
-  const abrirPasta = plataforma.abrirPastaDoPrograma;
-  const pasta = tutorial.pasta;
 
   return (
     <Collapsible open={aberto} onOpenChange={setAberto} className="como">
@@ -136,40 +184,7 @@ export function ComoPegarArquivo({
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="como-conteudo">
-        <div className={tutorial.desenho ? 'como-corpo' : 'como-corpo como-corpo--so-texto'}>
-          <ListaPassos passos={tutorial.passos} pastaLog={pastaLog} />
-          {tutorial.desenho ? <Desenho desenho={tutorial.desenho} /> : null}
-        </div>
-        {(abrirPasta && pasta) || tutorial.nota ? (
-          <div className="como-pe">
-            {abrirPasta && pasta ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="como-abrir"
-                onClick={() => {
-                  setErroPasta('');
-                  abrirPasta(pasta, pastaLog).catch(() =>
-                    setErroPasta('Não deu pra abrir a pasta: ela ainda não existe neste PC ou foi movida.'),
-                  );
-                }}
-              >
-                {comPastaLog(tutorial.rotuloPasta ?? 'Abrir a pasta', pastaLog)}
-              </Button>
-            ) : null}
-            {tutorial.nota ? (
-              <p className="mudo como-nota">
-                <TextoMarcado texto={tutorial.nota} />
-              </p>
-            ) : null}
-            {erroPasta ? (
-              <p className="campo-erro como-erro" role="alert">
-                {erroPasta}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+        <ComoPegarCorpo programa={programa} pastaLog={pastaLog} />
       </CollapsibleContent>
     </Collapsible>
   );

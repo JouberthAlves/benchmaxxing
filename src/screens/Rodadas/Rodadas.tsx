@@ -27,7 +27,12 @@ function resumoCondicoes(c: Condicoes): string {
   return [
     c.gabineteFechado ? 'gabinete fechado' : 'gabinete aberto',
     c.planoEnergia ? `plano ${c.planoEnergia}` : null,
-    c.versaoDriverGpu ? `driver ${c.versaoDriverGpu}` : null,
+    // v0.9.1: o driver lido do Windows sem o pacote já vem como "driver 32.0…" (sem repetir a palavra).
+    c.versaoDriverGpu
+      ? /^driver\s/i.test(c.versaoDriverGpu)
+        ? c.versaoDriverGpu
+        : `driver ${c.versaoDriverGpu}`
+      : null,
     c.perfilBios ? `BIOS ${c.perfilBios}` : null,
     c.ambienteC !== undefined ? `${c.ambienteC} °C no ambiente` : null,
     c.programasFechados ? 'programas fechados' : 'programas abertos',

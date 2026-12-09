@@ -8,7 +8,7 @@ import { mediasDoPerfil, referenciasDoPerfil, ultimaRodada } from '../../data/de
 import { CERTIFICACOES } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
 import { descricaoJogo } from '../../domain/jogos';
-import { chipsetDaPlaca } from '../../domain/nota';
+import { chipsetDaPlaca, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
@@ -43,6 +43,8 @@ interface ItemPc {
   semChipset?: boolean;
   /** "Acima ou abaixo da média" da última rodada (CPU, GPU e o disco testado). */
   medias?: LinhaMedia[];
+  /** v0.9.1, só GPU: "Melhor que 62% das …" da última rodada. */
+  entreIguais?: string;
   /** A peça atual (pra a busca marcar a "Atual"). */
   atual?: { nome: string; baseId?: string };
   /** Valor medido na última rodada (referência dos "similares" quando a peça está fora da base). */
@@ -75,6 +77,7 @@ function itensDe(
       detalhe: detalhePeca(s.gpu),
       fora: semBaseId(s.gpu),
       medias: medias.gpu,
+      entreIguais: medias.gpuEntreIguais,
       atual: s.gpu,
       referencia: referencias.gpu,
     },
@@ -245,6 +248,11 @@ export function MeuPc() {
                     </span>
                     <span className="meupc-detalhe">{item.detalhe}</span>
                     {item.medias ? <LinhaDaMedia medias={item.medias} /> : null}
+                    {item.entreIguais ? (
+                      <span className="meupc-media" title={TITULO_ENTRE_IGUAIS}>
+                        {item.entreIguais}
+                      </span>
+                    ) : null}
                   </span>
                   <Button
                     type="button"

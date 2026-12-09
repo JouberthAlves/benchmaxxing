@@ -22,6 +22,7 @@ import {
   raiz,
   ROTULO_NOTA,
   textoNotaGeral,
+  TITULO_ENTRE_IGUAIS,
   type NotaDaRodada,
 } from '../../domain/nota';
 import type { NotaPeca, SpecsPerfil } from '../../domain/tipos';
@@ -32,6 +33,11 @@ interface Props {
 }
 
 const fmtFator = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** A frase termina em ponto (a do "Poucos resultados…" já vem com ele). */
+function comPonto(texto: string): string {
+  return texto.endsWith('.') ? texto : `${texto}.`;
+}
 
 /**
  * Nota do seu PC (v0.9.0): a mesma tela nos dois modos. A rodada escolhida (padrão: a última), a
@@ -184,6 +190,12 @@ function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
         {n.medias?.find((m) => m.aviso) ? (
           <p className="nota-item-media cor-aviso">
             <strong className="nota-item-media-aviso">{n.medias.find((m) => m.aviso)?.aviso}</strong>
+          </p>
+        ) : null}
+        {/* v0.9.1: "entre iguais" (GPU dedicada medida), depois da linha da média. */}
+        {n.entreIguais ? (
+          <p className="nota-item-media" title={TITULO_ENTRE_IGUAIS}>
+            {comPonto(n.entreIguais)}
           </p>
         ) : null}
         {n.avisos?.map((a) => (

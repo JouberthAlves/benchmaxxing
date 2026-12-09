@@ -1,0 +1,8 @@
+[
+ {
+  "id": "amd-radeon-teste-c",
+  "modelo": "AMD Radeon Teste C",
+  "extras": { "idsEnviosUsados": [301, 302, 303, 304] },
+  "metricas": [{ "id": "furmark2_gl_1080p", "valor": 3600.5, "medianaProvisoria": null }]
+ }
+]

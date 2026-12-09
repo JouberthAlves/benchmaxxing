@@ -125,8 +125,14 @@
   overflow-wrap: anywhere;
 }
 
-.prep-item .desenho {
+.prep-item .desenho,
+.prep-item .prints {
   margin-top: 4px;
+}
+
+/* v0.9.1: o print não passa da largura real (o do FurMark 2 é alto). */
+.prep-item .prints {
+  max-width: 400px;
 }
 
 .prep-pasta {

@@ -285,7 +285,8 @@
   min-width: 0;
 }
 
-/* "Versão do programa" (opcional) e o aviso do arquivo guardado, em cada teste da bateria. */
+/* "Versão do programa" (opcional, embaixo do "Digitar resultado"/"Editar números") e o aviso do
+   arquivo guardado, em cada teste da bateria. */
 .bench-versao {
   max-width: 20rem;
 }
@@ -295,48 +296,7 @@
   overflow-wrap: anywhere;
 }
 
-/* v0.8.0: números lidos do arquivo, avisos e erro da leitura, embaixo do item (e do jogo). */
-.bench-lidos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 6px 16px;
-  margin: 0;
-  min-width: 0;
-}
-
-.bench-lido {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.875rem;
-  min-width: 0;
-}
-
-.bench-lido dt {
-  color: var(--muted);
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.bench-lido dd {
-  margin: 0;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.bench-lido-editado {
-  color: var(--aviso);
-  font-size: 0.75rem;
-}
-
-.bench-lidos-vazio {
-  font-size: 0.875rem;
-}
-
+/* v0.8.0: avisos e erro da leitura, embaixo do item (e do jogo). */
 .bench-avisos {
   margin: 0;
   padding-left: 1.1rem;
@@ -795,4 +755,199 @@
   background: var(--sel);
   color: var(--muted);
   scale: 1;
+}
+
+/* v0.9.1: "Rodar pelo app" do FurMark 2 (a mensagem de falha ocupa a linha inteira). */
+.bench-furmark-erro {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* v0.9.1: tela da bateria, opção B ("só o próximo aberto")          */
+/* ---------------------------------------------------------------- */
+
+/* Cada teste numa caixa; o da vez com borda --brand. */
+.bateria {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bateria > .bench,
+.bateria > .bench:first-child {
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  transition: border-color 120ms var(--curva);
+}
+
+.bateria > .bench--vez {
+  border-color: var(--brand);
+}
+
+/* A linha do item: nome, descrição curta ou resumo, etiqueta e os links. Quebra em vez de rolar. */
+.bench-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.bench-linha .bench-nome {
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.bench-topo {
+  min-width: 0;
+}
+
+.bench-topo .bench-mede {
+  margin-top: 2px;
+}
+
+.bench-curta {
+  flex: 1 1 12rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* A etiqueta do da vez: "agora", na cor da marca. */
+.etiqueta--vez {
+  border-color: var(--brand);
+  color: var(--brand-hi);
+}
+
+/* O resumo do item feito ("single 559,6 · multi 6.049,1"). */
+.bench-resumo {
+  flex: 1 1 14rem;
+  min-width: 0;
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.bench-resumo-editado {
+  color: var(--aviso);
+  font-size: 0.75rem;
+}
+
+.bench-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* "Editar números", "Trocar arquivo" e "Ver como ›": links pequenos (botões de texto). */
+.bench-link {
+  color: var(--brand-hi);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.bench-link:enabled:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+/* Desabilitado (lendo o arquivo): cara de texto parado, não de link. Fora de camada, esta regra vence
+   o utilitário do Button, então a cor do desabilitado precisa vir daqui. */
+.bench-link:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+.bench-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.bench-ver-como {
+  margin-left: auto;
+}
+
+.bench-ver-como-seta {
+  transform: rotate(-90deg);
+  transition: transform 160ms var(--curva);
+}
+
+.bench-ver-como[data-state='open'] .bench-ver-como-seta {
+  transform: rotate(0deg);
+}
+
+/* "Digitar resultado"/"Editar números" aberto: o formulário e a versão do programa. */
+.bench-editar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* O passo a passo abre e fecha com movimento curto de altura e opacidade (instantâneo com
+   movimento reduzido: tokens.css zera as animações, e o Radix monta e desmonta na hora). O clip com
+   margem deixa aparecer o anel de foco dos botões de dentro. */
+.bateria .como-conteudo {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+.bateria .como-conteudo[data-state='open'] {
+  animation: bench-como-abrir 180ms var(--curva);
+}
+
+.bateria .como-conteudo[data-state='closed'] {
+  animation: bench-como-fechar 140ms var(--curva);
+}
+
+@keyframes bench-como-abrir {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes bench-como-fechar {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* v0.9.1: o driver da GPU com o "Ler de novo" embaixo, e o valor de hoje no checklist quando mudou. */
+.condicoes-driver {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.condicoes-reler {
+  align-self: flex-start;
+}
+
+.checklist-hoje {
+  color: var(--aviso);
 }

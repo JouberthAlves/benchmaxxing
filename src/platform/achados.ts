@@ -12,7 +12,8 @@ function ehTexto(v: unknown): v is string {
   return typeof v === 'string' && v !== '' && v.length <= MAX_TEXTO;
 }
 
-function arquivoAchado(v: unknown): ArquivoAchado | null {
+/** Um arquivo achado com a forma certa (caminho, nome, data ISO e tamanho), ou null. */
+export function arquivoAchado(v: unknown): ArquivoAchado | null {
   if (typeof v !== 'object' || v === null) return null;
   const { caminho, nome, modificadoEm, tamanho } = v as Record<string, unknown>;
   if (!ehTexto(caminho) || !ehTexto(nome) || !ehTexto(modificadoEm) || Number.isNaN(Date.parse(modificadoEm))) return null;

@@ -18,7 +18,11 @@ export const PASTA_LOG_PADRAO = 'Documentos\\logs';
 export const PASTA_FURMARK = 'C:\\Program Files\\Geeks3D\\FurMark2_x64';
 export const PASTA_CYBERPUNK = 'Documentos\\CD Projekt Red\\Cyberpunk 2077\\benchmarkResults\\benchmark_<data>';
 
-/** Quais desenhos existem (components em `desenhos.tsx`) e o número de cada alvo marcado. */
+/**
+ * O que ilustra o tutorial e o número de cada alvo marcado (o número do passo que cita o alvo).
+ * v0.9.1: HWiNFO, CPU-Z, FurMark 2 e CrystalDiskMark são prints reais (posições em `prints.ts`); o
+ * Cyberpunk 2077 é desenho (`DesenhoJanela.tsx`).
+ */
 export type DesenhoTutorial =
   | { programa: 'hwinfo'; alvos: { log: number } }
   | { programa: 'cpuz'; alvos: { aba?: number; bench?: number; numeros?: number; stress?: number; versao?: number } }
@@ -165,17 +169,14 @@ export const COMO_PEGAR: Readonly<Record<IdBateria | 'cyberpunk', ComoPegar>> = 
     titulo: 'Como pegar os números',
     passos: [
       { texto: 'Aba **Bench** → botão **Bench CPU**.' },
-      {
-        texto:
-          'Os números ficam em **This Processor**: **CPU Single Thread** e **CPU Multi Thread**. Digite aqui em **Digitar resultado**.',
-      },
+      { texto: 'Anote os números de **This Processor**: **CPU Single Thread** e **CPU Multi Thread**.' },
       {
         texto:
           'Depois, **Stress CPU** por **10 minutos** e pare: é o trecho do log que dá a temperatura de carga do processador.',
       },
       {
         texto:
-          'Anote a **CPUID Benchmark Version** (embaixo da janela) em **Versão do benchmark**: ela precisa ser a mesma entre rodadas.',
+          'Em **Digitar resultado**, digite os números e a **CPUID Benchmark Version** (embaixo da janela) em **Versão do benchmark**: ela precisa ser a mesma entre rodadas.',
       },
     ],
     desenho: { programa: 'cpuz', alvos: { aba: 1, bench: 1, numeros: 2, stress: 3, versao: 4 } },
