@@ -15,7 +15,7 @@ function baseSintetica(): BaseBlender {
     cpus: {
       'topo-amd-ryzen-9-9950x3d2': { valor: 1600, amostra: 12, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'AMD Ryzen 9 9950X3D2 16-Core Processor' },
       'amd-ryzen-7-5700x': { valor: 400, amostra: 5, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'AMD Ryzen 7 5700X 8-Core Processor' },
-      'amd-ryzen-3-3200g': { valor: 100, amostra: 4, selo: 'estimativa', sistema: 'todos', nomeOpenData: 'AMD Ryzen 3 3200G with Radeon Vega Graphics' },
+      'amd-ryzen-3-3200g': { valor: 100, amostra: 4, selo: 'estimativa', sistema: 'linux', nomeOpenData: 'AMD Ryzen 3 3200G with Radeon Vega Graphics' },
     },
     gpus: {
       'geforce-rtx-5090': { valor: 16000, amostra: 200, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'NVIDIA GeForce RTX 5090', tipoDispositivo: 'OPTIX' },
@@ -23,7 +23,7 @@ function baseSintetica(): BaseBlender {
         valor: 4000,
         amostra: 1,
         selo: 'estimativa',
-        sistema: 'todos',
+        sistema: 'windows',
         nomeOpenData: 'AMD Radeon RX 9060 XT',
         tipoDispositivo: 'HIP',
         compartilhadaCom: ['amd-radeon-rx-9060-xt-8gb'],
@@ -111,31 +111,41 @@ describe('validarBaseBlender', () => {
     expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra: 4 })))).toBe(
       'Referência inválida do processador amd-ryzen-7-5700x: o selo não bate com a amostra (4 execuções).',
     );
-    expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra: 4, selo: 'estimativa', sistema: 'todos' })))).toBeNull();
+    expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra: 4, selo: 'estimativa', sistema: 'windows' })))).toBeNull();
     expect(erroDe(com((b) => (gpu9060(b).selo = 'fonte-unica')))).toBe(
       'Referência inválida da placa de vídeo amd-radeon-rx-9060-xt-16gb: o selo não bate com a amostra (1 execução).',
     );
     expect(erroDe(com((b) => (cpu5700x(b).selo = 'firme')))).toMatch(/selo não bate/);
   });
 
-  it('referência: sistema windows ou todos', () => {
-    expect(erroDe(com((b) => (cpu5700x(b).sistema = 'linux')))).toBe(
-      'Referência inválida do processador amd-ryzen-7-5700x: o sistema tem de ser windows ou todos.',
+  it('referência: sistema windows ou linux (todos, mac e outros: erro)', () => {
+    const erro = 'Referência inválida do processador amd-ryzen-7-5700x: o sistema tem de ser windows ou linux.';
+    // 'todos' era o sistema antigo (mistura de sistemas): não vale mais. Mac nunca entra.
+    for (const v of ['todos', 'macos', 'darwin', 'Windows', 'LINUX', '', undefined, 1]) {
+      expect(erroDe(com((b) => (cpu5700x(b).sistema = v))), String(v)).toBe(erro);
+    }
+    expect(erroDe(com((b) => (gpu9060(b).sistema = 'todos')))).toBe(
+      'Referência inválida da placa de vídeo amd-radeon-rx-9060-xt-16gb: o sistema tem de ser windows ou linux.',
     );
+    expect(erroDe(com((b) => (cpu5700x(b).sistema = 'linux')))).toBeNull();
+    expect(erroDe(com((b) => (gpu9060(b).sistema = 'linux')))).toBeNull();
   });
 
-  it("referência: sistema 'windows' só com 5 execuções ou mais (com menos, é 'todos')", () => {
-    const erro = 'Referência inválida do processador amd-ryzen-7-5700x: o sistema windows precisa de 5 execuções ou mais.';
-    for (const amostra of [1, 4]) {
-      expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra, selo: 'estimativa' })))).toBe(erro);
-      expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra, selo: 'estimativa', sistema: 'todos' })))).toBeNull();
+  it('referência: qualquer amostra vale nos dois sistemas (sem o mínimo antigo de 5 pro Windows)', () => {
+    for (const sistema of ['windows', 'linux']) {
+      for (const amostra of [1, 4]) {
+        expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra, selo: 'estimativa', sistema }))), `${sistema} ${amostra}`).toBeNull();
+        expect(erroDe(com((b) => Object.assign(gpu9060(b), { amostra, selo: 'estimativa', sistema }))), `${sistema} ${amostra}`).toBeNull();
+      }
+      for (const amostra of [5, 900]) {
+        expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra, selo: 'fonte-unica', sistema }))), `${sistema} ${amostra}`).toBeNull();
+      }
     }
-    // 5 é o mínimo do Windows; 'todos' com 5 ou mais também vale (Windows com menos de 5).
-    expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra: 5, selo: 'fonte-unica', sistema: 'windows' })))).toBeNull();
-    expect(erroDe(com((b) => Object.assign(cpu5700x(b), { amostra: 9, selo: 'fonte-unica', sistema: 'todos' })))).toBeNull();
-    expect(erroDe(com((b) => Object.assign(gpu9060(b), { sistema: 'windows' })))).toBe(
-      'Referência inválida da placa de vídeo amd-radeon-rx-9060-xt-16gb: o sistema windows precisa de 5 execuções ou mais.',
-    );
+    // A base sintética já tem uma placa no Windows com 1 execução e um processador do Linux.
+    const b = baseSintetica();
+    expect(b.gpus['amd-radeon-rx-9060-xt-16gb']).toMatchObject({ sistema: 'windows', amostra: 1 });
+    expect(b.cpus['amd-ryzen-3-3200g']).toMatchObject({ sistema: 'linux' });
+    expect(erroDe(b)).toBeNull();
   });
 
   it('referência: nome no Open Data não vazio', () => {

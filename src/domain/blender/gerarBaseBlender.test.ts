@@ -27,6 +27,7 @@ import {
   montarBaseBlender,
   MOTIVOS_PULO,
   normalizarNome,
+  sistemaDe,
   TEXTO_IGPU_SEM_SUPORTE as IGPU_DO_SCRIPT,
   TEXTO_POLARIS_SEM_SUPORTE as POLARIS_DO_SCRIPT,
   textoDaBaseBlender,
@@ -126,8 +127,8 @@ function exec(r: unknown, vistos?: Set<string>): ExecucaoOpenData {
   return e;
 }
 
-function agregado(tipo: TipoUsado, nome: string, todos: number[], windows: number[] = todos): AgregadoOpenData {
-  return { chave: `${tipo}|${nome}`, tipo, nome, todos, windows };
+function agregado(tipo: TipoUsado, nome: string, windows: number[], linux: number[] = []): AgregadoOpenData {
+  return { chave: `${tipo}|${nome}`, tipo, nome, windows, linux };
 }
 
 /** Agregados mínimos pras âncoras existirem (9950X3D e 5090, 5 no Windows cada). */
@@ -234,7 +235,7 @@ describe('execucaoDoRegistro', () => {
       item('junkshop', { spm: 20.222, nome: 'AMD Ryzen(TM) 7  5700X' }),
       item('classroom', { spm: 30.333, nome: 'AMD Ryzen(TM) 7  5700X' }),
     ]);
-    expect(execucaoDoRegistro(r)).toEqual({ id: 'a', tipo: 'CPU', nome: 'AMD Ryzen 7 5700X', windows: true, total: 60.67 });
+    expect(execucaoDoRegistro(r)).toEqual({ id: 'a', tipo: 'CPU', nome: 'AMD Ryzen 7 5700X', sistema: 'windows', total: 60.67 });
   });
 
   it('aceita a linha do .jsonl como texto; linha que não é JSON → json', () => {
@@ -242,18 +243,41 @@ describe('execucaoDoRegistro', () => {
     expect(pulado('{"id": "x", "data": [')).toBe('json');
   });
 
-  it('windows pelo system_info.system do 1º item (/windows/i)', () => {
-    expect(exec(completo('a', { sistema: 'Linux' })).windows).toBe(false);
-    expect(exec(completo('a', { sistema: 'Darwin' })).windows).toBe(false);
-    expect(exec(completo('a', { sistema: 'windows 11' })).windows).toBe(true);
+  it('sistema pelo system_info.system do 1º item: Windows ou Linux', () => {
+    expect(exec(completo('a', { sistema: 'Linux' })).sistema).toBe('linux');
+    expect(exec(completo('a', { sistema: 'windows 11' })).sistema).toBe('windows');
+    expect(exec(completo('a', { sistema: 'Windows' })).sistema).toBe('windows');
     // Vale o 1º item do registro (ordem de data), não o da cena monster.
     const misto = (primeiro: string, resto: string) =>
       registro('a', [item('classroom', { sistema: primeiro }), item('junkshop', { sistema: resto }), item('monster', { sistema: resto })]);
-    expect(exec(misto('Windows', 'Linux')).windows).toBe(true);
-    expect(exec(misto('Linux', 'Windows')).windows).toBe(false);
+    expect(exec(misto('Windows', 'Linux')).sistema).toBe('windows');
+    expect(exec(misto('Linux', 'Windows')).sistema).toBe('linux');
+    expect(pulado(misto('Darwin', 'Windows'))).toBe('sistema');
     // Item de outra versão antes dos do 4.5.0 não conta: o 1º é o 1º do 4.5.0.
     const outraVersaoAntes = registro('a', [item('monster', { versao: '4.4.0', sistema: 'Linux' }), ...CENAS_BLENDER.map((c) => item(c))]);
-    expect(exec(outraVersaoAntes).windows).toBe(true);
+    expect(exec(outraVersaoAntes).sistema).toBe('windows');
+  });
+
+  it('sistema: Mac (Darwin), outro sistema ou sem o campo → pulado (Mac nunca entra)', () => {
+    expect(pulado(completo('a', { sistema: 'Darwin' }))).toBe('sistema');
+    expect(pulado(completo('a', { sistema: 'FreeBSD' }))).toBe('sistema');
+    expect(pulado(completo('a', { sistema: '' }))).toBe('sistema');
+    const semSistema = registro('a', CENAS_BLENDER.map((c) => ({ ...item(c), system_info: {} })));
+    expect(pulado(semSistema)).toBe('sistema');
+    const semSystemInfo = registro('a', CENAS_BLENDER.map((c) => ({ ...item(c), system_info: undefined })));
+    expect(pulado(semSystemInfo)).toBe('sistema');
+  });
+
+  it('sistemaDe: /windows/i → windows; /linux/i → linux; resto null', () => {
+    expect(sistemaDe('Windows')).toBe('windows');
+    expect(sistemaDe('WINDOWS 10')).toBe('windows');
+    expect(sistemaDe('Linux')).toBe('linux');
+    expect(sistemaDe('linux-6.8')).toBe('linux');
+    expect(sistemaDe('Darwin')).toBeNull();
+    expect(sistemaDe('macOS')).toBeNull();
+    expect(sistemaDe('')).toBeNull();
+    expect(sistemaDe(null)).toBeNull();
+    expect(sistemaDe(7)).toBeNull();
   });
 
   it('schema: schema_version diferente de v4 ou data que não é lista', () => {
@@ -317,49 +341,122 @@ describe('execucaoDoRegistro', () => {
     expect(pulado(completo('a', { tipo: 'CUDA' }), vistos)).toBe('tipo');
     expect(pulado(registro('a', [item('monster'), item('junkshop')]), vistos)).toBe('cenas');
     expect(pulado(completo('a', { spm: 0 }), vistos)).toBe('amostras');
+    expect(pulado(completo('a', { sistema: 'Darwin' }), vistos)).toBe('sistema');
     expect(pulado(completo('a'), vistos)).toBe('duplicado');
+    // Execução do Mac não entra nos vistos: o mesmo id no Windows depois vale.
+    expect(pulado(completo('mac', { sistema: 'Darwin' }), vistos)).toBe('sistema');
+    expect(exec(completo('mac'), vistos).id).toBe('mac');
     expect(exec(completo('b'), vistos).id).toBe('b');
   });
 
-  it('a ordem dos motivos é a do spec', () => {
-    expect([...MOTIVOS_PULO]).toEqual(['json', 'schema', 'versao', 'cenas', 'tipo', 'multiplos', 'amostras', 'duplicado']);
+  it('a ordem dos motivos é a da 7.1, com `sistema` (decisão 4 da 13b) entre `amostras` e `duplicado`', () => {
+    expect([...MOTIVOS_PULO]).toEqual(['json', 'schema', 'versao', 'cenas', 'tipo', 'multiplos', 'amostras', 'sistema', 'duplicado']);
     // Um registro com dois problemas fica no primeiro motivo.
     expect(pulado(registro('a', [item('monster', { tipo: 'CUDA' }), item('junkshop', { tipo: 'CUDA' })]))).toBe('cenas');
+    // Mac com amostras zeradas: amostras vem antes de sistema.
+    expect(pulado(completo('a', { sistema: 'Darwin', spm: 0 }))).toBe('amostras');
   });
 });
 
 describe('agregar', () => {
-  it('junta por tipo|nome, com a lista de todos e a do Windows, em ordem de chave', () => {
+  it('junta por tipo|nome, com a lista do Windows e a do Linux, em ordem de chave', () => {
     const ag = agregar([
-      { id: '1', tipo: 'OPTIX', nome: 'B', windows: true, total: 10 },
-      { id: '2', tipo: 'CPU', nome: 'A', windows: false, total: 5 },
-      { id: '3', tipo: 'OPTIX', nome: 'B', windows: false, total: 20 },
-      { id: '4', tipo: 'HIP', nome: 'B', windows: true, total: 7 },
+      { id: '1', tipo: 'OPTIX', nome: 'B', sistema: 'windows', total: 10 },
+      { id: '2', tipo: 'CPU', nome: 'A', sistema: 'linux', total: 5 },
+      { id: '3', tipo: 'OPTIX', nome: 'B', sistema: 'linux', total: 20 },
+      { id: '4', tipo: 'HIP', nome: 'B', sistema: 'windows', total: 7 },
+      { id: '5', tipo: 'OPTIX', nome: 'B', sistema: 'windows', total: 30 },
     ]);
     expect(ag).toEqual([
-      { chave: 'CPU|A', tipo: 'CPU', nome: 'A', todos: [5], windows: [] },
-      { chave: 'HIP|B', tipo: 'HIP', nome: 'B', todos: [7], windows: [7] },
-      { chave: 'OPTIX|B', tipo: 'OPTIX', nome: 'B', todos: [10, 20], windows: [10] },
+      { chave: 'CPU|A', tipo: 'CPU', nome: 'A', windows: [], linux: [5] },
+      { chave: 'HIP|B', tipo: 'HIP', nome: 'B', windows: [7], linux: [] },
+      { chave: 'OPTIX|B', tipo: 'OPTIX', nome: 'B', windows: [10, 30], linux: [20] },
     ]);
+  });
+
+  it('execução de outro sistema (chamada direta) não entra nem cria agregado', () => {
+    const mac = { id: '1', tipo: 'CPU', nome: 'A', sistema: 'mac', total: 5 } as unknown as ExecucaoOpenData;
+    expect(agregar([mac])).toEqual([]);
   });
 });
 
 describe('montarBaseBlender', () => {
-  it('referência: Windows com 5 ou mais → só o Windows; menos → todos os sistemas', () => {
+  it('referência: pelo menos 1 no Windows → só o Windows (o Linux não entra, nem sendo maioria)', () => {
     const { baseBlender } = montar([
       ...ANCORAS,
-      agregado('CPU', 'AMD Ryzen 7 5700X 8-Core Processor', [1, 2, 3, 4, 5, 90, 91], [1, 2, 3, 4, 5]),
-      agregado('CPU', 'AMD Ryzen 9 5950X 16-Core Processor', [10, 20, 30, 40, 50, 60], [10, 20, 30, 40]),
+      agregado('CPU', 'AMD Ryzen 7 5700X 8-Core Processor', [1, 2, 3, 4, 5], [90, 91]),
+      agregado('CPU', 'AMD Ryzen 9 5950X 16-Core Processor', [10, 20, 30, 40], [50, 60, 70, 80, 90]),
+      // 1 no Windows e 10 no Linux: vale o Windows, estimativa.
+      agregado('CPU', 'AMD Ryzen 5 5600G with Radeon Graphics', [7], [100, 110, 120, 130, 140, 150, 160, 170, 180, 190]),
     ]);
-    expect(baseBlender.cpus['amd-ryzen-7-5700x']).toMatchObject({ valor: 3, amostra: 5, sistema: 'windows', selo: 'fonte-unica' });
-    // 4 no Windows: todos os 6 sistemas; 6 ≥ 5 → fonte única.
-    expect(baseBlender.cpus['amd-ryzen-9-5950x']).toMatchObject({ valor: 35, amostra: 6, sistema: 'todos', selo: 'fonte-unica' });
+    expect(baseBlender.cpus['amd-ryzen-7-5700x']).toEqual({
+      valor: 3,
+      amostra: 5,
+      selo: 'fonte-unica',
+      sistema: 'windows',
+      nomeOpenData: 'AMD Ryzen 7 5700X 8-Core Processor',
+    });
+    // 4 no Windows: estimativa do Windows (a regra antiga juntava os 9 de todos os sistemas).
+    expect(baseBlender.cpus['amd-ryzen-9-5950x']).toMatchObject({ valor: 25, amostra: 4, sistema: 'windows', selo: 'estimativa' });
+    expect(baseBlender.cpus['amd-ryzen-5-5600g']).toMatchObject({ valor: 7, amostra: 1, sistema: 'windows', selo: 'estimativa' });
   });
 
-  it('selo: 1 a 4 execuções = estimativa; peça sem execução fica sem referência', () => {
-    const { baseBlender } = montar([...ANCORAS, agregado('CPU', 'AMD Ryzen 5 5600G with Radeon Graphics', [1, 2, 3, 4], [])]);
-    expect(baseBlender.cpus['amd-ryzen-5-5600g']).toMatchObject({ amostra: 4, selo: 'estimativa', sistema: 'todos' });
+  it('referência: sem nenhuma no Windows → mediana do Linux, selo pela amostra do Linux', () => {
+    const { baseBlender } = montar([
+      ...ANCORAS,
+      agregado('CPU', 'AMD Ryzen 9 5950X 16-Core Processor', [], [10, 20, 30, 40, 50, 60]),
+      agregado('CPU', 'AMD Ryzen 5 5600G with Radeon Graphics', [], [1, 2, 3, 4]),
+    ]);
+    expect(baseBlender.cpus['amd-ryzen-9-5950x']).toEqual({
+      valor: 35,
+      amostra: 6,
+      selo: 'fonte-unica',
+      sistema: 'linux',
+      nomeOpenData: 'AMD Ryzen 9 5950X 16-Core Processor',
+    });
+    expect(baseBlender.cpus['amd-ryzen-5-5600g']).toMatchObject({ valor: 2.5, amostra: 4, selo: 'estimativa', sistema: 'linux' });
+  });
+
+  it('selo: 1 a 4 execuções = estimativa; peça sem execução (ou com agregado vazio) fica sem referência', () => {
+    const { baseBlender } = montar([
+      ...ANCORAS,
+      agregado('CPU', 'AMD Ryzen 5 5600G with Radeon Graphics', [1, 2, 3, 4]),
+      agregado('CPU', 'AMD Ryzen 3 1200 Quad-Core Processor', [], []),
+    ]);
+    expect(baseBlender.cpus['amd-ryzen-5-5600g']).toMatchObject({ amostra: 4, selo: 'estimativa', sistema: 'windows' });
     expect(baseBlender.cpus['amd-ryzen-3-1200']).toBeUndefined();
+  });
+
+  it('nomeOpenData: o nome com mais execuções no sistema usado (não no total)', () => {
+    const { baseBlender, cobertura } = montar([
+      ...ANCORAS,
+      agregado('CPU', 'AMD Ryzen 7 5700X 8-Core Processor', [300]),
+      agregado('CPU', 'AMD Ryzen 7 5700X', [], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+    ]);
+    expect(baseBlender.cpus['amd-ryzen-7-5700x']).toMatchObject({ valor: 300, amostra: 1, sistema: 'windows', nomeOpenData: 'AMD Ryzen 7 5700X 8-Core Processor' });
+    expect(cobertura.cpus.find((l) => l.id === 'amd-ryzen-7-5700x')).toMatchObject({ nWindows: 1, nLinux: 10 });
+  });
+
+  it('nomeOpenData: empate no sistema usado → o de mais execuções no total', () => {
+    const { baseBlender } = montar([
+      ...ANCORAS,
+      agregado('CPU', 'AMD Ryzen 7 5700X', [300]),
+      agregado('CPU', 'AMD Ryzen 7 5700X 8-Core Processor', [310], [1, 2]),
+    ]);
+    // Sem o desempate pelo total, a ordem alfabética escolheria 'AMD Ryzen 7 5700X'.
+    expect(baseBlender.cpus['amd-ryzen-7-5700x']?.nomeOpenData).toBe('AMD Ryzen 7 5700X 8-Core Processor');
+  });
+
+  it('cobertura: não casados somam Windows + Linux em n, guardam nLinux e ordenam por n', () => {
+    const { cobertura } = montar([
+      ...ANCORAS,
+      agregado('HIP', 'AMD Radeon Sintetica A', [1, 1], []),
+      agregado('HIP', 'AMD Radeon Sintetica B', [1], [1, 1, 1]),
+    ]);
+    expect(cobertura.naoCasados.HIP).toEqual([
+      { nome: 'AMD Radeon Sintetica B', n: 4, nWindows: 1, nLinux: 3 },
+      { nome: 'AMD Radeon Sintetica A', n: 2, nWindows: 2, nLinux: 0 },
+    ]);
   });
 
   it('vários nomes da mesma peça: junta as listas antes da mediana (nunca média de medianas)', () => {
@@ -615,9 +712,9 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
 
   it('conta os registros, as execuções e um pulado de cada motivo (linha vazia não conta)', () => {
     expect(r.contagens).toEqual({
-      registros: 45,
-      execucoes: 37,
-      pulados: { json: 1, schema: 1, versao: 1, cenas: 1, tipo: 1, multiplos: 1, amostras: 1, duplicado: 1 },
+      registros: 55,
+      execucoes: 46,
+      pulados: { json: 1, schema: 1, versao: 1, cenas: 1, tipo: 1, multiplos: 1, amostras: 1, sistema: 1, duplicado: 1 },
     });
   });
 
@@ -630,7 +727,34 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
       nomeOpenData: 'AMD Ryzen 7 5700X 8-Core Processor',
     });
     const linha = r.cobertura.cpus.find((l) => l.id === 'amd-ryzen-7-5700x');
-    expect(linha).toMatchObject({ nWindows: 5, nTodos: 7 });
+    expect(linha).toMatchObject({ nWindows: 5, nLinux: 2 });
+  });
+
+  it('5950X: 1 no Windows e 10 no Linux → vale o Windows, estimativa', () => {
+    expect(base.cpus['amd-ryzen-9-5950x']).toEqual({
+      valor: 2000,
+      amostra: 1,
+      selo: 'estimativa',
+      sistema: 'windows',
+      nomeOpenData: 'AMD Ryzen 9 5950X 16-Core Processor',
+    });
+    expect(r.cobertura.cpus.find((l) => l.id === 'amd-ryzen-9-5950x')).toMatchObject({ nWindows: 1, nLinux: 10 });
+  });
+
+  it('5600G só no Linux → mediana do Linux, sistema linux', () => {
+    expect(base.cpus['amd-ryzen-5-5600g']).toEqual({
+      valor: 200,
+      amostra: 1,
+      selo: 'estimativa',
+      sistema: 'linux',
+      nomeOpenData: 'AMD Ryzen 5 5600G with Radeon Graphics',
+    });
+  });
+
+  it('Ryzen 3 1200 só no Mac → pulado por sistema, sem referência e fora do relatório', () => {
+    expect(base.cpus['amd-ryzen-3-1200']).toBeUndefined();
+    expect(r.cobertura.cpus.find((l) => l.id === 'amd-ryzen-3-1200')).toMatchObject({ nWindows: 0, nLinux: 0, referencia: null });
+    expect(r.relatorio.dispositivos.some((d) => d.nome.includes('1200'))).toBe(false);
   });
 
   it('âncoras: 9950X3D (não o Threadripper nem o 5950X estimativa) e RTX 5090', () => {
@@ -639,7 +763,9 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
       gpu: { id: 'geforce-rtx-5090', valor: 20400 },
     });
     expect(base.cpus['amd-ryzen-threadripper-7980x']?.valor).toBe(3020);
-    expect(base.cpus['amd-ryzen-9-5950x']).toMatchObject({ valor: 2050, amostra: 2, selo: 'estimativa', sistema: 'todos' });
+    // O 5950X tem 11 execuções (1 Windows + 10 Linux, mediana do Linux 2550): pela regra antiga de todos os
+    // sistemas viraria fonte única e âncora; pela nova é estimativa do Windows.
+    expect(base.cpus['amd-ryzen-9-5950x']).toMatchObject({ valor: 2000, amostra: 1, selo: 'estimativa', sistema: 'windows' });
   });
 
   it('9950X3D: o registro com um item de outra versão junto vale', () => {
@@ -661,8 +787,8 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
     ]);
   });
 
-  it('RTX 3060: o 8 GB e o 12 GB casam com o mesmo nome (todos os sistemas, estimativa) e ficam compartilhadas', () => {
-    const esperado = { valor: 6200, amostra: 3, selo: 'estimativa', sistema: 'todos', nomeOpenData: 'NVIDIA GeForce RTX 3060', tipoDispositivo: 'OPTIX' };
+  it('RTX 3060: o 8 GB e o 12 GB casam com o mesmo nome (2 no Windows, o Linux fica de fora) e ficam compartilhadas', () => {
+    const esperado = { valor: 6100, amostra: 2, selo: 'estimativa', sistema: 'windows', nomeOpenData: 'NVIDIA GeForce RTX 3060', tipoDispositivo: 'OPTIX' };
     expect(base.gpus['geforce-rtx-3060-12gb']).toEqual({ ...esperado, compartilhadaCom: ['geforce-rtx-3060-8gb'] });
     expect(base.gpus['geforce-rtx-3060-8gb']).toEqual({ ...esperado, compartilhadaCom: ['geforce-rtx-3060-12gb'] });
   });
@@ -679,7 +805,7 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
   });
 
   it('5600G (with Radeon Graphics) casa; o 1200 fica sem referência; RX 580 e iGPU sem suporte', () => {
-    expect(base.cpus['amd-ryzen-5-5600g']).toMatchObject({ valor: 200, amostra: 1, sistema: 'todos' });
+    expect(base.cpus['amd-ryzen-5-5600g']).toMatchObject({ valor: 200, amostra: 1, sistema: 'linux' });
     expect(base.cpus['amd-ryzen-3-1200']).toBeUndefined();
     expect(base.semSuporteGpu['amd-radeon-rx-580']).toBe(TEXTO_POLARIS_SEM_SUPORTE);
     expect(base.semSuporteGpu['radeon-vega-7-ryzen-5-5600g']).toBe(TEXTO_IGPU_SEM_SUPORTE);
@@ -714,27 +840,37 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
     expect(r.relatorio.proveniencia.fonte).toContain('Open Data');
     expect(r.relatorio.proveniencia.fonte).toContain('CC0');
     const filtros = r.relatorio.filtros.join(' ');
-    for (const trecho of ['v4', '4.5.0', 'monster', 'junkshop', 'classroom', 'CPU', 'OPTIX', 'HIP', 'ONEAPI', 'CUDA']) {
+    for (const trecho of ['v4', '4.5.0', 'monster', 'junkshop', 'classroom', 'CPU', 'OPTIX', 'HIP', 'ONEAPI', 'CUDA', 'Windows', 'Linux', 'Darwin']) {
       expect(filtros).toContain(trecho);
     }
     expect(r.relatorio.contagens).toEqual(r.contagens);
     const d5700 = r.relatorio.dispositivos.find((d) => d.nome === 'AMD Ryzen 7 5700X 8-Core Processor');
-    expect(d5700).toEqual({ tipo: 'CPU', nome: 'AMD Ryzen 7 5700X 8-Core Processor', todos: { n: 7, mediana: 330 }, windows: { n: 5, mediana: 320 } });
+    expect(d5700).toEqual({ tipo: 'CPU', nome: 'AMD Ryzen 7 5700X 8-Core Processor', windows: { n: 5, mediana: 320 }, linux: { n: 2, mediana: 405 } });
     const d4090 = r.relatorio.dispositivos.find((d) => d.nome === 'NVIDIA GeForce RTX 4090');
-    expect(d4090).toEqual({ tipo: 'OPTIX', nome: 'NVIDIA GeForce RTX 4090', todos: { n: 1, mediana: 15000 }, windows: { n: 1, mediana: 15000 } });
+    expect(d4090).toEqual({ tipo: 'OPTIX', nome: 'NVIDIA GeForce RTX 4090', windows: { n: 1, mediana: 15000 }, linux: { n: 0, mediana: null } });
+    const d5950 = r.relatorio.dispositivos.find((d) => d.nome === 'AMD Ryzen 9 5950X 16-Core Processor');
+    expect(d5950).toEqual({ tipo: 'CPU', nome: 'AMD Ryzen 9 5950X 16-Core Processor', windows: { n: 1, mediana: 2000 }, linux: { n: 10, mediana: 2550 } });
+    const d5600g = r.relatorio.dispositivos.find((d) => d.nome === 'AMD Ryzen 5 5600G with Radeon Graphics');
+    expect(d5600g).toEqual({ tipo: 'CPU', nome: 'AMD Ryzen 5 5600G with Radeon Graphics', windows: { n: 0, mediana: null }, linux: { n: 1, mediana: 200 } });
     expect(r.relatorio.dispositivos).toHaveLength(12);
   });
 
   it('cobertura: tabela das peças, sem referência, sem suporte e os não casados por tipo', () => {
     const md = r.textoCobertura;
-    expect(md).toContain('| amd-ryzen-7-5700x | Ryzen 7 5700X | AMD Ryzen 7 5700X 8-Core Processor | 5 | 7 | 320 | fonte única |  |');
-    expect(md).toContain('| geforce-rtx-3060-8gb | GeForce RTX 3060 8 GB | NVIDIA GeForce RTX 3060 | 2 | 3 | 6200 | estimativa (todos os sistemas) | geforce-rtx-3060-12gb |');
+    expect(md).toContain('| id | nome | nome no Open Data | n Windows | n Linux | valor | selo | compartilhada com |');
+    expect(md).toContain('| amd-ryzen-7-5700x | Ryzen 7 5700X | AMD Ryzen 7 5700X 8-Core Processor | 5 | 2 | 320 | fonte única |  |');
+    expect(md).toContain('| amd-ryzen-9-5950x | Ryzen 9 5950X | AMD Ryzen 9 5950X 16-Core Processor | 1 | 10 | 2000 | estimativa |  |');
+    expect(md).toContain('| amd-ryzen-5-5600g | Ryzen 5 5600G | AMD Ryzen 5 5600G with Radeon Graphics | 0 | 1 | 200 | estimativa (Linux) |  |');
+    expect(md).toContain('| amd-ryzen-3-1200 | Ryzen 3 1200 |  | 0 | 0 |  |  |  |');
+    expect(md).toContain('| geforce-rtx-3060-8gb | GeForce RTX 3060 8 GB | NVIDIA GeForce RTX 3060 | 2 | 1 | 6100 | estimativa | geforce-rtx-3060-12gb |');
+    expect(md).toContain('sistema 1, duplicado 1.');
+    expect(md).not.toContain('todos os sistemas');
     expect(md).toContain('## Sem referência\n\n- `amd-ryzen-3-1200` (Ryzen 3 1200)\n- `geforce-gtx-1060-3gb` (GeForce GTX 1060 3 GB)\n');
     expect(md).toContain(`- \`amd-radeon-rx-580\`: ${TEXTO_POLARIS_SEM_SUPORTE}`);
     expect(md).toContain(`- \`radeon-vega-7-ryzen-5-5600g\`: ${TEXTO_IGPU_SEM_SUPORTE}`);
-    expect(md).toContain('### OPTIX\n\n| nome no Open Data | n todos | n Windows |\n|---|---:|---:|\n| NVIDIA GeForce RTX 4090 | 1 | 1 |');
+    expect(md).toContain('### OPTIX\n\n| nome no Open Data | n Windows | n Linux |\n|---|---:|---:|\n| NVIDIA GeForce RTX 4090 | 1 | 0 |');
     expect(md).toContain('### CPU\n\nNenhum.');
-    expect(r.cobertura.naoCasados.OPTIX).toEqual([{ nome: 'NVIDIA GeForce RTX 4090', n: 1, nWindows: 1 }]);
+    expect(r.cobertura.naoCasados.OPTIX).toEqual([{ nome: 'NVIDIA GeForce RTX 4090', n: 1, nWindows: 1, nLinux: 0 }]);
     expect(md.endsWith('\n')).toBe(true);
   });
 
@@ -742,7 +878,7 @@ describe('gerarBaseBlender sobre o mini snapshot sintético', async () => {
     const extras = Array.from({ length: 35 }, (_, i) => agregado('HIP', `AMD Radeon Sintetica ${String(i).padStart(2, '0')}`, Array.from({ length: i + 1 }, () => 1)));
     const { cobertura } = montar([...ANCORAS, ...extras]);
     expect(cobertura.naoCasados.HIP).toHaveLength(30);
-    expect(cobertura.naoCasados.HIP[0]).toEqual({ nome: 'AMD Radeon Sintetica 34', n: 35, nWindows: 35 });
+    expect(cobertura.naoCasados.HIP[0]).toEqual({ nome: 'AMD Radeon Sintetica 34', n: 35, nWindows: 35, nLinux: 0 });
     expect(cobertura.naoCasados.HIP[29]?.n).toBe(6);
   });
 

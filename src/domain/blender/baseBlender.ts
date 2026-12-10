@@ -8,7 +8,8 @@ import { VERSAO_BLENDER, type BaseBlender, type ReferenciaBlender, type Referenc
 
 /** Os backends de placa de vídeo que a base aceita (nunca CUDA nem METAL). */
 const TIPOS_GPU: readonly string[] = ['OPTIX', 'HIP', 'ONEAPI'];
-const SISTEMAS: readonly string[] = ['windows', 'todos'];
+/** Windows quando o modelo tem pelo menos 1 execução nele; senão Linux (Mac nunca entra). */
+const SISTEMAS: readonly string[] = ['windows', 'linux'];
 
 /** Execuções a partir das quais a referência é "fonte única" (1 a 4 = estimativa). */
 const AMOSTRA_FONTE_UNICA = 5;
@@ -24,9 +25,8 @@ function problemaDaReferencia(v: unknown, gpu: boolean): string | null {
   if (!ehNumero(v.amostra) || !Number.isInteger(v.amostra) || v.amostra < 1) return 'a amostra tem de ser um inteiro de 1 ou mais';
   const seloCerto = v.amostra >= AMOSTRA_FONTE_UNICA ? 'fonte-unica' : 'estimativa';
   if (v.selo !== seloCerto) return `o selo não bate com a amostra (${v.amostra} ${v.amostra === 1 ? 'execução' : 'execuções'})`;
-  if (!SISTEMAS.includes(v.sistema as string)) return 'o sistema tem de ser windows ou todos';
-  // 'windows' só com 5 execuções ou mais no Windows; com menos, a referência usa todos os sistemas.
-  if (v.sistema === 'windows' && v.amostra < AMOSTRA_FONTE_UNICA) return 'o sistema windows precisa de 5 execuções ou mais';
+  // Qualquer amostra vale nos dois sistemas: o Windows entra com 1 execução ou mais (decisão de 2026-12-10).
+  if (!SISTEMAS.includes(v.sistema as string)) return 'o sistema tem de ser windows ou linux';
   if (!ehTexto(v.nomeOpenData)) return 'falta o nome no Open Data';
   const comp = v.compartilhadaCom;
   if (comp !== undefined && !(Array.isArray(comp) && comp.every(ehTexto))) return 'compartilhadaCom tem de ser uma lista de textos';
@@ -58,7 +58,7 @@ function problemaDaAncora(v: unknown, lista: Record<string, unknown>, gpu: boole
 /**
  * Confere a base Blender inteira (a forma de `BaseBlender`). O erro diz o primeiro problema achado:
  * versão do Blender, data, snapshot, cada referência (valor, amostra, selo coerente com a amostra,
- * sistema ('windows' só com 5 execuções ou mais), nome no Open Data, compartilhadaCom e, na GPU, o
+ * sistema (windows ou linux), nome no Open Data, compartilhadaCom e, na GPU, o
  * backend), as âncoras e as sem suporte.
  */
 export function validarBaseBlender(dados: unknown): { ok: true; base: BaseBlender } | { ok: false; erro: string } {

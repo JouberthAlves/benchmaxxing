@@ -16,6 +16,7 @@ import type { NotaPeca, SpecsPerfil } from '../tipos';
 import {
   AVISO_BLENDER_GPU,
   AVISO_COMPARTILHADA,
+  AVISO_LINUX,
   avisoNotaIncompletaBlender,
   medidasBlenderDaRodada,
   notaCpuBlender,
@@ -39,7 +40,7 @@ const BB: BaseBlender = {
   cpus: {
     'topo-amd-ryzen-9-9950x3d2': { valor: 1600, amostra: 12, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'AMD Ryzen 9 9950X3D2 16-Core Processor' },
     'amd-ryzen-7-5700x': { valor: 400, amostra: 5, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'AMD Ryzen 7 5700X 8-Core Processor' },
-    'amd-ryzen-3-3200g': { valor: 100, amostra: 4, selo: 'estimativa', sistema: 'todos', nomeOpenData: 'AMD Ryzen 3 3200G with Radeon Vega Graphics' },
+    'amd-ryzen-3-3200g': { valor: 100, amostra: 4, selo: 'estimativa', sistema: 'linux', nomeOpenData: 'AMD Ryzen 3 3200G with Radeon Vega Graphics' },
   },
   gpus: {
     'geforce-rtx-5090': { valor: 16000, amostra: 200, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: 'NVIDIA GeForce RTX 5090', tipoDispositivo: 'OPTIX' },
@@ -47,7 +48,7 @@ const BB: BaseBlender = {
       valor: 4000,
       amostra: 1,
       selo: 'estimativa',
-      sistema: 'todos',
+      sistema: 'windows',
       nomeOpenData: 'AMD Radeon RX 9060 XT',
       tipoDispositivo: 'HIP',
       compartilhadaCom: ['amd-radeon-rx-9060-xt-8gb'],
@@ -173,15 +174,20 @@ describe('notaCpuBlender', () => {
     expect(n.avisos).toBeUndefined();
   });
 
-  it('pela base estimativa (todos os sistemas): selo estimativa; build não diz "a rodada não tem"', () => {
+  it('pela base estimativa do Linux: selo estimativa, "no Linux" e o aviso; build não diz "a rodada não tem"', () => {
     const n = notaCpuBlender({ ref: ref3200g, modelo: 'x', nomeBase: 'Ryzen 3 3200G', build: true }, BB);
-    expect(n).toMatchObject({ nota: 2500, selo: 'estimativa', seloBase: 'estimativa' });
-    expect(n.explicacao).toBe('Média pública do Ryzen 3 3200G no Blender 4.5.0: 100 (4 execuções no Open Data, todos os sistemas). Topo: 1.600.');
+    expect(n).toMatchObject({ nota: 2500, selo: 'estimativa', seloBase: 'estimativa', avisos: [AVISO_LINUX] });
+    expect(n.explicacao).toBe('Média pública do Ryzen 3 3200G no Blender 4.5.0: 100 (4 execuções no Open Data, no Linux). Topo: 1.600.');
+    expect(n.explicacao).not.toContain('todos os sistemas');
     // Amostra 1: "execução", no singular; 1.234 com o separador do pt-BR.
     const uma = notaCpuBlender({ ref: { ...ref3200g, amostra: 1 } as NonNullable<typeof ref3200g>, modelo: 'x', nomeBase: 'Ryzen 3 3200G', build: true }, BB);
-    expect(uma.explicacao).toBe('Média pública do Ryzen 3 3200G no Blender 4.5.0: 100 (1 execução no Open Data, todos os sistemas). Topo: 1.600.');
+    expect(uma.explicacao).toBe('Média pública do Ryzen 3 3200G no Blender 4.5.0: 100 (1 execução no Open Data, no Linux). Topo: 1.600.');
     const muitas = notaCpuBlender({ ref: { ...ref5700x, amostra: 1234 } as NonNullable<typeof ref5700x>, modelo: 'x', nomeBase: 'Ryzen 7 5700X', build: true }, BB);
     expect(muitas.explicacao).toBe('Média pública do Ryzen 7 5700X no Blender 4.5.0: 400 (1.234 execuções no Open Data). Topo: 1.600.');
+    // Windows com 1 execução: sem "no Linux" e sem o aviso.
+    const win1 = notaCpuBlender({ ref: { ...ref5700x, amostra: 1, selo: 'estimativa' } as NonNullable<typeof ref5700x>, modelo: 'x', nomeBase: 'Ryzen 7 5700X', build: true }, BB);
+    expect(win1.explicacao).toBe('Média pública do Ryzen 7 5700X no Blender 4.5.0: 400 (1 execução no Open Data). Topo: 1.600.');
+    expect(win1.avisos).toBeUndefined();
   });
 
   it('referência compartilhada usada pela base: aviso; medida, sem o aviso', () => {
@@ -189,6 +195,22 @@ describe('notaCpuBlender', () => {
     expect(notaCpuBlender({ ref: comp, modelo: 'x' }, BB).avisos).toEqual([AVISO_COMPARTILHADA]);
     expect(notaCpuBlender({ pontos: 400, ref: comp, modelo: 'x' }, BB).avisos).toBeUndefined();
     expect(notaCpuBlender({ ref: { ...comp, compartilhadaCom: [] }, modelo: 'x' }, BB).avisos).toBeUndefined();
+  });
+
+  it('referência do Linux: aviso só pela base (fonte única também); medida, sem o aviso nem "no Linux"', () => {
+    const linux = { ...ref5700x, sistema: 'linux' } as NonNullable<typeof ref5700x>;
+    const pelaBase = notaCpuBlender({ ref: linux, modelo: 'x', nomeBase: 'Ryzen 7 5700X' }, BB);
+    expect(pelaBase).toMatchObject({ selo: 'pela-base', seloBase: 'fonte-unica', avisos: [AVISO_LINUX] });
+    expect(pelaBase.explicacao).toBe(
+      'Média pública do Ryzen 7 5700X no Blender 4.5.0: 400 (5 execuções no Open Data, no Linux) (a rodada não tem o Blender no processador). Topo: 1.600.',
+    );
+    const medida = notaCpuBlender({ pontos: 400, ref: linux, modelo: 'x', nomeBase: 'Ryzen 7 5700X' }, BB);
+    expect(medida.selo).toBe('medida');
+    expect(medida.avisos).toBeUndefined();
+    expect(medida.explicacao).not.toContain('Linux');
+    // Linux e compartilhada: os dois avisos, compartilhada primeiro.
+    const ambos = notaCpuBlender({ ref: { ...linux, compartilhadaCom: ['amd-ryzen-7-5800x'] }, modelo: 'x' }, BB);
+    expect(ambos.avisos).toEqual([AVISO_COMPARTILHADA, AVISO_LINUX]);
   });
 
   it('sem medição e sem referência: sem-dado (peso mantido, nota 0)', () => {
@@ -247,15 +269,27 @@ describe('notaGpuBlender', () => {
   it('pela base: selo pela referência, aviso de compartilhada; o texto igual ao da CPU (sem backend nem aviso do Blender)', () => {
     const n = notaGpuBlender({ ref: ref9060, modelo: 'x', nomeBase: 'Radeon RX 9060 XT 16 GB' }, BB);
     expect(n).toMatchObject({ nota: 5000, selo: 'estimativa', seloBase: 'estimativa', avisos: [AVISO_COMPARTILHADA] });
-    // Amostra 1: "execução", no singular.
+    // Amostra 1 (no Windows): "execução", no singular.
     expect(n.explicacao).toBe(
-      'Média pública da Radeon RX 9060 XT 16 GB no Blender 4.5.0: 4.000 (1 execução no Open Data, todos os sistemas) ' +
+      'Média pública da Radeon RX 9060 XT 16 GB no Blender 4.5.0: 4.000 (1 execução no Open Data) ' +
         '(a rodada não tem o Blender na placa de vídeo). Topo: 16.000.',
     );
     const build = notaGpuBlender({ ref: ref5090, modelo: 'x', nomeBase: 'GeForce RTX 5090', build: true }, BB);
     expect(build).toMatchObject({ nota: 10000, selo: 'pela-base', seloBase: 'fonte-unica' });
     expect(build.avisos).toBeUndefined();
     expect(build.explicacao).toBe('Média pública da GeForce RTX 5090 no Blender 4.5.0: 16.000 (200 execuções no Open Data). Topo: 16.000.');
+  });
+
+  it('pela base com referência do Linux: "no Linux" e o aviso (junto do de compartilhada); medida, sem', () => {
+    const linux = { ...ref9060, sistema: 'linux' } as NonNullable<typeof ref9060>;
+    const n = notaGpuBlender({ ref: linux, modelo: 'x', nomeBase: 'Radeon RX 9060 XT 16 GB', build: true }, BB);
+    expect(n).toMatchObject({ nota: 5000, selo: 'estimativa', avisos: [AVISO_COMPARTILHADA, AVISO_LINUX] });
+    expect(n.explicacao).toBe('Média pública da Radeon RX 9060 XT 16 GB no Blender 4.5.0: 4.000 (1 execução no Open Data, no Linux). Topo: 16.000.');
+    const soLinux = notaGpuBlender({ ref: { ...linux, compartilhadaCom: [] }, modelo: 'x' }, BB);
+    expect(soLinux.avisos).toEqual([AVISO_LINUX]);
+    const medida = notaGpuBlender({ pontos: 4000, ref: linux, tipoMedido: 'HIP', modelo: 'x' }, BB);
+    expect(medida.avisos).toBeUndefined();
+    expect(medida.explicacao).not.toContain('Linux');
   });
 
   it('sem suporte e nada medido: sem-dado com o motivo, mesmo com referência', () => {
@@ -280,6 +314,7 @@ describe('notaGpuBlender', () => {
   it('as constantes de texto', () => {
     expect(AVISO_BLENDER_GPU).toBe('O Blender mede a placa renderizando cenas 3D, não em jogo: a ordem das placas pode mudar nos jogos.');
     expect(AVISO_COMPARTILHADA).toBe('O Open Data junta este modelo com outro parecido: a média vale para os dois.');
+    expect(AVISO_LINUX).toBe('Nota feita com resultados do Linux: este modelo não tem resultados do Windows no Open Data.');
   });
 });
 
@@ -392,6 +427,10 @@ describe('notasDoPcBlender', () => {
     expect(t.fonte?.explicacao).toContain('com o vídeo integrado');
     const semMapa = porTipo(notasDoPcBlender(specs3200g, {}, { ...BB, semSuporteGpu: {} }));
     expect(semMapa.gpu?.explicacao).toBe(`${TEXTO_IGPU_SEM_SUPORTE} A bateria Blender não dá nota de placa de vídeo pra este PC.`);
+    // O 3200G da base sintética só tem referência do Linux: pela base, o aviso; medido, não.
+    expect(semMapa.cpu).toMatchObject({ selo: 'estimativa', avisos: [AVISO_LINUX] });
+    expect(semMapa.cpu?.explicacao).toContain('(4 execuções no Open Data, no Linux)');
+    expect(t.cpu?.avisos).toBeUndefined();
     // Vídeo integrado fora da base de peças (só o nome lido, que pode ser RDNA): o texto que não diz Vega.
     const lido = notasDoPcBlender(
       { ...specs3200g, cpu: { tipo: 'cpu', nome: 'Processador X', detalhes: {} }, gpu: { tipo: 'gpu', nome: 'AMD Radeon(TM) Graphics', detalhes: {} } },

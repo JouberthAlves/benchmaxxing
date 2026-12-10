@@ -2,14 +2,14 @@
  * A base Blender versionada (`src/data/base/blender.json`), gerada pelo `scripts/gerar-base-blender.mjs`
  * do snapshot CC0 do Open Data (baixado à mão em 2026-12-10). Confere as regras que valem pra qualquer
  * snapshot: passa no validador, só tem peças da base de peças, as sem suporte estão no mapa, as âncoras
- * são as da regra e o ranking Blender põe cada build dentro ou fora com o motivo.
+ * são as da regra e as 16 builds do ranking Blender têm referência.
  */
 import { describe, expect, it } from 'vitest';
 import dados from '../../data/base/blender.json';
 import { BASE, cpuPorId, gpuPorId } from '../base';
 import { DEFS_BUILDS } from '../builds';
 import { validarBaseBlender } from './baseBlender';
-import { rankingBlender } from './buildsBlender';
+import { DEFS_BUILDS_BLENDER, rankingBlender } from './buildsBlender';
 import { TEXTO_IGPU_SEM_SUPORTE, TEXTO_POLARIS_SEM_SUPORTE, VERSAO_BLENDER, type BaseBlender } from './tipos';
 
 const IDS_POLARIS = ['amd-radeon-rx-570', 'amd-radeon-rx-580', 'amd-radeon-rx-580-2048sp', 'amd-radeon-rx-590'];
@@ -68,11 +68,12 @@ describe('base Blender versionada', () => {
     expect(c?.compartilhadaCom).toEqual(['amd-radeon-rx-9060-xt-16gb']);
   });
 
-  it('ranking Blender: cada build dentro ou fora com motivo; vídeo integrado fora; Threadripper acima do topo', () => {
+  it('ranking Blender (builds-blender.json): as 16 builds entram, nenhuma fica de fora; Threadripper acima do topo', () => {
     const r = rankingBlender(base());
-    expect(r.builds.length + r.fora.length).toBe(DEFS_BUILDS.length);
-    for (const f of r.fora) expect(f.motivo, f.id).not.toBe('');
-    for (const d of DEFS_BUILDS.filter((x) => x.igpu)) expect(r.fora.map((f) => f.id), d.id).toContain(d.id);
+    expect(r.fora).toEqual([]);
+    expect(r.builds.map((b) => b.id)).toEqual(DEFS_BUILDS_BLENDER.map((d) => d.id));
+    // Mesma escada da Clássica: mesmo número de builds.
+    expect(r.builds).toHaveLength(DEFS_BUILDS.length);
     const tr = r.builds.find((b) => b.threadripper);
     expect(tr?.faixa).toBe('acima');
     expect(tr?.acimaDoTopo).toBe(true);

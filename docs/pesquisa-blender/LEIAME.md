@@ -57,7 +57,7 @@ O que ele grava:
 | Arquivo | O que é |
 |---|---|
 | `src/data/base/blender.json` | A base que o app usa (vai pro git). |
-| `docs/pesquisa-blender/opendata-4.5.0.json` | De onde veio (arquivo, SHA-256, data), os filtros, as contagens de pulados e todos os dispositivos do Open Data com a mediana. |
+| `docs/pesquisa-blender/opendata-4.5.0.json` | De onde veio (arquivo, SHA-256, data), os filtros, as contagens de pulados e todos os dispositivos do Open Data com o número de execuções e a mediana no Windows e no Linux. |
 | `docs/pesquisa-blender/cobertura-4.5.0.md` | O relatório de cobertura (o próximo passo). |
 
 Rodar de novo no mesmo snapshot dá exatamente os mesmos arquivos.
@@ -67,23 +67,32 @@ Rodar de novo no mesmo snapshot dá exatamente os mesmos arquivos.
 - Só execuções do **Blender 4.5.0** com as **3 cenas** (monster, junkshop e classroom), num dispositivo
   só, em CPU, OptiX (NVIDIA), HIP (AMD) ou oneAPI (Intel). CUDA fica de fora: a bateria usa OptiX nas
   NVIDIA.
+- Só execuções no **Windows** ou no **Linux**. As do Mac (Darwin) e de outros sistemas ficam de fora
+  (contam como puladas por `sistema`).
 - A pontuação de uma execução é a soma das amostras por minuto das 3 cenas.
-- A referência de cada peça é a **mediana**: só do Windows quando há 5 execuções ou mais no Windows;
-  senão, de todos os sistemas (o relatório marca "todos os sistemas").
-- Selo: 5 execuções ou mais = **fonte única**; 1 a 4 = **estimativa**; nenhuma = sem referência.
+- A referência de cada peça é a **mediana**, de um sistema só:
+  - o modelo tem **pelo menos 1 execução no Windows** → mediana só do Windows (mesmo que o Linux tenha
+    mais execuções);
+  - **nenhuma no Windows** → mediana do Linux (o relatório marca "(Linux)", e a nota avisa que foi feita
+    com resultados do Linux);
+  - nenhuma nos dois → sem referência.
+- Selo, pelo número de execuções da mediana usada: 5 ou mais = **fonte única**; 1 a 4 = **estimativa**.
+  Exemplo: 1 execução no Windows e 10 no Linux dá a mediana do Windows, com selo estimativa.
 
 ## 4. Ler o relatório de cobertura
 
 Abra `docs/pesquisa-blender/cobertura-4.5.0.md`. Ele tem:
 
 1. **Processadores** e **Placas de vídeo**: cada peça da base do app, o nome que casou no Open Data, as
-   execuções no Windows e em todos os sistemas, o valor, o selo e com quem a referência é dividida.
-   Confira se o nome do Open Data é mesmo a peça certa.
+   execuções no Windows (`n Windows`) e no Linux (`n Linux`), o valor, o selo (com "(Linux)" quando a
+   referência veio do Linux) e com quem a referência é dividida. Confira se o nome do Open Data é mesmo
+   a peça certa.
 2. **Sem referência**: peças da base que não casaram com nenhum nome do Open Data.
 3. **Sem suporte no Blender 4.5**: os vídeos integrados Vega e as RX 570/580/590. Essas não têm nota
    Blender de placa de vídeo, e está certo assim.
 4. **Nomes do Open Data que não casaram**: os 30 mais frequentes de cada tipo (CPU, OPTIX, HIP,
-   ONEAPI). Se você vê ali o nome de uma peça que está em "Sem referência", é caso de apelido.
+   ONEAPI), com as execuções no Windows e no Linux. Se você vê ali o nome de uma peça que está em "Sem
+   referência", é caso de apelido.
 
 "Compartilhada com" quer dizer que o Open Data não separa os dois modelos (por exemplo, a RX 9060 XT
 de 8 GB e a de 16 GB aparecem com o mesmo nome). As duas ficam com o mesmo número, e o app avisa.
@@ -119,6 +128,8 @@ Depois disso, `src/data/base/blender.json` e os dois relatórios vão pro git ju
 
 - `Sem a data do snapshot`: passe `--data AAAA-MM-DD`.
 - `Âncora CPU não existe` / `Âncora GPU não existe`: nenhum processador (fora os Threadripper) ou
-  nenhuma placa teve 5 execuções ou mais. Quase sempre é o arquivo errado (snapshot vazio, cortado ou
-  de outra versão do Blender). Confira o `opendata-4.5.0.json` (contagens e dispositivos).
+  nenhuma placa teve selo fonte única (5 execuções ou mais no sistema usado). Quase sempre é o arquivo
+  errado (snapshot vazio, cortado ou de outra versão do Blender). Confira o `opendata-4.5.0.json` (contagens e dispositivos).
 - Muitos pulados por `json`: o `.jsonl` está cortado. Baixe e extraia de novo.
+- Pulados por `sistema`: é normal. São as execuções do Mac (e de sistemas que o Open Data não
+  identifica), que ficam de fora de propósito.

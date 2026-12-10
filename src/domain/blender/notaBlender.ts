@@ -48,6 +48,8 @@ import {
 export const AVISO_BLENDER_GPU =
   'O Blender mede a placa renderizando cenas 3D, não em jogo: a ordem das placas pode mudar nos jogos.';
 export const AVISO_COMPARTILHADA = 'O Open Data junta este modelo com outro parecido: a média vale para os dois.';
+/** Aviso da nota pela base quando a referência é do Linux (o modelo não tem nenhuma execução no Windows). */
+export const AVISO_LINUX = 'Nota feita com resultados do Linux: este modelo não tem resultados do Windows no Open Data.';
 /** Aviso da nota de GPU quando a placa (ou o vídeo integrado) não roda no Blender 4.5. */
 export const TEXTO_GPU_SEM_SUPORTE = 'Placa de vídeo sem suporte no Blender 4.5';
 
@@ -132,10 +134,10 @@ export function medidasBlenderDaRodada(r: { resultados: readonly { bench: string
 /* CPU e GPU                                                           */
 /* ------------------------------------------------------------------ */
 
-/** "(40 execuções no Open Data)", "(3 execuções no Open Data, todos os sistemas)" ou "(1 execução …)". */
+/** "(40 execuções no Open Data)", "(3 execuções no Open Data, no Linux)" ou "(1 execução …)". */
 function textoAmostra(ref: ReferenciaBlender): string {
   const execucoes = ref.amostra === 1 ? 'execução' : 'execuções';
-  return `(${num(ref.amostra)} ${execucoes} no Open Data${ref.sistema === 'todos' ? ', todos os sistemas' : ''})`;
+  return `(${num(ref.amostra)} ${execucoes} no Open Data${ref.sistema === 'linux' ? ', no Linux' : ''})`;
 }
 
 /** A linha "Blender" contra a média pública (só com a medição e a referência). */
@@ -269,7 +271,10 @@ function montarNota(
 ): NotaPeca {
   const pelaBase = medido === undefined && ref !== null;
   const medias = medido !== undefined && ref && comparavel ? linhaBlender(medido, ref, nome) : [];
-  const compartilhada = pelaBase && (ref.compartilhadaCom?.length ?? 0) > 0;
+  // Avisos só da nota tirada da referência: medida, ela vale pelo próprio número.
+  const avisos: string[] = [];
+  if (pelaBase && (ref.compartilhadaCom?.length ?? 0) > 0) avisos.push(AVISO_COMPARTILHADA);
+  if (pelaBase && ref.sistema === 'linux') avisos.push(AVISO_LINUX);
   return {
     tipo,
     nota: notaDePeca(10000 * raiz(valor, ancora)),
@@ -283,7 +288,7 @@ function montarNota(
     modelo,
     ...(pelaBase ? { seloBase: ref.selo } : {}),
     ...(medias.length > 0 ? { medias } : {}),
-    ...(compartilhada ? { avisos: [AVISO_COMPARTILHADA] } : {}),
+    ...(avisos.length > 0 ? { avisos } : {}),
   };
 }
 

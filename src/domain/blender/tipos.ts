@@ -101,8 +101,11 @@ export interface ReferenciaBlender {
   /** Execuções completas na mediana. */
   amostra: number;
   selo: SeloBlender;
-  /** 'windows' = só execuções no Windows (5 ou mais); 'todos' = todos os sistemas (Windows com menos de 5). */
-  sistema: 'windows' | 'todos';
+  /**
+   * 'windows' = execuções no Windows (há pelo menos uma); 'linux' = o modelo não tem nenhuma no Windows
+   * e vale o Linux, com aviso na nota (decisão do usuário, 2026-12-10). Mac fica fora.
+   */
+  sistema: 'windows' | 'linux';
   /** O nome do Open Data usado, já normalizado. */
   nomeOpenData: string;
   /** Outras peças da base com o mesmo nome no Open Data (ex.: RX 9060 XT 8 GB e 16 GB). */

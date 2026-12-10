@@ -1,14 +1,60 @@
 /**
- * Ranking Blender (v0.12.0): as builds do `builds.json` com a nota da bateria Blender (`notasDoPcBlender`
- * com os valores da base Blender e a temperatura de referência). A build de vídeo integrado, a de placa
- * sem suporte no Blender 4.5 e a de peça sem referência ficam fora, com o motivo.
+ * Ranking Blender (v0.12.0): as builds do `src/data/builds-blender.json` com a nota da bateria Blender
+ * (`notasDoPcBlender` com os valores da base Blender e a temperatura de referência). A lista é a mesma
+ * escada da Clássica com 4 trocas (decisão do usuário, 2026-12-10): nenhuma build de vídeo integrado
+ * nem de placa sem suporte no Blender 4.5. A regra de "fora do ranking" continua como proteção: vídeo
+ * integrado, placa sem suporte e peça sem referência ficam fora, com o motivo.
  */
+import dados from '../../data/builds-blender.json';
 import { BASE, cpuPorId, gpuPorId, type BaseDePecas } from '../base';
-import { DEFS_BUILDS, faixaDaNota, specsDaBuild, type BuildDaBase, type DefBuild } from '../builds';
-import { calcularNotaGeral, NOTA_MAXIMA } from '../nota';
+import { faixaDaNota, specsDaBuild, type BuildDaBase, type DefBuild } from '../builds';
+import { calcularNotaGeral, CHIPSETS, NOTA_MAXIMA } from '../nota';
+import { ehNumero, ehObjeto } from '../perfil';
 import { referenciaCpu, referenciaGpu } from './baseBlender';
 import { notasDoPcBlender } from './notaBlender';
 import type { BaseBlender } from './tipos';
+
+/* ------------------------------------------------------------------ */
+/* Lista de builds (conferida na carga, como o builds.ts confere a dele) */
+/* ------------------------------------------------------------------ */
+
+function ehTexto(v: unknown): v is string {
+  return typeof v === 'string' && v !== '';
+}
+
+/** A forma de uma build do JSON: ids em texto, só uma de `gpu`/`igpu`, RAM, placa (chipset conhecido) e fonte. */
+export function ehDefBuildBlender(v: unknown): v is DefBuild {
+  if (!ehObjeto(v) || !ehTexto(v.id) || !ehTexto(v.nome) || !ehTexto(v.cpu) || !ehTexto(v.disco)) return false;
+  if ((v.gpu === undefined) === (v.igpu === undefined)) return false;
+  if (v.gpu !== undefined && !ehTexto(v.gpu)) return false;
+  if (v.igpu !== undefined && !ehTexto(v.igpu)) return false;
+  const { ram, placa, fonte } = v;
+  return (
+    ehObjeto(ram) &&
+    ehNumero(ram.gb) &&
+    ehNumero(ram.mts) &&
+    ehNumero(ram.pentes) &&
+    (ram.ddr === 'DDR4' || ram.ddr === 'DDR5') &&
+    ehObjeto(placa) &&
+    ehTexto(placa.nome) &&
+    CHIPSETS.some((c) => c.chipset === placa.chipset) &&
+    ehObjeto(fonte) &&
+    ehNumero(fonte.watts) &&
+    ehTexto(fonte.selo)
+  );
+}
+
+const lidas: unknown = dados;
+if (!Array.isArray(lidas) || !lidas.every(ehDefBuildBlender)) {
+  throw new Error('src/data/builds-blender.json não tem a forma das builds.');
+}
+
+/** As builds do ranking Blender (builds-blender.json), na ordem da lista (a nota sobe com a lista). */
+export const DEFS_BUILDS_BLENDER: readonly DefBuild[] = lidas;
+
+/* ------------------------------------------------------------------ */
+/* Nota de cada build                                                  */
+/* ------------------------------------------------------------------ */
 
 /** Uma build que fica fora do ranking Blender, com o motivo. */
 export interface BuildForaBlender {
@@ -55,11 +101,14 @@ function ehFora(b: BuildDaBase | BuildForaBlender): b is BuildForaBlender {
   return 'motivo' in b;
 }
 
-/** As builds com nota Blender (na ordem do builds.json) e as que ficaram fora, com o motivo. */
+/**
+ * As builds com nota Blender (na ordem da lista; por padrão a do builds-blender.json) e as que ficaram
+ * fora, com o motivo.
+ */
 export function rankingBlender(
   baseBlender: BaseBlender,
   base: BaseDePecas = BASE,
-  defs: readonly DefBuild[] = DEFS_BUILDS,
+  defs: readonly DefBuild[] = DEFS_BUILDS_BLENDER,
 ): { builds: BuildDaBase[]; fora: BuildForaBlender[] } {
   const builds: BuildDaBase[] = [];
   const fora: BuildForaBlender[] = [];

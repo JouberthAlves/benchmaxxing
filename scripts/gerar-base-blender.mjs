@@ -22,9 +22,9 @@ export const CENAS = ['monster', 'junkshop', 'classroom'];
 export const TIPOS_USADOS = ['CPU', 'OPTIX', 'HIP', 'ONEAPI'];
 
 /** Os motivos de um registro do snapshot não virar execução, na ordem em que são conferidos. */
-export const MOTIVOS_PULO = ['json', 'schema', 'versao', 'cenas', 'tipo', 'multiplos', 'amostras', 'duplicado'];
+export const MOTIVOS_PULO = ['json', 'schema', 'versao', 'cenas', 'tipo', 'multiplos', 'amostras', 'sistema', 'duplicado'];
 
-/** Execuções no Windows a partir das quais a referência usa só o Windows; também o mínimo do selo fonte única. */
+/** Execuções na mediana a partir das quais o selo é fonte única (1 a 4 = estimativa). */
 export const MIN_FONTE_UNICA = 5;
 
 /** A placa âncora da GPU (a mesma regra da 0.9.0). */
@@ -144,8 +144,19 @@ function textoDe(v) {
 /* ------------------------------------------------------------------ */
 
 /**
+ * O sistema de uma execução pelo `system_info.system`: Windows ou Linux. Mac (Darwin), outro sistema ou
+ * sem o campo → null (a execução não entra; decisão do usuário de 2026-12-10).
+ */
+export function sistemaDe(texto) {
+  if (typeof texto !== 'string') return null;
+  if (/windows/i.test(texto)) return 'windows';
+  if (/linux/i.test(texto)) return 'linux';
+  return null;
+}
+
+/**
  * Um registro do snapshot (uma linha do .jsonl, como texto, ou já lida) vira uma execução completa do
- * Blender 4.5.0 (`{ id, tipo, nome, windows, total }`) ou `{ pulado: motivo }`. `vistos` guarda os ids
+ * Blender 4.5.0 (`{ id, tipo, nome, sistema, total }`) ou `{ pulado: motivo }`. `vistos` guarda os ids
  * das execuções aceitas (o id repetido é pulado como `duplicado`); só é alterado quando a execução vale.
  */
 export function execucaoDoRegistro(registro, vistos = new Set()) {
@@ -193,30 +204,33 @@ export function execucaoDoRegistro(registro, vistos = new Set()) {
     soma += spm;
   }
 
+  // O sistema sai do 1º item do registro (na ordem de `data`, entre os do 4.5.0), não da cena monster.
+  const sistema = sistemaDe(ehObjeto(itens[0].system_info) ? itens[0].system_info.system : undefined);
+  if (sistema === null) return { pulado: 'sistema' };
+
   const id = typeof r.id === 'string' || typeof r.id === 'number' ? String(r.id) : null;
   if (id !== null && vistos.has(id)) return { pulado: 'duplicado' };
   if (id !== null) vistos.add(id);
 
-  // O sistema sai do 1º item do registro (na ordem de `data`, entre os do 4.5.0), não da cena monster.
-  const sistema = ehObjeto(itens[0].system_info) ? textoDe(itens[0].system_info.system) : null;
-  return { id, tipo, nome: [...nomes][0], windows: /windows/i.test(sistema ?? ''), total: duasCasas(soma) };
+  return { id, tipo, nome: [...nomes][0], sistema, total: duasCasas(soma) };
 }
 
 /**
- * Junta as execuções por `tipo|nome`: a lista de totais de todos os sistemas e a do Windows. Saída em
- * ordem de chave (tipo, depois nome).
+ * Junta as execuções por `tipo|nome`: a lista de totais do Windows e a do Linux. Saída em ordem de chave
+ * (tipo, depois nome).
  */
 export function agregar(execucoes) {
   const mapa = new Map();
   for (const e of execucoes) {
+    // Só Windows e Linux (o execucaoDoRegistro já pula o resto; aqui é proteção pra quem chama direto).
+    if (e.sistema !== 'windows' && e.sistema !== 'linux') continue;
     const chave = `${e.tipo}|${e.nome}`;
     let a = mapa.get(chave);
     if (!a) {
-      a = { chave, tipo: e.tipo, nome: e.nome, todos: [], windows: [] };
+      a = { chave, tipo: e.tipo, nome: e.nome, windows: [], linux: [] };
       mapa.set(chave, a);
     }
-    a.todos.push(e.total);
-    if (e.windows) a.windows.push(e.total);
+    a[e.sistema].push(e.total);
   }
   return [...mapa.values()].sort((a, b) => comparar(a.chave, b.chave));
 }
@@ -253,18 +267,27 @@ function casarGpu(gpu, agregados, apelidos) {
   return semMemoria === null ? [] : doTipo.filter((a) => chaveGpu(a.nome) === semMemoria);
 }
 
+/** Execuções de um agregado nos dois sistemas que entram (Windows + Linux). */
+function totalDe(a) {
+  return a.windows.length + a.linux.length;
+}
+
 /**
  * A referência de uma peça a partir dos agregados que casaram (as listas juntas antes da mediana, nunca
- * média de medianas): Windows com 5 ou mais → mediana do Windows; senão todos os sistemas; nada → null.
+ * média de medianas): pelo menos 1 no Windows → mediana do Windows; senão, pelo menos 1 no Linux →
+ * mediana do Linux; nada → null. Mac nunca entra (nem chega aos agregados).
  */
 function referenciaDe(casados) {
-  if (casados.length === 0) return null;
   const windows = casados.flatMap((a) => a.windows);
-  const todos = casados.flatMap((a) => a.todos);
-  const usar = windows.length >= MIN_FONTE_UNICA ? { lista: windows, sistema: 'windows' } : { lista: todos, sistema: 'todos' };
-  if (usar.lista.length === 0) return null;
-  // O nome usado: o de mais execuções (empate: o primeiro em ordem alfabética).
-  const principal = [...casados].sort((a, b) => b.todos.length - a.todos.length || comparar(a.nome, b.nome))[0];
+  const linux = casados.flatMap((a) => a.linux);
+  const sistema = windows.length > 0 ? 'windows' : linux.length > 0 ? 'linux' : null;
+  if (sistema === null) return null;
+  const usar = { lista: sistema === 'windows' ? windows : linux, sistema };
+  // O nome usado: o de mais execuções no sistema usado (empate: mais execuções no total; depois o
+  // primeiro em ordem alfabética).
+  const principal = [...casados].sort(
+    (a, b) => b[sistema].length - a[sistema].length || totalDe(b) - totalDe(a) || comparar(a.nome, b.nome),
+  )[0];
   return {
     valor: mediana(usar.lista),
     amostra: usar.lista.length,
@@ -283,7 +306,7 @@ function linhaDe(peca, tipoPeca, casados, tipoDispositivo) {
     nomesOpenData: casados.map((a) => a.nome).sort(comparar),
     chaves: casados.map((a) => a.chave).sort(comparar),
     nWindows: casados.reduce((s, a) => s + a.windows.length, 0),
-    nTodos: casados.reduce((s, a) => s + a.todos.length, 0),
+    nLinux: casados.reduce((s, a) => s + a.linux.length, 0),
     referencia: referenciaDe(casados),
     compartilhadaCom: [],
   };
@@ -344,12 +367,12 @@ export function montarBaseBlender(agregados, opcoes) {
 
   const ancoraCpu = maiorFonteUnica(linhasCpu, (l) => l.threadripper);
   if (!ancoraCpu) {
-    throw new Error(`Âncora CPU não existe: nenhum processador fora do Threadripper com ${MIN_FONTE_UNICA} execuções ou mais.`);
+    throw new Error(`Âncora CPU não existe: nenhum processador fora do Threadripper com selo fonte única (${MIN_FONTE_UNICA} execuções ou mais no sistema usado).`);
   }
   const gpuMarcada = linhasGpu.find((l) => l.id === ID_ANCORA_GPU && l.referencia?.selo === 'fonte-unica');
   const ancoraGpu = gpuMarcada ? { id: gpuMarcada.id, valor: gpuMarcada.referencia.valor } : maiorFonteUnica(linhasGpu);
   if (!ancoraGpu) {
-    throw new Error(`Âncora GPU não existe: nenhuma placa de vídeo com ${MIN_FONTE_UNICA} execuções ou mais.`);
+    throw new Error(`Âncora GPU não existe: nenhuma placa de vídeo com selo fonte única (${MIN_FONTE_UNICA} execuções ou mais no sistema usado).`);
   }
 
   const refsCpu = {};
@@ -367,13 +390,14 @@ export function montarBaseBlender(agregados, opcoes) {
     semSuporteGpu,
   };
 
-  // Cobertura: os nomes do Open Data que nenhuma peça usou, por tipo (os mais frequentes primeiro).
+  // Cobertura: os nomes do Open Data que nenhuma peça usou, por tipo (os mais frequentes primeiro;
+  // `n` = Windows + Linux).
   const usados = new Set([...linhasCpu, ...linhasGpu].flatMap((l) => l.chaves));
   const naoCasados = {};
   for (const tipo of TIPOS_USADOS) {
     naoCasados[tipo] = agregados
       .filter((a) => a.tipo === tipo && !usados.has(a.chave))
-      .map((a) => ({ nome: a.nome, n: a.todos.length, nWindows: a.windows.length }))
+      .map((a) => ({ nome: a.nome, n: totalDe(a), nWindows: a.windows.length, nLinux: a.linux.length }))
       .sort((a, b) => b.n - a.n || comparar(a.nome, b.nome))
       .slice(0, TOPO_NAO_CASADOS);
   }
@@ -388,7 +412,7 @@ export function montarBaseBlender(agregados, opcoes) {
     tipoDispositivo: l.tipoDispositivo,
     nomesOpenData: l.nomesOpenData,
     nWindows: l.nWindows,
-    nTodos: l.nTodos,
+    nLinux: l.nLinux,
     referencia: l.referencia,
     compartilhadaCom: l.compartilhadaCom,
   });
@@ -433,14 +457,14 @@ const NOME_SELO = { 'fonte-unica': 'fonte única', estimativa: 'estimativa' };
 
 function tabelaDePecas(linhas) {
   const saida = [
-    '| id | nome | nome no Open Data | n Windows | n todos | valor | selo | compartilhada com |',
+    '| id | nome | nome no Open Data | n Windows | n Linux | valor | selo | compartilhada com |',
     '|---|---|---|---:|---:|---:|---|---|',
   ];
   for (const l of linhas) {
     const ref = l.referencia;
-    const selo = ref ? `${NOME_SELO[ref.selo]}${ref.sistema === 'todos' ? ' (todos os sistemas)' : ''}` : '';
+    const selo = ref ? `${NOME_SELO[ref.selo]}${ref.sistema === 'linux' ? ' (Linux)' : ''}` : '';
     saida.push(
-      `| ${celula(l.id)} | ${celula(l.nome)} | ${celula(l.nomesOpenData.join('; '))} | ${l.nWindows} | ${l.nTodos} | ${ref ? ref.valor : ''} | ${selo} | ${celula(l.compartilhadaCom.join(', '))} |`,
+      `| ${celula(l.id)} | ${celula(l.nome)} | ${celula(l.nomesOpenData.join('; '))} | ${l.nWindows} | ${l.nLinux} | ${ref ? ref.valor : ''} | ${selo} | ${celula(l.compartilhadaCom.join(', '))} |`,
     );
   }
   return saida;
@@ -460,6 +484,7 @@ export function textoDaCobertura(cobertura, baseBlender, contagens) {
     `- Pulados: ${MOTIVOS_PULO.map((m) => `${m} ${contagens.pulados[m]}`).join(', ')}.`,
     `- Processadores com referência: ${comRef(cobertura.cpus)} de ${cobertura.cpus.length}; placas de vídeo: ${comRef(cobertura.gpus)} de ${cobertura.gpus.length}.`,
     `- Âncoras: CPU \`${baseBlender.ancoras.cpu.id}\` (${baseBlender.ancoras.cpu.valor}); GPU \`${baseBlender.ancoras.gpu.id}\` (${baseBlender.ancoras.gpu.valor}).`,
+    '- Referência: mediana do Windows quando o modelo tem pelo menos 1 execução no Windows; senão, mediana do Linux (selo marcado "(Linux)"). Mac fica de fora.',
     '',
     '## Processadores',
     '',
@@ -485,8 +510,8 @@ export function textoDaCobertura(cobertura, baseBlender, contagens) {
     linhas.push(`### ${tipo}`, '');
     if (lista.length === 0) linhas.push('Nenhum.');
     else {
-      linhas.push('| nome no Open Data | n todos | n Windows |', '|---|---:|---:|');
-      for (const x of lista) linhas.push(`| ${celula(x.nome)} | ${x.n} | ${x.nWindows} |`);
+      linhas.push('| nome no Open Data | n Windows | n Linux |', '|---|---:|---:|');
+      for (const x of lista) linhas.push(`| ${celula(x.nome)} | ${x.nWindows} | ${x.nLinux} |`);
     }
     linhas.push('');
   }
@@ -601,15 +626,16 @@ export async function gerarBaseBlender(caminhoJsonl, opcoes = {}) {
       `o mesmo device_type nas 3, um de ${TIPOS_USADOS.join(', ')} (CUDA e METAL ficam de fora)`,
       'exatamente 1 compute_device por cena, com o mesmo nome nas 3',
       'samples_per_minute finito e maior que 0 nas 3',
+      'system_info.system do 1º item do 4.5.0 é Windows ou Linux (Mac/Darwin e outros ficam de fora)',
       'id não repetido',
-      'total = soma das 3 cenas (2 casas); referência = mediana do Windows com 5 ou mais, senão de todos os sistemas',
+      'total = soma das 3 cenas (2 casas); referência = mediana do Windows quando o modelo tem pelo menos 1 execução no Windows, senão mediana do Linux',
     ],
     contagens,
     dispositivos: agregados.map((a) => ({
       tipo: a.tipo,
       nome: a.nome,
-      todos: { n: a.todos.length, mediana: mediana(a.todos) },
       windows: { n: a.windows.length, mediana: mediana(a.windows) },
+      linux: { n: a.linux.length, mediana: mediana(a.linux) },
     })),
   };
 

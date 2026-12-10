@@ -3,7 +3,9 @@ import type { BaseBlender, ReferenciaBlender, TipoDispositivoGpu } from '../src/
 
 /** Os tipos de dispositivo que entram na base. */
 export type TipoUsado = 'CPU' | TipoDispositivoGpu;
-export type MotivoPulo = 'json' | 'schema' | 'versao' | 'cenas' | 'tipo' | 'multiplos' | 'amostras' | 'duplicado';
+export type MotivoPulo = 'json' | 'schema' | 'versao' | 'cenas' | 'tipo' | 'multiplos' | 'amostras' | 'sistema' | 'duplicado';
+/** Os sistemas que entram na base (Mac e outros ficam de fora). */
+export type SistemaOpenData = 'windows' | 'linux';
 
 /** Uma execução completa do Blender 4.5.0 lida do snapshot. */
 export interface ExecucaoOpenData {
@@ -12,19 +14,19 @@ export interface ExecucaoOpenData {
   tipo: TipoUsado;
   /** O nome do dispositivo, normalizado. */
   nome: string;
-  /** `system_info.system` do 1º item é Windows. */
-  windows: boolean;
+  /** `system_info.system` do 1º item do 4.5.0: Windows ou Linux. */
+  sistema: SistemaOpenData;
   /** Soma das amostras por minuto das 3 cenas, com 2 casas. */
   total: number;
 }
 
-/** As execuções de um `tipo|nome`: os totais de todos os sistemas e os do Windows. */
+/** As execuções de um `tipo|nome`: os totais do Windows e os do Linux. */
 export interface AgregadoOpenData {
   chave: string;
   tipo: TipoUsado;
   nome: string;
-  todos: number[];
   windows: number[];
+  linux: number[];
 }
 
 /** O mínimo da base de peças que o gerador usa (a `BaseDePecas` serve). */
@@ -43,7 +45,7 @@ export interface LinhaCobertura {
   tipoDispositivo: TipoUsado | null;
   nomesOpenData: string[];
   nWindows: number;
-  nTodos: number;
+  nLinux: number;
   referencia: ReferenciaBlender | null;
   compartilhadaCom: string[];
 }
@@ -52,7 +54,8 @@ export interface CoberturaBlender {
   cpus: LinhaCobertura[];
   gpus: LinhaCobertura[];
   semSuporte: { id: string; motivo: string }[];
-  naoCasados: Record<TipoUsado, { nome: string; n: number; nWindows: number }[]>;
+  /** `n` = Windows + Linux. */
+  naoCasados: Record<TipoUsado, { nome: string; n: number; nWindows: number; nLinux: number }[]>;
   apelidosSemPeca: string[];
 }
 
@@ -77,8 +80,8 @@ export interface RelatorioOpenData {
   dispositivos: {
     tipo: TipoUsado;
     nome: string;
-    todos: { n: number; mediana: number | null };
     windows: { n: number; mediana: number | null };
+    linux: { n: number; mediana: number | null };
   }[];
 }
 
@@ -124,6 +127,7 @@ export function chaveCpuDaBase(nome: string): string;
 export function chaveGpu(nome: string): string;
 export function chaveGpuSemMemoria(chave: string): string | null;
 export function backendDoFabricante(fabricante: string): TipoDispositivoGpu | null;
+export function sistemaDe(texto: unknown): SistemaOpenData | null;
 export function mediana(lista: readonly number[]): number | null;
 export function execucaoDoRegistro(registro: unknown, vistos?: Set<string>): ExecucaoOpenData | { pulado: MotivoPulo };
 export function agregar(execucoes: Iterable<ExecucaoOpenData>): AgregadoOpenData[];

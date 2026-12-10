@@ -3,8 +3,9 @@
  * `benchmark-launcher-cli.exe` (Blender Benchmark 3.3.0) com argumentos montados só de constantes, sem
  * shell, uma cena por execução, com tempo limite e cancelamento (matando a árvore, porque o launcher
  * não mata o `blender.exe`). Nunca `--submit` nem `authenticate`. Sem `import` de 'electron', pra rodar
- * no Vitest: o `spawn` e a conferência de arquivo entram por parâmetro. Spec: `_spec/v0.12.0-blender.md`,
- * seções 2 e 10.
+ * no Vitest: o `spawn`, o `fetch` e a conferência de arquivo entram por parâmetro. O launcher em si o app
+ * baixa (`baixarLauncher`) só depois do "sim" da pessoa. Spec: `_spec/v0.12.0-blender.md`, seções 2, 10
+ * e 13b.
  */
 import { spawn as spawnNode, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
@@ -180,9 +181,25 @@ function paraBuffer(dado: unknown): Buffer {
 
 /**
  * Roda o launcher com argumentos fixos, sem shell, com tempo limite e cancelamento. Guarda o stdout até
- * o limite (passou: `falhou`) e só o fim do stderr. Nunca lança.
+ * o limite (passou: `falhou`) e só o fim do stderr. Argumento com submit/authenticate: `falhou` sem
+ * abrir o processo. Nunca lança.
  */
 export function executarLauncher(exe: string, args: readonly string[], o: OpcoesLauncher): Promise<SaidaLauncher> {
+  return executarProcesso(exe, args, o, temArgumentoProibido(args));
+}
+
+/**
+ * O miolo do `executarLauncher`, também usado pro `tar.exe` do `baixarLauncher`, que roda dentro da
+ * pasta do launcher (`cwd` próprio) e cujos argumentos não passam pela conferência de
+ * submit/authenticate (essa é só pros argumentos do launcher). `cwd` padrão: a pasta do exe.
+ */
+function executarProcesso(
+  exe: string,
+  args: readonly string[],
+  o: OpcoesLauncher,
+  recusar: boolean,
+  cwd: string = path.dirname(exe),
+): Promise<SaidaLauncher> {
   const criar = o.spawn ?? spawnNode;
   const matar = o.matar ?? ((f: ChildProcess) => matarArvore(f));
   const limite = o.limiteStdout ?? LIMITE_STDOUT_PADRAO;
@@ -200,7 +217,7 @@ export function executarLauncher(exe: string, args: readonly string[], o: Opcoes
       inicio,
       fim: new Date(),
     });
-    if (temArgumentoProibido(args)) {
+    if (recusar) {
       resolver(montar(null, 'falhou'));
       return;
     }
@@ -213,7 +230,7 @@ export function executarLauncher(exe: string, args: readonly string[], o: Opcoes
     try {
       inicio = new Date();
       filho = criar(exe, [...args], {
-        cwd: path.dirname(exe),
+        cwd,
         windowsHide: true,
         shell: false,
         stdio: ['ignore', 'pipe', 'pipe'],
@@ -355,6 +372,306 @@ export async function prepararBlender(
     if (falha) return { ok: false, falha };
   }
   return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Download do launcher (decisão 2 da seção 13b)                       */
+/* ------------------------------------------------------------------ */
+
+/**
+ * O zip oficial do launcher 3.3.0 pra Windows (endereço e tamanho a conferir no PC de casa). A
+ * integridade fica com o próprio launcher: ele confere o próprio SHA-256 com o servidor e se recusa a
+ * rodar se não bater.
+ */
+export const URL_LAUNCHER =
+  'https://download.blender.org/release/BlenderBenchmark2.0/launcher/benchmark-launcher-cli-3.3.0-windows.zip';
+
+/** O nome do zip enquanto ele está na pasta do app (apagado depois de extrair). */
+export const NOME_ZIP_LAUNCHER = 'launcher.zip';
+
+/** Teto do download do zip (~7,8 MB; generoso pra internet lenta). */
+export const TEMPO_LIMITE_LAUNCHER_MS = 10 * 60_000;
+
+/** Teto de extrair o zip e de rodar o `--version` (que busca os metadados no servidor). */
+export const TEMPO_LIMITE_EXTRAIR_MS = 2 * 60_000;
+export const TEMPO_LIMITE_VERSAO_MS = 2 * 60_000;
+
+/** Maior zip aceito: bem acima dos ~7,8 MB; passou disso, não é o launcher (e não enche a memória). */
+export const LIMITE_ZIP_LAUNCHER = 64 * 1024 * 1024;
+
+/** A pasta fixa do launcher no app: `<userData>\blender`. */
+export function pastaLauncher(userData: string): string {
+  return path.win32.join(userData, 'blender');
+}
+
+/** Onde o zip fica enquanto baixa: `<userData>\blender\launcher.zip`. */
+export function caminhoZipLauncher(userData: string): string {
+  return path.win32.join(pastaLauncher(userData), NOME_ZIP_LAUNCHER);
+}
+
+/** Pasta do Windows só se for caminho local absoluto (nunca de rede); senão `C:\Windows`. */
+function raizDoWindows(valor: string | undefined): string {
+  return valor && path.win32.isAbsolute(valor) && !/^[\\/]{2}/.test(valor) ? valor : 'C:\\Windows';
+}
+
+/**
+ * `%SystemRoot%\System32\tar.exe -xf launcher.zip`, rodado dentro da pasta `destino` (`cwd`): o tar do
+ * próprio Windows, pelo caminho absoluto. Nenhum caminho vai nos argumentos: o `tar.exe` (bsdtar) os
+ * recebe convertidos pra página de código ANSI, e um perfil do Windows com letras fora dela (japonês,
+ * grego) faria a extração falhar sempre.
+ */
+export function comandoExtrair(
+  destino: string,
+  raizDoSistema: string | undefined = process.env.SystemRoot,
+): { exe: string; args: string[]; cwd: string } {
+  return {
+    exe: path.win32.join(raizDoWindows(raizDoSistema), 'System32', 'tar.exe'),
+    args: ['-xf', NOME_ZIP_LAUNCHER],
+    cwd: destino,
+  };
+}
+
+export type FalhaLauncher =
+  | 'em-andamento'
+  | 'sem-internet'
+  | 'http'
+  | 'grande-demais'
+  | 'tempo'
+  | 'cancelado'
+  | 'disco'
+  | 'extrair'
+  | 'sem-exe'
+  | 'versao-diferente'
+  | 'launcher-desatualizado'
+  | 'launcher-nao-abriu';
+
+const TEXTOS_FALHA_LAUNCHER: Readonly<Record<FalhaLauncher, string>> = {
+  'em-andamento': 'O launcher do Blender já está sendo baixado. Espere terminar.',
+  'sem-internet': 'Não deu pra baixar o launcher do Blender. Confira a internet e tente de novo.',
+  http: 'O site da Blender não entregou o launcher. Tente de novo mais tarde; se repetir, atualize o Benchmaxxing.',
+  'grande-demais': 'O arquivo baixado é grande demais pra ser o launcher e foi descartado. Atualize o Benchmaxxing.',
+  tempo: 'O download do launcher passou do tempo limite e foi parado. Confira a internet e tente de novo.',
+  cancelado: 'Você cancelou o download do launcher. Baixe de novo quando quiser.',
+  disco: 'Não deu pra gravar o launcher na pasta do app. Confira o espaço livre no disco e tente de novo.',
+  extrair: 'Não deu pra abrir o zip do launcher. Tente baixar de novo.',
+  'sem-exe': 'O zip baixado não tem o launcher do Blender. Atualize o Benchmaxxing.',
+  'versao-diferente': `O launcher baixado não é a versão ${VERSAO_LAUNCHER_TESTADA}, a que o app conhece. Atualize o Benchmaxxing.`,
+  'launcher-desatualizado': TEXTOS_FALHA['launcher-desatualizado'],
+  'launcher-nao-abriu': 'O launcher baixado não abriu. Confira se o antivírus não o bloqueou e tente de novo.',
+};
+
+/** Frase curta em português dizendo o que deu errado no download do launcher e o que fazer. */
+export function textoDaFalhaLauncher(f: FalhaLauncher): string {
+  return TEXTOS_FALHA_LAUNCHER[f];
+}
+
+/** Bytes baixados até agora e o total (null quando o servidor não disse o tamanho). */
+export interface ProgressoDownload {
+  baixados: number;
+  total: number | null;
+}
+
+export interface OpcoesBaixarLauncher {
+  /** O `fetch` (padrão: o global). Nos testes, um falso: nenhum teste baixa nada de verdade. */
+  fetch?: typeof fetch;
+  /** Teto do download do zip (padrão: `TEMPO_LIMITE_LAUNCHER_MS`). */
+  timeoutMs?: number;
+  sinal?: AbortSignal;
+  aoProgresso?: (p: ProgressoDownload) => void;
+  /** O `spawn` do `tar.exe` e do `--version`. */
+  spawn?: typeof spawnNode;
+  matar?: (filho: ChildProcess) => void;
+  folgaMs?: number;
+  aoAbrir?: (filho: ChildProcess) => void;
+  /** `%SystemRoot%` (padrão: o do processo). */
+  raizDoSistema?: string;
+  /** Confere se o exe saiu do zip (padrão: o disco). */
+  existe?: (caminho: string) => boolean;
+}
+
+export type ResultadoBaixarLauncher = { ok: true; exe: string } | { ok: false; falha: FalhaLauncher };
+
+/** Trava do módulo: um download do launcher por vez (os dois gravariam o mesmo zip). */
+let baixandoLauncher = false;
+
+/**
+ * Baixa o zip do launcher, grava em `<userData>\blender\launcher.zip`, extrai com o `tar.exe` do
+ * Windows (sem shell) pra `<userData>\blender\`, apaga o zip, confere que o exe saiu e que o
+ * `--version` diz `VERSAO_LAUNCHER_TESTADA`. Falhou: apaga o que baixou (o zip, o exe e o que o zip
+ * criou na pasta) e devolve o motivo. Só chamar depois do "sim" da pessoa. Nunca lança.
+ */
+export async function baixarLauncher(userData: string, o: OpcoesBaixarLauncher = {}): Promise<ResultadoBaixarLauncher> {
+  if (baixandoLauncher) return { ok: false, falha: 'em-andamento' };
+  if (o.sinal?.aborted) return { ok: false, falha: 'cancelado' };
+  baixandoLauncher = true;
+  const pasta = pastaLauncher(userData);
+  const zip = caminhoZipLauncher(userData);
+  const exe = caminhoLauncher(userData);
+  const processo = { sinal: o.sinal, spawn: o.spawn, matar: o.matar, folgaMs: o.folgaMs, aoAbrir: o.aoAbrir };
+  let antes = new Set<string>();
+  let extraiu = false;
+  const falhar = async (falha: FalhaLauncher): Promise<ResultadoBaixarLauncher> => {
+    await desfazerDownload(pasta, zip, extraiu ? exe : null, extraiu ? antes : null);
+    return { ok: false, falha };
+  };
+  try {
+    try {
+      await fs.promises.mkdir(pasta, { recursive: true });
+      antes = new Set(await fs.promises.readdir(pasta));
+    } catch {
+      return await falhar('disco');
+    }
+    const falhaZip = await baixarZip(zip, o);
+    if (falhaZip) return await falhar(falhaZip);
+
+    extraiu = true;
+    const tar = comandoExtrair(pasta, o.raizDoSistema);
+    const extracao = await executarProcesso(tar.exe, tar.args, { ...processo, timeoutMs: TEMPO_LIMITE_EXTRAIR_MS }, false, tar.cwd);
+    await apagarSemErro(zip);
+    if (extracao.motivo === 'cancelado' || extracao.motivo === 'tempo') return await falhar(extracao.motivo);
+    if (extracao.motivo !== 'ok') return await falhar('extrair');
+    if (!(o.existe ?? ehArquivo)(exe)) return await falhar('sem-exe');
+
+    const versao = await executarLauncher(exe, argsVersao(), { ...processo, timeoutMs: TEMPO_LIMITE_VERSAO_MS });
+    const falhaVersao = falhaDaVersao(versao);
+    if (falhaVersao) return await falhar(falhaVersao);
+    return { ok: true, exe };
+  } finally {
+    baixandoLauncher = false;
+  }
+}
+
+/** O `--version` do launcher recém-baixado: null quando é o 3.3.0 e abriu direito. */
+function falhaDaVersao(s: SaidaLauncher): FalhaLauncher | null {
+  if (s.motivo === 'cancelado' || s.motivo === 'tempo') return s.motivo;
+  const lida = lerVersaoLauncher(s.stdout);
+  if (s.motivo === 'ok' && lida === VERSAO_LAUNCHER_TESTADA) return null;
+  if (lida !== null && lida !== VERSAO_LAUNCHER_TESTADA) return 'versao-diferente';
+  const falha = classificarFalha(s);
+  if (falha === 'launcher-desatualizado' || falha === 'sem-internet') return falha;
+  return 'launcher-nao-abriu';
+}
+
+/** O `Content-Length` como número de bytes, ou null (ausente, inválido ou com compressão no caminho). */
+function tamanhoAnunciado(resposta: Response): number | null {
+  if (resposta.headers.get('content-encoding')) return null;
+  const texto = resposta.headers.get('content-length');
+  if (texto === null || !/^\d+$/.test(texto.trim())) return null;
+  const n = Number(texto);
+  return Number.isSafeInteger(n) ? n : null;
+}
+
+/**
+ * Baixa o `URL_LAUNCHER` pra memória (no máximo `LIMITE_ZIP_LAUNCHER`) e grava no `destino`. Tempo
+ * limite e cancelamento cortam o download mesmo que o `fetch` não respeite o sinal. Null = deu certo.
+ */
+async function baixarZip(destino: string, o: OpcoesBaixarLauncher): Promise<FalhaLauncher | null> {
+  const buscar = o.fetch ?? fetch;
+  const controle = new AbortController();
+  let motivo: 'tempo' | 'cancelado' | null = null;
+  let avisarParada: () => void = () => {};
+  const parada = new Promise<'parou'>((resolver) => {
+    avisarParada = () => resolver('parou');
+  });
+  const parar = (porque: 'tempo' | 'cancelado') => {
+    if (motivo) return;
+    motivo = porque;
+    controle.abort();
+    avisarParada();
+  };
+  /** Espera a operação ou a parada, o que vier antes; a operação que falhar depois não estoura. */
+  const ouParada = <T>(operacao: Promise<T>): Promise<T | 'parou'> => {
+    operacao.catch(() => {});
+    return Promise.race([operacao, parada]);
+  };
+  const aoAbortar = () => parar('cancelado');
+  const relogio = setTimeout(() => parar('tempo'), o.timeoutMs ?? TEMPO_LIMITE_LAUNCHER_MS);
+  if (o.sinal?.aborted) aoAbortar();
+  else o.sinal?.addEventListener('abort', aoAbortar, { once: true });
+  let leitor: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  try {
+    if (motivo) return motivo;
+    let resposta: Response | 'parou';
+    try {
+      resposta = await ouParada(buscar(URL_LAUNCHER, { signal: controle.signal, redirect: 'follow' }));
+    } catch {
+      return motivo ?? 'sem-internet';
+    }
+    if (resposta === 'parou') return motivo ?? 'cancelado';
+    if (!resposta.ok || !resposta.body) {
+      resposta.body?.cancel().catch(() => {});
+      return 'http';
+    }
+    const total = tamanhoAnunciado(resposta);
+    if (total !== null && total > LIMITE_ZIP_LAUNCHER) {
+      resposta.body.cancel().catch(() => {});
+      return 'grande-demais';
+    }
+    leitor = resposta.body.getReader();
+    const pedacos: Uint8Array[] = [];
+    let baixados = 0;
+    for (;;) {
+      let lido: Awaited<ReturnType<ReadableStreamDefaultReader<Uint8Array>['read']>> | 'parou';
+      try {
+        lido = await ouParada(leitor.read());
+      } catch {
+        return motivo ?? 'sem-internet';
+      }
+      if (lido === 'parou') return motivo ?? 'cancelado';
+      if (lido.done) break;
+      baixados += lido.value.byteLength;
+      if (baixados > LIMITE_ZIP_LAUNCHER) return 'grande-demais';
+      pedacos.push(lido.value);
+      try {
+        o.aoProgresso?.({ baixados, total });
+      } catch {
+        // A tela pode ter fechado: o download segue.
+      }
+    }
+    leitor = null;
+    if (motivo) return motivo;
+    if (baixados === 0) return 'http';
+    // Veio diferente do que o servidor anunciou: o download foi cortado no meio.
+    if (total !== null && baixados !== total) return 'sem-internet';
+    try {
+      await fs.promises.writeFile(destino, Buffer.concat(pedacos));
+    } catch {
+      return 'disco';
+    }
+    return null;
+  } finally {
+    clearTimeout(relogio);
+    o.sinal?.removeEventListener('abort', aoAbortar);
+    // Download largado no meio: solta a conexão sem esperar (e sem estourar se ela já caiu).
+    leitor?.cancel().catch(() => {});
+  }
+}
+
+async function apagarSemErro(caminho: string): Promise<void> {
+  try {
+    await fs.promises.rm(caminho, { force: true, recursive: true });
+  } catch {
+    // Arquivo preso (antivírus olhando, por exemplo): não há o que fazer além de tentar.
+  }
+}
+
+/**
+ * Apaga o que o download deixou: o zip sempre; depois de extrair, também o exe e o que apareceu na
+ * pasta desde o começo (o que já estava lá antes fica).
+ */
+async function desfazerDownload(pasta: string, zip: string, exe: string | null, antes: ReadonlySet<string> | null): Promise<void> {
+  await apagarSemErro(zip);
+  if (exe) await apagarSemErro(exe);
+  if (!antes) return;
+  let agora: string[];
+  try {
+    agora = await fs.promises.readdir(pasta);
+  } catch {
+    return;
+  }
+  for (const nome of agora) {
+    if (!antes.has(nome)) await apagarSemErro(path.win32.join(pasta, nome));
+  }
 }
 
 /* ------------------------------------------------------------------ */

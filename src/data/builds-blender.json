@@ -1,0 +1,338 @@
+[
+  {
+    "id": "basico-rx-6400",
+    "nome": "Básico (RX 6400)",
+    "cpu": "amd-ryzen-3-3200g",
+    "gpu": "amd-radeon-rx-6400",
+    "disco": "wd-blue-1tb-wd10ezex",
+    "ram": {
+      "gb": 8,
+      "mts": 2666,
+      "pentes": 1,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "A320",
+      "chipset": "A320"
+    },
+    "fonte": {
+      "watts": 400,
+      "selo": "Sem certificação"
+    }
+  },
+  {
+    "id": "basico-placa",
+    "nome": "Básico com placa",
+    "cpu": "amd-ryzen-3-2200g",
+    "gpu": "geforce-gtx-1050-ti",
+    "disco": "kingston-a400-240gb",
+    "ram": {
+      "gb": 8,
+      "mts": 2400,
+      "pentes": 1,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "A320",
+      "chipset": "A320"
+    },
+    "fonte": {
+      "watts": 400,
+      "selo": "Sem certificação"
+    }
+  },
+  {
+    "id": "entrada-gtx-1650",
+    "nome": "Entrada (GTX 1650)",
+    "cpu": "amd-ryzen-5-5600g",
+    "gpu": "geforce-gtx-1650",
+    "disco": "crucial-bx500-480gb",
+    "ram": {
+      "gb": 16,
+      "mts": 3200,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "A520",
+      "chipset": "A520"
+    },
+    "fonte": {
+      "watts": 450,
+      "selo": "80 Plus"
+    }
+  },
+  {
+    "id": "entrada-antiga",
+    "nome": "Entrada antiga",
+    "cpu": "amd-ryzen-5-1600",
+    "gpu": "geforce-gtx-1060-6gb",
+    "disco": "kingston-a400-480gb",
+    "ram": {
+      "gb": 16,
+      "mts": 2666,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B350",
+      "chipset": "B350"
+    },
+    "fonte": {
+      "watts": 500,
+      "selo": "80 Plus"
+    }
+  },
+  {
+    "id": "entrada",
+    "nome": "Entrada",
+    "cpu": "amd-ryzen-5-2600",
+    "gpu": "amd-radeon-rx-5500-xt",
+    "disco": "crucial-mx500-500gb",
+    "ram": {
+      "gb": 16,
+      "mts": 3000,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B450",
+      "chipset": "B450"
+    },
+    "fonte": {
+      "watts": 550,
+      "selo": "80 Plus Bronze"
+    }
+  },
+  {
+    "id": "entrada-mais",
+    "nome": "Entrada mais",
+    "cpu": "amd-ryzen-5-3600",
+    "gpu": "geforce-gtx-1660-super",
+    "disco": "wd-sn570-500gb",
+    "ram": {
+      "gb": 16,
+      "mts": 3200,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B450",
+      "chipset": "B450"
+    },
+    "fonte": {
+      "watts": 550,
+      "selo": "80 Plus Bronze"
+    }
+  },
+  {
+    "id": "custo-beneficio",
+    "nome": "Custo-benefício",
+    "cpu": "amd-ryzen-5-5500",
+    "gpu": "amd-radeon-rx-6600",
+    "disco": "kingston-nv2-500gb",
+    "ram": {
+      "gb": 16,
+      "mts": 3200,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B550",
+      "chipset": "B550"
+    },
+    "fonte": {
+      "watts": 550,
+      "selo": "80 Plus Bronze"
+    }
+  },
+  {
+    "id": "medio-menos",
+    "nome": "Médio menos",
+    "cpu": "amd-ryzen-5-5600",
+    "gpu": "geforce-rtx-3060-12gb",
+    "disco": "kingston-nv3-1tb",
+    "ram": {
+      "gb": 16,
+      "mts": 3200,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B550",
+      "chipset": "B550"
+    },
+    "fonte": {
+      "watts": 600,
+      "selo": "80 Plus Bronze"
+    }
+  },
+  {
+    "id": "medio",
+    "nome": "Médio",
+    "cpu": "amd-ryzen-7-5700x",
+    "gpu": "amd-radeon-rx-6750-xt",
+    "disco": "wd-sn770-1tb",
+    "ram": {
+      "gb": 32,
+      "mts": 3200,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B550",
+      "chipset": "B550"
+    },
+    "fonte": {
+      "watts": 650,
+      "selo": "80 Plus Bronze"
+    }
+  },
+  {
+    "id": "medio-mais",
+    "nome": "Médio mais",
+    "cpu": "amd-ryzen-7-5700x3d",
+    "gpu": "geforce-rtx-4070",
+    "disco": "wd-sn850x-1tb",
+    "ram": {
+      "gb": 32,
+      "mts": 3600,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "B550",
+      "chipset": "B550"
+    },
+    "fonte": {
+      "watts": 650,
+      "selo": "80 Plus Gold"
+    }
+  },
+  {
+    "id": "alto-menos",
+    "nome": "Alto menos",
+    "cpu": "amd-ryzen-7-5800x3d",
+    "gpu": "amd-radeon-rx-7800-xt",
+    "disco": "samsung-990-pro-1tb",
+    "ram": {
+      "gb": 32,
+      "mts": 3600,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "X570",
+      "chipset": "X570"
+    },
+    "fonte": {
+      "watts": 750,
+      "selo": "80 Plus Gold"
+    }
+  },
+  {
+    "id": "alto",
+    "nome": "Alto",
+    "cpu": "amd-ryzen-9-5900x",
+    "gpu": "geforce-rtx-4070-ti-super",
+    "disco": "samsung-990-pro-1tb",
+    "ram": {
+      "gb": 32,
+      "mts": 3600,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "X570",
+      "chipset": "X570"
+    },
+    "fonte": {
+      "watts": 750,
+      "selo": "80 Plus Gold"
+    }
+  },
+  {
+    "id": "alto-mais",
+    "nome": "Alto mais",
+    "cpu": "amd-ryzen-9-5950x",
+    "gpu": "amd-radeon-rx-7900-xtx",
+    "disco": "samsung-990-pro-1tb",
+    "ram": {
+      "gb": 32,
+      "mts": 3600,
+      "pentes": 2,
+      "ddr": "DDR4"
+    },
+    "placa": {
+      "nome": "X570",
+      "chipset": "X570"
+    },
+    "fonte": {
+      "watts": 850,
+      "selo": "80 Plus Gold"
+    }
+  },
+  {
+    "id": "entusiasta",
+    "nome": "Entusiasta",
+    "cpu": "topo-amd-ryzen-9-9950x3d",
+    "gpu": "geforce-rtx-4090",
+    "disco": "crucial-t705-1tb",
+    "ram": {
+      "gb": 64,
+      "mts": 6000,
+      "pentes": 2,
+      "ddr": "DDR5"
+    },
+    "placa": {
+      "nome": "X870E",
+      "chipset": "X870E"
+    },
+    "fonte": {
+      "watts": 1000,
+      "selo": "80 Plus Gold"
+    }
+  },
+  {
+    "id": "topo",
+    "nome": "Topo",
+    "cpu": "topo-amd-ryzen-9-9950x3d2",
+    "gpu": "geforce-rtx-5090",
+    "disco": "samsung-9100-pro-1tb",
+    "ram": {
+      "gb": 64,
+      "mts": 6000,
+      "pentes": 2,
+      "ddr": "DDR5"
+    },
+    "placa": {
+      "nome": "X870E",
+      "chipset": "X870E"
+    },
+    "fonte": {
+      "watts": 1200,
+      "selo": "80 Plus Platinum"
+    }
+  },
+  {
+    "id": "threadripper",
+    "nome": "Threadripper",
+    "cpu": "amd-ryzen-threadripper-pro-9985wx",
+    "gpu": "geforce-rtx-5090",
+    "disco": "samsung-9100-pro-1tb",
+    "ram": {
+      "gb": 256,
+      "mts": 6400,
+      "pentes": 8,
+      "ddr": "DDR5"
+    },
+    "placa": {
+      "nome": "WRX90",
+      "chipset": "WRX90"
+    },
+    "fonte": {
+      "watts": 1600,
+      "selo": "80 Plus Platinum"
+    }
+  }
+]

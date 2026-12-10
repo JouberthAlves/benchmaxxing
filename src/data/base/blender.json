@@ -14,21 +14,21 @@
       "amostra": 1,
       "nomeOpenData": "AMD Ryzen 3 1300X Quad-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 21.87
     },
     "amd-ryzen-3-2200g": {
-      "amostra": 6,
+      "amostra": 1,
       "nomeOpenData": "AMD Ryzen 3 2200G with Radeon Vega Graphics",
-      "selo": "fonte-unica",
-      "sistema": "todos",
-      "valor": 55.95
+      "selo": "estimativa",
+      "sistema": "windows",
+      "valor": 44.71
     },
     "amd-ryzen-3-3100": {
       "amostra": 2,
       "nomeOpenData": "AMD Ryzen 3 3100 4-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 83.1
     },
     "amd-ryzen-3-3200g": {
@@ -39,31 +39,31 @@
       "valor": 45.1
     },
     "amd-ryzen-3-3300x": {
-      "amostra": 2,
+      "amostra": 1,
       "nomeOpenData": "AMD Ryzen 3 3300X 4-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
-      "valor": 87.31
+      "sistema": "windows",
+      "valor": 88.4
     },
     "amd-ryzen-3-pro-4350g": {
-      "amostra": 4,
+      "amostra": 3,
       "nomeOpenData": "AMD Ryzen 3 PRO 4350G with Radeon Graphics",
       "selo": "estimativa",
-      "sistema": "todos",
-      "valor": 79.03
+      "sistema": "windows",
+      "valor": 78.57
     },
     "amd-ryzen-5-1400": {
       "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 1400 Quad-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 48.82
     },
     "amd-ryzen-5-1500x": {
       "amostra": 1,
       "nomeOpenData": "AMD Ryzen 5 1500X Quad-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 18.98
     },
     "amd-ryzen-5-1600": {
@@ -90,15 +90,15 @@
       "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 1600X Six-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 92.94
     },
     "amd-ryzen-5-2400g": {
-      "amostra": 5,
+      "amostra": 4,
       "nomeOpenData": "AMD Ryzen 5 2400G with Radeon Vega Graphics",
-      "selo": "fonte-unica",
-      "sistema": "todos",
-      "valor": 66.63
+      "selo": "estimativa",
+      "sistema": "windows",
+      "valor": 65.01
     },
     "amd-ryzen-5-2600": {
       "amostra": 40,
@@ -125,7 +125,7 @@
       "amostra": 1,
       "nomeOpenData": "AMD Ryzen 5 3500 6-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 71.05
     },
     "amd-ryzen-5-3500x": {
@@ -150,11 +150,11 @@
       "valor": 137.76
     },
     "amd-ryzen-5-3600xt": {
-      "amostra": 4,
+      "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 3600XT 6-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
-      "valor": 140.31
+      "sistema": "windows",
+      "valor": 127.48
     },
     "amd-ryzen-5-4500": {
       "amostra": 18,
@@ -164,11 +164,11 @@
       "valor": 122.66
     },
     "amd-ryzen-5-4600g": {
-      "amostra": 5,
+      "amostra": 4,
       "nomeOpenData": "AMD Ryzen 5 4600G with Radeon Graphics",
-      "selo": "fonte-unica",
-      "sistema": "todos",
-      "valor": 113.27
+      "selo": "estimativa",
+      "sistema": "windows",
+      "valor": 111.31
     },
     "amd-ryzen-5-5500": {
       "amostra": 71,
@@ -216,7 +216,7 @@
       "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 5600T 6-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 131.7
     },
     "amd-ryzen-5-5600x": {
@@ -227,11 +227,11 @@
       "valor": 145.18
     },
     "amd-ryzen-5-5600x3d": {
-      "amostra": 9,
+      "amostra": 4,
       "nomeOpenData": "AMD Ryzen 5 5600X3D 6-Core Processor",
-      "selo": "fonte-unica",
-      "sistema": "todos",
-      "valor": 180.09
+      "selo": "estimativa",
+      "sistema": "windows",
+      "valor": 143.22
     },
     "amd-ryzen-5-5600xt": {
       "amostra": 5,
@@ -241,17 +241,17 @@
       "valor": 150.68
     },
     "amd-ryzen-5-pro-2400g": {
-      "amostra": 3,
+      "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 PRO 2400G with Radeon Vega Graphics",
       "selo": "estimativa",
-      "sistema": "todos",
-      "valor": 57.47
+      "sistema": "windows",
+      "valor": 57.04
     },
     "amd-ryzen-5-pro-2400ge": {
-      "amostra": 3,
+      "amostra": 1,
       "nomeOpenData": "AMD Ryzen 5 PRO 2400GE w/ Radeon Vega Graphics",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 59.58
     },
     "amd-ryzen-5-pro-4650g": {
@@ -265,7 +265,7 @@
       "amostra": 2,
       "nomeOpenData": "AMD Ryzen 5 PRO 5650G with Radeon Graphics",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 137.86
     },
     "amd-ryzen-7-1700": {
@@ -276,11 +276,11 @@
       "valor": 116.56
     },
     "amd-ryzen-7-1700x": {
-      "amostra": 5,
+      "amostra": 4,
       "nomeOpenData": "AMD Ryzen 7 1700X Eight-Core Processor",
-      "selo": "fonte-unica",
-      "sistema": "todos",
-      "valor": 126.06
+      "selo": "estimativa",
+      "sistema": "windows",
+      "valor": 125.65
     },
     "amd-ryzen-7-1800x": {
       "amostra": 16,
@@ -353,11 +353,11 @@
       "valor": 185.51
     },
     "amd-ryzen-7-5800": {
-      "amostra": 2,
+      "amostra": 1,
       "nomeOpenData": "AMD Ryzen 7 5800 8-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
-      "valor": 210.51
+      "sistema": "windows",
+      "valor": 191.25
     },
     "amd-ryzen-7-5800x": {
       "amostra": 237,
@@ -384,7 +384,7 @@
       "amostra": 1,
       "nomeOpenData": "AMD Ryzen 7 PRO 4750GE with Radeon Graphics",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 144.38
     },
     "amd-ryzen-9-3900": {
@@ -419,7 +419,7 @@
       "amostra": 1,
       "nomeOpenData": "AMD Ryzen 9 5900 12-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 274.17
     },
     "amd-ryzen-9-5900x": {
@@ -503,7 +503,7 @@
       "amostra": 3,
       "nomeOpenData": "AMD Ryzen 9 9950X3D2 16-Core Processor",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "valor": 687.05
     }
   },
@@ -528,7 +528,7 @@
       "amostra": 2,
       "nomeOpenData": "AMD Radeon RX 5700",
       "selo": "estimativa",
-      "sistema": "todos",
+      "sistema": "windows",
       "tipoDispositivo": "HIP",
       "valor": 850.33
     },
@@ -1125,12 +1125,12 @@
       "valor": 560.49
     },
     "intel-arc-a580": {
-      "amostra": 5,
+      "amostra": 2,
       "nomeOpenData": "Intel Arc A580 Graphics",
-      "selo": "fonte-unica",
-      "sistema": "todos",
+      "selo": "estimativa",
+      "sistema": "windows",
       "tipoDispositivo": "ONEAPI",
-      "valor": 1876.1
+      "valor": 2259.76
     },
     "intel-arc-a750": {
       "amostra": 68,
