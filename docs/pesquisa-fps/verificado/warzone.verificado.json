@@ -1,0 +1,2642 @@
+{
+  "jogo": "warzone",
+  "presetPedido": "Alto (ou o preset mais próximo que a fonte usar)",
+  "dataPesquisa": "2026-12-09",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 570",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 80,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 80,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=80, min=70; usado o medio). Cartao no grafico: \"Radeon RX 5700 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 50,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 50,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=50, min=42; usado o medio). Cartao no grafico: \"Radeon RX 5700 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 33,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 33,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=33, min=27; usado o medio). Cartao no grafico: \"Radeon RX 5700 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; a TechSpot publicou comparações e relações percentuais de Warzone/Warzone 2.0, mas não um FPS médio exato utilizável nas três resoluções sem derivação matemática.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 94,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 100,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 89,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=89, min=78; usado o medio). Cartao no grafico: \"Radeon RX 5700 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 63,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 70,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 56,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=56, min=47; usado o medio). Cartao no grafico: \"Radeon RX 5700 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 40,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 43,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 37,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=37, min=30; usado o medio). Cartao no grafico: \"Radeon RX 5700 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 580",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; resultados exatos encontrados em páginas de Modern Warfare II foram descartados por não serem Warzone.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 590",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 90,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 90,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=90, min=73; usado o medio). Cartao no grafico: \"Radeon RX 6600 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 51,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 51,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=51, min=43; usado o medio). Cartao no grafico: \"Radeon RX 6600 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 34,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 34,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=34, min=29; usado o medio). Cartao no grafico: \"Radeon RX 6600 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou margens percentuais contra RTX 3060 em Warzone, mas os valores absolutos não estavam no texto acessível e não foram reconstruídos.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 100,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 100,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 101,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=101, min=82; usado o medio). Cartao no grafico: \"Radeon RX 6600 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 63,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 66,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 60,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=60, min=50; usado o medio). Cartao no grafico: \"Radeon RX 6600 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 39,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 38,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 40,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=40, min=34; usado o medio). Cartao no grafico: \"Radeon RX 6600 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 106,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 106,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=106, min=86; usado o medio). Cartao no grafico: \"Radeon RX 6650 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 63,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 63,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=63, min=53; usado o medio). Cartao no grafico: \"Radeon RX 6650 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 42,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 42,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=42, min=36; usado o medio). Cartao no grafico: \"Radeon RX 6650 XT 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou relações contra RTX 3070 em Warzone, mas não valores absolutos utilizáveis sem extrapolação.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 118,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 122,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 114,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=114, min=100; usado o medio). Cartao no grafico: \"Radeon RX 6700 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 84,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 87,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 80,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=80, min=65; usado o medio). Cartao no grafico: \"Radeon RX 6700 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 50,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 54,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 46,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=46, min=40; usado o medio). Cartao no grafico: \"Radeon RX 6700 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 123,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 123,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=123, min=108; usado o medio). Cartao no grafico: \"Radeon RX 6750 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 87,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 87,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=87, min=71; usado o medio). Cartao no grafico: \"Radeon RX 6750 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 50,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 50,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=50, min=44; usado o medio). Cartao no grafico: \"Radeon RX 6750 XT 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 151,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 151,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=151, min=138; usado o medio). Cartao no grafico: \"Radeon RX 6800 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 94,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 94,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=94, min=85; usado o medio). Cartao no grafico: \"Radeon RX 6800 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 58,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 58,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=58, min=48; usado o medio). Cartao no grafico: \"Radeon RX 6800 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou relações percentuais contra RTX 3080 e RX 6950 XT, mas não usei cálculo reverso.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 170,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 171,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 169,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=169, min=155; usado o medio). Cartao no grafico: \"Radeon RX 6800 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 114,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 121,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 107,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=107, min=96; usado o medio). Cartao no grafico: \"Radeon RX 6800 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 72,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 77,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 67,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=67, min=55; usado o medio). Cartao no grafico: \"Radeon RX 6800 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados em outro benchmark relacionado não cumpriam os critérios exatos desta rodada.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 176,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 176,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=176, min=161; usado o medio). Cartao no grafico: \"Radeon RX 6900 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 111,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 111,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=111, min=100; usado o medio). Cartao no grafico: \"Radeon RX 6900 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 71,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 71,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=71, min=59; usado o medio). Cartao no grafico: \"Radeon RX 6900 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "ondeProcurei": "1440p e 4K: TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; encontrei apenas relações percentuais, não FPS médios exatos publicáveis sem extrapolação.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 192,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 193,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[CONFIRMADA] Call of Duty: Warzone 2.0, 1920x1080, seção 'GPUs: Ultra Preset'. O texto publica explicitamente 193 FPS médios para a RX 6950 XT. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation; portanto não foi feita conversão nem inferência de FPS. TechSpot e Hardware Unboxed são a mesma bancada/editor neste caso e contam uma vez. Conferido no texto e no grafico GPU/CPU Ultra (Average Frame Rate)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 190,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=190, min=174; usado o medio). Cartao no grafico: \"Radeon RX 6950 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 130,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 138,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 121,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=121, min=109; usado o medio). Cartao no grafico: \"Radeon RX 6950 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 86,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 92,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 79,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=79, min=65; usado o medio). Cartao no grafico: \"Radeon RX 6950 XT 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "ondeProcurei": "PCGH publicou recomendação de classe de desempenho para MW3/Warzone, mas o benchmark descrito no artigo usa uma missão single-player de MW3 como proxy; foi descartado por não ser uma medição direta de Warzone.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "ondeProcurei": "PCGH publicou recomendação de classe de desempenho para MW3/Warzone, porém a cena medida era single-player de MW3; descartada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 226,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 226,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=226, min=188; usado o medio). Cartao no grafico: \"ASUS Radeon RX 7900 XT 20 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 148,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 148,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=148, min=123; usado o medio). Cartao no grafico: \"ASUS Radeon RX 7900 XT 20 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 96,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 96,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=96, min=83; usado o medio). Cartao no grafico: \"ASUS Radeon RX 7900 XT 20 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "ondeProcurei": "TechSpot publicou comparação RTX 4090 vs RX 7900 XTX em Warzone, porém o texto acessível só fornece valores aproximados/margens e não três FPS absolutos exatos; não extrapolei.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 251,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 251,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=251, min=231; usado o medio). Cartao no grafico: \"Radeon RX 7900 XTX 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 175,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 175,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=175, min=145; usado o medio). Cartao no grafico: \"Radeon RX 7900 XTX 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 114,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 114,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=114, min=97; usado o medio). Cartao no grafico: \"Radeon RX 7900 XTX 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "ondeProcurei": "TechSpot, Tom's Hardware e buscas web; resultados encontrados eram de Black Ops 6 ou agregados multi-jogo, não Warzone direto, então foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "ondeProcurei": "TechSpot, Tom's Hardware e buscas web; resultados encontrados eram de Black Ops 6, comparativos gerais ou agregados multi-jogo, não medição direta de Warzone.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "ondeProcurei": "Foi localizado teste secundário de Warzone 2.0 com Ryzen 7 5700G, 1080p Minimum e resolução 100%, sem FSR inicialmente, mas o texto não publica um FPS médio exato da etapa nativa; portanto ficou null.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "ondeProcurei": "GameGPU publica referência de aproximadamente 25 FPS para uma classe 'Vega 56 ou GTX 1070' em 1080p, mas a formulação não identifica de modo inequívoco um valor individual da GTX 1070 e o preset não ficou suficientemente claro; descartado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 49,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 49,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=49, min=41; usado o medio). Cartao no grafico: \"GEFORCE GTX 1070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 36,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 36,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=36, min=28; usado o medio). Cartao no grafico: \"GEFORCE GTX 1070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 20,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 20,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=20, min=16; usado o medio). Cartao no grafico: \"GEFORCE GTX 1070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números encontrados para Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 58,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 58,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=58, min=49; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 43,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 43,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=43, min=34; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 24,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 24,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=24, min=19; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 75,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 75,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=75, min=64; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 56,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 56,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=56, min=44; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 31,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu",
+              "fonte": "GameGPU",
+              "data": "2022-11-17",
+              "fps": 31,
+              "cpuDoTeste": "Core i9-13900KF",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=31, min=25; usado o medio). Cartao no grafico: \"GEFORCE GTX 1080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; relações percentuais e números de Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 63,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 63,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=63, min=53; usado o medio). Cartao no grafico: \"GEFORCE RTX 2060 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 44,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 44,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=44, min=33; usado o medio). Cartao no grafico: \"GEFORCE RTX 2060 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 30,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 30,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=30, min=26; usado o medio). Cartao no grafico: \"GEFORCE RTX 2060 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 66,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 66,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=66, min=55; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 45,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 45,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=45, min=34; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 32,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 32,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=32, min=27; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; relações percentuais e números de Modern Warfare II foram descartados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 75,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 75,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=75, min=62; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 52,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 52,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=52, min=39; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 36,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 36,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=36, min=31; usado o medio). Cartao no grafico: \"GEFORCE RTX 2070 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 79,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 79,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=79, min=66; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 55,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 55,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=55, min=42; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 40,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 40,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=40, min=33; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 82,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 82,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=82, min=68; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 58,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 58,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=58, min=44; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 42,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 42,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=42, min=35; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 SUPER 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; resultados exatos localizados eram de Modern Warfare II, não Warzone.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 100,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 100,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=100, min=87; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 66,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 66,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=66, min=56; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 44,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 44,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=44, min=38; usado o medio). Cartao no grafico: \"GEFORCE RTX 2080 Ti 11 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 55,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 55,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=55, min=45; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3050 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 33,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 33,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=33, min=28; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3050 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 23,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 23,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=23, min=17; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3050 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "ondeProcurei": "TechSpot publicou Warzone/Warzone 2.0 com RTX 3060 e comparações contra RX 6600 XT/RX 5700 XT, mas o texto acessível fornece principalmente margens; não derivei o FPS absoluto.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 79,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 83,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3060\"; assumida a versao 12 GB (padrao da bancada TechSpot/HUB)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 75,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=75, min=63; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 56,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 58,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3060\"; assumida a versao 12 GB (padrao da bancada TechSpot/HUB)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 53,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=53, min=44; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 33,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 36,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3060\"; assumida a versao 12 GB (padrao da bancada TechSpot/HUB)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 30,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=30, min=25; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos localizados eram de Modern Warfare II, não Warzone.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 99,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 99,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=99, min=86; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 72,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 72,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=72, min=63; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 38,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 38,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=38, min=32; usado o medio). Cartao no grafico: \"GEFORCE RTX 3060 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "ondeProcurei": "TechSpot publicou relações diretas contra RX 6700 XT/RX 5700 XT em Warzone 2.0, mas sem FPS absoluto exato no texto acessível; não extrapolei.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 116,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 122,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 110,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=110, min=96; usado o medio). Cartao no grafico: \"GEFORCE RTX 3070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 77,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 72,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 82,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=82, min=71; usado o medio). Cartao no grafico: \"GEFORCE RTX 3070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 48,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 53,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 44,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=44, min=37; usado o medio). Cartao no grafico: \"GEFORCE RTX 3070 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 115,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 115,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=115, min=100; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3070 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 86,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 86,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=86, min=75; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3070 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 47,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 47,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=47, min=40; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 3070 Ti 8 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "ondeProcurei": "TechSpot publicou comparações de Warzone contra RX 6800 XT, mas o texto acessível fornece relações percentuais sem todos os FPS absolutos; não derivei valores.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 146,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 152,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3080\"; assumido modelo de 10 GB (unico existente no fim de 2022 alem do 12 GB, que a TechSpot nao rotula assim)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 140,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=140, min=129; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 10 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 105,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 113,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3080\"; assumido modelo de 10 GB (unico existente no fim de 2022 alem do 12 GB, que a TechSpot nao rotula assim)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 97,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=97, min=87; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 10 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 66,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 76,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados. Grafico diz apenas \"GeForce RTX 3080\"; assumido modelo de 10 GB (unico existente no fim de 2022 alem do 12 GB, que a TechSpot nao rotula assim)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 57,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=57, min=51; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 10 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 151,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 151,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=151, min=139; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 105,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 105,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=105, min=95; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 64,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 64,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=64, min=57; usado o medio). Cartao no grafico: \"GEFORCE RTX 3080 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II ou comparações não equivalentes.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "ondeProcurei": "PCGH cita a classe RTX 4060 Ti como suficiente para 60 FPS em WQHD no contexto MW3/Warzone, mas a medição do artigo usa uma cena single-player de MW3, portanto foi descartada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "ondeProcurei": "PCGH cita a RTX 4070 para cerca de 120 FPS em Full HD no contexto MW3/Warzone, porém a cena medida é single-player de MW3; não usei como Warzone.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 182,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 182,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=182, min=152; usado o medio). Cartao no grafico: \"ASUS GEFORCE RTX 4070 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 124,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 124,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=124, min=107; usado o medio). Cartao no grafico: \"ASUS GEFORCE RTX 4070 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 80,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 80,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=80, min=63; usado o medio). Cartao no grafico: \"ASUS GEFORCE RTX 4070 Ti 12 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "ondeProcurei": "TechSpot Warzone 2.0 fornece margens percentuais contra RX 6950 XT e RTX 4090, mas o texto acessível não dá todos os valores absolutos; não fiz cálculo reverso.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 216,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 217,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico \"GPUs: Ultra Preset\" (bench/GPU_1080p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 215,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=215, min=187; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4080 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 157,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 164,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 150,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=150, min=128; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4080 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 102,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 111,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico \"GPUs: Ultra Preset\" (bench/GPU_4K_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 92,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=92, min=77; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4080 16 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "ondeProcurei": "TechSpot, Tom's Hardware, PCGH e buscas web; referências encontradas eram de Black Ops 6, benchmarks agregados ou proxy de MW3, não Warzone direto.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "ondeProcurei": "1440p: TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; a TechSpot informa apenas 'around 200 fps' no trecho textual acessível, sem valor exato, então ficou null.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 240,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 242,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[CONFIRMADA] Call of Duty: Warzone 2.0, 1920x1080, seção 'CPU: Ultra Preset'. A RTX 4090 é a GPU fixa do teste e o Core i9-13900K entrega 242 FPS médios. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation. Mesma publicação/bancada dos gráficos de GPU, portanto conta uma vez. Conferido no texto e no grafico GPU/CPU Ultra (Average Frame Rate)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 239,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 1920x1080, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=239, min=220; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4090 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 198,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot (Hardware Unboxed)",
+              "data": "2022-12-07",
+              "fps": 204,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico \"GPUs: Ultra Preset\" (bench/GPU_1440p_Ultra.png), barra Average Frame Rate (nao 1% low). Teste in-game em partida real (~60 s), DDR5. Sem DLSS/FSR/RT/FG mencionados."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 193,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 2560x1440, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=193, min=179; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4090 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 135,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 145,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[CONFIRMADA] Call of Duty: Warzone 2.0, 3840x2160, seção 'CPU: Ultra Preset'. O texto publica explicitamente 145 FPS médios com RTX 4090. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation. Mesma publicação/bancada do valor de 1080p; conta uma vez. Conferido no texto e no grafico GPU/CPU Ultra (Average Frame Rate)."
+            },
+            {
+              "url": "https://en.gamegpu.com/test-gpu/action-fps-tps/call-of-duty-warzone-2-0-test-gpu-cpu-2022",
+              "fonte": "GameGPU",
+              "data": "2023-01-08",
+              "fps": 125,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Extreme (maximo)",
+              "presetDiferente": true,
+              "observacao": "[NOVA] Warzone 2.0, 3840x2160, grafico interativo \"benchmarks GPU\" (dados lidos do endpoint AJAX do proprio grafico: avg=125, min=115; usado o medio). Cartao no grafico: \"MSI GEFORCE RTX 4090 24 GB\". Preset maximo/extreme, a pagina diz que DLSS/FSR nao sao usados. Medicao via MSI Afterburner em trecho proprio; preset mais pesado que Alto, tende a subestimar. Mesma bancada nas duas paginas GameGPU de Warzone 2.0 (conta uma vez)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "ondeProcurei": "TechSpot e buscas web; resultados encontrados incluíam agregados e registros de usuários sem preset controlado, por isso foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "ondeProcurei": "TechSpot e buscas web; benchmarks atuais localizados não traziam uma medição direta de Warzone com os critérios solicitados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "ondeProcurei": "Review da TechSpot e banco agregado da TechSpot foram encontrados, mas Warzone não fazia parte do conjunto individual publicado no review da RTX 5080; agregados multi-jogo foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "ondeProcurei": "Review da TechSpot e banco agregado da TechSpot foram encontrados, mas Warzone não fazia parte do conjunto individual publicado no review da RTX 5090; agregados multi-jogo foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc A380",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc A580",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc A750",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II e foram descartados.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc A770",
+      "ondeProcurei": "PCGH cita Arc A770 como uma classe capaz de 60 FPS em Full HD no artigo MW3/Warzone, mas a cena medida era single-player de MW3; descartada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc B570",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Intel Arc B580",
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de Warzone com Ryzen 3 3200G/Vega 8 em 1080p Minimum, porém as medições usam FSR 1.0 ou FSR 3.0, contrariando o requisito de upscaling desligado; descartado. 1440p e 4K não aplicáveis por instrução do usuário.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de Warzone 2.0 em 1080p Low, mas o resultado acessível não publica um FPS médio numérico exato na descrição; não estimei pela imagem/vídeo sem leitura inequívoca. 1440p e 4K não aplicáveis.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "ondeProcurei": "1440p e 4K não aplicáveis por instrução do usuário para vídeos integrados.",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 38,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.youtube.com/watch?v=23j6ehxIkVo",
+              "fonte": "tenbryx (YouTube)",
+              "data": "2022-11-16",
+              "fps": 38,
+              "cpuDoTeste": "Ryzen 5 5600G",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "[CORRIGIDA] Original citava 46 FPS no preset Minimum marcado como presetDiferente=false; 46 existe na descricao do video, mas e o preset Minimum, longe do Alto pedido. Valor trocado pelo preset Ultra (o mais proximo de Alto entre Minimum/Basic/Balanced/Ultra/Extreme): descricao do video registra \"2:29 ULTRA (38 FPS AVG 1080p)\". Warzone 2.0, 1920x1080, Ryzen 5 5600G/Vega 7, 16 GB DDR4-3200 dual-channel. Descricao nao menciona FSR/upscaling (nao verificavel no video). Upload 2022-11-16, canal tenbryx."
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      }
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de 2022 com 1080p Low e indicação explícita de que FSR seria tratado em outro vídeo, portanto o teste aparenta ser nativo, mas a descrição acessível não publica FPS médio exato; outra fonte secundária menciona cerca de 30 FPS, mas sem documentação suficiente do cálculo de média. Mantido null. 1440p e 4K não aplicáveis.",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      }
+    }
+  ]
+}

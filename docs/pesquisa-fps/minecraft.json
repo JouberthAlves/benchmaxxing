@@ -1,0 +1,822 @@
+{
+  "jogo": "minecraft",
+  "presetPedido": "16 chunks, sem shaders",
+  "dataPesquisa": "2026-12-09",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei FPS médio publicado e verificável nas resoluções pedidas, sem shaders/RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei FPS médio publicado e verificável nas resoluções pedidas, sem shaders/RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 570",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei FPS médio publicado e verificável nas resoluções pedidas, sem shaders/RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei FPS médio publicado e verificável nas resoluções pedidas, sem shaders/RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei FPS médio publicado e verificável nas resoluções pedidas, sem shaders/RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; resultados de calculadoras/modelos foram rejeitados por serem estimativas."
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei medição de FPS médio que satisfizesse as regras."
+    },
+    {
+      "placa": "Radeon RX 590",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei medição de FPS médio que satisfizesse as regras."
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, Tom's Hardware, ComputerBase, PCGH e buscas gerais. Encontrei comentário no TechPowerUp com intervalos instantâneos em Minecraft 1.19 a 32 chunks, mas não média registrada para o cenário solicitado; rejeitado."
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; resultados encontrados eram Minecraft RTX/Bedrock ou modelos estimados."
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": {
+          "fpsMedio": 100,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://nemez.net/posts/20220805-radeon-new-opengl-benchmarked-minecraft/",
+              "fonte": "Nemez",
+              "data": "2022-08-05",
+              "fps": 100,
+              "cpuDoTeste": "AMD Ryzen Threadripper 3960X",
+              "presetDaFonte": "Minecraft 1.19 Vanilla, 2560x1440, Fancy, render distance 20 chunks, simulation distance 12 chunks, clouds off, smooth lighting máximo, sem shaders; Radeon Adrenalin 22.7.1",
+              "presetDiferente": true,
+              "observacao": "Média de três execuções manuais, capturada com OCAT 1.6.2. A fonte também mediu 55 FPS com driver 22.5.1 na mesma bancada; não foi contada como fonte independente. O render distance é 20 chunks, não 16."
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "1080p e 4K: TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry, Nemez, páginas de benchmark e vídeos; não encontrei FPS médio publicamente verificável que satisfizesse as regras. Em 1440p, Nemez publicou média válida, porém a 20 chunks."
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei medição de FPS médio que satisfizesse as regras."
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei medição de FPS médio que satisfizesse as regras."
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; resultados úteis encontrados eram Minecraft RTX/Bedrock, shaders ou estimativas."
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei medição de FPS médio que satisfizesse as regras."
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas gerais. PCGH tem Minecraft RTX/path tracing, que foi rejeitado."
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas gerais. PCGH tem Minecraft RTX/path tracing, que foi rejeitado."
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas gerais; benchmarks localizados com Minecraft eram principalmente RTX/path tracing ou estimativas."
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos de Minecraft Java; não encontrei média válida."
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. FPS Forecast/FPSHQ foram rejeitados por declararem que os números são estimados/modelados."
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark; resultados modelados/estimados foram rejeitados."
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida de Minecraft Java sem shaders."
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. Tom's Hardware tem Minecraft RTX/Bedrock com ray tracing, portanto rejeitado."
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. Tom's Hardware tem Minecraft RTX/Bedrock com ray tracing, portanto rejeitado."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; páginas encontradas com números de Minecraft declaravam uso de modelos/estimativas e foram rejeitadas."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; páginas encontradas com números de Minecraft declaravam uso de modelos/estimativas e foram rejeitadas."
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; resultados numéricos localizados em agregadores eram estimativas/modelos."
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; resultados numéricos localizados em agregadores eram estimativas/modelos."
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Encontrei o vídeo 'GeForce GTX 1050 ti -- Intel Core i3-10100F -- Minecraft FPS Test' do canal Benchmarks, publicado em 2021-03-12, com Minecraft 1.16.5, 1080p e High 16 chunks a partir de 2:31 (https://www.youtube.com/watch?v=jHL_2akP2s8). Porém a descrição não publica FPS médio e o resultado disponível é FPS exibido durante gameplay; por regra, não usei FPS instantâneo como média. Também busquei nas fontes laboratoriais prioritárias."
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por vídeos/benchmarks; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp e buscas gerais encontraram um comentário com média CapFrameX de Minecraft modded 1.6.4, mas a resolução/preset não está estabelecida de forma suficiente para mapear a 1080p/1440p/4K; rejeitado. FPSHQ declara explicitamente que não possui medição real desta GPU em Minecraft e que seus números são modelo."
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. Números de DontLag/FPS Forecast/FPSHQ foram rejeitados por serem modelados."
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": {
+          "fpsMedio": 94,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://nemez.net/posts/20220805-radeon-new-opengl-benchmarked-minecraft/",
+              "fonte": "Nemez",
+              "data": "2022-08-05",
+              "fps": 94,
+              "cpuDoTeste": "AMD Ryzen Threadripper 3960X",
+              "presetDaFonte": "Minecraft 1.19 Vanilla, 2560x1440, Fancy, render distance 20 chunks, simulation distance 12 chunks, clouds off, smooth lighting máximo, sem shaders; GeForce driver 516.59",
+              "presetDiferente": true,
+              "observacao": "Média de três execuções manuais, capturada com OCAT 1.6.2. O render distance é 20 chunks, não 16. A mesma matéria também mede OptiFine, Sodium e shaders, mas o número usado aqui é exclusivamente a linha Vanilla sem shaders."
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "1080p e 4K: TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry, Nemez e buscas por vídeos; não encontrei FPS médio publicamente verificável que satisfizesse as regras. Em 1440p, Nemez publicou média válida, porém a 20 chunks."
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. FPS Forecast apresenta números, mas declara que são estimados; rejeitados."
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido."
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. Tom's/PCGH encontrados tratavam de Minecraft RTX; FPS Forecast/FPSHQ eram modelos. Todos rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido sem RT/shaders."
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido sem RT/shaders."
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei FPS médio válido sem RT/shaders."
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; resultados relevantes eram majoritariamente Minecraft RTX/Bedrock ou shaders e foram rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; resultados relevantes eram majoritariamente Minecraft RTX/Bedrock ou shaders e foram rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; Tom's Hardware e PCGH têm dados de Minecraft RTX/path tracing, incompatíveis com o pedido."
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark; números encontrados em agregadores eram estimativas/modelos."
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry, YouTube e páginas de benchmark. Oreate AI publicou 142 FPS em Fancy 16 chunks com Ryzen 5 5600 e OptiFine/OptiFabric em Minecraft 1.20.1, porém não informa a resolução; não foi possível atribuir a 1080p/1440p/4K. MinecraftNerds informa bancada RTX 3060 12 GB a 1080p e método de captura, mas o trecho público localizado não forneceu um FPS médio diretamente utilizável para o preset pedido. DontLag/FPS Forecast/FPSHQ usam modelos e foram rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida distinguindo especificamente a versão 8 GB."
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry, CurseForge e vídeos. CurseForge/Display Model Optimizer documenta Ryzen 5 5600 + RTX 3070 a 1920x1080 e 16 chunks, mas os números publicados são deltas percentuais de um mod, não uma média absoluta do cenário-base pedida. Vídeos localizados usavam shaders. Rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Apex Hosting publicou média CapFrameX de 348,9 FPS em Minecraft Vanilla, 16 chunks, com Core i9-9900K e RTX 3080, em 2026-09-11 (https://apexminecrafthosting.com/blog/how-our-experts-got-1000-fps-in-minecraft-with-lunar-client/), mas a página não informa a resolução nem confirma explicitamente 10 GB; por isso o número não foi atribuído a nenhuma resolução. PCGH/Tom's encontrados eram Minecraft RTX. FPSHQ é modelo. Também procurei TechPowerUp, TechSpot/HUB, GN, ComputerBase, Guru3D, KitGuru e DF."
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; PCGH/Tom's têm Minecraft RTX/path tracing, não elegível."
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; PCGH/Tom's têm Minecraft RTX/path tracing, não elegível."
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida sem RT/shaders."
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. DontLag/FPS Forecast/FPSHQ foram rejeitados por serem estimativas/modelos."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. PCGH possui review com menção a Minecraft como benchmark, mas os resultados localizados correspondem a Minecraft RTX/path-tracing/condições incompatíveis; não usei."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. PCGH possui review com menção a Minecraft como benchmark, mas os resultados localizados correspondem a Minecraft RTX/path-tracing/condições incompatíveis; não usei."
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. DontLag cita uma suposta medição de 188 FPS a 1080p High com Ryzen 7 7800X3D, mas não fornece no trecho consultado uma URL primária rastreável da medição; por exigência de fonte verificável, não usei."
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida sem RT/shaders."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry; resultados numéricos de Minecraft encontrados em laboratórios eram predominantemente RTX/path tracing."
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais; não encontrei média válida de Minecraft Java sem shaders/RT."
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. Tom's Hardware publicou extensa bateria de Minecraft RTX, que foi rejeitada por usar ray tracing. FPSHQ/FPS Forecast/FPS Checker/DropReference declararam números estimados/modelados e foram rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais por benchmarks/vídeos; não encontrei média válida publicada para Minecraft Java nas condições aceitas."
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais. FPSHQ/FPS Forecast apresentam números, mas explicitam uso de modelo/estimativa; rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais. Agregadores encontrados usavam dados modelados; não usados."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais. Agregadores encontrados usavam dados modelados; não usados."
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais; não encontrei medição de média verificável sem shaders/RT/upscaling."
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais; não encontrei medição de média verificável sem shaders/RT/upscaling."
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais. Números em DropReference/FPS Forecast e similares são indicados como estimados/modelados; rejeitados."
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas atuais. Números em DropReference/FPS Forecast e similares são indicados como estimados/modelados; rejeitados."
+    },
+    {
+      "placa": "Intel Arc A380",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry. Tom's Hardware possui A380 em Minecraft RTX/Bedrock, incompatível com Minecraft Java sem RT; não usei."
+    },
+    {
+      "placa": "Intel Arc A580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "Intel Arc A750",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas gerais. KitGuru/Intel encontrados tratavam de Minecraft Legends, não Minecraft Java; rejeitados."
+    },
+    {
+      "placa": "Intel Arc A770",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e buscas por benchmarks/vídeos; não encontrei média válida."
+    },
+    {
+      "placa": "Intel Arc B570",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. FPSBench publica tabelas com valores por resolução/preset, mas não fornece metodologia primária suficiente para demonstrar que são medições físicas independentes do jogo/preset solicitado; não usei para evitar números potencialmente sintéticos."
+    },
+    {
+      "placa": "Intel Arc B580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, GamersNexus, ComputerBase, PCGH, Guru3D, KitGuru, Digital Foundry e páginas de benchmark. FPSBench publica tabelas com valores por resolução/preset, mas não fornece metodologia primária suficiente para demonstrar que são medições físicas independentes do jogo/preset solicitado; não usei para evitar números potencialmente sintéticos."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware, TechPowerUp, ComputerBase, PCGH, TechSpot, YouTube e páginas de benchmark. PCGameBenchmark lista resultados enviados por usuários para Minecraft com Ryzen 3 3200G/Vega 8, mas não especifica resolução e preset por amostra de forma confiável. PC-Builds e manual encontrado apresentam FPS calculado/estimado. Rejeitados. Para integrado, somente 1080p seria elegível."
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware, TechPowerUp, ComputerBase, PCGH, TechSpot, YouTube e páginas de benchmark. Tom's Hardware testou o 3400G em suíte de iGPU, mas o resultado localizado não fornece um benchmark específico de Minecraft. Calculadoras PC-Builds/FPSHQ foram rejeitadas. Para integrado, somente 1080p seria elegível."
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware, TechPowerUp, ComputerBase, PCGH, TechSpot, YouTube e páginas de benchmark. Tom's Hardware tem review detalhado do Ryzen 5 5600G, porém a suíte publicada localizada não apresenta média específica de Minecraft Java com preset/resolução rastreáveis. Para integrado, somente 1080p seria elegível."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware, TechPowerUp, ComputerBase, PCGH, TechSpot, YouTube e páginas de benchmark. Tom's Hardware compara a iGPU do 5700G em sua suíte, mas o resultado localizado não fornece média específica de Minecraft Java. FPSBench/FPSHQ e calculadoras similares não foram usados por falta de comprovação de medição física primária ou por declararem modelagem. Para integrado, somente 1080p seria elegível."
+    }
+  ]
+}

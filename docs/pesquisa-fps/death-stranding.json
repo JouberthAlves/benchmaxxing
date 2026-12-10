@@ -1,0 +1,1920 @@
+{
+  "jogo": "death-stranding",
+  "presetPedido": "Muito alto (Very High)",
+  "dataPesquisa": "2026-12-08",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 81.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 81.9,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "Tabela 'Death Stranding – 1.920 × 1.080'; DLSS/FidelityFX somente nas seções específicas, portanto este gráfico é nativo. citeturn731255view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 57.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 57.0,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "Tabela 'Death Stranding – 2.560 × 1.440'. citeturn675449view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Não encontrei valor publicado utilizável em 4K para esta placa nas fontes verificadas."
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 103.85,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 116.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "Tabela 1920×1080, máxima qualidade, nativo. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 91.3,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "Gráfico 'Death Stranding - Incinerator', 1920×1080; barra longa é a média. citeturn379278view0turn978332view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 76.45,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 85.0,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "Tabela 2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 67.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "Gráfico 'Incinerator', 2560×1440. citeturn978332view0turn978332view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 40.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 40.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "Gráfico 3840×2160, média; sem DLSS/CAS. citeturn415510view3turn978332view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "Radeon RX 570",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 48.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 48.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "RX 570 4 GB; média no gráfico 1920×1080. citeturn379278view0turn978332view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; PurePC; busca web/YouTube. A fonte PurePC não publicou RX 570 nos gráficos de 1440p/4K mostrados."
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 114.35,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 125.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 103.4,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 84.95,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 91.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 78.6,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 47.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 47.3,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 127.25,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 139.8,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 114.7,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 93.4,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 101.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 85.7,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 54.55,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 57.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 52.0,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "Radeon RX 580",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 63.85,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 69.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 58.4,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "RX 580 8 GB; 1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 46.9,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 50.2,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 43.6,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "RX 580 8 GB; 2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; PurePC; busca web/YouTube. Não encontrei número médio 4K utilizável para RX 580."
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Não localizei benchmark publicado de Death Stranding que identificasse explicitamente a variante RX 580 2048SP."
+    },
+    {
+      "placa": "Radeon RX 590",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 75.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 75.5,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 54.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 54.2,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem valor 4K publicado e verificável encontrado."
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark adequado encontrado."
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; Hardware Unboxed/TechSpot; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados localizados não forneceram número médio inequívoco para Death Stranding nas condições pedidas."
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 135,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2343-amd-radeon-rx-6600/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2021-10-13",
+              "fps": 135,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "highest in-game quality preset",
+              "presetDiferente": false,
+              "observacao": "Texto do review informa 135 FPS médios em Death Stranding a 1080p. citeturn204910view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 95,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2343-amd-radeon-rx-6600/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2021-10-13",
+              "fps": 95,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "highest in-game quality preset",
+              "presetDiferente": false,
+              "observacao": "Texto informa média de 95 FPS em 1440p. citeturn204910view1",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem 4K inequívoco encontrado."
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 158,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2305-amd-radeon-rx-6600-xt/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2021-08-10",
+              "fps": 158,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima do jogo",
+              "presetDiferente": false,
+              "observacao": "Texto: 158 FPS médios em Death Stranding a 1080p. citeturn204910view2",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. O review descreve 1440p por comparação, mas o texto recuperável não publica o FPS absoluto; portanto foi deixado null."
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Há dados AMD de ganho percentual de driver em Death Stranding, mas não são FPS absolutos e não foram usados."
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Foram encontrados comparativos percentuais, mas não um FPS absoluto inequívoco no texto recuperado nas condições pedidas."
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Apenas ganho percentual de driver AMD foi localizado; sem FPS absoluto utilizável."
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. O review TechSpot encontrado apresentou relações percentuais no texto recuperado, não FPS absoluto inequívoco."
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Reviews encontrados descrevem desempenho e percentuais, mas o número absoluto de Death Stranding não apareceu de forma inequívoca no conteúdo textual recuperado."
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados encontrados misturavam comparações/percentuais ou contexto ambíguo; nenhum número foi aproveitado."
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. AMD publicou variação percentual de driver a 1440p Very High, não FPS absoluto."
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem dado verificável encontrado."
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem dado verificável do primeiro Death Stranding; resultados recentes encontrados eram de Death Stranding 2 e foram excluídos."
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark adequado do jogo desta rodada."
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark adequado do primeiro Death Stranding nas fontes prioritárias; dados de Death Stranding 2 foram excluídos."
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem valor publicado aceitável localizado."
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Comparativos encontrados não expuseram FPS absoluto de forma inequívoca no conteúdo recuperado."
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados recentes encontrados para esta GPU eram sobretudo de Death Stranding 2; não foram misturados."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Apenas Death Stranding 2 apareceu em benchmarks recentes; excluído."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Nenhum benchmark utilizável localizado para o jogo correto."
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Nenhum benchmark utilizável localizado para Death Stranding original/Director's Cut."
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados de 2026 encontrados eram de Death Stranding 2 e foram excluídos."
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 34.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 34.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "GTX 1050 Ti 4 GB; média em 1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; PurePC; busca web/YouTube. Sem valores 1440p/4K publicados e verificáveis encontrados."
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. As tabelas principais encontradas usam GTX 1060 6 GB/FE sem identificação de 3 GB; não converti."
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 62.1,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 66.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "GeForce GTX 1060 FE; 1920×1080. A capacidade de VRAM não aparece no rótulo do gráfico, mas a GTX 1060 FE de referência desta classe corresponde à versão de 6 GB; valor mantido apenas nesta entrada, não na 3 GB. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 57.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "O gráfico identifica 6 GB / 192-bit explicitamente. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 44.15,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 46.5,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 41.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "GTX 1060 6 GB, 2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; PurePC; busca web/YouTube. Sem 4K médio publicável encontrado."
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 82.05,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 88.0,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 76.1,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 60.2,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 63.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 57.0,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 33.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 33.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Nenhum valor explicitamente identificado como GTX 1070 Ti encontrado."
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 95.75,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 108.6,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 82.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 71.85,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 78.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 65.6,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 42.45,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 43.9,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 41.0,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 120.6,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 130.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 110.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 92.15,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 98.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 85.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 56.1,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 57.2,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 55.0,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Os benchmarks encontrados identificavam GTX 1650 SUPER, não GTX 1650 comum."
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 66.4,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 74.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 58.5,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 49.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 49.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; PurePC; busca web/YouTube. Sem 4K verificável."
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Os dados encontrados eram da GTX 1660 SUPER ou Ti, não da GTX 1660 exata."
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 84.45,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 90.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 78.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 61.3,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 64.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 58.2,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 34.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 34.1,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Nenhum valor de desktop GTX 1660 Ti inequívoco localizado."
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 97.75,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 105.8,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080 nativo. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 89.7,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080, seção nativa sem DLSS. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 72.55,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 76.8,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 68.3,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 40.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 40.6,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160 nativo; seção separada de DLSS não usada. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 108.65,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 117.9,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 99.4,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 81.15,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 87.2,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 75.1,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 45.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 45.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Os benchmarks principais encontrados trazem RTX 2070 SUPER, não RTX 2070 comum."
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 124.15,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 136.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 112.2,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 94.55,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 100.1,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 89.0,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 56.95,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 58.8,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 55.1,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. PCGH possui uma entrada 'RTX 2080 Ultra' simulada/overclockada, que não foi usada como RTX 2080 comum."
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 137.4,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 149.4,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 125.4,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 104.05,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 111.2,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 96.9,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 64.35,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 66.5,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 62.2,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 157.5,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 171.3,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "RTX 2080 Ti FE, 1920×1080. citeturn731255view1",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,7",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 143.7,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "1920×1080. citeturn379278view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 121.15,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 129.6,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,8",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 112.7,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / TAA / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "2560×1440. citeturn978332view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 75.8,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.computerbase.de/artikel/gaming/death-stranding-benchmark-test.72840/seite-2",
+              "fonte": "ComputerBase",
+              "data": "2020-07-16",
+              "fps": 78.8,
+              "cpuDoTeste": "Ryzen 9 3900XT",
+              "presetDaFonte": "Sehr-Hoch-Preset",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn675449view0",
+              "versaoJogo": "não informado"
+            },
+            {
+              "url": "https://www.purepc.pl/test-wydajnosci-death-stranding-pc-nvidia-dlss-2-0-dziala-cuda?page=0,9",
+              "fonte": "PurePC",
+              "data": "2020-07-16",
+              "fps": 72.8,
+              "cpuDoTeste": "Ryzen 7 3800X @ 4.4 GHz",
+              "presetDaFonte": "Very High / AA OFF / DirectX 12",
+              "presetDiferente": false,
+              "observacao": "3840×2160. citeturn415510view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": ""
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. O review TechSpot encontrado menciona Death Stranding, mas o trecho textual recuperado não associa de modo inequívoco os números à resolução/preset requeridos."
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 129,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2211-geforce-rtx-3060/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2021-02-25",
+              "fps": 129,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto informa explicitamente 129 FPS médios em Death Stranding a 1080p. citeturn204910view0",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. O texto do review dá apenas relações percentuais em 1440p, não o número absoluto; 4K não foi aproveitado."
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Não encontrei resultado explicitamente da versão RTX 3060 8 GB."
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Reviews confirmam teste nativo de Death Stranding, mas os trechos recuperados não exibiram números absolutos inequívocos; não derivei de percentuais."
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": {
+          "fpsMedio": 134,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2124-geforce-rtx-3070/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2020-10-27",
+              "fps": 134,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto: 134 FPS médios em Death Stranding a 1440p. citeturn204910view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 83,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2124-geforce-rtx-3070/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2020-10-27",
+              "fps": 83,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto: 83 FPS médios em 4K. citeturn204910view3",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Não foi encontrado número 1080p inequívoco na fonte recuperada."
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Review encontrado fornecia relações percentuais, não números absolutos recuperáveis; não extrapolei."
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": {
+          "fpsMedio": 107,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2099-geforce-rtx-3080/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2020-09-16",
+              "fps": 107,
+              "cpuDoTeste": "Ryzen 9 3950X",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto informa 107 FPS médios em 4K; o artigo observa que a margem também foi conferida em Core i9-10900K. citeturn204910view4",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. O trecho de Death Stranding em 1440p traz percentuais, não o FPS absoluto; 1080p não foi publicado no trecho recuperado."
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": {
+          "fpsMedio": 121,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2264-geforce-rtx-3080-ti/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2021-06-02",
+              "fps": 121,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto de Death Stranding: 121 FPS médios em 4K. citeturn204910view6",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. 1080p/1440p foram descritos por relações com outras GPUs sem FPS absoluto recuperável; não derivei."
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": {
+          "fpsMedio": 113,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/review/2105-geforce-rtx-3090/",
+              "fonte": "TechSpot / Hardware Unboxed",
+              "data": "2020-09-24",
+              "fps": 113,
+              "cpuDoTeste": "não informado",
+              "presetDaFonte": "qualidade máxima usada no review",
+              "presetDiferente": false,
+              "observacao": "Texto: RTX 3090 leva média de 107 FPS da RTX 3080 para 113 FPS em Death Stranding a 4K. citeturn204910view5",
+              "versaoJogo": "não informado"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. 1440p foi descrito sem FPS absoluto no texto; 1080p não recuperado."
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Review TechSpot encontrado traz apenas comparação percentual no trecho de Death Stranding; não foi convertido."
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem dado verificável do jogo correto."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem FPS absoluto inequívoco recuperado nas fontes prioritárias."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Comparativos mencionam Death Stranding, porém sem número absoluto recuperado nas condições exatas."
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark adequado localizado."
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados recentes encontrados em PCGH eram de Death Stranding 2 e foram excluídos."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem número verificável do primeiro jogo."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem número verificável do primeiro jogo."
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark nativo publicável localizado nas fontes prioritárias."
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark adequado do jogo correto."
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados agregados fora da lista prioritária foram encontrados, mas não usados para evitar misturar bancadas/metodologias não suficientemente documentadas."
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark do primeiro Death Stranding localizado."
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark do primeiro Death Stranding localizado."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Benchmarks recentes encontrados eram de Death Stranding 2; excluídos."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark do primeiro jogo localizado."
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark do primeiro jogo localizado."
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. PCGH 2026 encontrado mede Death Stranding 2; excluído."
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. PCGH 2026 encontrado mede Death Stranding 2; excluído."
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. PCGH 2026 encontrado mede Death Stranding 2; excluído."
+    },
+    {
+      "placa": "Intel Arc A380",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem valor nativo, sem XeSS, recuperado."
+    },
+    {
+      "placa": "Intel Arc A580",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem valor nativo recuperado."
+    },
+    {
+      "placa": "Intel Arc A750",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Foram encontrados dados da Intel/KitGuru para Director's Cut e uma demonstração a ~90 FPS, mas as condições publicadas não permitem confirmar simultaneamente Very High e upscaling desligado; não usados."
+    },
+    {
+      "placa": "Intel Arc A770",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Resultados encontrados frequentemente usam XeSS ou não documentam claramente sua desativação; não usados."
+    },
+    {
+      "placa": "Intel Arc B570",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. Sem benchmark nativo verificável do primeiro jogo."
+    },
+    {
+      "placa": "Intel Arc B580",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; GamersNexus; ComputerBase; PCGH; Guru3D; KitGuru; Digital Foundry; busca web/YouTube. PCGH recente encontrado mede Death Stranding 2, não o jogo desta rodada."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware; TechSpot/Hardware Unboxed; busca web/YouTube. Tom's Hardware publicou 30–40 FPS apenas em 720p Lowest com FidelityFX CAS ligado, portanto não atende 1080p nativo e foi descartado. citeturn369773search1"
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed; Tom's Hardware; busca web/YouTube. Comparações de APU foram localizadas, mas não um FPS médio de Death Stranding em 1080p com preset explicitamente documentado e sem upscaling."
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed; Tom's Hardware; busca web/YouTube. Há páginas/vídeos que testam presets, mas o resultado recuperado disponível não expôs um FPS médio 1080p de forma suficientemente documentada; não usei valores derivados."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed; Tom's Hardware; busca web/YouTube. TechSpot informa que Death Stranding fica 'around 30 fps' no teste de iGPU, mas não publica naquele texto um valor médio exato; como a regra exige número publicado, foi mantido null. O bloco de iGPU usa testes em 1080p com configurações baixas/mais baixas conforme o jogo. citeturn962248view1"
+    }
+  ]
+}

@@ -1,0 +1,854 @@
+{
+  "jogo": "warzone",
+  "presetPedido": "Alto (ou o preset mais próximo que a fonte usar)",
+  "dataPesquisa": "2026-12-09",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado."
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado."
+    },
+    {
+      "placa": "Radeon RX 570",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado."
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato que atendesse simultaneamente Warzone, resolução pedida, preset compatível e ausência de upscaling/FG/RT foi localizado."
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; a TechSpot publicou comparações e relações percentuais de Warzone/Warzone 2.0, mas não um FPS médio exato utilizável nas três resoluções sem derivação matemática."
+    },
+    {
+      "placa": "Radeon RX 580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; resultados exatos encontrados em páginas de Modern Warfare II foram descartados por não serem Warzone."
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 590",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou margens percentuais contra RTX 3060 em Warzone, mas os valores absolutos não estavam no texto acessível e não foram reconstruídos."
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou relações contra RTX 3070 em Warzone, mas não valores absolutos utilizáveis sem extrapolação."
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados para Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; TechSpot publicou relações percentuais contra RTX 3080 e RX 6950 XT, mas não usei cálculo reverso."
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados em outro benchmark relacionado não cumpriam os critérios exatos desta rodada."
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 193,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 193,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "Call of Duty: Warzone 2.0, 1920x1080, seção 'GPUs: Ultra Preset'. O texto publica explicitamente 193 FPS médios para a RX 6950 XT. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation; portanto não foi feita conversão nem inferência de FPS. TechSpot e Hardware Unboxed são a mesma bancada/editor neste caso e contam uma vez. citeturn782197view0turn761531view0turn761531view1turn761531view2turn761531view3"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1440p e 4K: TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; encontrei apenas relações percentuais, não FPS médios exatos publicáveis sem extrapolação."
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH publicou recomendação de classe de desempenho para MW3/Warzone, mas o benchmark descrito no artigo usa uma missão single-player de MW3 como proxy; foi descartado por não ser uma medição direta de Warzone."
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH publicou recomendação de classe de desempenho para MW3/Warzone, porém a cena medida era single-player de MW3; descartada."
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot publicou comparação RTX 4090 vs RX 7900 XTX em Warzone, porém o texto acessível só fornece valores aproximados/margens e não três FPS absolutos exatos; não extrapolei."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot, Tom's Hardware e buscas web; resultados encontrados eram de Black Ops 6 ou agregados multi-jogo, não Warzone direto, então foram descartados."
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot, Tom's Hardware e buscas web; resultados encontrados eram de Black Ops 6, comparativos gerais ou agregados multi-jogo, não medição direta de Warzone."
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Foi localizado teste secundário de Warzone 2.0 com Ryzen 7 5700G, 1080p Minimum e resolução 100%, sem FSR inicialmente, mas o texto não publica um FPS médio exato da etapa nativa; portanto ficou null."
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "GameGPU publica referência de aproximadamente 25 FPS para uma classe 'Vega 56 ou GTX 1070' em 1080p, mas a formulação não identifica de modo inequívoco um valor individual da GTX 1070 e o preset não ficou suficientemente claro; descartado."
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números encontrados para Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; relações percentuais e números de Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; relações percentuais e números de Modern Warfare II foram descartados."
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; resultados exatos localizados eram de Modern Warfare II, não Warzone."
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot publicou Warzone/Warzone 2.0 com RTX 3060 e comparações contra RX 6600 XT/RX 5700 XT, mas o texto acessível fornece principalmente margens; não derivei o FPS absoluto."
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos localizados eram de Modern Warfare II, não Warzone."
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot publicou relações diretas contra RX 6700 XT/RX 5700 XT em Warzone 2.0, mas sem FPS absoluto exato no texto acessível; não extrapolei."
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II."
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot publicou comparações de Warzone contra RX 6800 XT, mas o texto acessível fornece relações percentuais sem todos os FPS absolutos; não derivei valores."
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II ou comparações não equivalentes."
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH cita a classe RTX 4060 Ti como suficiente para 60 FPS em WQHD no contexto MW3/Warzone, mas a medição do artigo usa uma cena single-player de MW3, portanto foi descartada."
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH cita a RTX 4070 para cerca de 120 FPS em Full HD no contexto MW3/Warzone, porém a cena medida é single-player de MW3; não usei como Warzone."
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot Warzone 2.0 fornece margens percentuais contra RX 6950 XT e RTX 4090, mas o texto acessível não dá todos os valores absolutos; não fiz cálculo reverso."
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot, Tom's Hardware, PCGH e buscas web; referências encontradas eram de Black Ops 6, benchmarks agregados ou proxy de MW3, não Warzone direto."
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 242,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 242,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "Call of Duty: Warzone 2.0, 1920x1080, seção 'CPU: Ultra Preset'. A RTX 4090 é a GPU fixa do teste e o Core i9-13900K entrega 242 FPS médios. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation. Mesma publicação/bancada dos gráficos de GPU, portanto conta uma vez. citeturn782197view0turn761531view0turn761531view1turn761531view2turn761531view3"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": {
+          "fpsMedio": 145,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.techspot.com/article/2579-cod-warzone-2-benchmark/",
+              "fonte": "TechSpot",
+              "data": "2022-12-07",
+              "fps": 145,
+              "cpuDoTeste": "Core i9-13900K",
+              "presetDaFonte": "Ultra",
+              "presetDiferente": true,
+              "observacao": "Call of Duty: Warzone 2.0, 3840x2160, seção 'CPU: Ultra Preset'. O texto publica explicitamente 145 FPS médios com RTX 4090. A página não menciona DLSS, FSR, outro upscaling, ray tracing ou frame generation. Mesma publicação/bancada do valor de 1080p; conta uma vez. citeturn782197view0turn761531view0turn761531view1turn761531view2turn761531view3"
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1440p: TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; a TechSpot informa apenas 'around 200 fps' no trecho textual acessível, sem valor exato, então ficou null."
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot e buscas web; resultados encontrados incluíam agregados e registros de usuários sem preset controlado, por isso foram descartados."
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot e buscas web; benchmarks atuais localizados não traziam uma medição direta de Warzone com os critérios solicitados."
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Review da TechSpot e banco agregado da TechSpot foram encontrados, mas Warzone não fazia parte do conjunto individual publicado no review da RTX 5080; agregados multi-jogo foram descartados."
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Review da TechSpot e banco agregado da TechSpot foram encontrados, mas Warzone não fazia parte do conjunto individual publicado no review da RTX 5090; agregados multi-jogo foram descartados."
+    },
+    {
+      "placa": "Intel Arc A380",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Intel Arc A580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhum FPS médio exato válido localizado."
+    },
+    {
+      "placa": "Intel Arc A750",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; números exatos encontrados eram de Modern Warfare II e foram descartados."
+    },
+    {
+      "placa": "Intel Arc A770",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH cita Arc A770 como uma classe capaz de 60 FPS em Full HD no artigo MW3/Warzone, mas a cena medida era single-player de MW3; descartada."
+    },
+    {
+      "placa": "Intel Arc B570",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "Intel Arc B580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechSpot/Hardware Unboxed, TechPowerUp, Tom's Hardware, PCGH e buscas web/YouTube; nenhuma medição direta exata de Warzone atendendo aos critérios foi localizada."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de Warzone com Ryzen 3 3200G/Vega 8 em 1080p Minimum, porém as medições usam FSR 1.0 ou FSR 3.0, contrariando o requisito de upscaling desligado; descartado. 1440p e 4K não aplicáveis por instrução do usuário."
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de Warzone 2.0 em 1080p Low, mas o resultado acessível não publica um FPS médio numérico exato na descrição; não estimei pela imagem/vídeo sem leitura inequívoca. 1440p e 4K não aplicáveis."
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 46,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.youtube.com/watch?v=23j6ehxIkVo",
+              "fonte": "tenbryx (YouTube)",
+              "data": "2022-11-16",
+              "fps": 46,
+              "cpuDoTeste": "Ryzen 5 5600G",
+              "presetDaFonte": "Minimum",
+              "presetDiferente": false,
+              "observacao": "Call of Duty: Warzone 2.0, 1920x1080, preset Minimum. A descrição do vídeo registra '0:44 MINIMUM (46 FPS AVG 1080p)'. Rig: Ryzen 5 5600G com Vega 7, 16 GB DDR4-3200 dual-channel. A página de benchmark do autor informa que os resultados nativos são apresentados sem upscaling e distingue medições com FSR. citeturn299636youtube9turn299636search1"
+            }
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1440p e 4K não aplicáveis por instrução do usuário para vídeos integrados."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: buscas web/YouTube. Foi localizado vídeo de 2022 com 1080p Low e indicação explícita de que FSR seria tratado em outro vídeo, portanto o teste aparenta ser nativo, mas a descrição acessível não publica FPS médio exato; outra fonte secundária menciona cerca de 30 FPS, mas sem documentação suficiente do cálculo de média. Mantido null. 1440p e 4K não aplicáveis."
+    }
+  ]
+}

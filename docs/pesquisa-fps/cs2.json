@@ -1,0 +1,593 @@
+{
+  "jogo": "cs2",
+  "presetPedido": "Muito alto (Very High)",
+  "dataPesquisa": "2026-12-09",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 102.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":102.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]
+        },
+        "1440p": {
+          "fpsMedio": 67.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":67.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]
+        },
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 570",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 45.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":45.0,"cpuDoTeste":"Ryzen 5 3600 (RAM OC)","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":131.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":131.5,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":86.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":86.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":54.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":54.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 580",
+      "resolucoes": {
+        "1080p": {"fpsMedio":55.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":55.5,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 590",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":127.4,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":127.4,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":82.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":82.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":50.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":50.5,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":161.7,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":161.7,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":106.4,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":106.4,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":65.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":65.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "resolucoes": {
+        "1080p": {"fpsMedio":221.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":221.1,"cpuDoTeste":"Ryzen 5 5600","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":153.3,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":153.3,"cpuDoTeste":"Ryzen 5 5600","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": {"fpsMedio":77.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":77.1,"cpuDoTeste":"Ryzen 5 5600","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":257.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":257.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":173.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":173.6,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":103.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":103.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":303.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":303.9,"cpuDoTeste":"Ryzen 7 5800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":211.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":211.0,"cpuDoTeste":"Ryzen 7 5800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "resolucoes": {
+        "1080p": {"fpsMedio":118.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":118.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":74.3,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":74.3,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":49.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":49.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":235.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":235.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":150.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":150.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":100.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":100.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":308.4,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":308.4,"cpuDoTeste":"Ryzen 7 7800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":199.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":199.0,"cpuDoTeste":"Ryzen 7 7800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "resolucoes": {
+        "1080p": {"fpsMedio":353.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":353.6,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":241.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":241.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":166.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":166.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "resolucoes": {
+        "1080p": {"fpsMedio":420,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":420,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]},
+        "1440p": {"fpsMedio":282,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":282,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]},
+        "4k": {"fpsMedio":138,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":138,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]}
+      }
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "resolucoes": {
+        "1080p": {"fpsMedio":78.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":78.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "resolucoes": {
+        "1080p": {"fpsMedio":132.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":132.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":86.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":86.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "resolucoes": {
+        "1080p": {"fpsMedio":93.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":93.8,"cpuDoTeste":"Ryzen 7 3700X","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":61.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":61.8,"cpuDoTeste":"Ryzen 7 3700X","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": {"fpsMedio":30.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":30.5,"cpuDoTeste":"Ryzen 7 3700X","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]}
+      }
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "resolucoes": {
+        "1080p": {"fpsMedio":125.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":125.6,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":81.4,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":81.4,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "resolucoes": {
+        "1080p": {"fpsMedio":149.7,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":149.7,"cpuDoTeste":"Ryzen 7 5700X OC","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":101.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":101.8,"cpuDoTeste":"Ryzen 7 5700X OC","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "resolucoes": {
+        "1080p": {"fpsMedio":172.3,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":172.3,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":114.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":114.5,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":68.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":68.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "resolucoes": {
+        "1080p": {"fpsMedio":203.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":203.0,"cpuDoTeste":"Ryzen 7 3700X Eco","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":130.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":130.0,"cpuDoTeste":"Ryzen 7 3700X Eco","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": {"fpsMedio":66.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":66.0,"cpuDoTeste":"Ryzen 7 3700X Eco","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "resolucoes": {
+        "1080p": {"fpsMedio":209.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":209.1,"cpuDoTeste":"Core i9-9900K","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":150.3,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":150.3,"cpuDoTeste":"Core i9-9900K","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": {"fpsMedio":71.4,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":71.4,"cpuDoTeste":"Core i9-9900K","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "resolucoes": {
+        "1080p": {"fpsMedio":137.3,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":137.3,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":89.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":89.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":57.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":57.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "resolucoes": {
+        "1080p": {"fpsMedio":194.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":194.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":128.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":128.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":80.7,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":80.7,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "resolucoes": {
+        "1080p": {"fpsMedio":282.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":282.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":188.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":188.6,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":121.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":121.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "resolucoes": {
+        "1080p": {"fpsMedio":165.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":165.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":105.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":105.6,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":67.5,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":67.5,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "resolucoes": {
+        "1080p": {"fpsMedio":252.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":252.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":166.1,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":166.1,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":107.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":107.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "resolucoes": {
+        "1080p": {"fpsMedio":297.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":297.0,"cpuDoTeste":"Core i7-13700K","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":196.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":196.0,"cpuDoTeste":"Core i7-13700K","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "resolucoes": {
+        "1080p": {"fpsMedio":397.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":397.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":272.9,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":272.9,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":178.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":178.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "resolucoes": {
+        "1080p": {"fpsMedio":489.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":489.0,"cpuDoTeste":"Ryzen 7 7800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": {"fpsMedio":345.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":345.0,"cpuDoTeste":"Ryzen 7 7800X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "4k": {"fpsMedio":183.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":183.0,"cpuDoTeste":"Ryzen 7 7800X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "resolucoes": {
+        "1080p": {"fpsMedio":437,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":437,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]},
+        "1440p": {"fpsMedio":331,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":331,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]},
+        "4k": {"fpsMedio":199,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.bestcomp.cz/blog/rx-9070-xt-nebo-rtx-5070-ti/","fonte":"BestComp.cz","data":"2026-12-08","fps":199,"cpuDoTeste":"Ryzen 7 9800X3D","presetDaFonte":"Very High","presetDiferente":false,"observacao":"Medição própria; artigo declara sem upscaling/FG.","patchDoJogo":null,"bancada":"BestComp: 9800X3D/B650/32GB DDR5"}]}
+      }
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Intel Arc A380",
+      "resolucoes": {
+        "1080p": {"fpsMedio":42.6,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-community-benchmark.85680/","fonte":"ComputerBase Community Benchmark","data":"2023-10-05","fps":42.6,"cpuDoTeste":"Core i5-12500","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Mesma demo/protocolo do teste editorial; envio de participante.","patchDoJogo":null,"bancada":"Participante; não é a bancada editorial"}]},
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Intel Arc A580",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Intel Arc A750",
+      "resolucoes": {
+        "1080p": {"fpsMedio":111.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":111.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":76.8,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":76.8,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":51.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":51.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Intel Arc A770",
+      "resolucoes": {
+        "1080p": {"fpsMedio":121.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":121.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "1440p": {"fpsMedio":85.2,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":85.2,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 8xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]},
+        "4k": {"fpsMedio":58.0,"nFontes":1,"estimativa":true,"fontes":[{"url":"https://www.computerbase.de/artikel/gaming/counter-strike-2-benchmark-test.85654/seite-2","fonte":"ComputerBase","data":"2023-09-28","fps":58.0,"cpuDoTeste":"Ryzen 9 7950X3D","presetDaFonte":"Sehr-Hoch-Preset, 4xMSAA","presetDiferente":false,"observacao":"Demo própria no mapa Ancient; média de 20 s.","patchDoJogo":null,"bancada":"ComputerBase: 7950X3D/X670E/DDR5-6000"}]}
+      }
+    },
+    {
+      "placa": "Intel Arc B570",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Intel Arc B580",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "resolucoes": {"1080p": null, "1440p": null, "4k": null},
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 66.5,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {"url":"https://www.pcgamerbarato.com.br/blog/guias-pecas/ryzen-5-5600g-em-2026-teste-de-desempenho-do-igpu-vega-7","fonte":"PC Gamer Barato","data":"2026-10-11","fps":80,"cpuDoTeste":"Ryzen 5 5600G (iGPU Vega 7 OC 2200 MHz)","presetDaFonte":"Baixo","presetDiferente":true,"observacao":"1080p Baixo; 32GB DDR4-3200; iGPU OC 2200 MHz.","patchDoJogo":null,"bancada":"PC Gamer Barato: 5600G"},
+            {"url":"https://lootka.cz/benchmarky/ryzen-5-5600g-bez-graficke-karty/","fonte":"Lootka","data":"2026-10-19","fps":53,"cpuDoTeste":"Ryzen 5 5600G","presetDaFonte":"Low","presetDiferente":true,"observacao":"1080p Low; 2x8GB DDR4-3200 CL16; sem OC; medição original de 2023.","patchDoJogo":null,"bancada":"Lootka/tenbryx: 5600G"}
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 89.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {"url":"https://www.youtube.com/watch?v=YjQFeZU1g-U","fonte":"Gameplay by Tânăru' Emy (YouTube)","data":"2026-02-26","fps":89.5,"cpuDoTeste":"Ryzen 7 5700G","presetDaFonte":"Low","presetDiferente":true,"observacao":"Média na descrição; 32GB DDR4-3200; 1080p Low.","patchDoJogo":null,"bancada":"5700G/A520M/32GB DDR4-3200","timestamp":"valor na descrição"}
+          ]
+        },
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase; TechPowerUp; TechSpot/Hardware Unboxed; Tom's Hardware; PCGH; Guru3D; KitGuru; Digital Foundry; YouTube. Sem extrapolar."
+    }
+  ]
+}

@@ -1,0 +1,2275 @@
+{
+  "jogo": "fortnite",
+  "presetPedido": "Épico (DirectX 12; diga se a fonte usou Nanite/Lumen)",
+  "dataPesquisa": "2026-12-09",
+  "placas": [
+    {
+      "placa": "Radeon RX 5500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, ComputerBase, PCGH, GamersNexus, Guru3D, KitGuru e Digital Foundry; nenhum FPS médio DX12 nativo, sem RT/upscaling/frame generation, verificável."
+    },
+    {
+      "placa": "Radeon RX 5600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, ComputerBase, PCGH, GamersNexus, Guru3D, KitGuru e Digital Foundry; nenhum FPS médio DX12 nativo, sem RT/upscaling/frame generation, verificável."
+    },
+    {
+      "placa": "Radeon RX 570",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, ComputerBase, PCGH, GamersNexus, Guru3D, KitGuru e Digital Foundry; resultados antigos encontrados eram DX11 ou não documentavam as condições exigidas."
+    },
+    {
+      "placa": "Radeon RX 5700",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, ComputerBase, PCGH, GamersNexus, Guru3D, KitGuru e Digital Foundry; nenhum valor publicável dentro das regras."
+    },
+    {
+      "placa": "Radeon RX 5700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot/Hardware Unboxed, Tom's Hardware, ComputerBase, PCGH, GamersNexus, Guru3D, KitGuru e Digital Foundry; nenhum valor publicável dentro das regras."
+    },
+    {
+      "placa": "Radeon RX 580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH tem benchmark antigo de Fortnite com detalhes máximos, mas anterior ao Fortnite UE5.1/Nanite/Lumen e não serve como DX12 Épico atual; demais fontes prioritárias não forneceram valor compatível."
+    },
+    {
+      "placa": "Radeon RX 580 2048SP",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias e busca web; nenhum benchmark verificável nas condições pedidas."
+    },
+    {
+      "placa": "Radeon RX 590",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias e busca web; nenhum benchmark verificável nas condições pedidas."
+    },
+    {
+      "placa": "Radeon RX 6400",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias e busca web; nenhum FPS médio publicável com DX12 nativo, sem RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 6500 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias e busca web; nenhum FPS médio publicável com DX12 nativo, sem RT/upscaling/FG."
+    },
+    {
+      "placa": "Radeon RX 6600",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrou-se com Fortnite DX12, mas a bateria publicada usa TSR/DLSS; foi descartada por violar a regra de sem upscaling. Demais fontes prioritárias sem valor compatível."
+    },
+    {
+      "placa": "Radeon RX 6600 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling em sua bateria de Fortnite; descartado. Demais fontes prioritárias sem valor nativo compatível."
+    },
+    {
+      "placa": "Radeon RX 6650 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling em sua bateria de Fortnite; descartado. Demais fontes prioritárias sem valor nativo compatível."
+    },
+    {
+      "placa": "Radeon RX 6700 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa TSR/DLSS na bateria encontrada; descartado. Nenhum resultado nativo compatível localizado nas demais fontes prioritárias."
+    },
+    {
+      "placa": "Radeon RX 6750 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa TSR/DLSS na bateria encontrada; descartado. Nenhum resultado nativo compatível localizado nas demais fontes prioritárias."
+    },
+    {
+      "placa": "Radeon RX 6800",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling; descartado. Nenhum valor nativo compatível nas demais fontes pesquisadas."
+    },
+    {
+      "placa": "Radeon RX 6800 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling; descartado. Nenhum valor nativo compatível nas demais fontes pesquisadas."
+    },
+    {
+      "placa": "Radeon RX 6900 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling; descartado. Nenhum valor nativo compatível nas demais fontes pesquisadas."
+    },
+    {
+      "placa": "Radeon RX 6950 XT",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase usa upscaling; descartado. Nenhum valor nativo compatível nas demais fontes pesquisadas."
+    },
+    {
+      "placa": "Radeon RX 7600",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 78.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 78.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 78.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 51.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 51.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 51.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 25.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 25.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 25.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "ComputerBase 2024 usa TSR/DLSS, portanto foi descartado. Nenhuma fonte prioritária forneceu valor nativo compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 7600 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 77.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 77.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 77.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 51.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 51.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 51.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 26.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 26.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 26.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot, Tom's, ComputerBase, PCGH, GN, Guru3D, KitGuru e Digital Foundry; sem valor verificável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 7700 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 103.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 103.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 103.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 74.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 74.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 74.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 39.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 39.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 39.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; KitGuru e demais fontes pesquisadas não forneceram número Fortnite DX12 nativo compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 7800 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 119.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 119.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 119.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 88.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 88.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 88.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 48.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 48.2,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 48.2 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; demais fontes prioritárias sem valor publicável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 7900 GRE",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio Fortnite DX12 nativo compatível localizado."
+    },
+    {
+      "placa": "Radeon RX 7900 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 145.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 145.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 145.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 109.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 109.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 109.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 61.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 61.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 61.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; resultados localizados não traziam número textual verificável nas condições exigidas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 7900 XTX",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 158.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 158.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 158.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 121.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 121.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 121.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 71.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 71.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 71.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "ComputerBase usa upscaling; Tom's tem bateria nativa de 2026, mas o número individual de Fortnite para esta placa não apareceu em texto verificável nas páginas abertas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 16 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 107.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 107.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 107.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 72.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 72.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 72.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 72.3 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 37.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 37.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 37.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: fontes prioritárias pesquisadas; nenhum número individual publicável nas condições exigidas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 9060 XT 8 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 105.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 105.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 105.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 71.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 71.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 71.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 71.5 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 36.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 36.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 36.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: fontes prioritárias pesquisadas; nenhum valor individual verificável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 9070",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 145.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 145.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 145.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 109.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 109.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 109.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CORRIGIDA (BenchmarkExtreme/ChatGPT trazia 109.0 arredondado; valor exato no gráfico 109.1; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 60.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 60.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 60.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: TechSpot, Tom's e demais fontes prioritárias pesquisadas; não foi localizado valor publicável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon RX 9070 XT",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 157.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 157.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 157.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 98.2,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 120.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 120.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CORRIGIDA (BenchmarkExtreme/ChatGPT trazia 120.0 arredondado; valor exato no gráfico 120.4; URL trocada para a Tom's)."
+            },
+            {
+              "url": "https://www.techspot.com/review/3174-radeon-gpu-faster-than-rtx-5090-overhead/",
+              "fonte": "TechSpot",
+              "data": "2026-10-14",
+              "fps": 76.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "Epic Quality (DX12; Lumen + Nanite; resolução nativa)",
+              "presetDiferente": false,
+              "observacao": "2560x1440 nativo. Status: CONFIRMADA por Claude em 2026-12-09: texto do artigo e gráfico 'Fortnite - In-Game Benchmark, DX12 Epic' (seção nativa, separada das seções com Balanced/Performance upscaling) mostram 76 FPS de média (59 no 1% low). Sem frame generation e sem RT por hardware. Teste com Ryzen 7 9800X3D. Bancada independente da Tom's; note que o preset Epic do TechSpot é bem mais pesado que o High da Tom's."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 56.5,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 68.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 68.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            },
+            {
+              "url": "https://www.techspot.com/review/3174-radeon-gpu-faster-than-rtx-5090-overhead/",
+              "fonte": "TechSpot",
+              "data": "2026-10-14",
+              "fps": 45.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "Epic Quality (DX12; Lumen + Nanite; resolução nativa)",
+              "presetDiferente": false,
+              "observacao": "3840x2160 nativo. Status: CONFIRMADA por Claude em 2026-12-09: texto do artigo e gráfico 'Fortnite - In-Game Benchmark, DX12 Epic' (seção nativa, separada das seções com Balanced/Performance upscaling) mostram 45 FPS de média (35 no 1% low). Sem frame generation e sem RT por hardware. Teste com Ryzen 7 9800X3D. Bancada independente da Tom's; note que o preset Epic do TechSpot é bem mais pesado que o High da Tom's."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p: fontes prioritárias pesquisadas; não foi localizado FPS médio publicável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K e TechSpot 3174 (Epic DX12 nativo) confirmado."
+    },
+    {
+      "placa": "GeForce GTX 1050 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH/GamersNexus têm material antigo de Fortnite, anterior ao UE5.1 ou sem DX12/Nanite/Lumen nas condições atuais; descartado. Demais fontes sem resultado compatível."
+    },
+    {
+      "placa": "GeForce GTX 1060 3 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; benchmarks antigos não atendem ao DX12/UE5 atual e foram descartados."
+    },
+    {
+      "placa": "GeForce GTX 1060 6 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH possui resultado antigo de Fortnite, mas anterior a Nanite/Lumen e não adequado à configuração solicitada; nenhum resultado atual compatível localizado."
+    },
+    {
+      "placa": "GeForce GTX 1070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum valor Fortnite DX12 atual, nativo e sem RT/upscaling/FG verificável."
+    },
+    {
+      "placa": "GeForce GTX 1070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum valor Fortnite DX12 atual compatível."
+    },
+    {
+      "placa": "GeForce GTX 1080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; resultados antigos não correspondem ao Fortnite UE5/DX12 solicitado."
+    },
+    {
+      "placa": "GeForce GTX 1080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "PCGH possui benchmark antigo de Fortnite em máximos detalhes, mas é de 2018 e não corresponde ao DX12/Nanite/Lumen atual; descartado."
+    },
+    {
+      "placa": "GeForce GTX 1650",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "TechPowerUp, TechSpot, Tom's, ComputerBase, PCGH, GN, Guru3D, KitGuru e Digital Foundry; nenhum número compatível verificável."
+    },
+    {
+      "placa": "GeForce GTX 1650 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número compatível verificável."
+    },
+    {
+      "placa": "GeForce GTX 1660",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número compatível verificável."
+    },
+    {
+      "placa": "GeForce GTX 1660 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Guru3D e demais fontes prioritárias pesquisadas; não foi localizado Fortnite DX12 nativo nas condições pedidas."
+    },
+    {
+      "placa": "GeForce GTX 1660 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2060",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2060 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2070 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2080",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2080 SUPER",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 2080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum FPS médio compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 3050 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's Hardware 2025 diz apenas que a RTX 3050 fica abaixo de 60 FPS em Fortnite 1080p, sem publicar número textual exato nessa passagem; valor aproximado foi descartado conforme regra."
+    },
+    {
+      "placa": "GeForce RTX 3060 12 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; demais fontes prioritárias sem número nativo verificável."
+    },
+    {
+      "placa": "GeForce RTX 3060 8 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número compatível verificável."
+    },
+    {
+      "placa": "GeForce RTX 3060 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; demais fontes sem valor nativo publicável."
+    },
+    {
+      "placa": "GeForce RTX 3070",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; demais fontes sem valor nativo publicável."
+    },
+    {
+      "placa": "GeForce RTX 3070 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's 2026 possui a placa na hierarquia geral, mas o valor individual textual de Fortnite não foi recuperado; ComputerBase usa upscaling. Nenhum valor foi inferido."
+    },
+    {
+      "placa": "GeForce RTX 3080 10 GB",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's/TechSpot/ComputerBase e demais fontes pesquisadas; nenhum valor individual textual verificável nas condições pedidas."
+    },
+    {
+      "placa": "GeForce RTX 3080 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Tom's possui dados gerais da placa, mas não foi recuperado FPS individual textual de Fortnite; nenhum número inferido."
+    },
+    {
+      "placa": "GeForce RTX 3090",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número individual de Fortnite compatível e verificável foi localizado."
+    },
+    {
+      "placa": "GeForce RTX 3090 Ti",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "Fontes prioritárias pesquisadas; nenhum número individual de Fortnite compatível e verificável foi localizado."
+    },
+    {
+      "placa": "GeForce RTX 4060",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 78.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 78.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 78.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 54.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 54.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 54.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 29.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 29.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 29.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/ComputerBase e demais fontes pesquisadas; ComputerBase usa upscaling e nenhum valor nativo textual compatível foi recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 91.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 91.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 91.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 65.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 65.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 65.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 35.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 35.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 35.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's possui a placa na hierarquia 2026, mas o número individual de Fortnite não apareceu em texto acessível; nenhuma extrapolação feita. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 94.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 94.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 94.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 66.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 66.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 66.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 35.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 35.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 35.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's possui a placa na hierarquia 2026, mas o número individual de Fortnite não apareceu em texto acessível; nenhuma extrapolação feita. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4070",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 108.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 108.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 108.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 81.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 81.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 81.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 47.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 47.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 47.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/TechSpot/ComputerBase pesquisados; nenhum FPS individual textual nas condições exatas recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4070 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 118.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 118.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 118.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 90.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 90.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 90.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 53.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 53.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 53.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/KitGuru/TechSpot e demais fontes pesquisadas; nenhum FPS individual Fortnite compatível recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 123.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 123.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 123.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 93.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 93.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 93.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 56.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 56.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 56.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/TechSpot e demais fontes prioritárias pesquisadas; nenhum valor individual publicável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4070 Ti SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 125.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 125.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 125.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 96.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 96.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 96.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 59.6,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 59.6,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 59.6 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/TechSpot e demais fontes prioritárias pesquisadas; nenhum valor individual publicável compatível. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4080",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 137.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 137.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 137.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 108.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 108.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 108.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 68.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 68.2,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 68.2 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/KitGuru/TechSpot e demais fontes pesquisadas; nenhum FPS individual textual compatível recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4080 SUPER",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 137.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 137.2,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 137.2 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 107.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 107.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 107.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 68.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 68.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 68.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/TechSpot/KitGuru e demais fontes pesquisadas; nenhum FPS individual textual compatível recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 4090",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 153.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 153.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 153.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 124.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 124.2,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 124.2 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 83.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 83.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 83.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's/TechSpot/KitGuru/ComputerBase pesquisados; não foi recuperado número individual Fortnite nativo textual nas condições exigidas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5050",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 74.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 74.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 74.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 51.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 51.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 51.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 51.9 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 27.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 27.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 27.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p: Tom's descreve a RTX 5050 como pouco acima de 80 FPS, mas sem número exato textual nessa passagem, então foi descartado. 4K: nenhum valor individual publicável compatível localizado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5060",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 91.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 91.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 91.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 65.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 65.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 65.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 65.5 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 36.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 36.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 36.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: nenhuma fonte individual textual compatível localizada. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 16 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 103.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 103.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 103.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 75.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 75.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 75.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 75.8 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 43.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 43.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 43.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: nenhum valor individual publicável compatível localizado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5060 Ti 8 GB",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 100.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 100.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 100.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 72.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 72.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 72.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 72.8 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 42.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 42.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 42.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: nenhum valor individual publicável compatível localizado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5070",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 120.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 120.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 120.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 94.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 94.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 94.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CONFIRMADA (valor 94.1 transcrito pela BenchmarkExtreme bate com a fonte primária; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 57.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 57.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 57.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: TechSpot e demais fontes pesquisadas; resultados encontrados para Fortnite frequentemente eram Performance Mode ou RT, portanto descartados. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5070 Ti",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 136.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 136.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 136.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 108.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 108.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 108.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CORRIGIDA (BenchmarkExtreme/ChatGPT trazia 108.0 arredondado; valor exato no gráfico 108.3; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 72.0,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 72.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 72.0 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: comparação TechSpot encontrada usa Performance Mode e/ou Epic com ray tracing, portanto esses números foram descartados. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5080",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 141.8,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 141.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 141.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 115.7,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 115.7,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 115.7 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CORRIGIDA (BenchmarkExtreme/ChatGPT trazia 116.0 arredondado; valor exato no gráfico 115.7; URL trocada para a Tom's)."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 78.2,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 78.2,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 78.2 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p e 4K: Tom's/KitGuru/TechSpot pesquisados; nenhum número individual textual compatível recuperado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "GeForce RTX 5090",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 170.4,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 170.4,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 170.4 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 128.9,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 140.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 140.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: CORRIGIDA (BenchmarkExtreme/ChatGPT trazia 141.0 arredondado; valor exato no gráfico 140.8; URL trocada para a Tom's)."
+            },
+            {
+              "url": "https://www.techspot.com/review/3174-radeon-gpu-faster-than-rtx-5090-overhead/",
+              "fonte": "TechSpot",
+              "data": "2026-10-14",
+              "fps": 117.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "Epic Quality (DX12; Lumen + Nanite; resolução nativa)",
+              "presetDiferente": false,
+              "observacao": "2560x1440 nativo. Status: CONFIRMADA por Claude em 2026-12-09: texto do artigo e gráfico 'Fortnite - In-Game Benchmark, DX12 Epic' (seção nativa, separada das seções com Balanced/Performance upscaling) mostram 117 FPS de média (74 no 1% low). Sem frame generation e sem RT por hardware. Teste com Ryzen 7 9800X3D. Bancada independente da Tom's; note que o preset Epic do TechSpot é bem mais pesado que o High da Tom's."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 94.9,
+          "nFontes": 2,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9070-gre-review/4",
+              "fonte": "Tom's Hardware",
+              "data": "2026-06-02",
+              "fps": 102.8,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (review da RX 9070 GRE, página 4 (galeria Fortnite)): barra 'Average' = 102.8 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            },
+            {
+              "url": "https://www.techspot.com/review/3174-radeon-gpu-faster-than-rtx-5090-overhead/",
+              "fonte": "TechSpot",
+              "data": "2026-10-14",
+              "fps": 87.0,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "Epic Quality (DX12; Lumen + Nanite; resolução nativa)",
+              "presetDiferente": false,
+              "observacao": "3840x2160 nativo. Status: CONFIRMADA por Claude em 2026-12-09: texto do artigo e gráfico 'Fortnite - In-Game Benchmark, DX12 Epic' (seção nativa, separada das seções com Balanced/Performance upscaling) mostram 87 FPS de média (56 no 1% low). Sem frame generation e sem RT por hardware. Teste com Ryzen 7 9800X3D. Bancada independente da Tom's; note que o preset Epic do TechSpot é bem mais pesado que o High da Tom's."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "1080p: nenhum FPS médio individual textual e compatível foi localizado. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K e TechSpot 3174 (Epic DX12 nativo) confirmado."
+    },
+    {
+      "placa": "Intel Arc A380",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase 2024 inclui Intel Arc, mas usa TSR/DLSS/upscaling na bateria e foi descartado; demais fontes prioritárias sem valor compatível."
+    },
+    {
+      "placa": "Intel Arc A580",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; demais fontes prioritárias sem número Fortnite DX12 nativo compatível."
+    },
+    {
+      "placa": "Intel Arc A750",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; KitGuru encontrou-se apenas referência a ganho percentual de driver em Fortnite DX12 Epic, sem FPS absoluto publicável."
+    },
+    {
+      "placa": "Intel Arc A770",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "ComputerBase encontrado usa upscaling; KitGuru/Intel-related results não forneceram FPS absoluto compatível."
+    },
+    {
+      "placa": "Intel Arc B570",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 73.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 73.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 73.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 52.1,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 52.1,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 52.1 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 28.5,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 28.5,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 28.5 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's Hardware e demais fontes prioritárias pesquisadas; não foi localizado FPS individual textual de Fortnite nas condições exigidas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Intel Arc B580",
+      "resolucoes": {
+        "1080p": {
+          "fpsMedio": 80.9,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 80.9,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "1920x1080 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 80.9 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "1440p": {
+          "fpsMedio": 58.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 58.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "2560x1440 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 58.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        },
+        "4k": {
+          "fpsMedio": 32.3,
+          "nFontes": 1,
+          "estimativa": true,
+          "fontes": [
+            {
+              "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+              "fonte": "Tom's Hardware",
+              "data": "2026-11-18",
+              "fps": 32.3,
+              "cpuDoTeste": "Ryzen 7 9800X3D",
+              "presetDaFonte": "High (DX12; Lumen High + Nanite High; renderização nativa, sem upscaling/FG, sem RT)",
+              "presetDiferente": true,
+              "observacao": "3840x2160 nativo. Verificado por Claude em 2026-12-09 no gráfico da Tom's Hardware (GPU Benchmarks Hierarchy 2026, seção 'Individual Game Charts' (gráficos atualizados até junho/2026)): barra 'Average' = 32.3 FPS (não é 1% low). Testbed: Ryzen 7 9800X3D, 32GB DDR5-6000; metodologia declara teste sem upscaling e sem frame generation. Preset High com Lumen High + Nanite High, sem RT por hardware (diferente do Épico pedido). Status: NOVA fonte."
+            }
+          ]
+        }
+      },
+      "ondeProcurei": "Tom's Hardware e demais fontes prioritárias pesquisadas; não foi localizado FPS individual textual de Fortnite nas condições exigidas. | Verificação Claude 2026-12-09: dados Tom's Hardware 2026 (High + Lumen/Nanite, nativo) lidos diretamente dos gráficos para 1080p/1440p/4K."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 3 3200G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: fontes prioritárias e busca web por Fortnite no preset mais baixo; não localizei FPS médio verificável com configuração/documentação suficiente. 1440p e 4K não pesquisadas por instrução."
+    },
+    {
+      "placa": "Radeon Vega 11 (Ryzen 5 3400G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: fontes prioritárias e busca web por Fortnite no preset mais baixo; não localizei FPS médio verificável com configuração/documentação suficiente. 1440p e 4K não pesquisadas por instrução."
+    },
+    {
+      "placa": "Radeon Vega 7 (Ryzen 5 5600G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: fontes prioritárias e busca web por Fortnite no preset mais baixo; não localizei FPS médio verificável com configuração/documentação suficiente. 1440p e 4K não pesquisadas por instrução."
+    },
+    {
+      "placa": "Radeon Vega 8 (Ryzen 7 5700G)",
+      "resolucoes": {
+        "1080p": null,
+        "1440p": null,
+        "4k": null
+      },
+      "ondeProcurei": "1080p: fontes prioritárias e busca web por Fortnite no preset mais baixo; não localizei FPS médio verificável com configuração/documentação suficiente. 1440p e 4K não pesquisadas por instrução."
+    }
+  ],
+  "verificacao": {
+    "por": "Claude",
+    "data": "2026-12-09",
+    "nota": "Apenas fontes confirmadas/corrigidas/novas, com URL aberta. BenchmarkExtreme substituída pela fonte primária (Tom's Hardware). Tom's Hardware e TechSpot contam como bancadas distintas; Tom's usa preset High (presetDiferente=true)."
+  }
+}
