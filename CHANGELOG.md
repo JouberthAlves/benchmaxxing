@@ -14,6 +14,18 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.10.0] - 2026-12-09
+
+Sete temas com o mesmo layout e os resultados num arquivo: PDF pra guardar ou imprimir, `.md` pra mandar a um agente de IA.
+
+### Adicionado
+- **Exportar**, na aba Nota: "Relatório em PDF" (sempre claro, A4, até 2 páginas, com a tabela de peças, a evolução da nota e a temperatura de pico da CPU) e "Arquivo .md para IA" (o PC, a nota, as peças e as rodadas em texto). O relatório nunca leva nome de usuário do Windows, caminhos de pasta nem números de série.
+- **7 temas** com o mesmo layout: Padrão, Claro, OCCT, Cerejeira, Mangá, Garagem e Natureza. Padrão, Claro e OCCT usam a logo com água na cor do tema; Cerejeira, Mangá, Garagem e Natureza têm logo própria e um efeito próprio no "maxx". Os 4 com arte têm detalhes próprios: galho e carimbo 桜 na Cerejeira, a mascote numa pose diferente em cada aba no Mangá, conta-giros no Ranking da Garagem, curvas de nível e "alt." na Natureza. O tema fica salvo no perfil.
+- **Aba Configurações**, onde fica a escolha do tema.
+
+### Mudado
+- As fontes dos temas vêm junto com o app (funcionam sem internet), com os créditos em `THIRD_PARTY_NOTICES.md`.
+
 ## [0.9.1] - 2026-12-08
 
 A tela da bateria ficou limpa e ensina com prints reais; a placa de vídeo agora se compara com quem tem a mesma.
@@ -205,7 +217,10 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.8.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.1...v0.10.0
+[0.9.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.5.1...v0.6.0

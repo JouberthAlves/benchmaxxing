@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Perfil, Rodada } from '../domain/tipos';
-import { conferirCondicoes, conferirFimFurmark, conferirStatusFurmark, criarPlataformaElectron } from './electron';
+import {
+  conferirCondicoes,
+  conferirFimExportar,
+  conferirFimFurmark,
+  conferirStatusFurmark,
+  criarPlataformaElectron,
+  ERRO_EXPORTAR,
+} from './electron';
 import { ERRO_FURMARK, type PonteBenchmaxxing } from './ponte';
 
 function perfilValido(): Perfil {
@@ -56,6 +63,9 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     rodarFurmark: async () => ({ ok: false, cancelado: true }),
     cancelarFurmark: async () => undefined,
     lerCondicoes: async () => ({ planoEnergia: null, driverGpu: null }),
+    exportarPdf: async () => ({ ok: false, cancelado: true }),
+    exportarMd: async () => ({ ok: false, cancelado: true }),
+    relatorioPronto: async () => undefined,
     ...mudar,
   };
 }
@@ -314,5 +324,57 @@ describe('condições lidas do Windows (v0.9.1)', () => {
     );
     expect(await falha.lerCondicoesDoPc?.()).toEqual({ planoEnergia: null, driverGpu: null });
     aviso.mockRestore();
+  });
+});
+
+describe('exportar (v0.10.0)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('conferirFimExportar: ok, cancelado e erro curto; o resto vira o erro padrão', () => {
+    expect(conferirFimExportar({ ok: true, caminho: 'C:/x.pdf' })).toEqual({ ok: true });
+    expect(conferirFimExportar({ ok: false, cancelado: true })).toEqual({ ok: false, cancelado: true });
+    expect(conferirFimExportar({ ok: false, erro: 'x'.repeat(400) })).toEqual({ ok: false, erro: 'x'.repeat(300) });
+    expect(conferirFimExportar(null)).toEqual({ ok: false, erro: ERRO_EXPORTAR });
+    expect(conferirFimExportar({ ok: 'sim' })).toEqual({ ok: false, erro: ERRO_EXPORTAR });
+  });
+
+  it('o PDF manda só a rodada e a marca de exemplo; o .md, só o texto', async () => {
+    const pedidos: unknown[] = [];
+    const textos: unknown[] = [];
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        exportarPdf: async (p) => {
+          pedidos.push(p);
+          return { ok: true };
+        },
+        exportarMd: async (t) => {
+          textos.push(t);
+          return { ok: true };
+        },
+      }),
+    );
+    const pedidoComSobra = { rodadaId: 'r2', exemplo: true, caminho: 'C:/Windows/x.pdf' };
+    expect(await plataforma.exportarPdf(pedidoComSobra)).toEqual({ ok: true });
+    expect(pedidos).toEqual([{ rodadaId: 'r2', exemplo: true }]);
+    expect(await plataforma.exportarMarkdown('# oi', 'C:/Windows/x.md')).toEqual({ ok: true });
+    expect(textos).toEqual(['# oi']);
+  });
+
+  it('erro da ponte vira o erro padrão (sem a mensagem crua do IPC)', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        exportarPdf: async () => {
+          throw new Error("Error invoking remote method 'benchmaxxing:exportar:pdf': C:/Users/fulano");
+        },
+        exportarMd: async () => {
+          throw new Error('falhou');
+        },
+      }),
+    );
+    expect(await plataforma.exportarPdf({ rodadaId: 'r1', exemplo: false })).toEqual({ ok: false, erro: ERRO_EXPORTAR });
+    expect(await plataforma.exportarMarkdown('x', 'a.md')).toEqual({ ok: false, erro: ERRO_EXPORTAR });
   });
 });

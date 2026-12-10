@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { IconeChevronBaixo } from '@/components/ui/icones';
 import { useEstadoGuardado } from '../../estadoGuardado';
 import { Aviso } from '../../components/Aviso';
 import { CampoSelect } from '../../components/Campo';
@@ -6,6 +10,7 @@ import { NotaSemRodada } from '../../components/EstadoVazio';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
 import { SelosNota } from '../../components/SeloNota';
+import { AltitudeTema, CarimboTema } from '../../components/tema/DetalhesTema';
 import { useNotasDaTela } from '../../dados';
 import { emOrdemDeData, modeloDaNota, rodadaPorId, selosDaNota, titulosDosSelos } from '../../data/derivados';
 import { CERTIFICACOES } from '../../data/exemplo';
@@ -25,7 +30,12 @@ import {
   TITULO_ENTRE_IGUAIS,
   type NotaDaRodada,
 } from '../../domain/nota';
-import type { NotaPeca, SpecsPerfil } from '../../domain/tipos';
+import { BASE } from '../../domain/base';
+import { dataLocalIso, montarRelatorio, nomeDoArquivo, relatorioEmMarkdown } from '../../domain/relatorio';
+import type { NotaPeca, Rodada, SpecsPerfil } from '../../domain/tipos';
+import { usePerfil } from '../../perfil';
+import { usePlataforma } from '../../platform/plataforma';
+import { useTema } from '../../tema';
 import './Nota.css';
 
 interface Props {
@@ -45,6 +55,8 @@ function comPonto(texto: string): string {
  */
 export function Nota({ rodadaInicial }: Props) {
   const { rodadas, exemplo, notas } = useNotasDaTela();
+  // v0.10.0: o carimbo da Cerejeira e a altitude da Natureza ao lado e embaixo da nota geral.
+  const tema = useTema();
   const ordenadas = emOrdemDeData(rodadas);
   const ultima = ordenadas[ordenadas.length - 1];
   const [guardado, setRodadaId] = useEstadoGuardado<string>(
@@ -93,18 +105,23 @@ export function Nota({ rodadaInicial }: Props) {
                   de 10.000
                 </span>
               )}
+              <CarimboTema tema={tema} />
             </p>
+            <AltitudeTema tema={tema} nota={nota.geral} />
           </div>
-          <CampoSelect
-            className="nota-cab-seletor"
-            rotulo="Rodada"
-            valor={rodada.id}
-            aoMudar={setRodadaId}
-            opcoes={ordenadas.map((r) => ({
-              valor: r.id,
-              rotulo: `${r.nome}${r.completa ? '' : ' (incompleta)'}`,
-            }))}
-          />
+          <div className="nota-cab-acoes">
+            <CampoSelect
+              className="nota-cab-seletor"
+              rotulo="Rodada"
+              valor={rodada.id}
+              aoMudar={setRodadaId}
+              opcoes={ordenadas.map((r) => ({
+                valor: r.id,
+                rotulo: `${r.nome}${r.completa ? '' : ' (incompleta)'}`,
+              }))}
+            />
+            <Exportar rodada={rodada} nota={nota} rodadas={rodadas} notas={notas} exemplo={exemplo} />
+          </div>
         </div>
       </Painel>
 
@@ -122,6 +139,94 @@ export function Nota({ rodadaInicial }: Props) {
         <ComoECalculada />
       </div>
     </div>
+  );
+}
+
+type AvisoExportar = { tipo: 'ok' | 'erro'; texto: string } | null;
+
+/**
+ * v0.10.0: "Exportar" a rodada escolhida (com a lista de todas as rodadas como histórico): o
+ * relatório em PDF (pra pessoa) ou o .md (pra mandar a um agente de IA). Com "Dados de exemplo"
+ * ligado, exporta o exemplo com a marca EXEMPLO.
+ */
+function Exportar({
+  rodada,
+  nota,
+  rodadas,
+  notas,
+  exemplo,
+}: {
+  rodada: Rodada;
+  nota: NotaDaRodada;
+  rodadas: readonly Rodada[];
+  notas: ReadonlyMap<string, NotaDaRodada>;
+  exemplo: boolean;
+}) {
+  const plataforma = usePlataforma();
+  const { perfil } = usePerfil();
+  const [ocupado, setOcupado] = useState<'pdf' | 'md' | null>(null);
+  const [aviso, setAviso] = useState<AvisoExportar>(null);
+  const desktop = plataforma.tipo === 'desktop';
+
+  function exportarPdf() {
+    setAviso(null);
+    setOcupado('pdf');
+    // No navegador a janela do relatório abre aqui mesmo, ainda dentro do clique.
+    void plataforma
+      .exportarPdf({ rodadaId: rodada.id, exemplo })
+      .then((fim) => {
+        if (fim.ok) {
+          setAviso({
+            tipo: 'ok',
+            texto: desktop
+              ? 'Relatório em PDF salvo.'
+              : 'O relatório abriu numa janela nova: escolha "Salvar como PDF" na impressão.',
+          });
+        } else if (!fim.cancelado) setAviso({ tipo: 'erro', texto: fim.erro ?? 'Não deu pra exportar. Tente de novo.' });
+      })
+      .finally(() => setOcupado(null));
+  }
+
+  function exportarMd() {
+    setAviso(null);
+    setOcupado('md');
+    const rel = montarRelatorio(rodada, nota, rodadas, notas, nota.specs, BASE, {
+      hoje: dataLocalIso(new Date()),
+      versaoApp: __VERSAO__,
+      exemplo,
+      iniciais: perfil.iniciais,
+    });
+    void plataforma
+      .exportarMarkdown(relatorioEmMarkdown(rel), nomeDoArquivo(rel, 'md'))
+      .then((fim) => {
+        if (fim.ok) setAviso({ tipo: 'ok', texto: desktop ? 'Arquivo .md salvo.' : 'Arquivo .md baixado.' });
+        else if (!fim.cancelado) setAviso({ tipo: 'erro', texto: fim.erro ?? 'Não deu pra exportar. Tente de novo.' });
+      })
+      .finally(() => setOcupado(null));
+  }
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="outline" aria-busy={ocupado !== null || undefined}>
+            {ocupado === 'pdf' && desktop ? 'Gerando o PDF…' : 'Exportar'}
+            <IconeChevronBaixo data-slot="menu-icone" className="text-muted-foreground" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem disabled={ocupado !== null} onSelect={exportarPdf}>
+            Relatório em PDF
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={ocupado !== null} onSelect={exportarMd}>
+            Arquivo .md para IA
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <p className={aviso?.tipo === 'erro' ? 'nota-exportar-aviso cor-erro' : 'nota-exportar-aviso'} role="status">
+        {aviso?.texto ?? ''}
+      </p>
+    </>
   );
 }
 

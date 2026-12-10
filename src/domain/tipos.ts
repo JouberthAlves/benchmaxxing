@@ -269,6 +269,12 @@ export interface Preparacao {
   concluida: boolean;
 }
 
+/**
+ * Os temas (v0.10.0): mesmo layout, muda a cor, a logo e os detalhes. Padrão, Claro e OCCT só trocam as
+ * cores; Cerejeira, Mangá, Garagem e Natureza têm arte, logo própria e um efeito no "maxx".
+ */
+export type IdTema = 'padrao' | 'claro' | 'occt' | 'cerejeira' | 'manga' | 'garagem' | 'natureza';
+
 export interface Perfil {
   /** Versão do formato gravado (hoje 1). Perfil sem versão é migrado ao ler (ver migrarPerfil). */
   versao?: 1;
@@ -281,4 +287,6 @@ export interface Perfil {
   specsDeExemplo?: boolean;
   /** v0.8.0: o que já foi preparado na "Preparar a bateria". */
   preparacao?: Preparacao;
+  /** v0.10.0: o tema escolhido no Meu PC (sem o campo: 'padrao'). Campo opcional: a versão continua 1. */
+  tema?: IdTema;
 }

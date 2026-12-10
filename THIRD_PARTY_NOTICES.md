@@ -26,14 +26,14 @@ na versão instalada. Os avisos de licença que vêm dentro do código (`/*! @li
 
 ## Radix UI
 
-- **Pacote:** `radix-ui` 1.8.1 (e os `@radix-ui/react-*` que ele traz: Dialog, Select, Checkbox, RadioGroup, Label, Slot)
+- **Pacote:** `radix-ui` 1.8.1 (e os `@radix-ui/react-*` que ele traz: Dialog, DropdownMenu, Select, Checkbox, RadioGroup, Label, Slot)
 - **Autor:** WorkOS. "Copyright (c) 2022 WorkOS"
 - **Licença:** MIT (`node_modules/radix-ui/LICENSE`)
 - **Links:** https://radix-ui.com/primitives · https://github.com/radix-ui/primitives
 
 ## shadcn/ui
 
-- **Arquivos:** os componentes copiados em `src/components/ui/` (button, dialog, input, input-otp, label, select,
+- **Arquivos:** os componentes copiados em `src/components/ui/` (button, dialog, dropdown-menu, input, input-otp, label, select,
   checkbox, radio-group) e o pacote `cn` 0.5.2 (`src/lib/utils.ts`)
 - **Autor:** shadcn. "Copyright (c) 2026 shadcn" (`node_modules/cn/LICENSE`)
 - **Licença:** MIT
@@ -54,6 +54,35 @@ na versão instalada. Os avisos de licença que vêm dentro do código (`/*! @li
   Barlow Project Authors". Pacotes do Fontsource (`"author": "Google Inc."` no `package.json`).
 - **Licença:** SIL Open Font License 1.1, OFL-1.1 (`node_modules/@fontsource/barlow/LICENSE`)
 - **Links:** https://fontsource.org/fonts/barlow · https://github.com/jpt/barlow · https://openfontlicense.org
+
+## Fontes dos temas (v0.10.0)
+
+Pacotes do Fontsource (`"author": "Google Inc."` no `package.json` de cada um), todos com a SIL Open Font License 1.1,
+OFL-1.1 (o `LICENSE` de cada pacote em `node_modules/@fontsource/`). Vão para `dist/assets/` só os pesos usados: o
+latim de cada um e, na Shippori Mincho B1 600 e na Dela Gothic One, só as fatias do Fontsource com os caracteres
+japoneses que o app mostra (`shippori-mincho-b1-102-600`; `dela-gothic-one-102/108/116/117/119-400`; só `.woff2`).
+
+- **Shippori Mincho B1** (`@fontsource/shippori-mincho-b1` 5.3.1, pesos 600 e 800): título e logo do tema Cerejeira.
+  "Copyright 2021 The Shippori Mincho Project Authors". https://github.com/fontdasu/ShipporiMincho
+- **Dela Gothic One** (`@fontsource/dela-gothic-one` 5.3.1, peso 400): título, logo e rótulos do tema Mangá.
+  "Copyright 2020 The Dela Gothic Project Authors". https://github.com/syakuzen/DelaGothic
+- **Saira Semi Condensed** (`@fontsource/saira-semi-condensed` 5.3.1, pesos 700 e 800; o itálico é o sintético do
+  navegador, a família não tem itálico): título e logo do tema Garagem. "Copyright 2016 The Saira Project Authors",
+  nome reservado "Saira". https://github.com/Omnibus-Type/Saira
+- **Share Tech Mono** (`@fontsource/share-tech-mono` 5.3.1, peso 400): números do conta-giros do tema Garagem.
+  "Copyright (c) 2012, Carrois Type Design, Ralph du Carrois", nome reservado "Share". https://www.carrois.com
+- **Fraunces** (`@fontsource/fraunces` 5.3.1, pesos 600 e 800): título e logo do tema Natureza. "Copyright 2020 The
+  Fraunces Project Authors". https://github.com/undercasetype/Fraunces
+- **IBM Plex Mono** (`@fontsource/ibm-plex-mono` 5.3.2, peso 400): a altitude do tema Natureza. "Copyright 2017 IBM
+  Corp.". https://github.com/IBM/plex
+- **Links:** https://fontsource.org · https://openfontlicense.org
+
+## Artes dos temas
+
+Artes dos temas geradas com o ChatGPT para o Benchmaxxing (`src/assets/temas/`: as logos de Cerejeira, Mangá, Garagem e
+Natureza, o galho, o blueprint, as curvas de nível, a samambaia e as poses da mascote do Mangá no Ranking, na Nota,
+na Nova rodada e no Meu PC). As poses da mascote no Comparar, no FPS estimado, em Rodadas e em Configurações foram
+geradas com o Magnific para o Benchmaxxing.
 
 ## Outros que também vão no bundle
 

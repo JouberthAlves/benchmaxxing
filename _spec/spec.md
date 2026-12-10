@@ -1,17 +1,19 @@
-# Benchmaxxing: spec (atual: 0.9.0)
+# Benchmaxxing: spec (atual: 0.10.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
 
 A base é a da 0.3.0 (v1.2). Cada versão seguinte entra numa seção própria no fim (da `# v0.4.0`
-até a `# v0.9.0`) e vale por cima do que vem antes. As seções da base registram o contexto histórico.
+até a `# v0.10.0`) e vale por cima do que vem antes. As seções da base registram o contexto histórico.
 
-## Estado atual (0.9.0)
+## Estado atual (0.10.0)
 - Desktop Windows: Electron, perfil e rodadas no SQLite, originais e `resumo.json` por rodada, leitura das peças (exceto fonte).
 - Navegador: importação de resultados e armazenamento local de perfil e rodadas, sem guardar os originais.
 - Bateria: HWiNFO (CSV), CPU-Z (pontuação digitada e stress de 10 min), FurMark 2 (CSV) e CrystalDiskMark (TXT).
 - Cyberpunk 2077: importação de `summary.json` e `frames.csv`, fora da nota. Outros jogos continuam digitados.
 - Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota, médias e placar reais pela base de peças (v0.9.0, ver o fim); FPS estimado por jogo ainda não existe.
+- Bateria pelo app (v0.9.1): o FurMark 2 roda pelo app no desktop; "entre iguais" compara a placa de vídeo com as do mesmo modelo; plano de energia e driver da GPU lidos do Windows.
+- Temas e exportar (v0.10.0, ver o fim): 7 temas com o mesmo layout na aba Configurações; a aba Nota exporta a rodada em PDF (sempre claro) e em `.md` para IA.
 - Os detalhes e as limitações dos importadores estão nas seções da v0.8.0 abaixo; a nota, na v0.9.0.
 
 ## O que é
@@ -1540,3 +1542,126 @@ nem edita os JSONs da pesquisa além de gerar `furmark-envios.json` pelo script)
 - Navegador: igual a hoje (digitado).
 - Testes: parsers puros (`planoDaSaida(texto)`, `driverDoRegistro(lista, nomeGpu)`, com saídas reais em pt-BR e en-US,
   AMD, NVIDIA, Intel e sem pacote) e o preenchimento que não sobrescreve.
+
+---
+
+# v0.10.0: temas e exportar resultados (2026-12-09, PC de casa)
+Decisões do usuário (2026-12-08 e 2026-12-09):
+- **Temas com o mesmo layout**, escolhidos no Meu PC. Cores: **Padrão** (o atual), **Claro** e **OCCT** (página
+  https://claude.ai/artifact/B9R1yjByLCQc3mQxbdYUzh). Com arte: **Cerejeira, Mangá, Garagem e Natureza** ("Todos os 4",
+  página https://claude.ai/artifact/TMcUrzHxjLt5a9cJDfW8Rz). Regra que veio da pesquisa (ferramentas de hardware de
+  verdade): **painel sólido, nada de wallpaper nem vidro/blur**; a arte fica num lugar fixo (logo, ornamento de canto,
+  textura bem apagada) e o resto é cor, fonte do título e moldura.
+- **Todo tema tem logo própria e um efeito próprio no "maxx"** (pedido do usuário). As artes foram geradas no ChatGPT
+  pelo usuário/agente e estão em `src/assets/temas/` (o mascote em preto e branco é provisório: troca pela versão do
+  GPT quando o limite de imagens liberar, mesmo nome de arquivo).
+- **Exportar** os resultados num arquivo: **PDF** com gráficos e descrições (pra pessoa, sempre claro, imprime bem) e
+  **.md** (pra mandar a um agente de IA).
+
+Continua igual: nota, base, bateria, tudo da 0.9.0 e da 0.9.1. (A 0.9.2, FPS estimado, segue em pesquisa e sai à parte.)
+
+## Parte 1: temas
+### 1.1 Tokens e escolha
+- `src/styles/tokens.css`: um bloco `[data-tema='x']` por tema (`padrao`, `claro`, `occt`, `cerejeira`, `manga`,
+  `garagem`, `natureza`), com os tokens que já existem e mais `--fonte-titulo` (só no título da tela, no wordmark e nos
+  números grandes do tema) e `--textura` (opcional). Valores (fundo, painel, coluna, seleção, linha, texto, apagado,
+  marca, texto sobre marca, marca clara, sua linha):
+
+| Tema | bg | panel | chrome | sel | line | fg | muted | brand | brand-fg | brand-hi | eu-bg |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| padrao | atual | | | | | | | | | | |
+| claro | #eceef0 | #ffffff | #e2e5e8 | #d6dade | #c9ced3 | #16181a | #50565d | #0b7f74 | #ffffff | #0b7369 | #d4efec |
+| occt | #1c1c1e | #252528 | #2e2e31 | #3a3a3e | #3a3a3e | #f2f2f2 | #a3a3a8 | #ff6a1f | #1f0b00 | #ff8a4c | #3a2212 |
+| cerejeira | #0e0b0d | #17131a | #120e11 | #2a2026 | #2e242a | #f6eef2 | #b3a3ac | #f29bb8 | #2a0a16 | #ffc2d4 | #3a1a27 |
+| manga | #efebe2 | #ffffff | #111111 | #e6e1d6 | #111111 | #111111 | #4d4a44 | #111111 | #ffffff | #d7263d | #f4d6db |
+| garagem | #0f1012 | #17191c | #121316 | #26292e | #2b2f35 | #f2f2f2 | #a7abb1 | #ff5a1f | #1f0900 | #ff8a55 | #3a1a0e |
+| natureza | #0e1210 | #151b17 | #111613 | #223028 | #26322b | #eef3ec | #a7b3a5 | #9cc58a | #0f1d0a | #bfe0b0 | #22331f |
+
+  `--line-controle`, `--ok`, `--aviso`, `--erro`, `--veu` e `--sombra-lista` são ajustados por tema para manter o
+  contraste (texto ≥ 4,5:1 sobre `--bg` e `--panel`; controle ≥ 3:1). Cores das peças não mudam nos temas escuros, exceto `--peca-cpu`
+  = `#f2c14e` no OCCT e na Garagem (o laranja da marca brigaria). Nos temas claros (Claro e Mangá) as peças usam a
+  "paleta do papel" do PDF (`#c25510`, `#c8243c`, `#9a7400`, `#6a3fd4`, `#1a72c0`), para ficar ≥ 3:1 sobre o painel
+  (ajuste da revisão; a marca do Claro também foi de `#0e8c80` para `#0b7f74` pelo contraste do botão). Manga e Claro são temas claros: `color-scheme: light`.
+- `Perfil.tema?: IdTema` (padrão `'padrao'`), validado em `ehPerfil`/`migrarPerfil` e copiado em `limparPerfil`
+  (electron/banco.ts). Aplicado em `<html data-tema>` assim que o perfil carrega (no navegador também).
+- **Meu PC**, bloco novo "Tema": uma grade de cartões (miniatura com a logo do tema, o nome e a cor de marca), um por
+  tema, com radio acessível. Troca na hora. Texto: "O layout é o mesmo; muda a cor, a logo e os detalhes."
+
+### 1.2 Logo e efeito no "maxx"
+- Padrão, Claro e OCCT continuam com `LogoAgua` (a água na cor `--brand`).
+- Cerejeira, Mangá, Garagem e Natureza usam `LogoTema`: a imagem `logo-<tema>.webp` no lugar das lâminas e o nome
+  "Bench**maxx**ing" em texto, com a fonte do tema e o efeito do tema no "maxx" (os mesmos keyframes da página v3):
+  - Cerejeira: degradê de pétala no "maxx" e duas pétalas caindo de dentro das letras;
+  - Mangá: "maxx" preenchido de retícula com contorno, um tranco de impacto e linhas de velocidade;
+  - Garagem: listras de corrida dentro das letras e um brilho cromado passando;
+  - Natureza: preenchimento verde em anéis e uma rama que cresce por baixo.
+  Mesmos dois tamanhos do `LogoAgua` (coluna das abas e boas-vindas). O efeito toca **uma vez por montagem**; com
+  movimento reduzido, quadro final parado. `aria-label="Benchmaxxing"` no conjunto.
+- Cuidado já visto: `background-clip: text` dentro de `inline-flex` corta letras; o wordmark é `inline-block` com o
+  "maxx" em `<span>` inline (`inline-block` só no Mangá e na Garagem, que precisam de transform).
+
+### 1.3 Detalhes de cada tema com arte (sem mudar layout)
+- **Cerejeira:** `galho.webp` no canto superior direito da área de conteúdo (`mix-blend-mode: screen`, 55% nas abas
+  Ranking e Nota, 15% nas outras), carimbo "桜" (borda e texto `#c8323c`, girado −6°) ao lado da nota geral no Ranking
+  e na Nota; título em Shippori Mincho B1; borda `--brand` só no painel em foco.
+- **Mangá:** fundo com retícula de pontos (10%), coluna das abas preta com texto claro, aba ativa branca com fio
+  vermelho, painéis com borda de 3 px preta, título em Dela Gothic One com microrrótulo em katakana (Ranking
+  "ランキング", Nota "スコア", Nova rodada "ベンチ", Comparar "比較", FPS "フレーム", Meu PC "パーツ", Rodadas "記録"), botão
+  primário em paralelogramo. No card da pontuação do Ranking: `mascote-manga.webp` espiando por cima da borda, balão
+  "{posição}º lugar!", onomatopeia "ドン" atrás do número e linhas de velocidade; o card fica girado −1°.
+- **Garagem:** coluna das abas em fibra de carbono (gradientes), painéis e botões com chanfro de 10 px no canto
+  superior direito, barra de 3 px `--brand` antes dos títulos, `blueprint.webp` no canto inferior direito (16%), um
+  friso `--brand` cortando o canto; títulos em Saira Semi Condensed itálico. No Ranking, a pontuação vira um
+  **conta-giros** (arco de 240°, marcas de 0 a 10, faixa vermelha nos últimos 20%, ponteiro amarelo, valor em Share Tech
+  Mono; "+10.000" passa do fim).
+- **Natureza:** `curvas.webp` cobrindo o fundo da área de conteúdo (35%), `samambaia.webp` no canto inferior direito
+  (28%), selo circular antes dos títulos, títulos em Fraunces, microtexto em IBM Plex Mono "alt. {nota} m" sob a nota.
+- As imagens ficam atrás de espaço vazio (z-index abaixo dos painéis, `pointer-events: none`), nunca atrás de texto
+  sem painel. Sem rolagem lateral de 960 a 1920 px em nenhum tema.
+- Fontes novas pelo `@fontsource` (OFL; offline, como a Barlow): shippori-mincho-b1, dela-gothic-one,
+  saira-semi-condensed (itálico 700/800), share-tech-mono, fraunces, ibm-plex-mono. `THIRD_PARTY_NOTICES.md` ganha as
+  fontes e a linha "Artes dos temas geradas com o ChatGPT para o Benchmaxxing".
+
+## Parte 2: exportar
+- Aba **Nota**, ao lado do seletor de rodada: botão "Exportar" com duas opções: "Relatório em PDF" e "Arquivo .md para
+  IA". Exporta a rodada escolhida (e a lista de todas as rodadas como histórico).
+- `src/domain/relatorio.ts` (funções puras): `montarRelatorio(rodada, nota, rodadas, notas, specs, base)` →
+  objeto com PC, nota geral, posição no placar, peças (nota, medido, média, entre iguais, selos), temperatura, mudanças,
+  condições e histórico; `relatorioEmMarkdown(rel): string`. **Nunca** inclui nome de usuário do Windows, caminhos de
+  pasta nem números de série. Modelo do .md: o da página das opções (título com a data, linha do PC, nota geral e
+  posição, tabela de peças, rodadas com nota e o que mudou) e uma linha final "Gerado pelo Benchmaxxing vX.Y.Z com a base
+  de peças de AAAA-MM-DD".
+- **PDF, sempre claro** (independe do tema): componente `RelatorioPdf` que desenha uma página A4 (margens de 14 mm):
+  cabeçalho, nota geral grande e posição, tabela de peças com barras na cor de cada peça, dois gráficos (evolução da
+  nota e temperatura de pico da CPU, com os componentes de gráfico que já existem), um parágrafo do que mudou e o rodapé
+  com a versão da base. Gera em até 2 páginas.
+  - Desktop: canal `benchmaxxing:exportar:pdf` (checagem de remetente): o main abre uma janela oculta com o app em modo
+    relatório (`?relatorio=<id da rodada>`), espera o sinal "pronto" do renderer, chama `webContents.printToPDF({
+    pageSize: 'A4', printBackground: true })` e abre o `dialog.showSaveDialog` com nome sugerido
+    `benchmaxxing-AAAA-MM-DD.pdf`. O renderer nunca manda caminho.
+  - `benchmaxxing:exportar:md`: recebe o texto (até 256 kB), abre o `showSaveDialog` (`.md`) e grava em UTF-8.
+  - Navegador: o .md baixa por `Blob` + link; o PDF abre o relatório numa janela nova com CSS de impressão e chama
+    `print()` ("Salvar como PDF" do navegador).
+- Com "Dados de exemplo" ligado, exporta o exemplo com a marca "EXEMPLO" no cabeçalho.
+
+## Testes (Vitest)
+Tokens: cada tema existe em `tokens.css` com todos os tokens obrigatórios, e o contraste texto/fundo, apagado/painel e
+controle/painel passa (parser simples do CSS + cálculo WCAG); `Perfil.tema` (validação, migração, banco); relatório
+(montagem, markdown com e sem rodada incompleta, sem dados pessoais, selos); canais de exportação (extensão, tamanho,
+sem caminho vindo do renderer); `LogoTema` escolhe a logo certa por tema.
+
+## O que quem coda NÃO faz
+Igual às anteriores (não commita, não roda start/package/make, não abre navegador, não mexe em CHANGELOG, versão nem
+`_spec/`). Não gera nem baixa imagem nova: usa só as de `src/assets/temas/`. Fecha com typecheck, lint, test e build.
+
+## Acréscimos depois do teste do usuário (2026-12-09)
+- **Aba Configurações** (pedido do usuário: "os temas deixa em uma aba 'configurações'"): o bloco "Tema" saiu do Meu PC
+  e virou a aba nova `configuracoes`, a última da coluna (`Configuracoes.tsx`, que usa o `EscolhaTema` com o CSS
+  próprio em `EscolhaTema.css`). No Mangá, microrrótulo "オプション".
+- **Logo do Mangá na coluna preta:** fica numa plaquinha branca (ícone em cima, nome embaixo); nesse tamanho o "maxx"
+  é vermelho chapado e parado, sem retícula, tranco nem linhas de velocidade (borravam). O efeito continua na logo grande.
+- **Mascote do Mangá em todas as abas**, uma pose por aba (`mascote-manga.webp` no Ranking e
+  `mascote-manga-<aba>.webp` nas outras, pelo CSS). O preto e branco provisório saiu. Poses geradas no ChatGPT
+  (Ranking, Nota, Nova rodada, Meu PC: espiando por cima do primeiro card) e no Magnific (Comparar: deitada em cima do
+  card; FPS: sentada na borda com as pernas na frente do card, que guarda 150 px à direita; Rodadas: pendurada no botão
+  "Nova rodada"; Configurações: sentada de costas em cima do card do tema). Sempre `pointer-events: none`.

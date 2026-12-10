@@ -129,6 +129,8 @@ export function limparPerfil(perfil: Perfil): Perfil {
     boasVindasConcluida: perfil.boasVindasConcluida,
     ...(perfil.specsDeExemplo === undefined ? {} : { specsDeExemplo: perfil.specsDeExemplo }),
     ...(perfil.preparacao === undefined ? {} : { preparacao: limparPreparacao(perfil.preparacao) }),
+    // v0.10.0: o tema escolhido no Meu PC (sem o campo: o padrão).
+    ...(perfil.tema === undefined ? {} : { tema: perfil.tema }),
     jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
     // v0.9.0: as peças levam o `baseId` (limparSpecsPerfil copia).
     specs: limparSpecsPerfil(perfil.specs),

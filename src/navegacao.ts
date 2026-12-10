@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export type Aba = 'ranking' | 'nota' | 'nova-rodada' | 'comparar' | 'fps' | 'meu-pc' | 'rodadas';
+export type Aba = 'ranking' | 'nota' | 'nova-rodada' | 'comparar' | 'fps' | 'meu-pc' | 'rodadas' | 'configuracoes';
 
 export interface ParametrosNav {
   /** Rodada aberta na aba Nota. */

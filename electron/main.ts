@@ -5,8 +5,20 @@
  * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e a procura dos arquivos de hoje.
  * v0.9.1: o FurMark 2 rodando pelo app (caminhos e argumentos fixos, em benchs.ts) e o plano de
  * energia e o driver da GPU lidos do Windows (condicoes.ts).
+ * v0.10.0: exportar o relatório (PDF por uma janela oculta com o app em modo relatório; .md pelo texto).
  */
-import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent, type OpenDialogOptions } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  ipcMain,
+  Menu,
+  shell,
+  type IpcMainInvokeEvent,
+  type OpenDialogOptions,
+  type SaveDialogOptions,
+} from 'electron';
+import { writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,7 +28,8 @@ import { conferirRodada } from '../src/domain/rodada';
 import { ERRO_FURMARK } from '../src/platform/ponte';
 import type { Perfil } from '../src/domain/tipos';
 import { ehSiteOficial } from '../src/domain/sitesOficiais';
-import type { LeituraDoPc, PastaPrograma } from '../src/platform/ponte';
+import { infoTema, temaDoPerfil } from '../src/domain/temas';
+import type { FimExportar, LeituraDoPc, PastaPrograma, PedidoRelatorioPdf } from '../src/platform/ponte';
 import {
   achadosConferidos,
   chaveDoCaminho,
@@ -34,12 +47,23 @@ import { acharFurmark, matarArvoreAgora, rodarFurmark } from './benchs';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { lerCondicoesDoPc } from './condicoes';
+import {
+  conferirPedidoPdf,
+  conferirTextoMd,
+  destinoDoDialogo,
+  enderecoDoRelatorio,
+  ERRO_JA_EXISTE,
+  flagDeGravacao,
+  MARGEM_PDF_POL,
+  nomeSugerido,
+  TEMPO_RELATORIO_MS,
+  type DestinoRelatorio,
+  type ExtensaoRelatorio,
+} from './exportar';
 import { criarLog } from './log';
 import { lerPecasDoPc } from './pecas';
 import { conferirArquivos, descreverErroFs, excluirRodada, listarRodadas, pastaDaRodada, salvarRodada } from './rodadas';
 
-/** O mesmo `--bg` do tokens.css: a janela não pisca branco antes da página pintar. */
-const COR_FUNDO = '#202020';
 /** Código do Chromium pra carga cancelada por outra navegação (não é erro de verdade). */
 const ERR_ABORTED = -3;
 
@@ -70,6 +94,11 @@ const pastasEscolhidas = new Set<string>();
 let furmarkRodando: AbortController | null = null;
 /** O pid dele, pra matar a árvore de forma síncrona quando o app fecha. */
 let pidFurmark: number | null = null;
+/** v0.10.0: a janela oculta do relatório em PDF (uma por vez) e quem espera o sinal "pronto" dela. */
+let janelaRelatorio: BrowserWindow | null = null;
+let avisarPronto: ((ok: boolean) => void) | null = null;
+/** v0.10.0: um "Exportar" por vez (o diálogo de salvar é modal na janela principal). */
+let exportando = false;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -147,6 +176,14 @@ function veioDaJanelaPrincipal(evento: IpcMainInvokeEvent): boolean {
   return quadro !== null && quadro.parent === null && ehAPropriaPagina(quadro.url);
 }
 
+/** v0.10.0: o pedido veio da janela oculta do relatório, do quadro principal, na página do app? */
+function veioDaJanelaRelatorio(evento: IpcMainInvokeEvent): boolean {
+  if (!janelaRelatorio || janelaRelatorio.isDestroyed()) return false;
+  if (evento.sender !== janelaRelatorio.webContents) return false;
+  const quadro = evento.senderFrame;
+  return quadro !== null && quadro.parent === null && ehAPropriaPagina(quadro.url);
+}
+
 function abrirOBanco(): void {
   const caminho = path.join(app.getPath('userData'), 'dados', 'benchmaxxing.db');
   let db: DatabaseSync | null = null;
@@ -188,9 +225,13 @@ function fecharOBanco(): void {
   banco = null;
 }
 
-/** Recusa o pedido que não veio da janela principal (registra só o nome do canal). */
-function conferirRemetente(evento: IpcMainInvokeEvent, canal: string): void {
+/**
+ * Recusa o pedido que não veio da janela principal (registra só o nome do canal). `relatorio`: a
+ * janela oculta do relatório também pode (só nos canais de leitura que o modo relatório usa).
+ */
+function conferirRemetente(evento: IpcMainInvokeEvent, canal: string, relatorio = false): void {
   if (veioDaJanelaPrincipal(evento)) return;
+  if (relatorio && veioDaJanelaRelatorio(evento)) return;
   registrar(`ipc: ${canal} recusado (fora da janela principal)`);
   throw new Error('Pedido recusado.');
 }
@@ -211,7 +252,8 @@ function conferirId(id: unknown): string {
 
 function registrarIpcRodadas(): void {
   ipcMain.handle(CANAIS.listarRodadas, (evento) => {
-    conferirRemetente(evento, 'rodadas:listar');
+    // v0.10.0: o relatório em PDF (janela oculta) lê as rodadas também.
+    conferirRemetente(evento, 'rodadas:listar', true);
     if (!banco) return [];
     try {
       return listarRodadas(banco);
@@ -518,15 +560,157 @@ function registrarIpcBenchs(): void {
   });
 }
 
+/** v0.10.0: o diálogo de salvar do relatório, na pasta Documentos com o nome sugerido; null = cancelou. */
+async function escolherDestino(extensao: ExtensaoRelatorio): Promise<DestinoRelatorio | null> {
+  const opcoes: SaveDialogOptions = {
+    title: extensao === 'pdf' ? 'Salvar o relatório em PDF' : 'Salvar o arquivo .md para IA',
+    defaultPath: path.join(app.getPath('documents'), nomeSugerido(extensao, new Date())),
+    filters: [extensao === 'pdf' ? { name: 'PDF', extensions: ['pdf'] } : { name: 'Markdown', extensions: ['md'] }],
+    properties: ['createDirectory', 'showOverwriteConfirmation', 'dontAddToRecent'],
+  };
+  const r = janela ? await dialog.showSaveDialog(janela, opcoes) : await dialog.showSaveDialog(opcoes);
+  if (r.canceled || !r.filePath) return null;
+  return destinoDoDialogo(r.filePath, extensao);
+}
+
+/**
+ * v0.10.0: o PDF da rodada. Uma janela oculta abre o app em modo relatório (`?relatorio=<id>`), com o
+ * mesmo preload e a mesma segurança da principal; o renderer desenha o relatório e manda "pronto";
+ * aí sai o `printToPDF` (A4, com fundo, margens de 14 mm). A janela fecha no fim, dando certo ou não.
+ */
+async function gerarPdf(pedido: PedidoRelatorioPdf): Promise<Buffer> {
+  const oculta = new BrowserWindow({
+    show: false,
+    // A largura da folha A4 em px (96 dpi): o relatório desenha os gráficos já no tamanho do papel.
+    width: 794,
+    height: 1123,
+    backgroundColor: '#ffffff',
+    title: 'Benchmaxxing · relatório',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      devTools: false,
+      // Oculta, ela continua desenhando (o relatório espera as fontes e um quadro antes do "pronto").
+      backgroundThrottling: false,
+    },
+  });
+  janelaRelatorio = oculta;
+  const conteudo = oculta.webContents;
+  conteudo.setWindowOpenHandler(() => ({ action: 'deny' }));
+  conteudo.on('will-navigate', (evento) => evento.preventDefault());
+  let tempo: NodeJS.Timeout | undefined;
+  try {
+    // Um prazo só para as três etapas (carregar, "pronto" e imprimir): se uma delas pendurar, o
+    // `finally` roda do mesmo jeito (a janela some e o "Exportar" volta a funcionar).
+    const esgotou = new Promise<never>((_, rejeitar) => {
+      tempo = setTimeout(() => rejeitar(new Error('tempo esgotado')), TEMPO_RELATORIO_MS);
+    });
+    esgotou.catch(() => undefined);
+    const pronto = new Promise<boolean>((resolver) => {
+      avisarPronto = resolver;
+    });
+    const pagina = MAIN_WINDOW_VITE_DEV_SERVER_URL ? MAIN_WINDOW_VITE_DEV_SERVER_URL : pathToFileURL(caminhoDoIndex()).href;
+    const carregou = oculta.loadURL(enderecoDoRelatorio(pagina, pedido));
+    carregou.catch(() => undefined);
+    await Promise.race([carregou, esgotou]);
+    if (!(await Promise.race([pronto, esgotou]))) throw new Error('o relatório não ficou pronto');
+    const margem = MARGEM_PDF_POL;
+    const pdf = conteudo.printToPDF({
+      pageSize: 'A4',
+      printBackground: true,
+      margins: { top: margem, bottom: margem, left: margem, right: margem },
+    });
+    pdf.catch(() => undefined);
+    return await Promise.race([pdf, esgotou]);
+  } finally {
+    if (tempo) clearTimeout(tempo);
+    avisarPronto = null;
+    janelaRelatorio = null;
+    if (!oculta.isDestroyed()) oculta.destroy();
+  }
+}
+
+function registrarIpcExportar(): void {
+  ipcMain.handle(CANAIS.exportarPdf, async (evento, dado: unknown): Promise<FimExportar> => {
+    conferirRemetente(evento, 'exportar:pdf');
+    const pedido = conferirPedidoPdf(dado);
+    if (!pedido) {
+      registrar('ipc: exportar:pdf recusado (pedido inválido)');
+      throw new Error('Pedido de relatório inválido.');
+    }
+    if (exportando) return { ok: false, erro: 'Já tem um relatório sendo exportado.' };
+    exportando = true;
+    try {
+      let pdf: Buffer;
+      try {
+        pdf = await gerarPdf(pedido);
+      } catch (erro) {
+        registrar(`exportar: PDF não gerou (${erro instanceof Error ? erro.message : 'erro'})`);
+        return { ok: false, erro: 'Não deu pra gerar o PDF. Tente de novo.' };
+      }
+      const destino = await escolherDestino('pdf');
+      if (!destino) return { ok: false, cancelado: true };
+      try {
+        await writeFile(destino.caminho, pdf, { flag: flagDeGravacao(destino) });
+      } catch (erro) {
+        if ((erro as NodeJS.ErrnoException | null)?.code === 'EEXIST') return { ok: false, erro: ERRO_JA_EXISTE };
+        registrar(`exportar: PDF não gravou (${descreverErroFs(erro)})`);
+        return { ok: false, erro: 'Não deu pra salvar o PDF nessa pasta.' };
+      }
+      registrar('exportar: PDF salvo');
+      return { ok: true };
+    } finally {
+      exportando = false;
+    }
+  });
+
+  ipcMain.handle(CANAIS.exportarMd, async (evento, dado: unknown): Promise<FimExportar> => {
+    conferirRemetente(evento, 'exportar:md');
+    const texto = conferirTextoMd(dado);
+    if (texto === null) {
+      registrar('ipc: exportar:md recusado (texto inválido ou grande demais)');
+      throw new Error('Texto do relatório inválido.');
+    }
+    if (exportando) return { ok: false, erro: 'Já tem um relatório sendo exportado.' };
+    exportando = true;
+    try {
+      const destino = await escolherDestino('md');
+      if (!destino) return { ok: false, cancelado: true };
+      try {
+        await writeFile(destino.caminho, texto, { encoding: 'utf8', flag: flagDeGravacao(destino) });
+      } catch (erro) {
+        if ((erro as NodeJS.ErrnoException | null)?.code === 'EEXIST') return { ok: false, erro: ERRO_JA_EXISTE };
+        registrar(`exportar: .md não gravou (${descreverErroFs(erro)})`);
+        return { ok: false, erro: 'Não deu pra salvar o arquivo nessa pasta.' };
+      }
+      registrar('exportar: .md salvo');
+      return { ok: true };
+    } finally {
+      exportando = false;
+    }
+  });
+
+  // Só a janela oculta do relatório manda "pronto" (a principal não tem o que avisar aqui).
+  ipcMain.handle(CANAIS.relatorioPronto, (evento, ok: unknown) => {
+    if (!veioDaJanelaRelatorio(evento)) {
+      registrar('ipc: exportar:pronto recusado (fora da janela do relatório)');
+      throw new Error('Pedido recusado.');
+    }
+    avisarPronto?.(ok === true);
+  });
+}
+
 function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
   registrarIpcBenchs();
+  registrarIpcExportar();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
-    if (!veioDaJanelaPrincipal(evento)) {
-      registrar('ipc: perfil:ler recusado (fora da janela principal)');
-      throw new Error('Pedido recusado.');
-    }
+    // v0.10.0: o relatório em PDF (janela oculta) lê o perfil também (peças e iniciais).
+    conferirRemetente(evento, 'perfil:ler', true);
     if (perfilEmMemoria || !banco) return perfilEmMemoria;
     try {
       perfilEmMemoria = lerPerfil(banco);
@@ -569,7 +753,9 @@ function criarJanela(): void {
     height: 800,
     minWidth: 960,
     minHeight: 640,
-    backgroundColor: COR_FUNDO,
+    // A janela nasce no --bg do tema salvo (v0.10.0): não pisca outra cor antes da página pintar
+    // (quem usa o Claro não vê um quadro escuro antes).
+    backgroundColor: infoTema(temaDoPerfil(perfilAtual() ?? {})).fundo,
     title: 'Benchmaxxing',
     show: false,
     webPreferences: {

@@ -40,15 +40,40 @@
   line-height: 1;
 }
 
+/* Largura sem porcentagem: dentro do .nota-cab-acoes (flex com quebra, largura pelo conteúdo) o
+   100% seria cíclico, o seletor cresceria depois da conta e o "Exportar" cairia pra baixo. */
 .nota-cab-seletor {
-  width: min(100%, 22rem);
+  width: 22rem;
+  max-width: 100%;
+}
+
+/* v0.10.0: o seletor de rodada e o "Exportar" lado a lado (a folga da direita é a do selo EXEMPLO). */
+.nota-cab-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  min-width: 0;
   margin-right: 70px;
 }
 
 @media (max-width: 1099px) {
-  .nota-cab-seletor {
+  .nota-cab-acoes {
     margin-right: 0;
   }
+}
+
+/* O aviso do fim da exportação: uma linha embaixo do seletor e do botão (vazia, não ocupa espaço). */
+.nota-exportar-aviso {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.nota-exportar-aviso:empty {
+  margin-top: -8px;
 }
 
 .nota-lista {

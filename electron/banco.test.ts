@@ -283,4 +283,30 @@ describe('banco', () => {
     salvarPerfil(db, comBaseId);
     expect(lerPerfil(db)).toEqual(comBaseId);
   });
+
+  it('v0.10.0: o tema grava e volta igual; perfil sem tema continua sem o campo', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    salvarPerfil(db, { ...perfilValido(), tema: 'garagem' });
+    expect(lerPerfil(db)?.tema).toBe('garagem');
+    salvarPerfil(db, perfilValido());
+    const lido = lerPerfil(db);
+    expect(lido && 'tema' in lido).toBe(false);
+  });
+
+  it('v0.10.0: tema desconhecido gravado (app mais novo) volta ao padrão sem perder o perfil', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    db.prepare('INSERT INTO perfil (id, dados, atualizado_em) VALUES (1, ?, ?)').run(
+      JSON.stringify({ ...perfilValido(), tema: 'vaporwave' }),
+      new Date().toISOString(),
+    );
+    const lido = lerPerfil(db);
+    expect(lido).toMatchObject({ iniciais: perfilValido().iniciais });
+    expect(lido && 'tema' in lido).toBe(false);
+  });
+
+  it('v0.10.0: limparPerfil copia o tema', () => {
+    expect(limparPerfil({ ...perfilValido(), tema: 'manga' }).tema).toBe('manga');
+  });
 });

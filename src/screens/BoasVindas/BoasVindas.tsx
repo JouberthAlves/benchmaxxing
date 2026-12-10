@@ -14,6 +14,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp
 import { Label } from '@/components/ui/label';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import { Selo } from '../../components/Selo';
+import { Logo } from '../../components/tema/Logo';
 import { EscolhaJogos } from '../../components/jogos/EscolhaJogos';
 import { CERTIFICACOES, specsExemplo } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
@@ -31,9 +32,9 @@ import {
 } from '../../domain/pecas';
 import type { Armazenamento, JogoAcompanhado, Peca, Perfil, SpecsPerfil } from '../../domain/tipos';
 import { usePlataforma } from '../../platform/plataforma';
+import { useTema } from '../../tema';
 import { BuscaPeca, type TipoBusca } from '../MeuPc/BuscaPeca';
 import { EditarPlaca, EditarRam } from '../MeuPc/EditarPecas';
-import { LogoAgua } from '../../components/LogoAgua';
 import '../MeuPc/MeuPc.css';
 import './BoasVindas.css';
 
@@ -260,6 +261,7 @@ function Passo1({
   aoContinuar: () => void;
   aoSair?: () => void;
 }) {
+  const tema = useTema();
   const idOtp = `${id}-iniciais`;
   const completo = iniciais.length === 3;
 
@@ -270,7 +272,7 @@ function Passo1({
 
   return (
     <form className="bv-p1" onSubmit={enviar} noValidate>
-      <LogoAgua animar={animarLogo} />
+      <Logo tema={tema} animar={animarLogo} />
       <h1 className="bv-titulo">Bem-vindo ao Benchmaxxing</h1>
       <Label className="bv-sub" htmlFor={idOtp}>
         Digite as suas iniciais. É assim que o seu PC aparece no placar.

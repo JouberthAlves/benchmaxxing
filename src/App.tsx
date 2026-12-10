@@ -3,11 +3,13 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ErroTela } from './components/ErroTela';
-import { LogoAgua } from './components/LogoAgua';
+import { FundoTema } from './components/tema/DetalhesTema';
+import { Logo } from './components/tema/Logo';
 import { usePrefereMenosMovimento } from './components/movimento';
 import { DadosContexto, useValorDados } from './dados';
 import { perfilExemplo } from './data/exemplo';
 import { perfilDaBoasVindas, preparacaoAbreSozinha } from './domain/perfil';
+import { temaDoPerfil } from './domain/temas';
 import type { Perfil } from './domain/tipos';
 import { NavegacaoContexto, type Aba, type ParametrosNav } from './navegacao';
 import { criarPlataformaElectron } from './platform/electron';
@@ -21,6 +23,8 @@ import { Nota } from './screens/Nota/Nota';
 import { NovaRodada } from './screens/NovaRodada/NovaRodada';
 import { Ranking } from './screens/Ranking/Ranking';
 import { Rodadas } from './screens/Rodadas/Rodadas';
+import { Configuracoes } from './screens/Configuracoes/Configuracoes';
+import { temaGuardado, useAplicarTema } from './tema';
 
 /** A boas-vindas só carrega quando aparece: o resto do app não paga por ela. */
 const BoasVindas = lazy(() => import('./screens/BoasVindas/BoasVindas').then((m) => ({ default: m.BoasVindas })));
@@ -35,6 +39,7 @@ const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'fps', rotulo: 'FPS estimado' },
   { id: 'meu-pc', rotulo: 'Meu PC' },
   { id: 'rodadas', rotulo: 'Rodadas' },
+  { id: 'configuracoes', rotulo: 'Configurações' },
 ];
 
 export function App() {
@@ -66,6 +71,11 @@ export function App() {
   // O aviso do fim do teste entra só depois de o app voltar a montar: região viva que já nasce com o
   // texto muitas vezes não é anunciada pelo leitor de tela.
   const avisoPendente = useRef('');
+  // v0.10.0: o tema do perfil vai em <html data-tema> assim que o perfil carrega (antes: o da última
+  // abertura, guardado no localStorage; sem ele, o padrão).
+  const [temaInicial] = useState(temaGuardado);
+  const tema = perfil ? temaDoPerfil(perfil) : (temaInicial ?? temaDoPerfil(perfilExemplo));
+  useAplicarTema(tema);
   const abasRef = useRef<(HTMLButtonElement | null)[]>([]);
   const painelRef = useRef<HTMLDivElement>(null);
   const focarPainel = useRef(false);
@@ -207,6 +217,9 @@ export function App() {
     case 'rodadas':
       tela = <Rodadas rodadaEmFoco={parametros.rodadaId} />;
       break;
+    case 'configuracoes':
+      tela = <Configuracoes />;
+      break;
   }
 
   const mostrarBoasVindas = perfil !== null && (!perfil.boasVindasConcluida || boasVindasPedida);
@@ -326,7 +339,7 @@ export function App() {
             <div className={reduzido ? 'app sem-movimento' : 'app'}>
               <nav className="abas-coluna" aria-label="Benchmaxxing">
                 <div className="logo">
-                  <LogoAgua tamanho="barra" />
+                  <Logo tema={tema} tamanho="barra" />
                 </div>
                 <div className="abas" role="tablist" aria-orientation="vertical" aria-label="Telas">
                   {ABAS.map((a, i) => {
@@ -378,7 +391,9 @@ export function App() {
                   <p className="versao">v{__VERSAO__} · beta</p>
                 </div>
               </nav>
-              <main className="area-tela">
+              <main className="area-tela" data-aba={aba}>
+                {/* v0.10.0: a arte do tema, atrás dos painéis (só nos temas com arte). */}
+                <FundoTema tema={tema} />
                 {/* Sempre montado (muda só o texto), pra o leitor de tela anunciar. */}
                 <p className={avisoTeste ? 'aviso-teste' : 'sr-only'} role="status">
                   {avisoTeste}

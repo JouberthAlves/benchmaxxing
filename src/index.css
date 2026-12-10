@@ -136,12 +136,31 @@
   animation: lista-fechar 100ms var(--curva) forwards;
 }
 
-/* Chevron gira 180° com a lista aberta. */
-[data-slot='select-icone'] {
+/* v0.10.0: o menu suspenso (o "Exportar" da Nota) abre e fecha como a lista do Select. */
+[data-slot='menu-content'] {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+[data-slot='menu-content'][data-side='top'] {
+  --lista-dy: 4px;
+}
+
+[data-slot='menu-content'][data-state='open'] {
+  animation: lista-abrir 140ms var(--curva);
+}
+
+[data-slot='menu-content'][data-state='closed'] {
+  animation: lista-fechar 100ms var(--curva) forwards;
+}
+
+/* Chevron gira 180° com a lista aberta (no Select e no menu suspenso). */
+[data-slot='select-icone'],
+[data-slot='menu-icone'] {
   transition: transform 160ms var(--curva);
 }
 
-[data-slot='select-trigger'][data-state='open'] [data-slot='select-icone'] {
+[data-slot='select-trigger'][data-state='open'] [data-slot='select-icone'],
+[data-slot='menu-trigger'][data-state='open'] [data-slot='menu-icone'] {
   transform: rotate(180deg);
 }
 

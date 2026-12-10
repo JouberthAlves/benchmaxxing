@@ -2,7 +2,7 @@ import { perfilComBaseId } from '../domain/pecas';
 import { migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
-import type { Plataforma } from './plataforma';
+import type { FimExportar, PedidoRelatorioPdf, Plataforma } from './plataforma';
 
 const CHAVE = 'benchmaxxing:rodadas';
 /** Perfil do usuário (v0.4.0), só no navegador. No desktop vai para o SQLite (platform/electron.ts). */
@@ -56,10 +56,40 @@ function gravarPerfil(perfil: Perfil): void {
   }
 }
 
+/** v0.10.0: o navegador bloqueou a janela do relatório. */
+export const ERRO_JANELA_BLOQUEADA =
+  'O navegador bloqueou a janela do relatório. Libere as janelas deste site e tente de novo.';
+
+/** v0.10.0: o endereço do app em modo relatório (`?relatorio=<id>`, e `&exemplo=1` nos dados de exemplo). */
+export function enderecoRelatorioNavegador(atual: string, pedido: PedidoRelatorioPdf): string {
+  const u = new URL(atual);
+  u.search = '';
+  u.hash = '';
+  u.searchParams.set('relatorio', pedido.rodadaId);
+  if (pedido.exemplo) u.searchParams.set('exemplo', '1');
+  return u.href;
+}
+
+/** v0.10.0: o .md baixa por um link com Blob (o navegador escolhe a pasta de downloads). */
+function baixarTexto(texto: string, nome: string): FimExportar {
+  const url = URL.createObjectURL(new Blob([texto], { type: 'text/markdown;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = nome;
+  link.rel = 'noopener';
+  link.style.display = 'none';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // O download já começou; o endereço do Blob pode ir embora depois.
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return { ok: true };
+}
+
 /**
  * Implementação do navegador (a demonstração): não roda programa, não lê as peças, os arquivos são
  * lidos (v0.8.0) mas o original não é guardado, e rodadas e perfil ficam no localStorage (memória
- * como reserva).
+ * como reserva). v0.10.0: o .md baixa por Blob e o PDF é a impressão do navegador.
  */
 export function criarPlataformaNavegador(): Plataforma {
   let salvas: Rodada[] = lerSalvas();
@@ -96,6 +126,25 @@ export function criarPlataformaNavegador(): Plataforma {
     async salvarPerfil(novo) {
       perfil = { ...novo, versao: VERSAO_PERFIL };
       gravarPerfil(novo);
+    },
+    async exportarMarkdown(texto, nome) {
+      try {
+        return baixarTexto(texto, nome);
+      } catch (erro) {
+        console.warn('Não deu pra baixar o .md.', erro);
+        return { ok: false, erro: 'Não deu pra baixar o arquivo.' };
+      }
+    },
+    async exportarPdf(pedido) {
+      // Antes de qualquer await: o navegador só deixa abrir janela no clique.
+      const nova = window.open(enderecoRelatorioNavegador(window.location.href, pedido), '_blank');
+      if (!nova) return { ok: false, erro: ERRO_JANELA_BLOQUEADA };
+      return { ok: true };
+    },
+    relatorioPronto(ok) {
+      if (!ok) return;
+      // Depois que a janela pinta: a impressão do navegador tem o "Salvar como PDF".
+      window.setTimeout(() => window.print(), 50);
     },
   };
 }

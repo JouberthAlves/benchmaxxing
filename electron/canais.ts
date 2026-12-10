@@ -20,4 +20,8 @@ export const CANAIS = {
   cancelarFurmark: 'benchmaxxing:bench:cancelarFurmark',
   // v0.9.1: plano de energia e driver da GPU
   lerCondicoes: 'benchmaxxing:pc:lerCondicoes',
+  // v0.10.0: exportar o relatório (PDF pela janela oculta, .md pelo texto)
+  exportarPdf: 'benchmaxxing:exportar:pdf',
+  exportarMd: 'benchmaxxing:exportar:md',
+  relatorioPronto: 'benchmaxxing:exportar:pronto',
 } as const;

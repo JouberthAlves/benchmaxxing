@@ -5,6 +5,7 @@
  */
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao } from './jogos';
+import { ehIdTema } from './temas';
 import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil } from './tipos';
 
 /** Versão do formato do perfil gravado. */
@@ -107,6 +108,7 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (dado.specsDeExemplo !== undefined && typeof dado.specsDeExemplo !== 'boolean') return false;
   if (!Array.isArray(jogos) || !jogos.every(ehJogo)) return false;
   if (dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)) return false;
+  if (dado.tema !== undefined && !ehIdTema(dado.tema)) return false;
   return ehSpecsPerfil(specs);
 }
 
@@ -153,29 +155,42 @@ export function limparSpecsPerfil(specs: SpecsPerfil): SpecsPerfil {
 }
 
 /**
+ * Campos opcionais que saem sozinhos quando não passam na conferência: um deles errado não pode jogar
+ * fora as iniciais e as peças. v0.8.0: a `preparacao`; v0.10.0: o `tema` (um tema que esta versão não
+ * conhece, gravado por um app mais novo, volta ao padrão).
+ */
+const OPCIONAIS_QUE_SAEM: Readonly<Record<string, (v: unknown) => boolean>> = {
+  preparacao: ehPreparacao,
+  tema: ehIdTema,
+};
+
+/**
  * Lê o perfil gravado, de qualquer versão. Versão 1: só confere. Sem versão (gravado antes da
  * v0.4.0 final): se passa na conferência, vira versão 1. O resto (versão desconhecida, campo
  * errado) é descartado: devolve null e o app cai no perfil de exemplo, com a boas-vindas.
- * v0.8.0: a `preparacao` que não passa na conferência sai sozinha (é opcional: um campo dela
- * errado não pode jogar fora as iniciais e as peças).
+ * Os opcionais de `OPCIONAIS_QUE_SAEM` que não passam na conferência saem sozinhos.
  */
 export function migrarPerfil(dado: unknown): Perfil | null {
   if (!ehObjeto(dado)) return null;
   if (dado.versao !== undefined && dado.versao !== VERSAO_PERFIL) return null;
-  const semPreparacaoErrada =
-    dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)
-      ? Object.fromEntries(Object.entries(dado).filter(([k]) => k !== 'preparacao'))
-      : dado;
-  return ehPerfil(semPreparacaoErrada) ? { ...semPreparacaoErrada, versao: VERSAO_PERFIL } : null;
+  const errados = Object.entries(OPCIONAIS_QUE_SAEM)
+    .filter(([k, confere]) => dado[k] !== undefined && !confere(dado[k]))
+    .map(([k]) => k);
+  const semOpcionalErrado =
+    errados.length > 0 ? Object.fromEntries(Object.entries(dado).filter(([k]) => !errados.includes(k))) : dado;
+  return ehPerfil(semOpcionalErrado) ? { ...semOpcionalErrado, versao: VERSAO_PERFIL } : null;
 }
 
 /**
  * O perfil que a boas-vindas devolve (iniciais, peças, jogos) por cima do atual: a boas-vindas não
- * mexe na `preparacao` (v0.8.0), então a que já estava salva (pasta do log, "Já fiz", concluída)
- * continua.
+ * mexe na `preparacao` (v0.8.0) nem no `tema` (v0.10.0), então o que já estava salvo continua.
  */
 export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
-  return atual.preparacao ? { ...novo, preparacao: atual.preparacao } : novo;
+  return {
+    ...novo,
+    ...(atual.preparacao ? { preparacao: atual.preparacao } : {}),
+    ...(atual.tema ? { tema: atual.tema } : {}),
+  };
 }
 
 /**

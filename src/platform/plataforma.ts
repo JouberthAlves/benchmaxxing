@@ -4,10 +4,12 @@ import type {
   ArquivoAchado,
   ArquivoDaRodada,
   CondicoesDoPc,
+  FimExportar,
   FimFurmark,
   GrupoAchado,
   PastaPrograma,
   PedidoProcura,
+  PedidoRelatorioPdf,
   StatusFurmark,
 } from './ponte';
 
@@ -15,10 +17,12 @@ export type {
   ArquivoAchado,
   ArquivoDaRodada,
   CondicoesDoPc,
+  FimExportar,
   FimFurmark,
   GrupoAchado,
   PastaPrograma,
   PedidoProcura,
+  PedidoRelatorioPdf,
   StatusFurmark,
   TesteAchado,
 } from './ponte';
@@ -87,6 +91,17 @@ export interface Plataforma {
    * fica com o digitado). Lê de novo a cada chamada; o que falhar vem null.
    */
   lerCondicoesDoPc?(): Promise<CondicoesDoPc>;
+  /*
+   * v0.10.0: exportar o relatório. Desktop: o diálogo de salvar do sistema (o PDF sai de uma janela
+   * oculta com o app em modo relatório). Navegador: o .md baixa por Blob e o PDF abre o relatório
+   * numa janela nova, que chama a impressão ("Salvar como PDF").
+   */
+  /** Salva o texto do .md (`nome` é a sugestão do navegador; o desktop sugere o dele). */
+  exportarMarkdown(texto: string, nome: string): Promise<FimExportar>;
+  /** O relatório da rodada em PDF. No navegador, chame direto no clique (abre uma janela). */
+  exportarPdf(pedido: PedidoRelatorioPdf): Promise<FimExportar>;
+  /** Só no modo relatório: o relatório está desenhado (desktop: o PDF sai; navegador: a impressão abre). */
+  relatorioPronto(ok: boolean): void;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

@@ -1,0 +1,313 @@
+/*
+ * Relatório em PDF (v0.10.0): sempre claro, independe do tema escolhido. O modo relatório põe
+ * `data-tema="claro"` e `data-relatorio` no <html>; aqui as cores das peças escurecem um tom (as do
+ * app somem no papel branco) e a folha é A4 com margens de 14 mm.
+ */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+html[data-relatorio],
+html[data-relatorio] body {
+  background: #ffffff;
+}
+
+html[data-relatorio] body {
+  min-height: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.relatorio {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --sel: #e6e9ec;
+  --line: #d3d7db;
+  --fg: #16181a;
+  --muted: #50565d;
+  --brand: #0e8c80;
+  --brand-hi: #0b7369;
+  --eu-bg: #e3f4f2;
+  --peca-cpu: #c25510;
+  --peca-gpu: #c8243c;
+  --peca-ssd: #9a7400;
+  --peca-ram: #6a3fd4;
+  --peca-temp: #1a72c0;
+  --peca-outra: #6b7178;
+  --aviso: #8a5800;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+  width: 182mm;
+  margin: 0 auto;
+  color: var(--fg);
+  font-family: var(--fonte);
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+.relatorio p {
+  margin: 0;
+}
+
+/* Na tela (a janela do navegador antes de imprimir) a folha aparece com a margem do papel. */
+@media screen {
+  .relatorio {
+    box-sizing: content-box;
+    padding: 14mm;
+  }
+}
+
+.rel-acoes {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media print {
+  .rel-acoes {
+    display: none;
+  }
+}
+
+.rel-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid var(--brand);
+}
+
+.rel-cab-marca {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.rel-cab-marca strong {
+  font-size: 13pt;
+  font-weight: 600;
+}
+
+.rel-exemplo {
+  border-color: var(--aviso);
+  color: var(--aviso);
+}
+
+.rel-cab-meta {
+  color: var(--muted);
+}
+
+.rel-geral {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+  break-inside: avoid;
+}
+
+.rel-geral-num {
+  color: var(--fg);
+  font-family: var(--fonte-num);
+  font-size: 34pt;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.rel-geral-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+  min-width: 0;
+}
+
+.rel-geral-de {
+  font-size: 10.5pt;
+}
+
+.rel-rodada,
+.rel-pc,
+.rel-mudo {
+  color: var(--muted);
+}
+
+.rel-aviso {
+  color: var(--aviso);
+  font-weight: 600;
+}
+
+.rel-titulo {
+  /* O título não fica sozinho no pé da página (o bloco pode partir; o título vai junto). */
+  break-after: avoid;
+  margin-bottom: 1.5mm;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.relatorio table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.relatorio th,
+.relatorio td {
+  padding: 1.3mm 1.5mm;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.relatorio thead th {
+  color: var(--muted);
+  font-size: 8.5pt;
+  font-weight: 500;
+}
+
+.relatorio tr {
+  break-inside: avoid;
+}
+
+.rel-dir {
+  text-align: right !important;
+}
+
+.rel-num {
+  font-family: var(--fonte-num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rel-pecas tbody th {
+  width: 30%;
+  font-weight: 400;
+}
+
+.rel-peca {
+  display: block;
+  font-weight: 600;
+}
+
+.rel-modelo {
+  display: block;
+  color: var(--muted);
+  font-size: 8.5pt;
+}
+
+.rel-pecas td.rel-num {
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.rel-barra-cel {
+  width: 18%;
+  vertical-align: middle !important;
+}
+
+.rel-barra {
+  height: 2.2mm;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--sel);
+}
+
+.rel-barra-cheia {
+  height: 100%;
+  background: var(--cor-peca);
+}
+
+.rel-selo {
+  margin-left: 1.5mm;
+  padding: 0 4px;
+  font-size: 7pt;
+}
+
+.rel-graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5mm;
+  break-inside: avoid;
+}
+
+.rel-grafico {
+  min-width: 0;
+  padding: 2.5mm 3mm;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+/* No papel a linha já nasce inteira (o PDF é tirado de uma vez só). */
+.relatorio .linha-serie--desenhar {
+  animation: none;
+}
+
+.relatorio .legenda {
+  margin-bottom: 1mm;
+  font-size: 8pt;
+}
+
+.rel-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.rel-condicoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5mm 5mm;
+  margin: 0;
+  color: var(--muted);
+  font-size: 8.5pt;
+}
+
+.rel-condicoes div {
+  display: flex;
+  gap: 1.5mm;
+}
+
+.rel-condicoes dt::after {
+  content: ':';
+}
+
+.rel-condicoes dd {
+  margin: 0;
+  color: var(--fg);
+}
+
+.rel-historico td:first-child {
+  width: 8mm;
+  color: var(--muted);
+}
+
+.rel-historico td:nth-child(2) {
+  width: 22mm;
+  white-space: nowrap;
+}
+
+.rel-atual td {
+  background: var(--eu-bg);
+}
+
+.rel-atual td:first-child {
+  box-shadow: inset 2px 0 0 var(--brand);
+}
+
+.rel-rodape {
+  margin-top: auto;
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8pt;
+}
+
+.rel-estado {
+  max-width: 40rem;
+  margin: 15vh auto;
+  padding: 0 24px;
+  color: var(--fg);
+  text-align: center;
+}

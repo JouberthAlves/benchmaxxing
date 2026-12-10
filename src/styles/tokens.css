@@ -1,6 +1,12 @@
 /*
- * Paleta v1.1 "B refinada · Painel de Peças". App só escuro.
+ * Paleta v1.1 "B refinada · Painel de Peças".
  * Toda cor do app vive só aqui. Um tema novo = um bloco [data-tema='x'] trocando estes tokens.
+ * v0.10.0: os temas (Padrão, Claro, OCCT, Cerejeira, Mangá, Garagem, Natureza). O tema vai em
+ * <html data-tema> (src/tema.ts) e também numa miniatura do Meu PC: por isso cada bloco traz TODOS os
+ * tokens de cor, de peça, de fonte do título e de textura (um bloco dentro de outro não herda nada do
+ * de fora). O contraste é conferido em tokens.test.ts: texto (--fg, --muted, --ok, --aviso, --erro)
+ * ≥ 4,5:1 sobre --bg e --panel; --line-controle ≥ 3:1. Os detalhes de cada tema com arte ficam em
+ * styles/temas.css.
  */
 :root,
 [data-tema='padrao'] {
@@ -50,6 +56,10 @@
   /* Só nos rótulos curtos em caixa alta. */
   --fonte-rotulo: 'Barlow Semi Condensed', 'Barlow', sans-serif;
   --rotulo-espaco: 0.03em;
+  /* v0.10.0: só no título da tela, no wordmark do tema e nos números grandes do tema. */
+  --fonte-titulo: var(--fonte);
+  /* v0.10.0: textura do fundo da área da tela (opcional; o Mangá usa a retícula). */
+  --textura: none;
 
   --raio-painel: 4px;
   --raio-controle: 4px;
@@ -62,6 +72,231 @@
   --esp-6: 24px;
 
   --largura-abas: 168px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Temas (v0.10.0)                                                    */
+/* ---------------------------------------------------------------- */
+
+/* Claro: bancada de dia. Tema claro; o verde-água escurece pra manter o contraste. */
+[data-tema='claro'] {
+  color-scheme: light;
+
+  --bg: #eceef0;
+  --panel: #ffffff;
+  --chrome: #e2e5e8;
+  --sel: #d6dade;
+  --line: #c9ced3;
+  --line-controle: #767b82;
+  --fg: #16181a;
+  --muted: #50565d;
+  /* #0b7f74 (não o #0e8c80 da tabela do spec): o texto branco do botão primário pede 4,5:1. */
+  --brand: #0b7f74;
+  --brand-fg: #ffffff;
+  --brand-hi: #0b7369;
+  --eu-bg: #d4efec;
+  --prop: #eef0f2;
+  /* Peças no papel: as do relatório em PDF (as do app somem no branco; ≥ 3:1 sobre o painel). */
+  --peca-cpu: #c25510;
+  --peca-gpu: #c8243c;
+  --peca-ssd: #9a7400;
+  --peca-ram: #6a3fd4;
+  --peca-temp: #1a72c0;
+  --peca-outra: #6b7178;
+  --ok: #1b7a3a;
+  --aviso: #8a5800;
+  --erro: #b42a1f;
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.16);
+  --veu: rgb(0 0 0 / 0.35);
+  --fonte-titulo: var(--fonte);
+  --textura: none;
+}
+
+/* OCCT: grafite com o laranja de ferramenta de stress. A CPU vira amarela (o laranja da marca brigaria). */
+[data-tema='occt'] {
+  color-scheme: dark;
+
+  --bg: #1c1c1e;
+  --panel: #252528;
+  --chrome: #2e2e31;
+  --sel: #3a3a3e;
+  --line: #3a3a3e;
+  --line-controle: #77777d;
+  --fg: #f2f2f2;
+  --muted: #a3a3a8;
+  --brand: #ff6a1f;
+  --brand-fg: #1f0b00;
+  --brand-hi: #ff8a4c;
+  --eu-bg: #3a2212;
+  --prop: #2c2c30;
+  --peca-cpu: #f2c14e;
+  --peca-gpu: #eb3b55;
+  --peca-ssd: #e8b511;
+  --peca-ram: #8e5cf7;
+  --peca-temp: #2f9cf2;
+  --peca-outra: #a6a6a6;
+  --ok: #5cc27a;
+  --aviso: #e0a43a;
+  --erro: #f06a5f;
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.45);
+  --veu: rgb(0 0 0 / 0.6);
+  --fonte-titulo: var(--fonte);
+  --textura: none;
+}
+
+/* Cerejeira: noite com pétala. Título em Shippori Mincho B1; galho no canto e carimbo 桜. */
+[data-tema='cerejeira'] {
+  color-scheme: dark;
+
+  --bg: #0e0b0d;
+  --panel: #17131a;
+  --chrome: #120e11;
+  --sel: #2a2026;
+  --line: #2e242a;
+  --line-controle: #7a6b73;
+  --fg: #f6eef2;
+  --muted: #b3a3ac;
+  --brand: #f29bb8;
+  --brand-fg: #2a0a16;
+  --brand-hi: #ffc2d4;
+  --eu-bg: #3a1a27;
+  --prop: #1f1a20;
+  --peca-cpu: #f07a2a;
+  --peca-gpu: #eb3b55;
+  --peca-ssd: #e8b511;
+  --peca-ram: #8e5cf7;
+  --peca-temp: #2f9cf2;
+  --peca-outra: #a6a6a6;
+  --ok: #6cc987;
+  --aviso: #e6b04f;
+  --erro: #f27a70;
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.5);
+  --veu: rgb(0 0 0 / 0.65);
+  --fonte-titulo: 'Shippori Mincho B1', 'Yu Mincho', Georgia, serif;
+  --textura: none;
+  /* Só da Cerejeira: o carimbo 桜 e o degradê de pétala do "maxx". */
+  --carimbo: #c8323c;
+  --petala-1: #ffe3ec;
+  --petala-2: #f29bb8;
+  --petala-3: #d26a8f;
+}
+
+/* Mangá: papel, nanquim e retícula. Tema claro; coluna das abas em nanquim; um só vermelho de capa. */
+[data-tema='manga'] {
+  color-scheme: light;
+
+  --bg: #efebe2;
+  --panel: #ffffff;
+  --chrome: #111111;
+  --sel: #e6e1d6;
+  --line: #111111;
+  --line-controle: #111111;
+  --fg: #111111;
+  --muted: #4d4a44;
+  --brand: #111111;
+  --brand-fg: #ffffff;
+  --brand-hi: #d7263d;
+  --eu-bg: #f4d6db;
+  --prop: #f1ede5;
+  /* Peças no papel: as do relatório em PDF (as do app somem no branco; ≥ 3:1 sobre o painel). */
+  --peca-cpu: #c25510;
+  --peca-gpu: #c8243c;
+  --peca-ssd: #9a7400;
+  --peca-ram: #6a3fd4;
+  --peca-temp: #1a72c0;
+  --peca-outra: #6b7178;
+  --ok: #1b6e34;
+  --aviso: #7f5200;
+  --erro: #b01e2e;
+  --sombra-lista: 4px 4px 0 #111111;
+  --veu: rgb(17 17 17 / 0.45);
+  --fonte-titulo: 'Dela Gothic One', 'Barlow', sans-serif;
+  /* Retícula de pontos a 10% no fundo da área da tela. */
+  --textura: radial-gradient(rgb(17 17 17 / 0.1) 1px, transparent 1.3px) 0 0 / 6px 6px;
+  /* Só do Mangá: o vermelho de capa e as cores da coluna das abas (nanquim com texto claro). */
+  --manga-vermelho: #d7263d;
+  /* O vermelho como texto sobre a sua linha (--eu-bg): o de capa fica em 3,66:1 ali. */
+  --manga-vermelho-texto: #b01e2e;
+  --manga-coluna-fg: #f4f1ea;
+  --manga-coluna-mudo: #cfcac0;
+  --manga-coluna-sel: #2b2b2b;
+  /* Trilho da chave e borda de campo na coluna: 3:1 sobre o nanquim e contra o polegar claro. */
+  --manga-coluna-controle: #8a857c;
+}
+
+/* Garagem: painel de instrumentos. A CPU vira amarela (o laranja da marca brigaria). */
+[data-tema='garagem'] {
+  color-scheme: dark;
+
+  --bg: #0f1012;
+  --panel: #17191c;
+  --chrome: #121316;
+  --sel: #26292e;
+  --line: #2b2f35;
+  --line-controle: #71767d;
+  --fg: #f2f2f2;
+  --muted: #a7abb1;
+  --brand: #ff5a1f;
+  --brand-fg: #1f0900;
+  --brand-hi: #ff8a55;
+  --eu-bg: #3a1a0e;
+  --prop: #1e2024;
+  --peca-cpu: #f2c14e;
+  --peca-gpu: #eb3b55;
+  --peca-ssd: #e8b511;
+  --peca-ram: #8e5cf7;
+  --peca-temp: #2f9cf2;
+  --peca-outra: #a6a6a6;
+  --ok: #5cc27a;
+  --aviso: #e0a43a;
+  --erro: #f06a5f;
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.5);
+  --veu: rgb(0 0 0 / 0.65);
+  --fonte-titulo: 'Saira Semi Condensed', 'Barlow Semi Condensed', sans-serif;
+  --textura: none;
+  /* Só da Garagem: fibra de carbono da coluna, listras do "maxx" e o conta-giros. */
+  --fibra-claro: rgb(255 255 255 / 0.035);
+  --fibra-escuro: rgb(0 0 0 / 0.25);
+  --listra-escura: #c43d0c;
+  --cromado: rgb(255 255 255 / 0.85);
+  --giro-marca: #9aa0a6;
+  --giro-faixa: #e5322d;
+  --giro-ponteiro: #ffcc00;
+}
+
+/* Natureza: caderno de campo. Título em Fraunces; curvas de nível no fundo e samambaia no canto. */
+[data-tema='natureza'] {
+  color-scheme: dark;
+
+  --bg: #0e1210;
+  --panel: #151b17;
+  --chrome: #111613;
+  --sel: #223028;
+  --line: #26322b;
+  --line-controle: #6f7d71;
+  --fg: #eef3ec;
+  --muted: #a7b3a5;
+  --brand: #9cc58a;
+  --brand-fg: #0f1d0a;
+  --brand-hi: #bfe0b0;
+  --eu-bg: #22331f;
+  --prop: #1b231e;
+  --peca-cpu: #f07a2a;
+  --peca-gpu: #eb3b55;
+  --peca-ssd: #e8b511;
+  --peca-ram: #8e5cf7;
+  --peca-temp: #2f9cf2;
+  --peca-outra: #a6a6a6;
+  --ok: #7fcf8f;
+  --aviso: #e0b04a;
+  --erro: #f07a6a;
+  --sombra-lista: 0 4px 12px rgb(0 0 0 / 0.5);
+  --veu: rgb(0 0 0 / 0.65);
+  --fonte-titulo: 'Fraunces', Georgia, serif;
+  --textura: none;
+  /* Só da Natureza: os anéis do "maxx". */
+  --anel-claro: #d9efcd;
+  --anel-escuro: #6f9d5d;
 }
 
 *,

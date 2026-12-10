@@ -82,6 +82,25 @@ export interface CondicoesDoPc {
  */
 export const MAX_TEXTO_CONDICAO = 100;
 
+/**
+ * v0.10.0: o pedido do relatório em PDF. Só a rodada e a marca de exemplo: o processo principal abre
+ * o app em modo relatório numa janela oculta, gera o PDF e pergunta onde salvar (o renderer nunca
+ * manda caminho).
+ */
+export interface PedidoRelatorioPdf {
+  rodadaId: string;
+  exemplo: boolean;
+}
+
+/** v0.10.0: o fim de um "Exportar". Cancelado pela pessoa (no diálogo de salvar): sem mensagem. */
+export type FimExportar = { ok: true } | { ok: false; cancelado?: true; erro?: string };
+
+/** v0.10.0: teto do texto do .md que o `exportar:md` aceita (o mesmo nos dois lados). */
+export const MAX_BYTES_MD = 256 * 1024;
+
+/** v0.10.0: id de rodada no pedido do PDF (o randomUUID das salvas, "r1"… nas de exemplo). */
+export const ID_RELATORIO = /^[A-Za-z0-9-]{1,64}$/;
+
 /** As pastas que o "Abrir a pasta" do "Como pegar o arquivo" abre (o processo principal resolve o caminho). */
 export type PastaPrograma = 'log' | 'furmark' | 'cyberpunk';
 
@@ -126,6 +145,15 @@ export interface PonteBenchmaxxing {
   cancelarFurmark(): Promise<void>;
   /** v0.9.1: plano de energia e driver da GPU do perfil, lidos agora do Windows (cru: o renderer confere). */
   lerCondicoes(): Promise<unknown>;
+  /**
+   * v0.10.0: gera o PDF da rodada (janela oculta com o app em modo relatório) e abre o diálogo de
+   * salvar (cru: o renderer confere).
+   */
+  exportarPdf(pedido: PedidoRelatorioPdf): Promise<unknown>;
+  /** v0.10.0: abre o diálogo de salvar (.md) e grava o texto em UTF-8 (até 256 kB; cru: o renderer confere). */
+  exportarMd(texto: string): Promise<unknown>;
+  /** v0.10.0, só da janela do relatório: o relatório está desenhado (ou falhou) e o PDF pode sair. */
+  relatorioPronto(ok: boolean): Promise<void>;
 }
 
 declare global {

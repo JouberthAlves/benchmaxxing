@@ -3,6 +3,7 @@ import { NotaSemRodada } from '../../components/EstadoVazio';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
 import { Placar } from '../../components/Placar';
+import { AltitudeTema, CarimboTema, ContaGiros, MangaPontuacao } from '../../components/tema/DetalhesTema';
 import { useNotasDaTela } from '../../dados';
 import {
   CATEGORIAS_BARRAS,
@@ -18,6 +19,7 @@ import {
 import { BUILDS } from '../../domain/builds';
 import { fmtPct } from '../../domain/formato';
 import { textoNotaGeral } from '../../domain/nota';
+import { useTema } from '../../tema';
 import { GraficoRodadas } from './GraficoRodadas';
 import { Iniciais } from './Iniciais';
 import './Ranking.css';
@@ -29,6 +31,12 @@ interface Props {
 
 /** Sem rodada, o seu PC não tem nota: a Pontuação diz como entrar no placar. */
 const TEXTO_SEM_RODADA = 'Faça uma rodada para o seu PC entrar no placar.';
+
+/** O rótulo da nota geral pra o leitor de tela (no odômetro e no conta-giros da Garagem). */
+function rotuloPontuacao(nota: number): string {
+  const texto = textoNotaGeral(nota);
+  return nota > 10000 ? `${texto} pontos, acima da escala` : `${texto} pontos de 10.000`;
+}
 
 /**
  * "+6,1% acima da primeira rodada" (ou "−x% abaixo"): a última rodada sobre a primeira por data. O
@@ -53,6 +61,8 @@ function VariacaoRodada1({ pct }: { pct: number | null }) {
  */
 export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
   const { rodadas, exemplo, notas } = useNotasDaTela();
+  // v0.10.0: os detalhes do tema no card da pontuação (carimbo, mascote, conta-giros, altitude).
+  const tema = useTema();
   const ultima = ultimaRodada(rodadas);
   const primeira = primeiraRodada(rodadas);
   const notaUltima = ultima ? notas.get(ultima.id) : undefined;
@@ -78,16 +88,22 @@ export function Ranking({ iniciais, aoConfirmarIniciais }: Props) {
       <div className="ranking-grade">
         {nota !== null && posicao !== null ? (
           <Painel exemplo={exemplo} rotulo="Pontuação" className="ranking-pontuacao">
+            <MangaPontuacao tema={tema} posicao={posicao} />
             <p className="pontuacao-rotulo rotulo-caps">Pontuação</p>
-            <p className="pontuacao-numero">
-              <Odometro
-                texto={textoNotaGeral(nota)}
-                rotulo={nota > 10000 ? `${textoNotaGeral(nota)} pontos, acima da escala` : `${textoNotaGeral(nota)} pontos de 10.000`}
-              />
-              <span className="unidade" aria-hidden="true">
-                pts
-              </span>
-            </p>
+            {tema === 'garagem' ? (
+              <div className="pontuacao-giros">
+                <ContaGiros nota={nota} rotulo={rotuloPontuacao(nota)} />
+              </div>
+            ) : (
+              <p className="pontuacao-numero">
+                <Odometro texto={textoNotaGeral(nota)} rotulo={rotuloPontuacao(nota)} />
+                <span className="unidade" aria-hidden="true">
+                  pts
+                </span>
+                <CarimboTema tema={tema} />
+              </p>
+            )}
+            <AltitudeTema tema={tema} nota={nota} />
             <p className="pontuacao-posicao">
               Posição <span className="pontuacao-posicao-num">{posicao}</span> de {linhas.length}
             </p>

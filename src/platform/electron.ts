@@ -10,6 +10,7 @@ import {
   type ArquivoAchadoDaRodada,
   type ArquivoDaRodada,
   type CondicoesDoPc,
+  type FimExportar,
   type FimFurmark,
   type LeituraDoPc,
   type PonteBenchmaxxing,
@@ -46,6 +47,17 @@ export function conferirCondicoes(v: unknown): CondicoesDoPc {
   return { planoEnergia: curto(v.planoEnergia), driverGpu: curto(v.driverGpu) };
 }
 
+/** v0.10.0: quando a exportação falha sem dizer por quê. */
+export const ERRO_EXPORTAR = 'Não deu pra exportar. Tente de novo.';
+
+/** v0.10.0: o fim de um "Exportar" que veio da ponte, conferido (erro só como texto curto). */
+export function conferirFimExportar(v: unknown): FimExportar {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_EXPORTAR };
+  if (v.ok === true) return { ok: true };
+  if (v.cancelado === true) return { ok: false, cancelado: true };
+  return { ok: false, erro: typeof v.erro === 'string' && v.erro !== '' ? v.erro.slice(0, 300) : ERRO_EXPORTAR };
+}
+
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
@@ -53,6 +65,7 @@ export function conferirCondicoes(v: unknown): CondicoesDoPc {
  * v0.8.0: tutoriais (site oficial, pasta do log, "Abrir a pasta") e os arquivos achados pela procura.
  * v0.9.1: o FurMark 2 rodando pelo app (status, rodar, cancelar), com a resposta conferida, e o
  * plano de energia e o driver da GPU lidos do Windows.
+ * v0.10.0: exportar o relatório (PDF e .md) pelo diálogo de salvar do processo principal.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -170,6 +183,28 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
         console.warn('Não deu pra ler o plano de energia e o driver do PC.', erro);
         return { planoEnergia: null, driverGpu: null };
       }
+    },
+    async exportarMarkdown(texto) {
+      // O nome sugerido e a pasta saem do processo principal: daqui só vai o texto.
+      try {
+        return conferirFimExportar(await ponte.exportarMd(texto));
+      } catch (erro) {
+        console.warn('Não deu pra exportar o .md.', erro);
+        return { ok: false, erro: ERRO_EXPORTAR };
+      }
+    },
+    async exportarPdf(pedido) {
+      try {
+        return conferirFimExportar(await ponte.exportarPdf({ rodadaId: pedido.rodadaId, exemplo: pedido.exemplo }));
+      } catch (erro) {
+        console.warn('Não deu pra exportar o PDF.', erro);
+        return { ok: false, erro: ERRO_EXPORTAR };
+      }
+    },
+    relatorioPronto(ok) {
+      ponte.relatorioPronto(ok).catch((erro: unknown) => {
+        console.warn('Não deu pra avisar que o relatório está pronto.', erro);
+      });
     },
     async lerPerfil() {
       try {

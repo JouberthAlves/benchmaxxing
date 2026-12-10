@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ehPerfil, ehPreparacao, IDS_PREPARACAO, migrarPerfil, perfilDaBoasVindas, preparacaoAbreSozinha } from './perfil';
+import { IDS_TEMAS, temaDoPerfil } from './temas';
 import type { Perfil } from './tipos';
 
 function perfilValido(): Record<string, unknown> {
@@ -131,5 +132,38 @@ describe('preparacao: boas-vindas e abertura sozinha (v0.8.0)', () => {
   it('ehPreparacao recusa uma lista de feitos longa demais', () => {
     expect(ehPreparacao({ feitos: Array(IDS_PREPARACAO.length * 2).fill('hwinfo'), concluida: false })).toBe(true);
     expect(ehPreparacao({ feitos: Array(IDS_PREPARACAO.length * 2 + 1).fill('hwinfo'), concluida: false })).toBe(false);
+  });
+});
+
+describe('tema (v0.10.0)', () => {
+  it('aceita cada tema conhecido e o perfil sem tema', () => {
+    for (const tema of IDS_TEMAS) expect(migrarPerfil({ ...perfilValido(), tema })?.tema).toBe(tema);
+    const semTema = migrarPerfil(perfilValido());
+    expect(semTema && 'tema' in semTema).toBe(false);
+  });
+
+  it('tema errado sai sozinho, sem jogar fora o perfil (é opcional)', () => {
+    for (const tema of ['vaporwave', '', 3, null, { id: 'claro' }]) {
+      const perfil = migrarPerfil({ ...perfilValido(), tema });
+      expect(perfil).toMatchObject({ iniciais: 'JBA' });
+      expect(perfil && 'tema' in perfil).toBe(false);
+    }
+    // O ehPerfil (a conferência estrita) recusa; preparação e tema errados juntos saem os dois.
+    expect(ehPerfil({ ...perfilValido(), tema: 'vaporwave' })).toBe(false);
+    const doisErrados = migrarPerfil({ ...perfilValido(), tema: 'x', preparacao: { feitos: 'x', concluida: 1 } });
+    expect(doisErrados).toMatchObject({ iniciais: 'JBA' });
+  });
+
+  it('refazer a boas-vindas não troca o tema escolhido', () => {
+    const base = migrarPerfil(perfilValido()) as Perfil;
+    const novo: Perfil = { ...base, iniciais: 'XYZ' };
+    expect(perfilDaBoasVindas({ ...base, tema: 'natureza' }, novo)).toEqual({ ...novo, tema: 'natureza' });
+    expect('tema' in perfilDaBoasVindas(base, novo)).toBe(false);
+  });
+
+  it('temaDoPerfil: sem o campo ou com valor estranho, o padrão', () => {
+    expect(temaDoPerfil({})).toBe('padrao');
+    expect(temaDoPerfil({ tema: 'occt' })).toBe('occt');
+    expect(temaDoPerfil({ tema: 'nada' })).toBe('padrao');
   });
 });
