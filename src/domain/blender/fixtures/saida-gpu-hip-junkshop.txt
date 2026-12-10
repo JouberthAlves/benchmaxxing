@@ -1,0 +1,33 @@
+[
+  {
+    "timestamp": "2026-12-10T12:20:00",
+    "blender_version": {
+      "version": "4.5.0",
+      "label": "4.5.0"
+    },
+    "scene": {
+      "label": "junkshop"
+    },
+    "system_info": {
+      "system": "Windows",
+      "num_cpu_threads": 16
+    },
+    "device_info": {
+      "device_type": "HIP",
+      "compute_devices": [
+        {
+          "type": "HIP",
+          "name": "AMD Radeon RX 9060 XT  (Display)",
+          "is_display": true
+        }
+      ],
+      "num_cpu_threads": 16
+    },
+    "stats": {
+      "number_of_samples": 512,
+      "time_for_samples": 18.42,
+      "samples_per_minute": 1667.75,
+      "time_limit": 30
+    }
+  }
+]

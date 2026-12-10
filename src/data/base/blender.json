@@ -1,0 +1,1203 @@
+{
+  "ancoras": {
+    "cpu": {
+      "id": "topo-amd-ryzen-9-9950x3d",
+      "valor": 638.4
+    },
+    "gpu": {
+      "id": "geforce-rtx-5090",
+      "valor": 14883.76
+    }
+  },
+  "cpus": {
+    "amd-ryzen-3-1300x": {
+      "amostra": 1,
+      "nomeOpenData": "AMD Ryzen 3 1300X Quad-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 21.87
+    },
+    "amd-ryzen-3-2200g": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen 3 2200G with Radeon Vega Graphics",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "valor": 55.95
+    },
+    "amd-ryzen-3-3100": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 3 3100 4-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 83.1
+    },
+    "amd-ryzen-3-3200g": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 3 3200G with Radeon Vega Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 45.1
+    },
+    "amd-ryzen-3-3300x": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 3 3300X 4-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 87.31
+    },
+    "amd-ryzen-3-pro-4350g": {
+      "amostra": 4,
+      "nomeOpenData": "AMD Ryzen 3 PRO 4350G with Radeon Graphics",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 79.03
+    },
+    "amd-ryzen-5-1400": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 5 1400 Quad-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 48.82
+    },
+    "amd-ryzen-5-1500x": {
+      "amostra": 1,
+      "nomeOpenData": "AMD Ryzen 5 1500X Quad-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 18.98
+    },
+    "amd-ryzen-5-1600": {
+      "amostra": 9,
+      "compartilhadaCom": [
+        "amd-ryzen-5-1600-af"
+      ],
+      "nomeOpenData": "AMD Ryzen 5 1600 Six-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 96.54
+    },
+    "amd-ryzen-5-1600-af": {
+      "amostra": 9,
+      "compartilhadaCom": [
+        "amd-ryzen-5-1600"
+      ],
+      "nomeOpenData": "AMD Ryzen 5 1600 Six-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 96.54
+    },
+    "amd-ryzen-5-1600x": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 5 1600X Six-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 92.94
+    },
+    "amd-ryzen-5-2400g": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 5 2400G with Radeon Vega Graphics",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "valor": 66.63
+    },
+    "amd-ryzen-5-2600": {
+      "amostra": 40,
+      "nomeOpenData": "AMD Ryzen 5 2600 Six-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 102.16
+    },
+    "amd-ryzen-5-2600x": {
+      "amostra": 9,
+      "nomeOpenData": "AMD Ryzen 5 2600X Six-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 105.33
+    },
+    "amd-ryzen-5-3400g": {
+      "amostra": 10,
+      "nomeOpenData": "AMD Ryzen 5 3400G with Radeon Vega Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 67.76
+    },
+    "amd-ryzen-5-3500": {
+      "amostra": 1,
+      "nomeOpenData": "AMD Ryzen 5 3500 6-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 71.05
+    },
+    "amd-ryzen-5-3500x": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 5 3500X 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 84.66
+    },
+    "amd-ryzen-5-3600": {
+      "amostra": 122,
+      "nomeOpenData": "AMD Ryzen 5 3600 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 125.38
+    },
+    "amd-ryzen-5-3600x": {
+      "amostra": 21,
+      "nomeOpenData": "AMD Ryzen 5 3600X 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 137.76
+    },
+    "amd-ryzen-5-3600xt": {
+      "amostra": 4,
+      "nomeOpenData": "AMD Ryzen 5 3600XT 6-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 140.31
+    },
+    "amd-ryzen-5-4500": {
+      "amostra": 18,
+      "nomeOpenData": "AMD Ryzen 5 4500 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 122.66
+    },
+    "amd-ryzen-5-4600g": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 5 4600G with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "valor": 113.27
+    },
+    "amd-ryzen-5-5500": {
+      "amostra": 71,
+      "nomeOpenData": "AMD Ryzen 5 5500",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 137.48
+    },
+    "amd-ryzen-5-5500gt": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen 5 5500GT with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 140.28
+    },
+    "amd-ryzen-5-5500x3d": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen 5 5500X3D 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 144.45
+    },
+    "amd-ryzen-5-5600": {
+      "amostra": 110,
+      "nomeOpenData": "AMD Ryzen 5 5600 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 149.04
+    },
+    "amd-ryzen-5-5600g": {
+      "amostra": 151,
+      "nomeOpenData": "AMD Ryzen 5 5600G with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 144.86
+    },
+    "amd-ryzen-5-5600gt": {
+      "amostra": 14,
+      "nomeOpenData": "AMD Ryzen 5 5600GT with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 137.62
+    },
+    "amd-ryzen-5-5600t": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 5 5600T 6-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 131.7
+    },
+    "amd-ryzen-5-5600x": {
+      "amostra": 167,
+      "nomeOpenData": "AMD Ryzen 5 5600X 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 145.18
+    },
+    "amd-ryzen-5-5600x3d": {
+      "amostra": 9,
+      "nomeOpenData": "AMD Ryzen 5 5600X3D 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "valor": 180.09
+    },
+    "amd-ryzen-5-5600xt": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 5 5600XT 6-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 150.68
+    },
+    "amd-ryzen-5-pro-2400g": {
+      "amostra": 3,
+      "nomeOpenData": "AMD Ryzen 5 PRO 2400G with Radeon Vega Graphics",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 57.47
+    },
+    "amd-ryzen-5-pro-2400ge": {
+      "amostra": 3,
+      "nomeOpenData": "AMD Ryzen 5 PRO 2400GE w/ Radeon Vega Graphics",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 59.58
+    },
+    "amd-ryzen-5-pro-4650g": {
+      "amostra": 7,
+      "nomeOpenData": "AMD Ryzen 5 PRO 4650G with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 123.46
+    },
+    "amd-ryzen-5-pro-5650g": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 5 PRO 5650G with Radeon Graphics",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 137.86
+    },
+    "amd-ryzen-7-1700": {
+      "amostra": 9,
+      "nomeOpenData": "AMD Ryzen 7 1700 Eight-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 116.56
+    },
+    "amd-ryzen-7-1700x": {
+      "amostra": 5,
+      "nomeOpenData": "AMD Ryzen 7 1700X Eight-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "valor": 126.06
+    },
+    "amd-ryzen-7-1800x": {
+      "amostra": 16,
+      "nomeOpenData": "AMD Ryzen 7 1800X Eight-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 140.2
+    },
+    "amd-ryzen-7-2700": {
+      "amostra": 7,
+      "nomeOpenData": "AMD Ryzen 7 2700 Eight-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 122.44
+    },
+    "amd-ryzen-7-2700x": {
+      "amostra": 31,
+      "nomeOpenData": "AMD Ryzen 7 2700X Eight-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 141.54
+    },
+    "amd-ryzen-7-3700x": {
+      "amostra": 82,
+      "nomeOpenData": "AMD Ryzen 7 3700X 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 169.88
+    },
+    "amd-ryzen-7-3800x": {
+      "amostra": 15,
+      "nomeOpenData": "AMD Ryzen 7 3800X 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 169.39
+    },
+    "amd-ryzen-7-3800xt": {
+      "amostra": 13,
+      "nomeOpenData": "AMD Ryzen 7 3800XT 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 186.74
+    },
+    "amd-ryzen-7-5700": {
+      "amostra": 12,
+      "nomeOpenData": "AMD Ryzen 7 5700",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 186.97
+    },
+    "amd-ryzen-7-5700g": {
+      "amostra": 44,
+      "nomeOpenData": "AMD Ryzen 7 5700G with Radeon Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 186.13
+    },
+    "amd-ryzen-7-5700x": {
+      "amostra": 218,
+      "nomeOpenData": "AMD Ryzen 7 5700X 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 190.29
+    },
+    "amd-ryzen-7-5700x3d": {
+      "amostra": 54,
+      "nomeOpenData": "AMD Ryzen 7 5700X3D 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 185.51
+    },
+    "amd-ryzen-7-5800": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Ryzen 7 5800 8-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 210.51
+    },
+    "amd-ryzen-7-5800x": {
+      "amostra": 237,
+      "nomeOpenData": "AMD Ryzen 7 5800X 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 203.85
+    },
+    "amd-ryzen-7-5800x3d": {
+      "amostra": 115,
+      "nomeOpenData": "AMD Ryzen 7 5800X3D 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 208.93
+    },
+    "amd-ryzen-7-5800xt": {
+      "amostra": 73,
+      "nomeOpenData": "AMD Ryzen 7 5800XT 8-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 208.79
+    },
+    "amd-ryzen-7-pro-4750ge": {
+      "amostra": 1,
+      "nomeOpenData": "AMD Ryzen 7 PRO 4750GE with Radeon Graphics",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 144.38
+    },
+    "amd-ryzen-9-3900": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen 9 3900 12-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 247.13
+    },
+    "amd-ryzen-9-3900x": {
+      "amostra": 99,
+      "nomeOpenData": "AMD Ryzen 9 3900X 12-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 261.41
+    },
+    "amd-ryzen-9-3900xt": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen 9 3900XT 12-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 271
+    },
+    "amd-ryzen-9-3950x": {
+      "amostra": 43,
+      "nomeOpenData": "AMD Ryzen 9 3950X 16-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 349.71
+    },
+    "amd-ryzen-9-5900": {
+      "amostra": 1,
+      "nomeOpenData": "AMD Ryzen 9 5900 12-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 274.17
+    },
+    "amd-ryzen-9-5900x": {
+      "amostra": 227,
+      "nomeOpenData": "AMD Ryzen 9 5900X 12-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 299.13
+    },
+    "amd-ryzen-9-5900xt": {
+      "amostra": 64,
+      "nomeOpenData": "AMD Ryzen 9 5900XT 16-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 356.3
+    },
+    "amd-ryzen-9-5950x": {
+      "amostra": 367,
+      "nomeOpenData": "AMD Ryzen 9 5950X 16-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 377.13
+    },
+    "amd-ryzen-threadripper-7980x": {
+      "amostra": 27,
+      "nomeOpenData": "AMD Ryzen Threadripper 7980X 64-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 1509.4
+    },
+    "amd-ryzen-threadripper-9960x": {
+      "amostra": 18,
+      "nomeOpenData": "AMD Ryzen Threadripper 9960X 24-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 884.08
+    },
+    "amd-ryzen-threadripper-9980x": {
+      "amostra": 12,
+      "nomeOpenData": "AMD Ryzen Threadripper 9980X 64-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 2010.74
+    },
+    "amd-ryzen-threadripper-pro-7985wx": {
+      "amostra": 26,
+      "nomeOpenData": "AMD Ryzen Threadripper PRO 7985WX 64-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 417.23
+    },
+    "amd-ryzen-threadripper-pro-7995wx": {
+      "amostra": 7,
+      "nomeOpenData": "AMD Ryzen Threadripper PRO 7995WX 96-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 2509.78
+    },
+    "amd-ryzen-threadripper-pro-9985wx": {
+      "amostra": 6,
+      "nomeOpenData": "AMD Ryzen Threadripper PRO 9985WX 64-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 1979.35
+    },
+    "amd-ryzen-threadripper-pro-9995wx": {
+      "amostra": 12,
+      "nomeOpenData": "AMD Ryzen Threadripper PRO 9995WX 96-Cores",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 2501.61
+    },
+    "topo-amd-ryzen-9-9950x3d": {
+      "amostra": 851,
+      "nomeOpenData": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "valor": 638.4
+    },
+    "topo-amd-ryzen-9-9950x3d2": {
+      "amostra": 3,
+      "nomeOpenData": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "valor": 687.05
+    }
+  },
+  "gpus": {
+    "amd-radeon-rx-5500-xt": {
+      "amostra": 6,
+      "nomeOpenData": "Radeon RX 5500 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 507.4
+    },
+    "amd-radeon-rx-5600-xt": {
+      "amostra": 16,
+      "nomeOpenData": "AMD Radeon RX 5600 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 608.7
+    },
+    "amd-radeon-rx-5700": {
+      "amostra": 2,
+      "nomeOpenData": "AMD Radeon RX 5700",
+      "selo": "estimativa",
+      "sistema": "todos",
+      "tipoDispositivo": "HIP",
+      "valor": 850.33
+    },
+    "amd-radeon-rx-5700-xt": {
+      "amostra": 48,
+      "nomeOpenData": "AMD Radeon RX 5700 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 961.81
+    },
+    "amd-radeon-rx-6400": {
+      "amostra": 7,
+      "nomeOpenData": "AMD Radeon RX 6400",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 303.21
+    },
+    "amd-radeon-rx-6500-xt": {
+      "amostra": 8,
+      "nomeOpenData": "AMD Radeon RX6500 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 415.06
+    },
+    "amd-radeon-rx-6600": {
+      "amostra": 62,
+      "nomeOpenData": "AMD Radeon RX 6600",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 927.05
+    },
+    "amd-radeon-rx-6600-xt": {
+      "amostra": 33,
+      "nomeOpenData": "AMD Radeon RX 6600 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1050.44
+    },
+    "amd-radeon-rx-6650-xt": {
+      "amostra": 23,
+      "nomeOpenData": "AMD Radeon RX 6650 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1059.2
+    },
+    "amd-radeon-rx-6700-xt": {
+      "amostra": 78,
+      "nomeOpenData": "AMD Radeon RX 6700 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1472.3
+    },
+    "amd-radeon-rx-6750-xt": {
+      "amostra": 22,
+      "nomeOpenData": "AMD Radeon RX 6750 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1543.35
+    },
+    "amd-radeon-rx-6800": {
+      "amostra": 33,
+      "nomeOpenData": "AMD Radeon RX 6800",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1872.62
+    },
+    "amd-radeon-rx-6800-xt": {
+      "amostra": 37,
+      "nomeOpenData": "AMD Radeon RX 6800 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2413.97
+    },
+    "amd-radeon-rx-6900-xt": {
+      "amostra": 44,
+      "nomeOpenData": "AMD Radeon RX 6900 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2611.8
+    },
+    "amd-radeon-rx-6950-xt": {
+      "amostra": 31,
+      "nomeOpenData": "AMD Radeon RX 6950 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2628.56
+    },
+    "amd-radeon-rx-7600": {
+      "amostra": 48,
+      "nomeOpenData": "AMD Radeon RX 7600",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1204.87
+    },
+    "amd-radeon-rx-7600-xt": {
+      "amostra": 29,
+      "nomeOpenData": "AMD Radeon RX 7600 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1249.69
+    },
+    "amd-radeon-rx-7700-xt": {
+      "amostra": 22,
+      "nomeOpenData": "AMD Radeon RX 7700 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2091.06
+    },
+    "amd-radeon-rx-7800-xt": {
+      "amostra": 87,
+      "nomeOpenData": "AMD Radeon RX 7800 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2493.64
+    },
+    "amd-radeon-rx-7900-gre": {
+      "amostra": 41,
+      "nomeOpenData": "AMD Radeon RX 7900 GRE",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2904.04
+    },
+    "amd-radeon-rx-7900-xt": {
+      "amostra": 80,
+      "nomeOpenData": "AMD Radeon RX 7900 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 3694.42
+    },
+    "amd-radeon-rx-7900-xtx": {
+      "amostra": 180,
+      "nomeOpenData": "AMD Radeon RX 7900 XTX",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 4385.54
+    },
+    "amd-radeon-rx-9060-xt-16gb": {
+      "amostra": 208,
+      "compartilhadaCom": [
+        "amd-radeon-rx-9060-xt-8gb"
+      ],
+      "nomeOpenData": "AMD Radeon RX 9060 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1615.13
+    },
+    "amd-radeon-rx-9060-xt-8gb": {
+      "amostra": 208,
+      "compartilhadaCom": [
+        "amd-radeon-rx-9060-xt-16gb"
+      ],
+      "nomeOpenData": "AMD Radeon RX 9060 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 1615.13
+    },
+    "amd-radeon-rx-9070": {
+      "amostra": 69,
+      "nomeOpenData": "AMD Radeon RX 9070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 2826.97
+    },
+    "amd-radeon-rx-9070-xt": {
+      "amostra": 581,
+      "nomeOpenData": "AMD Radeon RX 9070 XT",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "HIP",
+      "valor": 3281.8
+    },
+    "geforce-gtx-1050-ti": {
+      "amostra": 61,
+      "nomeOpenData": "NVIDIA GeForce GTX 1050 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 204.38
+    },
+    "geforce-gtx-1060-3gb": {
+      "amostra": 31,
+      "nomeOpenData": "NVIDIA GeForce GTX 1060 3GB",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 276.33
+    },
+    "geforce-gtx-1060-6gb": {
+      "amostra": 41,
+      "nomeOpenData": "NVIDIA GeForce GTX 1060 6GB",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 357.84
+    },
+    "geforce-gtx-1070": {
+      "amostra": 62,
+      "nomeOpenData": "NVIDIA GeForce GTX 1070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 520.51
+    },
+    "geforce-gtx-1070-ti": {
+      "amostra": 21,
+      "nomeOpenData": "NVIDIA GeForce GTX 1070 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 586.09
+    },
+    "geforce-gtx-1080": {
+      "amostra": 61,
+      "nomeOpenData": "NVIDIA GeForce GTX 1080",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 582.12
+    },
+    "geforce-gtx-1080-ti": {
+      "amostra": 51,
+      "nomeOpenData": "NVIDIA GeForce GTX 1080 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 816.74
+    },
+    "geforce-gtx-1650": {
+      "amostra": 129,
+      "nomeOpenData": "NVIDIA GeForce GTX 1650",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 418.56
+    },
+    "geforce-gtx-1650-super": {
+      "amostra": 13,
+      "nomeOpenData": "NVIDIA GeForce GTX 1650 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 480.45
+    },
+    "geforce-gtx-1660": {
+      "amostra": 20,
+      "nomeOpenData": "NVIDIA GeForce GTX 1660",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 675.94
+    },
+    "geforce-gtx-1660-super": {
+      "amostra": 93,
+      "nomeOpenData": "NVIDIA GeForce GTX 1660 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 744.64
+    },
+    "geforce-gtx-1660-ti": {
+      "amostra": 54,
+      "nomeOpenData": "NVIDIA GeForce GTX 1660 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 741.39
+    },
+    "geforce-rtx-2060": {
+      "amostra": 147,
+      "nomeOpenData": "NVIDIA GeForce RTX 2060",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 1540.23
+    },
+    "geforce-rtx-2060-super": {
+      "amostra": 97,
+      "nomeOpenData": "NVIDIA GeForce RTX 2060 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2055.3
+    },
+    "geforce-rtx-2070": {
+      "amostra": 45,
+      "nomeOpenData": "NVIDIA GeForce RTX 2070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2069.3
+    },
+    "geforce-rtx-2070-super": {
+      "amostra": 99,
+      "nomeOpenData": "NVIDIA GeForce RTX 2070 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2220.99
+    },
+    "geforce-rtx-2080": {
+      "amostra": 29,
+      "nomeOpenData": "NVIDIA GeForce RTX 2080",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2266.76
+    },
+    "geforce-rtx-2080-super": {
+      "amostra": 37,
+      "nomeOpenData": "NVIDIA GeForce RTX 2080 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2280.96
+    },
+    "geforce-rtx-2080-ti": {
+      "amostra": 110,
+      "nomeOpenData": "NVIDIA GeForce RTX 2080 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2822.25
+    },
+    "geforce-rtx-3050-8gb": {
+      "amostra": 129,
+      "nomeOpenData": "NVIDIA GeForce RTX 3050",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 1331.73
+    },
+    "geforce-rtx-3060-12gb": {
+      "amostra": 538,
+      "compartilhadaCom": [
+        "geforce-rtx-3060-8gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 3060",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2140.76
+    },
+    "geforce-rtx-3060-8gb": {
+      "amostra": 538,
+      "compartilhadaCom": [
+        "geforce-rtx-3060-12gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 3060",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2140.76
+    },
+    "geforce-rtx-3060-ti": {
+      "amostra": 193,
+      "nomeOpenData": "NVIDIA GeForce RTX 3060 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2743.02
+    },
+    "geforce-rtx-3070": {
+      "amostra": 235,
+      "nomeOpenData": "NVIDIA GeForce RTX 3070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3158.76
+    },
+    "geforce-rtx-3070-ti": {
+      "amostra": 109,
+      "nomeOpenData": "NVIDIA GeForce RTX 3070 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3491.79
+    },
+    "geforce-rtx-3080-10gb": {
+      "amostra": 479,
+      "nomeOpenData": "NVIDIA GeForce RTX 3080",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 4498
+    },
+    "geforce-rtx-3080-ti": {
+      "amostra": 183,
+      "nomeOpenData": "NVIDIA GeForce RTX 3080 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 5273.48
+    },
+    "geforce-rtx-3090": {
+      "amostra": 544,
+      "nomeOpenData": "NVIDIA GeForce RTX 3090",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 5383.73
+    },
+    "geforce-rtx-3090-ti": {
+      "amostra": 115,
+      "nomeOpenData": "NVIDIA GeForce RTX 3090 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 5585.15
+    },
+    "geforce-rtx-4060": {
+      "amostra": 281,
+      "nomeOpenData": "NVIDIA GeForce RTX 4060",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3125.07
+    },
+    "geforce-rtx-4060-ti-16gb": {
+      "amostra": 155,
+      "compartilhadaCom": [
+        "geforce-rtx-4060-ti-8gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 4060 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3765.23
+    },
+    "geforce-rtx-4060-ti-8gb": {
+      "amostra": 155,
+      "compartilhadaCom": [
+        "geforce-rtx-4060-ti-16gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 4060 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3765.23
+    },
+    "geforce-rtx-4070": {
+      "amostra": 211,
+      "nomeOpenData": "NVIDIA GeForce RTX 4070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 5176.47
+    },
+    "geforce-rtx-4070-super": {
+      "amostra": 392,
+      "nomeOpenData": "NVIDIA GeForce RTX 4070 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 6179.3
+    },
+    "geforce-rtx-4070-ti": {
+      "amostra": 135,
+      "nomeOpenData": "NVIDIA GeForce RTX 4070 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 6345.18
+    },
+    "geforce-rtx-4070-ti-super": {
+      "amostra": 223,
+      "nomeOpenData": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 7086.69
+    },
+    "geforce-rtx-4080": {
+      "amostra": 186,
+      "nomeOpenData": "NVIDIA GeForce RTX 4080",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 8368.21
+    },
+    "geforce-rtx-4080-super": {
+      "amostra": 198,
+      "nomeOpenData": "NVIDIA GeForce RTX 4080 SUPER",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 8343.68
+    },
+    "geforce-rtx-4090": {
+      "amostra": 453,
+      "nomeOpenData": "NVIDIA GeForce RTX 4090",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 11001.48
+    },
+    "geforce-rtx-5050": {
+      "amostra": 60,
+      "nomeOpenData": "NVIDIA GeForce RTX 5050",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 2863.06
+    },
+    "geforce-rtx-5060": {
+      "amostra": 344,
+      "nomeOpenData": "NVIDIA GeForce RTX 5060",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 3670.2
+    },
+    "geforce-rtx-5060-ti-16gb": {
+      "amostra": 590,
+      "compartilhadaCom": [
+        "geforce-rtx-5060-ti-8gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 5060 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 4297.63
+    },
+    "geforce-rtx-5060-ti-8gb": {
+      "amostra": 590,
+      "compartilhadaCom": [
+        "geforce-rtx-5060-ti-16gb"
+      ],
+      "nomeOpenData": "NVIDIA GeForce RTX 5060 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 4297.63
+    },
+    "geforce-rtx-5070": {
+      "amostra": 843,
+      "nomeOpenData": "NVIDIA GeForce RTX 5070",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 6156.45
+    },
+    "geforce-rtx-5070-ti": {
+      "amostra": 1337,
+      "nomeOpenData": "NVIDIA GeForce RTX 5070 Ti",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 7571.34
+    },
+    "geforce-rtx-5080": {
+      "amostra": 1328,
+      "nomeOpenData": "NVIDIA GeForce RTX 5080",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 9107.12
+    },
+    "geforce-rtx-5090": {
+      "amostra": 1333,
+      "nomeOpenData": "NVIDIA GeForce RTX 5090",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "OPTIX",
+      "valor": 14883.76
+    },
+    "intel-arc-a380": {
+      "amostra": 14,
+      "nomeOpenData": "Intel Arc A380 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 560.49
+    },
+    "intel-arc-a580": {
+      "amostra": 5,
+      "nomeOpenData": "Intel Arc A580 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "todos",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 1876.1
+    },
+    "intel-arc-a750": {
+      "amostra": 68,
+      "nomeOpenData": "Intel Arc A750 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 2276.85
+    },
+    "intel-arc-a770": {
+      "amostra": 42,
+      "nomeOpenData": "Intel Arc A770 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 2481.16
+    },
+    "intel-arc-b570": {
+      "amostra": 7,
+      "nomeOpenData": "Intel Arc B570 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 1853.02
+    },
+    "intel-arc-b580": {
+      "amostra": 104,
+      "nomeOpenData": "Intel Arc B580 Graphics",
+      "selo": "fonte-unica",
+      "sistema": "windows",
+      "tipoDispositivo": "ONEAPI",
+      "valor": 2374.55
+    }
+  },
+  "semSuporteGpu": {
+    "amd-radeon-rx-570": "Radeon RX 500: o Blender 4.5 só renderiza em placas AMD a partir da RX 5000.",
+    "amd-radeon-rx-580": "Radeon RX 500: o Blender 4.5 só renderiza em placas AMD a partir da RX 5000.",
+    "amd-radeon-rx-580-2048sp": "Radeon RX 500: o Blender 4.5 só renderiza em placas AMD a partir da RX 5000.",
+    "amd-radeon-rx-590": "Radeon RX 500: o Blender 4.5 só renderiza em placas AMD a partir da RX 5000.",
+    "radeon-graphics-ryzen-3-4300g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-graphics-ryzen-3-pro-4350g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-graphics-ryzen-5-4600g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-graphics-ryzen-5-pro-4650g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-graphics-ryzen-5-pro-4655g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-graphics-ryzen-7-pro-4750g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-2400g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-2400ge": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-3400g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-pro-2400g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-pro-2400ge": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-rx-vega-11-ryzen-5-pro-3400g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-3-athlon-200ge": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-3-athlon-3000g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-7-ryzen-5-5500gt": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-7-ryzen-5-5600g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-7-ryzen-5-5600gt": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-7-ryzen-5-pro-5655g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-8-ryzen-3-2200g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-8-ryzen-3-3200g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-8-ryzen-3-pro-2200g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-8-ryzen-3-pro-2200ge": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo.",
+    "radeon-vega-8-ryzen-7-5700g": "Vídeo integrado Radeon Vega: o Blender 4.5 não renderiza nesse vídeo."
+  },
+  "snapshot": {
+    "arquivo": "opendata-latest.zip",
+    "sha256": "c6ff025790e66a26b70675961cb77186c40b808358c303f7d0191156f5bfa160"
+  },
+  "versao": "2026-12-10",
+  "versaoBlender": "4.5.0"
+}
