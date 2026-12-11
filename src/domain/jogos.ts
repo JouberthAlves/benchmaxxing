@@ -2,8 +2,8 @@
 import type { JogoAcompanhado, MedicaoJogo, Resolucao, Rodada } from './tipos';
 
 /**
- * Os 7 jogos sugeridos, com o preset de cada um. É a fonte única dos presets (v0.9.0: a tabela do FPS
- * estimado saiu; ela volta com a pesquisa de FPS por jogo).
+ * Os 7 jogos sugeridos, com o preset de cada um. É a fonte única dos presets e a ordem das linhas da
+ * tabela do FPS estimado (v0.11.0: os 7 da pesquisa de FPS por jogo, `src/data/fps/fps.json`).
  */
 export const JOGOS_CONHECIDOS: readonly { nome: string; preset: string; trecho: string }[] = [
   { nome: 'Fortnite', preset: 'Épico', trecho: '1 minuto fixo de jogo' },

@@ -66,6 +66,7 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     exportarPdf: async () => ({ ok: false, cancelado: true }),
     exportarMd: async () => ({ ok: false, cancelado: true }),
     relatorioPronto: async () => undefined,
+    abrirFonteFps: async () => undefined,
     ...mudar,
   };
 }
@@ -376,5 +377,44 @@ describe('exportar (v0.10.0)', () => {
     );
     expect(await plataforma.exportarPdf({ rodadaId: 'r1', exemplo: false })).toEqual({ ok: false, erro: ERRO_EXPORTAR });
     expect(await plataforma.exportarMarkdown('x', 'a.md')).toEqual({ ok: false, erro: ERRO_EXPORTAR });
+  });
+});
+
+describe('fontes do FPS estimado (v0.11.0)', () => {
+  it('abre só https de um domínio da lista: o resto é recusado sem chegar na ponte', async () => {
+    const abertos: string[] = [];
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        abrirFonteFps: async (url) => {
+          abertos.push(url);
+        },
+      }),
+    );
+    const artigo = 'https://www.techspot.com/review/2996-amd-radeon-9060-xt/';
+    await plataforma.abrirFonteFps?.(artigo);
+    expect(abertos).toEqual([artigo]);
+    for (const fora of [
+      'http://www.techspot.com/review/2996-amd-radeon-9060-xt/',
+      'https://example.com/',
+      'https://www.techspot.com.example.com/',
+      'https://usuario:senha@www.techspot.com/',
+      'https://www.techspot.com:8443/',
+      'file:///C:/Windows/system32/calc.exe',
+      'javascript:alert(1)',
+    ]) {
+      await expect(plataforma.abrirFonteFps?.(fora)).rejects.toThrow(/fonte da lista/);
+    }
+    expect(abertos).toEqual([artigo]);
+  });
+
+  it('erro da ponte chega a quem chamou (a tela mostra "Não deu pra abrir o navegador.")', async () => {
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        abrirFonteFps: async () => {
+          throw new Error('falhou');
+        },
+      }),
+    );
+    await expect(plataforma.abrirFonteFps?.('https://www.techpowerup.com/review/')).rejects.toThrow('falhou');
   });
 });

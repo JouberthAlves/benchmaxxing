@@ -7,9 +7,11 @@
 import type { EstiloRodada } from '../components/AmostraRodada';
 import type { CategoriaBarras, SerieBarras } from '../components/BarrasRodadas';
 import type { BuildDaBase } from '../domain/builds';
+import { ID_CYBERPUNK, type CyberpunkMedido, type EntradaFps } from '../domain/fps';
 import { medicaoDe } from '../domain/jogos';
-import { medidasDaRodada, notaDaRodada, pecasNaBase, type NotaDaRodada } from '../domain/nota';
+import { medidasDaRodada, notaDaRodada, pecasNaBase, type NotaDaRodada, type PecasNaBase } from '../domain/nota';
 import { nomeFonte, nomeRam } from '../domain/pecas';
+import { cyberpunkServeDeBase } from '../domain/rodada';
 import type { IdBench, LinhaMedia, MedicaoJogo, NotaPeca, Rodada, SpecsPerfil } from '../domain/tipos';
 
 /** Id da linha do seu PC no placar. */
@@ -282,4 +284,66 @@ export function ultimaVersaoPrograma(rodadas: readonly Rodada[], bench: IdBench)
     if (v) return v;
   }
   return null;
+}
+
+/* ------------------------------------------------------------------ */
+/* FPS estimado (v0.11.0)                                              */
+/* ------------------------------------------------------------------ */
+
+/** O mesmo processador: o mesmo modelo da base; fora da base, o mesmo nome. */
+function mesmoProcessador(a: PecasNaBase, b: PecasNaBase, nomeA: string, nomeB: string): boolean {
+  if (a.cpu && b.cpu) return a.cpu.id === b.cpu.id;
+  return !a.cpu && !b.cpu && nomeA.trim() === nomeB.trim();
+}
+
+/**
+ * v0.11.0: o CPU-Z single medido na rodada mais recente (por data) que tem o single e foi feita com
+ * o mesmo processador das peças (rodada de antes da 0.9.0, sem peças: as peças de agora).
+ */
+export function singleMedido(rodadas: readonly Rodada[], pecas: SpecsPerfil): number | undefined {
+  const atual = pecasNaBase(pecas);
+  const ordenadas = [...rodadas].sort((a, b) => b.data.localeCompare(a.data));
+  for (const r of ordenadas) {
+    const single = medidasDaRodada(r).single;
+    if (single === undefined || single <= 0) continue;
+    const daRodada = r.pecas ?? pecas;
+    if (mesmoProcessador(pecasNaBase(daRodada), atual, daRodada.cpu.nome, pecas.cpu.nome)) return single;
+  }
+  return undefined;
+}
+
+/**
+ * v0.11.0: o Cyberpunk 2077 medido por último (a medição mais recente, como na coluna "Você mediu"),
+ * com o id da base da placa em que a rodada foi feita (as peças da rodada; antes da 0.9.0, as de
+ * agora), como o `mediasDoPerfil` confere. A conta (`estimarFps`) só usa como segunda estimativa se
+ * for a mesma placa, a mesma resolução e o arquivo disser Alto (High) sem ray tracing (`elegivel`).
+ * Placa da rodada fora da base ou vídeo integrado: id vazio (nunca é a mesma placa).
+ */
+export function cyberpunkMedido(rodadas: readonly Rodada[], pecas: SpecsPerfil): CyberpunkMedido | undefined {
+  const achado = ultimaMedicao(rodadas, ID_CYBERPUNK);
+  if (!achado) return undefined;
+  const gpu = pecasNaBase(achado.rodada.pecas ?? pecas).gpu;
+  return {
+    fps: achado.medicao.fpsMedio,
+    resolucao: achado.medicao.resolucao,
+    gpuId: gpu && !('cpu' in gpu) ? gpu.id : '',
+    elegivel: cyberpunkServeDeBase(achado.medicao),
+  };
+}
+
+/**
+ * v0.11.0: a entrada da conta do FPS estimado para as peças da tela (as do perfil ou as do PC de
+ * exemplo): a placa de vídeo casada com a base (ou o vídeo integrado), o CPU-Z single do processador
+ * (o da base; sem ele, o medido nas rodadas) e o Cyberpunk 2077 medido por último.
+ */
+export function entradaFps(rodadas: readonly Rodada[], pecas: SpecsPerfil): EntradaFps {
+  const naBase = pecasNaBase(pecas);
+  const cpuSingle = naBase.cpu?.metricas.cpuzSingle?.valor ?? singleMedido(rodadas, pecas);
+  const cyberpunk = cyberpunkMedido(rodadas, pecas);
+  return {
+    gpu: naBase.gpu,
+    semPlacaDeVideo: naBase.semPlacaDeVideo,
+    ...(cpuSingle === undefined ? {} : { cpuSingle }),
+    ...(cyberpunk ? { cyberpunk } : {}),
+  };
 }

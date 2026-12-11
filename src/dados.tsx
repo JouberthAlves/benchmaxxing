@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { rodadasExemplo, specsExemplo } from './data/exemplo';
-import { emOrdemDeData, notasDasRodadas } from './data/derivados';
+import { perfilExemplo, rodadasExemplo, specsExemplo } from './data/exemplo';
+import { emOrdemDeData, entradaFps, notasDasRodadas } from './data/derivados';
+import type { EntradaFps } from './domain/fps';
 import type { NotaDaRodada } from './domain/nota';
-import type { Rodada, SpecsPerfil } from './domain/tipos';
+import type { JogoAcompanhado, Rodada, SpecsPerfil } from './domain/tipos';
 import { usePerfil } from './perfil';
 import type { ArquivoDaRodada, Plataforma } from './platform/plataforma';
 
@@ -58,6 +59,28 @@ export function useNotasDaTela(): {
   const pecas = exemplo ? specsExemplo : perfil.specs;
   const notas = useMemo(() => notasDasRodadas(rodadas, pecas), [rodadas, pecas]);
   return { rodadas, exemplo, carregando, pecas, notas };
+}
+
+/**
+ * v0.11.0: o que a aba FPS estimado precisa, com as mesmas funções nos dois modos: as peças (as do PC
+ * de exemplo ou as do perfil, como em `useNotasDaTela`), os jogos acompanhados (no exemplo, os do
+ * perfil de exemplo) e a entrada da conta (placa e processador casados com a base, o CPU-Z single e o
+ * Cyberpunk 2077 medido por último).
+ */
+export function useFpsDaTela(): {
+  rodadas: readonly Rodada[];
+  exemplo: boolean;
+  carregando: boolean;
+  pecas: SpecsPerfil;
+  jogos: readonly JogoAcompanhado[];
+  entrada: EntradaFps;
+} {
+  const { rodadas, exemplo, carregando } = useRodadasDaTela();
+  const { perfil } = usePerfil();
+  const pecas = exemplo ? specsExemplo : perfil.specs;
+  const jogos = exemplo ? perfilExemplo.jogos : perfil.jogos;
+  const entrada = useMemo(() => entradaFps(rodadas, pecas), [rodadas, pecas]);
+  return { rodadas, exemplo, carregando, pecas, jogos, entrada };
 }
 
 /** Monta o valor do contexto (o App provê). */

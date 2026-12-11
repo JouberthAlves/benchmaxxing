@@ -1,6 +1,6 @@
 /**
  * "O que você mudou?" (v0.8.0, Parte 3): o que a pessoa mudou no PC desde a última rodada, por peça
- * e em texto livre. Serve de contexto pros resumos (0.11.0) e pra reiniciar avisos. Sem DOM e sem
+ * e em texto livre. Serve de contexto pros resumos (0.14.0) e pra reiniciar avisos. Sem DOM e sem
  * Electron: o main confere com `ehMudancas`, a Nova rodada monta com `mudancasDoRascunho`.
  */
 import { ehListaDensa, ehObjeto } from './perfil';

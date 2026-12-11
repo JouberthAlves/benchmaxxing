@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   conferirRodada,
+  cyberpunkServeDeBase,
+  ehPresetAltoDoArquivo,
   ehRodada,
   isoLocal,
   LIMITE_RODADA_BYTES,
@@ -8,7 +10,7 @@ import {
   montarRodada,
   type EntradaRodada,
 } from './rodada';
-import type { JogoAcompanhado, PontoSerie, SpecsPerfil, TrechoBateria } from './tipos';
+import type { JogoAcompanhado, MedicaoJogo, PontoSerie, SpecsPerfil, TrechoBateria } from './tipos';
 
 const cyberpunk: JogoAcompanhado = {
   id: 'cyberpunk-2077',
@@ -496,5 +498,136 @@ describe('peças na rodada (v0.9.0)', () => {
 
   it('com as peças, a rodada cabe nos 256 kB', () => {
     expect(JSON.stringify(montarRodada(entrada({ pecas }))).length).toBeLessThan(LIMITE_RODADA_BYTES);
+  });
+});
+
+describe('preset e ray tracing do arquivo na medição (v0.11.0)', () => {
+  const lido = { fpsMedio: 44.32, low1: 35.5, low01: 33.96, minimo: 33.61 };
+  const comArquivo = (mudar: Partial<EntradaRodada['jogos'][number]['estado']> = {}) =>
+    montarRodada(
+      entrada({
+        jogos: [
+          {
+            jogo: cyberpunk,
+            estado: {
+              estado: 'importado',
+              resolucao: '1080p',
+              preset: 'Alto',
+              importados: lido,
+              arquivo: 'summary.json + frames.csv',
+              presetDoArquivo: 'Custom',
+              rayTracing: true,
+              ...mudar,
+            },
+          },
+        ],
+      }),
+    );
+
+  it('montarRodada grava o preset e o ray tracing do arquivo; conferirRodada copia (e volta do JSON)', () => {
+    const r = comArquivo();
+    expect(r.jogos?.[0]).toEqual({
+      jogoId: 'cyberpunk-2077',
+      nome: 'Cyberpunk 2077',
+      origem: 'importado',
+      resolucao: '1080p',
+      preset: 'Alto',
+      ...lido,
+      arquivo: 'summary.json + frames.csv',
+      presetDoArquivo: 'Custom',
+      rayTracing: true,
+    });
+    expect(ehRodada(r)).toBe(true);
+    expect(conferirRodada(r)).toEqual(r);
+    expect(conferirRodada(JSON.parse(JSON.stringify(r)))).toEqual(r);
+    // false também é guardado (é o que diz "sem ray tracing").
+    expect(conferirRodada(comArquivo({ presetDoArquivo: 'High', rayTracing: false }))?.jogos?.[0]).toMatchObject({
+      presetDoArquivo: 'High',
+      rayTracing: false,
+    });
+  });
+
+  it('sem o que o arquivo diz (só o frames.csv) ou digitado: a medição sai sem os campos', () => {
+    const soFrames = comArquivo({ presetDoArquivo: undefined, rayTracing: undefined });
+    expect(soFrames.jogos?.[0]).not.toHaveProperty('presetDoArquivo');
+    expect(soFrames.jogos?.[0]).not.toHaveProperty('rayTracing');
+    // Digitado depois de um arquivo que não deu pra ler: o que sobrou do arquivo não vai pra rodada.
+    const digitado = comArquivo({
+      estado: 'digitado',
+      importados: undefined,
+      valores: { fpsMedio: '62', low1: '48', low01: '39', minimo: '35' },
+    });
+    expect(digitado.jogos?.[0]).toMatchObject({ origem: 'digitado', fpsMedio: 62 });
+    expect(digitado.jogos?.[0]).not.toHaveProperty('presetDoArquivo');
+    expect(digitado.jogos?.[0]).not.toHaveProperty('rayTracing');
+  });
+
+  it('preset do arquivo comprido é cortado no teto (a rodada continua passando)', () => {
+    const r = comArquivo({ presetDoArquivo: 'P'.repeat(300) });
+    expect(r.jogos?.[0]?.presetDoArquivo).toHaveLength(60);
+    expect(ehRodada(r)).toBe(true);
+  });
+
+  it('medição antiga, sem os campos, continua válida (e segue sem)', () => {
+    const antiga = montarRodada(entrada());
+    expect(antiga.jogos?.[0]).not.toHaveProperty('presetDoArquivo');
+    expect(ehRodada(antiga)).toBe(true);
+    expect(conferirRodada(antiga)?.jogos?.[0]).not.toHaveProperty('rayTracing');
+  });
+
+  it('recusa os campos com o tipo errado; tira o que for a mais', () => {
+    const r = comArquivo() as unknown as Record<string, unknown>;
+    const jogo = (r.jogos as Record<string, unknown>[])[0] ?? {};
+    const ruins = [
+      { ...jogo, presetDoArquivo: 3 },
+      { ...jogo, presetDoArquivo: 'x'.repeat(61) },
+      { ...jogo, presetDoArquivo: null },
+      { ...jogo, rayTracing: 'sim' },
+      { ...jogo, rayTracing: 1 },
+      { ...jogo, rayTracing: null },
+    ];
+    for (const ruim of ruins) expect(ehRodada({ ...r, jogos: [ruim] }), JSON.stringify(ruim)).toBe(false);
+    const comExtra = conferirRodada({ ...r, jogos: [{ ...jogo, rayTracedReflections: true }] });
+    expect(comExtra?.jogos?.[0]).not.toHaveProperty('rayTracedReflections');
+    expect(comExtra?.jogos?.[0]?.rayTracing).toBe(true);
+  });
+});
+
+describe('cyberpunkServeDeBase (v0.11.0)', () => {
+  const medicao = (mudar: Partial<MedicaoJogo> = {}): MedicaoJogo => ({
+    jogoId: 'cyberpunk-2077',
+    nome: 'Cyberpunk 2077',
+    origem: 'importado',
+    resolucao: '1080p',
+    preset: 'Alto',
+    fpsMedio: 110,
+    low1: 90,
+    low01: 80,
+    minimo: 75,
+    presetDoArquivo: 'High',
+    rayTracing: false,
+    ...mudar,
+  });
+
+  it('só a importada com o preset High (ou Alto) e sem ray tracing', () => {
+    expect(cyberpunkServeDeBase(medicao())).toBe(true);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: 'high' }))).toBe(true);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: ' HIGH ' }))).toBe(true);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: 'Alto' }))).toBe(true);
+    expect(ehPresetAltoDoArquivo('alto')).toBe(true);
+    expect(ehPresetAltoDoArquivo(undefined)).toBe(false);
+  });
+
+  it('com ray tracing, outro preset, digitada ou sem os campos: não serve', () => {
+    expect(cyberpunkServeDeBase(medicao({ rayTracing: true }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: 'Custom' }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: 'Ultra' }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: 'Ray Tracing: Low' }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ origem: 'digitado' }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ presetDoArquivo: undefined }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ rayTracing: undefined }))).toBe(false);
+    // O preset escolhido na Nova rodada não conta: vale o que o arquivo diz.
+    expect(cyberpunkServeDeBase(medicao({ preset: 'Alto', presetDoArquivo: 'Custom' }))).toBe(false);
+    expect(cyberpunkServeDeBase(medicao({ preset: 'Ultra', presetDoArquivo: 'High' }))).toBe(true);
   });
 });

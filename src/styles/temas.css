@@ -828,15 +828,29 @@
   z-index: 2;
 }
 
-/* FPS: sentada na borda do card com as pernas penduradas na frente dele. O card guarda espaço à
-   direita pras pernas não cobrirem o texto. A linha do assento fica em 62% da altura da arte. */
-[data-tema='manga'] .area-tela[data-aba='fps'] .tela > section.painel:first-of-type {
+/* FPS: sentada na borda do card com as pernas penduradas na frente dele. A linha do assento fica em
+   62% da altura da arte: as pernas descem 78 px abaixo da borda, à direita (de 26 a 146 px da beirada).
+   v0.11.0: o card é o da tabela ("Por jogo"). O espaço de cima fica na grade (a tabela e o painel ao
+   lado descem juntos); o título, o selo e a legenda guardam 150 px à direita, e a legenda empurra a
+   tabela pra baixo das pernas (16 + 19 do título + 12 + 19 da legenda + 24 ≈ 90 px da borda). O painel
+   ao lado (o porquê do número) fica fora do alcance dela: à direita do card ou embaixo dele. */
+[data-tema='manga'] .area-tela[data-aba='fps'] .fps-corpo {
   margin-top: 132px;
-  padding-right: 150px;
+}
+
+[data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel {
   min-height: 92px;
 }
 
-[data-tema='manga'] .area-tela[data-aba='fps'] .tela > section.painel:first-of-type::before {
+[data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel :is(.painel-cab, .fps-legenda) {
+  padding-right: 150px;
+}
+
+[data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel .fps-legenda {
+  margin-bottom: 24px;
+}
+
+[data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel::before {
   content: '';
   position: absolute;
   right: 26px;
@@ -894,7 +908,8 @@
 }
 
 /* Na plaquinha da coluna o espaço é estreito: ícone em cima, nome embaixo e maior. Nesse tamanho a
-   retícula do "maxx" vira borrão, então ele fica vermelho chapado (a cor de destaque do mangá). */
+   retícula do "maxx" vira borrão, então ele vira letra branca numa tarja preta inclinada, como o rótulo
+   de uma onomatopeia (escolha do usuário entre 5 opções; o vermelho chapado não agradou). */
 [data-tema='manga'] .abas-coluna .logo-tema--barra {
   --logo-img: 44px;
 }
@@ -911,16 +926,20 @@
 }
 
 [data-tema='manga'] .abas-coluna .logo-tema--barra .logo-tema-maxx {
-  background: none;
-  -webkit-text-fill-color: #d7263d;
+  margin: 0 0.06em;
+  padding: 0 0.16em;
+  background: #111111;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #ffffff;
   -webkit-text-stroke: 0;
 }
 
-/* Na coluna, a logo do Mangá fica parada: o tranco, a inclinação e as linhas de velocidade
-   borravam o nome nesse tamanho (pedido do usuário). O efeito continua na logo grande. */
+/* Na coluna, a logo do Mangá fica parada: o tranco e as linhas de velocidade borravam o nome nesse
+   tamanho (pedido do usuário). Fica só a inclinação da tarja. O efeito continua na logo grande. */
 [data-tema='manga'] .abas-coluna .logo-tema--barra .logo-tema-maxx {
   animation: none;
-  transform: none;
+  transform: skewX(-10deg);
 }
 
 [data-tema='manga'] .abas-coluna .logo-tema--barra .logo-tema-maxx::before {

@@ -24,4 +24,6 @@ export const CANAIS = {
   exportarPdf: 'benchmaxxing:exportar:pdf',
   exportarMd: 'benchmaxxing:exportar:md',
   relatorioPronto: 'benchmaxxing:exportar:pronto',
+  // v0.11.0: o artigo de uma fonte do FPS estimado (só https de um domínio da lista fixa)
+  abrirFonteFps: 'benchmaxxing:abrir:fonteFps',
 } as const;

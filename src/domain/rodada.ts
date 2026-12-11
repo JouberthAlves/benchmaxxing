@@ -70,6 +70,9 @@ export interface EstadoTeste {
 export interface EstadoJogoRodada extends EstadoTeste {
   resolucao: Resolucao;
   preset: string;
+  /** v0.11.0, Cyberpunk 2077 importado: o preset e o ray tracing que o summary.json diz. */
+  presetDoArquivo?: string;
+  rayTracing?: boolean;
 }
 
 export interface EntradaRodada {
@@ -147,12 +150,46 @@ function arquivoDe(e: EstadoTeste): { arquivo?: string } {
   return e.arquivo ? { arquivo: e.arquivo.slice(0, MAX_TEXTO_RODADA) } : {};
 }
 
+/** Teto do preset de um jogo (o escolhido e o que o arquivo diz). */
+const MAX_PRESET = 60;
+
+/**
+ * v0.11.0: o preset e o ray tracing que o arquivo diz, só num jogo importado (o digitado não tem
+ * arquivo lido). O preset é cortado no teto: um nome comprido no arquivo não pode recusar a rodada.
+ */
+function doArquivo(e: EstadoJogoRodada): Pick<MedicaoJogo, 'presetDoArquivo' | 'rayTracing'> {
+  if (e.estado !== 'importado') return {};
+  return {
+    ...(e.presetDoArquivo === undefined ? {} : { presetDoArquivo: e.presetDoArquivo.slice(0, MAX_PRESET) }),
+    ...(e.rayTracing === undefined ? {} : { rayTracing: e.rayTracing }),
+  };
+}
+
+/**
+ * v0.11.0: o preset do arquivo é o Alto ("High" no summary.json do Cyberpunk 2077; "Alto" com o jogo
+ * em português), sem diferença de maiúscula.
+ */
+export function ehPresetAltoDoArquivo(preset: string | undefined): boolean {
+  const p = preset?.trim().toLowerCase();
+  return p === 'high' || p === 'alto';
+}
+
+/**
+ * v0.11.0: a medição do Cyberpunk 2077 serve de base pra segunda estimativa dos outros jogos? Só a
+ * importada cujo summary.json disse preset Alto (High) sem ray tracing. Digitada, só com o frames.csv
+ * ou de antes da 0.11.0 (sem os campos): não serve. A resolução e a placa quem confere é a conta.
+ */
+export function cyberpunkServeDeBase(m: MedicaoJogo): boolean {
+  return m.origem === 'importado' && m.rayTracing === false && ehPresetAltoDoArquivo(m.presetDoArquivo);
+}
+
 /**
  * Monta a `Rodada` a partir da Nova rodada. Teste digitado leva os números digitados (e o nome do
  * arquivo, se também foi solto um); importado (v0.8.0) leva os números lidos do arquivo, com as
  * correções feitas à mão por cima, e, no HWiNFO, a série e os trechos do log. Jogo entra só com as 4
  * medições (FPS médio, 1% low, 0,1% low e mínimo): um jogo com só parte delas não tem medição (o
- * arquivo vai pra pasta da rodada do mesmo jeito).
+ * arquivo vai pra pasta da rodada do mesmo jeito). Jogo importado (v0.11.0) leva também o preset e o
+ * ray tracing que o arquivo diz, quando diz.
  */
 export function montarRodada(e: EntradaRodada): Rodada {
   const resultados: ResultadoBench[] = [];
@@ -194,6 +231,7 @@ export function montarRodada(e: EntradaRodada): Rodada {
       low01,
       minimo,
       ...arquivoDe(estado),
+      ...doArquivo(estado),
     });
   }
 
@@ -308,12 +346,15 @@ function ehMedicao(v: unknown): v is MedicaoJogo {
     ehTexto(v.nome) &&
     ehOrigem(v.origem) &&
     ehResolucao(v.resolucao) &&
-    ehTexto(v.preset, 60) &&
+    ehTexto(v.preset, MAX_PRESET) &&
     ehNumero(v.fpsMedio) &&
     ehNumero(v.low1) &&
     ehNumero(v.low01) &&
     ehNumero(v.minimo) &&
-    ehTextoOpcional(v.arquivo)
+    ehTextoOpcional(v.arquivo) &&
+    // v0.11.0: opcionais (as medições de antes, as digitadas e as sem summary.json não têm).
+    (v.presetDoArquivo === undefined || ehTexto(v.presetDoArquivo, MAX_PRESET)) &&
+    (v.rayTracing === undefined || typeof v.rayTracing === 'boolean')
   );
 }
 
@@ -403,6 +444,8 @@ export function limparRodada(r: Rodada): Rodada {
             low01: m.low01,
             minimo: m.minimo,
             ...(m.arquivo === undefined ? {} : { arquivo: m.arquivo }),
+            ...(m.presetDoArquivo === undefined ? {} : { presetDoArquivo: m.presetDoArquivo }),
+            ...(m.rayTracing === undefined ? {} : { rayTracing: m.rayTracing }),
           })),
         }),
     ...(r.mudancas === undefined ? {} : { mudancas: limparMudancas(r.mudancas) }),

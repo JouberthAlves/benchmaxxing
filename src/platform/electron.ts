@@ -1,3 +1,4 @@
+import { ehFonteDeFps } from '../domain/fontesFps';
 import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada } from '../domain/rodada';
@@ -66,6 +67,7 @@ export function conferirFimExportar(v: unknown): FimExportar {
  * v0.9.1: o FurMark 2 rodando pelo app (status, rodar, cancelar), com a resposta conferida, e o
  * plano de energia e o driver da GPU lidos do Windows.
  * v0.10.0: exportar o relatório (PDF e .md) pelo diálogo de salvar do processo principal.
+ * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -205,6 +207,11 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
       ponte.relatorioPronto(ok).catch((erro: unknown) => {
         console.warn('Não deu pra avisar que o relatório está pronto.', erro);
       });
+    },
+    async abrirFonteFps(url) {
+      // v0.11.0: conferido aqui também (o processo principal confere de novo): fora da lista nem vai.
+      if (!ehFonteDeFps(url)) throw new Error('Este endereço não é de uma fonte da lista.');
+      await ponte.abrirFonteFps(url);
     },
     async lerPerfil() {
       try {

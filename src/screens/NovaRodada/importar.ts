@@ -10,6 +10,7 @@ import { lerCyberpunk, tipoCyberpunk, type ArquivoBytes } from '../../domain/imp
 import { lerFurmark } from '../../domain/importar/furmark';
 import { lerHwinfo, type OpcoesHwinfo } from '../../domain/importar/hwinfo';
 import { NOME_FORMATO, reconhecer, type FormatoArquivo } from '../../domain/importar/reconhecer';
+import { ehPresetAltoDoArquivo } from '../../domain/rodada';
 import type { IdBateria, PontoSerie, TrechoBateria } from '../../domain/tipos';
 import { erroGrandeDemais, MAX_BYTES_LEITURA } from './numerosLidos';
 
@@ -29,6 +30,12 @@ export type Importacao =
        * mostrar: o início da rodada muda quando o log do HWiNFO chega depois).
        */
       dataTeste?: string;
+      /**
+       * v0.11.0, Cyberpunk 2077: o `presetName` e o `rayTracingEnabled` do summary.json (só com o
+       * frames.csv, não vêm).
+       */
+      presetDoArquivo?: string;
+      rayTracing?: boolean;
     }
   | { ok: false; erro: string };
 
@@ -100,12 +107,37 @@ export function importarTeste(
   }
 }
 
-/** Lê os arquivos do benchmark do Cyberpunk 2077 (summary.json e/ou frames.csv). */
+/**
+ * v0.11.0: "O teste foi com ray tracing (ou preset {x}): …" quando o summary.json diz ray tracing ou
+ * um preset que não é o High; null quando não diz nenhum dos dois (inclusive sem o summary.json).
+ */
+export function avisoCyberpunkForaDaEstimativa(preset: string | null, rayTracing: boolean | null): string | null {
+  const presetOutro = preset !== null && !ehPresetAltoDoArquivo(preset) ? `preset ${preset}` : null;
+  const como = [rayTracing === true ? 'ray tracing' : null, presetOutro].filter(Boolean).join(' e ');
+  if (!como) return null;
+  return `O teste foi com ${como}: ele conta como medido, mas não entra na estimativa dos outros jogos.`;
+}
+
+/**
+ * Lê os arquivos do benchmark do Cyberpunk 2077 (summary.json e/ou frames.csv). v0.11.0: devolve
+ * também o preset e o ray tracing do summary.json (pra medição salva), com o aviso quando o teste não
+ * serve pra estimativa dos outros jogos.
+ */
 export function importarCyberpunk(arquivos: readonly ArquivoBytes[], pc: { cpu?: string; gpu?: string }): Importacao {
   const grande = arquivos.find((a) => a.bytes.length > MAX_BYTES_LEITURA);
   if (grande) return { ok: false, erro: erroGrandeDemais(grande.bytes.length) };
   const r = lerCyberpunk(arquivos, pc);
-  if (r.ok) return { ok: true, importados: r.valores, avisos: r.avisos };
+  if (r.ok) {
+    const { preset, rayTracing } = r.detalhes;
+    const aviso = avisoCyberpunkForaDaEstimativa(preset, rayTracing);
+    return {
+      ok: true,
+      importados: r.valores,
+      avisos: aviso ? [...r.avisos, aviso] : r.avisos,
+      ...(preset === null ? {} : { presetDoArquivo: preset }),
+      ...(rayTracing === null ? {} : { rayTracing }),
+    };
+  }
   const errado = arquivos.map((a) => sugestaoDoItemCerto(a.bytes, a.nome, 'cyberpunk')).find(Boolean);
   return { ok: false, erro: errado ? `${r.erro} ${errado}` : r.erro };
 }

@@ -164,9 +164,29 @@ describe('lerCyberpunk', () => {
       cpu: 'AMD Ryzen 7 5700X 8-Core Processor',
       gpu: 'AMD Radeon RX 9060 XT',
       preset: 'Custom',
+      rayTracing: true,
       resolucao: '1920×1080',
       quadros: 2847,
     });
+  });
+
+  it('ray tracing do summary.json (v0.11.0): o que o arquivo diz; sem o summary ou sem o campo, null', () => {
+    const json = JSON.parse(texto(summary.bytes)) as { Data: Record<string, unknown> };
+    const comDados = (dados: Record<string, unknown>) => ({
+      bytes: utf8(JSON.stringify({ ...json, Data: dados })),
+      nome: 'summary.json',
+    });
+    const alto = lerCyberpunk([comDados({ ...json.Data, presetName: 'High', rayTracingEnabled: false }), frames]);
+    expect(alto.ok && alto.detalhes).toMatchObject({ preset: 'High', rayTracing: false });
+    const semCampo = { ...json.Data };
+    delete semCampo.rayTracingEnabled;
+    const antigo = lerCyberpunk([comDados(semCampo), frames]);
+    expect(antigo.ok && antigo.detalhes.rayTracing).toBeNull();
+    // Texto no lugar do booleano não vale.
+    const comTexto = lerCyberpunk([comDados({ ...json.Data, rayTracingEnabled: 'true' }), frames]);
+    expect(comTexto.ok && comTexto.detalhes.rayTracing).toBeNull();
+    const soFrames = lerCyberpunk([frames]);
+    expect(soFrames.ok && soFrames.detalhes).toMatchObject({ preset: null, rayTracing: null });
   });
 
   it('só o summary: o FPS médio e o aviso do frames.csv', () => {

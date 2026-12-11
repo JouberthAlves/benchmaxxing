@@ -420,7 +420,8 @@ export function NovaRodada() {
     setFocarMudancas(true);
   }
 
-  // A base da comparação: a rodada completa mais recente (a mesma da Conferência do FPS estimado).
+  // A base da comparação: a rodada completa mais recente (a bateria; cada jogo compara com a medição
+  // mais recente dele, que pode ser de outra rodada).
   const base = rodadaBase(rodadas);
   const anterior = base ?? rodadas[rodadas.length - 1];
   const rascunhoCond = condEditadas ?? condicoesDe(anterior);
@@ -738,7 +739,11 @@ export function NovaRodada() {
       );
       setEstadosJogos((v) => {
         const atual = estadoDoJogo(jogo, v);
-        if (!r.ok) return { ...v, [jogo.id]: semLeitura(atual, nomes, r.erro) };
+        if (!r.ok) {
+          // v0.11.0: o preset e o ray tracing do arquivo anterior saem junto com os números dele.
+          const semAnterior = { ...semLeitura(atual, nomes, r.erro), presetDoArquivo: undefined, rayTracing: undefined };
+          return { ...v, [jogo.id]: semAnterior };
+        }
         // O que o arquivo não trouxe (só o summary.json: sem os lows e o mínimo) continua com o que já
         // estava digitado, agora como correção do importado.
         const digitados = Object.fromEntries(
@@ -756,6 +761,9 @@ export function NovaRodada() {
             importados: r.importados,
             avisos: [...r.avisos, ...deFora],
             ...(Object.keys(digitados).length > 0 ? { valores: digitados } : {}),
+            // v0.11.0: o preset e o ray tracing do summary.json vão pra medição salva.
+            ...(r.presetDoArquivo === undefined ? {} : { presetDoArquivo: r.presetDoArquivo }),
+            ...(r.rayTracing === undefined ? {} : { rayTracing: r.rayTracing }),
           },
         };
       });

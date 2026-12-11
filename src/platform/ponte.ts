@@ -154,6 +154,8 @@ export interface PonteBenchmaxxing {
   exportarMd(texto: string): Promise<unknown>;
   /** v0.10.0, só da janela do relatório: o relatório está desenhado (ou falhou) e o PDF pode sair. */
   relatorioPronto(ok: boolean): Promise<void>;
+  /** v0.11.0: abre o artigo de uma fonte do FPS estimado (https, domínio da lista fixa) no navegador do sistema. */
+  abrirFonteFps(url: string): Promise<void>;
 }
 
 declare global {

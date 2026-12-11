@@ -1,0 +1,120 @@
+/*
+ * Transição entre temas (v0.11.0): cada tema entra com a sua, só na troca feita pelo usuário.
+ * src/transicaoTema.ts põe o tipo em <html data-transicao> (o do tema de destino, de domain/temas.ts)
+ * e a origem do círculo em --transicao-x, --transicao-y e --transicao-raio, só enquanto a transição
+ * dura. View Transitions API na raiz: o tema antigo fica parado embaixo (sem fade) e o novo entra por
+ * cima, com a máscara ou o recorte do tipo. Tudo aqui pede o data-transicao: uma view transition que
+ * outra coisa comece fica com o padrão do navegador. Nada de view-transition-name em outros elementos.
+ * transicao.test.ts confere que cada tipo declarado em temas.ts tem a regra e o keyframe.
+ */
+
+/* O tamanho do ponto da retícula. Registrado como porcentagem pra poder animar. */
+@property --transicao-ponto {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+html[data-transicao]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-transicao]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+/* Padrão, Claro e OCCT: círculo que abre de onde o usuário clicou (pelo teclado: do centro do cartão). */
+html[data-transicao='circulo']::view-transition-new(root) {
+  animation: transicao-circulo 520ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+@keyframes transicao-circulo {
+  from {
+    clip-path: circle(0 at var(--transicao-x, 50%) var(--transicao-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--transicao-raio, 150vmax) at var(--transicao-x, 50%) var(--transicao-y, 50%));
+  }
+}
+
+/*
+ * Cerejeira: varredura diagonal suave (máscara em degradê, 115°). A largura da máscara cresce com a
+ * altura da janela: a faixa do degradê (40% a 60%) é inclinada e, em janela mais estreita que ~1,4:1
+ * (960×1200, meia tela, monitor em pé), 300% não bastava pra ela ficar fora da tela nas duas pontas
+ * (o tema novo já aparecia num canto no 1º quadro e o antigo sobrava no outro no último). A conta:
+ * largura >= 2,5 × a da janela + 0,6995 × a altura (1,5 × cot 65°); o 72vh deixa uma folga. De
+ * 1,44:1 pra mais larga o max() fica nos 300%, e o desenho é o de antes.
+ */
+html[data-transicao='petalas']::view-transition-new(root) {
+  mask: linear-gradient(115deg, #000 40%, transparent 60%) 100% 0 / max(300%, 250% + 72vh) 100% no-repeat;
+  animation: transicao-petalas 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes transicao-petalas {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+/* Mangá: retícula de pontos que cresce em quadros secos. */
+html[data-transicao='reticula']::view-transition-new(root) {
+  mask: radial-gradient(circle, #000 var(--transicao-ponto), transparent calc(var(--transicao-ponto) + 2%)) 0 0 /
+    16px 16px;
+  animation: transicao-reticula 480ms steps(5, end) both;
+}
+
+@keyframes transicao-reticula {
+  from {
+    --transicao-ponto: 0%;
+  }
+  to {
+    --transicao-ponto: 75%;
+  }
+}
+
+/* Garagem: corte diagonal rápido, da esquerda pra direita. */
+html[data-transicao='faixa']::view-transition-new(root) {
+  animation: transicao-faixa 340ms cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+
+@keyframes transicao-faixa {
+  from {
+    clip-path: polygon(0 0, 0 0, -80px 100%, -80px 100%);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100% + 80px) 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Natureza: elipse que brota de baixo pra cima. */
+html[data-transicao='broto']::view-transition-new(root) {
+  animation: transicao-broto 700ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+
+@keyframes transicao-broto {
+  from {
+    clip-path: ellipse(0 0 at 50% 100%);
+  }
+  to {
+    clip-path: ellipse(150% 160% at 50% 100%);
+  }
+}
+
+/*
+ * Movimento reduzido: o JS já troca na hora, sem transição (deveAnimarTransicao). Segunda linha de
+ * defesa, se a preferência mudar com uma transição em curso: nada anima, mascara ou recorta. A regra
+ * global de tokens.css (o `*`) não alcança os ::view-transition-*.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html[data-transicao]::view-transition-group(*),
+  html[data-transicao]::view-transition-old(*),
+  html[data-transicao]::view-transition-new(*) {
+    animation: none !important;
+    mask: none !important;
+    clip-path: none !important;
+  }
+}

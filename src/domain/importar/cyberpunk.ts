@@ -18,6 +18,11 @@ export interface DetalhesCyberpunk {
   cpu: string | null;
   gpu: string | null;
   preset: string | null;
+  /**
+   * v0.11.0: o `rayTracingEnabled` do summary.json (null sem ele). Só o teste no High sem ray tracing
+   * entra na estimativa dos outros jogos.
+   */
+  rayTracing: boolean | null;
   /** "1920×1080". */
   resolucao: string | null;
   /** Quadros lidos do frames.csv (0 sem ele). */
@@ -49,6 +54,7 @@ interface Summary {
   cpuName: string | null;
   gpuName: string | null;
   preset: string | null;
+  rayTracing: boolean | null;
   resolucao: string | null;
   /** Quadros e duração (s) da execução, pra conferir com o frames.csv. */
   quadros: number | null;
@@ -83,6 +89,7 @@ function lerSummary(t: string): Summary | null {
     cpuName: texto(d.cpuName),
     gpuName: texto(d.gpuName),
     preset: texto(d.presetName),
+    rayTracing: typeof d.rayTracingEnabled === 'boolean' ? d.rayTracingEnabled : null,
     resolucao: largura !== null && altura !== null ? `${largura}×${altura}` : null,
     quadros: numero(d.frameNumber),
     duracaoS: numero(d.time),
@@ -215,6 +222,7 @@ export function lerCyberpunk(arquivos: readonly ArquivoBytes[], opcoes: OpcoesCy
       cpu: summary?.cpuName ?? null,
       gpu: summary?.gpuName ?? null,
       preset: summary?.preset ?? null,
+      rayTracing: summary?.rayTracing ?? null,
       resolucao: summary?.resolucao ?? null,
       quadros: tempos?.length ?? 0,
       duracaoS,

@@ -205,14 +205,6 @@ export type FaixaBuild = 'entrada' | 'médio' | 'alto' | 'entusiasta' | 'topo' |
 
 export type Resolucao = '1080p' | '1440p' | '4K';
 
-export interface FpsFaixa {
-  jogo: string;
-  resolucao: Resolucao;
-  preset: string;
-  min: number;
-  max: number;
-}
-
 /* ------------------------------------------------------------------ */
 /* v0.4.0: perfil e jogos acompanhados                                 */
 /* ------------------------------------------------------------------ */
@@ -242,6 +234,14 @@ export interface MedicaoJogo {
   low01: number;
   minimo: number;
   arquivo?: string;
+  /**
+   * v0.11.0: o preset que o arquivo diz (o `presetName` do summary.json do Cyberpunk 2077: "High",
+   * "Custom"…), que pode não ser o `preset` escolhido na Nova rodada. Digitado, só com o frames.csv ou
+   * de antes da 0.11.0: não tem.
+   */
+  presetDoArquivo?: string;
+  /** v0.11.0: o `rayTracingEnabled` do summary.json do Cyberpunk 2077. Sem o summary.json: não tem. */
+  rayTracing?: boolean;
 }
 
 /**

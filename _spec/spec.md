@@ -1,19 +1,20 @@
-# Benchmaxxing: spec (atual: 0.10.0)
+# Benchmaxxing: spec (atual: 0.11.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
 
 A base é a da 0.3.0 (v1.2). Cada versão seguinte entra numa seção própria no fim (da `# v0.4.0`
-até a `# v0.10.0`) e vale por cima do que vem antes. As seções da base registram o contexto histórico.
+até a `# v0.11.0`) e vale por cima do que vem antes. As seções da base registram o contexto histórico.
 
-## Estado atual (0.10.0)
+## Estado atual (0.11.0)
 - Desktop Windows: Electron, perfil e rodadas no SQLite, originais e `resumo.json` por rodada, leitura das peças (exceto fonte).
 - Navegador: importação de resultados e armazenamento local de perfil e rodadas, sem guardar os originais.
 - Bateria: HWiNFO (CSV), CPU-Z (pontuação digitada e stress de 10 min), FurMark 2 (CSV) e CrystalDiskMark (TXT).
 - Cyberpunk 2077: importação de `summary.json` e `frames.csv`, fora da nota. Outros jogos continuam digitados.
-- Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota, médias e placar reais pela base de peças (v0.9.0, ver o fim); FPS estimado por jogo ainda não existe.
+- Dados de exemplo: ligados por padrão no navegador, desligados no desktop. Nota, médias e placar reais pela base de peças (v0.9.0, ver o fim).
 - Bateria pelo app (v0.9.1): o FurMark 2 roda pelo app no desktop; "entre iguais" compara a placa de vídeo com as do mesmo modelo; plano de energia e driver da GPU lidos do Windows.
 - Temas e exportar (v0.10.0, ver o fim): 7 temas com o mesmo layout na aba Configurações; a aba Nota exporta a rodada em PDF (sempre claro) e em `.md` para IA.
+- FPS estimado por jogo (v0.11.0, ver o fim): tabela de 7 jogos × 3 resoluções com o número publicado ou a estimativa (âncora do jogo × índice da placa, ±22%) e o painel que explica cada número; o Cyberpunk importado guarda o preset e o ray tracing do arquivo. Transição própria de cada tema na troca de tema.
 - Os detalhes e as limitações dos importadores estão nas seções da v0.8.0 abaixo; a nota, na v0.9.0.
 
 ## O que é
@@ -1129,9 +1130,9 @@ Os textos dos passos e os desenhos seguem estes nomes exatos:
   a mesma.
 
 ## Parte 3: "O que você mudou?" (pedido do usuário de 2026-11-23, incluído na 0.8.0 em 2026-11-27)
-Pedido (nota do vault, spec 0.11.0 aberta, Abertos ponto 4): campo novo na Nova rodada, **obrigatório**, com **texto
+Pedido (nota do vault, spec da IA aberta, hoje 0.14.0 e na época 0.11.0, Abertos ponto 4): campo novo na Nova rodada, **obrigatório**, com **texto
 livre** e **por peça** (a pasta térmica pode ter sido trocada só na GPU; detalhes do overclock). Ficou de fora da
-0.8.0 por erro do agente e entra antes da tag. Serve de contexto pra 0.11.0 (resumos) e pra reiniciar avisos.
+0.8.0 por erro do agente e entra antes da tag. Serve de contexto pros resumos com IA (hoje 0.14.0) e pra reiniciar avisos.
 
 ### Tela (passo 1 da Nova rodada, depois das condições)
 - Bloco "O que você mudou desde a última rodada?" com uma lista de mudanças. Cada mudança:
@@ -1558,7 +1559,7 @@ Decisões do usuário (2026-12-08 e 2026-12-09):
 - **Exportar** os resultados num arquivo: **PDF** com gráficos e descrições (pra pessoa, sempre claro, imprime bem) e
   **.md** (pra mandar a um agente de IA).
 
-Continua igual: nota, base, bateria, tudo da 0.9.0 e da 0.9.1. (A 0.9.2, FPS estimado, segue em pesquisa e sai à parte.)
+Continua igual: nota, base, bateria, tudo da 0.9.0 e da 0.9.1. (O FPS estimado, na época 0.9.2, saiu na 0.11.0.)
 
 ## Parte 1: temas
 ### 1.1 Tokens e escolha
@@ -1665,3 +1666,157 @@ Igual às anteriores (não commita, não roda start/package/make, não abre nave
   (Ranking, Nota, Nova rodada, Meu PC: espiando por cima do primeiro card) e no Magnific (Comparar: deitada em cima do
   card; FPS: sentada na borda com as pernas na frente do card, que guarda 150 px à direita; Rodadas: pendurada no botão
   "Nova rodada"; Configurações: sentada de costas em cima do card do tema). Sempre `pointer-events: none`.
+
+---
+
+# v0.11.0: FPS estimado por jogo (2026-12-09, PC de casa)
+Decisões do usuário:
+- Método aprovado em 2026-12-09 ("Gostei desse método âncora x índice"): **FPS = peso do jogo (âncora, por bancada) ×
+  força da placa (índice relativo)**, faixa de ±22%, número publicado vence a estimativa, o Cyberpunk medido pelo usuário
+  vira segunda estimativa, sem estimativa para vídeo integrado nem Minecraft.
+- Numeração: era 0.9.2; o usuário pediu "deixa como 0.11" (a 0.10.0 já saiu). Blender 0.12.0, acabamento 0.13.0, IA 0.14.0.
+- Tela: **opção B** do canvas https://claude.ai/artifact/1bBJsf75nQ7XaRMjwUh3u7 ("Só o B"): tabela jogo × resolução,
+  e um painel ao lado que explica o número escolhido. Os "Casos especiais" do mesmo canvas valem.
+- Decisões do agente apresentadas ao usuário junto com o canvas, sem objeção: índice interno para as placas que a Tom's
+  não cobre; teto do processador só no CS2 e no PUBG em 1080p e 1440p; o Cyberpunk medido só entra na conta se o
+  arquivo disser preset Alto (High) sem ray tracing; publicado vence, com aviso quando o preset da fonte é outro.
+
+Pesquisa: `docs/pesquisa-fps/verificado/` (7 jogos, 1.296 fontes, `sintese.md`, `indice_toms.json`). Continua igual
+tudo da 0.10.0.
+
+## Parte 1: dados (gerados, no git)
+- `scripts/gerar-fps.mjs` (Node puro, sem dependência, determinístico, como o `gerar-base.mjs`; `npm run fps`; o CI não
+  roda). Lê `docs/pesquisa-fps/verificado/<jogo>.verificado.json`, `indice_toms.json` e `src/data/base/base.json`;
+  grava `src/data/fps/fps.json` (teto de 400 kB, testado). `scripts/gerar-fps.d.mts` tipa o que o teste importa.
+- Jogos: o arquivo da pesquisa → o id do app (`idDoJogo` dos `JOGOS_CONHECIDOS`): `cs2` → `counter-strike-2`, `pubg` →
+  `pubg-battlegrounds`, `warzone` → `call-of-duty-warzone`; `cyberpunk-2077`, `death-stranding`, `fortnite` iguais.
+  Minecraft entra só como "sem estimativa" (sem dado). Placas: o `placa` da pesquisa casa com `base.gpus[].nome` (as 83
+  batem); as 4 integradas ficam de fora. `'4k'` vira `'4K'`.
+- **Publicado** por jogo × placa × resolução: a mediana de `fontes[].fps` (= `fpsMedio`), o número de fontes, os sites
+  distintos, `presetDiferente` (alguma fonte com preset diferente) e a lista de fontes (site, url, data, fps, preset da
+  fonte), pro painel.
+- **Bancada** = o artigo, pela URL normalizada (sem esquema, `www.`, `#`, `?`, e sem o final `/seite-N`, `/pageN.html`,
+  `/N`, `/N.html`). Por jogo × resolução, uma bancada vale se tiver 3 ou mais placas com índice. Fica de fora a bancada
+  da comunidade da ComputerBase (URL com `community`: não é a bancada editorial e repete placas). O **peso** da bancada
+  é `exp(mediana(ln fps − ln índice))` nas placas dela.
+- **Índice** por placa × resolução: o da Tom's (`indice_toms.json`, 44 placas, a média geométrica de 11 jogos). Para as
+  outras, um **índice interno** tirado da própria pesquisa: o ajuste de dois fatores `ln fps = a[jogo, bancada] + b[placa]`
+  por resolução (mínimos quadrados alternados, como o `fit()` do `valida.py`, só placas dedicadas, sem Minecraft),
+  posto na escala da Tom's pela mediana da diferença nas placas que têm os dois. Placa da Tom's que ficar a mais de 35%
+  do índice interno (as suspeitas: RX 7600 XT em 1080p, RX 6600 e RX 6650 XT em 1440p) usa o interno, marcado. Cada
+  valor guarda a origem (`toms` | `interno`). Placa sem nenhum dos dois fica sem índice (sem estimativa).
+  **Ajuste da revisão da release (2026-12-10):** em 4K, do lado de baixo, o limite é 15% (interno mais de 15% acima da
+  Tom's, interno ÷ Tom's > 1,15 → usa o interno; com 1,2 sobrava a RX 6650 XT abaixo da RX 6600 XT, e o usuário
+  escolheu 1,15). A lista de jogos de 4K da Tom's estoura os 8 GB de VRAM, e com 35% a troca pegava só
+  parte das placas de 8 GB: a RTX 5060 Ti 8 GB saía abaixo da RTX 5060. Em 1080p e 1440p nada muda.
+- **Teto do processador**: só `counter-strike-2` e `pubg-battlegrounds`, em 1080p e 1440p: o maior `fpsMedio` publicado
+  do jogo naquela resolução.
+- **Validação**: o gerador tira cada número publicado, estima sem ele (as bancadas sem aquela placa) e guarda por
+  resolução o erro mediano, o p80 e a fração dentro de ±22%. O painel mostra isso ("acertou X% dos casos"), não um
+  número fixo.
+- Também no json: `versao` (`2026-12-09`), os jogos (id, nome, preset, ressalva) e a placa de referência (RTX 3060 12 GB).
+  Ressalvas: Fortnite "quase tudo testado no Alto, mais leve que o Épico"; Warzone "testes do Warzone 2.0 (2022–2023)";
+  Cyberpunk "mistura o patch 1.x com o 2.x"; CS2 "mistura duas cenas de teste: a da TechPowerUp dá de 30% a 60% mais
+  FPS que a da ComputerBase" (acréscimo da revisão da release: por isso o publicado de uma placa mais fraca pode
+  sair acima do de uma mais forte; o número continua sendo a mediana das fontes).
+
+## Parte 2: a conta (`src/domain/fps.ts`, funções puras)
+- Substitui o `fps.ts` antigo (`estimarFaixas`, `JogoFps`) e o `FpsFaixa` de `tipos.ts`, que ninguém usa.
+- `src/domain/fpsDados.ts` carrega o json com checagem de forma (como o `base.ts`: lança "rode npm run fps").
+- `estimarFps(jogoId, resolucao, entrada, dados = DADOS_FPS)`, com `entrada = { gpu: PecaBaseGpu | PecaBaseIgpu | null,
+  semPlacaDeVideo, cpuSingle?: number, cyberpunk?: { fps, resolucao, gpuId } }`. Resultado, um destes:
+  - `publicado`: fps, fontes, sites, presetDiferente, lista de fontes.
+  - `estimativa`: fps, min = fps ÷ 1,22, max = fps × 1,22, índice (valor e origem), as bancadas usadas (site, data,
+    placas, peso), o peso final (mediana ponderada pelo número de placas de cada bancada), a segunda estimativa (se
+    usada), `limitadoPeloTeto` (se o teto cortou).
+  - `sem`, com o motivo: `video-integrado`, `placa-fora-da-base`, `jogo-sem-pesquisa` (jogo que o usuário adicionou),
+    `minecraft`, `placa-sem-indice`, `sem-bancada`.
+- Publicado vence: se existe número publicado, ele é o resultado (com a lista e o aviso de preset).
+- Segunda estimativa (só em `estimativa`): se o usuário mediu o Cyberpunk na mesma resolução, na mesma placa (id da
+  base) e o arquivo disse preset Alto/High sem ray tracing, `segunda = cyberpunk do usuário × mediana(fps do jogo ÷ fps
+  do Cyberpunk)` nas placas que têm os dois publicados (pelo menos 3). O resultado é a média geométrica das duas.
+- Teto: nos jogos com teto, a estimativa não passa dele (`limitadoPeloTeto`).
+- "Seu processador pode segurar o FPS aqui": nos jogos com teto, em 1080p e 1440p, quando o CPU-Z single do processador
+  (da base, ou o medido na última rodada) for menor que 560. Vale para publicado e estimativa.
+- Arredondamento pra mostrar: abaixo de 20, uma casa; de 20 a 99, inteiro; de 100 pra cima, múltiplo de 5 nas faixas e
+  inteiro no publicado.
+- `conferirMedido(resultado, medidoFps)`: "dentro do esperado" (dentro da faixa, ou a ±22% do publicado), "acima" ou
+  "abaixo". Abaixo traz a dica "confira o preset, o ray tracing e o driver".
+
+## Parte 3: o Cyberpunk guarda o preset e o ray tracing do arquivo
+- `MedicaoJogo` ganha `presetDoArquivo?: string` e `rayTracing?: boolean` (opcionais: rodadas velhas continuam válidas).
+  `ehMedicao` aceita, `limparRodada` copia, `montarRodada` grava; o banco (Electron) guarda e devolve.
+- `importarCyberpunk` passa o `presetName` e o `rayTracingEnabled` do `summary.json` (o `DetalhesCyberpunk` já lê;
+  hoje se perde). Sem `summary.json` (só `frames.csv`), ficam sem valor.
+- Na Nova rodada, ao importar um Cyberpunk com ray tracing ou preset que não seja High: aviso "O teste foi com ray
+  tracing (ou preset {x}): ele conta como medido, mas não entra na estimativa dos outros jogos."
+- Só conta como segunda estimativa a medição importada com `rayTracing === false` e `presetDoArquivo` High/Alto.
+
+## Parte 4: a tela (aba FPS estimado, opção B)
+- Cabeçalho: "FPS estimado" e a linha "{placa} · {processador}. Clique num número para ver de onde ele veio."
+  (com "Dados de exemplo", o PC de exemplo; painel com o selo EXEMPLO).
+- Painel "Por jogo": legenda (bolinha cheia verde-água = publicado por review; anel âmbar = estimativa calculada ±22%),
+  e a tabela: uma linha por jogo (os 7 da pesquisa, na ordem dos `JOGOS_CONHECIDOS`, mais os jogos que o usuário
+  adicionou, com "—"), colunas 1080p, 1440p, 4K e "Você mediu" (a última medição daquele jogo, com a resolução se for
+  outra). A coluna da resolução mais usada nos jogos acompanhados (padrão 1080p) fica em destaque. Cada célula é um
+  botão (teclado e leitor de tela: "Death Stranding, 1080p, estimativa de 160 a 235 FPS").
+- Painel ao lado (340 px; embaixo da tabela abaixo de ~1100 px): o número escolhido (começa na primeira estimativa da
+  resolução em destaque). Conforme o tipo:
+  - publicado: "Mediana de N fontes", a lista (site, data, FPS, preset da fonte; aviso quando o preset é outro), cada
+    uma com link pro artigo;
+  - estimativa: força da placa (índice e origem, com a RTX 3060 12 GB de referência), peso do jogo (as bancadas: site,
+    data, placas, peso), a conta, a faixa, a segunda estimativa se usada, o teto se cortou, e a validação ("na
+    validação, a faixa acertou X% dos casos");
+  - sem: o motivo e o que fazer (os textos do canvas "Casos especiais").
+  - A ressalva do jogo (Fortnite, Warzone, Cyberpunk, CS2) e o aviso do processador, quando valem.
+- Linha final: "Os reviews usam processador topo de linha: em 1080p o seu PC pode ficar abaixo."
+- Links das fontes: no navegador, `<a target="_blank" rel="noopener noreferrer">`; no desktop, um canal novo
+  `benchmaxxing:abrir:fonteFps` (checagem de remetente) que só abre https de um domínio da lista fixa em
+  `src/domain/fontesFps.ts` (o gerador falha se uma fonte estiver fora dela).
+- Some o painel "Jogos medidos" (vira a coluna "Você mediu") e o texto "chega numa próxima versão".
+- Dados de exemplo: as medições de exemplo do Cyberpunk e do CS2 passam a ficar perto do publicado da RX 9060 XT 16 GB
+  (Cyberpunk 1080p Alto por volta de 110; CS2 1080p Muito alto por volta de 220), ajustando os testes que fixam esses
+  números.
+
+## Testes (Vitest)
+Gerador (o json gerado é o que o gerador escreve hoje, pulado sem a pasta da pesquisa; tamanho; chaves normalizadas;
+domínios das fontes na lista); `fpsDados` (forma); `estimarFps` (publicado vence, estimativa com mediana ponderada,
+segunda estimativa só com High sem RT e a mesma placa, teto só no CS2/PUBG, vídeo integrado, placa fora da base, placa
+sem índice, Minecraft, jogo adicionado, arredondamento); `conferirMedido`; `MedicaoJogo` com os campos novos (rodada,
+banco, importar); o canal `abrir:fonteFps` recusa fora da lista.
+
+## O que quem coda NÃO faz
+Não commita, não roda start/package/make, não abre navegador, não mexe em CHANGELOG, versão nem `_spec/`. Fecha com
+typecheck, lint, test e build.
+
+## Acréscimo (2026-12-09): transição entre temas
+Pedido do usuário: "Adiciona uma transição entre os temas". Escolha entre 3 estilos na demo
+https://claude.ai/artifact/393sPrDGh6yd4iGBwqv3WH: **"C, cada tema a sua"**. Entra junto na 0.11.0.
+- Só na troca feita pelo usuário (os cartões da aba Configurações). Na abertura do app, quando o perfil chega e o
+  tema muda, **não** há transição.
+- View Transitions API na raiz: `document.startViewTransition(() => flushSync(() => atualizarPerfil(...)))`, pro
+  `data-tema` e o que o React troca (logo, detalhes) entrarem na mesma foto. Sem a API (navegador antigo) ou com
+  `prefers-reduced-motion: reduce`: troca na hora, sem animação.
+- O tipo vem do tema de **destino**, declarado em `src/domain/temas.ts` (tema novo declara o seu):
+
+| Tema | Transição | Tempo |
+|---|---|---|
+| Padrão, Claro, OCCT | círculo que abre a partir do cartão clicado (pelo teclado: do centro do cartão) | 520 ms |
+| Cerejeira | varredura diagonal suave (máscara em degradê, 115°) | 900 ms |
+| Mangá | retícula de pontos que cresce em quadros secos (`steps(5)`) | 480 ms |
+| Garagem | corte diagonal rápido, da esquerda pra direita | 340 ms |
+| Natureza | elipse que brota de baixo pra cima | 700 ms |
+
+- O tema antigo fica parado embaixo (sem fade); o novo entra por cima com a máscara ou o recorte. O tipo vai em
+  `<html data-transicao="...">` só durante a transição (sai no `finished`, inclusive quando outra troca a
+  interrompe); a origem do círculo vai em variáveis CSS (`--transicao-x`, `--transicao-y`, `--transicao-raio`).
+- CSS em `src/styles/transicao.css` (os `::view-transition-*` da raiz e os keyframes). Nada de
+  `view-transition-name` em outros elementos.
+- Funções puras testadas: o tipo por tema, o raio do círculo (alcança o canto mais distante) e a decisão de
+  animar ou não (sem API, movimento reduzido, mesmo tema). Teste de CSS: cada tipo declarado em `temas.ts` tem a
+  sua regra e o seu keyframe em `transicao.css`.
+- **Da revisão (2026-12-10):** durante a transição a página não recebe o mouse; um clique nesse meio-tempo encerra
+  a transição e vale pro que está embaixo do ponteiro. O segundo clique de um duplo clique é ignorado (ao entrar ou
+  sair do Mangá a grade de temas muda de altura, e ele cairia no cartão da outra linha). O tema entra em
+  `<html data-tema>` por `useInsertionEffect`, antes de a logo ler os tokens. A máscara da Cerejeira tem largura
+  `max(300%, 250% + 72vh)`, pra cobrir janela estreita e alta.

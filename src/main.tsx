@@ -21,6 +21,8 @@ import './styles/fontes.css';
 import './index.css';
 import './styles/tokens.css';
 import './styles/temas.css';
+// v0.11.0: a transição entre temas (os ::view-transition-* da raiz).
+import './styles/transicao.css';
 import { Raiz } from './Raiz';
 import { aplicarTema, temaGuardado } from './tema';
 

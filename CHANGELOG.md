@@ -14,6 +14,21 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.11.0] - 2026-12-10
+
+A aba FPS estimado ficou pronta: quanto a sua placa deve render em cada jogo, com a fonte de cada número. E a troca de tema ganhou uma transição própria de cada tema.
+
+### Adicionado
+- **FPS estimado por jogo**, na aba FPS estimado: uma tabela com Fortnite, Cyberpunk 2077, PUBG, Warzone, Counter-Strike 2, Minecraft e Death Stranding em 1080p, 1440p e 4K. Onde algum review testou a sua placa, vale o número publicado (a mediana das fontes); onde não, uma estimativa: a força da placa (o índice da Tom's Hardware ou, nas placas que ele não cobre, um índice tirado da própria pesquisa) × o peso do jogo em cada review, numa faixa de ±22%. Clique num número para ver as fontes e a conta. A base são 1.296 fontes verificadas; na validação, a faixa acertou cerca de 80% dos números publicados.
+- O Cyberpunk que você mediu no preset Alto, sem ray tracing, vira uma segunda estimativa para os outros jogos.
+- **Transição entre temas**, na troca feita na aba Configurações, uma por tema de destino: Padrão, Claro e OCCT abrem em círculo a partir do cartão clicado; a Cerejeira varre devagar na diagonal; o Mangá entra em retícula, em quadros; a Garagem corta rápido na diagonal; a Natureza brota de baixo. Com "movimento reduzido" ligado no sistema, a troca é na hora.
+- Avisos na explicação: quando o processador pode segurar o FPS (CS2 e PUBG em 1080p e 1440p), o teto do que já foi publicado, a ressalva de cada jogo (no CS2, os reviews usam duas cenas de teste bem diferentes) e o porquê de não haver estimativa (vídeo integrado, placa fora da base, Minecraft, jogo que você adicionou).
+
+### Mudado
+- A importação do Cyberpunk guarda o preset e o ray tracing do arquivo e avisa quando o teste não serve de base para a estimativa.
+- A coluna "Você mediu" da tabela substitui o painel "Jogos medidos".
+- No tema Mangá, o "maxx" da logo na coluna das abas virou letra branca numa tarja preta inclinada (o vermelho saiu).
+
 ## [0.10.0] - 2026-12-09
 
 Sete temas com o mesmo layout e os resultados num arquivo: PDF pra guardar ou imprimir, `.md` pra mandar a um agente de IA.
@@ -217,7 +232,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.8.0...v0.9.0

@@ -13,7 +13,11 @@ function assinar(aoMudar: () => void): () => void {
   return () => mq.removeEventListener('change', aoMudar);
 }
 
-function ler(): boolean {
+/**
+ * A preferência lida na hora, fora do React (v0.11.0: a transição entre temas decide no clique). Sem
+ * `matchMedia`: false.
+ */
+export function prefereMenosMovimento(): boolean {
   return lista()?.matches ?? false;
 }
 
@@ -22,5 +26,5 @@ function ler(): boolean {
  * os componentes já nascem no estado final.
  */
 export function usePrefereMenosMovimento(): boolean {
-  return useSyncExternalStore(assinar, ler, () => false);
+  return useSyncExternalStore(assinar, prefereMenosMovimento, () => false);
 }

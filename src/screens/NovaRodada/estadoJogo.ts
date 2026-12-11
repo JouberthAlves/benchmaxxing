@@ -10,6 +10,12 @@ export interface EstadoJogo {
   valores?: Record<string, string>;
   /** v0.8.0 (Cyberpunk 2077): os números lidos do summary.json e do frames.csv. */
   importados?: Record<string, number>;
+  /**
+   * v0.11.0 (Cyberpunk 2077): o preset e o ray tracing que o summary.json diz (sem ele, não tem). Vão
+   * pra medição salva: só High sem ray tracing entra na estimativa dos outros jogos.
+   */
+  presetDoArquivo?: string;
+  rayTracing?: boolean;
   avisos?: string[];
   erro?: string;
   resolucao: Resolucao;

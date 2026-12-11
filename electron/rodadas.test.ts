@@ -166,6 +166,34 @@ describe('salvar, listar e excluir', () => {
     expect(listarRodadas(db)[0]?.mudancas).toEqual(comMudancas.mudancas);
   });
 
+  it('preset e ray tracing do arquivo do Cyberpunk (v0.11.0): o banco guarda e devolve; a medição antiga segue sem', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const medicao = {
+      jogoId: 'cyberpunk-2077',
+      nome: 'Cyberpunk 2077',
+      origem: 'importado' as const,
+      resolucao: '1080p' as const,
+      preset: 'Alto',
+      fpsMedio: 44.32,
+      low1: 35.5,
+      low01: 33.96,
+      minimo: 33.61,
+      arquivo: 'summary.json + frames.csv',
+    };
+    const nova = rodada({ jogos: [{ ...medicao, presetDoArquivo: 'Custom', rayTracing: true }] });
+    const { pasta } = salvarRodada(db, raiz, nova, [], '0.11.0');
+    const resumo = JSON.parse(fs.readFileSync(path.join(raiz, pasta, 'resumo.json'), 'utf8')) as Rodada;
+    expect(resumo.jogos?.[0]).toMatchObject({ presetDoArquivo: 'Custom', rayTracing: true });
+    expect(listarRodadas(db)[0]?.jogos).toEqual(nova.jogos);
+
+    const antiga = rodada({ id: 'aaaaaaaa-1', data: '2026-11-21T10:00:00-03:00', jogos: [medicao] });
+    salvarRodada(db, raiz, antiga, [], '0.10.0');
+    const [primeira] = listarRodadas(db);
+    expect(primeira?.jogos).toEqual([medicao]);
+    expect(primeira?.jogos?.[0]).not.toHaveProperty('rayTracing');
+  });
+
   it('lista em ordem de data e deixa de fora linha que não passa na conferência', () => {
     const db = banco();
     const raiz = path.join(pastaTemporaria(), 'rodadas');

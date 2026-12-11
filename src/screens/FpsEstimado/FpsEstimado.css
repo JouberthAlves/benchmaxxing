@@ -1,23 +1,380 @@
-/* v0.9.0: a tabela estimada saiu (pesquisa de FPS por jogo numa próxima versão). */
+/*
+ * FPS estimado (v0.11.0, opção B do canvas): a tabela jogo × resolução e, ao lado, o painel que
+ * explica o número escolhido (340 px; embaixo da tabela quando a área da tela fica estreita). Só
+ * tokens, então vale nos 7 temas: publicado = bolinha cheia --brand; estimativa = anel --aviso.
+ */
 
-/* Jogos medidos (v0.4.0): uma linha por jogo acompanhado, com a medição mais recente. */
-.fps-conferencia-sub {
-  margin-bottom: 8px;
-  font-size: 0.875rem;
+/* A grade decide pela largura da área da tela (container query), não pela da janela: com a coluna
+   das abas (168), as margens (2 × 20) e uma barra de rolagem (17), 875 px de área é uma janela de
+   uns 1100 px, o mesmo corte dos @media (max-width: 1099px) das outras telas. */
+.fps-corpo {
+  container: fps-corpo / inline-size;
+  min-width: 0;
 }
 
-.fps-conferencia {
-  list-style: none;
-  margin: 0;
+.fps-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  align-items: start;
+}
+
+@container fps-corpo (min-width: 875px) {
+  .fps-grade {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  /* Lado a lado, o porquê acompanha a rolagem de uma tabela comprida. */
+  .painel.fps-detalhe {
+    position: sticky;
+    top: var(--esp-5);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Tabela                                                            */
+/* ---------------------------------------------------------------- */
+
+.fps-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1) var(--esp-5);
+  margin: 0 0 var(--esp-2);
   padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
 }
 
-.fps-conferencia li {
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
+.fps-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A marca do tipo do número (legenda e células). */
+.fps-marca {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.fps-marca--publicado {
+  background: var(--brand);
+}
+
+.fps-marca--estimativa {
+  border: 2px solid var(--aviso);
+}
+
+/* Estreita demais, a tabela rola dentro da caixa dela (a página nunca rola pro lado). */
+.fps-tabela-caixa {
+  overflow-x: auto;
+}
+
+/* Layout automático (não o fixo da .tabela): um número mais largo alarga a coluna dele em vez de
+   vazar pra do lado. As larguras das colunas são só a dica. 480 px cabe ao lado do painel na área de
+   875 px (875 − 340 − o vão − o respiro do painel ≈ 487); mais estreita, rola na caixa. */
+.tabela.fps-tabela {
+  min-width: 480px;
+  table-layout: auto;
+}
+
+.fps-tabela .fps-col-jogo {
+  width: 31%;
+}
+
+.fps-tabela .fps-col-medido {
+  width: 18%;
+}
+
+/* break-word (não o anywhere da .tabela): o nome do jogo quebra nos espaços e não encolhe a coluna. */
+.tabela.fps-tabela th,
+.tabela.fps-tabela td {
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+/* A coluna da resolução dos jogos acompanhados: o fio da marca embaixo do cabeçalho. */
+.tabela.fps-tabela thead th.fps-th-destaque {
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--brand);
+}
+
+.fps-jogo {
+  display: block;
+  font-weight: 600;
+}
+
+.fps-preset {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* A célula é o botão inteiro; o respiro da célula fica pro anel de foco. */
+.tabela.fps-tabela td.fps-td {
+  padding: 4px;
+}
+
+.fps-celula {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--fonte-num);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms var(--curva);
+}
+
+.fps-celula:hover {
+  background: var(--sel);
+}
+
+.fps-celula:focus-visible {
+  outline-offset: 0;
+}
+
+.fps-celula[data-tipo='sem'] {
+  color: var(--muted);
+}
+
+.fps-td--destaque .fps-celula {
+  font-weight: 600;
+}
+
+/* O número escolhido: fundo de seleção e um fio na cor do tipo dele. */
+.fps-celula[aria-pressed='true'] {
+  background: var(--sel);
+  box-shadow: inset 0 0 0 1px var(--line-controle);
+}
+
+.fps-celula[aria-pressed='true'][data-tipo='publicado'] {
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.fps-celula[aria-pressed='true'][data-tipo='estimativa'] {
+  box-shadow: inset 0 0 0 1px var(--aviso);
+}
+
+.fps-td-medido {
+  color: var(--fg);
+}
+
+.fps-medido-res {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.fps-rodape {
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Painel ao lado: o porquê do número                                */
+/* ---------------------------------------------------------------- */
+
+.fps-detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.fps-detalhe[data-tipo='publicado'] {
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.fps-detalhe[data-tipo='estimativa'] {
+  box-shadow: inset 0 0 0 1px var(--aviso);
+}
+
+.fps-detalhe-cab {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.fps-detalhe-titulo {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.fps-conferencia li:first-child {
+.fps-numero-caixa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.fps-numero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.fps-numero-valor {
+  font-family: var(--fonte-num);
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fps-numero-unidade {
+  color: var(--muted);
+}
+
+.fps-sem-titulo {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* "estimativa · calculado, não medido" e companhia. */
+.fps-tipo {
+  padding: 1px 8px;
+  border: 1px solid var(--line-controle);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.fps-tipo--publicado {
+  border-color: var(--brand);
+  color: var(--fg);
+}
+
+.fps-tipo--estimativa {
+  border-color: var(--aviso);
+  color: var(--aviso);
+}
+
+.fps-texto {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fps-texto--mudo {
+  color: var(--muted);
+}
+
+/* A conta, passo a passo (o preflight tira os marcadores: voltam aqui). */
+.fps-conta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.25em;
+  list-style: decimal;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fps-bancadas {
+  margin: 4px 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.fps-num {
+  font-family: var(--fonte-num);
+  font-weight: 500;
+}
+
+/* As fontes do número publicado. */
+.fps-fontes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fps-fontes li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fps-fontes li:first-child {
   border-top: 0;
+  padding-top: 0;
+}
+
+.fps-fonte-linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.fps-fonte-fps {
+  flex: none;
+  font-family: var(--fonte-num);
+  font-weight: 500;
+}
+
+.fps-fonte-info {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* Link de artigo: no navegador um <a>, no desktop um botão (o processo principal abre). */
+.fps-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-hi);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.fps-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Nota curta com fio à esquerda: a ressalva do jogo, o medido e (em --aviso) o que pede atenção. */
+.fps-nota {
+  padding: 6px 10px;
+  border-left: 3px solid var(--line-controle);
+  background: var(--bg);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.fps-nota--aviso {
+  border-left-color: var(--aviso);
 }

@@ -77,6 +77,18 @@ japoneses que o app mostra (`shippori-mincho-b1-102-600`; `dela-gothic-one-102/1
   Corp.". https://github.com/IBM/plex
 - **Links:** https://fontsource.org · https://openfontlicense.org
 
+## Dados de FPS (v0.11.0)
+
+Os números de FPS publicados que a aba FPS estimado mostra foram lidos em reviews e testes públicos destes sites, e
+cada número aparece no app com o link do artigo de onde saiu: ComputerBase (`www.computerbase.de`), TechPowerUp
+(`www.techpowerup.com`), TechSpot (`www.techspot.com`), Tom's Hardware (`www.tomshardware.com`), GameGPU
+(`en.gamegpu.com`), Notebookcheck (`www.notebookcheck.net`), PurePC (`www.purepc.pl`) e BestComp (`www.bestcomp.cz`).
+A pesquisa (`docs/pesquisa-fps/verificado/`) também leu Lootka (`lootka.cz`), PC Gamer Barato
+(`www.pcgamerbarato.com.br`), Nemez (`nemez.net`) e vídeos do YouTube (`www.youtube.com`) para o vídeo integrado e o
+Minecraft, que não entram nos números do app. O índice de força das placas vem da tabela "GPU Benchmarks Hierarchy" do
+Tom's Hardware. O app guarda só o nome do site, o número, o preset, a data e o endereço de cada fonte
+(`src/data/fps/fps.json`, gerado da pesquisa); os textos e os gráficos dos artigos não são copiados.
+
 ## Artes dos temas
 
 Artes dos temas geradas com o ChatGPT para o Benchmaxxing (`src/assets/temas/`: as logos de Cerejeira, Mangá, Garagem e

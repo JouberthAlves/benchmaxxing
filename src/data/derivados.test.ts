@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { cpuPorId, discoPorId, gpuPorId } from '../domain/base';
 import { BUILDS } from '../domain/builds';
 import { calcularNotaGeral, notaDaRodada, NOTA_MAXIMA, ORDEM_NOTA } from '../domain/nota';
-import type { NotaPeca, Rodada, SpecsPerfil } from '../domain/tipos';
+import type { MedicaoJogo, NotaPeca, Rodada, SpecsPerfil } from '../domain/tipos';
 import {
   CATEGORIAS_BARRAS,
+  cyberpunkMedido,
+  entradaFps,
   ID_SEU_PC,
   linhasPlacar,
   mediasDoPerfil,
@@ -15,6 +17,7 @@ import {
   referenciasDoPerfil,
   selosDaNota,
   serieBarras,
+  singleMedido,
   titulosDosSelos,
   ultimaRodada,
   variacaoSobrePrimeira,
@@ -260,5 +263,83 @@ describe('referenciasDoPerfil (similares de peça fora da base)', () => {
     const trocado: SpecsPerfil = { ...n.specs, gpu: { tipo: 'gpu', nome: 'Placa que não existe', detalhes: {} } };
     expect(referenciasDoPerfil(r2, n, trocado).gpu).toBeUndefined();
     expect(referenciasDoPerfil(undefined, undefined, n.specs)).toEqual({});
+  });
+});
+
+describe('entrada do FPS estimado (v0.11.0)', () => {
+  const cyberpunk = (extra: Partial<MedicaoJogo> = {}): MedicaoJogo => ({
+    jogoId: 'cyberpunk-2077',
+    nome: 'Cyberpunk 2077',
+    origem: 'importado',
+    resolucao: '1080p',
+    preset: 'Alto',
+    fpsMedio: 110,
+    low1: 85,
+    low01: 68,
+    minimo: 61,
+    presetDoArquivo: 'High',
+    rayTracing: false,
+    ...extra,
+  });
+  const comCpuz = (single: number) => [{ bench: 'cpuz' as const, origem: 'digitado' as const, valores: { single, multi: 5000 } }];
+  /** Um processador que não está na base (a base não tem Intel). */
+  const pecasIntel: SpecsPerfil = { ...specsExemplo, cpu: { tipo: 'cpu', nome: 'Core i5-12400F', detalhes: {} } };
+
+  it('PC de exemplo: a placa e o single da base, e o Cyberpunk mais recente (High sem ray tracing, a mesma placa)', () => {
+    const e = entradaFps(rodadasExemplo, specsExemplo);
+    expect(e.gpu?.id).toBe('amd-radeon-rx-9060-xt-16gb');
+    expect(e.semPlacaDeVideo).toBe(false);
+    expect(e.cpuSingle).toBe(cpuPorId('amd-ryzen-7-5700x')?.metricas.cpuzSingle?.valor);
+    expect(e.cyberpunk).toEqual({ fps: 110, resolucao: '1080p', gpuId: 'amd-radeon-rx-9060-xt-16gb', elegivel: true });
+  });
+
+  it('Cyberpunk: o da rodada mais recente, com a placa da rodada (ou a de agora, numa rodada sem peças)', () => {
+    const outraPlaca: SpecsPerfil = {
+      ...specsExemplo,
+      gpu: { tipo: 'gpu', nome: 'GeForce RTX 3060 12 GB', detalhes: {}, baseId: 'geforce-rtx-3060-12gb' },
+    };
+    const antiga = rodada('a', '2026-11-01', { pecas: specsExemplo, jogos: [cyberpunk({ fpsMedio: 90 })] });
+    const nova = rodada('b', '2026-12-01', { pecas: outraPlaca, jogos: [cyberpunk({ rayTracing: true })] });
+    expect(cyberpunkMedido([nova, antiga], specsExemplo)).toEqual({
+      fps: 110,
+      resolucao: '1080p',
+      gpuId: 'geforce-rtx-3060-12gb',
+      elegivel: false,
+    });
+    const semPecas = rodada('c', '2026-12-02', { jogos: [cyberpunk({ resolucao: '1440p' })] });
+    expect(cyberpunkMedido([antiga, semPecas], specsExemplo)).toMatchObject({ resolucao: '1440p', gpuId: 'amd-radeon-rx-9060-xt-16gb' });
+    expect(cyberpunkMedido([rodada('d', '2026-12-03')], specsExemplo)).toBeUndefined();
+    expect(entradaFps([], specsExemplo).cyberpunk).toBeUndefined();
+  });
+
+  it('Cyberpunk digitado ou sem os campos do arquivo não serve de base', () => {
+    const digitado = rodada('a', '2026-12-01', { pecas: specsExemplo, jogos: [cyberpunk({ origem: 'digitado' })] });
+    expect(cyberpunkMedido([digitado], specsExemplo)?.elegivel).toBe(false);
+    const semCampos = cyberpunk();
+    delete semCampos.presetDoArquivo;
+    delete semCampos.rayTracing;
+    const velha = rodada('b', '2026-12-01', { pecas: specsExemplo, jogos: [semCampos] });
+    expect(cyberpunkMedido([velha], specsExemplo)?.elegivel).toBe(false);
+  });
+
+  it('processador fora da base: o single medido na rodada mais recente com o mesmo processador', () => {
+    const outroCpu = rodada('a', '2026-12-05', { pecas: specsExemplo, resultados: comCpuz(640) });
+    const mesmo = rodada('b', '2026-12-01', { pecas: pecasIntel, resultados: comCpuz(700) });
+    const maisVelho = rodada('c', '2026-11-01', { pecas: pecasIntel, resultados: comCpuz(690) });
+    expect(singleMedido([maisVelho, outroCpu, mesmo], pecasIntel)).toBe(700);
+    expect(entradaFps([maisVelho, outroCpu, mesmo], pecasIntel).cpuSingle).toBe(700);
+    expect(singleMedido([outroCpu], pecasIntel)).toBeUndefined();
+    expect('cpuSingle' in entradaFps([outroCpu], pecasIntel)).toBe(false);
+  });
+
+  it('vídeo integrado: sem placa de vídeo (a conta não estima)', () => {
+    const apu: SpecsPerfil = {
+      ...specsExemplo,
+      cpu: { tipo: 'cpu', nome: 'Ryzen 5 5600G', detalhes: {}, baseId: 'amd-ryzen-5-5600g' },
+      gpu: { tipo: 'gpu', nome: 'AMD Radeon(TM) Graphics', detalhes: {} },
+    };
+    const e = entradaFps([], apu);
+    expect(e.semPlacaDeVideo).toBe(true);
+    expect(e.gpu && 'cpu' in e.gpu).toBe(true);
   });
 });

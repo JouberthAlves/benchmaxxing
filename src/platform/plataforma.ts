@@ -102,6 +102,12 @@ export interface Plataforma {
   exportarPdf(pedido: PedidoRelatorioPdf): Promise<FimExportar>;
   /** Só no modo relatório: o relatório está desenhado (desktop: o PDF sai; navegador: a impressão abre). */
   relatorioPronto(ok: boolean): void;
+  /**
+   * v0.11.0: abre o artigo de uma fonte do FPS estimado no navegador do sistema (só https de um
+   * domínio da lista fixa de `domain/fontesFps.ts`). Só no desktop: no navegador a tela usa um link
+   * normal, que abre em outra aba.
+   */
+  abrirFonteFps?(url: string): Promise<void>;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

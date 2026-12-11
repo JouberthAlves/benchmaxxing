@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { montarRodada } from '../../domain/rodada';
+import { conferirRodada, cyberpunkServeDeBase, montarRodada } from '../../domain/rodada';
 import { avisoTesteAntigo } from '../../domain/importar/avisoFurmark';
+import type { JogoAcompanhado } from '../../domain/tipos';
 import {
   avisoArquivoDeFora,
+  avisoCyberpunkForaDaEstimativa,
   importarCyberpunk,
   importarTeste,
   sugestaoDoItemCerto,
@@ -66,6 +68,80 @@ describe('importar na Nova rodada', () => {
       { cpu: 'Ryzen 7 5700X', gpu: 'RX 9060 XT 16 GB' },
     );
     expect(r.ok && r.importados).toEqual({ fpsMedio: 44.32, low1: 35.5, low01: 33.96, minimo: 33.61 });
+  });
+
+  it('Cyberpunk (v0.11.0): o preset e o ray tracing do summary.json vão pra medição salva, com o aviso', () => {
+    const frames = { bytes: fixture('cyberpunk/frames.csv'), nome: 'frames.csv' };
+    const json = JSON.parse(new TextDecoder().decode(fixture('cyberpunk/summary.json'))) as { Data: Record<string, unknown> };
+    const summary = (mudar: Record<string, unknown> = {}) => ({
+      bytes: new TextEncoder().encode(JSON.stringify({ ...json, Data: { ...json.Data, ...mudar } })),
+      nome: 'summary.json',
+    });
+    const salvar = (lido: ReturnType<typeof importarCyberpunk>) => {
+      if (!lido.ok) throw new Error(lido.erro);
+      const jogo: JogoAcompanhado = { id: 'cyberpunk-2077', nome: 'Cyberpunk 2077', resolucao: '1080p', preset: 'Alto', trecho: '' };
+      const rodada = montarRodada({
+        id: '0f8e2c1a-1111-4222-8333-944455556666',
+        agora: new Date(2026, 11, 9, 21, 0, 0),
+        nome: '',
+        quantasSalvas: 0,
+        bateria: {},
+        jogos: [
+          {
+            jogo,
+            estado: {
+              estado: 'importado',
+              resolucao: '1080p',
+              preset: 'Alto',
+              importados: lido.importados,
+              ...(lido.presetDoArquivo === undefined ? {} : { presetDoArquivo: lido.presetDoArquivo }),
+              ...(lido.rayTracing === undefined ? {} : { rayTracing: lido.rayTracing }),
+            },
+          },
+        ],
+        condicoes: { gabineteFechado: true, planoEnergia: '', versaoDriverGpu: '', perfilBios: '', programasFechados: true },
+        mudancas: { tipo: 'linhaDeBase' },
+      });
+      const medicao = conferirRodada(JSON.parse(JSON.stringify(rodada)))?.jogos?.[0];
+      if (!medicao) throw new Error('sem medição');
+      return medicao;
+    };
+
+    // O teste de verdade (fixture): preset Custom, com ray tracing. Conta como medido, fora da estimativa.
+    const real = importarCyberpunk([summary(), frames], { cpu: 'Ryzen 7 5700X', gpu: 'RX 9060 XT 16 GB' });
+    expect(real.ok && real).toMatchObject({ presetDoArquivo: 'Custom', rayTracing: true });
+    expect(real.ok && real.avisos).toEqual([
+      'O teste foi com ray tracing e preset Custom: ele conta como medido, mas não entra na estimativa dos outros jogos.',
+    ]);
+    const medicaoReal = salvar(real);
+    expect(medicaoReal).toMatchObject({ fpsMedio: 44.32, preset: 'Alto', presetDoArquivo: 'Custom', rayTracing: true });
+    expect(cyberpunkServeDeBase(medicaoReal)).toBe(false);
+
+    // High sem ray tracing: sem aviso, e serve de base.
+    const alto = importarCyberpunk([summary({ presetName: 'High', rayTracingEnabled: false }), frames], {});
+    expect(alto.ok && alto.avisos).toEqual([]);
+    expect(cyberpunkServeDeBase(salvar(alto))).toBe(true);
+
+    // Só o frames.csv: sem preset nem ray tracing (não serve de base), e sem esse aviso.
+    const soFrames = importarCyberpunk([frames], {});
+    expect(soFrames.ok && soFrames).not.toHaveProperty('presetDoArquivo');
+    expect(soFrames.ok && soFrames).not.toHaveProperty('rayTracing');
+    expect(soFrames.ok && soFrames.avisos).toEqual([]);
+    const medicaoSoFrames = salvar(soFrames);
+    expect(medicaoSoFrames).not.toHaveProperty('presetDoArquivo');
+    expect(cyberpunkServeDeBase(medicaoSoFrames)).toBe(false);
+  });
+
+  it('aviso do Cyberpunk fora da estimativa (v0.11.0): ray tracing, preset que não é o High, ou os dois', () => {
+    const fim = ': ele conta como medido, mas não entra na estimativa dos outros jogos.';
+    expect(avisoCyberpunkForaDaEstimativa('High', true)).toBe(`O teste foi com ray tracing${fim}`);
+    expect(avisoCyberpunkForaDaEstimativa('Ultra', false)).toBe(`O teste foi com preset Ultra${fim}`);
+    expect(avisoCyberpunkForaDaEstimativa('Custom', true)).toBe(`O teste foi com ray tracing e preset Custom${fim}`);
+    expect(avisoCyberpunkForaDaEstimativa('high', false)).toBeNull();
+    expect(avisoCyberpunkForaDaEstimativa('Alto', false)).toBeNull();
+    // O arquivo não diz (sem o summary.json, ou summary sem o campo): sem esse aviso.
+    expect(avisoCyberpunkForaDaEstimativa(null, null)).toBeNull();
+    expect(avisoCyberpunkForaDaEstimativa('High', null)).toBeNull();
   });
 
   it('"Editar números": abre com o lido (vírgula decimal) e guarda só o que mudou', () => {

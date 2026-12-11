@@ -3,6 +3,9 @@
  * sintética de temperatura do Comparar. Nada aqui é medição real: toda tela que mostra algo deste
  * arquivo põe o selo EXEMPLO no painel. v0.9.0: nenhuma nota, build, FPS nem desempenho de peça mora
  * aqui; tudo isso sai das contas (`domain/nota.ts`, `domain/builds.ts`) com a base de peças.
+ * v0.11.0: o FPS medido nos jogos fica perto do publicado da RX 9060 XT 16 GB (Cyberpunk 2077 em
+ * 1080p no Alto, por volta de 110; Counter-Strike 2 em 1080p no Muito alto, por volta de 220), como
+ * num PC de verdade; o FPS estimado sai da conta (`domain/fps.ts`).
  */
 import type { Condicoes, Peca, Perfil, Rodada, Specs, TipoPeca } from '../domain/tipos';
 import { sugerirJogo } from '../domain/jogos';
@@ -95,10 +98,13 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'summary.json',
         resolucao: '1080p',
         preset: 'Alto',
-        fpsMedio: 58,
-        low1: 44,
-        low01: 36,
-        minimo: 33,
+        // v0.11.0: o summary.json diz High sem ray tracing: vira a segunda estimativa dos outros jogos.
+        presetDoArquivo: 'High',
+        rayTracing: false,
+        fpsMedio: 104,
+        low1: 79,
+        low01: 65,
+        minimo: 59,
       },
       {
         jogoId: 'counter-strike-2',
@@ -107,10 +113,10 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'capframex-cs2-rodada1.json',
         resolucao: '1080p',
         preset: 'Muito alto',
-        fpsMedio: 290,
-        low1: 180,
-        low01: 140,
-        minimo: 120,
+        fpsMedio: 210,
+        low1: 130,
+        low01: 101,
+        minimo: 87,
       },
     ],
   },
@@ -154,10 +160,12 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'summary.json',
         resolucao: '1080p',
         preset: 'Alto',
-        fpsMedio: 62,
-        low1: 48,
-        low01: 39,
-        minimo: 35,
+        presetDoArquivo: 'High',
+        rayTracing: false,
+        fpsMedio: 112,
+        low1: 86,
+        low01: 70,
+        minimo: 63,
       },
       {
         jogoId: 'counter-strike-2',
@@ -166,10 +174,10 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'capframex-cs2-rodada2.json',
         resolucao: '1080p',
         preset: 'Muito alto',
-        fpsMedio: 305,
-        low1: 195,
-        low01: 150,
-        minimo: 128,
+        fpsMedio: 221,
+        low1: 141,
+        low01: 109,
+        minimo: 93,
       },
     ],
   },
@@ -205,10 +213,12 @@ export const rodadasExemplo: Rodada[] = [
         arquivo: 'summary.json',
         resolucao: '1080p',
         preset: 'Alto',
-        fpsMedio: 61,
-        low1: 47,
-        low01: 38,
-        minimo: 34,
+        presetDoArquivo: 'High',
+        rayTracing: false,
+        fpsMedio: 110,
+        low1: 85,
+        low01: 68,
+        minimo: 61,
       },
     ],
   },

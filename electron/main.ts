@@ -6,6 +6,7 @@
  * v0.9.1: o FurMark 2 rodando pelo app (caminhos e argumentos fixos, em benchs.ts) e o plano de
  * energia e o driver da GPU lidos do Windows (condicoes.ts).
  * v0.10.0: exportar o relatório (PDF por uma janela oculta com o app em modo relatório; .md pelo texto).
+ * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
  */
 import {
   app,
@@ -27,6 +28,7 @@ import { migrarPerfil } from '../src/domain/perfil';
 import { conferirRodada } from '../src/domain/rodada';
 import { ERRO_FURMARK } from '../src/platform/ponte';
 import type { Perfil } from '../src/domain/tipos';
+import { ehFonteDeFps } from '../src/domain/fontesFps';
 import { ehSiteOficial } from '../src/domain/sitesOficiais';
 import { infoTema, temaDoPerfil } from '../src/domain/temas';
 import type { FimExportar, LeituraDoPc, PastaPrograma, PedidoRelatorioPdf } from '../src/platform/ponte';
@@ -422,6 +424,22 @@ function registrarIpcTutoriais(): void {
       await shell.openExternal(url);
     } catch {
       registrar('ipc: abrir:siteOficial falhou');
+      throw new Error('Não deu pra abrir o navegador.');
+    }
+  });
+
+  // v0.11.0: o artigo de uma fonte do FPS estimado. Só https de um domínio da lista fixa
+  // (src/domain/fontesFps.ts); o endereço não vai pro log.
+  ipcMain.handle(CANAIS.abrirFonteFps, async (evento, url: unknown) => {
+    conferirRemetente(evento, 'abrir:fonteFps');
+    if (!ehFonteDeFps(url)) {
+      registrar('ipc: abrir:fonteFps recusado (fora da lista)');
+      throw new Error('Este endereço não é de uma fonte da lista.');
+    }
+    try {
+      await shell.openExternal(url);
+    } catch {
+      registrar('ipc: abrir:fonteFps falhou');
       throw new Error('Não deu pra abrir o navegador.');
     }
   });

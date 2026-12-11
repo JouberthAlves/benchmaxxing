@@ -14,6 +14,12 @@ export const TEMA_PADRAO: IdTema = 'padrao';
 /** Os temas com arte: logo própria (`logo-<tema>.webp`), efeito no "maxx" e detalhes na tela. */
 export type TemaComArte = Extract<IdTema, 'cerejeira' | 'manga' | 'garagem' | 'natureza'>;
 
+/**
+ * v0.11.0: como o tema entra quando o usuário o escolhe (quem decide é o tema de destino). O desenho e
+ * o tempo de cada tipo ficam em `src/styles/transicao.css`.
+ */
+export type TransicaoTema = 'circulo' | 'petalas' | 'reticula' | 'faixa' | 'broto';
+
 export interface InfoTema {
   id: IdTema;
   nome: string;
@@ -26,16 +32,18 @@ export interface InfoTema {
    * nasce, antes da página pintar.
    */
   fundo: string;
+  /** v0.11.0: a transição com que o tema entra (tema novo declara a sua). */
+  transicao: TransicaoTema;
 }
 
 export const TEMAS: readonly InfoTema[] = [
-  { id: 'padrao', nome: 'Padrão', arte: false, claro: false, fundo: '#202020' },
-  { id: 'claro', nome: 'Claro', arte: false, claro: true, fundo: '#eceef0' },
-  { id: 'occt', nome: 'OCCT', arte: false, claro: false, fundo: '#1c1c1e' },
-  { id: 'cerejeira', nome: 'Cerejeira', arte: true, claro: false, fundo: '#0e0b0d' },
-  { id: 'manga', nome: 'Mangá', arte: true, claro: true, fundo: '#efebe2' },
-  { id: 'garagem', nome: 'Garagem', arte: true, claro: false, fundo: '#0f1012' },
-  { id: 'natureza', nome: 'Natureza', arte: true, claro: false, fundo: '#0e1210' },
+  { id: 'padrao', nome: 'Padrão', arte: false, claro: false, fundo: '#202020', transicao: 'circulo' },
+  { id: 'claro', nome: 'Claro', arte: false, claro: true, fundo: '#eceef0', transicao: 'circulo' },
+  { id: 'occt', nome: 'OCCT', arte: false, claro: false, fundo: '#1c1c1e', transicao: 'circulo' },
+  { id: 'cerejeira', nome: 'Cerejeira', arte: true, claro: false, fundo: '#0e0b0d', transicao: 'petalas' },
+  { id: 'manga', nome: 'Mangá', arte: true, claro: true, fundo: '#efebe2', transicao: 'reticula' },
+  { id: 'garagem', nome: 'Garagem', arte: true, claro: false, fundo: '#0f1012', transicao: 'faixa' },
+  { id: 'natureza', nome: 'Natureza', arte: true, claro: false, fundo: '#0e1210', transicao: 'broto' },
 ];
 
 export function ehIdTema(v: unknown): v is IdTema {
@@ -53,4 +61,9 @@ export function temaDoPerfil(perfil: { tema?: unknown }): IdTema {
 
 export function infoTema(tema: IdTema): InfoTema {
   return TEMAS.find((t) => t.id === tema) ?? (TEMAS[0] as InfoTema);
+}
+
+/** v0.11.0: a transição da troca pra este tema (o tipo vem do tema de destino). */
+export function transicaoDoTema(tema: IdTema): TransicaoTema {
+  return infoTema(tema).transicao;
 }
