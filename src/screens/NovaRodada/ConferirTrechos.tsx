@@ -2,18 +2,22 @@ import { useId, useRef, useState, type CSSProperties, type PointerEvent as Event
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { PontoSerie, TesteTrecho, TrechoBateria } from '../../domain/tipos';
+import type { PontoSerie, TesteTrecho, TipoBateria, TrechoBateria } from '../../domain/tipos';
 import {
+  CARGA_DA_BATERIA,
+  corDoTrecho,
   emOrdemDosTestes,
   horaNoLog,
   moverBorda,
   nomeDoTrecho,
   tDaHora,
-  TRECHOS,
   trechoAMao,
+  trechosDaBateria,
 } from './trechos';
 
 interface Props {
+  /** v0.12.0: a bateria do log (na Blender, o render na CPU e na GPU no lugar do CPU-Z e do FurMark 2). */
+  bateria?: TipoBateria;
   serie: readonly PontoSerie[];
   trechos: readonly TrechoBateria[];
   inicioLog: string | undefined;
@@ -105,8 +109,19 @@ function grau(v: number | undefined): string {
  * peça), o horário nas pontas e as etiquetas dos valores. Ajuste arrastando as bordas de uma faixa
  * ou, pelo teclado, nos campos de horário de cada trecho; "Confirmar trechos" lê o log de novo com
  * eles. Trecho de confiança baixa vem marcado "confira".
+ * v0.12.0: os trechos seguem a bateria (na Blender, o render do Blender na CPU e na GPU).
  */
-export function ConferirTrechos({ serie, trechos, inicioLog, importados, confirmados, lendo, erro, aoConfirmar }: Props) {
+export function ConferirTrechos({
+  bateria = 'classica',
+  serie,
+  trechos,
+  inicioLog,
+  importados,
+  confirmados,
+  lendo,
+  erro,
+  aoConfirmar,
+}: Props) {
   const id = useId();
   const duracao = Math.max(serie[serie.length - 1]?.t ?? 0, ...trechos.map((t) => t.fim), 1);
   const [rascunho, setRascunho] = useState<TrechoBateria[]>(() => emOrdemDosTestes(trechos));
@@ -127,7 +142,8 @@ export function ConferirTrechos({ serie, trechos, inicioLog, importados, confirm
     setRecomeco((n) => n + 1);
   }
 
-  const faltando = TRECHOS.filter((t) => !rascunho.some((r) => r.teste === t.teste));
+  const faltando = trechosDaBateria(bateria).filter((t) => !rascunho.some((r) => r.teste === t.teste));
+  const carga = CARGA_DA_BATERIA[bateria];
 
   function trocar(teste: TesteTrecho, mudar: (t: TrechoBateria) => TrechoBateria) {
     setRascunho((r) => r.map((t) => (t.teste === teste ? mudar(t) : t)));
@@ -156,10 +172,12 @@ export function ConferirTrechos({ serie, trechos, inicioLog, importados, confirm
   }
 
   const etiquetas: { texto: string; tipo: 'ok' | 'aviso' }[] = [];
-  if (importados?.tempMaxCpu !== undefined) etiquetas.push({ texto: `CPU-Z: pico da CPU ${grau(importados.tempMaxCpu)}`, tipo: 'ok' });
+  if (importados?.tempMaxCpu !== undefined) {
+    etiquetas.push({ texto: `${nomeDoTrecho(carga.cpu)}: pico da CPU ${grau(importados.tempMaxCpu)}`, tipo: 'ok' });
+  }
   if (importados?.tempMaxGpu !== undefined) {
     const hotspot = importados.hotspotMaxGpu !== undefined ? ` · hotspot ${grau(importados.hotspotMaxGpu)}` : '';
-    etiquetas.push({ texto: `FurMark 2: pico da GPU ${grau(importados.tempMaxGpu)}${hotspot}`, tipo: 'ok' });
+    etiquetas.push({ texto: `${nomeDoTrecho(carga.gpu)}: pico da GPU ${grau(importados.tempMaxGpu)}${hotspot}`, tipo: 'ok' });
   }
   if (importados?.estrangulou !== undefined) {
     etiquetas.push(
@@ -188,7 +206,7 @@ export function ConferirTrechos({ serie, trechos, inicioLog, importados, confirm
           aria-hidden="true"
         >
           {rascunho.map((t) => {
-            const cor = TRECHOS.find((x) => x.teste === t.teste)?.cor ?? 'var(--peca-outra)';
+            const cor = corDoTrecho(t.teste);
             return (
               <span
                 key={t.teste}
@@ -243,7 +261,7 @@ export function ConferirTrechos({ serie, trechos, inicioLog, importados, confirm
               <span
                 className="marca-peca"
                 aria-hidden="true"
-                style={{ '--cor-peca': TRECHOS.find((x) => x.teste === t.teste)?.cor } as CSSProperties}
+                style={{ '--cor-peca': corDoTrecho(t.teste) } as CSSProperties}
               />
               {nomeDoTrecho(t.teste)}
               {t.confianca === 'baixa' && !confirmados ? <span className="etiqueta etiqueta--aviso">confira</span> : null}

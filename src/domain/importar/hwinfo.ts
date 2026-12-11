@@ -7,8 +7,11 @@
  * FALTA uma amostra real de uma bateria inteira (parado → CPU-Z → FurMark 2 → CrystalDiskMark num
  * log só): o `acharTrechos` foi testado com uma série que junta trechos reais e uma rampa de GPU
  * sintética. Conferir os limiares com o primeiro log de bateria inteira.
+ *
+ * v0.12.0: na bateria Blender, o render na CPU (`blender-cpu`) ocupa o lugar do CPU-Z e o render na
+ * GPU (`blender-gpu`) o do FurMark 2: os mesmos números saem deles (e são achados do mesmo jeito).
  */
-import type { PontoSerie, TesteTrecho, TrechoBateria } from '../tipos';
+import type { PontoSerie, TesteTrecho, TipoBateria, TrechoBateria } from '../tipos';
 import {
   arredondar,
   decodificar,
@@ -37,6 +40,17 @@ export interface PontoLido extends PontoSerie {
 
 /** Hora em que cada teste foi marcado como feito, em segundos desde o início do log. */
 export type MarcasTrechos = Partial<Record<Exclude<TesteTrecho, 'parado'>, number>>;
+
+/**
+ * v0.12.0: os trechos de carga de cada bateria (de onde saem os números da CPU e da GPU): na Clássica,
+ * o CPU-Z e o FurMark 2; na Blender, o render do Blender na CPU e na GPU.
+ */
+export const TRECHOS_DE_CARGA: Readonly<
+  Record<TipoBateria, { cpu: Extract<TesteTrecho, 'cpuz' | 'blender-cpu'>; gpu: Extract<TesteTrecho, 'furmark' | 'blender-gpu'> }>
+> = {
+  classica: { cpu: 'cpuz', gpu: 'furmark' },
+  blender: { cpu: 'blender-cpu', gpu: 'blender-gpu' },
+};
 
 export interface DetalhesHwinfo {
   /** A série reduzida (no máximo ~600 pontos, média por janela), pro Comparar e a conferência. */
@@ -338,23 +352,36 @@ function subidaDeDisco(serie: readonly PontoLido[], b: Bloco): { inicio: number;
  * Quedas curtas (< 5 s, descontado o intervalo do log) não quebram um bloco. As `marcas` desempatam:
  * ganha o trecho que começou antes da marca e mais perto dela. Sem marca, a confiança é baixa.
  * Início e fim arredondados pra 0,1 s (o que vai pra rodada).
+ * v0.12.0: na bateria Blender, o bloco de carga da CPU vira `blender-cpu` e o da GPU `blender-gpu`
+ * (achados com as mesmas regras do CPU-Z e do FurMark 2, desempatados pelas marcas com esses nomes).
  */
-export function acharTrechos(serie: readonly PontoLido[], marcas: MarcasTrechos = {}): TrechoBateria[] {
-  return trechosBrutos(serie, marcas).map((t) => ({ ...t, inicio: arredondar(t.inicio, 1), fim: arredondar(t.fim, 1) }));
+export function acharTrechos(
+  serie: readonly PontoLido[],
+  marcas: MarcasTrechos = {},
+  bateria: TipoBateria = 'classica',
+): TrechoBateria[] {
+  return trechosBrutos(serie, marcas, intervaloDe(serie), bateria).map((t) => ({
+    ...t,
+    inicio: arredondar(t.inicio, 1),
+    fim: arredondar(t.fim, 1),
+  }));
 }
 
 /** O `acharTrechos` sem arredondar: os limites caem em cima dos pontos (pra tirar os números). */
 function trechosBrutos(
   serie: readonly PontoLido[],
   marcas: MarcasTrechos,
-  intervalo = intervaloDe(serie),
+  intervalo: number,
+  bateria: TipoBateria,
 ): TrechoBateria[] {
   const trechos: TrechoBateria[] = [];
+  const carga = TRECHOS_DE_CARGA[bateria];
 
-  // CPU-Z: o stress (o mais longo) e o bench (o bloco anterior, mais curto, até 10 min antes).
+  // CPU-Z (ou o Blender na CPU): o stress (o mais longo) e o bench (o bloco anterior, mais curto, até
+  // 10 min antes).
   const blocosCpu = blocos(serie, (p) => acima(p.cpuUso, 80) && abaixo(p.gpuUso, 30), MIN_CPUZ_S, intervalo);
   let cpuz: TrechoBateria | null = null;
-  const stress = escolherStress(blocosCpu, marcas.cpuz);
+  const stress = escolherStress(blocosCpu, marcas[carga.cpu]);
   if (stress) {
     const i = blocosCpu.indexOf(stress.bloco);
     const anterior = i > 0 ? blocosCpu[i - 1] : undefined;
@@ -365,21 +392,22 @@ function trechosBrutos(
         ? anterior
         : undefined;
     cpuz = {
-      teste: 'cpuz',
+      teste: carga.cpu,
       inicio: (bench ?? stress.bloco).inicio,
       fim: stress.bloco.fim,
       confianca: stress.confianca,
     };
   }
 
-  // FurMark 2: sem marca, o mais longo depois do CPU-Z (sem nenhum depois, o mais longo de todos).
+  // FurMark 2 (ou o Blender na GPU): sem marca, o mais longo depois do CPU-Z (sem nenhum depois, o mais
+  // longo de todos).
   const blocosGpu = blocos(serie, (p) => acima(p.gpuUso, 85), MIN_FURMARK_S, intervalo);
-  const furmarkEscolhido = escolher(blocosGpu, marcas.furmark, (c) => {
+  const furmarkEscolhido = escolher(blocosGpu, marcas[carga.gpu], (c) => {
     const depois = cpuz ? c.filter((b) => b.inicio >= (cpuz as TrechoBateria).fim) : c;
     return maisLongo(depois.length > 0 ? depois : c);
   });
   const furmark: TrechoBateria | null = furmarkEscolhido
-    ? { teste: 'furmark', inicio: furmarkEscolhido.bloco.inicio, fim: furmarkEscolhido.bloco.fim, confianca: furmarkEscolhido.confianca }
+    ? { teste: carga.gpu, inicio: furmarkEscolhido.bloco.inicio, fim: furmarkEscolhido.bloco.fim, confianca: furmarkEscolhido.confianca }
     : null;
 
   // Parado: o primeiro bloco calmo. Confiança alta quando vem antes dos testes de carga.
@@ -497,22 +525,43 @@ const NOME_TRECHO: Record<Exclude<TesteTrecho, 'parado'>, string> = {
   cpuz: 'do CPU-Z',
   furmark: 'do FurMark 2',
   crystaldiskmark: 'do CrystalDiskMark',
+  'blender-cpu': 'do Blender no processador',
+  'blender-gpu': 'do Blender na placa de vídeo',
 };
 
 const QUEDA_TEXTO: Record<Exclude<TesteTrecho, 'parado'>, string> = {
   cpuz: 'CPU acima de 80% com a GPU quieta',
   furmark: 'GPU acima de 85% por pelo menos 20 s',
   crystaldiskmark: 'um disco esquentando pelo menos 3 °C com a CPU e a GPU quietas',
+  'blender-cpu': 'CPU acima de 80% com a GPU quieta',
+  'blender-gpu': 'GPU acima de 85% por pelo menos 20 s',
 };
 
 export interface OpcoesHwinfo {
-  /** Hora em que cada teste foi marcado como feito na Nova rodada (desempata os trechos). */
+  /**
+   * Hora em que cada teste foi marcado como feito na Nova rodada (desempata os trechos). v0.12.0: na
+   * bateria Blender, as marcas `blender-cpu` e `blender-gpu`.
+   */
   marcas?: Partial<Record<Exclude<TesteTrecho, 'parado'>, Date>>;
   /**
    * v0.8.0 (Parte 2): os trechos conferidos à mão ("Confirmar trechos"), em segundos desde o início
-   * do log. No lugar dos achados: os números saem deles, com a confiança alta.
+   * do log. No lugar dos achados: os números saem deles, com a confiança alta. v0.12.0: na bateria
+   * Blender, os do `trechosDaBateriaBlender` (juntos com os achados por `juntarTrechosDoBlender`).
    */
   trechos?: readonly TrechoBateria[];
+  /**
+   * v0.12.0: a bateria do log. Blender: os trechos de carga são `blender-cpu` e `blender-gpu` (os
+   * números da CPU e da GPU saem deles). Sem a opção: a Blender quando os `trechos` dados têm um trecho
+   * do Blender; senão a Clássica.
+   */
+  bateria?: TipoBateria;
+}
+
+/** v0.12.0: a bateria da leitura: a das opções; sem ela, a dos trechos conferidos (com Blender, a Blender). */
+function bateriaDaLeitura(opcoes: OpcoesHwinfo): TipoBateria {
+  if (opcoes.bateria) return opcoes.bateria;
+  const doBlender = opcoes.trechos?.some((t) => t.teste === 'blender-cpu' || t.teste === 'blender-gpu');
+  return doBlender ? 'blender' : 'classica';
 }
 
 /**
@@ -645,15 +694,18 @@ export function lerHwinfo(bytes: Uint8Array, nome: string, opcoes: OpcoesHwinfo 
     marcas[teste] = (local - inicioMs) / 1000;
   }
   const intervalo = serie.length > 1 ? intervaloDe(serie) : null;
+  // v0.12.0: de que trechos saem os números da CPU e da GPU (CPU-Z e FurMark 2, ou o Blender).
+  const bateria = bateriaDaLeitura(opcoes);
+  const carga = TRECHOS_DE_CARGA[bateria];
   // Os números saem com os limites sem arredondar (o ponto da ponta, como o pico do disco no fim do
   // CrystalDiskMark, fica dentro); a rodada guarda os limites arredondados.
   const brutos = opcoes.trechos
     ? trechosConferidos(opcoes.trechos, (serie[serie.length - 1] as PontoLido).t)
-    : trechosBrutos(serie, marcas, intervalo ?? 0);
+    : trechosBrutos(serie, marcas, intervalo ?? 0, bateria);
   const trechos = brutos.map((t) => ({ ...t, inicio: arredondar(t.inicio, 1), fim: arredondar(t.fim, 1) }));
   const trecho = (t: TesteTrecho) => brutos.find((x) => x.teste === t);
 
-  for (const teste of ['cpuz', 'furmark', 'crystaldiskmark'] as const) {
+  for (const teste of [carga.cpu, carga.gpu, 'crystaldiskmark'] as const) {
     if (!trecho(teste)) {
       avisos.push(
         `Não achei o trecho ${NOME_TRECHO[teste]} no log (${QUEDA_TEXTO[teste]}): os números dele ficam de fora.`,
@@ -671,21 +723,23 @@ export function lerHwinfo(bytes: Uint8Array, nome: string, opcoes: OpcoesHwinfo 
   const parado = noTrecho(serie, trecho('parado'));
   por('tempParadoCpu', media(parado, 'tempCpu'));
   por('tempParadoGpu', media(parado, 'tempGpu'));
-  const cpuz = noTrecho(serie, trecho('cpuz'));
-  por('tempMaxCpu', maximo(cpuz, 'tempCpu'));
-  por('tempMediaCpu', media(cpuz, 'tempCpu'));
-  por('pptMaxCpu', maximo(cpuz, 'pptCpu'));
-  const furmark = noTrecho(serie, trecho('furmark'));
-  por('tempMaxGpu', maximo(furmark, 'tempGpu'));
-  por('hotspotMaxGpu', maximo(furmark, 'hotspot'));
-  por('potMaxGpu', maximo(furmark, 'potGpu'));
+  // CPU: do CPU-Z (Clássica) ou do render na CPU (Blender).
+  const naCpu = noTrecho(serie, trecho(carga.cpu));
+  por('tempMaxCpu', maximo(naCpu, 'tempCpu'));
+  por('tempMediaCpu', media(naCpu, 'tempCpu'));
+  por('pptMaxCpu', maximo(naCpu, 'pptCpu'));
+  // GPU: do FurMark 2 (Clássica) ou do render na GPU (Blender).
+  const naGpu = noTrecho(serie, trecho(carga.gpu));
+  por('tempMaxGpu', maximo(naGpu, 'tempGpu'));
+  por('hotspotMaxGpu', maximo(naGpu, 'hotspot'));
+  por('potMaxGpu', maximo(naGpu, 'potGpu'));
   por('tempMaxDisco', maximo(noTrecho(serie, trecho('crystaldiskmark')), 'tempDiscoMax'));
   // Estrangulamento: só nos trechos de carga. Sem nenhum trecho de carga achado, não há base pra
   // dizer que não estrangulou: fica ausente (como sem a coluna).
-  const temCarga = trecho('cpuz') || trecho('furmark') || trecho('crystaldiskmark');
+  const temCarga = trecho(carga.cpu) || trecho(carga.gpu) || trecho('crystaldiskmark');
   if (colunas.estrangCpu.length > 0 && temCarga) {
-    const carga = [...cpuz, ...furmark, ...noTrecho(serie, trecho('crystaldiskmark'))];
-    valores.estrangulou = carga.some((p) => p.estrangCpu) ? 1 : 0;
+    const pontosDeCarga = [...naCpu, ...naGpu, ...noTrecho(serie, trecho('crystaldiskmark'))];
+    valores.estrangulou = pontosDeCarga.some((p) => p.estrangCpu) ? 1 : 0;
   }
 
   const discos: string[] = [];

@@ -98,6 +98,13 @@ html[data-relatorio] body {
   color: var(--aviso);
 }
 
+/* v0.12.0: a bateria da rodada no cabeçalho ("bateria Blender"), na cor da marca da folha. */
+.rel-bateria {
+  border-color: var(--brand);
+  color: var(--brand-hi);
+  white-space: nowrap;
+}
+
 .rel-cab-meta {
   color: var(--muted);
 }

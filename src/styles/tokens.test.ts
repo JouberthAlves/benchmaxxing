@@ -141,6 +141,28 @@ describe('tokens dos temas (v0.10.0)', () => {
     expect(contraste(destaque, token(tema, '--eu-bg'))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(IDS_TEMAS)('%s: o texto de destaque da tela cheia do Blender (v0.12.0) ≥ 4,5:1 sobre --bg', (tema) => {
+    // No Mangá a tela cheia usa o vermelho mais escuro (Blender.css): o --brand-hi fica em 4,17:1 no papel.
+    const destaque = tema === 'manga' ? token(tema, '--manga-vermelho-texto') : token(tema, '--brand-hi');
+    expect(contraste(destaque, token(tema, '--bg'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('Mangá: os textos em --brand-hi da tela cheia do Blender trocam pelo vermelho mais escuro (Blender.css)', () => {
+    const css = readFileSync(path.resolve(import.meta.dirname, '../screens/NovaRodada/Blender.css'), 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      '',
+    );
+    const cores = new Map<string, string>();
+    for (const [, seletores = '', corpo = ''] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const cor = /(?:^|;)\s*color:\s*([^;]+)/.exec(corpo)?.[1]?.trim();
+      if (cor) for (const s of seletores.split(',')) cores.set(s.trim().replace(/\s+/g, ' '), cor);
+    }
+    for (const texto of ['.blender-tela-maxx', '.blender-cena--rodando .blender-cena-nome', '.blender-centro-dispositivo']) {
+      expect(cores.get(texto), texto).toBe('var(--brand-hi)');
+      expect(cores.get(`[data-tema='manga'] ${texto}`), texto).toBe('var(--manga-vermelho-texto)');
+    }
+  });
+
   it('as cores das peças: as do Padrão nos temas escuros (CPU amarela no OCCT e na Garagem); as do papel nos claros', () => {
     const PAPEL: Record<string, string> = {
       '--peca-cpu': '#c25510',

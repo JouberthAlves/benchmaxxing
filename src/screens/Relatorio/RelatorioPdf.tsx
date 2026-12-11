@@ -3,7 +3,15 @@ import { corPeca } from '../../components/corPeca';
 import { GraficoLinha, type SerieLinha } from '../../components/GraficoLinha';
 import { fmt } from '../../domain/formato';
 import { NOTA_MAXIMA, textoNotaGeral } from '../../domain/nota';
-import { eixoDoHistorico, linhaGerado, type PecaRelatorio, type Relatorio } from '../../domain/relatorio';
+import { NOME_BATERIA } from '../../domain/perfil';
+import {
+  eixoDoHistorico,
+  historicoMisturado,
+  linhaGerado,
+  textoDoPlacar,
+  type PecaRelatorio,
+  type Relatorio,
+} from '../../domain/relatorio';
 import './RelatorioPdf.css';
 
 /**
@@ -31,22 +39,30 @@ export function RelatorioPdf({ rel }: { rel: Relatorio }) {
   const corte = rel.historico.length - MAX_HISTORICO_PDF;
   const historico = rel.historico.filter((h, i) => i >= corte || h.atual);
   const foraDaTabela = rel.historico.length - historico.length;
+  // v0.12.0: com rodadas das duas baterias, a evolução da nota mostra só as da bateria do relatório
+  // (notas de baterias diferentes não se comparam); a tabela diz a bateria de cada uma.
+  const misturado = historicoMisturado(rel);
+  const daBateria = historico.filter((h) => h.bateria === rel.bateria);
+  const eixoNota = eixoDoHistorico(daBateria);
   const eixo = eixoDoHistorico(historico);
   const comTemperatura = historico.filter((h) => h.picoCpu !== null).length;
-  const ateOTopo = historico.every((h) => h.nota <= NOTA_MAXIMA);
+  const ateOTopo = daBateria.every((h) => h.nota <= NOTA_MAXIMA);
   const serieNota: SerieLinha[] = [
-    { id: 'nota', rotulo: 'Nota geral', cor: 'var(--brand)', valores: historico.map((h) => h.nota) },
+    { id: 'nota', rotulo: 'Nota geral', cor: 'var(--brand)', valores: daBateria.map((h) => h.nota) },
   ];
   const serieTemp: SerieLinha[] = [
     { id: 'cpu', rotulo: 'CPU', cor: 'var(--peca-temp)', valores: historico.map((h) => h.picoCpu) },
   ];
   const meta = [rel.iniciais, rel.geradoEm].filter((x): x is string => Boolean(x)).join(' · ');
+  const nomeBateria = NOME_BATERIA[rel.bateria];
 
   return (
     <article className="relatorio" aria-label="Relatório do Benchmaxxing">
       <header className="rel-cab">
         <p className="rel-cab-marca">
           <strong>Benchmaxxing · relatório</strong>
+          {/* v0.12.0: a bateria da rodada no cabeçalho. */}
+          <span className="selo rel-bateria">bateria {nomeBateria}</span>
           {rel.exemplo ? (
             <span className="selo rel-exemplo" title="Dados de exemplo, não são medição real">
               EXEMPLO
@@ -61,7 +77,7 @@ export function RelatorioPdf({ rel }: { rel: Relatorio }) {
         <div className="rel-geral-texto">
           <p className="rel-geral-de">
             {rel.geral.acimaDoTopo ? 'acima da escala de 10.000' : 'de 10.000'} · posição{' '}
-            <strong>{rel.geral.posicao}</strong> de {rel.geral.total} no placar
+            <strong>{rel.geral.posicao}</strong> de {rel.geral.total} {textoDoPlacar(rel.bateria)}
           </p>
           <p className="rel-rodada">
             {rel.rodada.nome} · {rel.rodada.data}
@@ -97,16 +113,20 @@ export function RelatorioPdf({ rel }: { rel: Relatorio }) {
 
       <div className="rel-graficos">
         <div className="rel-grafico">
-          <h2 className="rel-titulo">Evolução da nota</h2>
+          <h2 className="rel-titulo">{misturado ? `Evolução da nota (bateria ${nomeBateria})` : 'Evolução da nota'}</h2>
           <GraficoLinha
-            rodadas={eixo}
+            rodadas={eixoNota}
             series={serieNota}
             unidade="pts"
             melhor="maior"
             passoMinimo={100}
             teto={ateOTopo ? NOTA_MAXIMA : undefined}
             formatar={textoNotaGeral}
-            descricao="Nota geral de cada rodada, de 0 a 10.000, em ordem de data"
+            descricao={
+              misturado
+                ? `Nota geral de cada rodada da bateria ${nomeBateria}, de 0 a 10.000, em ordem de data`
+                : 'Nota geral de cada rodada, de 0 a 10.000, em ordem de data'
+            }
           />
         </div>
         <div className="rel-grafico">
@@ -168,6 +188,8 @@ export function RelatorioPdf({ rel }: { rel: Relatorio }) {
                 <td>{h.data}</td>
                 <td>
                   {h.nome}
+                  {/* v0.12.0: com as duas baterias no histórico, a de cada rodada. */}
+                  {misturado ? <span className="rel-mudo"> · {NOME_BATERIA[h.bateria]}</span> : null}
                   {h.completa ? null : <span className="rel-mudo"> (incompleta{h.faltou ? `: ${h.faltou}` : ''})</span>}
                 </td>
                 <td className="rel-dir rel-num">{h.texto}</td>

@@ -221,6 +221,13 @@ describe('notaCpuBlender', () => {
     expect(fora.selo).toBe('sem-dado');
     expect(fora.explicacao).toBe('Falta o Blender no processador, e o processador está fora da base Blender.');
   });
+
+  it('build (ou o seu PC pela base) sem referência: o texto não fala de rodada', () => {
+    const naBase = notaCpuBlender({ ref: null, modelo: 'x', nomeBase: 'Ryzen 5 2600', build: true }, BB);
+    expect(naBase.selo).toBe('sem-dado');
+    expect(naBase.explicacao).toBe('A base Blender não tem o Ryzen 5 2600.');
+    expect(notaCpuBlender({ ref: null, modelo: 'x', build: true }, BB).explicacao).toBe('O processador está fora da base Blender.');
+  });
 });
 
 describe('notaGpuBlender', () => {
@@ -309,6 +316,11 @@ describe('notaGpuBlender', () => {
     expect(notaGpuBlender({ ref: null, modelo: 'x' }, BB).explicacao).toBe(
       'Falta o Blender na placa de vídeo, e a placa de vídeo está fora da base Blender.',
     );
+    // Build (ou o seu PC pela base): sem rodada, o texto não fala dela.
+    expect(notaGpuBlender({ ref: null, modelo: 'x', nomeBase: 'GeForce RTX 3060 12 GB', build: true }, BB).explicacao).toBe(
+      'A base Blender não tem a GeForce RTX 3060 12 GB.',
+    );
+    expect(notaGpuBlender({ ref: null, modelo: 'x', build: true }, BB).explicacao).toBe('A placa de vídeo está fora da base Blender.');
   });
 
   it('as constantes de texto', () => {

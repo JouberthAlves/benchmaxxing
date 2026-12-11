@@ -9,11 +9,15 @@ import { estiloCorPeca } from '../../components/corPeca';
 import { NotaSemRodada } from '../../components/EstadoVazio';
 import { Odometro } from '../../components/Odometro';
 import { Painel } from '../../components/Painel';
+import { SeloBateria } from '../../components/SeloBateria';
 import { SelosNota } from '../../components/SeloNota';
 import { AltitudeTema, CarimboTema } from '../../components/tema/DetalhesTema';
 import { useNotasDaTela } from '../../dados';
 import { emOrdemDeData, modeloDaNota, rodadaPorId, selosDaNota, titulosDosSelos } from '../../data/derivados';
 import { CERTIFICACOES } from '../../data/exemplo';
+import { BASE_BLENDER } from '../../domain/blender/baseBlenderDados';
+import { textoFonteBlender } from '../../domain/blender/baseBlender';
+import { VERSAO_BLENDER } from '../../domain/blender/tipos';
 import { fmt } from '../../domain/formato';
 import {
   CHIPSETS,
@@ -31,8 +35,9 @@ import {
   type NotaDaRodada,
 } from '../../domain/nota';
 import { BASE } from '../../domain/base';
+import { bateriaDe } from '../../domain/perfil';
 import { dataLocalIso, montarRelatorio, nomeDoArquivo, relatorioEmMarkdown } from '../../domain/relatorio';
-import type { NotaPeca, Rodada, SpecsPerfil } from '../../domain/tipos';
+import type { NotaPeca, Rodada, SpecsPerfil, TipoBateria } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
 import { usePlataforma } from '../../platform/plataforma';
 import { useTema } from '../../tema';
@@ -43,15 +48,25 @@ interface Props {
 }
 
 const fmtFator = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtAte2 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
 /** A frase termina em ponto (a do "Poucos resultados…" já vem com ele). */
 function comPonto(texto: string): string {
   return texto.endsWith('.') ? texto : `${texto}.`;
 }
 
+/** "Rodada 4 · driver novo (Blender, incompleta)": v0.12.0, a rodada Blender ganha a marca no seletor. */
+function rotuloDaRodada(r: Rodada): string {
+  const marcas = [bateriaDe(r) === 'blender' ? 'Blender' : null, r.completa ? null : 'incompleta'].filter(
+    (m): m is string => m !== null,
+  );
+  return marcas.length > 0 ? `${r.nome} (${marcas.join(', ')})` : r.nome;
+}
+
 /**
  * Nota do seu PC (v0.9.0): a mesma tela nos dois modos. A rodada escolhida (padrão: a última), a
  * geral no odômetro e a nota de cada peça, calculada das medições da rodada e da base de peças.
+ * v0.12.0: a nota sai pela bateria da rodada; a da bateria Blender ganha o selo "bateria Blender".
  */
 export function Nota({ rodadaInicial }: Props) {
   const { rodadas, exemplo, notas } = useNotasDaTela();
@@ -86,13 +101,17 @@ export function Nota({ rodadaInicial }: Props) {
   }
 
   const textoGeral = textoNotaGeral(nota.geral);
+  const bateria = bateriaDe(rodada);
 
   return (
     <div className="tela">
       <Painel exemplo={exemplo} rotulo="Nota do seu PC" className="nota-cab">
         <div className="nota-cab-grade">
           <div className="nota-cab-valor">
-            <h1 className="nota-cab-titulo">Nota do seu PC</h1>
+            <div className="nota-cab-titulo-linha">
+              <h1 className="nota-cab-titulo">Nota do seu PC</h1>
+              {bateria === 'blender' ? <SeloBateria bateria={bateria} /> : null}
+            </div>
             <p className="nota-cab-numero">
               <Odometro
                 key={rodada.id}
@@ -117,7 +136,7 @@ export function Nota({ rodadaInicial }: Props) {
               aoMudar={setRodadaId}
               opcoes={ordenadas.map((r) => ({
                 valor: r.id,
-                rotulo: `${r.nome}${r.completa ? '' : ' (incompleta)'}`,
+                rotulo: rotuloDaRodada(r),
               }))}
             />
             <Exportar rodada={rodada} nota={nota} rodadas={rodadas} notas={notas} exemplo={exemplo} />
@@ -136,7 +155,7 @@ export function Nota({ rodadaInicial }: Props) {
           </ul>
         </Painel>
 
-        <ComoECalculada />
+        <ComoECalculada bateria={bateria} />
       </div>
     </div>
   );
@@ -313,16 +332,28 @@ function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
   );
 }
 
-/** Pesos, a escala pela raiz e as tabelas das peças sem bench (RAM, placa-mãe e fonte). */
-function ComoECalculada() {
+/**
+ * Pesos, a escala pela raiz e as tabelas das peças sem bench (RAM, placa-mãe e fonte). v0.12.0: numa
+ * rodada da bateria Blender, de onde saem as notas do processador e da placa de vídeo.
+ */
+function ComoECalculada({ bateria = 'classica' }: { bateria?: TipoBateria }) {
   const degrausRam = [4, 8, 16, 32, 64];
   const velocidades = [2666, 3200, 3600, 4800, 6000];
+  const { cpu, gpu } = BASE_BLENDER.ancoras;
   return (
     <Painel titulo="Como a nota é calculada">
       <p className="nota-formula">
         Nota geral = soma de (peso × nota de cada item) ÷ soma dos pesos. Item sem dado fica de fora e os pesos dos outros
         são reescalados.
       </p>
+      {bateria === 'blender' ? (
+        <p className="nota-formula">
+          Bateria Blender: processador e placa de vídeo pelas amostras por minuto do Blender {VERSAO_BLENDER} (a soma de
+          monster, junkshop e classroom), contra o topo da base Blender: {fmtAte2.format(cpu.valor)} no processador e{' '}
+          {fmtAte2.format(gpu.valor)} na placa de vídeo ({textoFonteBlender(BASE_BLENDER)}). Disco, RAM, fonte e placa-mãe
+          seguem as regras da Clássica; a temperatura é o pico do render do Blender no processador.
+        </p>
+      ) : null}
       <table className="tabela nota-pesos">
         <caption className="sr-only">Pesos de cada item na nota geral</caption>
         <thead>

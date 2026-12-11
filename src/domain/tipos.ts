@@ -1,3 +1,8 @@
+import type { TipoBateria, TipoDispositivoGpu } from './blender/tipos';
+
+/** v0.12.0: a bateria de testes (a Clássica ou a Blender), daqui pra quem já importa os tipos da raiz. */
+export type { TipoBateria } from './blender/tipos';
+
 export type TipoPeca = 'cpu' | 'gpu' | 'armazenamento' | 'ram' | 'fonte' | 'placa';
 
 /** Itens que recebem nota: as peças mais a temperatura. */
@@ -37,15 +42,25 @@ export interface Specs {
   armazenamento: Armazenamento[];
 }
 
+/** v0.12.0: o Blender no processador e na placa de vídeo (os `BENCH_BLENDER` de `blender/tipos.ts`). */
+export type IdBenchBlender = 'blender-cpu' | 'blender-gpu';
+
 /**
  * v0.4.0: o Cyberpunk 2077 saiu da bateria e virou um jogo acompanhado (ver MedicaoJogo).
  * v0.8.0: o Cinebench 2024 saiu da bateria (processador só com o CPU-Z); 'cinebench2024' continua
  * aqui só pra ler rodada antiga (exemplo ou salva).
+ * v0.12.0: os dois do Blender, que só aparecem nas rodadas da bateria Blender.
  */
-export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo';
+export type IdBench = 'cinebench2024' | 'cpuz' | 'furmark2' | 'crystaldiskmark' | 'hwinfo' | IdBenchBlender;
 
-/** Os testes que a Nova rodada pede (v0.8.0): a bateria sem o Cinebench. */
-export type IdBateria = Exclude<IdBench, 'cinebench2024'>;
+/**
+ * Os testes que a Nova rodada pede na bateria Clássica (v0.8.0): sem o Cinebench. v0.12.0: e sem o
+ * Blender (os mapas por teste da Clássica continuam os mesmos 4).
+ */
+export type IdBateria = Exclude<IdBench, 'cinebench2024' | IdBenchBlender>;
+
+/** v0.12.0: os testes que uma rodada da bateria Blender guarda (o Blender vira dois: CPU e GPU). */
+export type IdBateriaBlender = 'hwinfo' | IdBenchBlender | 'crystaldiskmark';
 
 /**
  * Um ponto do log do HWiNFO (v0.8.0): `t` em segundos desde o início do log; cada sensor em null
@@ -65,8 +80,11 @@ export interface PontoSerie {
   estrangCpu: boolean;
 }
 
-/** O teste a que cada trecho do log do HWiNFO pertence (`parado` = a base de temperatura). */
-export type TesteTrecho = 'parado' | 'cpuz' | 'furmark' | 'crystaldiskmark';
+/**
+ * O teste a que cada trecho do log do HWiNFO pertence (`parado` = a base de temperatura). v0.12.0: o
+ * render do Blender no processador e na placa de vídeo (os números saem deles como do CPU-Z e do FurMark).
+ */
+export type TesteTrecho = 'parado' | 'cpuz' | 'furmark' | 'crystaldiskmark' | 'blender-cpu' | 'blender-gpu';
 
 /** Trecho do log achado pra um teste, em segundos desde o início do log. */
 export interface TrechoBateria {
@@ -77,15 +95,35 @@ export interface TrechoBateria {
   confianca: 'alta' | 'baixa';
 }
 
+/**
+ * v0.12.0: de onde saiu um resultado do Blender rodado pelo app (`blender-cpu`/`blender-gpu`). O
+ * digitado não tem (a pessoa só digita as amostras por minuto).
+ */
+export interface InfoBlender {
+  /** O dispositivo como o launcher disse, sem " (Display)" ("AMD Ryzen 7 5700X 8-Core Processor"). */
+  dispositivo: string;
+  /** O `--device-type`: CPU no `blender-cpu`; OPTIX, HIP ou ONEAPI no `blender-gpu`. */
+  backend: 'CPU' | TipoDispositivoGpu;
+  /** A versão do Blender que rodou ("4.5.0"). */
+  versao: string;
+}
+
 export interface ResultadoBench {
   bench: IdBench;
+  /** v0.12.0: o Blender rodado pelo app grava `importado` (os números saem da saída do launcher). */
   origem: 'importado' | 'digitado';
+  /**
+   * v0.12.0, no Blender: as amostras por minuto de cada cena que terminou (`monster`, `junkshop`,
+   * `classroom`) e `pontos` (a soma das 3), como o `valoresDoResultado`.
+   */
   valores: Record<string, number>;
   arquivo?: string;
   /** v0.8.0, só do HWiNFO importado: a série reduzida do log (pro Comparar). */
   serie?: PontoSerie[];
   /** v0.8.0, só do HWiNFO importado: o trecho de cada teste no log. */
   trechos?: TrechoBateria[];
+  /** v0.12.0, só no Blender rodado pelo app: o dispositivo, o backend e a versão do Blender. */
+  blender?: InfoBlender;
 }
 
 export interface Condicoes {
@@ -146,6 +184,11 @@ export interface Rodada {
    * Rodadas de antes da 0.9.0 não têm: a nota usa o perfil atual.
    */
   pecas?: SpecsPerfil;
+  /**
+   * v0.12.0: a bateria da rodada (a do perfil na hora de salvar). Sem o campo: a Clássica (as rodadas
+   * de antes da 0.12.0). Os resultados são sempre da bateria da rodada (a conferência recusa misturar).
+   */
+  bateria?: TipoBateria;
 }
 
 /**
@@ -289,4 +332,9 @@ export interface Perfil {
   preparacao?: Preparacao;
   /** v0.10.0: o tema escolhido no Meu PC (sem o campo: 'padrao'). Campo opcional: a versão continua 1. */
   tema?: IdTema;
+  /**
+   * v0.12.0: a bateria escolhida na aba Configurações (sem o campo: 'classica'). Campo opcional: a
+   * versão continua 1.
+   */
+  bateria?: TipoBateria;
 }

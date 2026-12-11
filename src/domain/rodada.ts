@@ -2,15 +2,23 @@
  * Rodada salva (v0.7.0): `montarRodada` junta o que a pessoa fez na Nova rodada numa `Rodada`, e
  * `ehRodada`/`conferirRodada` conferem uma rodada que chega de fora (o processo principal do
  * Electron confere tudo que vem do renderer). Sem DOM e sem Electron: o main e o renderer usam.
+ * v0.12.0: a bateria da rodada (`bateria`, sem o campo = Clássica) e os resultados do Blender
+ * (`blender-cpu`/`blender-gpu`, rodados pelo app ou digitados).
  */
+import { valoresDoResultado } from './blender/resultado';
+import { CENAS_BLENDER, type AlvoBlender, type CenaBlender, type ResultadoBlender } from './blender/tipos';
 import { lerNumero } from './formato';
+import { arredondar } from './importar/comum';
 import { ehResolucao } from './jogos';
 import { ehMudancas, limparMudancas, normalizarMudancas } from './mudancas';
-import { ehListaDensa, ehNumero, ehObjeto, ehSpecsPerfil, limparSpecsPerfil } from './perfil';
+import { bateriaDe, ehListaDensa, ehNumero, ehObjeto, ehSpecsPerfil, ehTipoBateria, limparSpecsPerfil } from './perfil';
 import type {
   Condicoes,
   IdBateria,
+  IdBateriaBlender,
   IdBench,
+  IdBenchBlender,
+  InfoBlender,
   JogoAcompanhado,
   MedicaoJogo,
   Mudancas,
@@ -20,17 +28,53 @@ import type {
   Rodada,
   SpecsPerfil,
   TesteTrecho,
+  TipoBateria,
   TrechoBateria,
 } from './tipos';
 
 /**
- * Os 4 testes da bateria (v0.8.0, sem o Cinebench), na ordem em que rodam. Rodada completa = os 4
- * feitos.
+ * Os 4 testes da bateria Clássica (v0.8.0, sem o Cinebench), na ordem em que rodam. Rodada completa =
+ * os 4 feitos.
  */
 export const IDS_BENCH: readonly IdBateria[] = ['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark'];
 
-/** Todos os ids que uma rodada gravada pode ter: a bateria e o 'cinebench2024' das rodadas antigas. */
-export const IDS_BENCH_CONHECIDOS: readonly IdBench[] = [...IDS_BENCH, 'cinebench2024'];
+/**
+ * v0.12.0: os 4 testes que uma rodada da bateria Blender guarda, na ordem em que rodam (o item Blender
+ * da Nova rodada vira dois: o processador e a placa de vídeo). Rodada completa = os 4.
+ */
+export const IDS_BENCH_BLENDER: readonly IdBateriaBlender[] = ['hwinfo', 'blender-cpu', 'blender-gpu', 'crystaldiskmark'];
+
+/**
+ * Todos os ids que uma rodada gravada pode ter: as duas baterias (v0.12.0) e o 'cinebench2024' das
+ * rodadas antigas.
+ */
+export const IDS_BENCH_CONHECIDOS: readonly IdBench[] = [...IDS_BENCH, 'cinebench2024', 'blender-cpu', 'blender-gpu'];
+
+/** v0.12.0: os testes de cada bateria (os que a rodada completa tem), na ordem em que rodam. */
+export function idsDaBateria(bateria: TipoBateria): readonly IdBench[] {
+  return bateria === 'blender' ? IDS_BENCH_BLENDER : IDS_BENCH;
+}
+
+/** v0.12.0: os ids que uma rodada de cada bateria pode guardar (a Clássica, também o Cinebench das antigas). */
+const ACEITOS_NA_BATERIA: Readonly<Record<TipoBateria, readonly IdBench[]>> = {
+  classica: [...IDS_BENCH, 'cinebench2024'],
+  blender: IDS_BENCH_BLENDER,
+};
+
+/**
+ * v0.12.0: o `bench` que cada alvo do Blender grava (os `BENCH_BLENDER` de `blender/tipos.ts`, com o
+ * tipo do `IdBench`; um teste confere que são os mesmos).
+ */
+export const BENCH_DO_ALVO: Readonly<Record<AlvoBlender, IdBenchBlender>> = { cpu: 'blender-cpu', gpu: 'blender-gpu' };
+
+/** v0.12.0: teto da versão do Blender guardada no resultado ("4.5.0"). */
+const MAX_VERSAO_BLENDER = 20;
+
+/** v0.12.0: o backend que cada `bench` do Blender aceita. */
+const BACKENDS_DO_BENCH: Readonly<Record<IdBenchBlender, readonly string[]>> = {
+  'blender-cpu': ['CPU'],
+  'blender-gpu': ['OPTIX', 'HIP', 'ONEAPI'],
+};
 
 /**
  * Teto da rodada gravada, em caracteres do JSON. Sem o log do HWiNFO, uma rodada fica em poucos KB;
@@ -75,6 +119,28 @@ export interface EstadoJogoRodada extends EstadoTeste {
   rayTracing?: boolean;
 }
 
+/**
+ * v0.12.0: o início e o fim de um alvo do Blender rodado pelo app, em ISO (as marcas pro log do HWiNFO:
+ * `execucoesDoBlender` → `trechosDaBateriaBlender`).
+ */
+export interface ExecucaoBlender {
+  alvo: AlvoBlender;
+  inicio: string;
+  fim: string;
+}
+
+/**
+ * v0.12.0: o item Blender da Nova rodada (só na bateria Blender).
+ * - `rodado`: o app rodou o launcher. O resultado de cada alvo é o do `montarResultado` (null = o alvo
+ *   não rodou ou nenhuma cena terminou); `execucoes` = o início e o fim de cada alvo que rodou.
+ * - `digitado`: as amostras por minuto de cada cena, como digitadas ("84,6"), no processador e na placa
+ *   de vídeo (no navegador ou com "Dados de exemplo"). A pontuação é a soma das 3, como no `montarResultado`.
+ */
+export type EstadoBlender =
+  | { estado: 'pendente' }
+  | { estado: 'rodado'; cpu: ResultadoBlender | null; gpu: ResultadoBlender | null; execucoes: ExecucaoBlender[] }
+  | { estado: 'digitado'; valores: Partial<Record<AlvoBlender, Partial<Record<CenaBlender, string>>>> };
+
 export interface EntradaRodada {
   /** `crypto.randomUUID()` (vem de fora pra função continuar pura). */
   id: string;
@@ -83,6 +149,10 @@ export interface EntradaRodada {
   nome: string;
   /** Quantas rodadas já estão salvas (N = isso + 1). */
   quantasSalvas: number;
+  /**
+   * O estado de cada teste de arquivo ou digitado. v0.12.0: na bateria Blender só o HWiNFO e o
+   * CrystalDiskMark contam daqui (o Blender vem de `blender`); na Clássica, `blender` não conta.
+   */
   bateria: Partial<Record<IdBench, EstadoTeste>>;
   /** "Versão do programa" de cada teste (opcional). */
   versoes?: Partial<Record<IdBench, string>>;
@@ -98,6 +168,13 @@ export interface EntradaRodada {
    * com elas). Sem isto, a rodada sai sem `pecas` (como as de antes da 0.9.0).
    */
   pecas?: SpecsPerfil;
+  /**
+   * v0.12.0: a bateria do perfil (`bateriaDe(perfil)`). A rodada grava o campo `bateria` quando ele vem;
+   * sem ele, a rodada sai como as de antes (Clássica, sem o campo).
+   */
+  tipoBateria?: TipoBateria;
+  /** v0.12.0, só na bateria Blender: o item Blender (rodado pelo app ou digitado). */
+  blender?: EstadoBlender;
 }
 
 function dois(n: number): string {
@@ -183,6 +260,89 @@ export function cyberpunkServeDeBase(m: MedicaoJogo): boolean {
   return m.origem === 'importado' && m.rayTracing === false && ehPresetAltoDoArquivo(m.presetDoArquivo);
 }
 
+/* ------------------------------------------------------------------ */
+/* Blender (v0.12.0)                                                   */
+/* ------------------------------------------------------------------ */
+
+const positivo = (n: number | undefined): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
+
+/** As amostras por minuto de cada cena (só as positivas) e, com as 3, `pontos` = a soma (2 casas). */
+function valoresDasCenas(porCena: Partial<Record<CenaBlender, number>>): Record<string, number> {
+  const valores: Record<string, number> = {};
+  for (const cena of CENAS_BLENDER) {
+    const n = porCena[cena];
+    if (positivo(n)) valores[cena] = n;
+  }
+  if (CENAS_BLENDER.every((cena) => valores[cena] !== undefined)) {
+    valores.pontos = arredondar(
+      CENAS_BLENDER.reduce((soma, cena) => soma + (valores[cena] as number), 0),
+      2,
+    );
+  }
+  return valores;
+}
+
+/**
+ * O dispositivo, o backend e a versão de um resultado rodado pelo app; null quando o backend não é o do
+ * alvo (CPU no processador; OptiX, HIP ou oneAPI na placa) ou falta o dispositivo ou a versão.
+ */
+function infoDoResultado(r: ResultadoBlender, bench: IdBenchBlender): InfoBlender | null {
+  const texto = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const backend = r.tipoDispositivo;
+  const dispositivo = texto(r.dispositivo, MAX_TEXTO_RODADA);
+  const versao = texto(r.versaoBlender, MAX_VERSAO_BLENDER);
+  if (!BACKENDS_DO_BENCH[bench].includes(backend) || dispositivo === '' || versao === '') return null;
+  return { dispositivo, backend: backend as InfoBlender['backend'], versao };
+}
+
+/**
+ * O resultado de um alvo do item Blender. Rodado: os valores do `valoresDoResultado` (só as cenas
+ * conhecidas e os números positivos), origem `importado` e o dispositivo, o backend e a versão.
+ * Digitado: as amostras por minuto digitadas e a soma, origem `digitado`. Sem nenhuma cena: nada.
+ */
+function resultadoDoBlender(estado: EstadoBlender | undefined, alvo: AlvoBlender): ResultadoBench | null {
+  if (!estado || estado.estado === 'pendente') return null;
+  const bench = BENCH_DO_ALVO[alvo];
+  if (estado.estado === 'digitado') {
+    const digitados = estado.valores[alvo] ?? {};
+    const porCena: Partial<Record<CenaBlender, number>> = {};
+    for (const cena of CENAS_BLENDER) {
+      const texto = digitados[cena];
+      const n = typeof texto === 'string' ? lerNumero(texto.trim()) : null;
+      if (n !== null) porCena[cena] = n;
+    }
+    const valores = valoresDasCenas(porCena);
+    return Object.keys(valores).length > 0 ? { bench, origem: 'digitado', valores } : null;
+  }
+  const r = estado[alvo];
+  if (!r || !Array.isArray(r.cenas)) return null;
+  const lidos = valoresDoResultado(r);
+  const valores = valoresDasCenas(Object.fromEntries(CENAS_BLENDER.map((cena) => [cena, lidos[cena]])));
+  if (Object.keys(valores).length === 0) return null;
+  // Com as 3 cenas, a pontuação é a do resultado (`montarResultado`): sem ela (as cenas não rodaram
+  // todas no mesmo dispositivo), a rodada fica sem `pontos`.
+  if (valores.pontos !== undefined) {
+    if (positivo(lidos.pontos)) valores.pontos = lidos.pontos;
+    else delete valores.pontos;
+  }
+  const info = infoDoResultado(r, bench);
+  return { bench, origem: 'importado', valores, ...(info ? { blender: info } : {}) };
+}
+
+/**
+ * v0.12.0: as execuções do Blender rodado pelo app como `Date`, pro `trechosDaBateriaBlender` (hora que
+ * não dá pra ler fica de fora). Item pendente ou digitado: nenhuma.
+ */
+export function execucoesDoBlender(e: EstadoBlender | undefined): { alvo: AlvoBlender; inicio: Date; fim: Date }[] {
+  if (e?.estado !== 'rodado' || !Array.isArray(e.execucoes)) return [];
+  return e.execucoes.flatMap((x) => {
+    if (x.alvo !== 'cpu' && x.alvo !== 'gpu') return [];
+    const inicio = new Date(x.inicio);
+    const fim = new Date(x.fim);
+    return Number.isNaN(inicio.getTime()) || Number.isNaN(fim.getTime()) ? [] : [{ alvo: x.alvo, inicio, fim }];
+  });
+}
+
 /**
  * Monta a `Rodada` a partir da Nova rodada. Teste digitado leva os números digitados (e o nome do
  * arquivo, se também foi solto um); importado (v0.8.0) leva os números lidos do arquivo, com as
@@ -190,11 +350,19 @@ export function cyberpunkServeDeBase(m: MedicaoJogo): boolean {
  * medições (FPS médio, 1% low, 0,1% low e mínimo): um jogo com só parte delas não tem medição (o
  * arquivo vai pra pasta da rodada do mesmo jeito). Jogo importado (v0.11.0) leva também o preset e o
  * ray tracing que o arquivo diz, quando diz.
+ * v0.12.0: grava a `bateria` quando ela vem (`tipoBateria`). Na Blender, os testes são o HWiNFO, o
+ * Blender (CPU e GPU, do item `blender`) e o CrystalDiskMark; o CPU-Z e o FurMark 2 não entram.
  */
 export function montarRodada(e: EntradaRodada): Rodada {
+  const tipoBateria = e.tipoBateria ?? 'classica';
   const resultados: ResultadoBench[] = [];
   const versoesProgramas: Partial<Record<IdBench, string>> = {};
-  for (const bench of IDS_BENCH) {
+  for (const bench of idsDaBateria(tipoBateria)) {
+    if (bench === 'blender-cpu' || bench === 'blender-gpu') {
+      const r = resultadoDoBlender(e.blender, bench === 'blender-cpu' ? 'cpu' : 'gpu');
+      if (r) resultados.push(r);
+      continue;
+    }
     const estado = e.bateria[bench];
     if (!feito(estado)) continue;
     const arquivo = arquivoDe(estado);
@@ -246,10 +414,11 @@ export function montarRodada(e: EntradaRodada): Rodada {
     nome,
     condicoes,
     resultados,
-    completa: completaPelosTestes(resultados),
+    completa: completaPelosTestes(resultados, tipoBateria),
     jogos,
     mudancas: e.quantasSalvas === 0 ? { tipo: 'linhaDeBase' } : normalizarMudancas(e.mudancas),
     ...(e.pecas ? { pecas: limparSpecsPerfil(e.pecas) } : {}),
+    ...(e.tipoBateria ? { bateria: e.tipoBateria } : {}),
   };
 }
 
@@ -301,7 +470,7 @@ function ehCondicoes(v: unknown): v is Condicoes {
 }
 
 const CAMPOS_PONTO = ['cpuUso', 'gpuUso', 'tempCpu', 'tempGpu', 'hotspot', 'pptCpu', 'potGpu', 'tempDiscoMax'] as const;
-const TESTES_TRECHO: readonly TesteTrecho[] = ['parado', 'cpuz', 'furmark', 'crystaldiskmark'];
+const TESTES_TRECHO: readonly TesteTrecho[] = ['parado', 'cpuz', 'furmark', 'crystaldiskmark', 'blender-cpu', 'blender-gpu'];
 
 function ehPonto(v: unknown): v is PontoSerie {
   return (
@@ -323,6 +492,25 @@ function ehTrecho(v: unknown): v is TrechoBateria {
   );
 }
 
+/** Texto com algo além de espaço, até `max` caracteres. */
+function ehTextoCheio(v: unknown, max: number): v is string {
+  return ehTexto(v, max) && v.trim() !== '';
+}
+
+/**
+ * v0.12.0: o dispositivo, o backend e a versão de um resultado do Blender: só num `blender-cpu` (backend
+ * CPU) ou `blender-gpu` (OPTIX, HIP ou ONEAPI), com o dispositivo e a versão em texto.
+ */
+function ehInfoBlender(v: unknown, bench: IdBench): v is InfoBlender {
+  if (!ehObjeto(v) || (bench !== 'blender-cpu' && bench !== 'blender-gpu')) return false;
+  return (
+    typeof v.backend === 'string' &&
+    BACKENDS_DO_BENCH[bench].includes(v.backend) &&
+    ehTextoCheio(v.dispositivo, MAX_TEXTO_RODADA) &&
+    ehTextoCheio(v.versao, MAX_VERSAO_BLENDER)
+  );
+}
+
 function ehResultado(v: unknown): v is ResultadoBench {
   return (
     ehObjeto(v) &&
@@ -333,7 +521,9 @@ function ehResultado(v: unknown): v is ResultadoBench {
     ehTextoOpcional(v.arquivo) &&
     (v.serie === undefined ||
       (ehListaDensa(v.serie) && v.serie.length <= MAX_PONTOS_SERIE_RODADA && v.serie.every(ehPonto))) &&
-    (v.trechos === undefined || (ehListaDensa(v.trechos) && v.trechos.length <= 10 && v.trechos.every(ehTrecho)))
+    (v.trechos === undefined || (ehListaDensa(v.trechos) && v.trechos.length <= 10 && v.trechos.every(ehTrecho))) &&
+    // v0.12.0: opcional, só nos resultados do Blender rodado pelo app.
+    (v.blender === undefined || ehInfoBlender(v.blender, v.bench as IdBench))
   );
 }
 
@@ -358,15 +548,22 @@ function ehMedicao(v: unknown): v is MedicaoJogo {
   );
 }
 
-/** Confere a forma da rodada inteira (o que vem do renderer, do banco ou de um arquivo). */
+/**
+ * Confere a forma da rodada inteira (o que vem do renderer, do banco ou de um arquivo). v0.12.0: a
+ * `bateria` é opcional (sem ela, a Clássica) e todo resultado tem de ser da bateria da rodada: Blender
+ * numa rodada Clássica (ou CPU-Z, FurMark 2 e Cinebench numa Blender) recusa a rodada.
+ */
 export function ehRodada(dado: unknown): dado is Rodada {
   if (!ehObjeto(dado)) return false;
-  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas, pecas } = dado;
+  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas, pecas, bateria } = dado;
   if (typeof id !== 'string' || !ID_VALIDO.test(id)) return false;
   if (typeof data !== 'string' || !DATA_VALIDA.test(data)) return false;
   if (!ehTexto(nome, MAX_NOME_RODADA) || nome.trim() === '') return false;
   if (typeof completa !== 'boolean' || !ehCondicoes(condicoes)) return false;
+  if (bateria !== undefined && !ehTipoBateria(bateria)) return false;
   if (!ehListaDensa(resultados) || !resultados.every(ehResultado)) return false;
+  const aceitos = ACEITOS_NA_BATERIA[bateriaDe(dado)];
+  if (!resultados.every((r) => aceitos.includes(r.bench))) return false;
   // Um resultado por teste.
   if (new Set(resultados.map((r) => r.bench)).size !== resultados.length) return false;
   // v0.8.0 (Parte 3): opcional (as rodadas de antes não têm).
@@ -376,14 +573,33 @@ export function ehRodada(dado: unknown): dado is Rodada {
   return jogos === undefined || (ehListaDensa(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
 }
 
-/** Rodada completa = os 4 testes da bateria de hoje feitos (o Cinebench das rodadas antigas não conta). */
-export function completaPelosTestes(resultados: readonly Pick<ResultadoBench, 'bench'>[]): boolean {
-  return IDS_BENCH.every((b) => resultados.some((x) => x.bench === b));
+/**
+ * v0.12.0: o teste conta como feito? Blender (CPU ou GPU) só com a pontuação (as 3 cenas no mesmo
+ * dispositivo): sem ela (faltou uma cena, ou as cenas rodaram em dispositivos diferentes) a nota sai
+ * pela base e a rodada fica incompleta. Os outros testes, sempre (um teste digitado traz os campos dele).
+ */
+export function testeFeito(x: Pick<ResultadoBench, 'bench' | 'valores'>): boolean {
+  if (x.bench !== 'blender-cpu' && x.bench !== 'blender-gpu') return true;
+  const p = x.valores.pontos;
+  return typeof p === 'number' && Number.isFinite(p) && p > 0;
+}
+
+/**
+ * Rodada completa = os 4 testes da bateria de hoje feitos (o Cinebench das rodadas antigas não conta).
+ * v0.12.0: os da bateria da rodada (na Blender: HWiNFO, Blender na CPU e na GPU e CrystalDiskMark), cada
+ * um feito pelo `testeFeito` (o Blender sem a pontuação não conta).
+ */
+export function completaPelosTestes(
+  resultados: readonly Pick<ResultadoBench, 'bench' | 'valores'>[],
+  bateria: TipoBateria = 'classica',
+): boolean {
+  return idsDaBateria(bateria).every((b) => resultados.some((x) => x.bench === b && testeFeito(x)));
 }
 
 /**
  * Cópia só com os campos da `Rodada` (quem chama já conferiu com `ehRodada`): extras não vão pro banco.
- * O `completa` é recalculado pelos testes (`completaPelosTestes`).
+ * O `completa` é recalculado pelos testes (`completaPelosTestes`, pela bateria da rodada). v0.12.0:
+ * copia a `bateria` e, nos resultados do Blender, o dispositivo, o backend e a versão.
  */
 export function limparRodada(r: Rodada): Rodada {
   const c = r.condicoes;
@@ -426,10 +642,14 @@ export function limparRodada(r: Rodada): Rodada {
       ...(x.trechos === undefined
         ? {}
         : { trechos: x.trechos.map((tr) => ({ teste: tr.teste, inicio: tr.inicio, fim: tr.fim, confianca: tr.confianca })) }),
+      ...(x.blender === undefined
+        ? {}
+        : { blender: { dispositivo: x.blender.dispositivo, backend: x.blender.backend, versao: x.blender.versao } }),
     })),
     // Recalculada na leitura: uma rodada da 0.7.0 com os 4 testes de hoje e sem o Cinebench foi
-    // gravada como incompleta (a regra era 5 de 5), e pela regra de hoje está completa.
-    completa: completaPelosTestes(r.resultados),
+    // gravada como incompleta (a regra era 5 de 5), e pela regra de hoje está completa. v0.12.0: e uma
+    // rodada Blender gravada como completa com o Blender sem a pontuação volta incompleta.
+    completa: completaPelosTestes(r.resultados, bateriaDe(r)),
     ...(r.jogos === undefined
       ? {}
       : {
@@ -450,6 +670,7 @@ export function limparRodada(r: Rodada): Rodada {
         }),
     ...(r.mudancas === undefined ? {} : { mudancas: limparMudancas(r.mudancas) }),
     ...(r.pecas === undefined ? {} : { pecas: limparSpecsPerfil(r.pecas) }),
+    ...(r.bateria === undefined ? {} : { bateria: r.bateria }),
   };
 }
 

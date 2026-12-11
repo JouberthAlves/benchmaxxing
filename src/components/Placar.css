@@ -66,6 +66,12 @@
   position: relative;
 }
 
+/* v0.12.0: o selo depois do nome da sua linha ("pela base", no placar Blender sem rodada dele). */
+.placar-nome-selo {
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+
 .placar-pts {
   text-align: right;
   font-family: var(--fonte-num);

@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { lerHwinfo } from '../importar/hwinfo';
-import { trechosDaBateriaBlender } from './trechos';
+import type { TrechoBateria } from '../tipos';
+import { juntarTrechosDoBlender, TRECHO_DO_ALVO, trechosDaBateriaBlender } from './trechos';
 
 /**
  * Horas SINTÉTICAS (o app ainda não roda o launcher; a conferência é no PC de casa). Os `Date` são
@@ -24,10 +25,14 @@ describe('trechosDaBateriaBlender', () => {
     const t = trechosDaBateriaBlender('2026-12-10T14:00:00', [
       { alvo: 'cpu', inicio: new Date(2026, 11, 10, 14, 1, 0), fim: new Date(2026, 11, 10, 14, 2, 0) },
     ]);
-    expect(t).toEqual([{ teste: 'cpuz', inicio: 60, fim: 120, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-cpu', inicio: 60, fim: 120, confianca: 'alta' }]);
   });
 
-  it('render na CPU → cpuz; na GPU → furmark; um trecho por alvo, do menor início ao maior fim', () => {
+  it('v0.12.0: cada alvo tem o trecho com o nome dele (blender-cpu e blender-gpu)', () => {
+    expect(TRECHO_DO_ALVO).toEqual({ cpu: 'blender-cpu', gpu: 'blender-gpu' });
+  });
+
+  it('render na CPU → blender-cpu; na GPU → blender-gpu; um trecho por alvo, do menor início ao maior fim', () => {
     const t = trechosDaBateriaBlender(INICIO, [
       { alvo: 'cpu', inicio: em(60), fim: em(120) },
       { alvo: 'cpu', inicio: em(121), fim: em(200) },
@@ -36,8 +41,8 @@ describe('trechosDaBateriaBlender', () => {
       { alvo: 'gpu', inicio: em(341), fim: em(380) },
     ]);
     expect(t).toEqual([
-      { teste: 'cpuz', inicio: 60, fim: 290.3, confianca: 'alta' },
-      { teste: 'furmark', inicio: 300, fim: 380, confianca: 'alta' },
+      { teste: 'blender-cpu', inicio: 60, fim: 290.3, confianca: 'alta' },
+      { teste: 'blender-gpu', inicio: 300, fim: 380, confianca: 'alta' },
     ]);
   });
 
@@ -47,28 +52,28 @@ describe('trechosDaBateriaBlender', () => {
       { alvo: 'gpu', inicio: em(400), fim: em(450) },
       { alvo: 'gpu', inicio: em(420), fim: em(430) },
     ]);
-    expect(t).toEqual([{ teste: 'furmark', inicio: 400, fim: 510, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-gpu', inicio: 400, fim: 510, confianca: 'alta' }]);
   });
 
   it('arredonda a 0,1 s (com os milissegundos do Date)', () => {
     const t = trechosDaBateriaBlender(INICIO, [{ alvo: 'cpu', inicio: em(10.04), fim: em(20.06) }]);
-    expect(t).toEqual([{ teste: 'cpuz', inicio: 10, fim: 20.1, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-cpu', inicio: 10, fim: 20.1, confianca: 'alta' }]);
   });
 
   it('a conta usa os componentes do inicioLog (dia, mês e ano também)', () => {
     const t = trechosDaBateriaBlender('2026-12-09T23:59:00', [
       { alvo: 'cpu', inicio: new Date(2026, 11, 10, 0, 0, 30), fim: new Date(2026, 11, 10, 0, 1, 0) },
     ]);
-    expect(t).toEqual([{ teste: 'cpuz', inicio: 90, fim: 120, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-cpu', inicio: 90, fim: 120, confianca: 'alta' }]);
     const ano = trechosDaBateriaBlender('2025-12-31T23:59:59', [
       { alvo: 'gpu', inicio: new Date(2026, 0, 1, 0, 0, 1), fim: new Date(2026, 0, 1, 0, 0, 11) },
     ]);
-    expect(ano).toEqual([{ teste: 'furmark', inicio: 2, fim: 12, confianca: 'alta' }]);
+    expect(ano).toEqual([{ teste: 'blender-gpu', inicio: 2, fim: 12, confianca: 'alta' }]);
   });
 
   it('início antes do log vira 0', () => {
     const t = trechosDaBateriaBlender(INICIO, [{ alvo: 'cpu', inicio: em(-30), fim: em(15) }]);
-    expect(t).toEqual([{ teste: 'cpuz', inicio: 0, fim: 15, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-cpu', inicio: 0, fim: 15, confianca: 'alta' }]);
   });
 
   it('fim ≤ 0 ou fim ≤ início: fica de fora', () => {
@@ -82,7 +87,7 @@ describe('trechosDaBateriaBlender', () => {
 
   it('fim um pouco depois do 0: fica (início vira 0)', () => {
     expect(trechosDaBateriaBlender(INICIO, [{ alvo: 'cpu', inicio: em(-60), fim: em(0.2) }])).toEqual([
-      { teste: 'cpuz', inicio: 0, fim: 0.2, confianca: 'alta' },
+      { teste: 'blender-cpu', inicio: 0, fim: 0.2, confianca: 'alta' },
     ]);
   });
 
@@ -91,7 +96,7 @@ describe('trechosDaBateriaBlender', () => {
       { alvo: 'cpu', inicio: em(-100), fim: em(-50) },
       { alvo: 'gpu', inicio: em(10), fim: em(20) },
     ]);
-    expect(t).toEqual([{ teste: 'furmark', inicio: 10, fim: 20, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-gpu', inicio: 10, fim: 20, confianca: 'alta' }]);
   });
 
   it('parado vira o trecho parado; saída em ordem de início', () => {
@@ -105,8 +110,8 @@ describe('trechosDaBateriaBlender', () => {
     );
     expect(t).toEqual([
       { teste: 'parado', inicio: 5, fim: 65, confianca: 'alta' },
-      { teste: 'furmark', inicio: 100, fim: 200, confianca: 'alta' },
-      { teste: 'cpuz', inicio: 300, fim: 400, confianca: 'alta' },
+      { teste: 'blender-gpu', inicio: 100, fim: 200, confianca: 'alta' },
+      { teste: 'blender-cpu', inicio: 300, fim: 400, confianca: 'alta' },
     ]);
   });
 
@@ -146,12 +151,12 @@ describe('trechosDaBateriaBlender', () => {
       { alvo: 'gpu', inicio: em(10), fim: em(20) },
       { alvo: 'gpu', inicio: new Date(Number.NaN), fim: em(30) },
     ]);
-    expect(t).toEqual([{ teste: 'furmark', inicio: 10, fim: 30, confianca: 'alta' }]);
+    expect(t).toEqual([{ teste: 'blender-gpu', inicio: 10, fim: 30, confianca: 'alta' }]);
   });
 });
 
 describe('trechosDaBateriaBlender com o lerHwinfo de verdade', () => {
-  it('o leitor do HWiNFO aceita os trechos e tira o cpuz deles', () => {
+  it('o leitor do HWiNFO aceita os trechos e tira os números da CPU do blender-cpu', () => {
     // Log real do CPU-Z (fixture do hwinfo.test.ts), começando em 17/11/2026 21:26:33.
     const bytes = new Uint8Array(
       fs.readFileSync(path.join(import.meta.dirname, '..', 'importar', 'fixtures', 'hwinfo-cpuz.csv')),
@@ -163,12 +168,78 @@ describe('trechosDaBateriaBlender com o lerHwinfo de verdade', () => {
     const trechos = trechosDaBateriaBlender(lido.detalhes.inicio, [
       { alvo: 'cpu', inicio: new Date(2026, 10, 17, 21, 27, 0), fim: new Date(2026, 10, 17, 21, 29, 0) },
     ]);
-    expect(trechos).toEqual([{ teste: 'cpuz', inicio: 27, fim: 147, confianca: 'alta' }]);
+    expect(trechos).toEqual([{ teste: 'blender-cpu', inicio: 27, fim: 147, confianca: 'alta' }]);
     const conferido = lerHwinfo(bytes, 'hwinfo-cpuz.csv', { trechos });
     if (!conferido.ok) throw new Error(conferido.erro);
     expect(conferido.detalhes.trechos).toEqual(trechos);
     // Os números da CPU passam a sair do trecho (de 27 a 147 s), não do log inteiro.
     expect(lido.valores.tempMaxCpu).toBe(79.9);
     expect(conferido.valores).toMatchObject({ tempMaxCpu: 79.5, tempMediaCpu: 79, pptMaxCpu: 110.1 });
+    // Os avisos falam do Blender (a leitura vira a da bateria Blender pelos trechos dados).
+    expect(conferido.avisos.join(' ')).not.toMatch(/CPU-Z|FurMark/);
+  });
+
+  it('achados na Blender + os das execuções (juntarTrechosDoBlender): os números saem das horas do app', () => {
+    const bytes = new Uint8Array(
+      fs.readFileSync(path.join(import.meta.dirname, '..', 'importar', 'fixtures', 'hwinfo-cpuz.csv')),
+    );
+    const achado = lerHwinfo(bytes, 'hwinfo-cpuz.csv', { bateria: 'blender' });
+    if (!achado.ok) throw new Error(achado.erro);
+    // Achado pelo uso da CPU: o log inteiro do CPU-Z, de 8 a 330 s.
+    expect(achado.detalhes.trechos).toEqual([{ teste: 'blender-cpu', inicio: 8, fim: 330, confianca: 'baixa' }]);
+    const doApp = trechosDaBateriaBlender(achado.detalhes.inicio, [
+      { alvo: 'cpu', inicio: new Date(2026, 10, 17, 21, 27, 0), fim: new Date(2026, 10, 17, 21, 29, 0) },
+    ]);
+    const juntos = juntarTrechosDoBlender(achado.detalhes.trechos, doApp);
+    expect(juntos).toEqual([{ teste: 'blender-cpu', inicio: 27, fim: 147, confianca: 'alta' }]);
+    const conferido = lerHwinfo(bytes, 'hwinfo-cpuz.csv', { bateria: 'blender', trechos: juntos });
+    expect(conferido.ok && conferido.valores).toMatchObject({ tempMaxCpu: 79.5, pptMaxCpu: 110.1 });
+  });
+});
+
+describe('juntarTrechosDoBlender (v0.12.0)', () => {
+  const t = (teste: TrechoBateria['teste'], inicio: number, fim: number, confianca: 'alta' | 'baixa' = 'baixa'): TrechoBateria => ({
+    teste,
+    inicio,
+    fim,
+    confianca,
+  });
+  const achados = [
+    t('parado', 0, 50),
+    t('blender-cpu', 60, 250),
+    t('blender-gpu', 260, 330),
+    t('crystaldiskmark', 400, 460),
+  ];
+
+  it('os do Blender achados saem e entram os das execuções; parado e CrystalDiskMark achados ficam; em ordem', () => {
+    const doApp = [t('blender-gpu', 255, 335, 'alta'), t('blender-cpu', 58, 252, 'alta')];
+    expect(juntarTrechosDoBlender(achados, doApp)).toEqual([
+      t('parado', 0, 50),
+      t('blender-cpu', 58, 252, 'alta'),
+      t('blender-gpu', 255, 335, 'alta'),
+      t('crystaldiskmark', 400, 460),
+    ]);
+  });
+
+  it('o app rodou só um alvo: o outro achado também sai (o app não rodou nele)', () => {
+    expect(juntarTrechosDoBlender(achados, [t('blender-cpu', 58, 252, 'alta')])).toEqual([
+      t('parado', 0, 50),
+      t('blender-cpu', 58, 252, 'alta'),
+      t('crystaldiskmark', 400, 460),
+    ]);
+  });
+
+  it('o parado das execuções troca o achado', () => {
+    const doApp = [t('parado', 5, 55, 'alta'), t('blender-cpu', 58, 252, 'alta')];
+    expect(juntarTrechosDoBlender(achados, doApp)).toEqual([
+      t('parado', 5, 55, 'alta'),
+      t('blender-cpu', 58, 252, 'alta'),
+      t('crystaldiskmark', 400, 460),
+    ]);
+  });
+
+  it('sem trecho do Blender das execuções, os achados ficam como estão', () => {
+    expect(juntarTrechosDoBlender(achados, [])).toEqual(achados);
+    expect(juntarTrechosDoBlender([], [t('blender-gpu', 10, 20, 'alta')])).toEqual([t('blender-gpu', 10, 20, 'alta')]);
   });
 });

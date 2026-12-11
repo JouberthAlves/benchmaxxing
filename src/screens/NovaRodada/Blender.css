@@ -1,0 +1,513 @@
+/*
+ * v0.12.0: o item Blender da Nova rodada e a tela cheia do Blender rodando (artboards "B" e "2" do
+ * canvas). Só os tokens de tokens.css: os 7 temas valem aqui. As barras usam o --sel de trilho (no
+ * Mangá o --line e o --brand são o mesmo nanquim, e a barra sumiria).
+ */
+
+/* ---------------------------------------------------------------- */
+/* O item (passo 2)                                                  */
+/* ---------------------------------------------------------------- */
+
+.blender-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.blender-estado {
+  font-size: 0.875rem;
+}
+
+.blender-erro,
+.blender-adiado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.blender-erro .campo-erro,
+.blender-adiado p {
+  flex: 1 1 18rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* O cartão de preparo: o tamanho e o tempo do download, e o "sim" (mesmo visual do Aviso). */
+.blender-preparo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blender-preparo-texto {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.blender-preparo-botoes {
+  align-items: center;
+}
+
+.blender-preparo-nota {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* Baixando: a etapa, os bytes e a barra. */
+.blender-baixando {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.blender-baixando-texto {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.blender-baixando .botoes {
+  align-items: center;
+}
+
+.blender-baixando-nota {
+  font-size: 0.8125rem;
+}
+
+.blender-barra {
+  height: 8px;
+  min-width: 0;
+  border-radius: 4px;
+  background: var(--sel);
+  overflow: hidden;
+}
+
+.blender-barra-cheia {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left center;
+  transition: transform 240ms var(--curva);
+}
+
+/*
+ * v0.12.0: download sem os bytes (o Blender e as cenas: o launcher ainda não diz quanto baixou). Sem
+ * medida: um trecho correndo pela barra, pra mostrar que o download não parou.
+ */
+.blender-barra--sem-medida .blender-barra-cheia {
+  width: 40%;
+  transition: none;
+  animation: blender-barra-correr 1.6s ease-in-out infinite;
+}
+
+/* De fora à esquerda (−100% do trecho) a fora à direita (o trecho tem 40%: 250% dele é a barra inteira). */
+@keyframes blender-barra-correr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Movimento reduzido: parada, a barra inteira em listras (sem parecer uma fração do download). */
+@media (prefers-reduced-motion: reduce) {
+  .blender-barra--sem-medida .blender-barra-cheia {
+    width: 100%;
+    background: repeating-linear-gradient(-45deg, var(--brand) 0 6px, transparent 6px 12px);
+    animation: none;
+  }
+}
+
+/* O plano: o processador e a placa de vídeo (ou por que ela fica de fora), o botão e o tempo. */
+.blender-plano {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.blender-plano-titulo {
+  font-size: 0.9375rem;
+}
+
+.blender-plano-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.blender-plano-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-controle);
+  background: var(--bg);
+}
+
+.blender-plano-item--fora {
+  border-left: 3px solid var(--aviso);
+}
+
+.blender-plano-alvo {
+  font-weight: 600;
+}
+
+.blender-plano-detalhe {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.blender-plano-item--fora .blender-plano-detalhe {
+  color: var(--fg);
+}
+
+.blender-plano-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+
+.blender-plano-tempo,
+.blender-nota {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.blender-lembrete {
+  padding-left: 10px;
+  border-left: 3px solid var(--brand);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* "Digitar resultado": as 3 cenas no processador e na placa de vídeo. */
+.blender-digitar .bench-sem-importar {
+  align-self: center;
+}
+
+.blender-form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.blender-form-titulo {
+  padding: 0;
+  font-weight: 600;
+}
+
+.blender-form-dica {
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* A tela cheia (artboard "2")                                       */
+/* ---------------------------------------------------------------- */
+
+/* Por cima do app inteiro, no fundo do tema (com a textura, no Mangá). */
+.blender-tela-veu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+}
+
+.blender-tela {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--textura), var(--bg);
+  color: var(--fg);
+  outline: none;
+  animation: blender-tela-entrar 160ms var(--curva);
+}
+
+.blender-tela.sem-movimento {
+  animation: none;
+}
+
+@keyframes blender-tela-entrar {
+  from {
+    opacity: 0;
+  }
+}
+
+.blender-tela-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 40px;
+}
+
+.blender-tela-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.blender-tela-titulo {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.blender-tela-titulo:focus-visible {
+  outline-offset: 4px;
+}
+
+.blender-tela-maxx {
+  color: var(--brand-hi);
+}
+
+.blender-tela-sub {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* "Cancelar" no vermelho do erro (o --erro tem 4,5:1 sobre o --bg em todos os temas). */
+.blender-tela-cancelar {
+  min-height: 40px;
+  padding: 8px 20px;
+  border-color: var(--erro);
+  color: var(--erro);
+  font-size: 0.9375rem;
+}
+
+.blender-tela-cancelar:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+/* O rastreador das cenas: Processador e Placa de vídeo, 3 cenas em cada. */
+.blender-rastreador {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 24px;
+}
+
+.blender-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.blender-grupo-cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.blender-grupo-titulo {
+  font-weight: 600;
+}
+
+.blender-grupo-peca {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.blender-cenas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blender-cena {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.blender-cena-barra {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sel);
+  overflow: hidden;
+}
+
+/* O tempo da cena anda de segundo em segundo: a barra acompanha em linha reta. */
+.blender-cena-cheia {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left center;
+  transition: transform 1s linear;
+}
+
+.blender-cena--falhou .blender-cena-cheia {
+  background: var(--erro);
+}
+
+.blender-cena-linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 0.8125rem;
+}
+
+.blender-cena-nome {
+  color: var(--muted);
+}
+
+.blender-cena--feita .blender-cena-nome {
+  color: var(--fg);
+}
+
+.blender-cena--rodando .blender-cena-nome {
+  color: var(--brand-hi);
+  font-weight: 600;
+}
+
+.blender-cena-valor {
+  color: var(--muted);
+}
+
+.blender-cena--falhou .blender-cena-valor {
+  color: var(--erro);
+}
+
+/* A cena da vez, grande, no meio. */
+.blender-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  text-align: center;
+}
+
+.blender-centro-dispositivo {
+  color: var(--brand-hi);
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.blender-centro-cena {
+  font-family: var(--fonte-rotulo);
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  animation: blender-cena-entrar 220ms var(--curva);
+}
+
+@keyframes blender-cena-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.blender-centro-tempo {
+  font-size: 1.125rem;
+}
+
+.blender-barra--grande {
+  width: min(520px, 100%);
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.blender-barra--grande .blender-barra-cheia {
+  transition: transform 1s linear;
+}
+
+.blender-centro-andamento {
+  color: var(--muted);
+}
+
+/* Embaixo: o processador pronto, a média do Open Data e o aviso do PC em 100%. */
+.blender-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 16px;
+}
+
+.blender-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blender-cartao-rotulo {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.blender-cartao-valor {
+  font-family: var(--fonte-rotulo);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.blender-cartao-detalhe {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.blender-cartao-texto {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .blender-tela-coluna {
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+/* Mangá: o trilho das barras em papel com contorno de nanquim (como a barra das notas). */
+[data-tema='manga'] :is(.blender-barra, .blender-cena-barra) {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/*
+ * Mangá: o vermelho de capa (--brand-hi) como texto sobre o papel (--bg) fica em 4,17:1 (3,39:1 nos pontos
+ * da retícula); o mais escuro dá 5,75:1 (4,67:1). Só o Mangá define a variável, e o portal da tela cheia
+ * fica embaixo do <html data-tema='manga'>.
+ */
+[data-tema='manga'] .blender-tela-maxx,
+[data-tema='manga'] .blender-cena--rodando .blender-cena-nome,
+[data-tema='manga'] .blender-centro-dispositivo {
+  color: var(--manga-vermelho-texto);
+}

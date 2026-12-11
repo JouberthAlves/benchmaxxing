@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import type { TrechoBateria } from '../../domain/tipos';
-import { emOrdemDosTestes, horaNoLog, moverBorda, segundosDoDia, tDaHora, trechoAMao } from './trechos';
+import {
+  CARGA_DA_BATERIA,
+  corDoTrecho,
+  emOrdemDosTestes,
+  horaNoLog,
+  moverBorda,
+  nomeDoTrecho,
+  segundosDoDia,
+  tDaHora,
+  trechoAMao,
+  TRECHOS,
+  trechosDaBateria,
+} from './trechos';
 
 const INICIO = '2026-11-26T21:15:00';
 
@@ -52,5 +64,28 @@ describe('trechos: ajuste', () => {
     const cdm: TrechoBateria = { teste: 'crystaldiskmark', inicio: 10, fim: 20, confianca: 'alta' };
     const parado: TrechoBateria = { teste: 'parado', inicio: 500, fim: 560, confianca: 'alta' };
     expect(emOrdemDosTestes([cdm, cpuz, parado]).map((t) => t.teste)).toEqual(['parado', 'cpuz', 'crystaldiskmark']);
+  });
+});
+
+describe('trechos da bateria Blender (v0.12.0)', () => {
+  it('cada bateria pede os trechos dela; a Clássica continua igual', () => {
+    expect(trechosDaBateria('classica').map((t) => t.teste)).toEqual(['parado', 'cpuz', 'furmark', 'crystaldiskmark']);
+    expect(TRECHOS).toEqual(trechosDaBateria('classica'));
+    expect(trechosDaBateria('blender').map((t) => t.teste)).toEqual(['parado', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+  });
+
+  it('nomes e cores do render do Blender (as da CPU e da GPU)', () => {
+    expect(nomeDoTrecho('blender-cpu')).toBe('Blender (CPU)');
+    expect(nomeDoTrecho('blender-gpu')).toBe('Blender (GPU)');
+    expect(corDoTrecho('blender-cpu')).toBe(corDoTrecho('cpuz'));
+    expect(corDoTrecho('blender-gpu')).toBe(corDoTrecho('furmark'));
+    expect(CARGA_DA_BATERIA.blender).toEqual({ cpu: 'blender-cpu', gpu: 'blender-gpu' });
+  });
+
+  it('ordena o render da CPU antes do da GPU e o CrystalDiskMark no fim', () => {
+    const t = (teste: TrechoBateria['teste'], inicio: number): TrechoBateria => ({ teste, inicio, fim: inicio + 5, confianca: 'alta' });
+    expect(
+      emOrdemDosTestes([t('crystaldiskmark', 1), t('blender-gpu', 2), t('parado', 3), t('blender-cpu', 4)]).map((x) => x.teste),
+    ).toEqual(['parado', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
   });
 });

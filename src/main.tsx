@@ -21,6 +21,8 @@ import './styles/fontes.css';
 import './index.css';
 import './styles/tokens.css';
 import './styles/temas.css';
+// v0.12.0: uma arte por aba na Garagem, na Cerejeira e na Natureza, e a da tela cheia do Blender.
+import './styles/decoracoes.css';
 // v0.11.0: a transição entre temas (os ::view-transition-* da raiz).
 import './styles/transicao.css';
 import { Raiz } from './Raiz';

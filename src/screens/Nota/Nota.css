@@ -15,6 +15,15 @@
   font-size: 1.25rem;
 }
 
+/* v0.12.0: o título e, numa rodada da bateria Blender, o selo "bateria Blender" ao lado. */
+.nota-cab-titulo-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
 /* Mesmo truque da pontuação do Ranking: a base do odômetro é a borda de baixo da célula. */
 .nota-cab-numero {
   display: flex;

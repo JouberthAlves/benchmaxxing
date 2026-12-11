@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { cpuPorId, discoPorId, gpuPorId } from '../domain/base';
-import { BUILDS } from '../domain/builds';
+import { BASE_BLENDER } from '../domain/blender/baseBlenderDados';
+import { calcularBuildBlender, DEFS_BUILDS_BLENDER, rankingBlender } from '../domain/blender/buildsBlender';
+import { notaDaRodadaBlender, notasDoPcBlender, TEXTO_GPU_SEM_SUPORTE } from '../domain/blender/notaBlender';
+import { TEXTO_POLARIS_SEM_SUPORTE } from '../domain/blender/tipos';
+import { BUILDS, DEFS_BUILDS, specsDaBuild } from '../domain/builds';
 import { calcularNotaGeral, notaDaRodada, NOTA_MAXIMA, ORDEM_NOTA } from '../domain/nota';
-import type { MedicaoJogo, NotaPeca, Rodada, SpecsPerfil } from '../domain/tipos';
+import type { MedicaoJogo, NotaPeca, ResultadoBench, Rodada, SpecsPerfil } from '../domain/tipos';
 import {
   CATEGORIAS_BARRAS,
   cyberpunkMedido,
@@ -11,13 +15,20 @@ import {
   linhasPlacar,
   mediasDoPerfil,
   modeloDaNota,
+  notaPelaBaseBlender,
   notasDasRodadas,
+  placarDaBateria,
   posicaoSeuPc,
   primeiraRodada,
+  rankingDaBateria,
   referenciasDoPerfil,
+  resultadosDaBateria,
+  rodadasDaBateria,
   selosDaNota,
   serieBarras,
+  serieDasNotas,
   singleMedido,
+  testesFaltandoNaBateria,
   titulosDosSelos,
   ultimaRodada,
   variacaoSobrePrimeira,
@@ -341,5 +352,269 @@ describe('entrada do FPS estimado (v0.11.0)', () => {
     const e = entradaFps([], apu);
     expect(e.semPlacaDeVideo).toBe(true);
     expect(e.gpu && 'cpu' in e.gpu).toBe(true);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: bateria Blender                                            */
+/* ------------------------------------------------------------------ */
+
+/** Resultados SINTÉTICOS de uma rodada da bateria Blender (perto das médias da base Blender). */
+function resultadosBlender(cpu: number, gpu: number): ResultadoBench[] {
+  return [
+    { bench: 'hwinfo', origem: 'digitado', valores: { tempMaxCpu: 78, pptMaxCpu: 90, potMaxGpu: 150 } },
+    { bench: 'blender-cpu', origem: 'importado', valores: { pontos: cpu } },
+    { bench: 'blender-gpu', origem: 'importado', valores: { pontos: gpu } },
+    {
+      bench: 'crystaldiskmark',
+      origem: 'digitado',
+      valores: { leituraSeq: 5388, escritaSeq: 1154, leitura4k: 48, escrita4k: 158 },
+    },
+  ];
+}
+
+function rodadaBlender(id: string, data: string, cpu = 190.3, gpu = 1615.15): Rodada {
+  return rodada(id, data, { bateria: 'blender', pecas: specsExemplo, completa: true, resultados: resultadosBlender(cpu, gpu) });
+}
+
+/** O PC de exemplo com a RX 580 (sem suporte no Blender 4.5). */
+const comRx580: SpecsPerfil = {
+  ...specsExemplo,
+  gpu: { tipo: 'gpu', nome: 'Radeon RX 580', detalhes: { memória: '8 GB' }, baseId: 'amd-radeon-rx-580' },
+};
+
+describe('v0.12.0: a nota de cada rodada pela bateria dela', () => {
+  it('Blender: a nota do Blender (base Blender); Clássica e rodada sem o campo: a de sempre', () => {
+    const b = rodadaBlender('b', '2026-12-10');
+    const [r1] = rodadasExemplo as [Rodada];
+    expect(r1.bateria).toBeUndefined();
+    const c = { ...r1, id: 'c', bateria: 'classica' as const };
+    const notas = notasDasRodadas([r1, b, c], specsExemplo);
+    expect(notas.get('b')).toEqual(notaDaRodadaBlender(b, specsExemplo, BASE_BLENDER));
+    expect(notas.get('r1')).toEqual(notaDaRodada(r1, specsExemplo));
+    expect(notas.get('c')).toEqual(notaDaRodada(c, specsExemplo));
+    expect(notas.get('b')?.pecas.find((p) => p.tipo === 'cpu')?.explicacao).toMatch(
+      /^Blender 4\.5\.0 desta rodada: 190,3 amostras por minuto/,
+    );
+    // A nota de sempre não lê o Blender: a da rodada Blender é outra.
+    expect(notas.get('b')?.geral).not.toBe(notaDaRodada(b, specsExemplo).geral);
+  });
+
+  it('rodadasDaBateria: a Blender só as dela; a Clássica também as sem o campo (as de antes da 0.12.0)', () => {
+    const b = rodadaBlender('b', '2026-12-10');
+    const c = rodada('c', '2026-12-11', { bateria: 'classica' });
+    const todas = [...rodadasExemplo, b, c];
+    expect(rodadasDaBateria(todas, 'blender').map((r) => r.id)).toEqual(['b']);
+    expect(rodadasDaBateria(todas, 'classica').map((r) => r.id)).toEqual(['r1', 'r2', 'r3', 'c']);
+    expect(rodadasDaBateria([], 'blender')).toEqual([]);
+  });
+});
+
+describe('v0.12.0: o placar de cada bateria', () => {
+  it('Clássica: as builds da base de peças; Blender: as do builds-blender.json com a base Blender, calculadas uma vez', () => {
+    expect(placarDaBateria('classica').builds).toBe(BUILDS);
+    expect(placarDaBateria('classica').fora).toEqual([]);
+    const blender = placarDaBateria('blender');
+    expect(placarDaBateria('blender')).toBe(blender);
+    const esperado = rankingBlender(BASE_BLENDER);
+    expect(blender.builds.map((b) => [b.id, b.nota])).toEqual(esperado.builds.map((b) => [b.id, b.nota]));
+    expect(blender.builds).toHaveLength(16);
+    expect(blender.fora).toEqual([]);
+    // As notas Blender são outras: as placas AMD caem (o "Alto mais", com a RX 7900 XTX, fica abaixo do "Alto").
+    const nota = (id: string) => blender.builds.find((b) => b.id === id)?.nota ?? 0;
+    expect(nota('alto-mais')).toBeLessThan(nota('alto'));
+    expect(BUILDS.find((b) => b.id === 'alto-mais')?.nota).toBeGreaterThan(BUILDS.find((b) => b.id === 'alto')?.nota ?? 0);
+  });
+
+  it('o seu PC pela base Blender: as regras das builds (médias públicas e temperatura de referência)', () => {
+    const n = notaPelaBaseBlender(specsExemplo);
+    const comoBuild = notasDoPcBlender(specsExemplo, {}, BASE_BLENDER, { build: true });
+    expect(n.pecas).toEqual(comoBuild);
+    expect(n.geral).toBe(calcularNotaGeral(comoBuild));
+    expect(n.geral).toBeGreaterThan(0);
+    expect(n.acimaDoTopo).toBe(false);
+    expect(n.pecas.find((p) => p.tipo === 'cpu')).toMatchObject({ selo: 'pela-base', seloBase: 'fonte-unica' });
+    expect(n.pecas.find((p) => p.tipo === 'cpu')?.explicacao).toMatch(/^Média pública do Ryzen 7 5700X no Blender 4\.5\.0/);
+    expect(n.pecas.find((p) => p.tipo === 'temperatura')?.selo).toBe('referencia');
+  });
+
+  it('placa sem suporte no Blender 4.5 (RX 580): sem nota de GPU pela base, com o motivo', () => {
+    const gpu = notaPelaBaseBlender(comRx580).pecas.find((p) => p.tipo === 'gpu');
+    expect(gpu?.selo).toBe('sem-dado');
+    expect(gpu?.explicacao).toContain(TEXTO_POLARIS_SEM_SUPORTE);
+    expect(gpu?.avisos).toEqual([TEXTO_GPU_SEM_SUPORTE]);
+  });
+
+  it('serieDasNotas: as barras de uma nota pela base (a temperatura de referência tem barra; sem dado, não)', () => {
+    const pelaBase = notaPelaBaseBlender(comRx580);
+    const s = serieDasNotas('Seu PC pela base', pelaBase, 'cheia');
+    expect(s).toMatchObject({ rotulo: 'Seu PC pela base', estilo: 'cheia', total: pelaBase.geral });
+    const i = (tipo: NotaPeca['tipo']) => CATEGORIAS_BARRAS.findIndex((c) => c.tipo === tipo);
+    expect(s.valores[i('temperatura')]).toBe(5000);
+    expect(s.valores[i('gpu')]).toBeNull();
+    expect(s.valores[i('cpu')]).toBe(pelaBase.pecas.find((p) => p.tipo === 'cpu')?.nota);
+  });
+});
+
+describe('v0.12.0: o Ranking de uma bateria', () => {
+  const notasDe = (rodadas: readonly Rodada[]) => notasDasRodadas(rodadas, specsExemplo);
+
+  it('Clássica (dados de exemplo): a última rodada no placar e a variação sobre a primeira', () => {
+    const notas = notasDe(rodadasExemplo);
+    const geral = (id: string) => notas.get(id)?.geral ?? null;
+    const r = rankingDaBateria('classica', rodadasExemplo, notas, specsExemplo);
+    expect(r.bateria).toBe('classica');
+    expect(r.rodadas.map((x) => x.id)).toEqual(['r1', 'r2', 'r3']);
+    expect(r.primeira?.id).toBe('r1');
+    expect(r.ultima?.id).toBe('r3');
+    expect(r.seuPc).toMatchObject({ geral: geral('r3'), pelaBase: false });
+    expect(r.linhas).toEqual(linhasPlacar(BUILDS, geral('r3')));
+    expect(r.posicao).toBe(posicaoSeuPc(r.linhas));
+    expect(r.variacao).toBeCloseTo(variacaoSobrePrimeira(geral('r3'), geral('r1')) ?? Number.NaN);
+    expect(r.fora).toEqual([]);
+    expect(r.foraDoPlacar).toBeNull();
+  });
+
+  it('Blender sem rodada Blender (dados de exemplo, que são da Clássica): o PC de exemplo pela base, no placar Blender', () => {
+    const r = rankingDaBateria('blender', rodadasExemplo, notasDe(rodadasExemplo), specsExemplo);
+    const pelaBase = notaPelaBaseBlender(specsExemplo);
+    expect(r.rodadas).toEqual([]);
+    expect(r.primeira).toBeUndefined();
+    expect(r.ultima).toBeUndefined();
+    expect(r.seuPc).toEqual({ ...pelaBase, pelaBase: true });
+    expect(r.linhas).toEqual(linhasPlacar(placarDaBateria('blender').builds, pelaBase.geral));
+    expect(r.linhas).toHaveLength(17);
+    expect(r.posicao).not.toBeNull();
+    expect(r.variacao).toBeNull();
+    expect(r.foraDoPlacar).toBeNull();
+  });
+
+  it('Blender sem nenhuma rodada: também pela base (as peças dadas); com `pelaBase: false` (lendo as rodadas), fora', () => {
+    const r = rankingDaBateria('blender', [], new Map(), specsExemplo);
+    expect(r.seuPc).toEqual({ ...notaPelaBaseBlender(specsExemplo), pelaBase: true });
+    expect(r.foraDoPlacar).toBeNull();
+    const lendo = rankingDaBateria('blender', [], new Map(), specsExemplo, { pelaBase: false });
+    expect(lendo.seuPc).toBeNull();
+    expect(lendo.linhas).toHaveLength(16);
+    expect(lendo.posicao).toBeNull();
+    // Lendo, nada é calculado pela base: o PC não está "fora" (ainda não se sabe).
+    expect(lendo.foraDoPlacar).toBeNull();
+    // Com rodada Blender, a opção não muda nada (a nota é a da rodada).
+    const b = rodadaBlender('b', '2026-12-10');
+    const notas = notasDe([b]);
+    expect(rankingDaBateria('blender', [b], notas, specsExemplo, { pelaBase: false }).seuPc?.geral).toBe(notas.get('b')?.geral);
+  });
+
+  it('pela base sem a nota Blender da placa de vídeo (RX 580): fora do placar, como as builds, com o motivo', () => {
+    const r = rankingDaBateria('blender', [], new Map(), comRx580);
+    expect(r.seuPc).toBeNull();
+    expect(r.posicao).toBeNull();
+    expect(r.linhas).toHaveLength(16);
+    expect(r.linhas.some((l) => l.id === ID_SEU_PC)).toBe(false);
+    expect(r.foraDoPlacar).toContain(TEXTO_POLARIS_SEM_SUPORTE);
+    // Sem a GPU, a nota reescalada não se compara com a das builds (passaria de builds bem mais rápidas).
+    expect(r.linhas).toEqual(linhasPlacar(placarDaBateria('blender').builds, null));
+  });
+
+  it('pela base, a mesma regra das builds: fica fora quem o placar Blender deixaria fora (vídeo integrado, RX 500, peça sem referência)', () => {
+    let fora = 0;
+    for (const d of [...DEFS_BUILDS, ...DEFS_BUILDS_BLENDER]) {
+      const comoBuild = calcularBuildBlender(d, BASE_BLENDER);
+      const r = rankingDaBateria('blender', [], new Map(), specsDaBuild(d));
+      if ('motivo' in comoBuild) {
+        fora++;
+        expect(r.seuPc, d.id).toBeNull();
+        expect(r.foraDoPlacar, d.id).toMatch(/\S/);
+      } else {
+        expect(r.seuPc, d.id).toMatchObject({ geral: comoBuild.nota, pelaBase: true });
+        expect(r.foraDoPlacar, d.id).toBeNull();
+      }
+    }
+    // As 4 da Clássica que o placar Blender deixa fora: as 2 de vídeo integrado, a RX 580 e o Ryzen 3 1200.
+    expect(fora).toBe(4);
+  });
+
+  it('com rodadas das duas baterias: cada placar só vê as dele (pela data); na Blender, a última Blender', () => {
+    const b1 = rodadaBlender('b1', '2026-12-10', 170, 1500);
+    const b2 = rodadaBlender('b2', '2026-12-12');
+    const rodadas = [b2, ...rodadasExemplo, b1];
+    const notas = notasDe(rodadas);
+    const geral = (id: string) => notas.get(id)?.geral ?? 0;
+    const r = rankingDaBateria('blender', rodadas, notas, specsExemplo);
+    expect(r.rodadas.map((x) => x.id)).toEqual(['b1', 'b2']);
+    expect(r.primeira?.id).toBe('b1');
+    expect(r.ultima?.id).toBe('b2');
+    expect(r.seuPc).toMatchObject({ geral: geral('b2'), pelaBase: false });
+    expect(r.linhas).toEqual(linhasPlacar(placarDaBateria('blender').builds, geral('b2')));
+    expect(geral('b2')).toBeGreaterThan(geral('b1'));
+    expect(r.variacao).toBeCloseTo(((geral('b2') - geral('b1')) / geral('b1')) * 100);
+
+    const c = rankingDaBateria('classica', rodadas, notas, specsExemplo);
+    expect(c.rodadas.map((x) => x.id)).toEqual(['r1', 'r2', 'r3']);
+    expect(c.seuPc?.geral).toBe(geral('r3'));
+    expect(c.variacao).toBeCloseTo(variacaoSobrePrimeira(geral('r3'), geral('r1')) ?? Number.NaN);
+  });
+
+  it('Clássica só com rodadas Blender: o seu PC fica fora do placar (a Clássica não entra pela base)', () => {
+    const b = rodadaBlender('b', '2026-12-10');
+    const r = rankingDaBateria('classica', [b], notasDe([b]), specsExemplo);
+    expect(r.rodadas).toEqual([]);
+    expect(r.seuPc).toBeNull();
+    expect(r.linhas).toHaveLength(16);
+    expect(r.posicao).toBeNull();
+    expect(r.variacao).toBeNull();
+  });
+
+  it('uma rodada Blender só: no placar, sem variação', () => {
+    const b = rodadaBlender('b', '2026-12-10');
+    const notas = notasDe([b, ...rodadasExemplo]);
+    const r = rankingDaBateria('blender', [b, ...rodadasExemplo], notas, specsExemplo);
+    expect(r.seuPc).toMatchObject({ geral: notas.get('b')?.geral, pelaBase: false });
+    expect(r.variacao).toBeNull();
+  });
+});
+
+describe('v0.12.0: os testes da bateria de cada rodada (Rodadas)', () => {
+  it('os que faltam são os da bateria da rodada, na ordem em que rodam; sem o campo, os da Clássica', () => {
+    const r3 = rodadasExemplo.find((r) => r.id === 'r3');
+    if (!r3) throw new Error('rodada de exemplo sumiu');
+    expect(testesFaltandoNaBateria(r3)).toEqual(['furmark2']);
+    const b = rodadaBlender('b', '2026-12-10');
+    expect(testesFaltandoNaBateria(b)).toEqual([]);
+    const soCpu: Rodada = { ...b, resultados: b.resultados.filter((x) => x.bench === 'hwinfo' || x.bench === 'blender-cpu') };
+    expect(testesFaltandoNaBateria(soCpu)).toEqual(['blender-gpu', 'crystaldiskmark']);
+    expect(testesFaltandoNaBateria(rodada('v', '2026-12-01'))).toEqual(['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark']);
+    expect(testesFaltandoNaBateria(rodada('v', '2026-12-01', { bateria: 'blender' }))).toEqual([
+      'hwinfo',
+      'blender-cpu',
+      'blender-gpu',
+      'crystaldiskmark',
+    ]);
+  });
+
+  it('o Blender sem a pontuação (faltou uma cena, ou as cenas em dispositivos diferentes) também falta', () => {
+    const b = rodadaBlender('b', '2026-12-10');
+    const valoresDe = (bench: string, valores: Record<string, number>): Rodada => ({
+      ...b,
+      resultados: b.resultados.map((x) => (x.bench === bench ? { ...x, valores } : x)),
+    });
+    // Só monster e junkshop no processador (sem pontos); a placa com pontos 0.
+    const semPontos = valoresDe('blender-cpu', { monster: 84.6, junkshop: 57.9 });
+    expect(testesFaltandoNaBateria(semPontos)).toEqual(['blender-cpu']);
+    expect(testesFaltandoNaBateria(valoresDe('blender-gpu', { pontos: 0 }))).toEqual(['blender-gpu']);
+    // Os outros testes contam com o que tiverem (como na Clássica).
+    expect(testesFaltandoNaBateria(valoresDe('hwinfo', {}))).toEqual([]);
+  });
+
+  it('os resultados da bateria: o Cinebench de uma rodada antiga fica de fora', () => {
+    const antiga = rodada('a', '2026-11-01', {
+      resultados: [
+        { bench: 'cinebench2024', origem: 'digitado', valores: { multi: 842 } },
+        { bench: 'cpuz', origem: 'digitado', valores: { multi: 6000 } },
+      ],
+    });
+    expect(resultadosDaBateria(antiga).map((x) => x.bench)).toEqual(['cpuz']);
+    const b = rodadaBlender('b', '2026-12-10');
+    expect(resultadosDaBateria(b).map((x) => x.bench)).toEqual(['hwinfo', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
   });
 });

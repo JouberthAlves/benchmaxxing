@@ -1,4 +1,7 @@
 import { createContext, useContext } from 'react';
+import type { DispositivoListado, EscolhaGpu } from '../domain/blender/suporte';
+import type { AlvoBlender, CenaBlender, CenaMedida, TipoDispositivoGpu } from '../domain/blender/tipos';
+import type { ExecucaoBlender } from '../domain/rodada';
 import type { Perfil, Rodada, SpecsPerfil } from '../domain/tipos';
 import type {
   ArquivoAchado,
@@ -26,6 +29,110 @@ export type {
   StatusFurmark,
   TesteAchado,
 } from './ponte';
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: a bateria Blender pelo app (só no desktop)                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v0.12.0: as falhas do launcher do Blender que chegam na tela (as mesmas do `FalhaBlender` do
+ * `electron/blender.ts`; a tela não importa do processo principal).
+ */
+export type FalhaBlender =
+  | 'launcher-desatualizado'
+  | 'sem-internet'
+  | 'arquivos-faltando'
+  | 'versao-indisponivel'
+  | 'cena-falhou'
+  | 'tempo'
+  | 'cancelado'
+  | 'desconhecida';
+
+/** v0.12.0: o que o `blenderStatus` diz (`benchmaxxing:blender:status`). */
+export interface StatusBlender {
+  /** O `benchmark-launcher-cli.exe` está na pasta do app (`<userData>\blender`). */
+  launcher: boolean;
+  /** A versão que o `--version` do launcher disse ("3.3.0"); null sem launcher ou sem resposta. */
+  versaoLauncher: string | null;
+  /**
+   * O Blender 4.5.0 e as 3 cenas já estão baixados? null = não sei (até a conferência do launcher de
+   * verdade no PC de casa): a tela trata como "falta" e oferece o download.
+   */
+  prontoParaRodar: boolean | null;
+  /** Espaço livre no disco da pasta do app, em bytes; null quando não deu pra ler. */
+  espacoLivreBytes: number | null;
+}
+
+/**
+ * v0.12.0: o progresso do `blenderBaixar` (evento `benchmaxxing:blender:progresso`): a etapa e, quando
+ * o processo principal sabe, os bytes baixados e o total.
+ */
+export interface ProgressoBaixarBlender {
+  etapa: 'launcher' | 'blender' | 'cenas';
+  bytes?: number;
+  total?: number;
+}
+
+/**
+ * v0.12.0: o fim do `blenderBaixar`. Falhou: `erro` = a frase do `textoDaFalha` (ou da falha do
+ * download do launcher), pronta pra tela. Cancelado pela pessoa: sem mensagem.
+ */
+export type FimBaixarBlender = { ok: true } | { ok: false; cancelado?: true; erro?: string };
+
+/**
+ * v0.12.0: o que o `blenderDispositivos` devolve: a lista do `devices` do launcher (`lerDispositivos`)
+ * e a placa de vídeo do perfil escolhida nela (`escolherDispositivoGpu`). Falhou (launcher, internet):
+ * `erro` com a frase do `textoDaFalha`.
+ */
+export type DispositivosBlender =
+  | { ok: true; lista: DispositivoListado[]; escolha: EscolhaGpu }
+  | { ok: false; erro: string };
+
+/**
+ * v0.12.0: o que rodar (`benchmaxxing:blender:rodar`): as 3 cenas no processador e/ou na placa de
+ * vídeo. `gpu.nome` é o `nomeLauncher` do item escolhido na lista do `blenderDispositivos` (o processo
+ * principal confere com o `argsBenchmark`).
+ */
+export interface PlanoBlender {
+  cpu: boolean;
+  gpu: { tipo: TipoDispositivoGpu; nome: string } | null;
+}
+
+/**
+ * v0.12.0: o progresso do `blenderRodar`: a cena da vez (`indice` de 1 a `total`) e o que aconteceu.
+ * `terminou` traz a `medida` (a cena lida no processo principal, conferida aqui: as amostras por minuto
+ * da tela cheia antes do fim); `falhou` = o launcher falhou ou a saída não serviu (a cena não conta).
+ */
+export interface ProgressoBlender {
+  alvo: AlvoBlender;
+  cena: CenaBlender;
+  indice: number;
+  total: number;
+  estado: 'comecou' | 'terminou' | 'falhou';
+  medida?: CenaMedida;
+}
+
+/**
+ * v0.12.0: uma cena do `blenderRodar`, lida no processo principal pelo `lerSaidaBlender` (a tela nunca
+ * recebe o stdout cru). Valeu: `medida`. Não valeu: `falha` (do launcher; null quando ele terminou mas a
+ * saída não serviu) e `erro`, a frase pra tela.
+ */
+export type CenaRodadaBlender =
+  | { alvo: AlvoBlender; cena: CenaBlender; ok: true; medida: CenaMedida }
+  | { alvo: AlvoBlender; cena: CenaBlender; ok: false; falha: FalhaBlender | null; erro: string };
+
+/**
+ * v0.12.0: o fim do `blenderRodar`. `cancelado`: a pessoa cancelou (nada do Blender vale). `falhaGeral`
+ * (com a frase em `erroGeral`): o que parou tudo (launcher, internet, arquivos, versão). `execucoes`: o
+ * início e o fim de cada alvo que rodou, as marcas pro log do HWiNFO.
+ */
+export interface FimBlender {
+  cenas: CenaRodadaBlender[];
+  cancelado: boolean;
+  falhaGeral: FalhaBlender | null;
+  erroGeral: string | null;
+  execucoes: ExecucaoBlender[];
+}
 
 /** O que a plataforma devolve ao receber um arquivo de resultado. */
 export interface ArquivoLido {
@@ -108,6 +215,24 @@ export interface Plataforma {
    * normal, que abre em outra aba.
    */
   abrirFonteFps?(url: string): Promise<void>;
+  /*
+   * v0.12.0: a bateria Blender rodada pelo app. Só no desktop: no navegador ficam de fora e o item
+   * Blender da Nova rodada pede os resultados digitados. Uma execução por vez (download ou bateria);
+   * fechar o app mata a árvore do launcher. Nenhum argumento manda resultado pro Open Data.
+   */
+  /** O launcher, o Blender 4.5.0 e as cenas estão no PC? E o espaço livre no disco. */
+  blenderStatus?(): Promise<StatusBlender>;
+  /**
+   * Baixa o que falta (o launcher, se falta, e o Blender 4.5.0 com as 3 cenas, ~0,9 GB). Só chamar
+   * depois do "sim" da pessoa. Cancela com `blenderCancelar`.
+   */
+  blenderBaixar?(aoProgresso: (p: ProgressoBaixarBlender) => void): Promise<FimBaixarBlender>;
+  /** A lista de dispositivos do launcher e a placa de vídeo escolhida pelo nome (`nomeGpu`, o do perfil). */
+  blenderDispositivos?(nomeGpu: string): Promise<DispositivosBlender>;
+  /** Roda o plano (3 cenas no processador e/ou na placa de vídeo), avisando cada cena. */
+  blenderRodar?(plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void): Promise<FimBlender>;
+  /** Cancela o download ou a bateria em andamento (o processo principal mata a árvore do launcher). */
+  blenderCancelar?(): Promise<void>;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

@@ -1,4 +1,5 @@
-import type { IdBateria } from '../../domain/tipos';
+import { VERSAO_BLENDER } from '../../domain/blender/tipos';
+import type { IdBateria, IdBench, TipoBateria } from '../../domain/tipos';
 
 /** O que já foi feito com um teste (ou jogo) nesta rodada. */
 export type Estado = 'pendente' | 'importado' | 'digitado';
@@ -93,3 +94,69 @@ export const BATERIA: readonly ItemBateria[] = [
     ],
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: a bateria do perfil (Clássica ou Blender)                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v0.12.0: um item do passo 2. Os da Clássica são os de `BATERIA`; na Blender, o CPU-Z e o FurMark 2
+ * saem e entra o `blender` (um item na tela, dois resultados na rodada: `blender-cpu` e `blender-gpu`).
+ */
+export type IdItemBateria = IdBateria | 'blender';
+
+/** v0.12.0: os itens de cada bateria, na ordem em que rodam (o "teste da vez" segue esta ordem). */
+export const ITENS_DA_BATERIA: Readonly<Record<TipoBateria, readonly IdItemBateria[]>> = {
+  classica: ['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark'],
+  blender: ['hwinfo', 'blender', 'crystaldiskmark'],
+};
+
+/** v0.12.0: o item Blender (o app roda as cenas; no navegador e com os dados de exemplo, digitado). */
+export const ITEM_BLENDER = {
+  id: 'blender',
+  nome: `Blender ${VERSAO_BLENDER}`,
+  // Sem o "o app roda sozinho": no navegador e com os dados de exemplo, digita-se (o item põe a frase no desktop).
+  mede: 'O processador e a placa de vídeo renderizando as 3 cenas do Blender Benchmark (monster, junkshop e classroom).',
+  curta: 'Processador e placa de vídeo, 3 cenas em cada',
+} as const;
+
+/** v0.12.0: o título do passo 2 ("Bateria" na Clássica, como antes). */
+export const TITULO_DO_PASSO_BATERIA: Readonly<Record<TipoBateria, string>> = {
+  classica: 'Bateria',
+  blender: 'Bateria Blender',
+};
+
+/** v0.12.0: o que cada bateria roda, numa linha (o passo 2 e a aba Configurações). */
+export const TESTES_DA_BATERIA: Readonly<Record<TipoBateria, string>> = {
+  classica: 'HWiNFO, CPU-Z, FurMark 2 e CrystalDiskMark.',
+  blender: 'HWiNFO, Blender (processador e placa de vídeo) e CrystalDiskMark.',
+};
+
+/** v0.12.0: os itens de arquivo ou digitados da bateria (os de `BATERIA`; o Blender tem item próprio). */
+export function itensDeArquivo(bateria: TipoBateria): readonly ItemBateria[] {
+  const ids = ITENS_DA_BATERIA[bateria];
+  return BATERIA.filter((b) => ids.includes(b.id));
+}
+
+/** v0.12.0: o nome de um item do passo 2 na tela ("Blender 4.5.0", "CPU-Z bench"…). */
+export function nomeDoItem(id: IdItemBateria): string {
+  if (id === 'blender') return ITEM_BLENDER.nome;
+  return BATERIA.find((b) => b.id === id)?.nome ?? id;
+}
+
+/**
+ * v0.12.0: o nome de um teste guardado na rodada: os da Clássica como no passo 2 e os dois do Blender
+ * pelo alvo (o Cinebench 2024 só aparece em rodada antiga).
+ */
+export function nomeDoTeste(id: IdBench): string {
+  switch (id) {
+    case 'blender-cpu':
+      return 'Blender no processador';
+    case 'blender-gpu':
+      return 'Blender na placa de vídeo';
+    case 'cinebench2024':
+      return 'Cinebench 2024';
+    default:
+      return nomeDoItem(id);
+  }
+}

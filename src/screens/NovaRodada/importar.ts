@@ -4,6 +4,8 @@
  * React: testável no Vitest. Carrega sob demanda (import dinâmico na Nova rodada): os leitores ficam
  * fora do pacote principal.
  */
+import { juntarTrechosDoBlender, trechosDaBateriaBlender } from '../../domain/blender/trechos';
+import type { AlvoBlender } from '../../domain/blender/tipos';
 import { lerCrystalDiskMark } from '../../domain/importar/crystaldiskmark';
 import { decodificar } from '../../domain/importar/comum';
 import { lerCyberpunk, tipoCyberpunk, type ArquivoBytes } from '../../domain/importar/cyberpunk';
@@ -11,7 +13,7 @@ import { lerFurmark } from '../../domain/importar/furmark';
 import { lerHwinfo, type OpcoesHwinfo } from '../../domain/importar/hwinfo';
 import { NOME_FORMATO, reconhecer, type FormatoArquivo } from '../../domain/importar/reconhecer';
 import { ehPresetAltoDoArquivo } from '../../domain/rodada';
-import type { IdBateria, PontoSerie, TrechoBateria } from '../../domain/tipos';
+import type { IdBateria, PontoSerie, TipoBateria, TrechoBateria } from '../../domain/tipos';
 import { erroGrandeDemais, MAX_BYTES_LEITURA } from './numerosLidos';
 
 export { MAX_BYTES_LEITURA };
@@ -46,6 +48,48 @@ export interface ContextoImportacao {
   marcas?: OpcoesHwinfo['marcas'];
   /** HWiNFO (Parte 2): os trechos conferidos à mão ("Confirmar trechos"). */
   trechos?: readonly TrechoBateria[];
+  /** v0.12.0, HWiNFO: a bateria do perfil (na Blender, os trechos do render no lugar do CPU-Z e do FurMark 2). */
+  bateria?: TipoBateria;
+  /**
+   * v0.12.0, HWiNFO na Blender: o início e o fim de cada alvo que o app rodou (`execucoesDoBlender`).
+   * Com elas, os trechos do render saem das horas do app (o palpite pela carga fica de fora).
+   */
+  execucoesBlender?: readonly { alvo: AlvoBlender; inicio: Date; fim: Date }[];
+}
+
+/**
+ * v0.12.0: a segunda leitura (com os trechos dados) marca todos com a confiança alta. Os que vieram
+ * do palpite pela carga (o parado e o CrystalDiskMark, quando o app não tem as horas deles) voltam com
+ * a confiança que tinham, pra conferência continuar pedindo "confira" neles.
+ */
+export function comConfiancaDeAntes(
+  lidos: readonly TrechoBateria[],
+  dados: readonly TrechoBateria[],
+): TrechoBateria[] {
+  return lidos.map((t) => ({ ...t, confianca: dados.find((d) => d.teste === t.teste)?.confianca ?? t.confianca }));
+}
+
+/**
+ * O log do HWiNFO. v0.12.0: na Blender com o Blender rodado pelo app, duas leituras: a primeira acha
+ * os trechos pela carga e dá o início do log; os do render vêm das horas do app
+ * (`trechosDaBateriaBlender`), entram no lugar dos achados (`juntarTrechosDoBlender`) e a segunda
+ * leitura tira os números deles. Trechos conferidos à mão ("Confirmar trechos") valem como vieram.
+ */
+function lerLogHwinfo(bytes: Uint8Array, nome: string, contexto: ContextoImportacao) {
+  const base: OpcoesHwinfo = {
+    ...(contexto.marcas ? { marcas: contexto.marcas } : {}),
+    ...(contexto.bateria ? { bateria: contexto.bateria } : {}),
+  };
+  const r = lerHwinfo(bytes, nome, { ...base, ...(contexto.trechos ? { trechos: contexto.trechos } : {}) });
+  const execucoes = contexto.execucoesBlender ?? [];
+  if (!r.ok || contexto.trechos || contexto.bateria !== 'blender' || execucoes.length === 0) return r;
+  const doApp = trechosDaBateriaBlender(r.detalhes.inicio, execucoes);
+  // O app rodou fora do log (o log começou depois, ou é de outro dia): fica o palpite pela carga.
+  if (doApp.length === 0) return r;
+  const juntos = juntarTrechosDoBlender(r.detalhes.trechos, doApp);
+  const relido = lerHwinfo(bytes, nome, { ...base, trechos: juntos });
+  if (!relido.ok) return r;
+  return { ...relido, detalhes: { ...relido.detalhes, trechos: comConfiancaDeAntes(relido.detalhes.trechos, juntos) } };
 }
 
 /** Onde soltar cada formato (pra mensagem do arquivo no item errado). */
@@ -78,10 +122,7 @@ export function importarTeste(
   if (bytes.length > MAX_BYTES_LEITURA) return { ok: false, erro: erroGrandeDemais(bytes.length) };
   switch (id) {
     case 'hwinfo': {
-      const r = lerHwinfo(bytes, nome, {
-        ...(contexto.marcas ? { marcas: contexto.marcas } : {}),
-        ...(contexto.trechos ? { trechos: contexto.trechos } : {}),
-      });
+      const r = lerLogHwinfo(bytes, nome, contexto);
       if (!r.ok) return { ok: false, erro: comSugestao(r.erro, bytes, nome, 'hwinfo') };
       return {
         ok: true,

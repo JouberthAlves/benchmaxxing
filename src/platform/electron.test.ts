@@ -1,13 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { DispositivoListado } from '../domain/blender/suporte';
+import type { CenaBlender, CenaMedida } from '../domain/blender/tipos';
 import type { Perfil, Rodada } from '../domain/tipos';
 import {
   conferirCondicoes,
+  conferirDispositivosBlender,
+  conferirFimBaixarBlender,
+  conferirFimBlender,
   conferirFimExportar,
   conferirFimFurmark,
+  conferirProgressoBaixar,
+  conferirProgressoBlender,
+  conferirStatusBlender,
   conferirStatusFurmark,
   criarPlataformaElectron,
+  ERRO_BAIXAR_BLENDER,
+  ERRO_DISPOSITIVOS_BLENDER,
   ERRO_EXPORTAR,
+  ERRO_RODAR_BLENDER,
 } from './electron';
+import type { FimBlender, ProgressoBaixarBlender, ProgressoBlender } from './plataforma';
 import { ERRO_FURMARK, type PonteBenchmaxxing } from './ponte';
 
 function perfilValido(): Perfil {
@@ -67,6 +79,12 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     exportarMd: async () => ({ ok: false, cancelado: true }),
     relatorioPronto: async () => undefined,
     abrirFonteFps: async () => undefined,
+    blenderStatus: async () => ({ launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null }),
+    blenderBaixar: async () => ({ ok: false, cancelado: true }),
+    blenderDispositivos: async () => ({ ok: false, erro: 'x' }),
+    blenderRodar: async () => ({ cenas: [], cancelado: true, falhaGeral: null, erroGeral: null, execucoes: [] }),
+    blenderCancelar: async () => undefined,
+    aoProgressoBlender: () => () => undefined,
     ...mudar,
   };
 }
@@ -416,5 +434,369 @@ describe('fontes do FPS estimado (v0.11.0)', () => {
       }),
     );
     await expect(plataforma.abrirFonteFps?.('https://www.techpowerup.com/review/')).rejects.toThrow('falhou');
+  });
+});
+
+/*
+ * v0.12.0: a bateria Blender pelo app. As respostas aqui são sintéticas, na forma que os canais do
+ * processo principal (electron/blender.ts) devolvem.
+ */
+
+const LISTA_BLENDER: DispositivoListado[] = [
+  { nome: 'AMD Ryzen 7 5700X 8-Core Processor', tipo: 'CPU', nomeLauncher: 'AMD Ryzen 7 5700X 8-Core Processor' },
+  { nome: 'AMD Radeon RX 9060 XT', tipo: 'HIP', nomeLauncher: 'AMD Radeon RX 9060 XT (Display)' },
+];
+
+function medida(cena: CenaBlender): CenaMedida {
+  return {
+    cena,
+    amostrasPorMinuto: 112.43,
+    versaoBlender: '4.5.0',
+    tipoDispositivo: 'CPU',
+    dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor',
+    threadsCpu: 16,
+    momento: '2026-12-10T12:00:00',
+  };
+}
+
+const FIM_VALIDO: FimBlender = {
+  cenas: [
+    { alvo: 'cpu', cena: 'monster', ok: true, medida: medida('monster') },
+    {
+      alvo: 'cpu',
+      cena: 'junkshop',
+      ok: false,
+      falha: 'cena-falhou',
+      erro: 'O Blender fechou antes de terminar a cena. Costuma ser falta de memória de vídeo ou driver antigo.',
+    },
+    { alvo: 'gpu', cena: 'classroom', ok: false, falha: null, erro: 'O teste rodou em CPU, e não em HIP.' },
+  ],
+  cancelado: false,
+  falhaGeral: null,
+  erroGeral: null,
+  execucoes: [{ alvo: 'cpu', inicio: '2026-12-10T15:00:00.000Z', fim: '2026-12-10T15:03:00.000Z' }],
+};
+
+const STATUS_NAO_SEI = { launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null };
+
+/** O evento de progresso falso: guarda quem ouve e entrega o aviso a todos. */
+function progressoFalso() {
+  const ouvintes = new Set<(p: unknown) => void>();
+  return {
+    aoProgressoBlender: (ouvinte: (p: unknown) => void) => {
+      ouvintes.add(ouvinte);
+      return () => {
+        ouvintes.delete(ouvinte);
+      };
+    },
+    emitir: (p: unknown) => {
+      for (const o of [...ouvintes]) o(p);
+    },
+    ouvindo: () => ouvintes.size,
+  };
+}
+
+describe('bateria Blender: conferências (v0.12.0)', () => {
+  it('status: só o que tem a forma certa passa; o resto vira "não sei"', () => {
+    const pronto = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: null, espacoLivreBytes: 123_456_789_012 };
+    expect(conferirStatusBlender(pronto)).toEqual(pronto);
+    expect(conferirStatusBlender({ ...pronto, prontoParaRodar: true, espacoLivreBytes: 0 })).toEqual({
+      ...pronto,
+      prontoParaRodar: true,
+      espacoLivreBytes: 0,
+    });
+    expect(
+      conferirStatusBlender({ launcher: true, versaoLauncher: 'version 3.3.0 & calc', prontoParaRodar: 'sim', espacoLivreBytes: -1 }),
+    ).toEqual({ launcher: true, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null });
+    // Sem o launcher, não há versão; espaço fracionário ou em texto não vale.
+    expect(conferirStatusBlender({ launcher: 'sim', versaoLauncher: '3.3.0', espacoLivreBytes: 1.5 })).toEqual(STATUS_NAO_SEI);
+    expect(conferirStatusBlender({ ...pronto, espacoLivreBytes: '10 GB' }).espacoLivreBytes).toBeNull();
+    expect(conferirStatusBlender(null)).toEqual(STATUS_NAO_SEI);
+    expect(conferirStatusBlender([pronto])).toEqual(STATUS_NAO_SEI);
+  });
+
+  it('progresso do download e da bateria: cada um só com a forma dele', () => {
+    const daBateria = { alvo: 'gpu', cena: 'classroom', indice: 6, total: 6, estado: 'terminou' };
+    expect(conferirProgressoBaixar({ etapa: 'launcher', bytes: 6, total: 10 })).toEqual({ etapa: 'launcher', bytes: 6, total: 10 });
+    expect(conferirProgressoBaixar({ etapa: 'cenas' })).toEqual({ etapa: 'cenas' });
+    // Bytes negativos, total zero e campos a mais ficam de fora; o aviso segue com a etapa.
+    expect(conferirProgressoBaixar({ etapa: 'blender', bytes: -1, total: 0, caminho: 'C:\\x' })).toEqual({ etapa: 'blender' });
+    expect(conferirProgressoBaixar({ etapa: 'tudo' })).toBeNull();
+    expect(conferirProgressoBaixar(daBateria)).toBeNull();
+    expect(conferirProgressoBaixar('launcher')).toBeNull();
+
+    expect(conferirProgressoBlender(daBateria)).toEqual(daBateria);
+    expect(conferirProgressoBlender({ ...daBateria, alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' })).toEqual({
+      alvo: 'cpu',
+      cena: 'monster',
+      indice: 1,
+      total: 3,
+      estado: 'comecou',
+    });
+    for (const errado of [
+      { ...daBateria, indice: 0 },
+      { ...daBateria, indice: 7 },
+      { ...daBateria, indice: 7, total: 7 },
+      { ...daBateria, indice: 1.5 },
+      { ...daBateria, total: '6' },
+      { ...daBateria, cena: 'bmw27' },
+      { ...daBateria, alvo: 'npu' },
+      { ...daBateria, estado: 'pausou' },
+      { etapa: 'cenas' },
+      'x',
+      null,
+    ]) {
+      expect(conferirProgressoBlender(errado), JSON.stringify(errado)).toBeNull();
+    }
+  });
+
+  it('progresso da bateria: a cena medida no fim da cena passa pela conferência do fim (a da própria cena)', () => {
+    const terminou = { alvo: 'gpu', cena: 'classroom', indice: 6, total: 6, estado: 'terminou' };
+    const certa = { ...medida('classroom'), tipoDispositivo: 'HIP', dispositivo: 'AMD Radeon RX 9060 XT' };
+    expect(conferirProgressoBlender({ ...terminou, medida: certa })).toEqual({ ...terminou, medida: certa });
+    // Campos a mais da medida (o stdout, se viesse) ficam de fora.
+    expect(conferirProgressoBlender({ ...terminou, medida: { ...certa, stdout: '[{"scene":…}]' } })).toEqual({
+      ...terminou,
+      medida: certa,
+    });
+    // Medida de outra cena, com a forma errada ou fora do fim da cena: o aviso segue, sem ela.
+    for (const errada of [
+      medida('monster'),
+      { ...certa, amostrasPorMinuto: 0 },
+      { ...certa, amostrasPorMinuto: Number.NaN },
+      { ...certa, tipoDispositivo: 'VULKAN' },
+      { ...certa, dispositivo: 'x'.repeat(261) },
+      { ...certa, versaoBlender: '' },
+      'classroom',
+      null,
+    ]) {
+      expect(conferirProgressoBlender({ ...terminou, medida: errada }), JSON.stringify(errada)).toEqual(terminou);
+    }
+    const comecou = { ...terminou, estado: 'comecou' };
+    expect(conferirProgressoBlender({ ...comecou, medida: certa })).toEqual(comecou);
+    const falhou = { ...terminou, estado: 'falhou' };
+    expect(conferirProgressoBlender({ ...falhou, medida: certa })).toEqual(falhou);
+  });
+
+  it('fim do download: ok, cancelado sem mensagem, frase curta; o resto vira a padrão', () => {
+    expect(conferirFimBaixarBlender({ ok: true, exe: 'C:\\x.exe' })).toEqual({ ok: true });
+    expect(conferirFimBaixarBlender({ ok: false, cancelado: true })).toEqual({ ok: false, cancelado: true });
+    expect(conferirFimBaixarBlender({ ok: false, erro: 'x'.repeat(400) })).toEqual({ ok: false, erro: 'x'.repeat(300) });
+    expect(conferirFimBaixarBlender({ ok: false, erro: '  ' })).toEqual({ ok: false, erro: ERRO_BAIXAR_BLENDER });
+    expect(conferirFimBaixarBlender({ ok: 'sim' })).toEqual({ ok: false, erro: ERRO_BAIXAR_BLENDER });
+    expect(conferirFimBaixarBlender(undefined)).toEqual({ ok: false, erro: ERRO_BAIXAR_BLENDER });
+  });
+
+  it('dispositivos: a lista conferida, e a placa escolhida tem de ser um item dela', () => {
+    const [, placa] = LISTA_BLENDER;
+    const certo = { ok: true, lista: LISTA_BLENDER, escolha: { ok: true, dispositivo: placa } };
+    expect(conferirDispositivosBlender(certo)).toEqual(certo);
+    // Item com tipo fora da lista do launcher, nome vazio ou comprido demais fica de fora.
+    const ambigua = { ok: false, motivo: 'ambigua', texto: 'Achei mais de uma placa de vídeo e não sei qual é a RX 9060 XT.' };
+    expect(
+      conferirDispositivosBlender({
+        ok: true,
+        lista: [
+          ...LISTA_BLENDER,
+          { nome: 'x', tipo: 'VULKAN', nomeLauncher: 'x' },
+          { nome: '', tipo: 'HIP', nomeLauncher: 'y' },
+          { nome: 'y'.repeat(201), tipo: 'HIP', nomeLauncher: 'y' },
+        ],
+        escolha: ambigua,
+      }),
+    ).toEqual({ ok: true, lista: LISTA_BLENDER, escolha: ambigua });
+    // A escolha que não é da lista, ou com motivo desconhecido, derruba a resposta.
+    const fora = { nome: 'NVIDIA GeForce RTX 5090', tipo: 'OPTIX', nomeLauncher: 'NVIDIA GeForce RTX 5090' };
+    for (const escolha of [{ ok: true, dispositivo: fora }, { ok: false, motivo: 'outro', texto: 'x' }, { ok: false, motivo: 'ambigua' }, null]) {
+      expect(conferirDispositivosBlender({ ok: true, lista: LISTA_BLENDER, escolha })).toEqual({ ok: false, erro: ERRO_DISPOSITIVOS_BLENDER });
+    }
+    expect(conferirDispositivosBlender({ ok: true, lista: 'tudo', escolha: certo.escolha })).toEqual({
+      ok: false,
+      erro: ERRO_DISPOSITIVOS_BLENDER,
+    });
+    expect(conferirDispositivosBlender({ ok: false, erro: 'O launcher do Blender ainda não foi baixado.' })).toEqual({
+      ok: false,
+      erro: 'O launcher do Blender ainda não foi baixado.',
+    });
+    expect(conferirDispositivosBlender(null)).toEqual({ ok: false, erro: ERRO_DISPOSITIVOS_BLENDER });
+  });
+
+  it('fim da bateria: cenas conferidas, a frase geral só com a falha geral, marcas com data', () => {
+    expect(conferirFimBlender(FIM_VALIDO)).toEqual(FIM_VALIDO);
+    const sujo = {
+      cenas: [
+        ...FIM_VALIDO.cenas,
+        // A medida de outra cena e a de amostras zeradas não valem.
+        { alvo: 'cpu', cena: 'junkshop', ok: true, medida: medida('monster') },
+        { alvo: 'cpu', cena: 'classroom', ok: true, medida: { ...medida('classroom'), amostrasPorMinuto: 0 } },
+        // Falha desconhecida vira null e o erro vazio vira a frase padrão.
+        { alvo: 'gpu', cena: 'monster', ok: false, falha: 'explodiu', erro: '' },
+        // Passou das 6 cenas: fica de fora.
+        { alvo: 'gpu', cena: 'junkshop', ok: false, falha: null, erro: 'x' },
+      ],
+      cancelado: 'sim',
+      falhaGeral: 'quebrou',
+      erroGeral: 'sem a falha geral, não vale',
+      execucoes: [{ alvo: 'cpu', inicio: 'ontem', fim: '2026-12-10T15:03:00.000Z' }, ...FIM_VALIDO.execucoes],
+    };
+    expect(conferirFimBlender(sujo)).toEqual({
+      ...FIM_VALIDO,
+      cenas: [...FIM_VALIDO.cenas, { alvo: 'gpu', cena: 'monster', ok: false, falha: null, erro: ERRO_RODAR_BLENDER }],
+    });
+    // Campos estranhos da medida (threads fracionárias, momento que não é texto) ficam de fora.
+    const semExtras = conferirFimBlender({
+      ...FIM_VALIDO,
+      cenas: [{ alvo: 'cpu', cena: 'monster', ok: true, medida: { ...medida('monster'), threadsCpu: 1.5, momento: 42, stdout: '[...]' } }],
+    });
+    const { threadsCpu, momento, ...base } = medida('monster');
+    expect([threadsCpu, momento]).toEqual([16, '2026-12-10T12:00:00']);
+    expect(semExtras.cenas).toEqual([{ alvo: 'cpu', cena: 'monster', ok: true, medida: base }]);
+
+    const geral = { ...FIM_VALIDO, falhaGeral: 'sem-internet', erroGeral: 'Confira a internet.' };
+    expect(conferirFimBlender(geral)).toEqual(geral);
+    expect(conferirFimBlender({ ...geral, erroGeral: 42 }).erroGeral).toBe(ERRO_RODAR_BLENDER);
+    expect(conferirFimBlender({ ...FIM_VALIDO, cancelado: true }).cancelado).toBe(true);
+    const falhou = { cenas: [], cancelado: false, falhaGeral: 'desconhecida', erroGeral: ERRO_RODAR_BLENDER, execucoes: [] };
+    expect(conferirFimBlender('x')).toEqual(falhou);
+    expect(conferirFimBlender({ ...FIM_VALIDO, cenas: 'todas' })).toEqual(falhou);
+  });
+});
+
+describe('bateria Blender: a plataforma (v0.12.0)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('status e dispositivos repassam o que a ponte deu, conferido', async () => {
+    const nomes: unknown[] = [];
+    const status = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: null, espacoLivreBytes: 5_000_000_000 };
+    const dispositivos = { ok: true, lista: LISTA_BLENDER, escolha: { ok: true, dispositivo: LISTA_BLENDER[1] } };
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        blenderStatus: async () => status,
+        blenderDispositivos: async (nome) => {
+          nomes.push(nome);
+          return dispositivos;
+        },
+      }),
+    );
+    expect(await plataforma.blenderStatus?.()).toEqual(status);
+    expect(await plataforma.blenderDispositivos?.('Radeon RX 9060 XT 16 GB')).toEqual(dispositivos);
+    expect(nomes).toEqual(['Radeon RX 9060 XT 16 GB']);
+  });
+
+  it('baixar: ouve o progresso só durante a chamada, e só o do download', async () => {
+    const ev = progressoFalso();
+    let ouvindoNaHora = -1;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        aoProgressoBlender: ev.aoProgressoBlender,
+        blenderBaixar: async () => {
+          ouvindoNaHora = ev.ouvindo();
+          ev.emitir({ etapa: 'launcher', bytes: 6, total: 10 });
+          ev.emitir({ alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' });
+          ev.emitir('lixo');
+          ev.emitir({ etapa: 'blender' });
+          return { ok: true };
+        },
+      }),
+    );
+    const recebidos: ProgressoBaixarBlender[] = [];
+    expect(await plataforma.blenderBaixar?.((p) => recebidos.push(p))).toEqual({ ok: true });
+    expect(ouvindoNaHora).toBe(1);
+    expect(ev.ouvindo()).toBe(0);
+    expect(recebidos).toEqual([{ etapa: 'launcher', bytes: 6, total: 10 }, { etapa: 'blender' }]);
+    // Aviso que chega depois do fim não vai pra tela.
+    ev.emitir({ etapa: 'cenas' });
+    expect(recebidos).toHaveLength(2);
+  });
+
+  it('rodar: manda só o plano, passa só o progresso da bateria, e a tela que lança não derruba', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ev = progressoFalso();
+    const pedidos: unknown[] = [];
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        aoProgressoBlender: ev.aoProgressoBlender,
+        blenderRodar: async (plano) => {
+          pedidos.push(plano);
+          ev.emitir({ etapa: 'cenas' });
+          ev.emitir({ alvo: 'cpu', cena: 'monster', indice: 1, total: 6, estado: 'comecou' });
+          ev.emitir({ alvo: 'cpu', cena: 'monster', indice: 1, total: 6, estado: 'terminou' });
+          return FIM_VALIDO;
+        },
+      }),
+    );
+    const avisos: ProgressoBlender[] = [];
+    const planoComSobra = {
+      cpu: true,
+      gpu: { tipo: 'HIP' as const, nome: 'AMD Radeon RX 9060 XT (Display)', caminho: 'C:\\outro.exe' },
+      args: ['--submit'],
+    };
+    const fim = await plataforma.blenderRodar?.(planoComSobra, (p) => {
+      avisos.push(p);
+      if (avisos.length === 1) throw new Error('tela fechou');
+    });
+    expect(fim).toEqual(FIM_VALIDO);
+    expect(pedidos).toEqual([{ cpu: true, gpu: { tipo: 'HIP', nome: 'AMD Radeon RX 9060 XT (Display)' } }]);
+    expect(avisos).toEqual([
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 6, estado: 'comecou' },
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 6, estado: 'terminou' },
+    ]);
+    expect(ev.ouvindo()).toBe(0);
+
+    // Só o processador: a placa vai null.
+    await plataforma.blenderRodar?.({ cpu: true, gpu: null }, () => undefined);
+    expect(pedidos.at(-1)).toEqual({ cpu: true, gpu: null });
+  });
+
+  it('erro da ponte vira a resposta padrão (sem a mensagem crua do IPC) e para de ouvir', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ev = progressoFalso();
+    const falha = async (): Promise<never> => {
+      throw new Error("Error invoking remote method 'benchmaxxing:blender:rodar': C:/Users/fulano");
+    };
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        aoProgressoBlender: ev.aoProgressoBlender,
+        blenderStatus: falha,
+        blenderBaixar: falha,
+        blenderDispositivos: falha,
+        blenderRodar: falha,
+        blenderCancelar: falha,
+      }),
+    );
+    expect(await plataforma.blenderStatus?.()).toEqual(STATUS_NAO_SEI);
+    expect(await plataforma.blenderBaixar?.(() => undefined)).toEqual({ ok: false, erro: ERRO_BAIXAR_BLENDER });
+    expect(await plataforma.blenderDispositivos?.('Radeon RX 9060 XT')).toEqual({ ok: false, erro: ERRO_DISPOSITIVOS_BLENDER });
+    expect(await plataforma.blenderRodar?.({ cpu: true, gpu: null }, () => undefined)).toEqual({
+      cenas: [],
+      cancelado: false,
+      falhaGeral: 'desconhecida',
+      erroGeral: ERRO_RODAR_BLENDER,
+      execucoes: [],
+    });
+    // O cancelar recusado pelo processo principal não vira rejeição sem tratamento no renderer.
+    await expect(plataforma.blenderCancelar?.()).resolves.toBeUndefined();
+    expect(ev.ouvindo()).toBe(0);
+  });
+
+  it('ponte que não deixa ouvir o progresso: a chamada segue sem os avisos', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    let cancelou = false;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        aoProgressoBlender: () => {
+          throw new Error('ponte velha');
+        },
+        blenderBaixar: async () => ({ ok: true }),
+        blenderCancelar: async () => {
+          cancelou = true;
+        },
+      }),
+    );
+    expect(await plataforma.blenderBaixar?.(() => undefined)).toEqual({ ok: true });
+    await plataforma.blenderCancelar?.();
+    expect(cancelou).toBe(true);
   });
 });

@@ -1,21 +1,34 @@
 /**
  * Tela da bateria da Nova rodada (v0.9.1, opção B, "só o próximo aberto"): qual teste é o da vez, a
  * etiqueta de cada item e o resumo de uma linha do item feito. Funções puras (testadas em vez.test.ts).
+ * v0.12.0: a ordem segue a bateria do perfil (na Blender: HWiNFO, Blender e CrystalDiskMark).
  */
 import { fmt } from '../../domain/formato';
 import { valoresDoEstado, type EstadoTeste } from '../../domain/rodada';
-import type { IdBateria } from '../../domain/tipos';
-import { BATERIA } from './bateria';
+import type { IdBateria, TipoBateria } from '../../domain/tipos';
+import { ITENS_DA_BATERIA, type IdItemBateria } from './bateria';
 
-type Estados = Readonly<Record<IdBateria, Pick<EstadoTeste, 'estado'>>>;
+/**
+ * O estado de cada item que importa pra vez (só se está pendente). v0.12.0: o item Blender também
+ * ("rodado" pelo app ou "digitado"); item sem estado conta como pendente.
+ */
+type Estados = Readonly<Partial<Record<IdItemBateria, { estado: EstadoTeste['estado'] | 'rodado' }>>>;
+
+function pendente(estados: Estados, id: IdItemBateria): boolean {
+  return (estados[id]?.estado ?? 'pendente') === 'pendente';
+}
 
 /**
  * O teste da vez: o primeiro pendente na ordem da bateria. Depois de "Marcar início da bateria", o
- * HWiNFO fica "em andamento" (o log está gravando) e não é o da vez; quando os outros três estiverem
+ * HWiNFO fica "em andamento" (o log está gravando) e não é o da vez; quando os outros estiverem
  * feitos, a vez volta pra ele (parar o log e soltar o CSV). Tudo feito: null.
  */
-export function testeDaVez(estados: Estados, inicioMarcado: boolean): IdBateria | null {
-  const pendentes = BATERIA.map((b) => b.id).filter((id) => estados[id].estado === 'pendente');
+export function testeDaVez(
+  estados: Estados,
+  inicioMarcado: boolean,
+  bateria: TipoBateria = 'classica',
+): IdItemBateria | null {
+  const pendentes = ITENS_DA_BATERIA[bateria].filter((id) => pendente(estados, id));
   if (pendentes.length === 0) return null;
   if (inicioMarcado) return pendentes.find((id) => id !== 'hwinfo') ?? 'hwinfo';
   return pendentes[0] ?? null;
@@ -27,11 +40,16 @@ export type EtiquetaItem = 'agora' | 'feito' | 'próximo' | 'em andamento' | 'pe
  * A etiqueta do item: "agora" (o da vez), "feito", "próximo" (o que vira o da vez depois deste),
  * "em andamento" (o HWiNFO gravando o log) ou "pendente".
  */
-export function etiquetaDoItem(id: IdBateria, estados: Estados, inicioMarcado: boolean): EtiquetaItem {
-  if (estados[id].estado !== 'pendente') return 'feito';
-  const vez = testeDaVez(estados, inicioMarcado);
+export function etiquetaDoItem(
+  id: IdItemBateria,
+  estados: Estados,
+  inicioMarcado: boolean,
+  bateria: TipoBateria = 'classica',
+): EtiquetaItem {
+  if (!pendente(estados, id)) return 'feito';
+  const vez = testeDaVez(estados, inicioMarcado, bateria);
   if (id === vez) return 'agora';
-  if (vez && testeDaVez({ ...estados, [vez]: { estado: 'digitado' } }, inicioMarcado) === id) return 'próximo';
+  if (vez && testeDaVez({ ...estados, [vez]: { estado: 'digitado' } }, inicioMarcado, bateria) === id) return 'próximo';
   if (id === 'hwinfo' && inicioMarcado) return 'em andamento';
   return 'pendente';
 }
@@ -54,7 +72,8 @@ export function resumoDoItem(
   id: IdBateria,
   estado: Pick<EstadoTeste, 'estado' | 'importados' | 'valores' | 'serie' | 'trechos'>,
 ): string {
-  // Os mesmos números que a rodada salva: os lidos, com a correção feita à mão por cima.
+  // Os mesmos números que a rodada salva: os lidos, com a correção feita à mão por cima. (O item
+  // Blender tem o resumo dele, `resumoBlender` em blender.ts.)
   const v = valoresDoEstado(estado);
   const partes: string[] = [];
   switch (id) {

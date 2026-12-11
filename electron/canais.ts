@@ -26,4 +26,12 @@ export const CANAIS = {
   relatorioPronto: 'benchmaxxing:exportar:pronto',
   // v0.11.0: o artigo de uma fonte do FPS estimado (só https de um domínio da lista fixa)
   abrirFonteFps: 'benchmaxxing:abrir:fonteFps',
+  // v0.12.0: a bateria Blender rodando pelo app (launcher, download, dispositivos e bateria)
+  blenderStatus: 'benchmaxxing:blender:status',
+  blenderBaixar: 'benchmaxxing:blender:baixar',
+  blenderDispositivos: 'benchmaxxing:blender:dispositivos',
+  blenderRodar: 'benchmaxxing:blender:rodar',
+  blenderCancelar: 'benchmaxxing:blender:cancelar',
+  // v0.12.0: evento do processo principal pra janela (não é `invoke`): o progresso do download e da bateria
+  blenderProgresso: 'benchmaxxing:blender:progresso',
 } as const;

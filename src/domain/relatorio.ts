@@ -6,15 +6,32 @@
  * soltos, que só vivem na pasta da rodada) e número de série. Os textos livres (nome da rodada,
  * detalhes das mudanças, condições) passam por `semDadosPessoais`, que troca qualquer caminho por
  * "[pasta]".
+ *
+ * v0.12.0: a bateria da rodada vai no cabeçalho; a nota, a posição (no placar da bateria) e a variação
+ * (sobre a primeira rodada da mesma bateria) são dela. O histórico lista todas as rodadas, cada uma
+ * com a sua bateria.
  */
-import { emOrdemDeData, linhasPlacar, modeloDaNota, posicaoSeuPc, selosDaNota, type TipoSelo } from '../data/derivados';
+import {
+  emOrdemDeData,
+  linhasPlacar,
+  modeloDaNota,
+  placarDaBateria,
+  posicaoSeuPc,
+  selosDaNota,
+  type TipoSelo,
+} from '../data/derivados';
 import { ID_RELATORIO, type PedidoRelatorioPdf } from '../platform/ponte';
 import type { BaseDePecas } from './base';
-import { BUILDS, type BuildDaBase } from './builds';
+import { BASE_BLENDER } from './blender/baseBlenderDados';
+import { medidasBlenderDaRodada } from './blender/notaBlender';
+import { VERSAO_BLENDER, type BaseBlender, type TipoDispositivoGpu } from './blender/tipos';
+import type { BuildDaBase } from './builds';
 import { fmt, fmtPct } from './formato';
 import { textoMudancas } from './mudancas';
 import { medidasDaRodada, NOTA_MAXIMA, ORDEM_NOTA, ROTULO_NOTA, textoNotaGeral, type NotaDaRodada } from './nota';
-import type { Rodada, SpecsPerfil, TipoNota } from './tipos';
+import { bateriaDe, NOME_BATERIA } from './perfil';
+import { BENCH_DO_ALVO } from './rodada';
+import type { Rodada, SpecsPerfil, TipoBateria, TipoNota } from './tipos';
 
 /** O texto de cada selo (o mesmo do componente `SeloNota`). */
 export const TEXTO_SELO: Readonly<Record<TipoSelo, string>> = {
@@ -68,6 +85,8 @@ export interface RodadaRelatorio {
   picoCpu: number | null;
   /** É a rodada do relatório. */
   atual: boolean;
+  /** v0.12.0: a bateria da rodada (sem o campo: a Clássica). */
+  bateria: TipoBateria;
 }
 
 export interface Relatorio {
@@ -79,6 +98,10 @@ export interface Relatorio {
   versaoApp: string;
   /** Data da base de peças (AAAA-MM-DD). */
   versaoBase: string;
+  /** v0.12.0: a data do snapshot do Open Data da base Blender, numa rodada da bateria Blender; senão null. */
+  versaoBaseBlender: string | null;
+  /** v0.12.0: a bateria da rodada do relatório (o cabeçalho; a nota, o placar e a variação são dela). */
+  bateria: TipoBateria;
   /** As 3 letras do Ranking, ou null. */
   iniciais: string | null;
   rodada: { id: string; nome: string; data: string; completa: boolean };
@@ -88,10 +111,13 @@ export interface Relatorio {
     nota: number;
     texto: string;
     acimaDoTopo: boolean;
-    /** Posição desta rodada no placar das builds (1 = primeiro). */
+    /** Posição desta rodada no placar das builds da bateria dela (1 = primeiro). */
     posicao: number;
     total: number;
-    /** Variação sobre a primeira rodada (%), ou null (é a primeira, ou só tem uma). */
+    /**
+     * Variação sobre a primeira rodada (%), ou null (é a primeira, ou só tem uma). v0.12.0: a primeira
+     * da mesma bateria (notas de baterias diferentes não se comparam).
+     */
     variacao: number | null;
   };
   /** "Nota incompleta: faltou …", ou null. */
@@ -115,9 +141,17 @@ export interface OpcoesRelatorio {
   /** "Dados de exemplo" ligado: a marca EXEMPLO no cabeçalho. */
   exemplo: boolean;
   iniciais?: string;
-  /** As builds do placar (padrão: as da base). */
+  /** As builds do placar (padrão: as do placar da bateria da rodada, `placarDaBateria`). */
   builds?: readonly BuildDaBase[];
+  /** v0.12.0: a base Blender (a data vai no rodapé de uma rodada Blender). Padrão: a do app. */
+  baseBlender?: Pick<BaseBlender, 'versao'>;
 }
+
+/** v0.12.0: o que cada bateria mede (a linha "Bateria" do .md). */
+export const DESCRICAO_DA_BATERIA: Readonly<Record<TipoBateria, string>> = {
+  classica: 'CPU-Z, FurMark 2, CrystalDiskMark e log do HWiNFO',
+  blender: `Blender ${VERSAO_BLENDER} no processador e na placa de vídeo, CrystalDiskMark e log do HWiNFO`,
+};
 
 /* ------------------------------------------------------------------ */
 /* Dados pessoais                                                      */
@@ -197,19 +231,41 @@ export function linhaDoPc(s: SpecsPerfil): string[] {
 
 const NAO_MEDIDO = 'não medido nesta rodada';
 
+/** v0.12.0: as amostras por minuto do Blender com até 1 casa ("190,3"). */
+const fmtBlender = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+
+/** v0.12.0: como cada backend da placa de vídeo aparece no texto. */
+const NOME_BACKEND: Readonly<Record<TipoDispositivoGpu, string>> = { OPTIX: 'OptiX', HIP: 'HIP', ONEAPI: 'oneAPI' };
+
+/**
+ * v0.12.0: o Blender que a rodada mediu no processador ou na placa de vídeo ("Blender 190,3
+ * amostras/min"; na placa, com o backend quando o app rodou: "(HIP)").
+ */
+function medidoBlender(alvo: 'cpu' | 'gpu', rodada: Rodada): string {
+  const m = medidasBlenderDaRodada(rodada);
+  const pontos = alvo === 'cpu' ? m.pontosCpu : m.pontosGpu;
+  if (pontos === undefined) return NAO_MEDIDO;
+  const backend = rodada.resultados.find((x) => x.bench === BENCH_DO_ALVO[alvo])?.blender?.backend;
+  const doBackend = alvo === 'gpu' && backend && backend !== 'CPU' ? ` (${NOME_BACKEND[backend]})` : '';
+  return `Blender ${fmtBlender.format(pontos)} amostras/min${doBackend}`;
+}
+
 /** O que a rodada mediu de cada item (RAM, placa e fonte vêm do Meu PC). */
 function medidoDe(tipo: TipoNota, rodada: Rodada, nota: NotaDaRodada): string {
   const m = medidasDaRodada(rodada);
   const n = nota.pecas.find((p) => p.tipo === tipo);
   const s = nota.specs;
+  const blender = bateriaDe(rodada) === 'blender';
   switch (tipo) {
     case 'cpu': {
+      if (blender) return medidoBlender('cpu', rodada);
       if (m.single !== undefined && m.multi !== undefined) return `CPU-Z ${fmt(m.single)} / ${fmt(m.multi)}`;
       if (m.single !== undefined) return `CPU-Z single ${fmt(m.single)}`;
       if (m.multi !== undefined) return `CPU-Z multi ${fmt(m.multi)}`;
       return NAO_MEDIDO;
     }
     case 'gpu':
+      if (blender) return medidoBlender('gpu', rodada);
       return m.pontos !== undefined ? `FurMark 2: ${fmt(m.pontos)}` : NAO_MEDIDO;
     case 'armazenamento': {
       const v = [m.leituraSeq, m.escritaSeq, m.leitura4k, m.escrita4k];
@@ -289,7 +345,12 @@ function faltouDe(aviso: string | null): string | null {
   return i === -1 ? aviso : aviso.slice(i + 2);
 }
 
-function resumoDe(rel: Pick<Relatorio, 'mudancas' | 'historico' | 'geral'>): string {
+/** v0.12.0: o histórico do relatório tem rodadas de outra bateria que não a da rodada do relatório? */
+export function historicoMisturado(rel: Pick<Relatorio, 'historico' | 'bateria'>): boolean {
+  return rel.historico.some((h) => h.bateria !== rel.bateria);
+}
+
+function resumoDe(rel: Pick<Relatorio, 'mudancas' | 'historico' | 'geral' | 'bateria'>): string {
   const frases: string[] = [];
   if (rel.mudancas === null) frases.push('Esta rodada não registrou o que mudou.');
   else if (rel.mudancas === 'Linha de base') frases.push('Linha de base: é a primeira rodada, a referência das outras.');
@@ -298,14 +359,23 @@ function resumoDe(rel: Pick<Relatorio, 'mudancas' | 'historico' | 'geral'>): str
   else frases.push(`${rel.mudancas.replace(/^Mudou: /, 'Mudou desde a rodada anterior: ').replace(/[.!?…]+$/, '')}.`);
 
   const atual = rel.historico.find((h) => h.atual);
-  const primeira = rel.historico[0];
+  // v0.12.0: a primeira rodada da mesma bateria (notas de baterias diferentes não se comparam).
+  const primeira = rel.historico.find((h) => h.bateria === rel.bateria);
+  const misturado = historicoMisturado(rel);
+  const nomeBateria = NOME_BATERIA[rel.bateria];
+  if (atual && primeira && primeira.id === atual.id && misturado) {
+    frases.push(`É a primeira rodada da bateria ${nomeBateria}: as rodadas da outra bateria não se comparam com ela.`);
+  }
   if (atual && primeira && primeira.id !== atual.id) {
     const nomePrimeira = primeira.nome.split(' · ')[0] ?? primeira.nome;
+    const desde = misturado
+      ? `Desde a primeira rodada da bateria ${nomeBateria} (${nomePrimeira})`
+      : `Desde a primeira rodada (${nomePrimeira})`;
     const v = rel.geral.variacao;
     let frase =
       v === null || Math.round(v * 10) === 0
-        ? `Desde a primeira rodada (${nomePrimeira}), a nota ficou igual`
-        : `Desde a primeira rodada (${nomePrimeira}), a nota ${v > 0 ? 'subiu' : 'caiu'} ${fmtPct(v).replace(/^[+−]/, '')} (de ${primeira.texto} para ${atual.texto})`;
+        ? `${desde}, a nota ficou igual`
+        : `${desde}, a nota ${v > 0 ? 'subiu' : 'caiu'} ${fmtPct(v).replace(/^[+−]/, '')} (de ${primeira.texto} para ${atual.texto})`;
     if (primeira.picoCpu !== null && atual.picoCpu !== null) {
       const d = Math.round(atual.picoCpu - primeira.picoCpu);
       frase +=
@@ -331,7 +401,9 @@ export function montarRelatorio(
   base: Pick<BaseDePecas, 'versao'>,
   opcoes: OpcoesRelatorio,
 ): Relatorio {
-  const linhas = linhasPlacar(opcoes.builds ?? BUILDS, nota.geral);
+  // v0.12.0: a posição é no placar da bateria da rodada (as builds da Clássica ou as da Blender).
+  const bateria = bateriaDe(rodada);
+  const linhas = linhasPlacar(opcoes.builds ?? placarDaBateria(bateria).builds, nota.geral);
   const ordenadas = emOrdemDeData(rodadas.some((r) => r.id === rodada.id) ? rodadas : [...rodadas, rodada]);
   const historico: RodadaRelatorio[] = ordenadas.map((r, i) => {
     const n = r.id === rodada.id ? nota : notas.get(r.id);
@@ -349,9 +421,11 @@ export function montarRelatorio(
       mudancasCurto: mudancasDe(r, false),
       picoCpu: valorHwinfo(r, 'tempMaxCpu'),
       atual: r.id === rodada.id,
+      bateria: bateriaDe(r),
     };
   });
-  const primeira = ordenadas[0];
+  // A variação é sobre a primeira rodada da mesma bateria.
+  const primeira = ordenadas.find((r) => bateriaDe(r) === bateria);
   const notaPrimeira = primeira ? (primeira.id === rodada.id ? nota : notas.get(primeira.id)) : undefined;
   const variacao =
     primeira && primeira.id !== rodada.id && notaPrimeira && notaPrimeira.geral !== 0
@@ -366,6 +440,8 @@ export function montarRelatorio(
     dataArquivo: opcoes.hoje.slice(0, 10),
     versaoApp: opcoes.versaoApp,
     versaoBase: base.versao,
+    versaoBaseBlender: bateria === 'blender' ? (opcoes.baseBlender ?? BASE_BLENDER).versao : null,
+    bateria,
     iniciais,
     rodada: { id: rodada.id, nome: semDadosPessoais(rodada.nome), data: dataCompleta(rodada.data), completa: rodada.completa },
     pc: linhaDoPc(specs),
@@ -406,9 +482,18 @@ export function nomeDoArquivo(rel: Pick<Relatorio, 'dataArquivo'>, extensao: 'md
   return `benchmaxxing-${rel.dataArquivo}.${extensao}`;
 }
 
-/** A linha final do .md e o rodapé do PDF. */
-export function linhaGerado(rel: Pick<Relatorio, 'versaoApp' | 'versaoBase'>): string {
-  return `Gerado pelo Benchmaxxing v${rel.versaoApp} com a base de peças de ${rel.versaoBase}`;
+/**
+ * A linha final do .md e o rodapé do PDF. v0.12.0: numa rodada da bateria Blender, também a data da
+ * base Blender (o snapshot do Open Data).
+ */
+export function linhaGerado(rel: Pick<Relatorio, 'versaoApp' | 'versaoBase' | 'versaoBaseBlender'>): string {
+  const blender = rel.versaoBaseBlender ? ` e a base Blender (Open Data de ${rel.versaoBaseBlender})` : '';
+  return `Gerado pelo Benchmaxxing v${rel.versaoApp} com a base de peças de ${rel.versaoBase}${blender}`;
+}
+
+/** v0.12.0: "no placar" (Clássica, como antes) ou "no placar Blender". */
+export function textoDoPlacar(bateria: TipoBateria): string {
+  return bateria === 'blender' ? `no placar ${NOME_BATERIA.blender}` : 'no placar';
 }
 
 /**
@@ -420,9 +505,12 @@ export function relatorioEmMarkdown(rel: Relatorio): string {
   l.push(`# Benchmaxxing · relatório (${rel.geradoEm})${rel.exemplo ? ' · EXEMPLO' : ''}`, '');
   if (rel.exemplo) l.push('> EXEMPLO: números de exemplo, não são de um PC de verdade.', '');
   l.push(`Rodada: ${rel.rodada.nome} (${rel.rodada.data})${rel.rodada.completa ? '' : ', incompleta'}`);
+  l.push(`Bateria: ${NOME_BATERIA[rel.bateria]} (${DESCRICAO_DA_BATERIA[rel.bateria]})`);
   l.push(`PC: ${rel.pc.join(' · ')}`);
   const de = rel.geral.acimaDoTopo ? 'acima da escala de 10.000' : 'de 10.000';
-  l.push(`Nota geral: ${rel.geral.texto} ${de} (posição ${rel.geral.posicao} de ${rel.geral.total} no placar)`);
+  l.push(
+    `Nota geral: ${rel.geral.texto} ${de} (posição ${rel.geral.posicao} de ${rel.geral.total} ${textoDoPlacar(rel.bateria)})`,
+  );
   if (rel.aviso) l.push(`${rel.aviso}.`);
   if (rel.avisoPecas) l.push(`${rel.avisoPecas}.`);
   l.push('');
@@ -457,8 +545,17 @@ export function relatorioEmMarkdown(rel: Relatorio): string {
   }
 
   l.push('## Rodadas', '');
+  // v0.12.0: rodadas de baterias diferentes: cada linha diz a bateria (as notas não se comparam).
+  const misturado = historicoMisturado(rel);
+  if (misturado) l.push('Rodadas de baterias diferentes (Clássica e Blender): CPU, GPU e a nota geral não se comparam.', '');
   for (const h of rel.historico) {
-    const partes = [h.data, h.nome, h.texto, ...(h.mudancas ? [h.mudancas] : [])];
+    const partes = [
+      h.data,
+      h.nome,
+      ...(misturado ? [`bateria ${NOME_BATERIA[h.bateria]}`] : []),
+      h.texto,
+      ...(h.mudancas ? [h.mudancas] : []),
+    ];
     const incompleta = h.completa ? '' : h.faltou ? ` (incompleta: ${h.faltou})` : ' (incompleta)';
     l.push(`${h.numero}. ${partes.join(' · ')}${incompleta}${h.atual ? ' ← esta' : ''}`);
   }

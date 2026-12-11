@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { notasDasRodadas } from '../data/derivados';
+import { linhasPlacar, notasDasRodadas, placarDaBateria, posicaoSeuPc } from '../data/derivados';
 import { perfilExemplo, rodadasExemplo, specsExemplo } from '../data/exemplo';
 import { BASE } from './base';
+import { BASE_BLENDER } from './blender/baseBlenderDados';
 import { notaDaRodada } from './nota';
 import { MAX_BYTES_MD } from '../platform/ponte';
 import {
   dataLocalIso,
+  DESCRICAO_DA_BATERIA,
+  historicoMisturado,
   linhaGerado,
   montarRelatorio,
   nomeDoArquivo,
   pedidoDoRelatorio,
   relatorioEmMarkdown,
   semDadosPessoais,
+  textoDoPlacar,
   type OpcoesRelatorio,
 } from './relatorio';
 import type { Rodada, SpecsPerfil } from './tipos';
@@ -255,5 +259,154 @@ describe('pedidoDoRelatorio', () => {
     expect(pedidoDoRelatorio('')).toBeNull();
     expect(pedidoDoRelatorio('?boas-vindas')).toBeNull();
     expect(pedidoDoRelatorio('?relatorio=..%2Fx')).toEqual({ rodadaId: '', exemplo: false });
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: bateria Blender                                            */
+/* ------------------------------------------------------------------ */
+
+describe('relatório da bateria Blender (v0.12.0)', () => {
+  const [r1, r2] = rodadasExemplo as [Rodada, Rodada];
+
+  /** Uma rodada Blender SINTÉTICA (perto das médias da base Blender), com o Blender rodado pelo app. */
+  function rodadaBlender(id: string, data: string, nome: string, cpu = 190.3, gpu = 1615.15): Rodada {
+    return {
+      ...r2,
+      id,
+      data,
+      nome,
+      bateria: 'blender',
+      mudancas: { tipo: 'nada' },
+      resultados: [
+        { bench: 'hwinfo', origem: 'importado', valores: { tempMaxCpu: 78, tempMaxGpu: 70, pptMaxCpu: 90, potMaxGpu: 150 } },
+        {
+          bench: 'blender-cpu',
+          origem: 'importado',
+          valores: { pontos: cpu },
+          blender: { dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor', backend: 'CPU', versao: '4.5.0' },
+        },
+        {
+          bench: 'blender-gpu',
+          origem: 'importado',
+          valores: { pontos: gpu },
+          blender: { dispositivo: 'AMD Radeon RX 9060 XT', backend: 'HIP', versao: '4.5.0' },
+        },
+        {
+          bench: 'crystaldiskmark',
+          origem: 'importado',
+          valores: { leituraSeq: 6040, escritaSeq: 5280, leitura4k: 77, escrita4k: 244 },
+        },
+      ],
+    };
+  }
+
+  const b1 = rodadaBlender('b1', '2026-12-10', 'Rodada 4 · Blender', 170, 1500);
+  const b2 = rodadaBlender('b2', '2026-12-12', 'Rodada 5 · Blender de novo');
+  const misturadas = [r1, r2, b1, b2];
+
+  it('a nota é a do Blender, a posição é no placar Blender e o rodapé cita a base Blender', () => {
+    const rel = relatorioDe('b2', misturadas);
+    const nota = notasDasRodadas(misturadas, specsExemplo).get('b2');
+    expect(rel.bateria).toBe('blender');
+    expect(rel.geral.nota).toBe(nota?.geral);
+    expect(nota?.pecas.find((p) => p.tipo === 'cpu')?.explicacao).toMatch(/^Blender 4\.5\.0 desta rodada/);
+    const linhas = linhasPlacar(placarDaBateria('blender').builds, rel.geral.nota);
+    expect(rel.geral.posicao).toBe(posicaoSeuPc(linhas));
+    expect(rel.geral.total).toBe(17);
+    expect(rel.versaoBaseBlender).toBe(BASE_BLENDER.versao);
+    expect(linhaGerado(rel)).toBe(
+      `Gerado pelo Benchmaxxing v0.10.0 com a base de peças de ${BASE.versao} e a base Blender (Open Data de ${BASE_BLENDER.versao})`,
+    );
+  });
+
+  it('o medido de CPU e GPU é o Blender (com o backend da placa, quando o app rodou)', () => {
+    const rel = relatorioDe('b2', misturadas);
+    expect(rel.pecas.find((p) => p.tipo === 'cpu')?.medido).toBe('Blender 190,3 amostras/min');
+    expect(rel.pecas.find((p) => p.tipo === 'gpu')?.medido).toBe('Blender 1.615,2 amostras/min (HIP)');
+    // Digitado (sem o `blender` do app): sem o backend; sem o Blender: "não medido".
+    const digitada: Rodada = {
+      ...b2,
+      resultados: b2.resultados.flatMap((x) => {
+        if (x.bench === 'blender-cpu') return [];
+        if (x.bench !== 'blender-gpu') return [x];
+        const semInfo = { ...x };
+        delete semInfo.blender;
+        return [semInfo];
+      }),
+    };
+    const relDigitada = relatorioDe('b2', [r1, r2, b1, digitada]);
+    expect(relDigitada.pecas.find((p) => p.tipo === 'gpu')?.medido).toBe('Blender 1.615,2 amostras/min');
+    expect(relDigitada.pecas.find((p) => p.tipo === 'cpu')?.medido).toBe('não medido nesta rodada');
+  });
+
+  it('a variação é sobre a primeira rodada da mesma bateria (a Clássica não entra na conta)', () => {
+    const notas = notasDasRodadas(misturadas, specsExemplo);
+    const geral = (id: string) => notas.get(id)?.geral ?? 0;
+    const rel = relatorioDe('b2', misturadas);
+    expect(rel.geral.variacao).toBeCloseTo(((geral('b2') - geral('b1')) / geral('b1')) * 100);
+    expect(rel.resumo).toMatch(/Desde a primeira rodada da bateria Blender \(Rodada 4\), a nota subiu/);
+    expect(rel.resumo).not.toMatch(/Rodada 1/);
+
+    // A primeira rodada Blender: sem variação, e o resumo diz que as da Clássica não se comparam.
+    const primeira = relatorioDe('b1', misturadas);
+    expect(primeira.geral.variacao).toBeNull();
+    expect(primeira.resumo).toContain('É a primeira rodada da bateria Blender: as rodadas da outra bateria não se comparam com ela.');
+
+    // Uma rodada da Clássica no mesmo histórico: a variação continua sobre a primeira da Clássica.
+    const classica = relatorioDe('r2', misturadas);
+    expect(classica.bateria).toBe('classica');
+    expect(classica.geral.variacao).toBeCloseTo(((geral('r2') - geral('r1')) / geral('r1')) * 100);
+    expect(classica.resumo).toMatch(/Desde a primeira rodada da bateria Clássica \(Rodada 1\)/);
+    expect(classica.versaoBaseBlender).toBeNull();
+  });
+
+  it('o histórico lista todas as rodadas, cada uma com a sua bateria', () => {
+    const rel = relatorioDe('b2', misturadas);
+    expect(rel.historico.map((h) => [h.id, h.bateria])).toEqual([
+      ['r1', 'classica'],
+      ['r2', 'classica'],
+      ['b1', 'blender'],
+      ['b2', 'blender'],
+    ]);
+    expect(historicoMisturado(rel)).toBe(true);
+    expect(historicoMisturado(relatorioDe('r2'))).toBe(false);
+  });
+
+  it('.md: a bateria no cabeçalho, o placar Blender e a bateria de cada rodada no histórico misturado', () => {
+    const md = relatorioEmMarkdown(relatorioDe('b2', misturadas));
+    const linhas = md.split('\n');
+    expect(linhas[0]).toBe('# Benchmaxxing · relatório (09/12/2026) · EXEMPLO');
+    expect(md).toContain(`Bateria: Blender (${DESCRICAO_DA_BATERIA.blender})`);
+    expect(DESCRICAO_DA_BATERIA.blender).toBe(
+      'Blender 4.5.0 no processador e na placa de vídeo, CrystalDiskMark e log do HWiNFO',
+    );
+    expect(md).toMatch(/Nota geral: [\d.]+ de 10\.000 \(posição \d+ de 17 no placar Blender\)/);
+    expect(md).toContain('| CPU | ');
+    expect(md).toContain('Blender 190,3 amostras/min');
+    expect(md).toContain('Rodadas de baterias diferentes (Clássica e Blender): CPU, GPU e a nota geral não se comparam.');
+    expect(md).toMatch(/^1\. 16\/11\/2026 · Rodada 1 · antes da pasta térmica · bateria Clássica · [\d.]+ · Linha de base$/m);
+    expect(md).toMatch(/^4\. 12\/12\/2026 · Rodada 5 · Blender de novo · bateria Blender · [\d.]+ · Nada mudou ← esta$/m);
+    expect(linhas.filter((x) => x !== '').at(-1)).toContain('e a base Blender (Open Data de');
+  });
+
+  it('.md da Clássica: a linha da bateria e o placar como antes (sem marcar as rodadas, que são todas dela)', () => {
+    const md = relatorioEmMarkdown(relatorioDe('r2'));
+    expect(md).toContain(`Bateria: Clássica (${DESCRICAO_DA_BATERIA.classica})`);
+    expect(DESCRICAO_DA_BATERIA.classica).toBe('CPU-Z, FurMark 2, CrystalDiskMark e log do HWiNFO');
+    expect(md).toMatch(/\(posição \d+ de 17 no placar\)/);
+    expect(md).not.toContain('bateria Clássica ·');
+    expect(md).not.toContain('não se comparam');
+    expect(textoDoPlacar('classica')).toBe('no placar');
+    expect(textoDoPlacar('blender')).toBe('no placar Blender');
+  });
+
+  it('as builds dadas (opção) ainda valem no lugar do placar da bateria', () => {
+    const notas = notasDasRodadas(misturadas, specsExemplo);
+    const nota = notas.get('b2');
+    if (!nota) throw new Error('sem a nota b2');
+    const builds = placarDaBateria('classica').builds.slice(0, 3);
+    const rel = montarRelatorio(b2, nota, misturadas, notas, nota.specs, BASE, { ...OPCOES, builds });
+    expect(rel.geral.total).toBe(4);
   });
 });

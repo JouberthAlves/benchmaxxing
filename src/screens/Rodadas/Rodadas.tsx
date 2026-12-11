@@ -13,12 +13,13 @@ import {
 import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
 import { useDados, useNotasDaTela } from '../../dados';
-import { emOrdemDeData, nomeCurto } from '../../data/derivados';
+import { emOrdemDeData, nomeCurto, resultadosDaBateria, testesFaltandoNaBateria } from '../../data/derivados';
 import { fmt, fmtData, fmtDataHora } from '../../domain/formato';
 import { textoNotaGeral, type NotaDaRodada } from '../../domain/nota';
 import { textoMudancas } from '../../domain/mudancas';
-import { IDS_BENCH } from '../../domain/rodada';
-import type { Condicoes, Rodada } from '../../domain/tipos';
+import { bateriaDe, NOME_BATERIA } from '../../domain/perfil';
+import { idsDaBateria, testeFeito } from '../../domain/rodada';
+import type { Condicoes, IdBench, IdBenchBlender, Rodada } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { BATERIA } from '../NovaRodada/bateria';
 import './Rodadas.css';
@@ -42,19 +43,30 @@ function resumoCondicoes(c: Condicoes): string {
     .join(' · ');
 }
 
-/** Nomes dos testes da bateria que faltam na rodada. */
+/** v0.12.0: os testes da bateria Blender (o item Blender da Nova rodada vira dois na rodada). */
+const NOME_TESTE_BLENDER: Readonly<Record<IdBenchBlender, string>> = {
+  'blender-cpu': 'Blender no processador',
+  'blender-gpu': 'Blender na placa de vídeo',
+};
+
+function nomeDoTeste(b: IdBench): string {
+  if (b === 'blender-cpu' || b === 'blender-gpu') return NOME_TESTE_BLENDER[b];
+  return BATERIA.find((item) => item.id === b)?.nome ?? b;
+}
+
+/** Nomes dos testes da bateria que faltam na rodada (v0.12.0: a bateria da rodada, a Clássica ou a Blender). */
 function testesQueFaltam(r: Rodada): string[] {
-  return IDS_BENCH.filter((b) => !r.resultados.some((x) => x.bench === b)).map(
-    (b) => BATERIA.find((item) => item.id === b)?.nome ?? b,
-  );
+  return testesFaltandoNaBateria(r).map(nomeDoTeste);
 }
 
 /**
- * "4 de 4 testes (2 digitados, 2 importados)". Conta só os testes da bateria de hoje (o Cinebench de
- * uma rodada antiga fica de fora); importado sem números é de antes da 0.8.0 ("só com o arquivo").
+ * "4 de 4 testes (2 digitados, 2 importados)". Conta só os testes da bateria da rodada (o Cinebench de
+ * uma rodada antiga fica de fora); importado sem números é de antes da 0.8.0 ("só com o arquivo"). O
+ * Blender rodado pelo app conta como importado (os números saem da saída do launcher); sem a pontuação
+ * (faltou uma cena), não conta, como no `completa` (`testeFeito`).
  */
 function resumoTestes(r: Rodada): string {
-  const daBateria = r.resultados.filter((x) => (IDS_BENCH as readonly string[]).includes(x.bench));
+  const daBateria = resultadosDaBateria(r).filter(testeFeito);
   const digitados = daBateria.filter((x) => x.origem === 'digitado').length;
   const soArquivo = daBateria.filter((x) => x.origem === 'importado' && Object.keys(x.valores).length === 0).length;
   const importados = daBateria.length - digitados - soArquivo;
@@ -63,7 +75,19 @@ function resumoTestes(r: Rodada): string {
     importados ? `${importados} ${importados === 1 ? 'importado' : 'importados'}` : null,
     soArquivo ? `${soArquivo} só com o arquivo` : null,
   ].filter(Boolean);
-  return `${daBateria.length} de ${IDS_BENCH.length} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+  const total = idsDaBateria(bateriaDe(r)).length;
+  return `${daBateria.length} de ${total} testes${partes.length ? ` (${partes.join(', ')})` : ''}`;
+}
+
+/** v0.12.0: a etiqueta "Blender" na rodada da bateria Blender (a Clássica, a de sempre, fica sem). */
+function EtiquetaBateria({ rodada }: { rodada: Rodada }) {
+  if (bateriaDe(rodada) !== 'blender') return null;
+  return (
+    <span className="etiqueta etiqueta--bateria">
+      <span className="sr-only">bateria </span>
+      {NOME_BATERIA.blender}
+    </span>
+  );
 }
 
 /** v0.9.0: a nota geral calculada da rodada, ao lado do nome (nos dois modos). */
@@ -168,6 +192,7 @@ function RodadasExemplo() {
                   <h3 className="rodada-nome">{r.nome}</h3>
                   <p className="rodada-meta">
                     <span>{fmtData(r.data)}</span>
+                    <EtiquetaBateria rodada={r} />
                     <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
                       {r.completa ? 'completa' : 'incompleta'}
                     </span>
@@ -268,6 +293,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                   </h3>
                   <p className="rodada-meta">
                     <span>{fmtDataHora(r.data)}</span>
+                    <EtiquetaBateria rodada={r} />
                     <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
                       {r.completa ? 'completa' : 'incompleta'}
                     </span>

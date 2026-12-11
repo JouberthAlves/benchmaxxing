@@ -44,7 +44,8 @@ export function useRodadasDaTela(): { rodadas: readonly Rodada[]; exemplo: boole
 /**
  * v0.9.0: as rodadas da tela com a nota de cada uma, calculada com as mesmas funções nos dois modos.
  * As peças de reserva (rodada de antes da 0.9.0, sem `pecas`) são as do perfil; no exemplo, as do
- * PC de exemplo.
+ * PC de exemplo. v0.12.0: a nota de cada rodada sai pela bateria dela (`notasDasRodadas`); as rodadas
+ * de exemplo são todas da Clássica.
  */
 export function useNotasDaTela(): {
   rodadas: readonly Rodada[];

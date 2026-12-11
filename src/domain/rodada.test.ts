@@ -1,14 +1,26 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { testesFaltandoNaBateria } from '../data/derivados';
+import { montarResultado, valoresDoResultado } from './blender/resultado';
+import { trechosDaBateriaBlender } from './blender/trechos';
+import { BENCH_BLENDER, type CenaBlender, type CenaMedida, type ResultadoBlender } from './blender/tipos';
 import {
+  BENCH_DO_ALVO,
+  completaPelosTestes,
   conferirRodada,
   cyberpunkServeDeBase,
   ehPresetAltoDoArquivo,
   ehRodada,
+  execucoesDoBlender,
+  IDS_BENCH,
+  IDS_BENCH_BLENDER,
+  idsDaBateria,
   isoLocal,
   LIMITE_RODADA_BYTES,
   medicaoCompleta,
   montarRodada,
+  testeFeito,
   type EntradaRodada,
+  type EstadoBlender,
 } from './rodada';
 import type { JogoAcompanhado, MedicaoJogo, PontoSerie, SpecsPerfil, TrechoBateria } from './tipos';
 
@@ -629,5 +641,415 @@ describe('cyberpunkServeDeBase (v0.11.0)', () => {
     // O preset escolhido na Nova rodada não conta: vale o que o arquivo diz.
     expect(cyberpunkServeDeBase(medicao({ preset: 'Alto', presetDoArquivo: 'Custom' }))).toBe(false);
     expect(cyberpunkServeDeBase(medicao({ preset: 'Ultra', presetDoArquivo: 'High' }))).toBe(true);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: bateria Blender                                            */
+/* ------------------------------------------------------------------ */
+
+/** Cena medida SINTÉTICA (como o `lerSaidaBlender` devolve); o launcher de verdade é conferido em casa. */
+function cena(c: CenaBlender, amostras: number, mudar: Partial<CenaMedida> = {}): CenaMedida {
+  return {
+    cena: c,
+    amostrasPorMinuto: amostras,
+    versaoBlender: '4.5.0',
+    tipoDispositivo: 'CPU',
+    dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor',
+    ...mudar,
+  };
+}
+
+const naGpu = { tipoDispositivo: 'HIP', dispositivo: 'AMD Radeon RX 9060 XT' } as const;
+
+function resultado(r: ResultadoBlender | null): ResultadoBlender {
+  if (!r) throw new Error('montarResultado devolveu null');
+  return r;
+}
+
+/** Processador: 84,6 + 57,9 + 47,8 = 190,3. Placa (HIP): 900,12 + 450,5 + 264,53 = 1.615,15. */
+const resultadoCpu = () =>
+  resultado(montarResultado('cpu', [cena('monster', 84.6), cena('junkshop', 57.9), cena('classroom', 47.8)]));
+const resultadoGpu = () =>
+  resultado(
+    montarResultado('gpu', [cena('monster', 900.12, naGpu), cena('junkshop', 450.5, naGpu), cena('classroom', 264.53, naGpu)]),
+  );
+
+const execucoes = [
+  { alvo: 'cpu' as const, inicio: '2026-12-10T17:01:00.000Z', fim: '2026-12-10T17:04:30.000Z' },
+  { alvo: 'gpu' as const, inicio: '2026-12-10T17:04:35.000Z', fim: '2026-12-10T17:06:00.000Z' },
+];
+
+const rodado = (mudar: Partial<Extract<EstadoBlender, { estado: 'rodado' }>> = {}): EstadoBlender => ({
+  estado: 'rodado',
+  cpu: resultadoCpu(),
+  gpu: resultadoGpu(),
+  execucoes,
+  ...mudar,
+});
+
+/** A Nova rodada na bateria Blender: HWiNFO e CrystalDiskMark feitos, CPU-Z e FurMark 2 com estado velho. */
+function entradaBlender(mudar: Partial<EntradaRodada> = {}): EntradaRodada {
+  const base = entrada();
+  return {
+    ...base,
+    tipoBateria: 'blender',
+    bateria: {
+      ...base.bateria,
+      cpuz: { estado: 'digitado', valores: { single: '641', multi: '6040' } },
+      furmark2: { estado: 'digitado', valores: { pontos: '10731' } },
+    },
+    blender: rodado(),
+    ...mudar,
+  };
+}
+
+describe('montarRodada na bateria Blender (v0.12.0)', () => {
+  it('grava a bateria e os resultados do Blender rodado pelo app, na ordem da bateria; CPU-Z e FurMark 2 ficam de fora', () => {
+    const r = montarRodada(entradaBlender());
+    expect(r.bateria).toBe('blender');
+    expect(r.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+    expect(r.resultados[1]).toEqual({
+      bench: 'blender-cpu',
+      origem: 'importado',
+      valores: { monster: 84.6, junkshop: 57.9, classroom: 47.8, pontos: 190.3 },
+      blender: { dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor', backend: 'CPU', versao: '4.5.0' },
+    });
+    expect(r.resultados[2]).toEqual({
+      bench: 'blender-gpu',
+      origem: 'importado',
+      valores: { monster: 900.12, junkshop: 450.5, classroom: 264.53, pontos: 1615.15 },
+      blender: { dispositivo: 'AMD Radeon RX 9060 XT', backend: 'HIP', versao: '4.5.0' },
+    });
+    // Os valores são os do `valoresDoResultado` (a spec manda guardar esses).
+    expect(r.resultados[1]?.valores).toEqual(valoresDoResultado(resultadoCpu()));
+    expect(r.resultados[2]?.valores).toEqual(valoresDoResultado(resultadoGpu()));
+    // As versões dos programas: só as dos testes que a bateria Blender tem.
+    expect(r.condicoes.versoesProgramas).toEqual({ hwinfo: '8.60' });
+    // Completa: o HWiNFO, o Blender na CPU e na GPU e o CrystalDiskMark.
+    expect(r.completa).toBe(true);
+    expect(ehRodada(r)).toBe(true);
+    expect(conferirRodada(r)).toEqual(r);
+    expect(conferirRodada(JSON.parse(JSON.stringify(r)))).toEqual(r);
+  });
+
+  it('só o processador (placa não achada): sem blender-gpu, a rodada fica incompleta', () => {
+    const r = montarRodada(entradaBlender({ blender: rodado({ gpu: null }) }));
+    expect(r.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'blender-cpu', 'crystaldiskmark']);
+    expect(r.completa).toBe(false);
+    expect(ehRodada(r)).toBe(true);
+  });
+
+  it('item Blender pendente ou sem item: a rodada Blender sai só com o HWiNFO e o CrystalDiskMark', () => {
+    for (const blender of [{ estado: 'pendente' } as const, undefined]) {
+      const r = montarRodada(entradaBlender({ blender }));
+      expect(r.bateria).toBe('blender');
+      expect(r.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'crystaldiskmark']);
+      expect(r.completa).toBe(false);
+      expect(ehRodada(r)).toBe(true);
+    }
+  });
+
+  it('cenas em dispositivos diferentes (pontuação null): as cenas ficam, sem pontos', () => {
+    const misturado = resultado(
+      montarResultado('gpu', [cena('monster', 900, naGpu), cena('junkshop', 450, { ...naGpu, dispositivo: 'Outra placa' }), cena('classroom', 260, naGpu)]),
+    );
+    expect(misturado.pontuacao).toBeNull();
+    const r = montarRodada(entradaBlender({ blender: rodado({ gpu: misturado }) }));
+    expect(r.resultados.find((x) => x.bench === 'blender-gpu')?.valores).toEqual({ monster: 900, junkshop: 450, classroom: 260 });
+  });
+
+  it('faltou uma cena: as que terminaram ficam, sem pontos', () => {
+    const duas = resultado(montarResultado('cpu', [cena('monster', 84.6), cena('classroom', 47.8)]));
+    const r = montarRodada(entradaBlender({ blender: rodado({ cpu: duas }) }));
+    expect(r.resultados.find((x) => x.bench === 'blender-cpu')?.valores).toEqual({ monster: 84.6, classroom: 47.8 });
+  });
+
+  it('o Blender sem a pontuação não conta como feito: a rodada fica incompleta, e falta o Blender no processador', () => {
+    // A classroom falhou (cena-falhou ou tempo): o processador fica com monster e junkshop, sem pontos.
+    const duas = resultado(montarResultado('cpu', [cena('monster', 84.6), cena('junkshop', 57.9)]));
+    expect(duas.pontuacao).toBeNull();
+    const r = montarRodada(entradaBlender({ blender: rodado({ cpu: duas }) }));
+    expect(r.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+    expect(r.completa).toBe(false);
+    expect(testesFaltandoNaBateria(r)).toEqual(['blender-cpu']);
+    // Gravada como completa antes da 0.12.0 ter esta regra: volta incompleta na leitura.
+    expect(conferirRodada({ ...r, completa: true })?.completa).toBe(false);
+    // As cenas em dispositivos diferentes (pontuação null) também.
+    const misturado = resultado(
+      montarResultado('gpu', [cena('monster', 900, naGpu), cena('junkshop', 450, { ...naGpu, dispositivo: 'Outra placa' }), cena('classroom', 260, naGpu)]),
+    );
+    expect(montarRodada(entradaBlender({ blender: rodado({ gpu: misturado }) })).completa).toBe(false);
+  });
+
+  it('testeFeito: o Blender só com a pontuação maior que 0; os outros testes, sempre', () => {
+    expect(testeFeito({ bench: 'blender-cpu', valores: { pontos: 190.3 } })).toBe(true);
+    expect(testeFeito({ bench: 'blender-gpu', valores: { monster: 900, junkshop: 450, classroom: 260 } })).toBe(false);
+    for (const pontos of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(testeFeito({ bench: 'blender-cpu', valores: { pontos } }), String(pontos)).toBe(false);
+    }
+    expect(testeFeito({ bench: 'crystaldiskmark', valores: {} })).toBe(true);
+    expect(testeFeito({ bench: 'cpuz', valores: { multi: 6040 } })).toBe(true);
+  });
+
+  it('backend que não é o do alvo (CUDA na placa) ou sem dispositivo: os números ficam, sem o dispositivo', () => {
+    const cuda = { ...resultadoGpu(), tipoDispositivo: 'CUDA' as const };
+    const semNome = { ...resultadoCpu(), dispositivo: '  ' };
+    const r = montarRodada(entradaBlender({ blender: rodado({ cpu: semNome, gpu: cuda }) }));
+    const cpu = r.resultados.find((x) => x.bench === 'blender-cpu');
+    const gpu = r.resultados.find((x) => x.bench === 'blender-gpu');
+    expect(cpu?.valores.pontos).toBe(190.3);
+    expect(cpu).not.toHaveProperty('blender');
+    expect(gpu?.valores.pontos).toBe(1615.15);
+    expect(gpu).not.toHaveProperty('blender');
+    expect(ehRodada(r)).toBe(true);
+  });
+
+  it('dispositivo comprido é cortado no teto e a rodada continua passando', () => {
+    const longo = { ...resultadoCpu(), dispositivo: `CPU ${'x'.repeat(400)}` };
+    const r = montarRodada(entradaBlender({ blender: rodado({ cpu: longo }) }));
+    expect(r.resultados.find((x) => x.bench === 'blender-cpu')?.blender?.dispositivo).toHaveLength(260);
+    expect(conferirRodada(r)).not.toBeNull();
+  });
+
+  it('digitado (navegador ou exemplo): as amostras por minuto com vírgula e a soma das 3 em pontos', () => {
+    const blender: EstadoBlender = {
+      estado: 'digitado',
+      valores: {
+        cpu: { monster: '84,6', junkshop: ' 57,9 ', classroom: '47,8' },
+        gpu: { monster: '900,12', junkshop: 'abc', classroom: '264,53' },
+      },
+    };
+    const r = montarRodada(entradaBlender({ blender }));
+    expect(r.resultados.filter((x) => x.bench.startsWith('blender'))).toEqual([
+      { bench: 'blender-cpu', origem: 'digitado', valores: { monster: 84.6, junkshop: 57.9, classroom: 47.8, pontos: 190.3 } },
+      // Sem o junkshop (não é número): sem pontos.
+      { bench: 'blender-gpu', origem: 'digitado', valores: { monster: 900.12, classroom: 264.53 } },
+    ]);
+    // A placa sem a pontuação não conta como feita: a rodada fica incompleta.
+    expect(r.completa).toBe(false);
+    expect(ehRodada(r)).toBe(true);
+  });
+
+  it('digitado: zero ou negativo não é amostra; alvo sem nenhuma cena não vira resultado', () => {
+    const blender: EstadoBlender = {
+      estado: 'digitado',
+      valores: { cpu: { monster: '0', junkshop: '-5', classroom: '' }, gpu: { monster: '10' } },
+    };
+    const r = montarRodada(entradaBlender({ blender }));
+    expect(r.resultados.filter((x) => x.bench.startsWith('blender'))).toEqual([
+      { bench: 'blender-gpu', origem: 'digitado', valores: { monster: 10 } },
+    ]);
+  });
+
+  it('a soma digitada sai com 2 casas, como no montarResultado', () => {
+    const blender: EstadoBlender = {
+      estado: 'digitado',
+      valores: { cpu: { monster: '0,1', junkshop: '0,2', classroom: '0,004' } },
+    };
+    const r = montarRodada(entradaBlender({ blender }));
+    expect(r.resultados.find((x) => x.bench === 'blender-cpu')?.valores.pontos).toBe(0.3);
+  });
+
+  it('Clássica: o item Blender não conta; a bateria só é gravada quando vem', () => {
+    const classica = montarRodada(entrada({ tipoBateria: 'classica', blender: rodado() }));
+    expect(classica.bateria).toBe('classica');
+    expect(classica.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'cpuz', 'crystaldiskmark']);
+    expect(ehRodada(classica)).toBe(true);
+    // Sem a bateria na entrada (quem chama de antes da 0.12.0): a rodada sai como antes, sem o campo.
+    const antiga = montarRodada(entrada({ blender: rodado() }));
+    expect(antiga).not.toHaveProperty('bateria');
+    expect(antiga.resultados.map((x) => x.bench)).toEqual(['hwinfo', 'cpuz', 'crystaldiskmark']);
+  });
+});
+
+describe('ehRodada e conferirRodada com a bateria (v0.12.0)', () => {
+  const blender = () => montarRodada(entradaBlender()) as unknown as Record<string, unknown> & { resultados: Record<string, unknown>[] };
+  const classica = () => montarRodada(entrada()) as unknown as Record<string, unknown> & { resultados: Record<string, unknown>[] };
+  const doBench = (r: { resultados: Record<string, unknown>[] }, bench: string) =>
+    r.resultados.find((x) => x.bench === bench) as Record<string, unknown>;
+
+  it('rodada antiga, sem bateria, continua válida e Clássica (completa pelos 4 da Clássica)', () => {
+    const antiga = classica();
+    expect(antiga).not.toHaveProperty('bateria');
+    expect(ehRodada(antiga)).toBe(true);
+    expect(conferirRodada(antiga)).not.toHaveProperty('bateria');
+  });
+
+  it('recusa bateria desconhecida', () => {
+    for (const bateria of ['outra', 'Blender', '', 3, null, { tipo: 'blender' }]) {
+      expect(ehRodada({ ...blender(), bateria }), JSON.stringify(bateria)).toBe(false);
+    }
+    expect(ehRodada({ ...classica(), bateria: 'classica' })).toBe(true);
+  });
+
+  it('resultado de outra bateria recusa a rodada (as duas não se misturam)', () => {
+    const r = blender();
+    const cpuBlender = doBench(r, 'blender-cpu');
+    // Blender numa rodada sem bateria (Clássica) ou Clássica.
+    const semBateria = { ...classica(), resultados: [...classica().resultados, cpuBlender] };
+    expect(ehRodada(semBateria)).toBe(false);
+    expect(ehRodada({ ...semBateria, bateria: 'classica' })).toBe(false);
+    // CPU-Z, FurMark 2 ou o Cinebench das antigas numa rodada Blender.
+    for (const bench of ['cpuz', 'furmark2', 'cinebench2024']) {
+      const outro = { bench, origem: 'digitado', valores: { x: 1 } };
+      expect(ehRodada({ ...r, resultados: [...r.resultados, outro] }), bench).toBe(false);
+    }
+    // A mesma rodada Blender passa (e tirando o campo bateria, não).
+    expect(ehRodada(r)).toBe(true);
+    const semCampo = { ...r };
+    delete semCampo.bateria;
+    expect(ehRodada(semCampo)).toBe(false);
+  });
+
+  it('o dispositivo do Blender: só no Blender, com o backend do alvo e textos que não são vazios', () => {
+    const r = blender();
+    const cpu = doBench(r, 'blender-cpu');
+    const gpu = doBench(r, 'blender-gpu');
+    const info = cpu.blender as Record<string, unknown>;
+    const com = (alvo: Record<string, unknown>, mudar: unknown) => ({
+      ...r,
+      resultados: r.resultados.map((x) => (x === alvo ? { ...alvo, blender: mudar } : x)),
+    });
+    const ruins: [Record<string, unknown>, unknown][] = [
+      [cpu, { ...info, backend: 'HIP' }],
+      [cpu, { ...info, backend: 'cpu' }],
+      [gpu, { ...info, backend: 'CPU' }],
+      [gpu, { ...info, backend: 'CUDA' }],
+      [gpu, { ...info, backend: 'METAL' }],
+      [cpu, { ...info, dispositivo: '' }],
+      [cpu, { ...info, dispositivo: '   ' }],
+      [cpu, { ...info, dispositivo: 'x'.repeat(261) }],
+      [cpu, { ...info, dispositivo: 5 }],
+      [cpu, { ...info, versao: '' }],
+      [cpu, { ...info, versao: '4.5.0'.padEnd(21, '0') }],
+      [cpu, { backend: 'CPU', dispositivo: 'X' }],
+      [cpu, 'CPU'],
+      [cpu, null],
+    ];
+    for (const [alvo, mudar] of ruins) expect(ehRodada(com(alvo, mudar)), JSON.stringify(mudar)).toBe(false);
+    // Num resultado que não é do Blender, o campo recusa.
+    const hwinfo = doBench(r, 'hwinfo');
+    expect(ehRodada(com(hwinfo, info))).toBe(false);
+    // Os 3 backends da placa passam; no limite (260 e 20 caracteres), também.
+    for (const backend of ['OPTIX', 'HIP', 'ONEAPI']) expect(ehRodada(com(gpu, { ...info, backend }))).toBe(true);
+    expect(ehRodada(com(cpu, { ...info, dispositivo: 'x'.repeat(260), versao: 'v'.repeat(20) }))).toBe(true);
+  });
+
+  it('conferirRodada copia a bateria e o dispositivo, sem campo a mais', () => {
+    const r = blender();
+    const cpu = doBench(r, 'blender-cpu');
+    const comExtra = {
+      ...r,
+      resultados: r.resultados.map((x) =>
+        x === cpu ? { ...cpu, extra: 1, blender: { ...(cpu.blender as object), extra: 2 } } : x,
+      ),
+    };
+    const limpa = conferirRodada(comExtra);
+    expect(limpa?.bateria).toBe('blender');
+    expect(limpa?.resultados.find((x) => x.bench === 'blender-cpu')).toEqual({
+      bench: 'blender-cpu',
+      origem: 'importado',
+      valores: { monster: 84.6, junkshop: 57.9, classroom: 47.8, pontos: 190.3 },
+      blender: { dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor', backend: 'CPU', versao: '4.5.0' },
+    });
+    expect(JSON.stringify(limpa)).not.toContain('extra');
+  });
+
+  it('completa recalculada pela bateria da rodada', () => {
+    const r = montarRodada(entradaBlender());
+    expect(conferirRodada({ ...r, completa: false })?.completa).toBe(true);
+    const semGpu = { ...r, resultados: r.resultados.filter((x) => x.bench !== 'blender-gpu'), completa: true };
+    expect(conferirRodada(semGpu)?.completa).toBe(false);
+    // Os 4 da Clássica numa rodada Clássica continuam completos com a bateria escrita.
+    const feito = { estado: 'digitado' as const, valores: { x: '1' } };
+    const classicaCompleta = montarRodada(
+      entrada({ tipoBateria: 'classica', bateria: { hwinfo: feito, cpuz: feito, furmark2: feito, crystaldiskmark: feito } }),
+    );
+    expect(classicaCompleta.completa).toBe(true);
+    expect(conferirRodada({ ...classicaCompleta, completa: false })?.completa).toBe(true);
+  });
+
+  it('trechos do Blender no log do HWiNFO e a versão do programa de um teste do Blender passam', () => {
+    const r = montarRodada(
+      entradaBlender({
+        bateria: {
+          hwinfo: {
+            estado: 'importado',
+            importados: { tempMaxCpu: 80 },
+            trechos: [
+              { teste: 'blender-cpu', inicio: 60, fim: 270, confianca: 'alta' },
+              { teste: 'blender-gpu', inicio: 275, fim: 360, confianca: 'alta' },
+            ],
+          },
+        },
+      }),
+    );
+    expect(r.resultados[0]?.trechos?.map((t) => t.teste)).toEqual(['blender-cpu', 'blender-gpu']);
+    expect(conferirRodada(r)).toEqual(r);
+    expect(ehRodada({ ...r, condicoes: { ...r.condicoes, versoesProgramas: { 'blender-cpu': '4.5.0' } } })).toBe(true);
+  });
+});
+
+describe('testes de cada bateria (v0.12.0)', () => {
+  it('a Clássica continua os 4 de sempre; a Blender tem HWiNFO, Blender na CPU e na GPU e CrystalDiskMark', () => {
+    expect(IDS_BENCH).toEqual(['hwinfo', 'cpuz', 'furmark2', 'crystaldiskmark']);
+    expect(IDS_BENCH_BLENDER).toEqual(['hwinfo', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+    expect(idsDaBateria('classica')).toBe(IDS_BENCH);
+    expect(idsDaBateria('blender')).toBe(IDS_BENCH_BLENDER);
+  });
+
+  it('o bench de cada alvo é o mesmo BENCH_BLENDER dos módulos do Blender', () => {
+    expect(BENCH_DO_ALVO).toEqual(BENCH_BLENDER);
+  });
+
+  it('completaPelosTestes: sem a bateria, a Clássica', () => {
+    const blenderCompleta = IDS_BENCH_BLENDER.map((bench) => ({ bench, valores: { pontos: 1 } }));
+    expect(completaPelosTestes(blenderCompleta)).toBe(false);
+    expect(completaPelosTestes(blenderCompleta, 'blender')).toBe(true);
+    expect(completaPelosTestes(IDS_BENCH.map((bench) => ({ bench, valores: {} })))).toBe(true);
+    expect(completaPelosTestes(IDS_BENCH.map((bench) => ({ bench, valores: {} })), 'blender')).toBe(false);
+    // O Blender sem a pontuação não completa a rodada.
+    const semPontos = blenderCompleta.map((x) => (x.bench === 'blender-gpu' ? { ...x, valores: {} } : x));
+    expect(completaPelosTestes(semPontos, 'blender')).toBe(false);
+  });
+});
+
+describe('execucoesDoBlender (v0.12.0)', () => {
+  it('as execuções do item rodado viram Date; hora ou alvo que não servem ficam de fora', () => {
+    const e: EstadoBlender = {
+      estado: 'rodado',
+      cpu: null,
+      gpu: null,
+      execucoes: [
+        ...execucoes,
+        { alvo: 'gpu', inicio: 'ontem', fim: '2026-12-10T17:06:00.000Z' },
+        { alvo: 'tpu' as never, inicio: '2026-12-10T17:00:00.000Z', fim: '2026-12-10T17:01:00.000Z' },
+      ],
+    };
+    expect(execucoesDoBlender(e)).toEqual([
+      { alvo: 'cpu', inicio: new Date('2026-12-10T17:01:00.000Z'), fim: new Date('2026-12-10T17:04:30.000Z') },
+      { alvo: 'gpu', inicio: new Date('2026-12-10T17:04:35.000Z'), fim: new Date('2026-12-10T17:06:00.000Z') },
+    ]);
+  });
+
+  it('pendente, digitado ou sem item: nenhuma', () => {
+    expect(execucoesDoBlender(undefined)).toEqual([]);
+    expect(execucoesDoBlender({ estado: 'pendente' })).toEqual([]);
+    expect(execucoesDoBlender({ estado: 'digitado', valores: {} })).toEqual([]);
+  });
+
+  it('com o trechosDaBateriaBlender: os trechos blender-cpu e blender-gpu do log', () => {
+    // Log começando 2 min antes da CPU, na hora local do PC (como o HWiNFO grava).
+    const cpu = new Date(execucoes[0]?.inicio ?? '');
+    const doisAntes = new Date(cpu.getTime() - 120_000);
+    const dois = (n: number) => String(n).padStart(2, '0');
+    const inicioLog =
+      `${doisAntes.getFullYear()}-${dois(doisAntes.getMonth() + 1)}-${dois(doisAntes.getDate())}` +
+      `T${dois(doisAntes.getHours())}:${dois(doisAntes.getMinutes())}:${dois(doisAntes.getSeconds())}`;
+    expect(trechosDaBateriaBlender(inicioLog, execucoesDoBlender(rodado()))).toEqual([
+      { teste: 'blender-cpu', inicio: 120, fim: 330, confianca: 'alta' },
+      { teste: 'blender-gpu', inicio: 335, fim: 420, confianca: 'alta' },
+    ]);
   });
 });

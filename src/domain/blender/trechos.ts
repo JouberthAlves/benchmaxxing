@@ -1,15 +1,19 @@
 /**
  * Bateria Blender (v0.12.0): os trechos do log do HWiNFO de cada render, pelas horas em que o app
  * rodou o launcher. O leitor do HWiNFO (`lerHwinfo` com `opcoes.trechos`) tira os números dos
- * trechos conferidos: render na CPU vai no lugar do `cpuz` e render na GPU no do `furmark` (até a
- * integração criar nomes próprios). Funções puras. Spec: `_spec/v0.12.0-blender.md`, seção 6.
+ * trechos conferidos: do render na CPU (`blender-cpu`) os da CPU, como do CPU-Z; do render na GPU
+ * (`blender-gpu`) os da GPU, como do FurMark 2. Funções puras. Spec: `_spec/v0.12.0-blender.md`,
+ * seção 6, e a Parte 1 da integração em `_spec/spec.md`.
  */
 import { arredondar } from '../importar/comum';
 import type { TesteTrecho, TrechoBateria } from '../tipos';
 import type { AlvoBlender } from './tipos';
 
-/** O trecho do log que cada alvo ocupa (os nomes que o `lerHwinfo` já sabe ler). */
-export const TRECHO_DO_ALVO: Readonly<Record<AlvoBlender, TesteTrecho>> = { cpu: 'cpuz', gpu: 'furmark' };
+/** O trecho do log que cada alvo ocupa (v0.12.0, integração: os nomes próprios do Blender). */
+export const TRECHO_DO_ALVO: Readonly<Record<AlvoBlender, Extract<TesteTrecho, 'blender-cpu' | 'blender-gpu'>>> = {
+  cpu: 'blender-cpu',
+  gpu: 'blender-gpu',
+};
 
 const INICIO_LOG = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
 
@@ -86,4 +90,23 @@ export function trechosDaBateriaBlender(
     if (t) trechos.push(t);
   }
   return trechos.sort((a, b) => a.inicio - b.inicio);
+}
+
+/**
+ * v0.12.0: os trechos achados no log (`lerHwinfo` com `bateria: 'blender'`) com os das execuções do app
+ * (`trechosDaBateriaBlender`) no lugar. Com algum trecho do Blender vindo das execuções, os do Blender
+ * achados saem todos (as horas do app valem mais que o palpite pelo uso da CPU e da GPU, e o alvo que o
+ * app não rodou não tem trecho); sem nenhum, ficam. O `parado`, quando vem das execuções, troca o achado;
+ * o CrystalDiskMark achado fica. Em ordem de início, pro `lerHwinfo` com `opcoes.trechos`.
+ */
+export function juntarTrechosDoBlender(
+  achados: readonly TrechoBateria[],
+  doBlender: readonly TrechoBateria[],
+): TrechoBateria[] {
+  const trocados = new Set<TesteTrecho>(doBlender.map((t) => t.teste));
+  if (trocados.has('blender-cpu') || trocados.has('blender-gpu')) {
+    trocados.add('blender-cpu');
+    trocados.add('blender-gpu');
+  }
+  return [...achados.filter((t) => !trocados.has(t.teste)), ...doBlender].sort((a, b) => a.inicio - b.inicio);
 }

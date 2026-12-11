@@ -1,10 +1,28 @@
+import type { DispositivoListado, EscolhaGpu } from '../domain/blender/suporte';
+import {
+  CENAS_BLENDER,
+  TIPOS_DISPOSITIVO,
+  type CenaBlender,
+  type CenaMedida,
+  type TipoDispositivo,
+} from '../domain/blender/tipos';
 import { ehFonteDeFps } from '../domain/fontesFps';
 import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
-import { conferirRodada } from '../domain/rodada';
+import { conferirRodada, type ExecucaoBlender } from '../domain/rodada';
 import type { Perfil, Rodada } from '../domain/tipos';
 import { arquivoAchado, conferirAchados } from './achados';
-import type { Plataforma } from './plataforma';
+import type {
+  CenaRodadaBlender,
+  DispositivosBlender,
+  FalhaBlender,
+  FimBaixarBlender,
+  FimBlender,
+  Plataforma,
+  ProgressoBaixarBlender,
+  ProgressoBlender,
+  StatusBlender,
+} from './plataforma';
 import {
   ERRO_FURMARK,
   MAX_TEXTO_CONDICAO,
@@ -59,6 +77,214 @@ export function conferirFimExportar(v: unknown): FimExportar {
   return { ok: false, erro: typeof v.erro === 'string' && v.erro !== '' ? v.erro.slice(0, 300) : ERRO_EXPORTAR };
 }
 
+/* ------------------------------------------------------------------ */
+/* v0.12.0: a bateria Blender pelo app                                 */
+/* ------------------------------------------------------------------ */
+
+/** v0.12.0: quando o canal do Blender falha sem dizer por quê (o IPC caiu, a resposta veio estranha). */
+export const ERRO_BAIXAR_BLENDER = 'Não deu pra baixar o Blender agora. Tente de novo.';
+export const ERRO_DISPOSITIVOS_BLENDER = 'Não deu pra ver as placas de vídeo pelo Blender agora. Tente de novo.';
+export const ERRO_RODAR_BLENDER = 'Não deu pra rodar o Blender agora. Tente de novo; se repetir, reinicie o app.';
+
+/** Teto das frases que vêm do processo principal (como as do FurMark e do exportar). */
+const MAX_FRASE = 300;
+/** Teto do nome de um dispositivo (o mesmo do `argsBenchmark`, em electron/blender.ts). */
+const MAX_NOME_DISPOSITIVO = 200;
+/** Teto do nome do dispositivo de uma cena medida (o mesmo dos textos da rodada). */
+const MAX_DISPOSITIVO_MEDIDO = 260;
+/** Itens da lista do `devices` (o mesmo teto do processo principal). */
+const MAX_DISPOSITIVOS = 32;
+/** As cenas de uma bateria: 3 no processador e 3 na placa de vídeo. */
+const MAX_CENAS = CENAS_BLENDER.length * 2;
+
+const FALHAS_BLENDER: readonly FalhaBlender[] = [
+  'launcher-desatualizado',
+  'sem-internet',
+  'arquivos-faltando',
+  'versao-indisponivel',
+  'cena-falhou',
+  'tempo',
+  'cancelado',
+  'desconhecida',
+];
+
+function ehTextoAte(v: unknown, max: number): v is string {
+  return typeof v === 'string' && v.trim() !== '' && v.length <= max;
+}
+
+function ehAlvo(v: unknown): v is 'cpu' | 'gpu' {
+  return v === 'cpu' || v === 'gpu';
+}
+
+function ehCena(v: unknown): v is CenaBlender {
+  return (CENAS_BLENDER as readonly unknown[]).includes(v);
+}
+
+function ehTipoDispositivo(v: unknown): v is TipoDispositivo {
+  return (TIPOS_DISPOSITIVO as readonly unknown[]).includes(v);
+}
+
+function ehFalhaBlender(v: unknown): v is FalhaBlender {
+  return (FALHAS_BLENDER as readonly unknown[]).includes(v);
+}
+
+/** Bytes: inteiro, não negativo. */
+function ehBytes(v: unknown): v is number {
+  return typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
+}
+
+/** A frase que veio do processo principal (curta), ou a padrão. */
+function frase(v: unknown, padrao: string): string {
+  return typeof v === 'string' && v.trim() !== '' ? v.slice(0, MAX_FRASE) : padrao;
+}
+
+/** v0.12.0: o status do Blender que veio da ponte, conferido (o que não tem a forma certa vira "não sei"). */
+export function conferirStatusBlender(v: unknown): StatusBlender {
+  if (!ehObjeto(v)) return { launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null };
+  const launcher = v.launcher === true;
+  const versao = v.versaoLauncher;
+  return {
+    launcher,
+    versaoLauncher: launcher && typeof versao === 'string' && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(versao) ? versao : null,
+    prontoParaRodar: typeof v.prontoParaRodar === 'boolean' ? v.prontoParaRodar : null,
+    espacoLivreBytes: ehBytes(v.espacoLivreBytes) ? v.espacoLivreBytes : null,
+  };
+}
+
+/** v0.12.0: um aviso de progresso do download, conferido; null quando não é do download. */
+export function conferirProgressoBaixar(v: unknown): ProgressoBaixarBlender | null {
+  if (!ehObjeto(v) || (v.etapa !== 'launcher' && v.etapa !== 'blender' && v.etapa !== 'cenas')) return null;
+  const p: ProgressoBaixarBlender = { etapa: v.etapa };
+  if (ehBytes(v.bytes)) p.bytes = v.bytes;
+  if (ehBytes(v.total) && v.total > 0) p.total = v.total;
+  return p;
+}
+
+/**
+ * v0.12.0: um aviso de progresso da bateria (a cena da vez), conferido; null quando não é da bateria. A
+ * medida só vale no `terminou` e passa pela mesma conferência do fim da bateria (`cenaMedida`: a cena do
+ * aviso, amostras finitas e maiores que 0, textos curtos); a que não passa fica de fora e o aviso segue.
+ */
+export function conferirProgressoBlender(v: unknown): ProgressoBlender | null {
+  if (!ehObjeto(v)) return null;
+  const { alvo, cena, indice, total, estado } = v;
+  if (!ehAlvo(alvo) || !ehCena(cena)) return null;
+  if (typeof total !== 'number' || !Number.isInteger(total) || total < 1 || total > MAX_CENAS) return null;
+  if (typeof indice !== 'number' || !Number.isInteger(indice) || indice < 1 || indice > total) return null;
+  if (estado !== 'comecou' && estado !== 'terminou' && estado !== 'falhou') return null;
+  const p: ProgressoBlender = { alvo, cena, indice, total, estado };
+  const medida = estado === 'terminou' && v.medida !== undefined ? cenaMedida(v.medida, cena) : null;
+  return medida ? { ...p, medida } : p;
+}
+
+/** v0.12.0: o fim do download que veio da ponte, conferido (cancelado sem mensagem; erro como frase curta). */
+export function conferirFimBaixarBlender(v: unknown): FimBaixarBlender {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_BAIXAR_BLENDER };
+  if (v.ok === true) return { ok: true };
+  if (v.cancelado === true) return { ok: false, cancelado: true };
+  return { ok: false, erro: frase(v.erro, ERRO_BAIXAR_BLENDER) };
+}
+
+function dispositivoListado(v: unknown): DispositivoListado | null {
+  if (!ehObjeto(v)) return null;
+  const { nome, tipo, nomeLauncher } = v;
+  if (!ehTextoAte(nome, MAX_NOME_DISPOSITIVO) || !ehTextoAte(nomeLauncher, MAX_NOME_DISPOSITIVO) || !ehTipoDispositivo(tipo)) {
+    return null;
+  }
+  return { nome, tipo, nomeLauncher };
+}
+
+/** A placa escolhida: um item da própria lista (é o nome dele que vai pro `blenderRodar`), ou o motivo. */
+function escolhaGpu(v: unknown, lista: readonly DispositivoListado[]): EscolhaGpu | null {
+  if (!ehObjeto(v)) return null;
+  if (v.ok === true) {
+    const d = dispositivoListado(v.dispositivo);
+    if (!d || !lista.some((x) => x.nome === d.nome && x.tipo === d.tipo && x.nomeLauncher === d.nomeLauncher)) return null;
+    return { ok: true, dispositivo: d };
+  }
+  const { motivo, texto } = v;
+  if (v.ok !== false || (motivo !== 'nao-listada' && motivo !== 'driver-antigo' && motivo !== 'ambigua')) return null;
+  if (!ehTextoAte(texto, MAX_FRASE)) return null;
+  return { ok: false, motivo, texto };
+}
+
+/** v0.12.0: a lista de dispositivos e a placa escolhida que vieram da ponte, conferidas. */
+export function conferirDispositivosBlender(v: unknown): DispositivosBlender {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_DISPOSITIVOS_BLENDER };
+  if (v.ok !== true) return { ok: false, erro: frase(v.erro, ERRO_DISPOSITIVOS_BLENDER) };
+  if (!Array.isArray(v.lista)) return { ok: false, erro: ERRO_DISPOSITIVOS_BLENDER };
+  const lista = v.lista
+    .slice(0, MAX_DISPOSITIVOS)
+    .map(dispositivoListado)
+    .filter((d): d is DispositivoListado => d !== null);
+  const escolha = escolhaGpu(v.escolha, lista);
+  return escolha ? { ok: true, lista, escolha } : { ok: false, erro: ERRO_DISPOSITIVOS_BLENDER };
+}
+
+/** Uma cena medida (lida no processo principal), conferida: tem de ser da cena do item. */
+function cenaMedida(v: unknown, cena: CenaBlender): CenaMedida | null {
+  if (!ehObjeto(v) || v.cena !== cena) return null;
+  const { amostrasPorMinuto, versaoBlender, tipoDispositivo, dispositivo, threadsCpu, momento } = v;
+  if (typeof amostrasPorMinuto !== 'number' || !Number.isFinite(amostrasPorMinuto) || amostrasPorMinuto <= 0) return null;
+  if (!ehTextoAte(versaoBlender, 20) || !ehTipoDispositivo(tipoDispositivo) || !ehTextoAte(dispositivo, MAX_DISPOSITIVO_MEDIDO)) {
+    return null;
+  }
+  const medida: CenaMedida = { cena, amostrasPorMinuto, versaoBlender, tipoDispositivo, dispositivo };
+  if (typeof threadsCpu === 'number' && Number.isSafeInteger(threadsCpu) && threadsCpu > 0) medida.threadsCpu = threadsCpu;
+  if (ehTextoAte(momento, 40)) medida.momento = momento;
+  return medida;
+}
+
+function cenaRodada(v: unknown): CenaRodadaBlender | null {
+  if (!ehObjeto(v)) return null;
+  const { alvo, cena } = v;
+  if (!ehAlvo(alvo) || !ehCena(cena)) return null;
+  if (v.ok === true) {
+    const medida = cenaMedida(v.medida, cena);
+    return medida ? { alvo, cena, ok: true, medida } : null;
+  }
+  if (v.ok !== false) return null;
+  return { alvo, cena, ok: false, falha: ehFalhaBlender(v.falha) ? v.falha : null, erro: frase(v.erro, ERRO_RODAR_BLENDER) };
+}
+
+function execucaoBlender(v: unknown): ExecucaoBlender | null {
+  if (!ehObjeto(v)) return null;
+  const { alvo, inicio, fim } = v;
+  const ehData = (x: unknown): x is string => ehTextoAte(x, 40) && !Number.isNaN(Date.parse(x));
+  return ehAlvo(alvo) && ehData(inicio) && ehData(fim) ? { alvo, inicio, fim } : null;
+}
+
+/** O `blenderRodar` sem resposta que sirva: nada do Blender vale. */
+function fimFalhou(erroGeral = ERRO_RODAR_BLENDER): FimBlender {
+  return { cenas: [], cancelado: false, falhaGeral: 'desconhecida', erroGeral, execucoes: [] };
+}
+
+/**
+ * v0.12.0: o fim da bateria que veio da ponte, conferido. Cena com a forma errada fica de fora; a frase
+ * geral só vem com a falha geral; marca com data que não dá pra ler fica de fora.
+ */
+export function conferirFimBlender(v: unknown): FimBlender {
+  if (!ehObjeto(v) || !Array.isArray(v.cenas)) return fimFalhou();
+  const cenas = v.cenas
+    .slice(0, MAX_CENAS)
+    .map(cenaRodada)
+    .filter((c): c is CenaRodadaBlender => c !== null);
+  const falhaGeral = ehFalhaBlender(v.falhaGeral) ? v.falhaGeral : null;
+  const execucoes = Array.isArray(v.execucoes)
+    ? v.execucoes
+        .slice(0, 2)
+        .map(execucaoBlender)
+        .filter((e): e is ExecucaoBlender => e !== null)
+    : [];
+  return {
+    cenas,
+    cancelado: v.cancelado === true,
+    falhaGeral,
+    erroGeral: falhaGeral ? frase(v.erroGeral, ERRO_RODAR_BLENDER) : null,
+    execucoes,
+  };
+}
+
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
@@ -68,6 +294,8 @@ export function conferirFimExportar(v: unknown): FimExportar {
  * plano de energia e o driver da GPU lidos do Windows.
  * v0.10.0: exportar o relatório (PDF e .md) pelo diálogo de salvar do processo principal.
  * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
+ * v0.12.0: a bateria Blender pelo app (status, download, dispositivos, bateria e cancelar), com cada
+ * resposta e cada aviso de progresso conferidos; o progresso é ouvido só durante a chamada.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -80,6 +308,36 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // v0.8.0: o `File` montado com os bytes de um arquivo achado lembra o caminho dele no disco: ao
   // salvar, o original vai pra pasta da rodada por esse caminho (não há arquivo solto pra o preload).
   const caminhosAchados = new WeakMap<File, string>();
+
+  /**
+   * v0.12.0: ouve o progresso do Blender durante uma chamada. Só passa o aviso com a forma que a chamada
+   * espera (o evento é o mesmo pro download e pra bateria); a tela que lança não derruba nada. Devolve a
+   * função que para de ouvir (que também não lança).
+   */
+  function ouvirProgresso<T>(conferir: (v: unknown) => T | null, aoProgresso: (p: T) => void): () => void {
+    let parar: () => void;
+    try {
+      parar = ponte.aoProgressoBlender((bruto) => {
+        const p = conferir(bruto);
+        if (p === null) return;
+        try {
+          aoProgresso(p);
+        } catch (erro) {
+          console.warn('A tela não recebeu o progresso do Blender.', erro);
+        }
+      });
+    } catch (erro) {
+      console.warn('Não deu pra ouvir o progresso do Blender.', erro);
+      return () => {};
+    }
+    return () => {
+      try {
+        parar();
+      } catch (erro) {
+        console.warn('Não deu pra parar de ouvir o progresso do Blender.', erro);
+      }
+    };
+  }
 
   function lerOPc(): Promise<LeituraDoPc | null> {
     if (leitura) return leitura;
@@ -212,6 +470,55 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
       // v0.11.0: conferido aqui também (o processo principal confere de novo): fora da lista nem vai.
       if (!ehFonteDeFps(url)) throw new Error('Este endereço não é de uma fonte da lista.');
       await ponte.abrirFonteFps(url);
+    },
+    async blenderStatus() {
+      try {
+        return conferirStatusBlender(await ponte.blenderStatus());
+      } catch (erro) {
+        console.warn('Não deu pra ver se o Blender está pronto.', erro);
+        return conferirStatusBlender(null);
+      }
+    },
+    async blenderBaixar(aoProgresso) {
+      // Ouve antes de pedir: o primeiro aviso não se perde.
+      const parar = ouvirProgresso(conferirProgressoBaixar, aoProgresso);
+      try {
+        return conferirFimBaixarBlender(await ponte.blenderBaixar());
+      } catch (erro) {
+        console.warn('Não deu pra baixar o Blender.', erro);
+        return { ok: false, erro: ERRO_BAIXAR_BLENDER };
+      } finally {
+        parar();
+      }
+    },
+    async blenderDispositivos(nomeGpu) {
+      try {
+        return conferirDispositivosBlender(await ponte.blenderDispositivos(nomeGpu));
+      } catch (erro) {
+        console.warn('Não deu pra listar os dispositivos do Blender.', erro);
+        return { ok: false, erro: ERRO_DISPOSITIVOS_BLENDER };
+      }
+    },
+    async blenderRodar(plano, aoProgresso) {
+      const parar = ouvirProgresso(conferirProgressoBlender, aoProgresso);
+      try {
+        // Só os campos do plano vão (o processo principal confere de novo).
+        const gpu = plano.gpu ? { tipo: plano.gpu.tipo, nome: plano.gpu.nome } : null;
+        return conferirFimBlender(await ponte.blenderRodar({ cpu: plano.cpu === true, gpu }));
+      } catch (erro) {
+        console.warn('Não deu pra rodar o Blender.', erro);
+        return fimFalhou();
+      } finally {
+        parar();
+      }
+    },
+    async blenderCancelar() {
+      try {
+        await ponte.blenderCancelar();
+      } catch (erro) {
+        // O processo principal já registrou; quem chama não tem o que fazer com o erro.
+        console.warn('Não deu pra cancelar o Blender.', erro);
+      }
     },
     async lerPerfil() {
       try {

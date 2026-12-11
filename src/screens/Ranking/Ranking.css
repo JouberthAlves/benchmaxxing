@@ -1,3 +1,27 @@
+/* v0.12.0: a linha de cima: o que o placar é e o seletor Clássica | Blender. */
+.ranking-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-5);
+  min-width: 0;
+}
+
+.ranking-cab-texto {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.ranking-bateria {
+  flex: none;
+}
+
+.ranking-bateria .seletor-rotulo {
+  margin-right: 0;
+}
+
 .ranking-grade {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
@@ -68,6 +92,15 @@
 .pontuacao-rotulo {
   font-size: 0.8125rem;
   line-height: 1.2;
+}
+
+/* v0.12.0: no placar Blender, o selo da bateria (e o "pela base" sem rodada Blender) sob o rótulo. */
+.pontuacao-selos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin-top: 6px;
 }
 
 /* Número em Barlow 300 (~104 px) + "pts" pequeno. */

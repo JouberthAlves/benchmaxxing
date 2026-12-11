@@ -3,22 +3,62 @@
  * relógio, o ajuste das bordas de uma faixa e o trecho marcado à mão. Sem React: testável no Vitest.
  * Os trechos ficam em segundos desde a 1ª linha do log (`inicioLog`, hora local do PC que gravou).
  */
-import type { TesteTrecho, TrechoBateria } from '../../domain/tipos';
+import type { TesteTrecho, TipoBateria, TrechoBateria } from '../../domain/tipos';
 
 const DIA_S = 24 * 60 * 60;
 /** Menor trecho que dá pra deixar ao arrastar uma borda. */
 export const MIN_TRECHO_S = 1;
 
-/** Nome de cada trecho na tela e a cor (token da peça) da faixa na linha do tempo. */
-export const TRECHOS: readonly { teste: TesteTrecho; nome: string; cor: string }[] = [
+/** Um trecho na tela: o nome e a cor (token da peça) da faixa na linha do tempo. */
+export interface TrechoNaTela {
+  teste: TesteTrecho;
+  nome: string;
+  cor: string;
+}
+
+/**
+ * Todos os trechos, na ordem da tela. v0.12.0: o render do Blender no processador e na placa de vídeo
+ * (nas cores da CPU e da GPU, como o CPU-Z e o FurMark 2).
+ */
+const TODOS: readonly TrechoNaTela[] = [
   { teste: 'parado', nome: 'Parado', cor: 'var(--peca-outra)' },
   { teste: 'cpuz', nome: 'CPU-Z', cor: 'var(--peca-cpu)' },
   { teste: 'furmark', nome: 'FurMark 2', cor: 'var(--peca-gpu)' },
+  { teste: 'blender-cpu', nome: 'Blender (CPU)', cor: 'var(--peca-cpu)' },
+  { teste: 'blender-gpu', nome: 'Blender (GPU)', cor: 'var(--peca-gpu)' },
   { teste: 'crystaldiskmark', nome: 'CrystalDiskMark', cor: 'var(--peca-ssd)' },
 ];
 
+/** v0.12.0: os trechos que o log de cada bateria tem (os que a conferência pede). */
+const DA_BATERIA: Readonly<Record<TipoBateria, readonly TesteTrecho[]>> = {
+  classica: ['parado', 'cpuz', 'furmark', 'crystaldiskmark'],
+  blender: ['parado', 'blender-cpu', 'blender-gpu', 'crystaldiskmark'],
+};
+
+/**
+ * v0.12.0: de que trechos saem os números da CPU e da GPU em cada bateria (os mesmos do leitor do
+ * HWiNFO; repetidos aqui pra tela não carregar o leitor).
+ */
+export const CARGA_DA_BATERIA: Readonly<Record<TipoBateria, { cpu: TesteTrecho; gpu: TesteTrecho }>> = {
+  classica: { cpu: 'cpuz', gpu: 'furmark' },
+  blender: { cpu: 'blender-cpu', gpu: 'blender-gpu' },
+};
+
+/** Os trechos da bateria Clássica (como antes da 0.12.0). */
+export const TRECHOS: readonly TrechoNaTela[] = trechosDaBateria('classica');
+
+/** v0.12.0: os trechos de uma bateria, na ordem da tela. */
+export function trechosDaBateria(bateria: TipoBateria): readonly TrechoNaTela[] {
+  return TODOS.filter((t) => DA_BATERIA[bateria].includes(t.teste));
+}
+
 export function nomeDoTrecho(teste: TesteTrecho): string {
-  return TRECHOS.find((t) => t.teste === teste)?.nome ?? teste;
+  return TODOS.find((t) => t.teste === teste)?.nome ?? teste;
+}
+
+/** v0.12.0: a cor da faixa de um trecho (de qualquer bateria). */
+export function corDoTrecho(teste: TesteTrecho): string {
+  return TODOS.find((t) => t.teste === teste)?.cor ?? 'var(--peca-outra)';
 }
 
 /** Segundos do dia da 1ª linha do log ("AAAA-MM-DDTHH:MM:SS"), ou null. */
@@ -82,8 +122,11 @@ export function trechoAMao(teste: TesteTrecho, existentes: readonly TrechoBateri
   return { teste, inicio, fim: Math.min(duracao, inicio + tamanho), confianca: 'baixa' };
 }
 
-/** Os trechos na ordem da tela (parado, CPU-Z, FurMark 2, CrystalDiskMark). */
+/**
+ * Os trechos na ordem da tela (parado, CPU-Z, FurMark 2, CrystalDiskMark; v0.12.0: na Blender, o render
+ * na CPU e na GPU no lugar do CPU-Z e do FurMark 2).
+ */
 export function emOrdemDosTestes(trechos: readonly TrechoBateria[]): TrechoBateria[] {
-  const ordem = TRECHOS.map((t) => t.teste);
+  const ordem = TODOS.map((t) => t.teste);
   return [...trechos].sort((a, b) => ordem.indexOf(a.teste) - ordem.indexOf(b.teste));
 }

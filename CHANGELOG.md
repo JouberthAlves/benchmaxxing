@@ -14,6 +14,27 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.12.0] - 2026-12-11
+
+Uma segunda bateria de testes, opcional: o Blender mede o processador e a placa de vídeo, e o app de desktop baixa e roda tudo sozinho.
+
+### Adicionado
+- **Bateria Blender**, escolhida na aba Configurações, no bloco novo "Bateria de testes" (a Clássica continua o padrão). No lugar do CPU-Z e do FurMark 2, o Blender 4.5.0 renderiza 3 cenas (monster, junkshop e classroom) no processador e depois na placa de vídeo; o CrystalDiskMark e o log do HWiNFO seguem iguais. A nota do processador e da placa sai das amostras por minuto, contra o topo de uma base tirada do Blender Open Data (70 processadores e 79 placas).
+- No app de desktop, o Blender roda pelo app. Na primeira vez, ele pergunta antes de baixar o launcher, o Blender 4.5.0 e as cenas (cerca de 0,9 GB, do site oficial da Blender); nada é enviado ao Open Data. Depois, "Rodar o Blender" abre uma tela cheia com a cena da vez, o tempo e o resultado do processador assim que ele termina. Cancelar (ou Esc) pede confirmação, para tudo, e nada daquela vez vale.
+- Na versão de navegador e com os dados de exemplo, você roda o Blender Benchmark por fora e digita as amostras por minuto de cada cena.
+- **Placar Blender** no Ranking, com o seletor Clássica | Blender: as mesmas faixas de builds, com as notas da base Blender. Sem rodada Blender, o seu PC entra pelas peças na base; sem a nota Blender do processador ou da placa, ele fica fora, com o motivo.
+- A Nota mostra o selo "bateria Blender", Rodadas ganha a etiqueta Blender, e o relatório (PDF e `.md`) diz a bateria.
+- O Comparar avisa quando as duas rodadas são de baterias diferentes e mostra CPU, GPU e a nota geral lado a lado, sem a %. Disco, temperatura e jogos continuam com a %.
+- O log do HWiNFO acha os trechos do Blender no processador e na placa de vídeo, como acha os do CPU-Z e do FurMark 2.
+- **Uma arte por aba** nos temas Garagem, Cerejeira e Natureza, cada uma diferente. Na Garagem, um carrinho em cima do card: cruzando a chegada (Ranking), no dinamômetro (Nota), fritando pneu na largada (Nova rodada), num racha (Comparar), de drift (FPS estimado), de capô aberto (Meu PC), no elevador (Rodadas) e levando pintura (Configurações). Na Cerejeira, uma cerejeira diferente em cada aba. Na Natureza, vinhas abraçando os cards. Em telas estreitas, as artes somem.
+- Na tela cheia do Blender, uma arte por tema: o carro girando no prato (Garagem), o galho na frente da lua (Cerejeira) e a cortina de vinhas (Natureza). No Mangá, a garota fica deitada em cima do card "Enquanto roda", jogando no portátil e chutando as pernas pra cima e pra baixo, animada a 12 desenhos por segundo; com "movimento reduzido" ligado, ela fica parada.
+
+### Mudado
+- O passo 2 da Nova rodada diz a bateria ("Bateria Clássica" ou "Bateria Blender") e tem o link "Trocar em Configurações". Com a Blender, o Preparar mostra só o HWiNFO e o CrystalDiskMark.
+- A evolução da nota e a temperatura de pico do Ranking mostram só as rodadas da bateria escolhida no placar.
+- Trocar de bateria com rodadas salvas pede confirmação: rodadas de baterias diferentes não se comparam, e as antigas ficam.
+- A placa de vídeo que o Blender 4.5 não roda (RX 570 a 590 e vídeo integrado) deixa a bateria Blender desligada em Configurações, com o motivo.
+
 ## [0.11.0] - 2026-12-10
 
 A aba FPS estimado ficou pronta: quanto a sua placa deve render em cada jogo, com a fonte de cada número. E a troca de tema ganhou uma transição própria de cada tema.
@@ -232,7 +253,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.0...v0.9.1

@@ -6,10 +6,31 @@
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao } from './jogos';
 import { ehIdTema } from './temas';
-import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil } from './tipos';
+import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil, TipoBateria } from './tipos';
 
 /** Versão do formato do perfil gravado. */
 export const VERSAO_PERFIL = 1;
+
+/** v0.12.0: as baterias de testes, na ordem da aba Configurações. */
+export const TIPOS_BATERIA: readonly TipoBateria[] = ['classica', 'blender'];
+
+/** v0.12.0: a bateria de quem nunca escolheu (perfil ou rodada sem o campo `bateria`). */
+export const BATERIA_PADRAO: TipoBateria = 'classica';
+
+/** v0.12.0: o nome de cada bateria na tela (Configurações, Ranking, Rodadas, relatório). */
+export const NOME_BATERIA: Readonly<Record<TipoBateria, string>> = { classica: 'Clássica', blender: 'Blender' };
+
+export function ehTipoBateria(v: unknown): v is TipoBateria {
+  return typeof v === 'string' && (TIPOS_BATERIA as readonly string[]).includes(v);
+}
+
+/**
+ * v0.12.0: a bateria que vale para um perfil ou uma rodada: sem o campo (perfis e rodadas de antes da
+ * 0.12.0), ou com um valor que não é bateria, a Clássica.
+ */
+export function bateriaDe(x: { bateria?: unknown }): TipoBateria {
+  return ehTipoBateria(x.bateria) ? x.bateria : BATERIA_PADRAO;
+}
 
 const TIPOS_DISCO: readonly string[] = ['NVMe', 'SATA SSD', 'HD'];
 /** DDR4 e DDR5 (v0.9.0: as duas têm nota). */
@@ -109,6 +130,7 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (!Array.isArray(jogos) || !jogos.every(ehJogo)) return false;
   if (dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)) return false;
   if (dado.tema !== undefined && !ehIdTema(dado.tema)) return false;
+  if (dado.bateria !== undefined && !ehTipoBateria(dado.bateria)) return false;
   return ehSpecsPerfil(specs);
 }
 
@@ -157,11 +179,13 @@ export function limparSpecsPerfil(specs: SpecsPerfil): SpecsPerfil {
 /**
  * Campos opcionais que saem sozinhos quando não passam na conferência: um deles errado não pode jogar
  * fora as iniciais e as peças. v0.8.0: a `preparacao`; v0.10.0: o `tema` (um tema que esta versão não
- * conhece, gravado por um app mais novo, volta ao padrão).
+ * conhece, gravado por um app mais novo, volta ao padrão); v0.12.0: a `bateria` (uma bateria
+ * desconhecida volta à Clássica).
  */
 const OPCIONAIS_QUE_SAEM: Readonly<Record<string, (v: unknown) => boolean>> = {
   preparacao: ehPreparacao,
   tema: ehIdTema,
+  bateria: ehTipoBateria,
 };
 
 /**
@@ -183,13 +207,15 @@ export function migrarPerfil(dado: unknown): Perfil | null {
 
 /**
  * O perfil que a boas-vindas devolve (iniciais, peças, jogos) por cima do atual: a boas-vindas não
- * mexe na `preparacao` (v0.8.0) nem no `tema` (v0.10.0), então o que já estava salvo continua.
+ * mexe na `preparacao` (v0.8.0), no `tema` (v0.10.0) nem na `bateria` (v0.12.0), então o que já estava
+ * salvo continua.
  */
 export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
   return {
     ...novo,
     ...(atual.preparacao ? { preparacao: atual.preparacao } : {}),
     ...(atual.tema ? { tema: atual.tema } : {}),
+    ...(atual.bateria ? { bateria: atual.bateria } : {}),
   };
 }
 

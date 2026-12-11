@@ -1,3 +1,4 @@
+import type { TipoDispositivoGpu } from '../domain/blender/tipos';
 import type { Perfil, Rodada } from '../domain/tipos';
 
 /** Um arquivo solto na Nova rodada (v0.7.0): `chave` = id do bench ou `jogo:<id>`. */
@@ -105,6 +106,15 @@ export const ID_RELATORIO = /^[A-Za-z0-9-]{1,64}$/;
 export type PastaPrograma = 'log' | 'furmark' | 'cyberpunk';
 
 /**
+ * v0.12.0: o plano que vai pro `blender:rodar` (a forma do `PlanoBlender` da plataforma): `gpu.nome` é o
+ * `nomeLauncher` de um item da lista do `blenderDispositivos`.
+ */
+export interface PedidoRodarBlender {
+  cpu: boolean;
+  gpu: { tipo: TipoDispositivoGpu; nome: string } | null;
+}
+
+/**
  * O que o preload do Electron expõe em `window.benchmaxxing` (v0.6.0; rodadas e peças na v0.7.0).
  * Só tipos: o preload implementa, o renderer usa. Cada método é um `ipcRenderer.invoke` para o
  * processo principal.
@@ -156,6 +166,26 @@ export interface PonteBenchmaxxing {
   relatorioPronto(ok: boolean): Promise<void>;
   /** v0.11.0: abre o artigo de uma fonte do FPS estimado (https, domínio da lista fixa) no navegador do sistema. */
   abrirFonteFps(url: string): Promise<void>;
+  /*
+   * v0.12.0: a bateria Blender pelo app (tudo cru: o renderer confere). Só vai o comando, o nome da placa
+   * de vídeo do perfil e o plano; caminho, endereço e argumentos saem do processo principal, que roda uma
+   * execução por vez.
+   */
+  /** O launcher na pasta do app (e a versão dele), se o Blender 4.5.0 e as cenas estão prontos, e o espaço livre. */
+  blenderStatus(): Promise<unknown>;
+  /** Baixa o que falta (só depois do "sim" da pessoa); o progresso chega pelo `aoProgressoBlender`. */
+  blenderBaixar(): Promise<unknown>;
+  /** A lista do `devices` do launcher e a placa do perfil escolhida nela pelo nome. */
+  blenderDispositivos(nomeGpu: string): Promise<unknown>;
+  /** Roda o plano; o progresso de cada cena chega pelo `aoProgressoBlender`. */
+  blenderRodar(plano: PedidoRodarBlender): Promise<unknown>;
+  /** Cancela o download ou a bateria em andamento (o processo principal mata a árvore do launcher). */
+  blenderCancelar(): Promise<void>;
+  /**
+   * Ouve o evento `benchmaxxing:blender:progresso` (o do download e o da bateria, cru; a página recebe só
+   * o dado, nunca o evento do IPC). Devolve a função que para de ouvir.
+   */
+  aoProgressoBlender(ouvinte: (progresso: unknown) => void): () => void;
 }
 
 declare global {

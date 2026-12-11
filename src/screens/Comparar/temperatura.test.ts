@@ -101,3 +101,46 @@ describe('duas rodadas com log: curvas alinhadas por um teste em comum', () => {
     expect(alinhamento([a])).toEqual({ deslocamentosS: [0], teste: null });
   });
 });
+
+describe('v0.12.0: alinhamento com a bateria Blender', () => {
+  type Teste = 'parado' | 'cpuz' | 'furmark' | 'crystaldiskmark' | 'blender-cpu' | 'blender-gpu';
+  const comTrechos = (trechos: { teste: Teste; inicio: number; fim: number }[]): Rodada => ({
+    ...base,
+    resultados: [
+      {
+        bench: 'hwinfo',
+        origem: 'importado',
+        valores: {},
+        serie: [ponto(0, 45), ponto(1800, 50)],
+        trechos: trechos.map((t) => ({ ...t, confianca: 'alta' as const })),
+      },
+    ],
+  });
+
+  it('duas rodadas Blender: pelo render no processador; sem ele em comum, pelo da placa de vídeo', () => {
+    const a = comTrechos([
+      { teste: 'blender-cpu', inicio: 60, fim: 600 },
+      { teste: 'blender-gpu', inicio: 600, fim: 900 },
+    ]);
+    const b = comTrechos([
+      { teste: 'blender-cpu', inicio: 240, fim: 780 },
+      { teste: 'blender-gpu', inicio: 780, fim: 1080 },
+    ]);
+    expect(alinhamento([a, b])).toEqual({ deslocamentosS: [180, 0], teste: 'blender-cpu' });
+    const soGpu = comTrechos([{ teste: 'blender-gpu', inicio: 100, fim: 400 }]);
+    expect(alinhamento([a, soGpu])).toEqual({ deslocamentosS: [0, 500], teste: 'blender-gpu' });
+    expect(faixasDaRodada(soGpu)).toEqual([{ nome: 'Blender na placa de vídeo', curto: 'Blender GPU', inicio: 100 / 60, fim: 400 / 60 }]);
+  });
+
+  it('Clássica × Blender: o primeiro teste que as duas têm (o CrystalDiskMark)', () => {
+    const classica = comTrechos([
+      { teste: 'cpuz', inicio: 60, fim: 660 },
+      { teste: 'crystaldiskmark', inicio: 1200, fim: 1320 },
+    ]);
+    const blender = comTrechos([
+      { teste: 'blender-cpu', inicio: 30, fim: 600 },
+      { teste: 'crystaldiskmark', inicio: 1000, fim: 1120 },
+    ]);
+    expect(alinhamento([classica, blender])).toEqual({ deslocamentosS: [0, 200], teste: 'crystaldiskmark' });
+  });
+});

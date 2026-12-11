@@ -7,6 +7,8 @@
  * energia e o driver da GPU lidos do Windows (condicoes.ts).
  * v0.10.0: exportar o relatório (PDF por uma janela oculta com o app em modo relatório; .md pelo texto).
  * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
+ * v0.12.0: a bateria Blender pelo app (status, download só depois do "sim", dispositivos e bateria, em
+ * blender.ts), uma execução por vez, com o progresso por evento e a árvore do launcher morta ao fechar.
  */
 import {
   app,
@@ -46,6 +48,7 @@ import {
   type LocaisProcura,
 } from './arquivos';
 import { acharFurmark, matarArvoreAgora, rodarFurmark } from './benchs';
+import { criarCanaisBlender, registrarCanaisBlender, type CanaisBlender } from './blender';
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { lerCondicoesDoPc } from './condicoes';
@@ -101,6 +104,11 @@ let janelaRelatorio: BrowserWindow | null = null;
 let avisarPronto: ((ok: boolean) => void) | null = null;
 /** v0.10.0: um "Exportar" por vez (o diálogo de salvar é modal na janela principal). */
 let exportando = false;
+/**
+ * v0.12.0: os canais do Blender (uma execução do launcher por vez; guardam os pids pra matar a árvore
+ * quando o app fecha). Nascem no `registrarIpcBlender`, com o userData já definido.
+ */
+let canaisBlender: CanaisBlender | null = null;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -578,6 +586,20 @@ function registrarIpcBenchs(): void {
   });
 }
 
+/**
+ * v0.12.0: a bateria Blender rodando pelo app. Os 5 canais ficam em blender.ts (testados com falsos),
+ * cada um com a `conferirRemetente` daqui. O renderer só manda o comando, o nome da placa de vídeo do
+ * perfil (só pra achar na lista do launcher) e o plano (conferidos lá; o nome da placa do plano passa
+ * pelas regras do `argsBenchmark`); caminho, endereço e argumentos saem de blender.ts. Uma execução por
+ * vez; o progresso vai por evento pra quem pediu; cada cena é lida no processo principal (a tela nunca
+ * recebe o stdout cru). Nenhum argumento manda resultado pro Open Data.
+ */
+function registrarIpcBlender(): void {
+  const blender = criarCanaisBlender({ userData: app.getPath('userData'), registrar });
+  canaisBlender = blender;
+  registrarCanaisBlender(ipcMain, conferirRemetente, blender, registrar);
+}
+
 /** v0.10.0: o diálogo de salvar do relatório, na pasta Documentos com o nome sugerido; null = cancelou. */
 async function escolherDestino(extensao: ExtensaoRelatorio): Promise<DestinoRelatorio | null> {
   const opcoes: SaveDialogOptions = {
@@ -725,6 +747,7 @@ function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
   registrarIpcBenchs();
+  registrarIpcBlender();
   registrarIpcExportar();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê o perfil também (peças e iniciais).
@@ -858,6 +881,8 @@ function iniciar(): void {
     // job do processo e não morrem sozinhos).
     if (pidFurmark !== null) matarArvoreAgora(pidFurmark);
     furmarkRodando?.abort();
+    // v0.12.0: o mesmo com o launcher do Blender (e o blender.exe que ele abre) e o download em andamento.
+    canaisBlender?.encerrar();
     fecharOBanco();
   });
 

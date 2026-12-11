@@ -6,18 +6,43 @@
  * no Vitest: o `spawn`, o `fetch` e a conferência de arquivo entram por parâmetro. O launcher em si o app
  * baixa (`baixarLauncher`) só depois do "sim" da pessoa. Spec: `_spec/v0.12.0-blender.md`, seções 2, 10
  * e 13b.
+ * v0.12.0 (integração, Parte 4 da seção do `_spec/spec.md`): os canais do desktop (`criarCanaisBlender`):
+ * o status, o download, a lista de dispositivos e a bateria, uma execução por vez, com o progresso por
+ * aviso e cada cena lida aqui (a tela nunca recebe o stdout cru); e as conferências do que chega do
+ * renderer (`conferirNomeGpu`, `conferirPlanoBlender`).
  */
 import { spawn as spawnNode, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ERRO_SEM_RESULTADO, lerSaidaBlender } from '../src/domain/blender/saidaLauncher';
+import {
+  escolherDispositivoGpu,
+  lerDispositivos,
+  suporteGpuBlender,
+  type DispositivoListado,
+  type EscolhaGpu,
+} from '../src/domain/blender/suporte';
 import {
   CENAS_BLENDER,
   VERSAO_BLENDER,
   type AlvoBlender,
   type CenaBlender,
+  type CenaMedida,
   type TipoDispositivoGpu,
 } from '../src/domain/blender/tipos';
-import { FOLGA_MATAR_MS, matarArvore } from './benchs';
+import type { ExecucaoBlender } from '../src/domain/rodada';
+// Só tipos (somem no build): a forma das respostas é a mesma que a tela confere.
+import type {
+  CenaRodadaBlender,
+  DispositivosBlender,
+  FimBaixarBlender,
+  FimBlender,
+  ProgressoBaixarBlender,
+  StatusBlender,
+} from '../src/platform/plataforma';
+import { FOLGA_MATAR_MS, matarArvore, matarArvoreAgora } from './benchs';
+import { CANAIS } from './canais';
+import type { Registrar } from './log';
 
 /** O executável de linha de comando do zip oficial do launcher pra Windows. */
 export const NOME_LAUNCHER = 'benchmark-launcher-cli.exe';
@@ -351,7 +376,14 @@ export function lerVersaoLauncher(stdout: string): string | null {
 /* Preparo (downloads)                                                 */
 /* ------------------------------------------------------------------ */
 
-export type OpcoesPreparo = Omit<OpcoesLauncher, 'timeoutMs'> & { timeoutMs?: number };
+export type OpcoesPreparo = Omit<OpcoesLauncher, 'timeoutMs'> & {
+  timeoutMs?: number;
+  /**
+   * v0.12.0 (canais): avisa antes de cada download, pro progresso do `blender:baixar` (o launcher não diz
+   * os bytes de um jeito conferido). Um aviso que lança é ignorado.
+   */
+  aoEtapa?: (etapa: 'blender' | 'cenas') => void;
+};
 
 /** Download: vale o código 0 (não há JSON no stdout); o resto é classificado pelas mensagens. */
 function falhaDoDownload(s: SaidaLauncher): FalhaBlender | null {
@@ -366,8 +398,18 @@ export async function prepararBlender(
   exe: string,
   o: OpcoesPreparo = {},
 ): Promise<{ ok: true } | { ok: false; falha: FalhaBlender }> {
-  for (const args of [argsBaixarBlender(), argsBaixarCenas()]) {
-    const saida = await executarLauncher(exe, args, { ...o, timeoutMs: o.timeoutMs ?? TEMPO_LIMITE_DOWNLOAD_MS });
+  const { aoEtapa, ...opcoes } = o;
+  const etapas: readonly { etapa: 'blender' | 'cenas'; args: string[] }[] = [
+    { etapa: 'blender', args: argsBaixarBlender() },
+    { etapa: 'cenas', args: argsBaixarCenas() },
+  ];
+  for (const { etapa, args } of etapas) {
+    try {
+      aoEtapa?.(etapa);
+    } catch {
+      // A tela pode ter fechado: o download segue.
+    }
+    const saida = await executarLauncher(exe, args, { ...opcoes, timeoutMs: opcoes.timeoutMs ?? TEMPO_LIMITE_DOWNLOAD_MS });
     const falha = falhaDoDownload(saida);
     if (falha) return { ok: false, falha };
   }
@@ -686,13 +728,18 @@ export interface ExecucaoCena {
   falha: FalhaBlender | null;
 }
 
-/** Aviso de progresso: `indice` de 1 a `total` (3 cenas por alvo do plano). */
+/**
+ * Aviso de progresso: `indice` de 1 a `total` (3 cenas por alvo do plano). v0.12.0: `terminou` = a saída
+ * da cena valeu (a mesma leitura do `fimDaBateria`), com a `medida` lida aqui (a tela cheia mostra as
+ * amostras por minuto antes do fim; nunca vai o stdout); `falhou` = o launcher falhou ou a saída não serviu.
+ */
 export interface ProgressoBlender {
   alvo: AlvoBlender;
   cena: CenaBlender;
   indice: number;
   total: number;
   estado: 'comecou' | 'terminou' | 'falhou';
+  medida?: CenaMedida;
 }
 
 export type OpcoesBateria = Omit<OpcoesLauncher, 'timeoutMs'> & {
@@ -731,10 +778,12 @@ export async function rodarBateriaBlender(
   o: OpcoesBateria = {},
 ): Promise<ResultadoBateriaBlender> {
   if (bateriaRodando) return { cenas: [], cancelado: false, falhaGeral: 'desconhecida' };
-  const fila: { alvo: AlvoBlender; cena: CenaBlender; args: string[] }[] = [];
-  if (plano.cpu) for (const cena of CENAS_BLENDER) fila.push({ alvo: 'cpu', cena, args: argsBenchmark(cena, 'CPU') });
+  // O tipo de cada cena é o que a saída tem de dizer (o `lerSaidaBlender` confere).
+  const fila: { alvo: AlvoBlender; cena: CenaBlender; tipo: 'CPU' | TipoDispositivoGpu; args: string[] }[] = [];
+  if (plano.cpu) for (const cena of CENAS_BLENDER) fila.push({ alvo: 'cpu', cena, tipo: 'CPU', args: argsBenchmark(cena, 'CPU') });
   if (plano.gpu) {
-    for (const cena of CENAS_BLENDER) fila.push({ alvo: 'gpu', cena, args: argsBenchmark(cena, plano.gpu.tipo, plano.gpu.nome) });
+    const { tipo, nome } = plano.gpu;
+    for (const cena of CENAS_BLENDER) fila.push({ alvo: 'gpu', cena, tipo, args: argsBenchmark(cena, tipo, nome) });
   }
   const { aoProgresso, timeoutMs, ...opcoes } = o;
   const cenas: ExecucaoCena[] = [];
@@ -759,7 +808,10 @@ export async function rodarBateriaBlender(
       const saida = await executarLauncher(exe, item.args, { ...opcoes, timeoutMs: timeoutMs ?? TEMPO_LIMITE_CENA_MS });
       const falha = classificarFalha(saida);
       cenas.push({ alvo: item.alvo, cena: item.cena, saida, falha });
-      avisar({ ...aviso, estado: falha ? 'falhou' : 'terminou' });
+      // v0.12.0: a cena lida aqui, como no `fimDaBateria`: valeu → `terminou` com a medida (só ela sai
+      // daqui, nunca o stdout); o launcher falhou ou a saída não serviu → `falhou` (a cena não conta).
+      const lida = falha === null ? lerSaidaBlender(saida.stdout, { cena: item.cena, tipoDispositivo: item.tipo }) : null;
+      avisar(lida?.ok ? { ...aviso, estado: 'terminou', medida: lida.cena } : { ...aviso, estado: 'falhou' });
       if (falha === 'cancelado') {
         cancelado = true;
         break;
@@ -773,4 +825,510 @@ export async function rodarBateriaBlender(
     bateriaRodando = false;
   }
   return { cenas, cancelado, falhaGeral };
+}
+
+/* ------------------------------------------------------------------ */
+/* Os canais do desktop (v0.12.0, Parte 4 da integração)               */
+/* ------------------------------------------------------------------ */
+
+/** Teto do `devices` (busca os metadados no servidor e abre o Blender pra listar; a medir no PC de casa). */
+export const TEMPO_LIMITE_DISPOSITIVOS_MS = 2 * 60_000;
+
+/** Quantos itens da lista do `devices` vão pra tela (um PC tem poucos dispositivos). */
+export const MAX_DISPOSITIVOS = 32;
+
+/**
+ * v0.12.0: as frases que o processo principal manda pra tela quando o launcher nem chega a rodar
+ * (ocupado, sem launcher, placa fora da lista) ou quando o próprio app falha no meio.
+ */
+export const ERRO_BLENDER_OCUPADO = 'O app já está usando o Blender (download ou bateria). Espere terminar ou cancele.';
+export const ERRO_SEM_LAUNCHER = 'O launcher do Blender ainda não foi baixado. Baixe o Blender antes de rodar.';
+export const ERRO_PLACA_FORA_DA_LISTA =
+  'Esta placa de vídeo não está na lista do Blender. Confira as placas de novo antes de rodar.';
+export const ERRO_BLENDER_INESPERADO = 'O Blender parou por um erro do app. Tente de novo; se repetir, reinicie o app.';
+
+const TIPOS_GPU: readonly TipoDispositivoGpu[] = ['OPTIX', 'HIP', 'ONEAPI'];
+
+function ehObjeto(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/**
+ * O nome da placa de vídeo do perfil que chega do renderer (`blender:dispositivos`). Só serve pra achar
+ * a placa na lista do `devices` (nunca vai pro launcher): texto, aparado, não vazio, até 200
+ * caracteres, sem caractere de controle. O resto → null.
+ */
+export function conferirNomeGpu(dado: unknown): string | null {
+  if (typeof dado !== 'string') return null;
+  const nome = dado.trim();
+  if (nome === '' || contarCaracteres(nome) > MAX_NOME_DISPOSITIVO || temControle(nome)) return null;
+  return nome;
+}
+
+/**
+ * O plano que chega do renderer (`blender:rodar`): `cpu` booleano e `gpu` null ou `{ tipo, nome }`, com
+ * pelo menos um alvo. O tipo é OptiX, HIP ou oneAPI (nunca CUDA nem METAL) e o nome passa pelas regras
+ * do `argsBenchmark` (não vazio, até 200 caracteres, sem controle, sem cara de opção, sem submit nem
+ * authenticate). Sai um objeto novo, só com esses campos; o resto → null.
+ */
+export function conferirPlanoBlender(dado: unknown): PlanoBlender | null {
+  if (!ehObjeto(dado) || typeof dado.cpu !== 'boolean') return null;
+  let gpu: PlanoBlender['gpu'] = null;
+  if (dado.gpu !== null && dado.gpu !== undefined) {
+    if (!ehObjeto(dado.gpu)) return null;
+    const { tipo, nome } = dado.gpu;
+    if (!TIPOS_GPU.includes(tipo as TipoDispositivoGpu) || typeof nome !== 'string') return null;
+    try {
+      argsBenchmark(CENAS_BLENDER[0], tipo as TipoDispositivoGpu, nome);
+    } catch {
+      return null;
+    }
+    gpu = { tipo: tipo as TipoDispositivoGpu, nome };
+  }
+  if (!dado.cpu && gpu === null) return null;
+  return { cpu: dado.cpu, gpu };
+}
+
+/**
+ * A placa do perfil na lista do `devices`. O backend sai do nome (`suporteGpuBlender` sem a peça da base:
+ * o canal só recebe o nome); placa que o Blender 4.5 não usa (RX 500, vídeo integrado, desconhecida) →
+ * não listada, com o motivo.
+ */
+export function escolhaDaPlaca(lista: readonly DispositivoListado[], nomeGpu: string): EscolhaGpu {
+  const suporte = suporteGpuBlender(null, nomeGpu, {});
+  if (!suporte.suportada) return { ok: false, motivo: 'nao-listada', texto: suporte.motivo };
+  return escolherDispositivoGpu(lista, suporte.tipo, nomeGpu);
+}
+
+/**
+ * A resposta do `blender:rodar` a partir do que o `rodarBateriaBlender` devolveu. Cada cena é lida aqui,
+ * no processo principal, pelo `lerSaidaBlender` (a tela nunca recebe o stdout cru): valeu → a medida;
+ * falha do launcher → a falha e a frase do `textoDaFalha`; saída que não serve → a frase do leitor.
+ * `execucoes`: do primeiro início ao último fim de cada alvo que rodou (ISO), pras marcas do HWiNFO.
+ */
+export function fimDaBateria(r: ResultadoBateriaBlender, plano: PlanoBlender): FimBlender {
+  const cenas = r.cenas.map((c): CenaRodadaBlender => {
+    const { alvo, cena } = c;
+    if (c.falha !== null) return { alvo, cena, ok: false, falha: c.falha, erro: textoDaFalha(c.falha) };
+    const tipoDispositivo = alvo === 'cpu' ? 'CPU' : plano.gpu?.tipo;
+    if (tipoDispositivo === undefined) return { alvo, cena, ok: false, falha: null, erro: ERRO_SEM_RESULTADO };
+    const lida = lerSaidaBlender(c.saida.stdout, { cena, tipoDispositivo });
+    return lida.ok ? { alvo, cena, ok: true, medida: lida.cena } : { alvo, cena, ok: false, falha: null, erro: lida.erro };
+  });
+  const execucoes: ExecucaoBlender[] = [];
+  for (const alvo of ['cpu', 'gpu'] as const) {
+    const doAlvo = r.cenas.filter((c) => c.alvo === alvo);
+    const inicio = doAlvo.reduce((menor, c) => Math.min(menor, c.saida.inicio.getTime()), Infinity);
+    const fim = doAlvo.reduce((maior, c) => Math.max(maior, c.saida.fim.getTime()), -Infinity);
+    // Sem cena (o alvo não rodou) ou com hora que não dá pra ler: o alvo fica sem marca.
+    if (!Number.isFinite(inicio) || !Number.isFinite(fim)) continue;
+    execucoes.push({ alvo, inicio: new Date(inicio).toISOString(), fim: new Date(fim).toISOString() });
+  }
+  return {
+    cenas,
+    cancelado: r.cancelado,
+    falhaGeral: r.falhaGeral,
+    erroGeral: r.falhaGeral ? textoDaFalha(r.falhaGeral) : null,
+    execucoes,
+  };
+}
+
+/** O que a conta do espaço livre usa do `fs.statfs` (injetável nos testes). */
+export type LerStatfs = (caminho: string) => Promise<{ bavail: number; bsize: number }>;
+
+/**
+ * Espaço livre no disco de uma pasta, em bytes (`bavail × bsize` do `fs.statfs`). A pasta que não dá pra
+ * ler cede a vez à raiz do disco; null quando nenhuma das duas deu.
+ */
+export async function espacoLivreNoDisco(
+  pasta: string,
+  statfs: LerStatfs = (caminho) => fs.promises.statfs(caminho),
+): Promise<number | null> {
+  const raiz = path.win32.parse(pasta).root;
+  for (const alvo of raiz !== '' && raiz !== pasta ? [pasta, raiz] : [pasta]) {
+    let lido: { bavail: number; bsize: number };
+    try {
+      lido = await statfs(alvo);
+    } catch {
+      continue;
+    }
+    const livre = lido.bavail * lido.bsize;
+    return Number.isSafeInteger(livre) && livre >= 0 ? livre : null;
+  }
+  return null;
+}
+
+export interface OpcoesCanaisBlender {
+  /** A pasta de dados do app (`app.getPath('userData')`): o launcher fica em `<userData>\blender`. */
+  userData: string;
+  /** O log do processo principal (só o que aconteceu: sem caminho nem nome de peça). */
+  registrar?: Registrar;
+  /** O `spawn` do launcher e do `tar.exe` (nos testes, um falso). */
+  spawn?: typeof spawnNode;
+  /** Mata a árvore no cancelamento (padrão: `matarArvore`). */
+  matar?: (filho: ChildProcess) => void;
+  /** Mata a árvore esperando o `taskkill`, pro app fechando (padrão: `matarArvoreAgora`). */
+  matarAgora?: (pid: number) => void;
+  folgaMs?: number;
+  /** O `fetch` do zip do launcher (nos testes, um falso: nenhum teste baixa nada). */
+  fetch?: typeof fetch;
+  /** Confere se o launcher está na pasta (padrão: o disco). */
+  existe?: (caminho: string) => boolean;
+  raizDoSistema?: string;
+  /** Espaço livre no disco de uma pasta (padrão: `espacoLivreNoDisco`). */
+  espacoLivre?: (pasta: string) => Promise<number | null>;
+  /** Teto de cada cena (padrão: `TEMPO_LIMITE_CENA_MS`). */
+  timeoutCenaMs?: number;
+}
+
+/** O que os canais `benchmaxxing:blender:*` do processo principal chamam. */
+export interface CanaisBlender {
+  /** O launcher na pasta do app (e a versão que o `--version` diz), o espaço livre e se dá pra rodar. */
+  status(): Promise<StatusBlender>;
+  /** Baixa o launcher (se falta), o Blender 4.5.0 e as cenas. Só depois do "sim" da pessoa. */
+  baixar(aoProgresso: (p: ProgressoBaixarBlender) => void): Promise<FimBaixarBlender>;
+  /** A lista do `devices` e a placa do perfil escolhida nela (`nomeGpu` já conferido). */
+  dispositivos(nomeGpu: string): Promise<DispositivosBlender>;
+  /** Roda o plano (já conferido) e lê cada cena aqui. */
+  rodar(plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void): Promise<FimBlender>;
+  /** Cancela o que estiver rodando (mata a árvore do launcher). */
+  cancelar(): void;
+  /** O app está fechando: mata a árvore de cada processo aberto, esperando, e cancela o resto. */
+  encerrar(): void;
+}
+
+type TarefaBlender = 'status' | 'baixar' | 'dispositivos' | 'rodar';
+
+interface ExecucaoEmAndamento {
+  tarefa: TarefaBlender;
+  controle: AbortController;
+  /** Resolve quando a execução solta a trava. */
+  fim: Promise<void>;
+  soltar: () => void;
+}
+
+/**
+ * Os canais do Blender no processo principal (sem `import` de 'electron': o main só confere o remetente
+ * e repassa). Uma execução do launcher por vez: o status só abre o `--version` com a trava livre (e cede
+ * o lugar, cancelado, a quem chega pra baixar, listar ou rodar); dois pedidos da lista pra mesma placa
+ * esperam o mesmo `devices`; o resto recusa com `ERRO_BLENDER_OCUPADO` sem abrir nada. Guarda o pid de
+ * cada processo aberto pra matar a árvore ao fechar o app (como o FurMark). A bateria só aceita uma placa
+ * da última lista do `devices`.
+ */
+export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
+  const registrar: Registrar = o.registrar ?? (() => {});
+  const existe = o.existe ?? ehArquivo;
+  const espacoLivre = o.espacoLivre ?? ((pasta: string) => espacoLivreNoDisco(pasta));
+  const matarAgora = o.matarAgora ?? ((pid: number) => matarArvoreAgora(pid));
+
+  /** A execução do launcher em andamento (uma por vez). */
+  let atual: ExecucaoEmAndamento | null = null;
+  /** Os processos abertos agora (o launcher, o `tar.exe`), pra matar a árvore ao fechar o app. */
+  const pids = new Set<number>();
+  /** A versão já conferida nesta abertura do app: todo comando do launcher fala com o servidor. */
+  let versaoConferida: { exe: string; versao: string } | null = null;
+  /** A lista do último `devices` que deu certo: a bateria só roda numa placa dela. */
+  let listados: readonly DispositivoListado[] = [];
+  /** Dois pedidos de status ao mesmo tempo (a tela montando duas vezes) esperam o mesmo. */
+  let statusEmAndamento: Promise<StatusBlender> | null = null;
+  /** Dois pedidos da lista ao mesmo tempo, pra mesma placa, esperam o mesmo `devices`. */
+  let dispositivosEmAndamento: { nomeGpu: string; resposta: Promise<DispositivosBlender> } | null = null;
+
+  function ocupar(tarefa: TarefaBlender): ExecucaoEmAndamento {
+    let soltar: () => void = () => {};
+    const fim = new Promise<void>((resolver) => {
+      soltar = () => resolver();
+    });
+    const e: ExecucaoEmAndamento = { tarefa, controle: new AbortController(), fim, soltar };
+    atual = e;
+    return e;
+  }
+
+  function liberar(e: ExecucaoEmAndamento): void {
+    if (atual === e) atual = null;
+    e.soltar();
+  }
+
+  /** A trava pra baixar, listar ou rodar: a conferência da versão cede o lugar; o resto → null. */
+  async function pegarTrava(tarefa: Exclude<TarefaBlender, 'status'>): Promise<ExecucaoEmAndamento | null> {
+    while (atual?.tarefa === 'status') {
+      const conferencia = atual;
+      conferencia.controle.abort();
+      await conferencia.fim;
+    }
+    return atual ? null : ocupar(tarefa);
+  }
+
+  /** O processo abriu: o pid fica guardado até ele sair. */
+  function guardarPid(filho: ChildProcess): void {
+    const pid = filho.pid;
+    if (pid === undefined) return;
+    pids.add(pid);
+    let saiu = false;
+    const tirar = () => {
+      if (saiu) return;
+      saiu = true;
+      pids.delete(pid);
+    };
+    filho.once('exit', tirar);
+    filho.once('close', tirar);
+    filho.once('error', tirar);
+  }
+
+  function opcoesDoProcesso(e: ExecucaoEmAndamento) {
+    return { sinal: e.controle.signal, spawn: o.spawn, matar: o.matar, folgaMs: o.folgaMs, aoAbrir: guardarPid };
+  }
+
+  async function versaoDoLauncher(exe: string): Promise<string | null> {
+    if (versaoConferida?.exe === exe) return versaoConferida.versao;
+    // Outra execução em andamento: o launcher não abre agora (a resposta sai sem a versão).
+    if (atual) return null;
+    const e = ocupar('status');
+    try {
+      const saida = await executarLauncher(exe, argsVersao(), { ...opcoesDoProcesso(e), timeoutMs: TEMPO_LIMITE_VERSAO_MS });
+      const versao = lerVersaoLauncher(saida.stdout);
+      if (versao !== null && saida.motivo === 'ok') versaoConferida = { exe, versao };
+      return versao;
+    } finally {
+      liberar(e);
+    }
+  }
+
+  async function lerStatus(): Promise<StatusBlender> {
+    const exe = acharLauncher(o.userData, existe);
+    if (!exe) versaoConferida = null;
+    let espacoLivreBytes: number | null;
+    try {
+      espacoLivreBytes = await espacoLivre(o.userData);
+    } catch {
+      espacoLivreBytes = null;
+    }
+    const versaoLauncher = exe ? await versaoDoLauncher(exe) : null;
+    return {
+      launcher: exe !== null,
+      versaoLauncher,
+      // Como saber se o Blender 4.5.0 e as 3 cenas já estão baixados depende da conferência do launcher
+      // de verdade (seção 13 do `_spec/v0.12.0-blender.md`): até lá, null ("não sei"), e a tela oferece o
+      // download (com o tamanho e o tempo antes, e só depois do "sim").
+      prontoParaRodar: null,
+      espacoLivreBytes,
+    };
+  }
+
+  function status(): Promise<StatusBlender> {
+    statusEmAndamento ??= lerStatus().finally(() => {
+      statusEmAndamento = null;
+    });
+    return statusEmAndamento;
+  }
+
+  async function baixar(aoProgresso: (p: ProgressoBaixarBlender) => void): Promise<FimBaixarBlender> {
+    const e = await pegarTrava('baixar');
+    if (!e) return { ok: false, erro: ERRO_BLENDER_OCUPADO };
+    const avisar = (p: ProgressoBaixarBlender) => {
+      try {
+        aoProgresso(p);
+      } catch {
+        // A tela pode ter fechado: o download segue.
+      }
+    };
+    try {
+      let exe = acharLauncher(o.userData, existe);
+      if (!exe) {
+        avisar({ etapa: 'launcher' });
+        const r = await baixarLauncher(o.userData, {
+          ...opcoesDoProcesso(e),
+          fetch: o.fetch,
+          raizDoSistema: o.raizDoSistema,
+          existe,
+          aoProgresso: (p) => avisar({ etapa: 'launcher', bytes: p.baixados, ...(p.total === null ? {} : { total: p.total }) }),
+        });
+        if (!r.ok) {
+          registrar(`blender: o launcher não baixou (${r.falha})`);
+          return r.falha === 'cancelado' ? { ok: false, cancelado: true } : { ok: false, erro: textoDaFalhaLauncher(r.falha) };
+        }
+        exe = r.exe;
+        // O `baixarLauncher` já conferiu o `--version`: o status não abre o launcher de novo por isso.
+        versaoConferida = { exe, versao: VERSAO_LAUNCHER_TESTADA };
+        registrar('blender: launcher baixado');
+      }
+      const preparo = await prepararBlender(exe, { ...opcoesDoProcesso(e), aoEtapa: (etapa) => avisar({ etapa }) });
+      if (!preparo.ok) {
+        registrar(`blender: o Blender e as cenas não baixaram (${preparo.falha})`);
+        return preparo.falha === 'cancelado' ? { ok: false, cancelado: true } : { ok: false, erro: textoDaFalha(preparo.falha) };
+      }
+      registrar(`blender: Blender ${VERSAO_BLENDER} e cenas baixados`);
+      return { ok: true };
+    } catch (erro) {
+      registrar('blender: o download parou por um erro', erro);
+      return { ok: false, erro: ERRO_BLENDER_INESPERADO };
+    } finally {
+      liberar(e);
+    }
+  }
+
+  async function listarDispositivos(nomeGpu: string): Promise<DispositivosBlender> {
+    const e = await pegarTrava('dispositivos');
+    if (!e) return { ok: false, erro: ERRO_BLENDER_OCUPADO };
+    try {
+      const exe = acharLauncher(o.userData, existe);
+      if (!exe) return { ok: false, erro: ERRO_SEM_LAUNCHER };
+      const saida = await executarLauncher(exe, argsDispositivos(), {
+        ...opcoesDoProcesso(e),
+        timeoutMs: TEMPO_LIMITE_DISPOSITIVOS_MS,
+      });
+      if (saida.motivo !== 'ok') {
+        const falha = classificarFalha(saida) ?? 'desconhecida';
+        registrar(`blender: a lista de dispositivos falhou (${falha})`);
+        return { ok: false, erro: textoDaFalha(falha) };
+      }
+      const lista = lerDispositivos(saida.stdout).slice(0, MAX_DISPOSITIVOS);
+      listados = lista;
+      const escolha = escolhaDaPlaca(lista, nomeGpu);
+      registrar(
+        `blender: ${lista.length} ${lista.length === 1 ? 'dispositivo listado' : 'dispositivos listados'} (placa: ${escolha.ok ? 'achada' : escolha.motivo})`,
+      );
+      return { ok: true, lista, escolha };
+    } catch (erro) {
+      registrar('blender: a lista de dispositivos parou por um erro', erro);
+      return { ok: false, erro: ERRO_BLENDER_INESPERADO };
+    } finally {
+      liberar(e);
+    }
+  }
+
+  /**
+   * v0.12.0: dois pedidos da lista ao mesmo tempo (a tela montando duas vezes) esperam o mesmo `devices`,
+   * como o status: o segundo não volta "ocupado". A trava solta no `finally` do `listarDispositivos`, antes
+   * da resposta chegar à tela: com a lista na mão, a bateria já pega a trava.
+   */
+  function dispositivos(nomeGpu: string): Promise<DispositivosBlender> {
+    if (dispositivosEmAndamento?.nomeGpu === nomeGpu) return dispositivosEmAndamento.resposta;
+    const resposta = listarDispositivos(nomeGpu).finally(() => {
+      if (dispositivosEmAndamento?.resposta === resposta) dispositivosEmAndamento = null;
+    });
+    dispositivosEmAndamento = { nomeGpu, resposta };
+    return resposta;
+  }
+
+  async function rodar(plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void): Promise<FimBlender> {
+    const e = await pegarTrava('rodar');
+    if (!e) return fimSemRodar(ERRO_BLENDER_OCUPADO);
+    try {
+      const exe = acharLauncher(o.userData, existe);
+      if (!exe) return fimSemRodar(ERRO_SEM_LAUNCHER, 'arquivos-faltando');
+      const gpu = plano.gpu;
+      // A placa tem de ser uma da última lista do `devices` (o nome exato que o launcher imprimiu).
+      if (gpu && !listados.some((d) => d.tipo === gpu.tipo && (d.nomeLauncher === gpu.nome || d.nome === gpu.nome))) {
+        registrar('blender: bateria recusada (placa fora da lista do devices)');
+        return fimSemRodar(ERRO_PLACA_FORA_DA_LISTA);
+      }
+      const alvos = [plano.cpu ? 'processador' : null, gpu ? `placa de vídeo em ${gpu.tipo}` : null].filter((a) => a !== null);
+      registrar(`blender: bateria começou (${alvos.join(' e ')})`);
+      const r = await rodarBateriaBlender(exe, plano, {
+        ...opcoesDoProcesso(e),
+        ...(o.timeoutCenaMs === undefined ? {} : { timeoutMs: o.timeoutCenaMs }),
+        aoProgresso,
+      });
+      const fim = fimDaBateria(r, plano);
+      const valeram = fim.cenas.filter((c) => c.ok).length;
+      registrar(
+        `blender: bateria terminou (${valeram} de ${fim.cenas.length} cenas${fim.cancelado ? ', cancelada' : ''}${fim.falhaGeral ? `, ${fim.falhaGeral}` : ''})`,
+      );
+      return fim;
+    } catch (erro) {
+      registrar('blender: a bateria parou por um erro', erro);
+      return fimSemRodar(ERRO_BLENDER_INESPERADO);
+    } finally {
+      liberar(e);
+    }
+  }
+
+  function cancelar(): void {
+    if (!atual) return;
+    registrar(`blender: cancelado (${atual.tarefa})`);
+    atual.controle.abort();
+  }
+
+  function encerrar(): void {
+    // O taskkill espera aqui: um assíncrono morreria junto com o app antes de percorrer a árvore (o
+    // blender.exe que o launcher abre não morre sozinho).
+    for (const pid of [...pids]) matarAgora(pid);
+    atual?.controle.abort();
+  }
+
+  return { status, baixar, dispositivos, rodar, cancelar, encerrar };
+}
+
+/** A resposta do `blender:rodar` que nem chegou a rodar (ocupado, sem launcher, placa fora da lista). */
+function fimSemRodar(erroGeral: string, falhaGeral: FalhaBlender = 'desconhecida'): FimBlender {
+  return { cenas: [], cancelado: false, falhaGeral, erroGeral, execucoes: [] };
+}
+
+/** O que os canais usam do evento do `invoke`: quem pediu (o progresso vai só pra ele). */
+export interface EventoDoCanal {
+  sender: { isDestroyed(): boolean; send(canal: string, ...args: unknown[]): void };
+}
+
+/** O pedaço do `ipcMain` que os canais usam (o main passa o de verdade; os testes, um falso). */
+export interface IpcDosCanais<E extends EventoDoCanal> {
+  handle(canal: string, ouvinte: (evento: E, ...args: unknown[]) => unknown): void;
+}
+
+/** O progresso vai só pra janela que pediu, e só enquanto ela existe. */
+function enviarProgresso(evento: EventoDoCanal, progresso: ProgressoBaixarBlender | ProgressoBlender): void {
+  try {
+    if (!evento.sender.isDestroyed()) evento.sender.send(CANAIS.blenderProgresso, progresso);
+  } catch {
+    // A janela fechou no meio do envio: o launcher segue (e o app fechando mata a árvore dele).
+  }
+}
+
+/**
+ * Os 5 canais `benchmaxxing:blender:*` no `ipcMain` (o main passa o dele e a `conferirRemetente`: só a
+ * janela principal, na página do app). Cada canal confere o remetente antes de tudo. O nome da placa e
+ * o plano que chegam são conferidos aqui: inválido é recusado (lança, como nos outros canais) sem
+ * rodar nada. O progresso vai pelo evento `benchmaxxing:blender:progresso` pra quem pediu.
+ */
+export function registrarCanaisBlender<E extends EventoDoCanal>(
+  ipc: IpcDosCanais<E>,
+  conferirRemetente: (evento: E, canal: string) => void,
+  blender: CanaisBlender,
+  registrar: Registrar = () => {},
+): void {
+  ipc.handle(CANAIS.blenderStatus, (evento) => {
+    conferirRemetente(evento, 'blender:status');
+    return blender.status();
+  });
+
+  // A tela só pede depois do "sim" da pessoa (com o tamanho e o tempo estimado na frente).
+  ipc.handle(CANAIS.blenderBaixar, (evento) => {
+    conferirRemetente(evento, 'blender:baixar');
+    return blender.baixar((p) => enviarProgresso(evento, p));
+  });
+
+  ipc.handle(CANAIS.blenderDispositivos, (evento, dado) => {
+    conferirRemetente(evento, 'blender:dispositivos');
+    const nomeGpu = conferirNomeGpu(dado);
+    if (nomeGpu === null) {
+      registrar('ipc: blender:dispositivos recusado (nome da placa inválido)');
+      throw new Error('Nome da placa de vídeo inválido.');
+    }
+    return blender.dispositivos(nomeGpu);
+  });
+
+  ipc.handle(CANAIS.blenderRodar, (evento, dado) => {
+    conferirRemetente(evento, 'blender:rodar');
+    const plano = conferirPlanoBlender(dado);
+    if (!plano) {
+      registrar('ipc: blender:rodar recusado (plano inválido)');
+      throw new Error('Plano do Blender inválido.');
+    }
+    return blender.rodar(plano, (p) => enviarProgresso(evento, p));
+  });
+
+  ipc.handle(CANAIS.blenderCancelar, (evento) => {
+    conferirRemetente(evento, 'blender:cancelar');
+    blender.cancelar();
+  });
 }

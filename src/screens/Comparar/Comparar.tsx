@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { useEstadoGuardado } from '../../estadoGuardado';
 import { AmostraRodada } from '../../components/AmostraRodada';
+import { Aviso } from '../../components/Aviso';
 import { BarrasRodadas, type SerieBarras } from '../../components/BarrasRodadas';
 import { CampoSelect } from '../../components/Campo';
 import { Diferenca } from '../../components/Diferenca';
@@ -22,7 +23,16 @@ import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
 import type { Rodada } from '../../domain/tipos';
 import { duracaoDoEixo } from '../../components/eixoTempo';
-import { LINHAS, linhaNotaGeral, linhasReaisPara } from './linhas';
+import {
+  avisoDasBaterias,
+  comPorcentagem,
+  LINHAS,
+  linhaNotaGeral,
+  linhasReaisPara,
+  PECAS_DA_BATERIA,
+  UNIDADE_BLENDER,
+  type LinhaComparacao,
+} from './linhas';
 import { alinhamento, faixasDaRodada, logDoHwinfo, minutosDoLog, NOME_TRECHO, serieDaRodada } from './temperatura';
 import './Comparar.css';
 
@@ -31,16 +41,25 @@ interface Props {
   inicialB?: string | null;
 }
 
-function mostrar(v: number | null, unidade: string): ReactNode {
+/** v0.12.0: as amostras por minuto do Blender com até 1 casa ("190,3"), como no artboard "Leitura". */
+const fmtBlender = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+
+/**
+ * O valor de uma linha numa rodada. v0.12.0: nas linhas que juntam as duas baterias (CPU e GPU), o
+ * teste da rodada vai antes do número ("CPU-Z 6.290", "Blender 190,3"), com a unidade dele.
+ */
+function mostrar(l: LinhaComparacao, r: Rodada): ReactNode {
+  const v = l.valor(r);
   if (v === null) return '—';
   // A nota geral (sem unidade) acima do topo: "+10.000".
-  if (!unidade) return textoNotaGeral(v);
-  return unidade ? (
+  if (!l.unidade) return textoNotaGeral(v);
+  const teste = l.teste?.(r);
+  const unidade = teste?.unidade ?? l.unidade;
+  return (
     <>
-      {fmt(v)} <span className="unidade-tab">{unidade}</span>
+      {teste ? `${teste.nome} ` : null}
+      {unidade === UNIDADE_BLENDER ? fmtBlender.format(v) : fmt(v)} <span className="unidade-tab">{unidade}</span>
     </>
-  ) : (
-    fmt(v)
   );
 }
 
@@ -144,6 +163,8 @@ function CompararRodadas({
     linhaNotaGeral((r) => notas.get(r.id)?.geral ?? null),
   ];
   const temTraco = a ? linhas.some((l) => l.valor(a) === null || (b ? l.valor(b) === null : false)) : false;
+  // v0.12.0: rodadas de baterias diferentes (Clássica e Blender): CPU, GPU e a nota geral sem a %.
+  const avisoBaterias = avisoDasBaterias(a, b);
 
   function mudarA(novo: string) {
     setIdA(novo);
@@ -212,6 +233,8 @@ function CompararRodadas({
         </div>
       </div>
 
+      {avisoBaterias ? <Aviso>{avisoBaterias}</Aviso> : null}
+
       {a ? (
         <>
           <div className="grade-2">
@@ -252,25 +275,30 @@ function CompararRodadas({
                     </tr>
                   </thead>
                   <tbody>
-                    {linhas.map((l) => {
-                      const va = l.valor(a);
-                      const vb = b ? l.valor(b) : null;
-                      return (
-                        <tr key={l.rotulo} className={l.unidade === '' ? 'comparar-total' : undefined}>
-                          <th scope="row">
-                            {l.rotulo}
-                            {l.menorMelhor ? <span className="comparar-dica">menor é melhor</span> : null}
-                          </th>
-                          <td className="direita">{mostrar(va, l.unidade)}</td>
-                          {b ? <td className="direita">{mostrar(vb, l.unidade)}</td> : null}
-                          {b ? (
-                            <td className="direita">
-                              <Diferenca a={va} b={vb} menorMelhor={l.menorMelhor} />
-                            </td>
-                          ) : null}
-                        </tr>
-                      );
-                    })}
+                    {linhas.map((l) => (
+                      <tr key={l.rotulo} className={l.unidade === '' ? 'comparar-total' : undefined}>
+                        <th scope="row">
+                          {l.rotulo}
+                          {l.menorMelhor ? <span className="comparar-dica">menor é melhor</span> : null}
+                        </th>
+                        <td className="direita">{mostrar(l, a)}</td>
+                        {b ? <td className="direita">{mostrar(l, b)}</td> : null}
+                        {b ? (
+                          <td className="direita">
+                            {comPorcentagem(l, a, b) ? (
+                              <Diferenca a={l.valor(a)} b={l.valor(b)} menorMelhor={l.menorMelhor} />
+                            ) : (
+                              <>
+                                <span className="mudo" aria-hidden="true">
+                                  —
+                                </span>
+                                <span className="sr-only">não se compara</span>
+                              </>
+                            )}
+                          </td>
+                        ) : null}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -280,6 +308,12 @@ function CompararRodadas({
               {!exemplo && temTraco ? (
                 <p className="comparar-nota">Traço (—): teste que não rodou, ou que ficou sem esse número.</p>
               ) : null}
+              {avisoBaterias ? (
+                <p className="comparar-nota">
+                  CPU, GPU e a nota geral ficam lado a lado, sem a %: a diferença só aparece entre rodadas da mesma
+                  bateria. Disco, temperatura e jogos continuam com a %.
+                </p>
+              ) : null}
             </Painel>
 
             <Painel titulo="Nota por peça" exemplo={exemplo}>
@@ -287,6 +321,7 @@ function CompararRodadas({
                 categorias={CATEGORIAS_BARRAS}
                 series={series}
                 descricao="Nota por peça das rodadas escolhidas, de 0 a 10.000"
+                semVariacao={avisoBaterias ? PECAS_DA_BATERIA : undefined}
               />
             </Painel>
           </div>

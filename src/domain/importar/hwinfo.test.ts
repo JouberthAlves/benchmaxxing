@@ -1,9 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { PontoSerie } from '../tipos';
+import type { PontoSerie, TrechoBateria } from '../tipos';
 import { semBom } from './comum';
-import { acharTrechos, lerHwinfo, MAX_PONTOS_SERIE, nomeDoDisco, reduzirSerie, type PontoLido } from './hwinfo';
+import {
+  acharTrechos,
+  lerHwinfo,
+  MAX_PONTOS_SERIE,
+  nomeDoDisco,
+  reduzirSerie,
+  TRECHOS_DE_CARGA,
+  type MarcasTrechos,
+  type PontoLido,
+} from './hwinfo';
 
 /**
  * Fixtures: logs reais deste PC, recortados e sem número de série (ver `fixtures/`):
@@ -780,5 +789,123 @@ describe('lerHwinfo com os trechos conferidos à mão (v0.8.0, Parte 2)', () => 
     expect(r.detalhes.trechos.map((t) => t.teste)).toEqual(['cpuz']);
     expect(r.detalhes.trechos[0]?.inicio).toBe(20);
     expect(r.detalhes.trechos[0]?.fim).toBe(r.detalhes.duracaoS);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* v0.12.0: bateria Blender                                            */
+/* ------------------------------------------------------------------ */
+
+describe('bateria Blender: os trechos do render (v0.12.0)', () => {
+  /** O nome de cada trecho da Clássica na Blender (o render no lugar do CPU-Z e do FurMark 2). */
+  const NA_BLENDER: Readonly<Record<string, TrechoBateria['teste']>> = { cpuz: 'blender-cpu', furmark: 'blender-gpu' };
+  const comoBlender = (ts: readonly TrechoBateria[]) => ts.map((t) => ({ ...t, teste: NA_BLENDER[t.teste] ?? t.teste }));
+
+  it('os trechos de carga de cada bateria', () => {
+    expect(TRECHOS_DE_CARGA).toEqual({
+      classica: { cpu: 'cpuz', gpu: 'furmark' },
+      blender: { cpu: 'blender-cpu', gpu: 'blender-gpu' },
+    });
+  });
+
+  it('acharTrechos na Blender: as mesmas regras do CPU-Z e do FurMark 2, com os nomes do Blender', () => {
+    const serie = bateriaSintetica();
+    const blender = acharTrechos(serie, {}, 'blender');
+    expect(blender.map((t) => t.teste)).toEqual(['parado', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+    expect(blender).toEqual(comoBlender(acharTrechos(serie)));
+    // A Clássica (o padrão) continua com os nomes de sempre.
+    expect(acharTrechos(serie, {}, 'classica')).toEqual(acharTrechos(serie));
+  });
+
+  it('acharTrechos na Blender: as marcas do Blender desempatam; as da Clássica não contam', () => {
+    const gpu = [
+      ...faixa(0, 40, () => ({})),
+      ...faixa(42, 72, () => ({ gpuUso: 99 })), // 30 s
+      ...faixa(74, 120, () => ({})),
+      ...faixa(122, 202, () => ({ gpuUso: 99 })), // 80 s (o mais longo)
+      ...faixa(204, 240, () => ({})),
+    ];
+    const naGpu = (marcas: MarcasTrechos) => acharTrechos(gpu, marcas, 'blender').find((t) => t.teste === 'blender-gpu');
+    expect(naGpu({})).toMatchObject({ inicio: 122, confianca: 'baixa' });
+    expect(naGpu({ 'blender-gpu': 100 })).toEqual({ teste: 'blender-gpu', inicio: 42, fim: 72, confianca: 'alta' });
+    expect(naGpu({ furmark: 100 })).toMatchObject({ inicio: 122, confianca: 'baixa' });
+
+    // CPU: bench de 42 a 56 s e o bloco longo de 82 a 682 s, como no CPU-Z.
+    const cpu = [
+      ...faixa(0, 40, () => ({})),
+      ...faixa(42, 56, () => ({ cpuUso: 100 })),
+      ...faixa(58, 80, () => ({ cpuUso: 10 })),
+      ...faixa(82, 682, () => ({ cpuUso: 100 })),
+      ...faixa(684, 740, () => ({})),
+    ];
+    const naCpu = (marcas: MarcasTrechos) => acharTrechos(cpu, marcas, 'blender').find((t) => t.teste === 'blender-cpu');
+    expect(naCpu({ 'blender-cpu': 300 })).toEqual({ teste: 'blender-cpu', inicio: 42, fim: 682, confianca: 'alta' });
+    expect(naCpu({ cpuz: 300 })).toEqual({ teste: 'blender-cpu', inicio: 42, fim: 682, confianca: 'baixa' });
+  });
+
+  it('lerHwinfo na Blender: os números da CPU e da GPU saem do render, como do CPU-Z e do FurMark 2', () => {
+    const csv = csvDe(bateriaSintetica());
+    const classica = lerHwinfo(csv, 'x.csv');
+    const blender = lerHwinfo(csv, 'x.csv', { bateria: 'blender' });
+    if (!classica.ok || !blender.ok) throw new Error('o log sintético não foi lido');
+    expect(blender.detalhes.trechos.map((t) => t.teste)).toEqual(['parado', 'blender-cpu', 'blender-gpu', 'crystaldiskmark']);
+    expect(blender.detalhes.trechos).toEqual(comoBlender(classica.detalhes.trechos));
+    expect(blender.valores).toMatchObject({
+      tempMaxCpu: 79.9,
+      pptMaxCpu: 110.1,
+      tempMaxGpu: 60,
+      hotspotMaxGpu: 69,
+      potMaxGpu: 160,
+      tempMaxDisco: 45,
+    });
+    expect(blender.valores).toEqual(classica.valores);
+    expect(blender.avisos).toEqual([]);
+  });
+
+  it('lerHwinfo na Blender sem o render na GPU: o aviso fala do Blender, nunca do CPU-Z nem do FurMark 2', () => {
+    const serie = [
+      ...faixa(0, 40, () => ({})),
+      ...faixa(42, 100, () => ({ cpuUso: 100, tempCpu: 80, pptCpu: 95 })),
+      ...faixa(102, 140, () => ({})),
+    ];
+    const r = lerHwinfo(csvDe(serie), 'x.csv', { bateria: 'blender' });
+    if (!r.ok) throw new Error(r.erro);
+    expect(r.detalhes.trechos.map((t) => t.teste)).toEqual(['parado', 'blender-cpu']);
+    expect(r.valores).toMatchObject({ tempMaxCpu: 80, pptMaxCpu: 95 });
+    expect(r.valores).not.toHaveProperty('tempMaxGpu');
+    expect(r.avisos).toContain(
+      'Não achei o trecho do Blender na placa de vídeo no log (GPU acima de 85% por pelo menos 20 s): os números dele ficam de fora.',
+    );
+    expect(r.avisos.join(' ')).not.toMatch(/CPU-Z|FurMark/);
+    // Sem o render na CPU também: o aviso do processador.
+    const parado = lerHwinfo(csvDe(faixa(0, 60, () => ({}))), 'x.csv', { bateria: 'blender' });
+    expect(parado.ok && parado.avisos).toContain(
+      'Não achei o trecho do Blender no processador no log (CPU acima de 80% com a GPU quieta): os números dele ficam de fora.',
+    );
+  });
+
+  it('trechos conferidos do Blender (os do trechosDaBateriaBlender): os números saem deles, mesmo sem a opção', () => {
+    const achado = ler('hwinfo-cpuz.csv');
+    const trecho = (teste: TrechoBateria['teste']): TrechoBateria[] => [{ teste, inicio: 0, fim: 10, confianca: 'alta' }];
+    const r = lerHwinfo(fixture('hwinfo-cpuz.csv'), 'x.csv', { trechos: trecho('blender-cpu') });
+    const comoCpuz = lerHwinfo(fixture('hwinfo-cpuz.csv'), 'x.csv', { trechos: trecho('cpuz') });
+    if (!r.ok || !comoCpuz.ok) throw new Error('o log do CPU-Z não foi lido');
+    expect(r.detalhes.trechos).toEqual(trecho('blender-cpu'));
+    // O pico da CPU cai (10 s do começo do log, o PC ainda parado), igual ao do mesmo trecho como CPU-Z.
+    expect(r.valores.tempMaxCpu as number).toBeLessThan(achado.valores.tempMaxCpu as number);
+    expect(r.valores).toEqual(comoCpuz.valores);
+    expect(r.avisos.some((a) => a.includes('trecho do Blender na placa de vídeo'))).toBe(true);
+    expect(r.avisos.join(' ')).not.toMatch(/CPU-Z|FurMark/);
+  });
+
+  it('na Blender, um trecho com o nome da Clássica não dá os números da CPU', () => {
+    const r = lerHwinfo(fixture('hwinfo-cpuz.csv'), 'x.csv', {
+      bateria: 'blender',
+      trechos: [{ teste: 'cpuz', inicio: 0, fim: 330, confianca: 'alta' }],
+    });
+    if (!r.ok) throw new Error(r.erro);
+    expect(r.valores).not.toHaveProperty('tempMaxCpu');
+    expect(r.valores).not.toHaveProperty('estrangulou');
+    expect(r.avisos.some((a) => a.includes('trecho do Blender no processador'))).toBe(true);
   });
 });

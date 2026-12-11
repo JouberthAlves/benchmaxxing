@@ -1,0 +1,6 @@
+/* v0.12.0: o selo "bateria Blender" (Nota e Ranking): o .selo com a borda e o texto na cor da marca. */
+.selo-bateria {
+  border-color: var(--brand);
+  color: var(--brand-hi);
+  white-space: nowrap;
+}

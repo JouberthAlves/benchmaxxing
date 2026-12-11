@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { ehPerfil, ehPreparacao, IDS_PREPARACAO, migrarPerfil, perfilDaBoasVindas, preparacaoAbreSozinha } from './perfil';
+import {
+  BATERIA_PADRAO,
+  bateriaDe,
+  ehPerfil,
+  ehPreparacao,
+  ehTipoBateria,
+  IDS_PREPARACAO,
+  migrarPerfil,
+  NOME_BATERIA,
+  perfilDaBoasVindas,
+  preparacaoAbreSozinha,
+  TIPOS_BATERIA,
+} from './perfil';
 import { IDS_TEMAS, temaDoPerfil } from './temas';
 import type { Perfil } from './tipos';
 
@@ -165,5 +177,52 @@ describe('tema (v0.10.0)', () => {
     expect(temaDoPerfil({})).toBe('padrao');
     expect(temaDoPerfil({ tema: 'occt' })).toBe('occt');
     expect(temaDoPerfil({ tema: 'nada' })).toBe('padrao');
+  });
+});
+
+describe('bateria (v0.12.0)', () => {
+  it('as duas baterias, na ordem das Configurações; a padrão é a Clássica', () => {
+    expect(TIPOS_BATERIA).toEqual(['classica', 'blender']);
+    expect(BATERIA_PADRAO).toBe('classica');
+    expect(TIPOS_BATERIA.map((b) => NOME_BATERIA[b])).toEqual(['Clássica', 'Blender']);
+    expect(ehTipoBateria('classica')).toBe(true);
+    expect(ehTipoBateria('blender')).toBe(true);
+    for (const v of ['Blender', 'classic', '', null, undefined, 1, {}]) expect(ehTipoBateria(v), String(v)).toBe(false);
+  });
+
+  it('aceita cada bateria; o perfil sem bateria (de antes da 0.12.0) continua sem o campo', () => {
+    for (const bateria of TIPOS_BATERIA) expect(migrarPerfil({ ...perfilValido(), bateria })?.bateria).toBe(bateria);
+    const antigo = migrarPerfil(perfilValido());
+    expect(antigo).toMatchObject({ iniciais: 'JBA' });
+    expect(antigo && 'bateria' in antigo).toBe(false);
+    expect(ehPerfil({ ...perfilValido(), bateria: 'blender' })).toBe(true);
+  });
+
+  it('bateria errada (de um app mais novo ou editada à mão) sai sozinha, sem jogar fora o perfil', () => {
+    for (const bateria of ['outra', 'Blender', '', 3, null, { id: 'blender' }]) {
+      const perfil = migrarPerfil({ ...perfilValido(), bateria });
+      expect(perfil, JSON.stringify(bateria)).toMatchObject({ iniciais: 'JBA' });
+      expect(perfil && 'bateria' in perfil).toBe(false);
+    }
+    // O ehPerfil (a conferência estrita) recusa; tema e bateria errados juntos saem os dois.
+    expect(ehPerfil({ ...perfilValido(), bateria: 'outra' })).toBe(false);
+    const doisErrados = migrarPerfil({ ...perfilValido(), tema: 'x', bateria: 'y' });
+    expect(doisErrados).toMatchObject({ iniciais: 'JBA' });
+    expect(doisErrados && ('tema' in doisErrados || 'bateria' in doisErrados)).toBe(false);
+  });
+
+  it('refazer a boas-vindas não troca a bateria escolhida', () => {
+    const base = migrarPerfil(perfilValido()) as Perfil;
+    const novo: Perfil = { ...base, iniciais: 'XYZ' };
+    expect(perfilDaBoasVindas({ ...base, bateria: 'blender' }, novo)).toEqual({ ...novo, bateria: 'blender' });
+    expect('bateria' in perfilDaBoasVindas(base, novo)).toBe(false);
+  });
+
+  it('bateriaDe: perfil ou rodada sem o campo, ou com valor estranho, a Clássica', () => {
+    expect(bateriaDe({})).toBe('classica');
+    expect(bateriaDe({ bateria: 'blender' })).toBe('blender');
+    expect(bateriaDe({ bateria: 'classica' })).toBe('classica');
+    expect(bateriaDe({ bateria: 'nada' })).toBe('classica');
+    expect(bateriaDe({ bateria: null })).toBe('classica');
   });
 });

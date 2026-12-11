@@ -1,11 +1,12 @@
 /**
  * Preload do app de desktop (v0.6.0; rodadas e peças na v0.7.0; arquivos achados, pastas e sites na
  * v0.8.0; o FurMark 2 rodando pelo app e as condições lidas do Windows na v0.9.1; exportar na v0.10.0;
- * o link das fontes do FPS estimado na v0.11.0). Expõe só `window.benchmaxxing`;
- * cada método é um `ipcRenderer.invoke`. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
+ * o link das fontes do FPS estimado na v0.11.0; a bateria Blender na v0.12.0). Expõe só
+ * `window.benchmaxxing`; cada método é um `ipcRenderer.invoke`, menos o `aoProgressoBlender`, que ouve
+ * um evento e repassa só o dado. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
  * o `File` não tem `.path`: o caminho de cada arquivo solto sai daqui, pelo `webUtils`.
  */
-import { contextBridge, ipcRenderer, webUtils } from 'electron';
+import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron';
 import type { PonteBenchmaxxing } from '../src/platform/ponte';
 import { CANAIS } from './canais';
 
@@ -69,6 +70,22 @@ const ponte: PonteBenchmaxxing = {
   relatorioPronto: (ok) => ipcRenderer.invoke(CANAIS.relatorioPronto, ok === true),
   // v0.11.0: só o endereço vai; o processo principal só abre os domínios da lista fixa.
   abrirFonteFps: (url) => ipcRenderer.invoke(CANAIS.abrirFonteFps, url),
+  // v0.12.0: a bateria Blender. Só vai o comando, o nome da placa do perfil e o plano (o processo
+  // principal confere os dois); caminho, endereço e argumentos saem de lá.
+  blenderStatus: () => ipcRenderer.invoke(CANAIS.blenderStatus),
+  blenderBaixar: () => ipcRenderer.invoke(CANAIS.blenderBaixar),
+  blenderDispositivos: (nomeGpu) => ipcRenderer.invoke(CANAIS.blenderDispositivos, nomeGpu),
+  blenderRodar: (plano) => ipcRenderer.invoke(CANAIS.blenderRodar, plano),
+  blenderCancelar: () => ipcRenderer.invoke(CANAIS.blenderCancelar),
+  // O progresso chega por evento: a página recebe só o dado (o evento do IPC traz o `ipcRenderer`).
+  aoProgressoBlender: (ouvinte) => {
+    if (typeof ouvinte !== 'function') throw new Error('Ouvinte inválido.');
+    const repassar = (_evento: IpcRendererEvent, progresso: unknown) => ouvinte(progresso);
+    ipcRenderer.on(CANAIS.blenderProgresso, repassar);
+    return () => {
+      ipcRenderer.removeListener(CANAIS.blenderProgresso, repassar);
+    };
+  },
 };
 
 contextBridge.exposeInMainWorld('benchmaxxing', ponte);

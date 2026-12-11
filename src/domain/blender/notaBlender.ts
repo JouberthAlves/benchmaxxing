@@ -179,13 +179,15 @@ export function notaCpuBlender(e: EntradaCpuBlender, base: BaseBlender): NotaPec
   const nome = e.nomeBase ?? e.modelo;
   const medido = valido(e.pontos) ? e.pontos : undefined;
   if (medido === undefined && !e.ref) {
-    return semDado(
-      'cpu',
-      e.nomeBase
+    // Build (e o seu PC pela base, no Ranking): não há rodada, então o texto não fala dela.
+    let texto: string;
+    if (e.build) texto = e.nomeBase ? `A base Blender não tem o ${e.nomeBase}.` : 'O processador está fora da base Blender.';
+    else {
+      texto = e.nomeBase
         ? `Falta o Blender no processador: a rodada não tem e a base Blender não tem o ${e.nomeBase}.`
-        : 'Falta o Blender no processador, e o processador está fora da base Blender.',
-      e.modelo,
-    );
+        : 'Falta o Blender no processador, e o processador está fora da base Blender.';
+    }
+    return semDado('cpu', texto, e.modelo);
   }
   const valor = medido ?? (e.ref as ReferenciaBlender).valor;
   const topo = `Topo: ${num(ancora)}.`;
@@ -228,13 +230,14 @@ export function notaGpuBlender(e: EntradaGpuBlender, base: BaseBlender): NotaPec
     ]);
   }
   if (medido === undefined && !e.ref) {
-    return semDado(
-      'gpu',
-      e.nomeBase
+    let texto: string;
+    if (e.build) texto = e.nomeBase ? `A base Blender não tem a ${e.nomeBase}.` : 'A placa de vídeo está fora da base Blender.';
+    else {
+      texto = e.nomeBase
         ? `Falta o Blender na placa de vídeo: a rodada não tem e a base Blender não tem a ${e.nomeBase}.`
-        : 'Falta o Blender na placa de vídeo, e a placa de vídeo está fora da base Blender.',
-      e.modelo,
-    );
+        : 'Falta o Blender na placa de vídeo, e a placa de vídeo está fora da base Blender.';
+    }
+    return semDado('gpu', texto, e.modelo);
   }
   const valor = medido ?? (e.ref as ReferenciaBlenderGpu).valor;
   const topo = `Topo: ${num(ancora)}.`;

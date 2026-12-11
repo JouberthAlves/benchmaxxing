@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.11.0)
+# Benchmaxxing: spec (atual: 0.12.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -1820,3 +1820,136 @@ https://claude.ai/artifact/393sPrDGh6yd4iGBwqv3WH: **"C, cada tema a sua"**. Ent
   sair do Mangá a grade de temas muda de altura, e ele cairia no cartão da outra linha). O tema entra em
   `<html data-tema>` por `useInsertionEffect`, antes de a logo ler os tokens. A máscara da Cerejeira tem largura
   `max(300%, 250% + 72vh)`, pra cobrir janela estreita e alta.
+
+---
+
+# v0.12.0: bateria Blender, opcional (integração, 2026-12-10, PC de casa)
+O detalhe dos módulos novos está em `_spec/v0.12.0-blender.md` (seções 0 a 13b, adiantadas no PC de trabalho; vale o
+que está lá, inclusive as decisões do usuário da 13b: só o Blender 4.5.0, download só com autorização, ranking com
+`builds-blender.json`, Windows primeiro e Linux com aviso). Esta seção é a integração (seção 12 de lá).
+
+Decisões do usuário (2026-12-10, noite): canvas https://claude.ai/artifact/KB91tgho9n7YoeSh2qjxcs, **"B2"**:
+- **B**: a bateria é escolhida **uma vez no perfil**, na aba Configurações (bloco "Bateria de testes"). A Nova rodada só
+  lembra a escolha.
+- **2**: o Blender roda numa **tela cheia** dentro do app, no estilo de programa de benchmark.
+- A leitura segue o artboard "Leitura": seletor Clássica | Blender no Ranking e na Nota; aviso no Comparar.
+
+Conferência do launcher de verdade (seção 13 do spec do branch): `scripts/conferir-launcher-blender.mjs`, rodado pela
+pessoa (os sites da Blender bloqueiam agentes de IA e todo comando do launcher fala com eles). **Pendente na hora
+deste texto.** O que depende dela fica isolado: saber se o Blender 4.5.0 e as cenas já estão baixados (até lá,
+"desconhecido") e as fixtures reais.
+
+## Parte 1: dados
+- `IdBench` ganha `'blender-cpu' | 'blender-gpu'` (os `BENCH_BLENDER` de `domain/blender/tipos.ts`). `IdBateria`
+  continua sendo os testes da Clássica (os mapas por teste da Clássica não mudam); a Blender tem o seu tipo.
+- `TesteTrecho` ganha `'blender-cpu' | 'blender-gpu'`. O leitor do HWiNFO tira o pico e a média da CPU e a potência
+  da CPU do trecho `blender-cpu` (como faz com o `cpuz`) e a temperatura, o hotspot e a potência da GPU do
+  `blender-gpu` (como faz com o `furmark`). `trechosDaBateriaBlender` passa a usar esses nomes.
+- `Rodada.bateria?: TipoBateria` e `Perfil.bateria?: TipoBateria` (ausente = `'classica'`: rodadas e perfis antigos
+  continuam valendo). Validação, migração e limpeza (`perfil.ts`, `rodada.ts`, `electron/banco.ts`).
+- Resultado Blender na rodada: `bench` `blender-cpu`/`blender-gpu`, `valores` = `valoresDoResultado` (monster,
+  junkshop, classroom e pontos), com o dispositivo, o backend e a versão do Blender guardados no resultado.
+- `src/domain/blender/baseBlenderDados.ts`: importa `src/data/base/blender.json`, valida com `validarBaseBlender` e
+  lança "rode npm run base:blender" se não valer (como o `base.ts`). `package.json`: `"base:blender"`.
+- A nota de uma rodada escolhe pela bateria: Blender → `notaDaRodadaBlender`; senão a de sempre.
+- Contrato da plataforma (interfaces em `src/platform/plataforma.ts`; métodos opcionais, só no desktop):
+  `blenderStatus()`, `blenderBaixar(aoProgresso)`, `blenderDispositivos(nomeGpu)`, `blenderRodar(plano, aoProgresso)`,
+  `blenderCancelar()` (formas na Parte 4).
+
+## Parte 2: Configurações (escolha B)
+- Bloco "Bateria de testes" acima do "Tema", como o artboard "B": dois cartões de rádio (Clássica e Blender) com o que
+  cada uma roda, o tempo, a placa de vídeo aceita, a base e, na Blender, "na 1ª vez baixa 0,9 GB, só depois do seu
+  sim" e o aviso das placas AMD. Fica no perfil (`atualizarPerfil`), como o tema.
+- O cartão Blender fica desabilitado, com o motivo, quando `suporteGpuBlender` diz que a placa do perfil não roda no
+  Blender 4.5 (RX 570 a 590, vídeo integrado, placa desconhecida): a Clássica continua.
+- Trocar de bateria com rodadas salvas pede confirmação: "Rodadas de baterias diferentes não se comparam. O placar e o
+  Comparar passam a usar a {nova}; as rodadas antigas ficam."
+- No navegador o cartão Blender fica, com "Rodar o Blender é só no app de desktop; aqui você digita os resultados".
+
+## Parte 3: Nova rodada com a Blender
+- Passo 2: título "Bateria Blender" (na Clássica continua "Bateria") e o link "Trocar em Configurações".
+- Itens: HWiNFO (igual), **Blender** (novo) e CrystalDiskMark (igual). CPU-Z e FurMark não aparecem. O "teste da vez"
+  (`vez.ts`) e a tela "Preparar a bateria" (HWiNFO e CrystalDiskMark; o Blender o app baixa no item) seguem a bateria.
+- Item Blender no desktop:
+  1. `blenderStatus`. Falta o launcher (ou o resto é desconhecido): cartão de preparo com o texto de
+     `estimativaPreparo` (tipo do disco = o 1º disco do perfil; espaço livre do status) e "Baixar agora (X GB)" /
+     "Agora não". Baixando: barra com a etapa (launcher, Blender, cenas) e os bytes, e "Cancelar". Falhou: `textoDaFalha`.
+  2. Pronto: o plano (Processador: modelo; Placa de vídeo: modelo e backend) com `blenderDispositivos`; placa não
+     achada, driver antigo ou ambígua: o texto de `escolherDispositivoGpu` e "Rodar só o processador". "Rodar o
+     Blender" abre a tela cheia.
+  3. Feito: a linha com as amostras por minuto do processador e da placa, e "Rodar de novo".
+- Item Blender no navegador ou com "Dados de exemplo": "Digitar resultado" com as amostras por minuto de cada cena no
+  processador e na placa (6 campos; a pontuação é a soma, como `montarResultado`).
+- Tela cheia (artboard "2"): por cima do app inteiro (não é outra janela). Rastreador das 6 cenas (Processador e
+  Placa de vídeo), a cena atual grande, o dispositivo, o tempo, a barra, "cena N de 6 · faltam uns X min", e embaixo:
+  o processador pronto (amostras por minuto e nota), a média do modelo no Open Data e o aviso do PC em 100%.
+  "Cancelar" (e Esc, com confirmação). `role="dialog"`, `aria-modal`, foco preso, região viva pro progresso;
+  movimento reduzido sem animação. Ao terminar fecha e o item vira feito (com os avisos de `montarResultado`).
+  Cancelado: nada do Blender vale.
+- As marcas de início e fim de cada alvo vão pras marcas da rodada; `trechosDaBateriaBlender` gera os trechos do HWiNFO.
+- `montarRodada` grava a `bateria` do perfil e os resultados `blender-cpu`/`blender-gpu`.
+
+## Parte 4: canais do desktop
+Todos com `conferirRemetente`, uma execução por vez e a árvore do launcher morta ao fechar o app (como o FurMark):
+- `benchmaxxing:blender:status` → `{ launcher: boolean; versaoLauncher: string | null; prontoParaRodar: boolean | null;
+  espacoLivreBytes: number | null }` (`prontoParaRodar` = Blender 4.5.0 e cenas baixados; `null` até a conferência).
+- `benchmaxxing:blender:baixar` → `baixarLauncher` (se falta) e `prepararBlender`; progresso pelo evento
+  `benchmaxxing:blender:progresso` (`{ etapa: 'launcher' | 'blender' | 'cenas'; bytes?: number; total?: number }`);
+  cancelável.
+- `benchmaxxing:blender:dispositivos` (`nomeGpu`, texto curto) → a lista de `lerDispositivos` e a escolha de
+  `escolherDispositivoGpu`.
+- `benchmaxxing:blender:rodar` (`{ cpu: boolean; gpu: { tipo; nome } | null }`, o `nome` é o `nomeLauncher` da lista;
+  `argsBenchmark` confere) → progresso pelo evento (`{ alvo; cena; indice; total; estado }`) e a resposta com cada cena
+  lida no processo principal por `lerSaidaBlender` (a tela nunca recebe o stdout cru), as falhas, `cancelado`,
+  `falhaGeral` e o início e o fim de cada alvo.
+- `benchmaxxing:blender:cancelar`.
+
+## Parte 5: leitura (artboard "Leitura")
+- Nota: rodada Blender → `notaDaRodadaBlender`, com o selo "bateria Blender".
+- Ranking: seletor Clássica | Blender (padrão: a bateria do perfil). Blender: `rankingBlender` e a nota do PC pela
+  última rodada Blender (ou pela base, com o selo, sem rodada). Evolução da nota e "Rodada A × B" filtram pela bateria.
+- Comparar: rodadas de baterias diferentes → `avisoBateriasDiferentes`; CPU e GPU mostram os números sem a %; disco,
+  temperatura e jogos continuam com %.
+- Rodadas: a etiqueta "Blender" na rodada Blender. Exportar (PDF e .md): a bateria no cabeçalho e a nota certa.
+- "Dados de exemplo": continuam Clássica; com a Blender escolhida, o placar Blender usa o PC de exemplo pela base.
+
+## Testes (Vitest)
+Validação de rodada e perfil com `bateria` e os benches Blender (e os antigos sem eles); a nota pela bateria; HWiNFO
+com os trechos `blender-*`; ranking e Comparar por bateria; os canais (remetente, trava, progresso, cancelar, nenhum
+argumento com submit); a plataforma; as funções puras da tela cheia (cena atual, "faltam uns X min").
+
+## O que quem coda NÃO faz
+Igual às anteriores (sem commit, sem start/package/make, sem navegador, sem README, CHANGELOG, versão nem `_spec/`).
+**Nenhum acesso a site da Blender** (robots.txt bloqueia agentes de IA): não baixar nem rodar o launcher.
+
+## Estado da integração (2026-12-11, PC de casa)
+- Integrada por workflow (base, depois desktop, telas e leitura em paralelo; 3 revisores, um cético por achado, um
+  corretor): 9 achados confirmados e corrigidos (a medida da cena no evento de progresso, o cartão "Processador
+  (pronto)" com amostras e nota, a rodada Blender sem nota de CPU ou GPU não sai "completa", o seu PC pela base fora
+  do placar sem nota Blender, `dispositivos` sobrepostos esperando o mesmo pedido, "Rodar" esperando a lista nova, a
+  barra sem medida no download do Blender e das cenas, o texto do navegador e o contraste do Mangá na tela cheia).
+- Conferido no navegador com uma ponte falsa (só no console, nada no projeto): Configurações com a confirmação ao
+  trocar, Preparar, Nova rodada (digitar e rodar), download, tela cheia (andamento, Esc com confirmação, cancelar
+  mantendo o resultado anterior), Nota, Rodadas, Ranking com o seletor e Comparar entre baterias.
+- Decisão: a **rodada** Blender sem nota de CPU ou GPU continua no placar com a nota reescalada, como na Clássica; só
+  o **PC pela base** segue a regra das builds e fica fora. Sem rodada, o texto de "fora do placar" não fala de rodada.
+- Falta, depois da conferência do launcher (seção 13 do `_spec/v0.12.0-blender.md`): `prontoParaRodar` de verdade,
+  bytes no download do Blender e das cenas (hoje só o launcher tem), as fixtures reais, `TEMPO_LIMITE_CENA_MS`, o
+  " (Display)" no `--device-name`, o cancelar sem `blender.exe` sobrando e a RX 9060 XT no HIP. Versão, badge e aviso
+  do README só no lançamento.
+
+## Artes por aba nos temas (2026-12-11, pedido do usuário durante a integração)
+- Pedido: carros na Garagem, cerejeiras na Cerejeira, vinhas envolvendo os cards na Natureza, "não é pra deixar 1
+  ícone só em todo app, vá fazendo ações diferentes"; e a garota do Mangá na tela cheia do Blender.
+- Feito em `src/styles/decoracoes.css` (importado depois do `temas.css`): uma arte por aba (as âncoras do Mangá) e uma
+  na tela cheia do Blender, por tema; teste em `src/styles/decoracoes.test.ts` (8 artes diferentes por tema, arquivos
+  existem, nenhuma sobra, movimento reduzido). 27 artes geradas no Magnific (Nano Banana 3, 3 por folha 2k) e
+  recortadas pela luminância (fundo preto → transparente), 480 px.
+- O chanfro da Garagem é `clip-path` no `.painel`: nas âncoras o polígono ganha a faixa de cima (senão o carro some).
+- Mangá no Blender: a pipoca em vídeo (Kling) foi recusada pelo usuário ("ficou bem ruim"). Ficou a pose deitada de
+  barriga pra baixo jogando, em cima do card "Enquanto roda". Os 3 desenhos alternando também não serviram ("a perna só
+  troca de lado", "não essa de 3 frames"): o pedido é animação "nos dois" (12 desenhos/s, como no Aranhaverso), com as
+  pernas descendo e subindo. Ficou: vídeo do Kling 2.5 (começo = fim, pernas chutando, corpo parado), 60 quadros a 12/s,
+  tudo que não é perna congelado no 1º quadro, num WebP animado de 0,7 MB a 83 ms por quadro; parada com movimento
+  reduzido. O recorte dos quadros do vídeo engrossa o contorno do adesivo antes de tirar o fundo (as falhas do contorno
+  deixavam o branco de fora vazar pra dentro dela).

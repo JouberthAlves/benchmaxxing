@@ -89,12 +89,27 @@ Minecraft, que não entram nos números do app. O índice de força das placas v
 Tom's Hardware. O app guarda só o nome do site, o número, o preset, a data e o endereço de cada fonte
 (`src/data/fps/fps.json`, gerado da pesquisa); os textos e os gráficos dos artigos não são copiados.
 
+## Blender Open Data e Blender Benchmark (v0.12.0)
+
+- **Dados no bundle:** `src/data/base/blender.json`, a base da bateria Blender, sai do snapshot do Blender Open Data
+  (https://opendata.blender.org), da Blender Foundation, publicado como CC0 (domínio público): a mediana das amostras
+  por minuto de cada processador e placa de vídeo no Blender 4.5.0, gerada com `npm run base:blender`. A explicação da
+  nota mostra a data do snapshot.
+- **Programas baixados na hora, fora do bundle:** na bateria Blender, só depois do "sim" da pessoa, o app de desktop
+  baixa do site oficial da Blender o Blender Benchmark Launcher 3.3.0 (`benchmark-launcher-cli`, da Blender
+  Foundation, licença GPL-3.0), e o launcher baixa o Blender 4.5.0 e as 3 cenas de teste, cada um com a licença que a
+  Blender publica. O app roda o launcher como um programa separado e só lê o que ele imprime. Nunca usa o `--submit`
+  nem o `authenticate` do launcher: nada é enviado ao Open Data.
+
 ## Artes dos temas
 
 Artes dos temas geradas com o ChatGPT para o Benchmaxxing (`src/assets/temas/`: as logos de Cerejeira, Mangá, Garagem e
 Natureza, o galho, o blueprint, as curvas de nível, a samambaia e as poses da mascote do Mangá no Ranking, na Nota,
 na Nova rodada e no Meu PC). As poses da mascote no Comparar, no FPS estimado, em Rodadas e em Configurações foram
-geradas com o Magnific para o Benchmaxxing.
+geradas com o Magnific para o Benchmaxxing. Também com o Magnific (v0.12.0): os carros da Garagem, as cerejeiras da
+Cerejeira e as vinhas da Natureza (`carro-*`, `cerejeira-*` e `vinha-*`, uma por aba e uma na tela cheia do Blender) e
+a garota jogando deitada na tela cheia do Blender, animada a partir de um vídeo gerado no Magnific
+(`mascote-manga-blender*`).
 
 ## Outros que também vão no bundle
 

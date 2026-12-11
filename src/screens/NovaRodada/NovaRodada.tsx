@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { limparGuardados, useEstadoGuardado, useValorGuardado } from '../../estadoGuardado';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -12,7 +12,8 @@ import { nomeCurto, rodadaBase, ultimaVersaoPrograma } from '../../data/derivado
 import { lerNumero } from '../../domain/formato';
 import { avisoTesteAntigo, dataLocal } from '../../domain/importar/avisoFurmark';
 import { mudancasDaTela, rascunhoInicial, type MudancasRascunho } from '../../domain/mudancas';
-import { medicaoCompleta, montarRodada } from '../../domain/rodada';
+import { bateriaDe } from '../../domain/perfil';
+import { execucoesDoBlender, medicaoCompleta, montarRodada, type EstadoBlender } from '../../domain/rodada';
 import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, Rodada, TrechoBateria } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
@@ -25,7 +26,25 @@ import {
   type TesteAchado,
 } from '../../platform/plataforma';
 import { Achados, type ItemAchado } from './Achados';
-import { BATERIA, rotuloEstado } from './bateria';
+import {
+  ITEM_BLENDER,
+  itensDeArquivo,
+  ITENS_DA_BATERIA,
+  nomeDoItem,
+  rotuloEstado,
+  TESTES_DA_BATERIA,
+  TITULO_DO_PASSO_BATERIA,
+} from './bateria';
+import {
+  estadoDoFim,
+  faltasDoBlender,
+  marcasDoBlender,
+  marcasDoDigitado,
+  notaDoDigitar,
+  processadorDoPerfil,
+  resumoBlender,
+  rotuloEstadoBlender,
+} from './blender';
 import { MAX_TEXTO_CONDICAO } from '../../platform/ponte';
 import { comparacaoComLidas, condicoesComLidas, type CampoLido, type CamposDigitados } from './condicoesLidas';
 import { ConferirTrechos } from './ConferirTrechos';
@@ -41,19 +60,23 @@ import {
   type ResultadoUso,
 } from './procura';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
+import { ItemBlenderView } from './ItemBlender';
+import { esquecerFimRodada, lerTarefaBlender, useTarefaBlender } from './tarefaBlender';
+import { TelaBlender } from './TelaBlender';
 import { etiquetaDoItem } from './vez';
 import { JogosRodada } from './JogosRodada';
 import { MudancasRodada } from './MudancasRodada';
 import { RodarFurmark } from './RodarFurmark';
 import '../../components/jogos/jogos.css';
 import './NovaRodada.css';
+import './Blender.css';
 
 type Cenario = 'primeira' | 'seguinte';
 type Passo = 1 | 2 | 3 | 4;
 
-const TITULOS: Record<Passo, string> = {
+/** O título de cada passo (v0.12.0: o 2 segue a bateria do perfil, "Bateria" ou "Bateria Blender"). */
+const TITULOS: Record<Exclude<Passo, 2>, string> = {
   1: 'Antes de rodar',
-  2: 'Bateria',
   3: 'Jogos (fora da nota)',
   4: 'Concluir',
 };
@@ -64,13 +87,17 @@ const ID_JOGO_ARQUIVO = /^[a-z0-9-]{1,80}$/;
 /**
  * v0.8.0 (Parte 2): as marcas da bateria, em ISO. `inicio` = "Marcar início da bateria" (no item do
  * HWiNFO); cada teste grava a hora em que foi marcado como feito (digitado ou com arquivo solto):
- * são as `marcas` que desempatam os trechos do log do HWiNFO.
+ * são as `marcas` que desempatam os trechos do log do HWiNFO. v0.12.0: o Blender rodado pelo app grava
+ * o fim de cada alvo (o início e o fim de cada um ficam no item, pros trechos do HWiNFO); digitado, a
+ * hora em que foi salvo.
  */
 interface MarcasRodada {
   inicio?: string;
   cpuz?: string;
   furmark?: string;
   crystaldiskmark?: string;
+  'blender-cpu'?: string;
+  'blender-gpu'?: string;
 }
 
 type TesteComMarca = Exclude<keyof MarcasRodada, 'inicio'>;
@@ -157,6 +184,13 @@ function focarTesteDaVez(lista: HTMLUListElement | null) {
   const alvo =
     lista?.querySelector<HTMLElement>('.bench--vez .bench-nome') ?? lista?.querySelector<HTMLElement>('.bench-nome');
   alvo?.focus({ preventScroll: false });
+}
+
+/** v0.12.0: a tela cheia do Blender fechou: o foco vai pro nome do item Blender (o resultado e os avisos estão nele). */
+function focarItemBlender(lista: HTMLUListElement | null) {
+  const alvo = lista?.querySelector<HTMLElement>('.bench--blender .bench-nome');
+  if (alvo) alvo.focus({ preventScroll: false });
+  else focarTesteDaVez(lista);
 }
 
 function semChave<T>(registro: Record<string, T>, chave: string): Record<string, T> {
@@ -269,8 +303,43 @@ export function NovaRodada() {
   const { perfil } = usePerfil();
   const jogos = perfil.jogos;
   const arquivoDeExemplo = plataforma.tipo === 'navegador';
+  // v0.12.0: a bateria escolhida no perfil (aba Configurações). A Nova rodada só lembra a escolha.
+  const bateria = bateriaDe(perfil);
+  const itensDaTela = ITENS_DA_BATERIA[bateria];
+  const deArquivo = itensDeArquivo(bateria);
+  // O item Blender: rodado pelo app (desktop) ou digitado (navegador e dados de exemplo).
+  const [estadoBlender, setEstadoBlender] = useEstadoGuardado<EstadoBlender>('nova.blender', { estado: 'pendente' });
+  const [mensagensBlender, setMensagensBlender] = useEstadoGuardado<string[]>('nova.blenderMensagens', []);
+  const { blenderStatus, blenderBaixar, blenderDispositivos, blenderRodar, blenderCancelar } = plataforma;
+  const modoBlender =
+    plataforma.tipo === 'desktop' &&
+    !exemplo &&
+    Boolean(blenderStatus && blenderBaixar && blenderDispositivos && blenderRodar && blenderCancelar)
+      ? 'rodar'
+      : 'digitar';
+  const processador = useMemo(() => processadorDoPerfil(perfil.specs), [perfil.specs]);
   // v0.8.0 (Parte 2): marcas da bateria, a procura dos arquivos de hoje (C) e a conferência dos trechos.
   const [marcas, setMarcas] = useEstadoGuardado<MarcasRodada>('nova.marcas', {});
+  // v0.12.0: a bateria que terminou (na tela cheia) vira o item Blender uma vez só. O fim fica na tarefa
+  // até esta tela aplicar (mesmo se ela estava fora quando terminou) e sai de lá logo depois.
+  const { fimRodada } = useTarefaBlender();
+  const [fimAplicado, setFimAplicado] = useState<number | null>(null);
+  if (fimRodada && fimRodada.id !== fimAplicado) {
+    setFimAplicado(fimRodada.id);
+    const r = estadoDoFim(fimRodada.fim, processador.threads === undefined ? {} : { threadsWindows: processador.threads });
+    if (r.estado) {
+      const novas = marcasDoBlender(r.estado.execucoes);
+      setEstadoBlender(r.estado);
+      setMarcas((m) => ({ ...m, ...novas }));
+      setMensagensBlender(r.mensagens);
+    } else {
+      // Nada valeu (cancelado, ou nenhuma cena): o item fica como estava, e os avisos dele também.
+      setMensagensBlender((antes) => [...new Set([...r.mensagens, ...antes])]);
+    }
+  }
+  useEffect(() => {
+    if (fimRodada) esquecerFimRodada(fimRodada.id);
+  }, [fimRodada]);
   // Os arquivos já mostrados no cartão (usados ou deixados de lado): não voltam na próxima procura.
   const [vistos, setVistos] = useEstadoGuardado<string[]>('nova.achadosVistos', []);
   // A pessoa já respondeu ao cartão ("Usar" ou "Escolher à mão"): o "Como pegar" do Cyberpunk 2077
@@ -360,6 +429,8 @@ export function NovaRodada() {
       const grupos: GrupoAchado[] = await procurar({ desde, ...(pastaLog ? { pastaLog } : {}) }).catch(() => []);
       const prontos: AchadoPronto[] = [];
       for (const g of grupos) {
+        // v0.12.0: na bateria Blender não tem FurMark 2 (nem lê o arquivo dele).
+        if (g.teste === 'furmark2' && bateria === 'blender') continue;
         if (g.teste !== 'furmark2') {
           prontos.push({ item: itemDoAchado(g), grupo: g });
           continue;
@@ -385,7 +456,7 @@ export function NovaRodada() {
     return () => {
       vivo = false;
     };
-  }, [passoDaBateria, procurar, lerAchado, plataforma, pastaLog, inicioMarcado, aberturaBateria, rodadasSalvas]);
+  }, [passoDaBateria, procurar, lerAchado, plataforma, pastaLog, inicioMarcado, aberturaBateria, rodadasSalvas, bateria]);
 
   // O cartão fechou ("Usar" ou "Escolher à mão"): o foco vai pro teste da vez (senão, pro primeiro
   // item), em vez de cair no <body> com o cartão desmontado.
@@ -462,10 +533,17 @@ export function NovaRodada() {
   }
   const totalConferidos = checklist.filter(conferido).length;
 
-  // A bateria inteira conta para a nota (os jogos ficam fora, no passo 3).
-  const daNota = BATERIA;
-  const feitosDaNota = daNota.filter((b) => estados[b.id].estado !== 'pendente');
-  const faltandoDaNota = daNota.filter((b) => estados[b.id].estado === 'pendente');
+  // A bateria inteira conta para a nota (os jogos ficam fora, no passo 3). v0.12.0: os itens da bateria
+  // do perfil (na Blender, o item Blender conta pelo estado dele).
+  const estadosDaVez = { ...estados, blender: estadoBlender };
+  const pendenteNaTela = (id: (typeof itensDaTela)[number]) =>
+    id === 'blender' ? estadoBlender.estado === 'pendente' : estados[id].estado === 'pendente';
+  const feitosDaNota = itensDaTela.filter((id) => !pendenteNaTela(id));
+  // O que falta pra nota, pelo nome (o Blender feito só com o processador ainda falta na placa de vídeo).
+  const faltandoDaNota = itensDaTela.flatMap((id) => {
+    if (id === 'blender') return faltasDoBlender(estadoBlender);
+    return pendenteNaTela(id) ? [nomeDoItem(id)] : [];
+  });
   // Medido = com as 4 métricas (o mesmo critério do montarRodada): só o summary.json não entra.
   const jogosMedidos = jogos.filter((j) => medicaoCompleta(estadoDoJogo(j, estadosJogos)));
   // O início da rodada pro aviso do FurMark 2: recalculado quando o log do HWiNFO chega depois.
@@ -481,7 +559,7 @@ export function NovaRodada() {
   /** As marcas dos testes como datas (pro leitor do HWiNFO desempatar os trechos). */
   function marcasDosTestes(): Partial<Record<TesteComMarca, Date>> {
     const saida: Partial<Record<TesteComMarca, Date>> = {};
-    for (const teste of ['cpuz', 'furmark', 'crystaldiskmark'] as const) {
+    for (const teste of ['cpuz', 'furmark', 'crystaldiskmark', 'blender-cpu', 'blender-gpu'] as const) {
       const iso = marcas[teste];
       const d = iso ? new Date(iso) : null;
       if (d && !Number.isNaN(d.getTime())) saida[teste] = d;
@@ -504,6 +582,8 @@ export function NovaRodada() {
       const jogo = jogos.find((j) => j.id === ID_CYBERPUNK);
       return jogo !== undefined && estadoDoJogo(jogo, estadosJogos).estado === 'pendente';
     }
+    // v0.12.0: só os testes da bateria do perfil (na Blender, o FurMark 2 achado fica de fora).
+    if (!itensDaTela.includes(a.grupo.teste)) return false;
     return estados[a.grupo.teste].estado === 'pendente';
   });
   const procuraFeita = Boolean(procurar) && procura !== null;
@@ -591,7 +671,7 @@ export function NovaRodada() {
     try {
       const lido = await plataforma.lerArquivo(arquivo);
       const { importarTeste } = await import('./importar');
-      const r = importarTeste('hwinfo', lido.bytes, lido.nome, { marcas: marcasDosTestes(), trechos });
+      const r = importarTeste('hwinfo', lido.bytes, lido.nome, { marcas: marcasDosTestes(), trechos, bateria });
       if (!r.ok) {
         setErroTrechos(r.erro);
         return;
@@ -638,8 +718,18 @@ export function NovaRodada() {
     }
     try {
       // Os leitores carregam só quando a pessoa solta o primeiro arquivo (fora do pacote principal).
+      // v0.12.0: o HWiNFO lê os trechos da bateria do perfil; na Blender, o render rodado pelo app sai
+      // das horas de cada alvo.
       const { importarTeste } = await import('./importar');
-      const r = importarTeste(id, lido.bytes, lido.nome, id === 'hwinfo' ? { marcas: marcasDosTestes() } : {});
+      const contexto =
+        id === 'hwinfo'
+          ? {
+              marcas: marcasDosTestes(),
+              bateria,
+              ...(bateria === 'blender' ? { execucoesBlender: execucoesDoBlender(estadoBlender) } : {}),
+            }
+          : {};
+      const r = importarTeste(id, lido.bytes, lido.nome, contexto);
       setEstados((e) => ({
         ...e,
         [id]: r.ok
@@ -806,7 +896,7 @@ export function NovaRodada() {
       return dicaTrava ? `${conferidosTexto} Falta dizer o que mudou.` : conferidosTexto;
     }
     if (p === 2) {
-      return `${feitosDaNota.length} de ${daNota.length} testes da nota feitos.`;
+      return `${feitosDaNota.length} de ${itensDaTela.length} testes da nota feitos.`;
     }
     if (p === 3) {
       return jogos.length === 0
@@ -840,11 +930,14 @@ export function NovaRodada() {
       mudancas: mudancasDaRodada,
       // v0.9.0: a rodada guarda as peças do perfil (a nota é recalculada com elas).
       pecas: perfil.specs,
+      // v0.12.0: a bateria do perfil e, na Blender, o item Blender (rodado pelo app ou digitado).
+      tipoBateria: bateria,
+      ...(bateria === 'blender' ? { blender: estadoBlender } : {}),
     });
     // Todo arquivo solto vai pra pasta da rodada, até o que não deu pra ler (o item ficou pendente),
-    // menos o que passa do teto da cópia (o item já avisou).
+    // menos o que passa do teto da cópia (o item já avisou). v0.12.0: só os testes da bateria do perfil.
     const soltos: ArquivoDaRodada[] = [];
-    for (const b of BATERIA) {
+    for (const b of deArquivo) {
       if (!estados[b.id].arquivo) continue;
       for (const arquivo of arquivos[b.id] ?? []) if (cabeNaPasta(arquivo)) soltos.push({ chave: b.id, arquivo });
     }
@@ -864,8 +957,9 @@ export function NovaRodada() {
       );
       return;
     }
-    // Rascunho limpo: a próxima Nova rodada começa do zero.
+    // Rascunho limpo: a próxima Nova rodada começa do zero (e um fim do Blender que sobrou não volta).
     limparGuardados('nova.');
+    esquecerFimRodada();
     irPara('rodadas', { rodadaId: rodada.id });
   }
 
@@ -873,20 +967,29 @@ export function NovaRodada() {
     return (
       <>
         <span className="passo-num">Passo {p} de 4 · </span>
-        {TITULOS[p]}
+        {p === 2 ? TITULO_DO_PASSO_BATERIA[bateria] : TITULOS[p]}
       </>
     );
   }
 
   function painelPasso(p: Passo, conteudo: ReactNode, comSelo = false) {
     const atual = passo === p;
+    // v0.12.0: no passo 2 aberto, o link pra trocar a bateria (a escolha mora no perfil).
+    const acoesAtual =
+      p === 2 ? (
+        <Button type="button" variant="ghost" size="texto" className="bench-link" onClick={() => irPara('configuracoes')}>
+          Trocar em Configurações<span className="sr-only">: a bateria de testes</span>
+        </Button>
+      ) : null;
     return (
       <Painel
         titulo={cabecalho(p)}
         exemplo={exemplo && comSelo && atual}
         className={atual ? 'passo passo--atual' : 'passo'}
         acoes={
-          atual ? null : (
+          atual ? (
+            acoesAtual
+          ) : (
             <Button type="button" variant="outline" size="sm" onClick={() => irParaPasso(p)}>
               Abrir passo
             </Button>
@@ -898,8 +1001,37 @@ export function NovaRodada() {
     );
   }
 
+  // v0.12.0: o item Blender (só na bateria Blender), entre o HWiNFO e o CrystalDiskMark.
+  const itemBlender = (
+    <ItemBlenderView
+      key="blender"
+      estado={estadoBlender}
+      etiqueta={etiquetaDoItem('blender', estadosDaVez, Boolean(marcas.inicio), bateria)}
+      modo={modoBlender}
+      notaDigitar={notaDoDigitar({ navegador: arquivoDeExemplo, exemplo })}
+      pecas={perfil.specs}
+      lembrarHwinfo={!marcas.inicio && estados.hwinfo.estado === 'pendente'}
+      mensagens={mensagensBlender}
+      aoDigitar={(valores) => {
+        const agora = new Date().toISOString();
+        setMarcas((m) => ({ ...marcasDoDigitado(valores, agora), ...m }));
+        setEstadoBlender({ estado: 'digitado', valores });
+        setMensagensBlender([]);
+        setConferirFoco((n) => n + 1);
+      }}
+    />
+  );
+
   return (
     <div className="tela nova-rodada">
+      {/* v0.12.0: o Blender rodando, em tela cheia por cima do app (só enquanto a bateria roda). Ao
+          fechar, o foco vai pro item Blender (no desenvolvimento, o StrictMode desmonta e remonta a
+          tela cheia com a bateria ainda rodando: aí o foco fica nela). */}
+      <TelaBlender
+        aoFechar={() => {
+          if (lerTarefaBlender().tarefa.tipo !== 'rodando') focarItemBlender(listaBateria.current);
+        }}
+      />
       <div className="tela-cab">
         <div>
           <h1 className="tela-titulo">Nova rodada</h1>
@@ -1103,7 +1235,11 @@ export function NovaRodada() {
                 />
               ) : null}
               <div className="bateria-topo">
-                <p className="mudo">Rode na ordem abaixo. Para cada teste, importe o arquivo ou digite o resultado.</p>
+                <p className="mudo">
+                  {bateria === 'blender'
+                    ? `Rode na ordem abaixo: ${TESTES_DA_BATERIA.blender}${modoBlender === 'rodar' ? ' O Blender o app roda sozinho.' : ''}`
+                    : 'Rode na ordem abaixo. Para cada teste, importe o arquivo ou digite o resultado.'}
+                </p>
                 {procurar ? (
                   <div className="bateria-procura">
                     <p className="mudo bateria-procura-texto" role="status">
@@ -1127,7 +1263,10 @@ export function NovaRodada() {
                 ) : null}
               </div>
               <ul className="bateria" ref={listaBateria}>
-                {BATERIA.map((item) => {
+                {itensDaTela.map((id) => {
+                  if (id === 'blender') return itemBlender;
+                  const item = deArquivo.find((b) => b.id === id);
+                  if (!item) return null;
                   const e = estados[item.id];
                   const ehHwinfo = item.id === 'hwinfo';
                   const ehCpuz = item.id === 'cpuz';
@@ -1135,7 +1274,7 @@ export function NovaRodada() {
                     <ItemBateriaView
                       key={item.id}
                       item={item}
-                      etiqueta={etiquetaDoItem(item.id, estados, Boolean(marcas.inicio))}
+                      etiqueta={etiquetaDoItem(item.id, estadosDaVez, Boolean(marcas.inicio), bateria)}
                       estado={estadoParaMostrar(item.id, e)}
                       arquivoDeExemplo={arquivoDeExemplo}
                       lendo={lendo === item.id}
@@ -1204,6 +1343,7 @@ export function NovaRodada() {
                       depoisDosLidos={
                         ehHwinfo && e.estado === 'importado' && e.serie && e.serie.length > 1 && e.trechos ? (
                           <ConferirTrechos
+                            bateria={bateria}
                             serie={e.serie}
                             trechos={e.trechos}
                             inicioLog={e.inicioLog}
@@ -1279,12 +1419,24 @@ export function NovaRodada() {
                   </tr>
                 </thead>
                 <tbody>
-                  {BATERIA.map((b) => {
-                    const e = estados[b.id];
+                  {itensDaTela.map((id) => {
+                    if (id === 'blender') {
+                      const resumoDoBlender = resumoBlender(estadoBlender);
+                      return (
+                        <tr key={id}>
+                          <th scope="row">{ITEM_BLENDER.nome}</th>
+                          <td className={estadoBlender.estado === 'pendente' ? 'mudo' : 'cor-ok'}>
+                            {rotuloEstadoBlender(estadoBlender)}
+                            {resumoDoBlender ? `: ${resumoDoBlender}` : null}
+                          </td>
+                        </tr>
+                      );
+                    }
+                    const e = estados[id];
                     const editado = e.estado === 'importado' && Object.keys(e.valores ?? {}).length > 0;
                     return (
-                      <tr key={b.id}>
-                        <th scope="row">{b.nome}</th>
+                      <tr key={id}>
+                        <th scope="row">{nomeDoItem(id)}</th>
                         <td className={e.estado === 'pendente' ? 'mudo' : 'cor-ok'}>
                           {rotuloEstado(e.estado, editado)}
                           {e.estado !== 'pendente' && e.arquivo ? `: ${e.arquivo}` : null}
@@ -1305,8 +1457,7 @@ export function NovaRodada() {
               {faltandoDaNota.length > 0 ? (
                 <Aviso>
                   <strong className="cor-aviso">Sua nota será afetada:</strong> faltam testes da bateria (
-                  {faltandoDaNota.map((b) => b.nome).join(', ')}). Rode a bateria inteira pra entrar no ranking com a
-                  nota certa.
+                  {faltandoDaNota.join(', ')}). Rode a bateria inteira pra entrar no ranking com a nota certa.
                 </Aviso>
               ) : null}
               {erroSalvar ? (

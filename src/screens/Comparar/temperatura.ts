@@ -11,10 +11,17 @@ export const NOME_TRECHO: Record<TesteTrecho, { nome: string; curto?: string }> 
   cpuz: { nome: 'CPU-Z' },
   furmark: { nome: 'FurMark 2', curto: 'FurMark' },
   crystaldiskmark: { nome: 'CrystalDiskMark', curto: 'CDM' },
+  // v0.12.0: o render do Blender (bateria Blender).
+  'blender-cpu': { nome: 'Blender no processador', curto: 'Blender CPU' },
+  'blender-gpu': { nome: 'Blender na placa de vídeo', curto: 'Blender GPU' },
 };
 
-/** O trecho que alinha as curvas, em ordem de preferência (o primeiro que as rodadas têm em comum). */
-const ALINHAR_POR: readonly TesteTrecho[] = ['cpuz', 'furmark', 'crystaldiskmark', 'parado'];
+/**
+ * O trecho que alinha as curvas, em ordem de preferência (o primeiro que as rodadas têm em comum).
+ * v0.12.0: duas rodadas da bateria Blender alinham pelo render no processador (depois na placa de
+ * vídeo); entre baterias diferentes, o CrystalDiskMark (as duas têm).
+ */
+const ALINHAR_POR: readonly TesteTrecho[] = ['cpuz', 'furmark', 'blender-cpu', 'blender-gpu', 'crystaldiskmark', 'parado'];
 
 /** O resultado do HWiNFO com a série do log (importado), ou null. */
 export function logDoHwinfo(r: Rodada): ResultadoBench | null {

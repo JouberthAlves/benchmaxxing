@@ -27,6 +27,11 @@ interface Props {
   series: readonly SerieBarras[];
   /** Descrição para leitor de tela (legenda da tabela de dados). */
   descricao: string;
+  /**
+   * v0.12.0: as peças que ficam sem a % em cima do par (CPU e GPU entre rodadas de baterias
+   * diferentes: a Clássica e a Blender medem com testes diferentes).
+   */
+  semVariacao?: readonly TipoNota[];
 }
 
 const ALTURA = 244;
@@ -58,7 +63,7 @@ function textoValor(v: number | null): string {
  * Cada peça na sua cor fixa: rodada 1 listrada com contorno, rodada 2 cheia, e a variação em % em cima do par.
  * As barras crescem do zero na primeira vez que aparecem (scaleY, keyframe só com `from`); as listras não se movem.
  */
-export function BarrasRodadas({ categorias, series, descricao }: Props) {
+export function BarrasRodadas({ categorias, series, descricao, semVariacao = [] }: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>(300);
   const idBase = useIdSvg('listras');
   const w = Math.max(200, largura);
@@ -120,7 +125,8 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
           {categorias.map((c, i) => {
             const x0 = MARGEM.esquerda + banda * i + (banda - larguraGrupo) / 2;
             const cor = corPeca(c.tipo);
-            const pct = comparando ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
+            const pct =
+              comparando && !semVariacao.includes(c.tipo) ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
             const topoPar = Math.min(...series.map((s) => y(s.valores[i] ?? 0)));
             const passou = series.some((s) => (s.valores[i] ?? 0) > NOTA_MAXIMA);
             return (
@@ -200,14 +206,15 @@ export function BarrasRodadas({ categorias, series, descricao }: Props) {
           </thead>
           <tbody>
             {categorias.map((c, i) => {
-              const pct = comparando ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
+              const semPct = semVariacao.includes(c.tipo);
+              const pct = comparando && !semPct ? variacao(series[0]?.valores[i], series[1]?.valores[i]) : null;
               return (
                 <tr key={c.tipo}>
                   <th scope="row">{c.rotulo}</th>
                   {series.map((s, k) => (
                     <td key={k}>{textoValor(s.valores[i] ?? null)}</td>
                   ))}
-                  {comparando ? <td>{pct === null ? '—' : fmtPct(pct)}</td> : null}
+                  {comparando ? <td>{pct !== null ? fmtPct(pct) : semPct ? 'não se compara' : '—'}</td> : null}
                 </tr>
               );
             })}

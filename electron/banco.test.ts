@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Perfil } from '../src/domain/tipos';
+import type { Perfil, Rodada } from '../src/domain/tipos';
 import {
   abrirBanco,
   emTransacao,
@@ -14,6 +14,7 @@ import {
   VERSAO_BANCO,
   versaoDoBanco,
 } from './banco';
+import { listarRodadas, salvarRodada } from './rodadas';
 
 function perfilValido(): Perfil {
   return {
@@ -308,5 +309,113 @@ describe('banco', () => {
 
   it('v0.10.0: limparPerfil copia o tema', () => {
     expect(limparPerfil({ ...perfilValido(), tema: 'manga' }).tema).toBe('manga');
+  });
+
+  it('v0.12.0: a bateria grava e volta igual; perfil sem bateria continua sem o campo', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    expect(limparPerfil({ ...perfilValido(), bateria: 'blender' }).bateria).toBe('blender');
+    expect('bateria' in limparPerfil(perfilValido())).toBe(false);
+    salvarPerfil(db, { ...perfilValido(), bateria: 'blender' });
+    expect(lerPerfil(db)).toEqual({ ...perfilValido(), bateria: 'blender' });
+    salvarPerfil(db, { ...perfilValido(), bateria: 'classica' });
+    expect(lerPerfil(db)?.bateria).toBe('classica');
+    salvarPerfil(db, perfilValido());
+    const lido = lerPerfil(db);
+    expect(lido && 'bateria' in lido).toBe(false);
+  });
+
+  it('v0.12.0: bateria desconhecida gravada (app mais novo) volta à Clássica sem perder o perfil', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    db.prepare('INSERT INTO perfil (id, dados, atualizado_em) VALUES (1, ?, ?)').run(
+      JSON.stringify({ ...perfilValido(), bateria: 'vulkan' }),
+      new Date().toISOString(),
+    );
+    const lido = lerPerfil(db);
+    expect(lido).toMatchObject({ iniciais: perfilValido().iniciais });
+    expect(lido && 'bateria' in lido).toBe(false);
+  });
+});
+
+describe('rodadas no banco com a bateria (v0.12.0)', () => {
+  const condicoes = {
+    gabineteFechado: true,
+    planoEnergia: 'Alto desempenho',
+    versaoDriverGpu: 'Adrenalin 25.11.1',
+    perfilBios: 'Padrão',
+    programasFechados: true,
+  };
+
+  /** Rodada da bateria Blender (números SINTÉTICOS), com o dispositivo, o backend e a versão do Blender. */
+  const blender: Rodada = {
+    id: 'a1b2c3d4-0000-4000-8000-000000000001',
+    data: '2026-12-10T21:30:00-03:00',
+    nome: 'Rodada 2',
+    condicoes,
+    resultados: [
+      { bench: 'hwinfo', origem: 'digitado', valores: { tempMaxCpu: 80 } },
+      {
+        bench: 'blender-cpu',
+        origem: 'importado',
+        valores: { monster: 84.6, junkshop: 57.9, classroom: 47.8, pontos: 190.3 },
+        blender: { dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor', backend: 'CPU', versao: '4.5.0' },
+      },
+      {
+        bench: 'blender-gpu',
+        origem: 'importado',
+        valores: { monster: 900.12, junkshop: 450.5, classroom: 264.53, pontos: 1615.15 },
+        blender: { dispositivo: 'AMD Radeon RX 9060 XT', backend: 'HIP', versao: '4.5.0' },
+      },
+      { bench: 'crystaldiskmark', origem: 'digitado', valores: { leituraSeq: 5388 } },
+    ],
+    completa: true,
+    jogos: [],
+    mudancas: { tipo: 'nada' },
+    bateria: 'blender',
+  };
+
+  /** Rodada de antes da 0.12.0: sem o campo `bateria` (Clássica). */
+  const antiga: Rodada = {
+    id: 'a1b2c3d4-0000-4000-8000-000000000002',
+    data: '2026-12-01T21:30:00-03:00',
+    nome: 'Rodada 1',
+    condicoes,
+    resultados: [{ bench: 'cpuz', origem: 'digitado', valores: { single: 641, multi: 6040 } }],
+    completa: false,
+    jogos: [],
+    mudancas: { tipo: 'linhaDeBase' },
+  };
+
+  function pastaDasRodadas(): string {
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'benchmaxxing rodadas á-'));
+    pastas.push(pasta);
+    return pasta;
+  }
+
+  it('a rodada Blender e a antiga gravam e voltam iguais (a antiga continua sem a bateria)', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    const raiz = pastaDasRodadas();
+    salvarRodada(db, raiz, blender, [], '0.12.0');
+    salvarRodada(db, raiz, antiga, [], '0.11.0');
+    const lidas = listarRodadas(db);
+    expect(lidas).toEqual([antiga, blender]);
+    expect(lidas[0]).not.toHaveProperty('bateria');
+    expect(lidas[1]?.resultados[1]?.blender).toEqual({
+      dispositivo: 'AMD Ryzen 7 5700X 8-Core Processor',
+      backend: 'CPU',
+      versao: '4.5.0',
+    });
+  });
+
+  it('rodada gravada que mistura as baterias (editada à mão) fica de fora da lista', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    const misturada = { ...blender, resultados: [...blender.resultados, antiga.resultados[0]] };
+    db.prepare(
+      'INSERT INTO rodadas (id, data, nome, pasta, completa, dados, criada_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ).run(misturada.id, misturada.data, misturada.nome, 'x', 1, JSON.stringify(misturada), new Date().toISOString());
+    expect(listarRodadas(db)).toEqual([]);
   });
 });

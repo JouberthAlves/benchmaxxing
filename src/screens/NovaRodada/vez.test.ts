@@ -72,6 +72,44 @@ describe('etiquetaDoItem', () => {
   });
 });
 
+describe('vez na bateria Blender (v0.12.0)', () => {
+  type EB = E | 'rodado';
+  /** HWiNFO, Blender e CrystalDiskMark; o CPU-Z e o FurMark 2 pendentes não contam. */
+  function blender(hwinfo: EB, item: EB, crystaldiskmark: EB) {
+    return {
+      hwinfo: { estado: hwinfo },
+      blender: { estado: item },
+      crystaldiskmark: { estado: crystaldiskmark },
+      cpuz: { estado: P },
+      furmark2: { estado: P },
+    } as const;
+  }
+
+  it('a ordem é HWiNFO, Blender e CrystalDiskMark (sem CPU-Z nem FurMark 2)', () => {
+    expect(testeDaVez(blender(P, P, P), false, 'blender')).toBe('hwinfo');
+    expect(testeDaVez(blender(I, P, P), false, 'blender')).toBe('blender');
+    expect(testeDaVez(blender(I, 'rodado', P), false, 'blender')).toBe('crystaldiskmark');
+    expect(testeDaVez(blender(I, D, I), false, 'blender')).toBeNull();
+    // Na Clássica, os mesmos estados: o CPU-Z pendente é o da vez.
+    expect(testeDaVez(blender(I, 'rodado', P), false)).toBe('cpuz');
+  });
+
+  it('com o início marcado, o HWiNFO fica em andamento e volta a ser a vez no fim', () => {
+    const e = blender(P, P, P);
+    expect(etiquetaDoItem('hwinfo', e, true, 'blender')).toBe('em andamento');
+    expect(etiquetaDoItem('blender', e, true, 'blender')).toBe('agora');
+    expect(etiquetaDoItem('crystaldiskmark', e, true, 'blender')).toBe('próximo');
+    const fim = blender(P, 'rodado', I);
+    expect(etiquetaDoItem('hwinfo', fim, true, 'blender')).toBe('agora');
+    expect(etiquetaDoItem('blender', fim, true, 'blender')).toBe('feito');
+  });
+
+  it('item sem estado conta como pendente', () => {
+    expect(testeDaVez({ hwinfo: { estado: I } }, false, 'blender')).toBe('blender');
+    expect(etiquetaDoItem('crystaldiskmark', { hwinfo: { estado: I } }, false, 'blender')).toBe('próximo');
+  });
+});
+
 function serieDe(segundos: number): PontoSerie[] {
   const ponto = (t: number): PontoSerie => ({
     t,

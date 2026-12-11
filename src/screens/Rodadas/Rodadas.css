@@ -50,6 +50,11 @@
   font-size: 0.8125rem;
 }
 
+/* v0.12.0: a etiqueta "Blender" da rodada da bateria Blender, na cor de destaque do tema. */
+.etiqueta--bateria {
+  color: var(--brand-hi);
+}
+
 /* v0.8.0 (Parte 3): o que mudou desde a rodada anterior. */
 .rodada-mudancas {
   font-size: 0.875rem;

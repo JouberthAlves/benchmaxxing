@@ -23,16 +23,19 @@ function ehOpcao(v: string): v is Opcao {
 /**
  * Painel do gráfico de linha do Ranking (v0.7.0), com 2 opções que o usuário escolhe: a nota geral
  * de cada rodada ou a temperatura máxima da CPU e da GPU (do HWiNFO). A escolha fica guardada como as
- * outras do app. v0.9.0: a nota é a calculada (`notas`, pelo id da rodada), nos dois modos.
+ * outras do app. v0.9.0: a nota é a calculada (`notas`, pelo id da rodada), nos dois modos. v0.12.0:
+ * `rodadas` são as da bateria escolhida no Ranking; `vazio` diz o que falta quando não há nenhuma.
  */
 export function GraficoRodadas({
   rodadas,
   notas,
   exemplo,
+  vazio = 'Nenhuma rodada salva ainda.',
 }: {
   rodadas: readonly Rodada[];
   notas: ReadonlyMap<string, NotaDaRodada>;
   exemplo: boolean;
+  vazio?: string;
 }) {
   const id = useId();
   const [opcao, setOpcao] = useEstadoGuardado<Opcao>('ranking.linha', 'nota');
@@ -42,7 +45,7 @@ export function GraficoRodadas({
 
   let conteudo;
   if (ordenadas.length === 0) {
-    conteudo = <p className="mudo">Nenhuma rodada salva ainda.</p>;
+    conteudo = <p className="mudo">{vazio}</p>;
   } else {
     const series: SerieLinha[] =
       opcao === 'nota'

@@ -1,4 +1,4 @@
-import { Fragment, useState, type AnimationEvent, type CSSProperties } from 'react';
+import { Fragment, useState, type AnimationEvent, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { modeloDaNota, selosDaNota, titulosDosSelos, type LinhaPlacar } from '../data/derivados';
 import { textoFonteDasBuilds, type BuildDaBase } from '../domain/builds';
@@ -13,6 +13,12 @@ interface Props {
   linhas: readonly LinhaPlacar[];
   idSeuPc: string;
   iniciais: string;
+  /** v0.12.0: de onde saíram as notas das builds (o rodapé do detalhe). Padrão: a base de peças. */
+  fonte?: string;
+  /** v0.12.0: a legenda da tabela pro leitor de tela (o placar de cada bateria tem a dele). */
+  legenda?: string;
+  /** v0.12.0: um selo depois do nome da sua linha (no placar Blender sem rodada dela: "pela base"). */
+  seloSeuPc?: ReactNode;
 }
 
 /**
@@ -20,7 +26,14 @@ interface Props {
  * nota. A sua linha entra uma vez: desliza da última posição até a dela,
  * empurrando as de baixo (translateY; o estado final é o normal da linha).
  */
-export function Placar({ linhas, idSeuPc, iniciais }: Props) {
+export function Placar({
+  linhas,
+  idSeuPc,
+  iniciais,
+  fonte = textoFonteDasBuilds(),
+  legenda = 'Placar: 15 builds montadas com a base de peças e o seu PC.',
+  seloSeuPc,
+}: Props) {
   const reduzido = usePrefereMenosMovimento();
   const [entrou, setEntrou] = useState(false);
   const [aberta, setAberta] = useState<string | null>(null);
@@ -38,7 +51,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
       className={['placar', animar ? 'placar--entrando' : ''].filter(Boolean).join(' ')}
       style={{ '--saltos': saltos } as CSSProperties}
     >
-      <caption className="sr-only">Placar: 15 builds montadas com a base de peças e o seu PC.</caption>
+      <caption className="sr-only">{legenda}</caption>
       <colgroup>
         <col className="placar-col-pos" />
         <col />
@@ -90,7 +103,10 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
                       {l.nome}
                     </Button>
                   ) : (
-                    <span className="placar-nome-texto">{seu ? `${iniciais} · seu PC` : l.nome}</span>
+                    <span className="placar-nome-texto">
+                      {seu ? `${iniciais} · seu PC` : l.nome}
+                      {seu && seloSeuPc ? <span className="placar-nome-selo">{seloSeuPc}</span> : null}
+                    </span>
                   )}
                 </th>
                 <td className="placar-pts">{l.acimaDoTopo ? textoNotaGeral(l.nota) : fmt(l.nota)}</td>
@@ -98,7 +114,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
               {l.build && estaAberta ? (
                 <tr className="placar-detalhe">
                   <td colSpan={3} id={idDetalhe}>
-                    <Detalhe build={l.build} />
+                    <Detalhe build={l.build} fonte={fonte} />
                   </td>
                 </tr>
               ) : null}
@@ -111,7 +127,7 @@ export function Placar({ linhas, idSeuPc, iniciais }: Props) {
 }
 
 /** As peças da build com a nota de cada uma (e o selo da métrica que usou) e a versão da base. */
-function Detalhe({ build }: { build: BuildDaBase }) {
+function Detalhe({ build, fonte }: { build: BuildDaBase; fonte: string }) {
   return (
     <div className="detalhe">
       {build.acimaDoTopo ? <p className="detalhe-ref">Acima da escala (+10.000)</p> : null}
@@ -132,7 +148,7 @@ function Detalhe({ build }: { build: BuildDaBase }) {
           </div>
         ))}
       </dl>
-      <p className="detalhe-subtitulo">{textoFonteDasBuilds()}</p>
+      <p className="detalhe-subtitulo">{fonte}</p>
     </div>
   );
 }

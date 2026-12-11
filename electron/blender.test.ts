@@ -706,6 +706,35 @@ describe('prepararBlender', () => {
     await prepararBlender('x.exe', { spawn });
     for (const c of chamadas) for (const a of c.args) expect(a).not.toMatch(/submit|authenticate/i);
   });
+
+  it('v0.12.0: avisa a etapa antes de cada download; o aviso que lança não derruba', async () => {
+    const { spawn, chamadas } = spawnFalso(() => ({ codigo: 0 }));
+    const etapas: string[] = [];
+    const aoEtapa = (etapa: 'blender' | 'cenas') => {
+      etapas.push(`${etapa}:${chamadas.length}`);
+    };
+    expect(await prepararBlender('x.exe', { spawn, aoEtapa })).toEqual({ ok: true });
+    // Cada aviso chega antes de abrir o download da etapa, e o aviso não vai pro spawn.
+    expect(etapas).toEqual(['blender:0', 'cenas:1']);
+    expect(chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsBaixarCenas()]);
+    for (const c of chamadas) expect(c.opcoes).not.toHaveProperty('aoEtapa');
+
+    const tela = spawnFalso(() => ({ codigo: 0 }));
+    const lanca = () => {
+      throw new Error('tela fechou');
+    };
+    expect(await prepararBlender('x.exe', { spawn: tela.spawn, aoEtapa: lanca })).toEqual({ ok: true });
+    expect(tela.chamadas).toHaveLength(2);
+
+    // Parou no primeiro erro: a etapa das cenas nem é avisada.
+    const falha = spawnFalso(() => ({ codigo: 1, stderr: 'dial tcp: no such host' }));
+    const avisadas: string[] = [];
+    expect(await prepararBlender('x.exe', { spawn: falha.spawn, aoEtapa: (e) => avisadas.push(e) })).toEqual({
+      ok: false,
+      falha: 'sem-internet',
+    });
+    expect(avisadas).toEqual(['blender']);
+  });
 });
 
 describe('rodarBateriaBlender', () => {
@@ -770,25 +799,74 @@ describe('rodarBateriaBlender', () => {
     expect(nada.chamadas).toHaveLength(0);
   });
 
-  it('progresso: começou e terminou/falhou de cada cena, com índice de 1 a total', async () => {
-    const { spawn } = spawnFalso((_a, n) => (n === 1 ? { codigo: 1, stderr: 'Did not receive Benchmark JSON Data' } : okJson()));
+  /** A cena como o `lerSaidaBlender` lê do `jsonCena` (o que vai no aviso de fim: nunca o stdout). */
+  const medidaFalsa = (cena: CenaBlender, tipoDispositivo: TipoDispositivo = 'CPU', dispositivo = CPU_FALSA) => ({
+    cena,
+    amostrasPorMinuto: 112.43,
+    versaoBlender: VERSAO_BLENDER,
+    tipoDispositivo,
+    dispositivo,
+    threadsCpu: 16,
+    momento: '2026-12-10T12:00:00',
+  });
+
+  it('progresso: começou e terminou (com a cena medida) ou falhou de cada cena, com índice de 1 a total', async () => {
+    const { spawn } = spawnFalso((a, n) => (n === 1 ? { codigo: 1, stderr: 'Did not receive Benchmark JSON Data' } : okJson(a)));
     const avisos: ProgressoBlender[] = [];
     await rodarBateriaBlender('x.exe', { cpu: true, gpu: null }, { spawn, aoProgresso: (p) => avisos.push(p) });
     expect(avisos).toEqual([
       { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' },
-      { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'terminou' },
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'terminou', medida: medidaFalsa('monster') },
       { alvo: 'cpu', cena: 'junkshop', indice: 2, total: 3, estado: 'comecou' },
       { alvo: 'cpu', cena: 'junkshop', indice: 2, total: 3, estado: 'falhou' },
       { alvo: 'cpu', cena: 'classroom', indice: 3, total: 3, estado: 'comecou' },
-      { alvo: 'cpu', cena: 'classroom', indice: 3, total: 3, estado: 'terminou' },
+      { alvo: 'cpu', cena: 'classroom', indice: 3, total: 3, estado: 'terminou', medida: medidaFalsa('classroom') },
     ]);
+    // Só a cena lida vai no aviso: nada do stdout cru.
+    expect(JSON.stringify(avisos)).not.toMatch(/samples_per_minute|blender_version/);
+  });
+
+  it('progresso: a saída que não serve (outra cena, outro dispositivo) é "falhou", sem medida, como no fim', async () => {
+    const { spawn } = spawnFalso((a, n) => {
+      // monster: o JSON de outra cena; junkshop: a cena certa, mas no processador (e não em HIP).
+      if (n === 0) return { stdout: jsonCena('junkshop', 'HIP', 'AMD Radeon RX 9060 XT'), codigo: 0 };
+      if (n === 1) return { stdout: jsonCena('junkshop', 'CPU', CPU_FALSA), codigo: 0 };
+      return okJson(a);
+    });
+    const avisos: ProgressoBlender[] = [];
+    const r = await rodarBateriaBlender(
+      'x.exe',
+      { cpu: false, gpu: { tipo: 'HIP', nome: 'AMD Radeon RX 9060 XT' } },
+      { spawn, aoProgresso: (p) => avisos.push(p) },
+    );
+    expect(avisos.filter((p) => p.estado !== 'comecou')).toEqual([
+      { alvo: 'gpu', cena: 'monster', indice: 1, total: 3, estado: 'falhou' },
+      { alvo: 'gpu', cena: 'junkshop', indice: 2, total: 3, estado: 'falhou' },
+      {
+        alvo: 'gpu',
+        cena: 'classroom',
+        indice: 3,
+        total: 3,
+        estado: 'terminou',
+        medida: medidaFalsa('classroom', 'HIP', 'AMD Radeon RX 9060 XT'),
+      },
+    ]);
+    // O launcher não falhou: a bateria segue e o fim lê as cenas de novo (o `fimDaBateria` diz o porquê).
+    expect(r.cenas.map((c) => c.falha)).toEqual([null, null, null]);
   });
 
   it('total conta os dois alvos', async () => {
     const { spawn } = spawnFalso(okJson);
     const avisos: ProgressoBlender[] = [];
     await rodarBateriaBlender('x.exe', plano, { spawn, aoProgresso: (p) => avisos.push(p) });
-    expect(avisos.at(-1)).toEqual({ alvo: 'gpu', cena: 'classroom', indice: 6, total: 6, estado: 'terminou' });
+    expect(avisos.at(-1)).toEqual({
+      alvo: 'gpu',
+      cena: 'classroom',
+      indice: 6,
+      total: 6,
+      estado: 'terminou',
+      medida: medidaFalsa('classroom', 'HIP', 'AMD Radeon RX 9060 XT'),
+    });
   });
 
   it('cena-falhou, tempo e desconhecida: segue pra próxima cena', async () => {

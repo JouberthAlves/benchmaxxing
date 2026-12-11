@@ -1,0 +1,320 @@
+/*
+ * v0.12.0: uma arte por aba nos temas Garagem, Cerejeira e Natureza, cada uma numa ação diferente
+ * (pedido do usuário: "não é pra deixar 1 ícone só em todo app"), como a garota em cada aba do Mangá.
+ * Geradas com o Magnific para o Benchmaxxing, 3 por folha, e recortadas pela luminância (o fundo preto
+ * vira transparente): src/assets/temas/carro-*, cerejeira-* e vinha-*.
+ *
+ * As âncoras são as mesmas do Mangá (temas.css): o card da pontuação no Ranking, o primeiro card nas
+ * outras abas, a lista de passos na Nova rodada, a grade do antes × depois no Comparar e a tabela do
+ * FPS. Cada aba diz a arte e o tamanho em variáveis; o ::before de cada tema põe a arte no lugar:
+ * - Garagem: o carrinho em cima da borda do card, à direita (o card desce pra caber);
+ * - Cerejeira: a árvore de pé em cima da borda do card, à direita;
+ * - Natureza: a vinha abraçando um canto ou uma borda do card, sem mudar o layout.
+ * Na tela cheia do Blender a arte fica à direita do nome da cena; no Mangá, a garota deitada em cima do
+ * card "Enquanto roda", jogando e balançando as pernas (animada).
+ * Em telas estreitas as artes somem: não sobra lugar sem cobrir texto.
+ */
+
+/* As âncoras de cada aba (o card que recebe a arte). */
+:is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza'])
+  :is(
+    .area-tela[data-aba='ranking'] .ranking-pontuacao,
+    .area-tela:is([data-aba='nota'], [data-aba='meu-pc'], [data-aba='rodadas'], [data-aba='configuracoes']) .tela > section.painel:first-of-type,
+    .area-tela[data-aba='nova-rodada'] .tela > :is(section.painel:first-of-type, .passos),
+    .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+    .area-tela[data-aba='fps'] .fps-tabela-painel
+  ) {
+  position: relative;
+}
+
+/* O espaço em cima pra arte. No Ranking e no FPS vai na grade inteira (os cards lado a lado descem
+   juntos, como no Mangá); nas outras abas, no próprio card. */
+:is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza'])
+  :is(
+    .area-tela[data-aba='ranking'] .ranking-grade,
+    .area-tela:is([data-aba='nota'], [data-aba='meu-pc'], [data-aba='rodadas'], [data-aba='configuracoes']) .tela > section.painel:first-of-type,
+    .area-tela[data-aba='nova-rodada'] .tela > :is(section.painel:first-of-type, .passos),
+    .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+    .area-tela[data-aba='fps'] .fps-corpo
+  ) {
+  margin-top: var(--deco-espaco, 0px);
+}
+
+:is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza'])
+  :is(
+    .area-tela[data-aba='ranking'] .ranking-pontuacao,
+    .area-tela:is([data-aba='nota'], [data-aba='meu-pc'], [data-aba='rodadas'], [data-aba='configuracoes']) .tela > section.painel:first-of-type,
+    .area-tela[data-aba='nova-rodada'] .tela > :is(section.painel:first-of-type, .passos),
+    .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+    .area-tela[data-aba='fps'] .fps-tabela-painel
+  )::before {
+  content: '';
+  position: absolute;
+  top: var(--deco-top, auto);
+  right: var(--deco-direita, auto);
+  bottom: var(--deco-baixo, auto);
+  left: var(--deco-esquerda, auto);
+  width: var(--deco-l);
+  height: var(--deco-a);
+  background: var(--deco) var(--deco-pos, center bottom) / contain no-repeat;
+  opacity: var(--deco-opacidade, 1);
+  transform: var(--deco-giro, none);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------------- */
+/* Garagem: o carrinho em cima da borda do card, cada aba numa cena  */
+/* ---------------------------------------------------------------- */
+[data-tema='garagem'] .area-tela {
+  --deco-espaco: calc(var(--deco-a) - 2px);
+  --deco-top: calc(-1 * var(--deco-a) + 3px);
+  --deco-direita: 32px;
+  --deco-opacidade: 0.92;
+}
+
+/* O chanfro dos cards da Garagem é um clip-path (temas.css), que cortaria o carrinho por fora do card:
+   nas âncoras o recorte ganha a faixa de cima, onde o carrinho fica, e o canto chanfrado continua. */
+[data-tema='garagem']
+  :is(
+    .area-tela[data-aba='ranking'] .ranking-pontuacao,
+    .area-tela:is([data-aba='nota'], [data-aba='meu-pc'], [data-aba='rodadas'], [data-aba='configuracoes']) .tela > section.painel:first-of-type,
+    .area-tela[data-aba='nova-rodada'] .tela > :is(section.painel:first-of-type, .passos),
+    .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+    .area-tela[data-aba='fps'] .fps-tabela-painel
+  ).painel {
+  clip-path: polygon(
+    0 calc(-1 * var(--deco-a) - 8px),
+    100% calc(-1 * var(--deco-a) - 8px),
+    100% 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Ranking: cruzando a chegada, com a bandeira quadriculada. */
+[data-tema='garagem'] .area-tela[data-aba='ranking'] { --deco: url('../assets/temas/carro-chegada.webp'); --deco-l: 190px; --deco-a: 104px; }
+/* Nota: no dinamômetro, medindo. */
+[data-tema='garagem'] .area-tela[data-aba='nota'] { --deco: url('../assets/temas/carro-dinamometro.webp'); --deco-l: 180px; --deco-a: 96px; }
+/* Nova rodada: na largada, fritando o pneu. */
+[data-tema='garagem'] .area-tela[data-aba='nova-rodada'] { --deco: url('../assets/temas/carro-largada.webp'); --deco-l: 210px; --deco-a: 84px; }
+/* Comparar: dois carros lado a lado, num racha (o antes × depois). */
+[data-tema='garagem'] .area-tela[data-aba='comparar'] { --deco: url('../assets/temas/carro-racha.webp'); --deco-l: 200px; --deco-a: 96px; }
+/* FPS estimado: fazendo drift. */
+[data-tema='garagem'] .area-tela[data-aba='fps'] { --deco: url('../assets/temas/carro-drift.webp'); --deco-l: 200px; --deco-a: 100px; }
+/* Meu PC: parado, com o capô aberto (as peças). */
+[data-tema='garagem'] .area-tela[data-aba='meu-pc'] { --deco: url('../assets/temas/carro-capo.webp'); --deco-l: 180px; --deco-a: 104px; }
+/* Rodadas: no elevador da oficina (a revisão de cada rodada). */
+[data-tema='garagem'] .area-tela[data-aba='rodadas'] { --deco: url('../assets/temas/carro-elevador.webp'); --deco-l: 180px; --deco-a: 108px; }
+/* Configurações: levando uma pintura nova (o tema). */
+[data-tema='garagem'] .area-tela[data-aba='configuracoes'] { --deco: url('../assets/temas/carro-pintura.webp'); --deco-l: 210px; --deco-a: 86px; }
+
+/* ---------------------------------------------------------------- */
+/* Cerejeira: uma árvore diferente em cima da borda de cada card     */
+/* ---------------------------------------------------------------- */
+[data-tema='cerejeira'] .area-tela {
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 6px);
+  --deco-direita: 36px;
+  --deco-opacidade: 0.95;
+}
+
+/* Ranking: a cerejeira florida no alto da colina. */
+[data-tema='cerejeira'] .area-tela[data-aba='ranking'] { --deco: url('../assets/temas/cerejeira-colina.webp'); --deco-l: 160px; --deco-a: 124px; }
+/* Nota: o bonsai no vaso. */
+[data-tema='cerejeira'] .area-tela[data-aba='nota'] { --deco: url('../assets/temas/cerejeira-bonsai.webp'); --deco-l: 140px; --deco-a: 112px; }
+/* Nova rodada: a muda com as primeiras flores (o começo). */
+[data-tema='cerejeira'] .area-tela[data-aba='nova-rodada'] { --deco: url('../assets/temas/cerejeira-muda.webp'); --deco-l: 90px; --deco-a: 118px; }
+/* Comparar: duas árvores, uma pequena e uma grande. */
+[data-tema='cerejeira'] .area-tela[data-aba='comparar'] { --deco: url('../assets/temas/cerejeira-dupla.webp'); --deco-l: 190px; --deco-a: 124px; }
+/* FPS estimado: a árvore no vento, as pétalas voando. */
+[data-tema='cerejeira'] .area-tela[data-aba='fps'] { --deco: url('../assets/temas/cerejeira-vento.webp'); --deco-l: 180px; --deco-a: 124px; }
+/* Meu PC: a lanterna de pedra embaixo do galho. */
+[data-tema='cerejeira'] .area-tela[data-aba='meu-pc'] { --deco: url('../assets/temas/cerejeira-lanterna.webp'); --deco-l: 150px; --deco-a: 124px; }
+/* Rodadas: uma fila de árvores no caminho (uma rodada depois da outra). */
+[data-tema='cerejeira'] .area-tela[data-aba='rodadas'] { --deco: url('../assets/temas/cerejeira-caminho.webp'); --deco-l: 180px; --deco-a: 120px; }
+/* Configurações: a árvore refletida no lago. */
+[data-tema='cerejeira'] .area-tela[data-aba='configuracoes'] { --deco: url('../assets/temas/cerejeira-lago.webp'); --deco-l: 180px; --deco-a: 118px; }
+
+/* ---------------------------------------------------------------- */
+/* Natureza: a vinha abraçando um canto ou uma borda do card         */
+/* ---------------------------------------------------------------- */
+[data-tema='natureza'] .area-tela {
+  --deco-opacidade: 0.9;
+}
+
+/* Ranking: a vinha dobrando o canto de cima à esquerda. */
+[data-tema='natureza'] .area-tela[data-aba='ranking'] {
+  --deco: url('../assets/temas/vinha-canto.webp');
+  --deco-l: 170px;
+  --deco-a: 170px;
+  --deco-top: -14px;
+  --deco-esquerda: -14px;
+  --deco-pos: left top;
+}
+
+/* Nota: uma cortina de folhas pendurada no meio da borda de cima (entre a nota e o seletor da rodada). */
+[data-tema='natureza'] .area-tela[data-aba='nota'] {
+  --deco: url('../assets/temas/vinha-cortina.webp');
+  --deco-l: 110px;
+  --deco-a: 128px;
+  --deco-top: -10px;
+  --deco-esquerda: 44%;
+  --deco-pos: center top;
+}
+
+/* Nova rodada: a vinha com o botão de flor crescendo deitada pela borda de cima, no meio (a arte é de
+   pé: girada 90°, a caixa gira em volta do centro, por isso o topo e a esquerda compensam). */
+[data-tema='natureza'] .area-tela[data-aba='nova-rodada'] {
+  --deco: url('../assets/temas/vinha-subindo.webp');
+  --deco-l: 74px;
+  --deco-a: 150px;
+  --deco-top: -88px;
+  --deco-esquerda: calc(42% + 38px);
+  --deco-pos: center;
+  --deco-giro: rotate(-90deg);
+}
+
+/* Comparar: duas vinhas trançadas no espaço vazio acima do card da direita, encostando no canto. */
+[data-tema='natureza'] .area-tela[data-aba='comparar'] {
+  --deco: url('../assets/temas/vinha-tranca.webp');
+  --deco-l: 130px;
+  --deco-a: 130px;
+  --deco-top: -112px;
+  --deco-direita: -6px;
+  --deco-pos: right bottom;
+}
+
+/* FPS estimado: a hera dobrando o canto de baixo à direita da tabela. */
+[data-tema='natureza'] .area-tela[data-aba='fps'] {
+  --deco: url('../assets/temas/vinha-hera.webp');
+  --deco-l: 170px;
+  --deco-a: 170px;
+  --deco-baixo: -14px;
+  --deco-direita: -14px;
+  --deco-pos: right bottom;
+}
+
+/* Meu PC: a vinha enrolada na borda de cima, como num arame, no meio (os botões ficam à direita, em cima). */
+[data-tema='natureza'] .area-tela[data-aba='meu-pc'] {
+  --deco: url('../assets/temas/vinha-espiral.webp');
+  --deco-l: 190px;
+  --deco-a: 76px;
+  --deco-top: -36px;
+  --deco-esquerda: 36%;
+  --deco-pos: center;
+}
+
+/* Rodadas: um ramo florido correndo pelo meio da borda de cima. */
+[data-tema='natureza'] .area-tela[data-aba='rodadas'] {
+  --deco: url('../assets/temas/vinha-flores.webp');
+  --deco-l: 240px;
+  --deco-a: 40px;
+  --deco-top: -20px;
+  --deco-esquerda: 34%;
+  --deco-pos: center;
+}
+
+/* Configurações: a vinha com a samambaia no canto de cima à direita. */
+[data-tema='natureza'] .area-tela[data-aba='configuracoes'] {
+  --deco: url('../assets/temas/vinha-samambaia.webp');
+  --deco-l: 170px;
+  --deco-a: 170px;
+  --deco-top: -14px;
+  --deco-direita: -14px;
+  --deco-pos: right top;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tela cheia do Blender                                             */
+/* ---------------------------------------------------------------- */
+
+/* Mangá: deitada de barriga pra baixo em cima do card "Enquanto roda", jogando no portátil enquanto o
+   bench não acaba, chutando as pernas pra cima e pra baixo. A animação é a 12 desenhos por segundo (o
+   "nos dois" do pedido do usuário, como no Aranhaverso): 60 quadros de um vídeo do Magnific, com tudo que
+   não é perna congelado no 1º quadro, num WebP animado. Parada com movimento reduzido (o do sistema ou o
+   da tela). Pedido do usuário, no lugar da pipoca em vídeo e dos 3 desenhos alternando. */
+[data-tema='manga'] .blender-cartoes > .blender-cartao:last-child {
+  position: relative;
+}
+
+[data-tema='manga'] .blender-cartoes > .blender-cartao:last-child::before {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: calc(100% - 9px);
+  width: 290px;
+  height: 184px;
+  background: url('../assets/temas/mascote-manga-blender-anim.webp') right bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+[data-tema='manga'] .blender-tela.sem-movimento .blender-cartoes > .blender-cartao:last-child::before {
+  background-image: url('../assets/temas/mascote-manga-blender.webp');
+}
+
+/* Garagem, Cerejeira e Natureza: a arte à direita do nome da cena. */
+:is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .blender-centro {
+  position: relative;
+}
+
+:is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .blender-centro::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: max(16px, calc(50% - 600px));
+  width: var(--deco-l);
+  height: min(var(--deco-a), 100%);
+  translate: 0 -50%;
+  background: var(--deco) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Garagem: o carro girando no prato, como um modelo 3D no render. */
+[data-tema='garagem'] .blender-tela {
+  --deco: url('../assets/temas/carro-giro.webp');
+  --deco-l: 260px;
+  --deco-a: 170px;
+}
+
+/* Cerejeira: o galho florido na frente da lua cheia. */
+[data-tema='cerejeira'] .blender-tela {
+  --deco: url('../assets/temas/cerejeira-lua.webp');
+  --deco-l: 240px;
+  --deco-a: 220px;
+}
+
+/* Natureza: a cortina de vinhas. */
+[data-tema='natureza'] .blender-tela {
+  --deco: url('../assets/temas/vinha-mata.webp');
+  --deco-l: 220px;
+  --deco-a: 230px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tema='manga'] .blender-cartoes > .blender-cartao:last-child::before {
+    background-image: url('../assets/temas/mascote-manga-blender.webp');
+  }
+}
+
+/* Telas estreitas: sem as artes (nem o espaço que elas pedem). */
+@media (max-width: 760px) {
+  :is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .area-tela {
+    --deco-espaco: 0px;
+  }
+
+  :is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza'])
+    :is(
+      .area-tela[data-aba='ranking'] .ranking-pontuacao,
+      .area-tela:is([data-aba='nota'], [data-aba='meu-pc'], [data-aba='rodadas'], [data-aba='configuracoes']) .tela > section.painel:first-of-type,
+      .area-tela[data-aba='nova-rodada'] .tela > :is(section.painel:first-of-type, .passos),
+      .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+      .area-tela[data-aba='fps'] .fps-tabela-painel
+    )::before,
+  [data-tema='manga'] .blender-cartoes > .blender-cartao:last-child::before,
+  :is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .blender-centro::after {
+    display: none;
+  }
+}

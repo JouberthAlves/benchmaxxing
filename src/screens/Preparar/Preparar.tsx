@@ -4,12 +4,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useDados } from '../../dados';
 import { ultimaVersaoPrograma } from '../../data/derivados';
+import { bateriaDe } from '../../domain/perfil';
 import type { IdPreparacao, Preparacao } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
 import { usePlataforma } from '../../platform/plataforma';
 import { Desenho } from '../../tutoriais/DesenhoJanela';
 import { BotaoSiteOficial, Caminho, ListaPassos, TextoMarcado } from '../../tutoriais/Tutorial';
 import { cartoesDaPreparar, PASTA_LOG_PADRAO, type CartaoPreparar, type PassoTutorial } from '../../tutoriais/passos';
+import { cartoesPelaBateria, notaBlenderPreparar } from './cartoes';
 import './Preparar.css';
 
 interface Props {
@@ -25,6 +27,8 @@ const SEM_PREPARACAO: Preparacao = { feitos: [], concluida: false };
  * A · "Preparar a bateria" (v0.8.0): tela cheia, sem aba própria. Abre antes da primeira rodada (ao
  * entrar na Nova rodada sem nenhuma rodada salva e sem a preparação concluída) e pelo botão do Meu
  * PC. Um cartão por programa, com o que baixar e o que acertar uma vez só; o estado fica no perfil.
+ * v0.12.0: os cartões seguem a bateria do perfil (na Blender, o HWiNFO e o CrystalDiskMark; o Blender
+ * o app baixa no item dele, na Nova rodada).
  */
 export function Preparar({ aoConcluir, aoPular }: Props) {
   const { perfil, atualizarPerfil } = usePerfil();
@@ -33,7 +37,8 @@ export function Preparar({ aoConcluir, aoPular }: Props) {
   const { rodadas } = useDados();
   const titulo = useRef<HTMLHeadingElement>(null);
   const preparacao = perfil.preparacao ?? SEM_PREPARACAO;
-  const cartoes = cartoesDaPreparar(perfil.jogos);
+  const bateria = bateriaDe(perfil);
+  const cartoes = cartoesPelaBateria(cartoesDaPreparar(perfil.jogos), bateria);
   const prontos = cartoes.filter((c) => preparacao.feitos.includes(c.id)).length;
   const versaoCpuz = ultimaVersaoPrograma(rodadas, 'cpuz');
   const [erroPasta, setErroPasta] = useState('');
@@ -120,6 +125,9 @@ export function Preparar({ aoConcluir, aoPular }: Props) {
           <p className="mudo prep-sub">
             Cada programa com o que baixar e o que acertar uma vez só. Dá pra pular e voltar depois pelo Meu PC.
           </p>
+          {bateria === 'blender' ? (
+            <p className="prep-sub prep-bateria">{notaBlenderPreparar(plataforma.tipo === 'desktop')}</p>
+          ) : null}
         </header>
 
         <section className="painel prep-painel" aria-label="Programas da bateria">
