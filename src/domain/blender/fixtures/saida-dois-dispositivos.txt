@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-12-10T12:30:00",
+    "blender_version": {
+      "label": "4.5.0"
+    },
+    "scene": {
+      "label": "classroom"
+    },
+    "device_info": {
+      "device_type": "OPTIX",
+      "compute_devices": [
+        {
+          "type": "OPTIX",
+          "name": "NVIDIA GeForce RTX 3060",
+          "is_display": true
+        },
+        {
+          "type": "OPTIX",
+          "name": "NVIDIA GeForce RTX 3060"
+        }
+      ],
+      "num_cpu_threads": 16
+    },
+    "stats": {
+      "samples_per_minute": 1234.5
+    }
+  }
+]
