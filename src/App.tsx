@@ -427,7 +427,7 @@ export function App() {
                       Dados de exemplo
                     </Label>
                   </div>
-                  <p className="versao">v{__VERSAO__} · beta</p>
+                  <p className="versao">v{__VERSAO__}</p>
                 </div>
               </nav>
               <main className="area-tela" data-aba={aba}>

@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.15.0)
+# Benchmaxxing: spec (atual: 1.0.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.

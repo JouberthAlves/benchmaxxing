@@ -14,6 +14,23 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-13
+
+Sai o "beta": a base de peças ganha os processadores Intel, o formato dos dados congela e o app passa a ter um site de download público.
+
+### Adicionado
+- **Processadores Intel na base:** 337 modelos de desktop, da 6ª geração ao Core Ultra 200S Plus, com a ficha da Intel (soquete, núcleos, TjMax, TDP, memória e vídeo integrado). 66 deles têm a média pública do CPU-Z Bench 17.01.64, conferida fonte por fonte; os outros entram só com a ficha, e a nota sai do CPU-Z que você roda. Mais 258 vídeos integrados da Intel, 70 com FurMark 2.
+- O app reconhece os nomes que o Windows e o CPU-Z mostram (ex.: "12th Gen Intel(R) Core(TM) i5-12400F"), usa o TjMax da Intel nos avisos, sugere upgrades do mesmo soquete nas dicas com IA e conhece os chipsets Intel na nota da placa-mãe.
+- Site de download: https://jouberthalves.github.io/benchmaxxing-download/
+
+### Mudado
+- **Formatos congelados:** o banco, o `resumo.json` de cada rodada, o perfil e os dados da versão de navegador ficam presos por testes; daqui pra frente um formato só muda com migração que continue lendo os dados da 1.0.
+- A chave das dicas com IA passa a ser cifrada pelas funções novas do Electron (as chaves já salvas continuam valendo).
+- Sai o "beta" do app, do README e do site.
+
+### Corrigido
+- Acabamento do detector do Impeccable em 224 telas: palavra sozinha na última linha dos textos e outros detalhes.
+
 ## [0.15.0] - 2026-12-13
 
 As dicas com IA aceitam outros provedores.
@@ -313,7 +330,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.15.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.15.0...v1.0.0
 [0.15.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...v0.13.0
