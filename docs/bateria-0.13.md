@@ -331,3 +331,58 @@ Em cada passo, anote o que for diferente do esperado.
 11. **Configurações.** Troque o tema com as setas. Esperado: cada tema lido com nome e "selecionado", e o foco
     fica no rádio. Troque a bateria pra Blender e cancele. Esperado: o foco volta pro rádio "Clássica".
 12. **Fim.** Desligue o Narrador (Ctrl + Win + Enter) e apague a rodada de teste em Rodadas.
+
+## Detector do Impeccable (v1.0.0)
+
+**O que rodou.** `npx impeccable detect` 4.13.11 contra a versão de navegador (`localhost:5173`, servidor de
+dev), com o seu ok. Nenhuma chamada de IA. A telemetria ficou desligada pelas variáveis `DO_NOT_TRACK` e
+`IMPECCABLE_NO_TELEMETRY`, sem mudar a configuração do Impeccable.
+- **Boas-vindas** (primeira abertura), pela URL, em 1280 × 800 e 390 × 844 (`--viewport`).
+- **O resto do app** pelo `--cdp`. Um Chrome sem janela, com perfil descartável, foi posto em cada estado e o
+  detector leu a página como estava, sem navegar. Foram 8 abas × 7 temas × "Dados de exemplo" ligado e
+  desligado, em 1280 e 390 px: 224 telas. Mais a "Preparar a bateria" nos 7 temas, nas duas larguras.
+- **Por conta própria**, porque o detector não vê isso:
+  - rolagem lateral a 390 px nas mesmas 112 telas;
+  - texto abaixo de 11 px contando `::before`/`::after` e o `<text>` dos SVGs, na escala da tela.
+
+**O que achou e foi corrigido:**
+- **Palavra sozinha na última linha** (`straggler`), em texto corrido a 390 px. Exemplos: "peças." no
+  Ranking, "concluir." na Nova rodada, "PC." em Rodadas, "detalhes." em Configurações, "nota." no Meu PC e
+  "61,5)." na conta do FPS a 1280 px. Os títulos já usavam `text-wrap: balance`. Agora `p` e `li` usam
+  `text-wrap: pretty` (`tokens.css`). Antes: 48 achados. Depois: 0.
+- **Linha longa demais** (`line-length`). A explicação de cada item da Nota chegava a 90 a 98 letras por
+  linha a 1280 px. Agora fica em `max-width: 60ch` (`Nota.css`). Antes: 11 achados. Depois: 0.
+- **Texto abaixo de 11 px**, achado pela conferência própria. Os microrrótulos em katakana do Mangá ao lado
+  dos títulos tinham 9 px ("スコア", na Nota) e 10,8 px (nas outras telas). Agora têm piso de 11 px
+  (`font-size: max(11px, …)` em `temas.css`).
+- **Teste novo:** `src/styles/leitura.test.ts`, com 6 testes:
+  - `balance` nos títulos e `pretty` no texto corrido;
+  - a medida da Nota em até 65 ch;
+  - nenhum `font-size` em px ou rem abaixo de 11 px nos `.css` de `src/`;
+  - o piso de 11 px nos rótulos em katakana.
+
+**Aceito, e por quê.** Depois das correções sobram estes achados, os mesmos nas duas larguras:
+- **Contraste baixo (`low-contrast`), 18 por largura:**
+  - o "maxx" do logo do Mangá (texto vazado, que o detector lê como #111 sobre #111) e o mesmo logo na
+    miniatura de Configurações. É logotipo, isento;
+  - o carimbo 桜 da Cerejeira, com 3,5:1. É ideograma decorativo (`aria-hidden`) e, em 22 px semibold, é texto
+    grande: passaria mesmo assim (≥ 3:1).
+  Os dois já estavam aceitos na seção 5.
+- **Escolhas de desenho dos temas**, não defeitos:
+  - `side-tab`: o fio da aba ativa, o fio do passo atual e a borda à esquerda dos avisos;
+  - `gradient-text`: os logos dos temas e as miniaturas deles;
+  - `repeating-stripes-gradient`, `radial-halo` e `cream-palette`: a trama e o papel bege do Mangá, a
+    fibra da Garagem e o halo da Natureza;
+  - `nested-cards`: a caixa "o que mudou" e o aviso dentro do card do passo.
+- **Cursor piscando (`blinking-cursor`)**, na boas-vindas. É o cursor do campo das iniciais (InputOTP), um
+  campo de verdade: só aparece com foco e para com o movimento reduzido.
+- **Logo das miniaturas de tema** em 10,8 px a 390 px (Configurações). É logotipo de amostra, `aria-hidden`.
+
+**Resultado.** Nenhum achado de texto abaixo de 11 px pelo detector. Nenhuma tela com rolagem lateral a
+390 px (0 de 112). As 224 telas, a boas-vindas e a "Preparar a bateria" estão sem achado que não seja um dos
+aceitos acima.
+
+**O que não foi coberto.**
+- Os diálogos abertos (jogos, troca de bateria, excluir) e a tela cheia do Blender não passaram pelo
+  detector.
+- Com "Dados de exemplo" desligado, as telas foram lidas vazias, sem rodadas salvas.

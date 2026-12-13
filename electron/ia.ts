@@ -11,6 +11,12 @@
  * cifrado (`chave-<provedor>.bin`; o `chave.bin` da 0.14.0 vira o da Anthropic) e o seu adaptador
  * (iaAnthropic.ts, iaOpenai.ts, iaGoogle.ts). O resto é um só: a conferência do contexto, um pedido por
  * vez entre todos, o cancelamento, o log só com rótulos e as frases.
+ *
+ * v1.0.0: a chave passa pelas chamadas assíncronas do `safeStorage` (`isAsyncEncryptionAvailable`,
+ * `encryptStringAsync`, `decryptStringAsync`); as síncronas estão obsoletas no Electron. O que a 0.14/0.15
+ * cifrou com o `encryptString` abre no `decryptStringAsync` (a documentação do Electron garante), então
+ * não há caminho de leitura antigo; quando a decifragem diz `shouldReEncrypt`, a chave é cifrada de novo
+ * e regravada (`recifrarSePreciso`).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,6 +52,12 @@ export {
 } from './iaAnthropic';
 export { MAX_TOKENS_DICAS, TEMPO_LIMITE_IA_MS, TENTATIVAS_IA, type FalhaIa } from './iaComum';
 
+/**
+ * v1.0.0: a pasta das chaves da IA, dentro do `userData`. Congelada (formatos.test.ts): trocar o nome
+ * perde as chaves salvas na 1.0.
+ */
+export const PASTA_IA = 'ia';
+
 /** v0.14.0: o nome do arquivo da chave cifrada da 0.14.0 (só da Anthropic). v0.15.0: migra pro `arquivoDaChave`. */
 export const ARQUIVO_CHAVE = 'chave.bin';
 
@@ -64,11 +76,16 @@ const FORMA_CHAVE = /^[\x21-\x7E]{20,300}$/;
 export const ERROS_IA = ERROS_POR_PROVEDOR.anthropic;
 export { ERROS_POR_PROVEDOR } from './iaComum';
 
-/** v0.14.0: o pedaço do `safeStorage` do Electron que a chave usa (o main passa o de verdade). */
+/**
+ * v0.14.0: o pedaço do `safeStorage` do Electron que a chave usa (o main passa o de verdade). v1.0.0: só
+ * as chamadas assíncronas (as síncronas estão obsoletas); o `decryptStringAsync` abre também o que o
+ * `encryptString` síncrono cifrou.
+ */
 export interface CofreChave {
-  isEncryptionAvailable(): boolean;
-  encryptString(texto: string): Buffer;
-  decryptString(cifrado: Buffer): string;
+  isAsyncEncryptionAvailable(): Promise<boolean>;
+  encryptStringAsync(texto: string): Promise<Buffer>;
+  /** `shouldReEncrypt`: a chave do sistema mudou (ou há uma melhor) e o dado deve ser cifrado de novo. */
+  decryptStringAsync(cifrado: Buffer): Promise<{ shouldReEncrypt: boolean; result: string }>;
 }
 
 /** v0.14.0: o fim do `ia:salvarChave` que vai pra tela (a plataforma lança a frase quando não deu). */
@@ -92,8 +109,8 @@ export interface OpcoesCanaisIa {
 /** v0.14.0: o que os canais da IA fazem (o main registra; os testes chamam direto). v0.15.0: por provedor. */
 export interface CanaisIa {
   /** A chave de cada provedor (sem a chave: só se há e os 4 últimos caracteres). */
-  status(): StatusIaPorProvedor;
-  salvarChave(provedor: ProvedorIa, dado: unknown): FimSalvarChaveIa;
+  status(): Promise<StatusIaPorProvedor>;
+  salvarChave(provedor: ProvedorIa, dado: unknown): Promise<FimSalvarChaveIa>;
   removerChave(provedor: ProvedorIa): void;
   testarChave(provedor: ProvedorIa): Promise<FimTesteChaveIa>;
   pedirDicas(provedor: ProvedorIa, dado: unknown): Promise<FimDicasIa>;
@@ -105,6 +122,37 @@ export interface CanaisIa {
 
 function ehErroDeArquivoInexistente(erro: unknown): boolean {
   return (erro as { code?: unknown } | null)?.code === 'ENOENT';
+}
+
+/** v1.0.0: erro do fs (tem `code` em texto, como ENOENT ou EPERM): esse pode ir pro log; o da cifra, não. */
+function ehErroDoDisco(erro: unknown): boolean {
+  return typeof (erro as { code?: unknown } | null)?.code === 'string';
+}
+
+/** v1.0.0: a cifra do sistema está disponível? Erro na pergunta conta como não. */
+async function cifraDisponivel(cofre: CofreChave): Promise<boolean> {
+  try {
+    return await cofre.isAsyncEncryptionAvailable();
+  } catch {
+    return false;
+  }
+}
+
+/** v1.0.0: grava o cifrado pelo temporário (o arquivo da chave nunca fica pela metade). Síncrono de propósito. */
+function gravarCifrado(pasta: string, arquivo: string, cifrado: Buffer): void {
+  const temporario = `${arquivo}.tmp`;
+  try {
+    fs.mkdirSync(pasta, { recursive: true });
+    fs.writeFileSync(temporario, cifrado, { mode: 0o600 });
+    fs.renameSync(temporario, arquivo);
+  } catch (erro) {
+    try {
+      fs.rmSync(temporario, { force: true });
+    } catch {
+      // Não havia temporário.
+    }
+    throw erro;
+  }
 }
 
 /** v0.15.0: o status de uma chave que não está salva. */
@@ -152,12 +200,37 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
     return provedor === 'anthropic' ? [novo, path.join(pasta, ARQUIVO_CHAVE)] : [novo];
   }
 
+  /**
+   * v1.0.0: o `decryptStringAsync` pediu pra cifrar de novo (a chave do sistema mudou): cifra com o
+   * `encryptStringAsync` e regrava no mesmo arquivo. Só grava se o arquivo ainda é o que foi lido: um
+   * salvar ou remover que aconteceu no meio (durante o `await`) vale, e a chave velha não volta. Se não
+   * der, a chave segue valendo como estava (abre do mesmo jeito) e fica só o rótulo no log.
+   */
+  async function recifrarSePreciso(provedor: ProvedorIa, arquivo: string, lido: Buffer, chave: string): Promise<void> {
+    try {
+      const cifrado = await cofre.encryptStringAsync(chave);
+      // Daqui até o rename tudo é síncrono: nada de outro canal entra entre a conferência e a gravação.
+      let atual: Buffer;
+      try {
+        atual = fs.readFileSync(arquivo);
+      } catch {
+        return;
+      }
+      if (!atual.equals(lido)) return;
+      gravarCifrado(pasta, arquivo, cifrado);
+      registrar(`ia: chave cifrada de novo (${provedor})`);
+    } catch (erro) {
+      // O erro do fs (caminho com ~) não traz a chave; o da cifra não ajuda e fica de fora.
+      registrar(`ia: não deu pra cifrar a chave de novo (${provedor})`, ehErroDoDisco(erro) ? erro : undefined);
+    }
+  }
+
   /** A chave salva do provedor, decifrada; null sem chave ou quando o arquivo não abre (de outro usuário, estragado). */
-  function lerChave(provedor: ProvedorIa): string | null {
-    let cifrado: Buffer | null = null;
+  async function lerChave(provedor: ProvedorIa): Promise<string | null> {
+    let lido: { arquivo: string; cifrado: Buffer } | null = null;
     for (const arquivo of arquivosDe(provedor)) {
       try {
-        cifrado = fs.readFileSync(arquivo);
+        lido = { arquivo, cifrado: fs.readFileSync(arquivo) };
         break;
       } catch (erro) {
         if (!ehErroDeArquivoInexistente(erro)) {
@@ -166,29 +239,36 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
         }
       }
     }
-    if (!cifrado) return null;
+    if (!lido) return null;
+    if (!(await cifraDisponivel(cofre))) {
+      registrar(`ia: a chave (${provedor}) está salva, mas a cifra do sistema não está disponível`);
+      return null;
+    }
+    let aberto: { shouldReEncrypt: boolean; result: string };
     try {
-      if (!cofre.isEncryptionAvailable()) {
-        registrar(`ia: a chave (${provedor}) está salva, mas a cifra do sistema não está disponível`);
-        return null;
-      }
-      const chave = cofre.decryptString(cifrado);
-      if (FORMA_CHAVE.test(chave)) return chave;
-      registrar(`ia: a chave salva (${provedor}) não tem a forma de uma chave`);
+      aberto = await cofre.decryptStringAsync(lido.cifrado);
     } catch {
       // Sem o erro no log: o da decifragem não ajuda e não precisa ir pra lá.
       registrar(`ia: a chave salva (${provedor}) não abriu (cifrada por outro usuário do Windows ou arquivo estragado)`);
+      return null;
     }
-    return null;
+    const chave = typeof aberto?.result === 'string' ? aberto.result : '';
+    if (!FORMA_CHAVE.test(chave)) {
+      registrar(`ia: a chave salva (${provedor}) não tem a forma de uma chave`);
+      return null;
+    }
+    if (aberto.shouldReEncrypt === true) await recifrarSePreciso(provedor, lido.arquivo, lido.cifrado, chave);
+    return chave;
   }
 
-  function statusDe(provedor: ProvedorIa): StatusIa {
-    const chave = lerChave(provedor);
+  async function statusDe(provedor: ProvedorIa): Promise<StatusIa> {
+    const chave = await lerChave(provedor);
     return chave ? { chaveSalva: true, final: chave.slice(-4) } : SEM_CHAVE;
   }
 
-  function status(): StatusIaPorProvedor {
-    return Object.fromEntries(IDS_PROVEDORES_IA.map((p) => [p, statusDe(p)])) as StatusIaPorProvedor;
+  async function status(): Promise<StatusIaPorProvedor> {
+    const lista = await Promise.all(IDS_PROVEDORES_IA.map(async (p) => [p, await statusDe(p)] as const));
+    return Object.fromEntries(lista) as StatusIaPorProvedor;
   }
 
   /**
@@ -203,12 +283,17 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
   ): Promise<T> {
     const erros = ERROS_POR_PROVEDOR[provedor];
     if (emAndamento) return falhou(erros.ocupado, false);
-    const chave = lerChave(provedor);
-    if (!chave) return falhou(erros.semChave, false);
-    const adaptador = adaptadores[provedor];
+    // v1.0.0: a vez é tomada antes de ler a chave (agora assíncrono): outro pedido no meio já sai ocupado.
     const controle = new AbortController();
     emAndamento = controle;
+    const adaptador = adaptadores[provedor];
     try {
+      const chave = await lerChave(provedor);
+      if (!chave) return falhou(erros.semChave, false);
+      if (controle.signal.aborted) {
+        registrar(`ia: ${rotulo} (${provedor}) cancelado`);
+        return falhou(erros.cancelado, true);
+      }
       const { fim, tipo } = await executar(adaptador, chave, controle.signal);
       if (controle.signal.aborted) {
         registrar(`ia: ${rotulo} (${provedor}) cancelado`);
@@ -233,7 +318,7 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
   return {
     status,
 
-    salvarChave(provedor, dado) {
+    async salvarChave(provedor, dado) {
       if (!ehProvedorIa(provedor)) return { ok: false, erro: ERROS_IA.provedor };
       const erros = ERROS_POR_PROVEDOR[provedor];
       const chave = typeof dado === 'string' ? dado.trim() : '';
@@ -242,31 +327,24 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
         const deOutro = PROVEDORES_IA[provedor].prefixosDeOutro.some((p) => chave.startsWith(p));
         return { ok: false, erro: deOutro ? erros.chaveDeOutro : erros.chaveMalFormada };
       }
-      let disponivel: boolean;
-      try {
-        disponivel = cofre.isEncryptionAvailable();
-      } catch {
-        disponivel = false;
-      }
-      if (!disponivel) {
+      if (!(await cifraDisponivel(cofre))) {
         registrar(`ia: chave não salva (${provedor}, safeStorage indisponível)`);
         return { ok: false, erro: erros.semCifra };
       }
       const arquivo = path.join(pasta, arquivoDaChave(provedor));
-      const temporario = `${arquivo}.tmp`;
+      let cifrado: Buffer;
       try {
-        const cifrado = cofre.encryptString(chave);
-        fs.mkdirSync(pasta, { recursive: true });
-        fs.writeFileSync(temporario, cifrado, { mode: 0o600 });
-        fs.renameSync(temporario, arquivo);
+        cifrado = await cofre.encryptStringAsync(chave);
+      } catch {
+        // Sem o erro da cifra no log: não ajuda e não precisa ir pra lá.
+        registrar(`ia: chave não salva (${provedor}, a cifra falhou)`);
+        return { ok: false, erro: erros.naoSalvou };
+      }
+      try {
+        gravarCifrado(pasta, arquivo, cifrado);
       } catch (erro) {
         // O erro do fs (com o caminho, que o log troca por ~) não traz a chave: ela só existe cifrada no disco.
         registrar(`ia: chave não salva (${provedor})`, erro);
-        try {
-          fs.rmSync(temporario, { force: true });
-        } catch {
-          // Não havia temporário.
-        }
         return { ok: false, erro: erros.naoSalvou };
       }
       if (provedor === 'anthropic') {
@@ -278,7 +356,7 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
         }
       }
       registrar(`ia: chave salva (${provedor})`);
-      return { ok: true, status: { ...status(), [provedor]: { chaveSalva: true, final: chave.slice(-4) } } };
+      return { ok: true, status: { ...(await status()), [provedor]: { chaveSalva: true, final: chave.slice(-4) } } };
     },
 
     removerChave(provedor) {
@@ -355,7 +433,7 @@ export function registrarCanaisIa<E>(
   });
   ipc.handle(CANAIS.iaSalvarChave, (evento, provedor, chave) => {
     conferirRemetente(evento, 'ia:salvarChave');
-    if (!ehProvedorIa(provedor)) return { ok: false, erro: ERROS_IA.provedor };
+    if (!ehProvedorIa(provedor)) return Promise.resolve({ ok: false, erro: ERROS_IA.provedor });
     return canais.salvarChave(provedor, chave);
   });
   ipc.handle(CANAIS.iaRemoverChave, (evento, provedor) => {

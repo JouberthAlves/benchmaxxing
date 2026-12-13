@@ -1,0 +1,76 @@
+{
+  "id": "1d2e3f40-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+  "data": "2026-12-05T20:15:44.901-03:00",
+  "nome": "Rodada 1",
+  "condicoes": {
+    "gabineteFechado": true,
+    "planoEnergia": "Equilibrado",
+    "versaoDriverGpu": "Adrenalin 25.11.1",
+    "perfilBios": "Padrão",
+    "programasFechados": true
+  },
+  "resultados": [
+    {
+      "bench": "cpuz",
+      "origem": "digitado",
+      "valores": {
+        "single": 641,
+        "multi": 6020
+      }
+    }
+  ],
+  "completa": false,
+  "mudancas": {
+    "tipo": "linhaDeBase"
+  },
+  "pecas": {
+    "cpu": {
+      "tipo": "cpu",
+      "nome": "Ryzen 7 5700X",
+      "detalhes": {
+        "núcleos": "8 núcleos, 16 threads"
+      },
+      "baseId": "amd-ryzen-7-5700x"
+    },
+    "gpu": {
+      "tipo": "gpu",
+      "nome": "Radeon RX 9060 XT 16 GB",
+      "detalhes": {
+        "memória": "16 GB"
+      },
+      "baseId": "amd-radeon-rx-9060-xt-16gb"
+    },
+    "placa": null,
+    "fonte": null,
+    "ram": {
+      "gb": 16,
+      "mhz": 3200,
+      "modulos": 2,
+      "ddr": "DDR4"
+    },
+    "armazenamento": [
+      {
+        "nome": "SSD Sem Marca 480 GB",
+        "tipo": "SATA SSD",
+        "gb": 480
+      }
+    ]
+  },
+  "dicasIa": {
+    "modelo": "claude-opus-5-5",
+    "data": "2026-12-05T20:20:03.117-03:00",
+    "resposta": {
+      "itens": [
+        {
+          "titulo": "Só o CPU-Z foi medido",
+          "viu": "A rodada tem só o CPU-Z.",
+          "porque": "Sem os outros testes não dá pra comparar as peças.",
+          "fazer": "Rode a bateria inteira na próxima rodada.",
+          "confianca": "alta"
+        }
+      ],
+      "gargalo": null,
+      "upgrade": null
+    }
+  }
+}

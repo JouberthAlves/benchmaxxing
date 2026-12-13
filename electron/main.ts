@@ -57,10 +57,20 @@ import {
 } from './arquivos';
 import { acharFurmark, matarArvoreAgora, rodarFurmark } from './benchs';
 import { criarCanaisBlender, registrarCanaisBlender, type CanaisBlender } from './blender';
-import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
+import {
+  abrirBanco,
+  ARQUIVO_BANCO,
+  LIMITE_PERFIL_BYTES,
+  lerPerfil,
+  limparPerfil,
+  migrar,
+  PASTA_BANCO,
+  salvarPerfil,
+  VERSAO_BANCO,
+} from './banco';
 import { CANAIS } from './canais';
 import { lerCondicoesDoPc } from './condicoes';
-import { criarCanaisIa, registrarCanaisIa, type CanaisIa } from './ia';
+import { criarCanaisIa, PASTA_IA, registrarCanaisIa, type CanaisIa } from './ia';
 import {
   conferirPedidoPdf,
   conferirTextoMd,
@@ -94,6 +104,7 @@ import {
   descreverErroFs,
   excluirRodada,
   listarRodadas,
+  PASTA_RODADAS,
   pastaDaRodada,
   salvarRodada,
 } from './rodadas';
@@ -143,7 +154,7 @@ let canaisIa: CanaisIa | null = null;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
-  return path.join(app.getPath('userData'), 'rodadas');
+  return path.join(app.getPath('userData'), PASTA_RODADAS);
 }
 
 /** "Windows 11 Pro (10.0.26300)": `os.version()` e `os.release()`. */
@@ -188,7 +199,7 @@ function origem(evento: IpcMainInvokeEvent) {
 }
 
 function abrirOBanco(): void {
-  const caminho = path.join(app.getPath('userData'), 'dados', 'benchmaxxing.db');
+  const caminho = path.join(app.getPath('userData'), PASTA_BANCO, ARQUIVO_BANCO);
   let db: DatabaseSync | null = null;
   try {
     db = abrirBanco(caminho);
@@ -622,9 +633,10 @@ function registrarIpcBlender(): void {
  * com a `conferirRemetente` daqui. A chave fica cifrada pelo `safeStorage` em `userData/ia` e só é lida
  * na hora do pedido; nunca volta pra tela nem vai pro log. v0.15.0: uma chave por provedor (`chave-<provedor>.bin`;
  * o `chave.bin` da 0.14.0 vira o da Anthropic ao criar os canais) e o provedor conferido em cada canal.
+ * v1.0.0: ia.ts usa só as chamadas assíncronas do `safeStorage` (as síncronas estão obsoletas no Electron).
  */
 function registrarIpcIa(): void {
-  const ia = criarCanaisIa({ pasta: path.join(app.getPath('userData'), 'ia'), cofre: safeStorage, registrar });
+  const ia = criarCanaisIa({ pasta: path.join(app.getPath('userData'), PASTA_IA), cofre: safeStorage, registrar });
   canaisIa = ia;
   registrarCanaisIa(ipcMain, conferirRemetente, ia);
 }

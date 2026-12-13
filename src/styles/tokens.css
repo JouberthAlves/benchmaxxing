@@ -369,6 +369,13 @@ h4 {
   text-wrap: balance;
 }
 
+/* v1.0.0: texto corrido sem uma palavra sozinha na última linha (detector do Impeccable, "straggler",
+   a 390 px: "peças.", "concluir.", "PC."…). O "pretty" só refaz a quebra das últimas linhas. */
+p,
+li {
+  text-wrap: pretty;
+}
+
 strong,
 b {
   font-weight: 600;

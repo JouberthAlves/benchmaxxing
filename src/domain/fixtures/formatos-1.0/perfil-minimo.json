@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "iniciais": "MRS",
+  "boasVindasConcluida": true,
+  "specs": {
+    "cpu": {
+      "tipo": "cpu",
+      "nome": "Ryzen 7 5700X",
+      "detalhes": {
+        "núcleos": "8 núcleos, 16 threads"
+      },
+      "baseId": "amd-ryzen-7-5700x"
+    },
+    "gpu": {
+      "tipo": "gpu",
+      "nome": "Radeon RX 9060 XT 16 GB",
+      "detalhes": {
+        "memória": "16 GB"
+      },
+      "baseId": "amd-radeon-rx-9060-xt-16gb"
+    },
+    "placa": null,
+    "fonte": null,
+    "ram": {
+      "gb": 16,
+      "mhz": 3200,
+      "modulos": 2,
+      "ddr": "DDR4"
+    },
+    "armazenamento": [
+      {
+        "nome": "SSD Sem Marca 480 GB",
+        "tipo": "SATA SSD",
+        "gb": 480
+      }
+    ]
+  },
+  "jogos": []
+}

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { APIConnectionError, APIConnectionTimeoutError, APIError, APIUserAbortError } from 'openai';
 import type { Response as RespostaOpenai, ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ERRO_FORMATO_IA, esquemaDoProvedor, LIMITES_IA, mensagemDoContexto, SISTEMA_DICAS } from '../src/domain/ia';
 import { cofreFalso, contextoIa, RESPOSTA } from './fixtures/ia';
 import { criarCanaisIa, ERROS_POR_PROVEDOR } from './ia';
@@ -91,7 +91,7 @@ function clienteFalso(responder: (c: Chamada) => Promise<unknown> | unknown) {
   return { fabrica, chamadas };
 }
 
-function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown) {
+async function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'bmx-ia-openai-'));
   pastas.push(pasta);
   const log: string[] = [];
@@ -105,7 +105,7 @@ function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown) {
     },
     registrar: (evento, erro) => log.push(`${evento}${erro === undefined ? '' : ` | ${String(erro)}`}`),
   });
-  expect(canais.salvarChave('openai', CHAVE)).toMatchObject({ ok: true });
+  expect(await canais.salvarChave('openai', CHAVE)).toMatchObject({ ok: true });
   return { canais, chamadas, log };
 }
 
@@ -225,7 +225,7 @@ describe('OpenAI: fimOpenai (a resposta vira o fim conferido)', () => {
 
 describe('OpenAI: os canais com o cliente falso', () => {
   it('sucesso: a chave só no cliente, o pedido da OpenAI, a resposta conferida e o provedor no fim', async () => {
-    const { canais, chamadas, log } = canaisProntos(() => resposta());
+    const { canais, chamadas, log } = await canaisProntos(() => resposta());
     const ctx = contextoIa();
     const fim = await canais.pedirDicas('openai', ctx);
     expect(fim).toEqual({ ok: true, provedor: 'openai', modelo: 'gpt-6.3-astra-2026-11-20', resposta: { ...RESPOSTA, upgrade: null } });
@@ -245,7 +245,7 @@ describe('OpenAI: os canais com o cliente falso', () => {
       [new APIConnectionError({ message: `falhou com ${CHAVE}` }), ERROS.semInternet],
       [new APIConnectionTimeoutError(), ERROS.demorou],
     ] as const) {
-      const { canais, log } = canaisProntos(() => {
+      const { canais, log } = await canaisProntos(() => {
         throw erro;
       });
       expect(await canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: frase });
@@ -259,20 +259,21 @@ describe('OpenAI: os canais com o cliente falso', () => {
     const recusa = resposta({
       output: [{ type: 'message', id: 'm', role: 'assistant', status: 'completed', content: [{ type: 'refusal', refusal: 'Não.' }] }],
     });
-    expect(await canaisProntos(() => recusa).canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERROS.recusa });
-    expect(await canaisProntos(() => resposta({}, '{"itens"')).canais.pedirDicas('openai', contextoIa())).toEqual({
+    expect(await (await canaisProntos(() => recusa)).canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERROS.recusa });
+    expect(await (await canaisProntos(() => resposta({}, '{"itens"'))).canais.pedirDicas('openai', contextoIa())).toEqual({
       ok: false,
       erro: ERRO_FORMATO_IA,
     });
     const cortada = resposta({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' } }, '');
-    expect(await canaisProntos(() => cortada).canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+    expect(await (await canaisProntos(() => cortada)).canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
   });
 
   it('cancelar: sai como cancelado, com o sinal abortado no cliente, e libera a vez', async () => {
     let vez = 0;
-    const { canais, chamadas } = canaisProntos((c) => (vez++ === 0 ? esperarCancelar(c) : resposta()));
+    const { canais, chamadas } = await canaisProntos((c) => (vez++ === 0 ? esperarCancelar(c) : resposta()));
     const pedido = canais.pedirDicas('openai', contextoIa());
-    await Promise.resolve();
+    // v1.0.0: a chave é lida de forma assíncrona antes do cliente; espera o pedido chegar nele.
+    await vi.waitFor(() => expect(chamadas).toHaveLength(1));
     canais.cancelar();
     expect(await pedido).toEqual({ ok: false, erro: ERROS.cancelado, cancelado: true });
     expect(chamadas[0].signal.aborted).toBe(true);
@@ -280,10 +281,10 @@ describe('OpenAI: os canais com o cliente falso', () => {
   });
 
   it('testar a chave: lê o modelo das dicas (não gera texto)', async () => {
-    const { canais, chamadas } = canaisProntos(() => ({ id: MODELO_OPENAI, object: 'model', created: 0, owned_by: 'openai' }));
+    const { canais, chamadas } = await canaisProntos(() => ({ id: MODELO_OPENAI, object: 'model', created: 0, owned_by: 'openai' }));
     expect(await canais.testarChave('openai')).toEqual({ ok: true });
     expect(chamadas).toEqual([expect.objectContaining({ tipo: 'modelo', modelo: 'gpt-6.3-astra', chave: CHAVE })]);
-    const { canais: sem } = canaisProntos(() => {
+    const { canais: sem } = await canaisProntos(() => {
       throw erroApi(404);
     });
     expect(await sem.testarChave('openai')).toEqual({ ok: false, erro: ERROS.semPermissao });

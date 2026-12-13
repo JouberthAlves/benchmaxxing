@@ -1,0 +1,254 @@
+{
+  "id": "5b0c3e7a-9d41-4f2e-8a61-2c7f0d93b4e1",
+  "data": "2026-12-10T21:42:07.512-03:00",
+  "nome": "Rodada 3 · depois do XMP",
+  "condicoes": {
+    "gabineteFechado": true,
+    "planoEnergia": "Alto desempenho",
+    "versaoDriverGpu": "Adrenalin 25.12.1",
+    "perfilBios": "XMP ligado",
+    "ambienteC": 24.5,
+    "programasFechados": true,
+    "windows": "Windows 11 Pro 25H2 (build 26200.7462)",
+    "versoesProgramas": {
+      "hwinfo": "8.36",
+      "cpuz": "2.17",
+      "furmark2": "2.9.0",
+      "crystaldiskmark": "9.0.1"
+    }
+  },
+  "resultados": [
+    {
+      "bench": "hwinfo",
+      "origem": "importado",
+      "valores": {
+        "tempMaxCpu": 81,
+        "tempMaxGpu": 74,
+        "pptMaxCpu": 76,
+        "potMaxGpu": 160,
+        "tempMinCpu": -1.5
+      },
+      "arquivo": "sensores.csv",
+      "serie": [
+        {
+          "t": 0,
+          "cpuUso": 3.2,
+          "gpuUso": 98.5,
+          "tempCpu": 70,
+          "tempGpu": 64,
+          "hotspot": 81.2,
+          "pptCpu": 74.1,
+          "potGpu": 158.9,
+          "tempDiscoMax": null,
+          "estrangCpu": false
+        },
+        {
+          "t": 2,
+          "cpuUso": 100,
+          "gpuUso": 98.5,
+          "tempCpu": 72,
+          "tempGpu": 64,
+          "hotspot": 81.2,
+          "pptCpu": 74.1,
+          "potGpu": 158.9,
+          "tempDiscoMax": null,
+          "estrangCpu": false
+        },
+        {
+          "t": 4,
+          "cpuUso": 100,
+          "gpuUso": 98.5,
+          "tempCpu": 74,
+          "tempGpu": 64,
+          "hotspot": 81.2,
+          "pptCpu": 74.1,
+          "potGpu": 158.9,
+          "tempDiscoMax": null,
+          "estrangCpu": true
+        }
+      ],
+      "trechos": [
+        {
+          "teste": "parado",
+          "inicio": 0,
+          "fim": 2,
+          "confianca": "alta"
+        },
+        {
+          "teste": "cpuz",
+          "inicio": 2,
+          "fim": 4,
+          "confianca": "baixa"
+        }
+      ]
+    },
+    {
+      "bench": "cpuz",
+      "origem": "digitado",
+      "valores": {
+        "single": 648,
+        "multi": 6105
+      }
+    },
+    {
+      "bench": "furmark2",
+      "origem": "importado",
+      "valores": {
+        "pontos": 11620,
+        "fpsMedio": 194
+      },
+      "arquivo": "furmark2.csv"
+    },
+    {
+      "bench": "crystaldiskmark",
+      "origem": "importado",
+      "valores": {
+        "leituraSeq": 5945,
+        "escritaSeq": 5213,
+        "leitura4k": 72.5,
+        "escrita4k": 180
+      },
+      "arquivo": "cdm.txt"
+    }
+  ],
+  "completa": true,
+  "jogos": [
+    {
+      "jogoId": "cyberpunk-2077",
+      "nome": "Cyberpunk 2077",
+      "origem": "importado",
+      "resolucao": "1080p",
+      "preset": "Alto",
+      "fpsMedio": 104.3,
+      "low1": 79.1,
+      "low01": 65,
+      "minimo": 59,
+      "arquivo": "summary.json",
+      "presetDoArquivo": "High",
+      "rayTracing": false
+    },
+    {
+      "jogoId": "counter-strike-2",
+      "nome": "Counter-Strike 2",
+      "origem": "digitado",
+      "resolucao": "1440p",
+      "preset": "Muito alto",
+      "fpsMedio": 210,
+      "low1": 130,
+      "low01": 101,
+      "minimo": 87
+    }
+  ],
+  "mudancas": {
+    "tipo": "lista",
+    "itens": [
+      {
+        "tipo": "overclockBios",
+        "pecas": [
+          "ram"
+        ],
+        "detalhes": "XMP ligado na BIOS"
+      },
+      {
+        "tipo": "limpeza",
+        "pecas": [
+          "gpu",
+          "fans"
+        ]
+      }
+    ]
+  },
+  "pecas": {
+    "cpu": {
+      "tipo": "cpu",
+      "nome": "Ryzen 7 5700X",
+      "detalhes": {
+        "núcleos": "8 núcleos, 16 threads"
+      },
+      "baseId": "amd-ryzen-7-5700x"
+    },
+    "gpu": {
+      "tipo": "gpu",
+      "nome": "Radeon RX 9060 XT 16 GB",
+      "detalhes": {
+        "memória": "16 GB",
+        "deviceId": "1002:7590"
+      },
+      "baseId": "amd-radeon-rx-9060-xt-16gb"
+    },
+    "placa": {
+      "tipo": "placa",
+      "nome": "B550M-A PRO",
+      "detalhes": {
+        "chipset": "B550"
+      }
+    },
+    "fonte": {
+      "watts": 600,
+      "certificacao": "80 Plus"
+    },
+    "ram": {
+      "gb": 32,
+      "mhz": 3200,
+      "modulos": 2,
+      "ddr": "DDR4"
+    },
+    "armazenamento": [
+      {
+        "nome": "Kingston NV3 1 TB",
+        "tipo": "NVMe",
+        "gb": 1000,
+        "baseId": "kingston-nv3-1tb"
+      },
+      {
+        "nome": "SSD Sem Marca 480 GB",
+        "tipo": "SATA SSD",
+        "gb": 480
+      }
+    ]
+  },
+  "bateria": "classica",
+  "ressalvas": [
+    "condicoes-diferentes"
+  ],
+  "dicasIa": {
+    "modelo": "gpt-6.3-astra",
+    "data": "2026-12-10T21:50:12.004-03:00",
+    "provedor": "openai",
+    "resposta": {
+      "itens": [
+        {
+          "titulo": "Processador encostando no limite",
+          "viu": "A CPU chegou a 81 °C no CPU-Z.",
+          "porque": "Perto do limite o clock cai.",
+          "fazer": "Confira a curva dos fans na BIOS.",
+          "confianca": "media"
+        }
+      ],
+      "gargalo": {
+        "peca": "gpu",
+        "explicacao": "A placa de vídeo fica em 98% de uso nos jogos."
+      },
+      "upgrade": {
+        "id": "amd-ryzen-7-5800x3d",
+        "motivo": "Mesmo soquete, nota maior nos jogos."
+      }
+    }
+  },
+  "arquivos": {
+    "hwinfo": [
+      "sensores.csv"
+    ],
+    "furmark2": [
+      "furmark2.csv"
+    ],
+    "crystaldiskmark": [
+      "cdm.txt"
+    ],
+    "jogo:cyberpunk-2077": [
+      "summary.json",
+      "frames.csv"
+    ]
+  },
+  "versaoApp": "1.0.0"
+}

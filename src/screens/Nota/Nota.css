@@ -166,6 +166,8 @@
 }
 
 .nota-item-expl {
+  /* v1.0.0: linha de leitura abaixo de 80 letras (detector do Impeccable: 90 a 98 a 1280 px). */
+  max-width: 60ch;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }

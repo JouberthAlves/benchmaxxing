@@ -9,8 +9,19 @@ import { DatabaseSync } from 'node:sqlite';
 import { limparAvisosDispensados, limparSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
 import type { Perfil, Preparacao } from '../src/domain/tipos';
 
-/** Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`). */
-const MIGRACOES: readonly string[] = [
+/**
+ * v1.0.0: onde o banco fica, dentro do `userData`: `dados/benchmaxxing.db`. Congelado (formatos.test.ts):
+ * trocar o nome abre um banco novo e vazio, e o perfil e as rodadas da pessoa ficam pra trás.
+ */
+export const PASTA_BANCO = 'dados';
+export const ARQUIVO_BANCO = 'benchmaxxing.db';
+
+/**
+ * Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`).
+ * v1.0.0: exportada pro teste dos formatos congelados (formatos.test.ts): migração que já saiu nunca
+ * muda (o texto de cada uma tem hash fixo); mudança no banco é sempre uma migração nova no fim.
+ */
+export const MIGRACOES: readonly string[] = [
   // 1: o perfil, uma linha só, como JSON no mesmo formato versionado do navegador.
   `CREATE TABLE perfil (
     id INTEGER PRIMARY KEY CHECK (id = 1),

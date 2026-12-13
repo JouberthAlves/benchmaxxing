@@ -1,0 +1,29 @@
+{
+  "versao": 2,
+  "objetos": [
+    {
+      "type": "table",
+      "name": "perfil",
+      "tbl_name": "perfil",
+      "sql": "CREATE TABLE perfil ( id INTEGER PRIMARY KEY CHECK (id = 1), dados TEXT NOT NULL, atualizado_em TEXT NOT NULL )"
+    },
+    {
+      "type": "table",
+      "name": "rodadas",
+      "tbl_name": "rodadas",
+      "sql": "CREATE TABLE rodadas ( id TEXT PRIMARY KEY, data TEXT NOT NULL, nome TEXT NOT NULL, pasta TEXT NOT NULL, completa INTEGER NOT NULL, dados TEXT NOT NULL, criada_em TEXT NOT NULL )"
+    },
+    {
+      "type": "index",
+      "name": "rodadas_por_data",
+      "tbl_name": "rodadas",
+      "sql": "CREATE INDEX rodadas_por_data ON rodadas (data)"
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_rodadas_1",
+      "tbl_name": "rodadas",
+      "sql": null
+    }
+  ]
+}

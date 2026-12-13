@@ -5,15 +5,56 @@
 import type { CofreChave } from '../ia';
 import type { ContextoIa } from '../../src/domain/ia';
 
-/** Cofre falso: "cifra" invertendo o texto (a chave nunca fica legível no arquivo). */
-export function cofreFalso(disponivel = true): CofreChave {
+const ANTIGA = 'cifra:';
+const NOVA = 'cifra2:';
+
+function inverter(t: string): string {
+  return [...t].reverse().join('');
+}
+
+/**
+ * v1.0.0: o arquivo como a 0.14/0.15 gravava (o `encryptString` síncrono do cofre falso de antes). O
+ * cofre falso de agora abre os dois formatos, como o `decryptStringAsync` do Electron.
+ */
+export function cifraAntiga(texto: string): Buffer {
+  return Buffer.from(`${ANTIGA}${inverter(texto)}`, 'utf8');
+}
+
+export interface OpcoesCofreFalso {
+  /** O `decryptStringAsync` pede pra cifrar de novo o que está no formato antigo (`shouldReEncrypt`). */
+  recifrarAntigas?: boolean;
+  /** O `isAsyncEncryptionAvailable` rejeita em vez de responder. */
+  disponibilidadeFalha?: boolean;
+  /** O `encryptStringAsync` rejeita. */
+  cifraFalha?: boolean;
+}
+
+/** O cofre falso e quantas vezes cada chamada rodou (pra conferir que a recifragem não repete). */
+export type CofreFalso = CofreChave & { contagem: { cifrou: number; decifrou: number } };
+
+/**
+ * Cofre falso: "cifra" invertendo o texto (a chave nunca fica legível no arquivo). v1.0.0: assíncrono,
+ * como o `safeStorage` sem as chamadas obsoletas; grava no formato novo e abre o antigo também.
+ */
+export function cofreFalso(disponivel = true, opcoes: OpcoesCofreFalso = {}): CofreFalso {
+  const contagem = { cifrou: 0, decifrou: 0 };
   return {
-    isEncryptionAvailable: () => disponivel,
-    encryptString: (t) => Buffer.from(`cifra:${[...t].reverse().join('')}`, 'utf8'),
-    decryptString: (b) => {
+    contagem,
+    isAsyncEncryptionAvailable: () =>
+      opcoes.disponibilidadeFalha ? Promise.reject(new Error('sem cifra')) : Promise.resolve(disponivel),
+    encryptStringAsync: (t) => {
+      if (opcoes.cifraFalha) return Promise.reject(new Error('a cifra falhou'));
+      contagem.cifrou++;
+      return Promise.resolve(Buffer.from(`${NOVA}${inverter(t)}`, 'utf8'));
+    },
+    decryptStringAsync: (b) => {
+      contagem.decifrou++;
       const t = b.toString('utf8');
-      if (!t.startsWith('cifra:')) throw new Error('não decifra');
-      return [...t.slice('cifra:'.length)].reverse().join('');
+      if (t.startsWith(NOVA)) return Promise.resolve({ shouldReEncrypt: false, result: inverter(t.slice(NOVA.length)) });
+      if (t.startsWith(ANTIGA)) {
+        return Promise.resolve({ shouldReEncrypt: opcoes.recifrarAntigas === true, result: inverter(t.slice(ANTIGA.length)) });
+      }
+      return Promise.reject(new Error('não decifra'));
     },
   };
 }

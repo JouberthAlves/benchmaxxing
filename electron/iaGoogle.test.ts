@@ -2,7 +2,7 @@ import { ApiError, ContinuationInterruptedError } from '@google/genai';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ERRO_FORMATO_IA, esquemaDoProvedor, LIMITES_IA, mensagemDoContexto, SISTEMA_DICAS } from '../src/domain/ia';
 import { cofreFalso, contextoIa, RESPOSTA } from './fixtures/ia';
 import { criarCanaisIa, ERROS_POR_PROVEDOR } from './ia';
@@ -80,7 +80,7 @@ function clienteFalso(responder: (c: Chamada) => Promise<unknown> | unknown) {
   return { fabrica, chamadas };
 }
 
-function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown, tempos = { pedidoMs: 60_000, testeMs: 60_000 }) {
+async function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown, tempos = { pedidoMs: 60_000, testeMs: 60_000 }) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'bmx-ia-google-'));
   pastas.push(pasta);
   const log: string[] = [];
@@ -91,7 +91,7 @@ function canaisProntos(responder: (c: Chamada) => Promise<unknown> | unknown, te
     adaptadores: { google: adaptadorGoogle(fabrica, tempos) },
     registrar: (evento, erro) => log.push(`${evento}${erro === undefined ? '' : ` | ${String(erro)}`}`),
   });
-  expect(canais.salvarChave('google', CHAVE)).toMatchObject({ ok: true });
+  expect(await canais.salvarChave('google', CHAVE)).toMatchObject({ ok: true });
   return { canais, chamadas, log };
 }
 
@@ -241,7 +241,7 @@ describe('Gemini: fimGoogle (a interação vira o fim conferido)', () => {
 
 describe('Gemini: os canais com o cliente falso', () => {
   it('sucesso: a chave só no cliente, o pedido do Gemini, a resposta conferida e o provedor no fim', async () => {
-    const { canais, chamadas, log } = canaisProntos(() => interacao());
+    const { canais, chamadas, log } = await canaisProntos(() => interacao());
     const ctx = contextoIa();
     expect(await canais.pedirDicas('google', ctx)).toEqual({
       ok: true,
@@ -263,7 +263,7 @@ describe('Gemini: os canais com o cliente falso', () => {
       [new ErroInteracao('RateLimitError', 429), ERROS.semCredito],
       [new ErroInteracao('APIConnectionError', undefined), ERROS.semInternet],
     ] as const) {
-      const { canais, log } = canaisProntos(() => {
+      const { canais, log } = await canaisProntos(() => {
         throw erro;
       });
       expect(await canais.pedirDicas('google', contextoIa())).toEqual({ ok: false, erro: frase });
@@ -275,12 +275,12 @@ describe('Gemini: os canais com o cliente falso', () => {
 
   it('bloqueio, JSON quebrado e cortada pelos canais', async () => {
     const bloqueio = interacao({ status: 'failed', errors: [{ code: 'safety' }], output_text: undefined });
-    expect(await canaisProntos(() => bloqueio).canais.pedirDicas('google', contextoIa())).toEqual({ ok: false, erro: ERROS.recusa });
-    expect(await canaisProntos(() => interacao({}, '{"itens"')).canais.pedirDicas('google', contextoIa())).toEqual({
+    expect(await (await canaisProntos(() => bloqueio)).canais.pedirDicas('google', contextoIa())).toEqual({ ok: false, erro: ERROS.recusa });
+    expect(await (await canaisProntos(() => interacao({}, '{"itens"'))).canais.pedirDicas('google', contextoIa())).toEqual({
       ok: false,
       erro: ERRO_FORMATO_IA,
     });
-    expect(await canaisProntos(() => interacao({ status: 'incomplete' }, '')).canais.pedirDicas('google', contextoIa())).toEqual({
+    expect(await (await canaisProntos(() => interacao({ status: 'incomplete' }, ''))).canais.pedirDicas('google', contextoIa())).toEqual({
       ok: false,
       erro: ERRO_FORMATO_IA,
     });
@@ -288,9 +288,10 @@ describe('Gemini: os canais com o cliente falso', () => {
 
   it('cancelar: o sinal chega ao cliente, sai como cancelado e libera a vez', async () => {
     let vez = 0;
-    const { canais, chamadas } = canaisProntos((c) => (vez++ === 0 ? esperarAbort(c) : interacao()));
+    const { canais, chamadas } = await canaisProntos((c) => (vez++ === 0 ? esperarAbort(c) : interacao()));
     const pedido = canais.pedirDicas('google', contextoIa());
-    await Promise.resolve();
+    // v1.0.0: a chave é lida de forma assíncrona antes do cliente; espera o pedido chegar nele.
+    await vi.waitFor(() => expect(chamadas).toHaveLength(1));
     canais.cancelar();
     expect(await pedido).toEqual({ ok: false, erro: ERROS.cancelado, cancelado: true });
     expect(chamadas[0].signal.aborted).toBe(true);
@@ -298,7 +299,7 @@ describe('Gemini: os canais com o cliente falso', () => {
   });
 
   it('tempo limite medido pelo app: o sinal cai no cliente e a frase é "demorou", não "cancelado"', async () => {
-    const { canais, chamadas, log } = canaisProntos((c) => esperarAbort(c), { pedidoMs: 20, testeMs: 20 });
+    const { canais, chamadas, log } = await canaisProntos((c) => esperarAbort(c), { pedidoMs: 20, testeMs: 20 });
     expect(await canais.pedirDicas('google', contextoIa())).toEqual({ ok: false, erro: ERROS.demorou });
     expect(chamadas[0].signal.aborted).toBe(true);
     expect(await canais.testarChave('google')).toEqual({ ok: false, erro: ERROS.demorou });
@@ -306,10 +307,10 @@ describe('Gemini: os canais com o cliente falso', () => {
   });
 
   it('testar a chave: lê o modelo das dicas (não gera texto)', async () => {
-    const { canais, chamadas } = canaisProntos(() => ({ name: `models/${MODELO_GOOGLE}` }));
+    const { canais, chamadas } = await canaisProntos(() => ({ name: `models/${MODELO_GOOGLE}` }));
     expect(await canais.testarChave('google')).toEqual({ ok: true });
     expect(chamadas).toEqual([expect.objectContaining({ tipo: 'modelo', modelo: 'gemini-4-carbon', chave: CHAVE })]);
-    const { canais: semPermissao } = canaisProntos(() => {
+    const { canais: semPermissao } = await canaisProntos(() => {
       throw new ApiError({ message: JSON.stringify({ error: { code: 403, status: 'PERMISSION_DENIED' } }), status: 403 });
     });
     expect(await semPermissao.testarChave('google')).toEqual({ ok: false, erro: ERROS.semPermissao });

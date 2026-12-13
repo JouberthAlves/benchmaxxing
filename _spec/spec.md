@@ -2111,3 +2111,36 @@ contexto (nada de caminho ou nome de usuário); o validador da resposta; o canal
   4K depende também do processador e do Windows)"; 08/12 → "Sequencial: Na média do Kingston NV3 1 TB (−4%)" e "4K:
   19% abaixo da média (o 4K depende também do processador e do Windows)", sem aviso.
 - Dicas com IA: a média do modelo de cada peça vai com o texto da tela e `deltaPct` em porcentagem (antes ia a fração).
+
+## v1.0.0: formatos congelados
+Na 1.0 o formato do que o app grava e lê de volta congela. Regra: depois da 1.0 um formato só muda com uma migração
+(ou um leitor) que ainda aceita os dados da 1.0 como estão, e isso é testado pelas fixtures da 1.0. Teste dos
+formatos falhando: conserte o leitor ou a migração, nunca a fixture.
+
+| Formato | Onde fica | Marca de versão | Teste e fixture |
+|---|---|---|---|
+| Banco SQLite (tabelas `perfil` e `rodadas`, índice `rodadas_por_data`) | `userData/dados/benchmaxxing.db` (desktop; `PASTA_BANCO` e `ARQUIVO_BANCO` em `electron/banco.ts`) | `PRAGMA user_version` = `VERSAO_BANCO` (2 na 1.0), uma migração por versão em `MIGRACOES` (`electron/banco.ts`) | `electron/formatos.test.ts`; `electron/fixtures/formatos-1.0/banco-schema.json` |
+| Perfil (JSON) | coluna `perfil.dados` (linha única, `id = 1`) no desktop; chave `benchmaxxing.perfil.v1` do localStorage no navegador | campo `versao: 1` (`VERSAO_PERFIL`); sem o campo = perfil de antes da 0.4.0, migrado ao ler | `src/platform/formatos.test.ts` e `electron/formatos.test.ts`; `src/domain/fixtures/formatos-1.0/perfil.json` e `perfil-minimo.json` |
+| Rodada (JSON) | coluna `rodadas.dados` no desktop; lista em `benchmaxxing:rodadas` no navegador; dentro do `resumo.json` | sem número: campos novos só opcionais (`bateria` ausente = Clássica); `conferirRodada` lê | `src/platform/formatos.test.ts` e `electron/formatos.test.ts`; `rodada-classica.json`, `rodada-blender.json` e `rodada-minima.json` |
+| Pasta da rodada e `resumo.json` | `userData/rodadas/<AAAA-MM-DD_HH-mm>_<8 primeiros do id>/` (`PASTA_RODADAS` em `electron/rodadas.ts`) com `originais/` e `resumo.json` (a rodada mais `arquivos`: chave do bench ou `jogo:<id>` → nomes em `originais/`, e `versaoApp`) | `versaoApp` (a versão do app que gravou); o nome da pasta vai na coluna `rodadas.pasta` | `electron/formatos.test.ts`; `electron/fixtures/formatos-1.0/resumo.json` |
+| localStorage do navegador | `benchmaxxing:rodadas` (lista JSON de rodadas; entradas desconhecidas ficam como estão), `benchmaxxing.perfil.v1` (perfil JSON), `benchmaxxing.tema` (o id do tema, texto puro; o renderer do desktop também usa) | a do perfil; o nome das chaves | `src/platform/formatos.test.ts`; `src/domain/fixtures/formatos-1.0/localStorage.json` e `localStorage-minimo.json` |
+| Chaves da IA | `userData/ia/chave-<provedor>.bin` (`PASTA_IA` em `electron/ia.ts`; cifradas pelo `safeStorage`; `chave.bin` da 0.14.0 migra pra Anthropic) | o nome do arquivo | `electron/formatos.test.ts` fixa a pasta e os nomes (sem fixture do conteúdo: é cifrado por máquina) |
+
+- Banco: o teste roda todas as migrações num banco novo (em memória e em arquivo) e compara o `sqlite_master` (tipo,
+  nome, tabela e SQL com os espaços juntados) com `banco-schema.json`. O texto de cada migração que já saiu tem sha256
+  fixo por índice (`HASHES_MIGRACOES`): migração antiga nunca muda; mudança no banco é uma migração nova no fim de
+  `MIGRACOES`, com o hash dela no fim da lista e o `banco-schema.json` atualizado no mesmo commit (nunca sozinho).
+- Os nomes das pastas dentro do `userData` (`dados/benchmaxxing.db`, `rodadas`, `ia`) são constantes fixadas no
+  `electron/formatos.test.ts`: trocar um deles faz o app abrir um banco ou uma pasta nova e vazia, e os dados da 1.0
+  ficam pra trás.
+- Um banco da 1.0 (as migrações 1 e 2, com o perfil e as três rodadas das fixtures; outro com o perfil mínimo) tem de
+  abrir, migrar e devolver o mesmo perfil e as mesmas rodadas. O `resumo.json` da 1.0 tem de passar no `conferirRodada` igual à rodada, e o
+  `atualizarRodada` tem de manter o `arquivos` dele.
+- As fixtures completas da 1.0 usam todos os campos opcionais de hoje (preparação, tema, bateria, avisos dispensados,
+  provedor da IA; série e trechos do HWiNFO, jogos com o summary.json, mudanças, peças com e sem `baseId`, ressalvas,
+  dicas com provedor, resultados do Blender). As mínimas (`perfil-minimo.json`, `rodada-minima.json` e
+  `localStorage-minimo.json`) têm as formas mais comuns nos dados de verdade: placa e fonte `null` ("não sei" na
+  boas-vindas) no perfil e nas peças da rodada, perfil sem nenhum campo opcional, a primeira rodada com
+  `mudancas: {tipo: 'linhaDeBase'}`, dicas da 0.14.0 sem `provedor` e resposta com `gargalo` e `upgrade` `null`, e o
+  localStorage sem a chave do tema. As rodadas da 1.0 no banco e no localStorage começam pela mínima. Campo novo
+  depois da 1.0: opcional, e as fixtures continuam passando sem ele.

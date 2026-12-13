@@ -1,0 +1,120 @@
+{
+  "id": "c4f1a2b3-7e6d-4c5b-9a8f-0e1d2c3b4a59",
+  "data": "2026-12-12T19:05:33.020-03:00",
+  "nome": "Rodada 4 · Blender",
+  "condicoes": {
+    "gabineteFechado": false,
+    "planoEnergia": "Equilibrado",
+    "versaoDriverGpu": "Adrenalin 25.12.1",
+    "perfilBios": "XMP ligado",
+    "programasFechados": true,
+    "versoesProgramas": {
+      "blender-cpu": "4.5.0",
+      "blender-gpu": "4.5.0"
+    }
+  },
+  "resultados": [
+    {
+      "bench": "hwinfo",
+      "origem": "digitado",
+      "valores": {
+        "tempMaxCpu": 83,
+        "tempMaxGpu": 76
+      }
+    },
+    {
+      "bench": "blender-cpu",
+      "origem": "importado",
+      "valores": {
+        "monster": 112.4,
+        "junkshop": 71.9,
+        "classroom": 55.2,
+        "pontos": 239.5
+      },
+      "blender": {
+        "dispositivo": "AMD Ryzen 7 5700X 8-Core Processor",
+        "backend": "CPU",
+        "versao": "4.5.0"
+      }
+    },
+    {
+      "bench": "blender-gpu",
+      "origem": "importado",
+      "valores": {
+        "monster": 1650.3,
+        "junkshop": 812.6,
+        "classroom": 905.1,
+        "pontos": 3368
+      },
+      "blender": {
+        "dispositivo": "AMD Radeon RX 9060 XT",
+        "backend": "HIP",
+        "versao": "4.5.0"
+      }
+    },
+    {
+      "bench": "crystaldiskmark",
+      "origem": "digitado",
+      "valores": {
+        "leituraSeq": 5856,
+        "escritaSeq": 5069,
+        "leitura4k": 67.4,
+        "escrita4k": 187.9
+      }
+    }
+  ],
+  "completa": true,
+  "mudancas": {
+    "tipo": "nada"
+  },
+  "pecas": {
+    "cpu": {
+      "tipo": "cpu",
+      "nome": "Ryzen 7 5700X",
+      "detalhes": {
+        "núcleos": "8 núcleos, 16 threads"
+      },
+      "baseId": "amd-ryzen-7-5700x"
+    },
+    "gpu": {
+      "tipo": "gpu",
+      "nome": "Radeon RX 9060 XT 16 GB",
+      "detalhes": {
+        "memória": "16 GB",
+        "deviceId": "1002:7590"
+      },
+      "baseId": "amd-radeon-rx-9060-xt-16gb"
+    },
+    "placa": {
+      "tipo": "placa",
+      "nome": "B550M-A PRO",
+      "detalhes": {
+        "chipset": "B550"
+      }
+    },
+    "fonte": {
+      "watts": 600,
+      "certificacao": "80 Plus"
+    },
+    "ram": {
+      "gb": 32,
+      "mhz": 3200,
+      "modulos": 2,
+      "ddr": "DDR4"
+    },
+    "armazenamento": [
+      {
+        "nome": "Kingston NV3 1 TB",
+        "tipo": "NVMe",
+        "gb": 1000,
+        "baseId": "kingston-nv3-1tb"
+      },
+      {
+        "nome": "SSD Sem Marca 480 GB",
+        "tipo": "SATA SSD",
+        "gb": 480
+      }
+    ]
+  },
+  "bateria": "blender"
+}

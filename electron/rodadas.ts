@@ -9,6 +9,12 @@ import { conferirRodada, IDS_BENCH, MAX_BYTES_ORIGINAL } from '../src/domain/rod
 import type { Rodada } from '../src/domain/tipos';
 import { emTransacao } from './banco';
 
+/**
+ * v1.0.0: a pasta das rodadas, dentro do `userData`. Congelada (formatos.test.ts): trocar o nome deixa
+ * as pastas das rodadas da 1.0 (originais e resumo.json) pra trás.
+ */
+export const PASTA_RODADAS = 'rodadas';
+
 /** No máximo 20 arquivos por rodada, cada um com até 500 MB (um log longo do HWiNFO passa de 100 MB). */
 export const MAX_ARQUIVOS = 20;
 export const MAX_BYTES_ARQUIVO = MAX_BYTES_ORIGINAL;

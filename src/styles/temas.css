@@ -449,7 +449,8 @@
   border: 1.5px solid var(--fg);
   color: var(--fg);
   font-family: 'Dela Gothic One', sans-serif;
-  font-size: 0.45em;
+  /* v1.0.0: nunca abaixo de 11 px (no título da Nota ficava em 9 px; nos outros, 10,8 px). */
+  font-size: max(11px, 0.45em);
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
@@ -460,7 +461,7 @@
 
 [data-tema='manga'] .area-tela[data-aba='ranking'] .pontuacao-rotulo::after {
   content: 'ランキング' / '';
-  font-size: 0.75em;
+  font-size: max(11px, 0.75em);
 }
 
 [data-tema='manga'] .area-tela[data-aba='nota'] .tela-titulo::after,
