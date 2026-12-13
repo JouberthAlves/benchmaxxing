@@ -15,6 +15,8 @@ Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.15.0_beta-1fb8a8?style=flat-square" alt="Versão 0.15.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
+**[Baixar o Benchmaxxing](https://jouberthalves.github.io/benchmaxxing-download/)**<br><br>
+
 [Roteiro](#roteiro) · [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
 </div>
@@ -197,6 +199,8 @@ npm run typecheck    # o app (src/) e o processo do Electron (electron/)
 npm run lint
 npm test             # roda os testes uma vez (npm run test:watch deixa rodando)
 ```
+
+A cada versão lançada, o zip também vai pras Releases do repositório público [benchmaxxing-download](https://github.com/JouberthAlves/benchmaxxing-download), que guarda o [site de download](https://jouberthalves.github.io/benchmaxxing-download/): o botão "Baixar" do site pega o zip da release mais nova de lá. Este repositório é privado, então quem não tem acesso só baixa por lá.
 
 No desktop, os dados ficam em `%APPDATA%\Benchmaxxing` (banco em `dados\benchmaxxing.db`, log de diagnóstico em
 `logs\main.log`); o `npm start` usa outra pasta, `%APPDATA%\Benchmaxxing-dev`, pra não mexer nos dados do zip. O
