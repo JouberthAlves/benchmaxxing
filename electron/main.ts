@@ -14,6 +14,8 @@
  * conhecida; os limites do perfil e da rodada ao salvar.
  * v0.14.0: as dicas com IA (ia.ts): a chave cifrada pelo safeStorage na pasta do app, o pedido pelo SDK
  * oficial, um por vez, cancelado ao fechar.
+ * v0.15.0: três provedores das dicas (Anthropic, OpenAI e Google Gemini), cada um com a sua chave e o
+ * seu SDK oficial (iaAnthropic.ts, iaOpenai.ts, iaGoogle.ts); um pedido por vez entre todos.
  */
 import {
   app,
@@ -618,7 +620,8 @@ function registrarIpcBlender(): void {
 /**
  * v0.14.0: as dicas com IA. Os 6 canais ficam em ia.ts (testados com cofre, cliente e IPC falsos), cada um
  * com a `conferirRemetente` daqui. A chave fica cifrada pelo `safeStorage` em `userData/ia` e só é lida
- * na hora do pedido; nunca volta pra tela nem vai pro log.
+ * na hora do pedido; nunca volta pra tela nem vai pro log. v0.15.0: uma chave por provedor (`chave-<provedor>.bin`;
+ * o `chave.bin` da 0.14.0 vira o da Anthropic ao criar os canais) e o provedor conferido em cada canal.
  */
 function registrarIpcIa(): void {
   const ia = criarCanaisIa({ pasta: path.join(app.getPath('userData'), 'ia'), cofre: safeStorage, registrar });

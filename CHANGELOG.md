@@ -14,6 +14,18 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.15.0] - 2026-12-13
+
+As dicas com IA aceitam outros provedores.
+
+### Adicionado
+- **Escolha do provedor das dicas com IA** em Configurações: Anthropic (Claude Opus 5.5), OpenAI (GPT-6.3 Astra) ou Google Gemini (Gemini 4 Carbon). Cada um tem a própria chave, cifrada no PC, com Salvar, Testar e Remover, o link de onde criar a chave, o modelo e o custo. A chave da Anthropic que já estava salva continua valendo.
+- A dica salva na rodada mostra de qual provedor e modelo veio; "Pedir de novo" usa o provedor escolhido agora.
+- O app avisa quando a chave colada é de outro provedor. Na OpenAI, o pedido sai com `store: false` (a OpenAI não guarda a conversa).
+
+### Corrigido
+- O contexto mandado pra IA levava as diferenças contra a média arredondadas a zero; agora vão em porcentagem.
+
 ## [0.14.0] - 2026-12-13
 
 Avisos da rodada por regra, sem chave nenhuma, e dicas com IA, opcionais, no app de desktop.
@@ -301,7 +313,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.14.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...v0.12.1

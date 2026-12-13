@@ -16,14 +16,16 @@ import {
   mensagemDoContexto,
   MODELO_DICAS,
   SISTEMA_DICAS,
-  type ContextoIa,
 } from '../src/domain/ia';
 import { CANAIS } from './canais';
+import { cofreFalso, contextoIa, RESPOSTA } from './fixtures/ia';
 import {
   ARQUIVO_CHAVE,
+  arquivoDaChave,
   BETA_FALLBACK,
   criarCanaisIa,
   ERROS_IA,
+  ERROS_POR_PROVEDOR,
   falhaDaIa,
   fimDasDicas,
   MAX_TOKENS_DICAS,
@@ -34,7 +36,6 @@ import {
   TEMPO_LIMITE_IA_MS,
   TENTATIVAS_IA,
   tentativasDoPedido,
-  type CofreChave,
   type EnviarPedidoIa,
   type FabricaClienteIa,
 } from './ia';
@@ -42,6 +43,7 @@ import {
 /* v0.14.0: os canais da IA com cofre, cliente e IPC falsos. Nenhum teste fala com a API. */
 
 const CHAVE = 'sk-ant-api03-SEGREDOsegredoSEGREDO-wxyz';
+const SEM = { chaveSalva: false, final: null };
 
 const pastas: string[] = [];
 function pastaNova(): string {
@@ -52,83 +54,6 @@ function pastaNova(): string {
 afterAll(() => {
   for (const p of pastas) fs.rmSync(p, { recursive: true, force: true });
 });
-
-/** Cofre falso: "cifra" invertendo o texto (a chave nunca fica legível no arquivo). */
-function cofreFalso(disponivel = true): CofreChave {
-  return {
-    isEncryptionAvailable: () => disponivel,
-    encryptString: (t) => Buffer.from(`cifra:${[...t].reverse().join('')}`, 'utf8'),
-    decryptString: (b) => {
-      const t = b.toString('utf8');
-      if (!t.startsWith('cifra:')) throw new Error('não decifra');
-      return [...t.slice('cifra:'.length)].reverse().join('');
-    },
-  };
-}
-
-function contextoIa(): ContextoIa {
-  const condicoes = {
-    gabineteFechado: true,
-    programasFechados: true,
-    planoEnergia: 'Alto desempenho',
-    versaoDriverGpu: '25.11.1',
-    perfilBios: 'padrão',
-    ambienteC: null,
-    windows: 'Windows 11 Pro (10.0.26300)',
-  };
-  return {
-    versao: 1,
-    rodada: {
-      data: '2026-11-16',
-      bateria: 'classica',
-      completa: true,
-      condicoes,
-      resultados: [{ teste: 'cpuz', origem: 'digitado', valores: { multi: 6040, single: 641 } }],
-      jogos: [],
-    },
-    anterior: null,
-    diferencas: [],
-    mudancas: { tipo: 'linhaDeBase', itens: [] },
-    pecas: {
-      processador: 'Ryzen 7 5700X',
-      placaDeVideo: 'Radeon RX 9060 XT 16 GB',
-      placaMae: null,
-      chipset: null,
-      ram: { gb: 32, mts: 3200, pentes: 2, tipo: 'DDR4' },
-      fonte: null,
-      discos: [],
-    },
-    notas: { geral: 7.1, pecas: [] },
-    avisos: [
-      {
-        id: 'gpu-hotspot-diferenca',
-        classe: 'B',
-        gravidade: 'grave',
-        peca: 'gpu',
-        valor: 38,
-        titulo: 'Hotspot da placa de vídeo bem acima da média',
-        viu: 'GPU a 54 °C e hotspot a 92 °C: 38 °C de diferença.',
-      },
-    ],
-    dispensados: [],
-    ressalvas: [],
-    candidatos: [{ id: 'amd-ryzen-7-5800x3d', tipo: 'cpu', nome: 'Ryzen 7 5800X3D', motivo: 'Mesmo soquete (AM4).' }],
-  };
-}
-
-const RESPOSTA = {
-  itens: [
-    {
-      titulo: 'Hotspot alto na placa de vídeo',
-      viu: 'GPU a 54 °C e hotspot a 92 °C (38 °C de diferença).',
-      porque: 'Diferença grande costuma ser pasta térmica ou contato ruim.',
-      fazer: 'Limpe a poeira e confira os fans; se estiver na garantia, fale com a loja antes de abrir.',
-      confianca: 'media',
-    },
-  ],
-  gargalo: { peca: 'refrigeracao', explicacao: 'A temperatura limita o clock da placa.' },
-  upgrade: null,
-};
 
 /** Uma mensagem da API como o SDK devolve (só os campos que o app lê importam). */
 function mensagem(mudar: Omit<Partial<BetaMessage>, 'content'> & { content?: unknown[] } = {}): BetaMessage {
@@ -189,7 +114,7 @@ function canaisProntos(responder: (c: Chamada) => Promise<BetaMessage> | BetaMes
     criarCliente: fabrica,
     registrar: (evento, erro) => log.push(`${evento}${erro === undefined ? '' : ` | ${String(erro)}`}`),
   });
-  if (salvar) expect(canais.salvarChave(CHAVE)).toMatchObject({ ok: true });
+  if (salvar) expect(canais.salvarChave('anthropic', CHAVE)).toMatchObject({ ok: true });
   return { canais, chamadas, log, pasta };
 }
 
@@ -203,49 +128,52 @@ function esperarCancelar(c: Chamada): Promise<BetaMessage> {
 describe('chave da IA (safeStorage)', () => {
   it('sem chave: status vazio', () => {
     const { canais } = canaisProntos(() => mensagem(), false);
-    expect(canais.status()).toEqual({ chaveSalva: false, final: null });
+    expect(canais.status().anthropic).toEqual({ chaveSalva: false, final: null });
   });
 
   it('salva cifrada (nunca em texto no arquivo) e o status traz só os 4 últimos caracteres', () => {
     const { canais, pasta, log } = canaisProntos(() => mensagem(), false);
-    expect(canais.salvarChave(`  ${CHAVE}\n`)).toEqual({ ok: true, status: { chaveSalva: true, final: 'wxyz' } });
-    const bruto = fs.readFileSync(path.join(pasta, ARQUIVO_CHAVE), 'utf8');
+    expect(canais.salvarChave('anthropic', `  ${CHAVE}\n`)).toEqual({
+      ok: true,
+      status: { anthropic: { chaveSalva: true, final: 'wxyz' }, openai: SEM, google: SEM },
+    });
+    const bruto = fs.readFileSync(path.join(pasta, arquivoDaChave('anthropic')), 'utf8');
     expect(bruto).not.toContain('SEGREDO');
     expect(bruto).not.toContain(CHAVE);
-    expect(fs.existsSync(path.join(pasta, `${ARQUIVO_CHAVE}.tmp`))).toBe(false);
-    expect(canais.status()).toEqual({ chaveSalva: true, final: 'wxyz' });
-    expect(JSON.stringify(canais.status())).not.toContain('SEGREDO');
+    expect(fs.existsSync(path.join(pasta, `${arquivoDaChave('anthropic')}.tmp`))).toBe(false);
+    expect(canais.status().anthropic).toEqual({ chaveSalva: true, final: 'wxyz' });
+    expect(JSON.stringify(canais.status().anthropic)).not.toContain('SEGREDO');
     expect(log.join('\n')).not.toContain('SEGREDO');
   });
 
   it('recusa o que não parece chave', () => {
     const { canais, pasta } = canaisProntos(() => mensagem(), false);
     for (const ruim of ['', '   ', 'curta', 'sk-ant-api03 com espaço no meio', 'x'.repeat(301), 42, null, { chave: CHAVE }]) {
-      expect(canais.salvarChave(ruim)).toEqual({ ok: false, erro: ERROS_IA.chaveMalFormada });
+      expect(canais.salvarChave('anthropic', ruim)).toEqual({ ok: false, erro: ERROS_IA.chaveMalFormada });
     }
-    expect(fs.existsSync(path.join(pasta, ARQUIVO_CHAVE))).toBe(false);
+    expect(fs.existsSync(path.join(pasta, arquivoDaChave('anthropic')))).toBe(false);
   });
 
   it('sem safeStorage disponível: recusa com a frase e não grava nada', () => {
     const pasta = pastaNova();
     const canais = criarCanaisIa({ pasta, cofre: cofreFalso(false), criarCliente: clienteFalso(() => mensagem()).fabrica });
-    expect(canais.salvarChave(CHAVE)).toEqual({ ok: false, erro: ERROS_IA.semCifra });
+    expect(canais.salvarChave('anthropic', CHAVE)).toEqual({ ok: false, erro: ERROS_IA.semCifra });
     expect(fs.readdirSync(pasta)).toEqual([]);
-    expect(canais.status()).toEqual({ chaveSalva: false, final: null });
+    expect(canais.status().anthropic).toEqual({ chaveSalva: false, final: null });
   });
 
   it('remover apaga o arquivo; remover sem chave não falha', () => {
     const { canais, pasta } = canaisProntos(() => mensagem());
-    canais.removerChave();
-    expect(fs.existsSync(path.join(pasta, ARQUIVO_CHAVE))).toBe(false);
-    expect(canais.status()).toEqual({ chaveSalva: false, final: null });
-    expect(() => canais.removerChave()).not.toThrow();
+    canais.removerChave('anthropic');
+    expect(fs.existsSync(path.join(pasta, arquivoDaChave('anthropic')))).toBe(false);
+    expect(canais.status().anthropic).toEqual({ chaveSalva: false, final: null });
+    expect(() => canais.removerChave('anthropic')).not.toThrow();
   });
 
   it('arquivo que não decifra (outro usuário, estragado): como sem chave', () => {
     const { canais, pasta, log } = canaisProntos(() => mensagem(), false);
-    fs.writeFileSync(path.join(pasta, ARQUIVO_CHAVE), 'lixo');
-    expect(canais.status()).toEqual({ chaveSalva: false, final: null });
+    fs.writeFileSync(path.join(pasta, arquivoDaChave('anthropic')), 'lixo');
+    expect(canais.status().anthropic).toEqual({ chaveSalva: false, final: null });
     expect(log.some((l) => l.includes('não abriu'))).toBe(true);
   });
 });
@@ -334,10 +262,11 @@ describe('canais da IA com o cliente falso', () => {
   it('sucesso: a chave vai só pro cliente, o pedido leva o contexto e a resposta volta conferida', async () => {
     const { canais, chamadas, log } = canaisProntos(() => mensagem());
     const ctx = contextoIa();
-    const fim = await canais.pedirDicas(ctx);
+    const fim = await canais.pedirDicas('anthropic', ctx);
     expect(fim).toEqual({
       ok: true,
       modelo: MODELO_DICAS,
+      provedor: 'anthropic',
       resposta: { itens: RESPOSTA.itens, gargalo: RESPOSTA.gargalo, upgrade: null },
     });
     expect(chamadas).toHaveLength(1);
@@ -346,23 +275,23 @@ describe('canais da IA com o cliente falso', () => {
     expect(JSON.stringify(chamadas[0].params)).not.toContain('SEGREDO');
     expect(JSON.stringify(fim)).not.toContain('SEGREDO');
     expect(log.join('\n')).not.toContain('SEGREDO');
-    expect(log.some((l) => l.includes('dicas terminou (ok)'))).toBe(true);
+    expect(log.some((l) => l.includes('dicas (anthropic) terminou (ok)'))).toBe(true);
   });
 
   it('upgrade com id fora dos candidatos enviados: fora do formato', async () => {
     const resposta = { ...RESPOSTA, upgrade: { id: 'intel-core-i9-14900k', motivo: 'Mais rápido.' } };
     const { canais } = canaisProntos(() => mensagem({ content: [{ type: 'text', text: JSON.stringify(resposta), citations: null }] }));
-    expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
   });
 
   it('JSON quebrado: fora do formato', async () => {
     const { canais } = canaisProntos(() => mensagem({ content: [{ type: 'text', text: '{"itens": [', citations: null }] }));
-    expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
   });
 
   it('recusa do modelo (stop_reason refusal)', async () => {
     const { canais, log } = canaisProntos(() => mensagem({ stop_reason: 'refusal', content: [] }));
-    expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: ERROS_IA.recusa });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: ERROS_IA.recusa });
     expect(log.some((l) => l.includes('(recusa)'))).toBe(true);
   });
 
@@ -375,8 +304,8 @@ describe('canais da IA com o cliente falso', () => {
       const { canais, log } = canaisProntos(() => {
         throw erro;
       });
-      expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: frase });
-      expect(await canais.testarChave()).toEqual({ ok: false, erro: frase });
+      expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: frase });
+      expect(await canais.testarChave('anthropic')).toEqual({ ok: false, erro: frase });
       expect(log.join('\n')).not.toContain('SEGREDO');
       expect(log.some((l) => l.includes('falhou ('))).toBe(true);
     }
@@ -384,8 +313,8 @@ describe('canais da IA com o cliente falso', () => {
 
   it('sem chave salva: nem cria o cliente', async () => {
     const { canais, chamadas } = canaisProntos(() => mensagem(), false);
-    expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: ERROS_IA.semChave });
-    expect(await canais.testarChave()).toEqual({ ok: false, erro: ERROS_IA.semChave });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: ERROS_IA.semChave });
+    expect(await canais.testarChave('anthropic')).toEqual({ ok: false, erro: ERROS_IA.semChave });
     expect(chamadas).toHaveLength(0);
   });
 
@@ -395,14 +324,14 @@ describe('canais da IA com o cliente falso', () => {
     grande.avisos = Array.from({ length: 400 }, (_, i) => ({ ...contextoIa().avisos[0], id: `a-${i}`, viu: 'x'.repeat(200) }));
     expect(JSON.stringify(grande).length).toBeGreaterThan(LIMITE_CONTEXTO_IA_BYTES);
     for (const ruim of [null, 'texto', { versao: 2 }, { ...contextoIa(), candidatos: 'x' }, grande]) {
-      expect(await canais.pedirDicas(ruim)).toEqual({ ok: false, erro: ERROS_IA.contexto });
+      expect(await canais.pedirDicas('anthropic', ruim)).toEqual({ ok: false, erro: ERROS_IA.contexto });
     }
     expect(chamadas).toHaveLength(0);
   });
 
   it('testar a chave: o pedido mínimo e ok com qualquer resposta', async () => {
     const { canais, chamadas } = canaisProntos(() => mensagem({ stop_reason: 'max_tokens', content: [] }));
-    expect(await canais.testarChave()).toEqual({ ok: true });
+    expect(await canais.testarChave('anthropic')).toEqual({ ok: true });
     expect(chamadas[0].params).toEqual(pedidoDoTeste());
     expect(chamadas[0].chave).toBe(CHAVE);
   });
@@ -410,18 +339,18 @@ describe('canais da IA com o cliente falso', () => {
   it('cancelar: o pedido em andamento sai como cancelado e libera a vez', async () => {
     let vez = 0;
     const { canais } = canaisProntos((c) => (vez++ === 0 ? esperarCancelar(c) : mensagem()));
-    const pedido = canais.pedirDicas(contextoIa());
+    const pedido = canais.pedirDicas('anthropic', contextoIa());
     await Promise.resolve();
     canais.cancelar();
     expect(await pedido).toEqual({ ok: false, erro: ERROS_IA.cancelado, cancelado: true });
     // A vez ficou livre: o próximo pedido vai.
-    expect(await canais.pedirDicas(contextoIa())).toMatchObject({ ok: true });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toMatchObject({ ok: true });
   });
 
   it('cancelado mesmo que o cliente devolva outra coisa depois do abort', async () => {
     let soltar: (m: BetaMessage) => void = () => {};
     const { canais } = canaisProntos(() => new Promise<BetaMessage>((ok) => (soltar = ok)));
-    const pedido = canais.pedirDicas(contextoIa());
+    const pedido = canais.pedirDicas('anthropic', contextoIa());
     await Promise.resolve();
     canais.encerrar();
     soltar(mensagem());
@@ -430,10 +359,10 @@ describe('canais da IA com o cliente falso', () => {
 
   it('um pedido por vez: o segundo, no meio do primeiro, é recusado', async () => {
     const { canais, chamadas } = canaisProntos((c) => esperarCancelar(c));
-    const primeiro = canais.pedirDicas(contextoIa());
+    const primeiro = canais.pedirDicas('anthropic', contextoIa());
     await Promise.resolve();
-    expect(await canais.pedirDicas(contextoIa())).toEqual({ ok: false, erro: ERROS_IA.ocupado });
-    expect(await canais.testarChave()).toEqual({ ok: false, erro: ERROS_IA.ocupado });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toEqual({ ok: false, erro: ERROS_IA.ocupado });
+    expect(await canais.testarChave('anthropic')).toEqual({ ok: false, erro: ERROS_IA.ocupado });
     expect(chamadas).toHaveLength(1);
     canais.cancelar();
     await primeiro;
@@ -471,12 +400,162 @@ describe('registrarCanaisIa: cada canal confere o remetente antes', () => {
     expect(chamadas).toHaveLength(0);
     expect(conferidos).toEqual(['ia:status', 'ia:salvarChave', 'ia:removerChave', 'ia:testarChave', 'ia:pedirDicas', 'ia:cancelar']);
 
-    // Remetente aceito.
+    // Remetente aceito. v0.15.0: o status de todos os provedores; o provedor vem primeiro nos outros.
+    const sem = { chaveSalva: false, final: null };
     const status = ouvintes.get(CANAIS.iaStatus)?.({ ok: true });
-    expect(status).toEqual({ chaveSalva: true, final: 'wxyz' });
-    expect(await ouvintes.get(CANAIS.iaPedirDicas)?.({ ok: true }, contextoIa())).toMatchObject({ ok: true });
-    expect(ouvintes.get(CANAIS.iaSalvarChave)?.({ ok: true }, 123)).toEqual({ ok: false, erro: ERROS_IA.chaveMalFormada });
-    ouvintes.get(CANAIS.iaRemoverChave)?.({ ok: true });
-    expect(ouvintes.get(CANAIS.iaStatus)?.({ ok: true })).toEqual({ chaveSalva: false, final: null });
+    expect(status).toEqual({ anthropic: { chaveSalva: true, final: 'wxyz' }, openai: sem, google: sem });
+    expect(await ouvintes.get(CANAIS.iaPedirDicas)?.({ ok: true }, 'anthropic', contextoIa())).toMatchObject({
+      ok: true,
+      provedor: 'anthropic',
+    });
+    expect(ouvintes.get(CANAIS.iaSalvarChave)?.({ ok: true }, 'anthropic', 123)).toEqual({ ok: false, erro: ERROS_IA.chaveMalFormada });
+    ouvintes.get(CANAIS.iaRemoverChave)?.({ ok: true }, 'anthropic');
+    expect(ouvintes.get(CANAIS.iaStatus)?.({ ok: true })).toEqual({ anthropic: sem, openai: sem, google: sem });
+  });
+
+  it('v0.15.0: provedor desconhecido é recusado antes de qualquer coisa', async () => {
+    const { canais, chamadas } = canaisProntos(() => mensagem());
+    const { ipc, ouvintes } = ipcFalso();
+    registrarCanaisIa(ipc, () => undefined, canais);
+    for (const provedor of ['mistral', undefined, 42]) {
+      expect(ouvintes.get(CANAIS.iaSalvarChave)?.({ ok: true }, provedor, CHAVE)).toEqual({ ok: false, erro: ERROS_IA.provedor });
+      expect(() => ouvintes.get(CANAIS.iaRemoverChave)?.({ ok: true }, provedor)).toThrow(ERROS_IA.provedor);
+      expect(await ouvintes.get(CANAIS.iaTestarChave)?.({ ok: true }, provedor)).toEqual({ ok: false, erro: ERROS_IA.provedor });
+      expect(await ouvintes.get(CANAIS.iaPedirDicas)?.({ ok: true }, provedor, contextoIa())).toEqual({
+        ok: false,
+        erro: ERROS_IA.provedor,
+      });
+    }
+    expect(chamadas).toHaveLength(0);
+    // A chave salva continua lá.
+    expect(ouvintes.get(CANAIS.iaStatus)?.({ ok: true })).toMatchObject({ anthropic: { chaveSalva: true } });
+  });
+});
+
+describe('v0.15.0: uma chave por provedor e a migração da chave da 0.14.0', () => {
+  const CHAVE_OPENAI = 'sk-proj-SEGREDOopenaiSEGREDO-1234';
+  const CHAVE_GOOGLE = 'AQ.SEGREDOgoogleSEGREDO-abcd';
+
+  /** Canais numa pasta que já tem arquivos (o que a 0.14.0 deixou). */
+  function canaisNaPasta(pasta: string, log: string[] = []) {
+    return criarCanaisIa({
+      pasta,
+      cofre: cofreFalso(),
+      criarCliente: clienteFalso(() => mensagem()).fabrica,
+      registrar: (evento, erro) => log.push(`${evento}${erro === undefined ? '' : ` | ${String(erro)}`}`),
+    });
+  }
+
+  it('a chave da 0.14.0 (chave.bin) vira a da Anthropic, sem perder nada', async () => {
+    const pasta = pastaNova();
+    fs.writeFileSync(path.join(pasta, ARQUIVO_CHAVE), cofreFalso().encryptString(CHAVE));
+    const log: string[] = [];
+    const canais = canaisNaPasta(pasta, log);
+    expect(fs.existsSync(path.join(pasta, ARQUIVO_CHAVE))).toBe(false);
+    expect(fs.existsSync(path.join(pasta, arquivoDaChave('anthropic')))).toBe(true);
+    expect(canais.status()).toEqual({ anthropic: { chaveSalva: true, final: 'wxyz' }, openai: SEM, google: SEM });
+    expect(await canais.pedirDicas('anthropic', contextoIa())).toMatchObject({ ok: true, provedor: 'anthropic' });
+    expect(log.some((l) => l.includes('migrada'))).toBe(true);
+    expect(log.join('\n')).not.toContain('SEGREDO');
+  });
+
+  it('migração que não levou (o chave.bin ficou): a Anthropic lê o antigo; remover limpa os dois', () => {
+    const pasta = pastaNova();
+    const canais = canaisNaPasta(pasta);
+    // O arquivo antigo depois da criação: o que sobra quando o rename da migração falha.
+    fs.writeFileSync(path.join(pasta, ARQUIVO_CHAVE), cofreFalso().encryptString(CHAVE));
+    expect(canais.status().anthropic).toEqual({ chaveSalva: true, final: 'wxyz' });
+    expect(canais.status().openai).toEqual(SEM);
+    canais.removerChave('anthropic');
+    expect(fs.existsSync(path.join(pasta, ARQUIVO_CHAVE))).toBe(false);
+    expect(canais.status().anthropic).toEqual(SEM);
+  });
+
+  it('salvar a chave da Anthropic apaga a antiga que sobrou', () => {
+    const pasta = pastaNova();
+    const canais = canaisNaPasta(pasta);
+    fs.writeFileSync(path.join(pasta, ARQUIVO_CHAVE), cofreFalso().encryptString('sk-ant-api03-antigaANTIGAantiga-0000'));
+    expect(canais.salvarChave('anthropic', CHAVE)).toMatchObject({ ok: true });
+    expect(fs.readdirSync(pasta)).toEqual([arquivoDaChave('anthropic')]);
+    expect(canais.status().anthropic).toEqual({ chaveSalva: true, final: 'wxyz' });
+  });
+
+  it('já com a chave nova da Anthropic, a antiga que sobrou sai e a nova vale', () => {
+    const pasta = pastaNova();
+    fs.writeFileSync(path.join(pasta, ARQUIVO_CHAVE), cofreFalso().encryptString('sk-ant-api03-antigaANTIGAantiga-0000'));
+    fs.writeFileSync(path.join(pasta, arquivoDaChave('anthropic')), cofreFalso().encryptString(CHAVE));
+    const canais = canaisNaPasta(pasta);
+    expect(fs.existsSync(path.join(pasta, ARQUIVO_CHAVE))).toBe(false);
+    expect(canais.status().anthropic).toEqual({ chaveSalva: true, final: 'wxyz' });
+  });
+
+  it('cada provedor no seu arquivo cifrado; o status traz só os 4 últimos de cada; remover um não mexe nos outros', () => {
+    const pasta = pastaNova();
+    const log: string[] = [];
+    const canais = canaisNaPasta(pasta, log);
+    expect(canais.salvarChave('anthropic', CHAVE)).toMatchObject({ ok: true });
+    expect(canais.salvarChave('openai', CHAVE_OPENAI)).toEqual({
+      ok: true,
+      status: { anthropic: { chaveSalva: true, final: 'wxyz' }, openai: { chaveSalva: true, final: '1234' }, google: SEM },
+    });
+    expect(canais.salvarChave('google', ` ${CHAVE_GOOGLE} `)).toMatchObject({ ok: true, status: { google: { chaveSalva: true, final: 'abcd' } } });
+    for (const p of ['anthropic', 'openai', 'google'] as const) {
+      const bruto = fs.readFileSync(path.join(pasta, arquivoDaChave(p)), 'utf8');
+      expect(bruto).not.toContain('SEGREDO');
+    }
+    expect(JSON.stringify(canais.status())).not.toContain('SEGREDO');
+    canais.removerChave('openai');
+    expect(canais.status()).toEqual({
+      anthropic: { chaveSalva: true, final: 'wxyz' },
+      openai: SEM,
+      google: { chaveSalva: true, final: 'abcd' },
+    });
+    expect(log.join('\n')).not.toContain('SEGREDO');
+  });
+
+  it('a chave de outro provedor no campo errado é recusada com a frase do provedor', () => {
+    const pasta = pastaNova();
+    const canais = canaisNaPasta(pasta);
+    expect(canais.salvarChave('openai', CHAVE)).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.openai.chaveDeOutro });
+    expect(canais.salvarChave('google', CHAVE_OPENAI)).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.google.chaveDeOutro });
+    expect(canais.salvarChave('anthropic', CHAVE_OPENAI)).toEqual({ ok: false, erro: ERROS_IA.chaveMalFormada });
+    expect(canais.salvarChave('openai', 'pk-SEGREDOsegredoSEGREDO-1234')).toEqual({
+      ok: false,
+      erro: ERROS_POR_PROVEDOR.openai.chaveMalFormada,
+    });
+    // No Google o prefixo é só dica: outra forma visível passa.
+    expect(canais.salvarChave('google', 'chave-do-google-SEGREDO-zzzz')).toMatchObject({ ok: true });
+    expect(fs.readdirSync(pasta).sort()).toEqual([arquivoDaChave('google')]);
+  });
+
+  it('as frases dizem de quem é (e as da Anthropic são as da 0.14.0)', () => {
+    expect(ERROS_IA.chaveInvalida).toBe('A Anthropic recusou a chave (inválida ou revogada). Confira a chave e salve de novo.');
+    expect(ERROS_IA.chaveMalFormada).toBe('Isso não parece uma chave da API da Anthropic. Cole a chave inteira (ela começa com sk-ant-).');
+    expect(ERROS_IA.semInternet).toBe('Sem conexão com a Anthropic. Confira a internet e tente de novo.');
+    expect(ERROS_POR_PROVEDOR.openai.chaveInvalida).toContain('A OpenAI recusou a chave');
+    expect(ERROS_POR_PROVEDOR.openai.semChave).toContain('chave da API da OpenAI');
+    expect(ERROS_POR_PROVEDOR.google.chaveInvalida).toContain('O Google recusou a chave');
+    expect(ERROS_POR_PROVEDOR.google.semInternet).toBe('Sem conexão com o Google. Confira a internet e tente de novo.');
+    expect(ERROS_POR_PROVEDOR.google.semPermissao).toContain('faturamento');
+    expect(ERROS_POR_PROVEDOR.google.chaveMalFormada).toContain('sem espaços');
+  });
+
+  it('sem a chave do provedor pedido: a frase dele, mesmo com a de outro salva', async () => {
+    const { canais, chamadas } = canaisProntos(() => mensagem());
+    expect(await canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.openai.semChave });
+    expect(await canais.testarChave('google')).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.google.semChave });
+    expect(chamadas).toHaveLength(0);
+  });
+
+  it('um pedido por vez entre os provedores: o da OpenAI espera o da Anthropic', async () => {
+    const { canais, chamadas } = canaisProntos((c) => esperarCancelar(c));
+    expect(canais.salvarChave('openai', CHAVE_OPENAI)).toMatchObject({ ok: true });
+    const primeiro = canais.pedirDicas('anthropic', contextoIa());
+    await Promise.resolve();
+    expect(await canais.pedirDicas('openai', contextoIa())).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.openai.ocupado });
+    expect(await canais.testarChave('google')).toEqual({ ok: false, erro: ERROS_POR_PROVEDOR.google.ocupado });
+    expect(chamadas).toHaveLength(1);
+    canais.cancelar();
+    expect(await primeiro).toEqual({ ok: false, erro: ERROS_IA.cancelado, cancelado: true });
   });
 });

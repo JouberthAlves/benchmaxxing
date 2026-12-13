@@ -238,11 +238,19 @@ export interface RespostaIa {
   upgrade: { id: string; motivo: string } | null;
 }
 
+/**
+ * v0.15.0: de quem é a IA das dicas (cada um com a sua chave, guardada à parte). A tabela com o nome, o
+ * modelo e onde criar a chave é a `PROVEDORES_IA` (`domain/ia/provedor.ts`).
+ */
+export type ProvedorIa = 'anthropic' | 'openai' | 'google';
+
 /** v0.14.0: as dicas guardadas na rodada: o modelo que respondeu, a data ISO e a resposta. */
 export interface DicasIa {
   modelo: string;
   data: string;
   resposta: RespostaIa;
+  /** v0.15.0: quem respondeu. Sem o campo (as dicas da 0.14.0): a Anthropic (`provedorDasDicas`). */
+  provedor?: ProvedorIa;
 }
 
 /**
@@ -399,4 +407,9 @@ export interface Perfil {
    * opcional: a versão continua 1.
    */
   avisosDispensados?: AvisoDispensado[];
+  /**
+   * v0.15.0: a IA escolhida pras dicas, nas Configurações (sem o campo: a Anthropic, `provedorDoPerfil`).
+   * Campo opcional: a versão continua 1.
+   */
+  provedorIa?: ProvedorIa;
 }

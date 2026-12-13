@@ -4,10 +4,11 @@
  * Os tetos de texto e de itens não vão no schema (a saída estruturada não aceita `maxLength`/`maxItems`):
  * o `validarRespostaIa` confere.
  */
+import { PROVEDORES_IA, type ProvedorIa } from './provedor';
 import { CONFIANCAS_IA, LIMITES_IA, PECAS_GARGALO } from './resposta';
 
-/** v0.14.0: o modelo das dicas (spec 0.14.0). */
-export const MODELO_DICAS = 'claude-opus-5-5';
+/** v0.14.0: o modelo das dicas (spec 0.14.0). v0.15.0: o da Anthropic, na `PROVEDORES_IA`. */
+export const MODELO_DICAS = PROVEDORES_IA.anthropic.modelo;
 
 /** v0.14.0: as regras de conselho útil (spec 0.14.0, nota do vault), em português. Não mude por pedido. */
 export const SISTEMA_DICAS = `Você ajuda uma pessoa a entender a rodada de benchmark do PC dela no app Benchmaxxing e a decidir o próximo passo. Escreva em português do Brasil, simples, como quem explica pra um amigo que não é técnico.
@@ -86,3 +87,24 @@ export const ESQUEMA_DICAS = {
     },
   },
 } as const;
+
+/** v0.15.0: o nome do formato na saída estruturada da OpenAI (`text.format.name`: letras, números, _ e -). */
+export const NOME_ESQUEMA_DICAS = 'dicas';
+
+/** v0.15.0: um JSON schema simples, já copiado (o SDK de cada provedor recebe como objeto comum). */
+export type EsquemaJson = { [chave: string]: unknown };
+
+/**
+ * v0.15.0: o schema da saída estruturada de cada provedor, tirado do `ESQUEMA_DICAS` (uma cópia nova a
+ * cada chamada). Anthropic: igual (ela não aceita `maxItems`). OpenAI (`strict: true`) e Gemini: o mesmo
+ * com `maxItems` nos itens, que os dois aceitam e cumprem. Os tetos de texto (`maxLength`) ficam fora em
+ * todos: o Gemini ignora e, na OpenAI, cortaria a frase no meio. Quem decide o que vale continua sendo
+ * o `validarRespostaIa`.
+ */
+export function esquemaDoProvedor(provedor: ProvedorIa): EsquemaJson {
+  const esquema = JSON.parse(JSON.stringify(ESQUEMA_DICAS)) as EsquemaJson & {
+    properties: { itens: EsquemaJson };
+  };
+  if (provedor !== 'anthropic') esquema.properties.itens.maxItems = LIMITES_IA.itens;
+  return esquema;
+}

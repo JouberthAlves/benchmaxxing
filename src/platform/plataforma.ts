@@ -3,7 +3,7 @@ import type { DispositivoListado, EscolhaGpu } from '../domain/blender/suporte';
 import type { AlvoBlender, CenaBlender, CenaMedida, TipoDispositivoGpu } from '../domain/blender/tipos';
 import type { ContextoIa } from '../domain/ia/pedido';
 import type { ExecucaoBlender } from '../domain/rodada';
-import type { Perfil, RespostaIa, Rodada, SpecsPerfil } from '../domain/tipos';
+import type { Perfil, ProvedorIa, RespostaIa, Rodada, SpecsPerfil } from '../domain/tipos';
 import type {
   ArquivoAchado,
   ArquivoDaRodada,
@@ -158,7 +158,7 @@ export interface FimBlender {
 /* ------------------------------------------------------------------ */
 
 /**
- * v0.14.0: o que o `iaStatus` diz: se há chave salva (cifrada no processo principal) e o final dela
+ * v0.14.0: o status de uma chave: se há chave salva (cifrada no processo principal) e o final dela
  * ("abcd", pro "chave salva, termina em ••••abcd"); a chave inteira nunca volta pra tela.
  */
 export interface StatusIa {
@@ -166,16 +166,23 @@ export interface StatusIa {
   final: string | null;
 }
 
+/**
+ * v0.15.0: o que o `iaStatus` diz: o status da chave de cada provedor (cada um tem a sua, guardada à
+ * parte). Sempre com os três.
+ */
+export type StatusIaPorProvedor = Record<ProvedorIa, StatusIa>;
+
 /** v0.14.0: o fim do `iaTestarChave`. Falhou: `erro` = a frase pra tela (chave inválida, sem crédito…). */
 export type FimTesteChaveIa = { ok: true } | { ok: false; erro: string };
 
 /**
  * v0.14.0: o fim do `iaPedirDicas`: a resposta conferida (`validarRespostaIa`) e o modelo que respondeu,
  * ou a frase do erro (chave inválida, sem crédito ou limite, sem internet, recusa do modelo, resposta fora
- * do formato). `cancelado`: a pessoa saiu da tela (sem mensagem).
+ * do formato). `cancelado`: a pessoa saiu da tela (sem mensagem). v0.15.0: e o provedor que respondeu
+ * (o do pedido), que vai pras `dicasIa` da rodada.
  */
 export type FimDicasIa =
-  | { ok: true; resposta: RespostaIa; modelo: string }
+  | { ok: true; resposta: RespostaIa; modelo: string; provedor: ProvedorIa }
   | { ok: false; erro: string; cancelado?: true };
 
 /** O que a plataforma devolve ao receber um arquivo de resultado. */
@@ -289,19 +296,26 @@ export interface Plataforma {
   /*
    * v0.14.0: as dicas com IA. Só no desktop: no navegador ficam de fora e o bloco das Configurações diz
    * que é só no app de desktop. A chave vai pro processo principal (guardada cifrada) e nunca volta.
-   * Uma dica por vez.
+   * Uma dica por vez. v0.15.0: cada provedor (Anthropic, OpenAI, Google) com a sua chave; quem chama diz
+   * de qual (o escolhido no perfil, `provedorDoPerfil`).
    */
-  /** Há chave salva? E o final dela. */
-  iaStatus?(): Promise<StatusIa>;
-  /** Guarda a chave (cifrada) e devolve o status novo. Falhou (sem cifra no sistema, chave vazia): lança com a frase. */
-  iaSalvarChave?(chave: string): Promise<StatusIa>;
-  /** Apaga a chave salva. */
-  iaRemoverChave?(): Promise<void>;
-  /** Testa a chave salva com um pedido mínimo. */
-  iaTestarChave?(): Promise<FimTesteChaveIa>;
-  /** Pede as dicas da rodada (o contexto do `montarContextoIa`; o processo principal confere de novo). */
-  iaPedirDicas?(contexto: ContextoIa): Promise<FimDicasIa>;
-  /** Cancela o pedido em andamento (ao sair da tela). */
+  /** Há chave salva de cada provedor? E o final de cada uma. */
+  iaStatus?(): Promise<StatusIaPorProvedor>;
+  /**
+   * Guarda a chave do provedor (cifrada) e devolve o status novo de todos. Falhou (sem cifra no sistema,
+   * chave mal formada): lança com a frase.
+   */
+  iaSalvarChave?(provedor: ProvedorIa, chave: string): Promise<StatusIaPorProvedor>;
+  /** Apaga a chave salva do provedor (as outras ficam). */
+  iaRemoverChave?(provedor: ProvedorIa): Promise<void>;
+  /** Testa a chave salva do provedor com um pedido que não gera texto (ou o menor possível). */
+  iaTestarChave?(provedor: ProvedorIa): Promise<FimTesteChaveIa>;
+  /**
+   * Pede as dicas da rodada ao provedor (o contexto do `montarContextoIa`; o processo principal confere de
+   * novo). O fim que deu certo traz o modelo e o provedor que responderam.
+   */
+  iaPedirDicas?(provedor: ProvedorIa, contexto: ContextoIa): Promise<FimDicasIa>;
+  /** Cancela o pedido em andamento, de qualquer provedor (ao sair da tela). */
   iaCancelar?(): Promise<void>;
 }
 

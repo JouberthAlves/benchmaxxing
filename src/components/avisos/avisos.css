@@ -294,3 +294,13 @@
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
+
+/* v0.15.0: "Pedir dicas com IA" travado (sem a chave do provedor escolhido) continua focável
+   (aria-disabled, não disabled): o mesmo visual do botão desabilitado. */
+.dicas-ia [data-slot='button'][aria-disabled='true'] {
+  cursor: default;
+  border-color: var(--line);
+  background: var(--sel);
+  color: var(--muted);
+  scale: 1;
+}

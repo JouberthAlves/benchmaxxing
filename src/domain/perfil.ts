@@ -3,6 +3,7 @@
  * (navegador e desktop) e o processo principal do Electron usam as mesmas funções, então aqui não
  * entra nada de DOM nem de Electron.
  */
+import { ehProvedorIa } from './ia/provedor';
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao, JOGOS_CONHECIDOS, MAX_JOGOS, MAX_NOME_JOGO, MAX_TRECHO } from './jogos';
 import { ehIdTema } from './temas';
@@ -188,6 +189,7 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (dado.tema !== undefined && !ehIdTema(dado.tema)) return false;
   if (dado.bateria !== undefined && !ehTipoBateria(dado.bateria)) return false;
   if (dado.avisosDispensados !== undefined && !ehAvisosDispensados(dado.avisosDispensados)) return false;
+  if (dado.provedorIa !== undefined && !ehProvedorIa(dado.provedorIa)) return false;
   return ehSpecsPerfil(specs);
 }
 
@@ -322,13 +324,14 @@ export function limparSpecsPerfil(specs: SpecsPerfil): SpecsPerfil {
  * fora as iniciais e as peças. v0.8.0: a `preparacao`; v0.10.0: o `tema` (um tema que esta versão não
  * conhece, gravado por um app mais novo, volta ao padrão); v0.12.0: a `bateria` (uma bateria
  * desconhecida volta à Clássica); v0.14.0: os `avisosDispensados` (uma lista estragada some e os
- * avisos voltam a aparecer).
+ * avisos voltam a aparecer); v0.15.0: o `provedorIa` (um provedor desconhecido volta à Anthropic).
  */
 const OPCIONAIS_QUE_SAEM: Readonly<Record<string, (v: unknown) => boolean>> = {
   preparacao: ehPreparacao,
   tema: ehIdTema,
   bateria: ehTipoBateria,
   avisosDispensados: ehAvisosDispensados,
+  provedorIa: ehProvedorIa,
 };
 
 /**
@@ -350,8 +353,8 @@ export function migrarPerfil(dado: unknown): Perfil | null {
 
 /**
  * O perfil que a boas-vindas devolve (iniciais, peças, jogos) por cima do atual: a boas-vindas não
- * mexe na `preparacao` (v0.8.0), no `tema` (v0.10.0), na `bateria` (v0.12.0) nem nos
- * `avisosDispensados` (v0.14.0), então o que já estava salvo continua.
+ * mexe na `preparacao` (v0.8.0), no `tema` (v0.10.0), na `bateria` (v0.12.0), nos
+ * `avisosDispensados` (v0.14.0) nem no `provedorIa` (v0.15.0), então o que já estava salvo continua.
  */
 export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
   return {
@@ -360,6 +363,7 @@ export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
     ...(atual.tema ? { tema: atual.tema } : {}),
     ...(atual.bateria ? { bateria: atual.bateria } : {}),
     ...(atual.avisosDispensados ? { avisosDispensados: atual.avisosDispensados } : {}),
+    ...(atual.provedorIa ? { provedorIa: atual.provedorIa } : {}),
   };
 }
 

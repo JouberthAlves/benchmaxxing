@@ -188,3 +188,169 @@
 .ia-config-mensagem:empty {
   display: none;
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.15.0: a escolha da IA das dicas (três cartões de rádio, como a  */
+/* bateria) e a parte da chave do provedor escolhido. Só tokens.      */
+/* ---------------------------------------------------------------- */
+
+.ia-config-pergunta {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.ia-provedores-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+/* O cartão inteiro é o rótulo do rádio: o clique em qualquer lugar escolhe. */
+.ia-provedor-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+  cursor: pointer;
+  font-weight: 400;
+  transition: border-color 150ms var(--curva);
+}
+
+.ia-provedor-cartao:hover {
+  border-color: var(--line-controle);
+}
+
+.ia-provedor-cartao:has([data-state='checked']) {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+/* v0.15.0: travado enquanto a chave salva, testa ou remove. */
+.ia-provedor-cartao:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ia-provedor-cartao:has(:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.ia-provedor-cartao [data-slot='radio-group-item']:focus-visible {
+  outline: none;
+}
+
+.ia-provedor-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ia-provedor-nome {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ia-provedor-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.ia-provedor-modelo {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ia-provedor-chave {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Chave salva: o texto ganha a cor normal e o peso (o "pronto pra usar" não depende só da cor). */
+.ia-provedor-chave--salva {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.ia-config-aviso {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+.ia-config-provedor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ia-config-provedor-titulo {
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ia-config-ficha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ia-config-ficha dt {
+  color: var(--muted);
+}
+
+.ia-config-ficha dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* O endereço é texto que se seleciona (o app só abre no navegador os endereços das listas fixas). */
+.ia-config-url {
+  font-family: var(--fonte-num);
+  font-size: 0.8125rem;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-copiar {
+  color: var(--brand-hi);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  vertical-align: baseline;
+}
+
+.ia-config-copia {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+
+/* Telas estreitas: a ficha vira uma coluna (rótulo em cima do valor). */
+@media (max-width: 30rem) {
+  .ia-config-ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ia-config-ficha dd + dt {
+    margin-top: 6px;
+  }
+}

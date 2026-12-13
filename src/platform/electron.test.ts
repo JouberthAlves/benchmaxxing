@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DispositivoListado } from '../domain/blender/suporte';
 import type { CenaBlender, CenaMedida } from '../domain/blender/tipos';
 import type { ContextoIa } from '../domain/ia/pedido';
+import { PROVEDORES_IA } from '../domain/ia/provedor';
 import { ERRO_FORMATO_IA } from '../domain/ia/resposta';
 import { MODELO_DICAS } from '../domain/ia/sistema';
 import type { Perfil, Rodada } from '../domain/tipos';
@@ -20,6 +21,7 @@ import {
   conferirStatusBlender,
   conferirStatusFurmark,
   conferirStatusIa,
+  conferirStatusIaPorProvedor,
   criarPlataformaElectron,
   ERRO_BAIXAR_BLENDER,
   ERRO_DISPOSITIVOS_BLENDER,
@@ -96,7 +98,7 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     blenderRodar: async () => ({ cenas: [], cancelado: true, falhaGeral: null, erroGeral: null, execucoes: [] }),
     blenderCancelar: async () => undefined,
     aoProgressoBlender: () => () => undefined,
-    iaStatus: async () => ({ chaveSalva: false, final: null }),
+    iaStatus: async () => ({}),
     iaSalvarChave: async () => ({ ok: false, erro: 'x' }),
     iaRemoverChave: async () => undefined,
     iaTestarChave: async () => ({ ok: false, erro: 'x' }),
@@ -959,14 +961,29 @@ describe('conferência das respostas da IA (v0.14.0)', () => {
     expect(conferirStatusIa(null)).toEqual({ chaveSalva: false, final: null });
   });
 
-  it('salvar a chave: o status novo ou a frase', () => {
-    expect(conferirFimSalvarChaveIa({ ok: true, status: { chaveSalva: true, final: 'wxyz' } })).toEqual({
-      ok: true,
-      status: { chaveSalva: true, final: 'wxyz' },
-    });
-    expect(conferirFimSalvarChaveIa({ ok: true, status: { chaveSalva: false } })).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
-    expect(conferirFimSalvarChaveIa({ ok: false, erro: 'Sem cifra.' })).toEqual({ ok: false, erro: 'Sem cifra.' });
-    expect(conferirFimSalvarChaveIa('x')).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
+  it('status de todos os provedores (v0.15.0): cada um conferido, o que falta vira sem chave', () => {
+    const sem = { chaveSalva: false, final: null };
+    expect(
+      conferirStatusIaPorProvedor({
+        anthropic: { chaveSalva: true, final: 'abcd' },
+        openai: { chaveSalva: true, final: 'sk-proj-inteira' },
+        google: 'x',
+        outro: { chaveSalva: true, final: 'zzzz' },
+      }),
+    ).toEqual({ anthropic: { chaveSalva: true, final: 'abcd' }, openai: { chaveSalva: true, final: null }, google: sem });
+    expect(conferirStatusIaPorProvedor(null)).toEqual({ anthropic: sem, openai: sem, google: sem });
+    // O formato da 0.14.0 (uma chave só, sem provedor) não vale como status de ninguém.
+    expect(conferirStatusIaPorProvedor({ chaveSalva: true, final: 'abcd' })).toEqual({ anthropic: sem, openai: sem, google: sem });
+  });
+
+  it('salvar a chave: o status novo de todos (com a do provedor salva) ou a frase', () => {
+    const sem = { chaveSalva: false, final: null };
+    const status = { anthropic: sem, openai: { chaveSalva: true, final: 'wxyz' }, google: sem };
+    expect(conferirFimSalvarChaveIa({ ok: true, status }, 'openai')).toEqual({ ok: true, status });
+    // Deu ok, mas a chave do provedor pedido não aparece salva: não deu.
+    expect(conferirFimSalvarChaveIa({ ok: true, status }, 'google')).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
+    expect(conferirFimSalvarChaveIa({ ok: false, erro: 'Sem cifra.' }, 'anthropic')).toEqual({ ok: false, erro: 'Sem cifra.' });
+    expect(conferirFimSalvarChaveIa('x', 'anthropic')).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
   });
 
   it('testar a chave: ok ou a frase curta', () => {
@@ -978,23 +995,38 @@ describe('conferência das respostas da IA (v0.14.0)', () => {
 
   it('dicas: a resposta passa de novo pelo validador, com os candidatos enviados', () => {
     const { candidatos } = contextoIa();
-    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 'claude-opus-4-8' }, candidatos)).toMatchObject({
+    const fim = { ok: true, resposta: RESPOSTA_IA, modelo: 'claude-opus-4-8', provedor: 'anthropic' };
+    expect(conferirFimDicasIa(fim, candidatos, 'anthropic')).toMatchObject({
       ok: true,
       modelo: 'claude-opus-4-8',
+      provedor: 'anthropic',
       resposta: { upgrade: { id: 'amd-ryzen-7-5800x3d' } },
     });
-    // Modelo estranho: fica o das dicas.
-    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 42 }, candidatos)).toMatchObject({ ok: true, modelo: MODELO_DICAS });
+    // Modelo estranho: fica o das dicas do provedor do pedido.
+    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 42 }, candidatos, 'anthropic')).toMatchObject({
+      ok: true,
+      modelo: MODELO_DICAS,
+    });
+    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 42 }, candidatos, 'google')).toMatchObject({
+      ok: true,
+      modelo: PROVEDORES_IA.google.modelo,
+      provedor: 'google',
+    });
+    // v0.15.0: o provedor é o do pedido, não o que a ponte disser.
+    expect(conferirFimDicasIa({ ...fim, provedor: 'google' }, candidatos, 'openai')).toMatchObject({ ok: true, provedor: 'openai' });
     // Upgrade com id fora da lista: fora do formato.
     const fora = { ...RESPOSTA_IA, upgrade: { id: 'intel-core-i9-14900k', motivo: 'x' } };
-    expect(conferirFimDicasIa({ ok: true, resposta: fora, modelo: MODELO_DICAS }, candidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
-    expect(conferirFimDicasIa({ ok: false, erro: 'Pedido cancelado.', cancelado: true }, candidatos)).toEqual({
+    expect(conferirFimDicasIa({ ok: true, resposta: fora, modelo: MODELO_DICAS }, candidatos, 'anthropic')).toEqual({
+      ok: false,
+      erro: ERRO_FORMATO_IA,
+    });
+    expect(conferirFimDicasIa({ ok: false, erro: 'Pedido cancelado.', cancelado: true }, candidatos, 'anthropic')).toEqual({
       ok: false,
       erro: 'Pedido cancelado.',
       cancelado: true,
     });
-    expect(conferirFimDicasIa({ ok: false }, candidatos)).toEqual({ ok: false, erro: ERRO_IA });
-    expect(conferirFimDicasIa([], candidatos)).toEqual({ ok: false, erro: ERRO_IA });
+    expect(conferirFimDicasIa({ ok: false }, candidatos, 'anthropic')).toEqual({ ok: false, erro: ERRO_IA });
+    expect(conferirFimDicasIa([], candidatos, 'anthropic')).toEqual({ ok: false, erro: ERRO_IA });
   });
 });
 
@@ -1003,21 +1035,23 @@ describe('criarPlataformaElectron: dicas com IA (v0.14.0)', () => {
     vi.restoreAllMocks();
   });
 
-  it('salvar a chave manda a chave e devolve o status; a frase do erro vira exceção', async () => {
-    let recebida: unknown = null;
+  it('salvar a chave manda o provedor e a chave e devolve o status de todos; a frase do erro vira exceção', async () => {
+    let recebido: unknown[] = [];
+    const sem = { chaveSalva: false, final: null };
+    const status = { anthropic: { chaveSalva: true, final: 'abcd' }, openai: sem, google: sem };
     const plataforma = criarPlataformaElectron(
       ponteFalsa({
-        iaSalvarChave: async (chave) => {
-          recebida = chave;
-          return { ok: true, status: { chaveSalva: true, final: 'abcd' } };
+        iaSalvarChave: async (provedor, chave) => {
+          recebido = [provedor, chave];
+          return { ok: true, status };
         },
       }),
     );
-    expect(await plataforma.iaSalvarChave?.('sk-ant-api03-xxxxxxxxxxxxabcd')).toEqual({ chaveSalva: true, final: 'abcd' });
-    expect(recebida).toBe('sk-ant-api03-xxxxxxxxxxxxabcd');
+    expect(await plataforma.iaSalvarChave?.('anthropic', 'sk-ant-api03-xxxxxxxxxxxxabcd')).toEqual(status);
+    expect(recebido).toEqual(['anthropic', 'sk-ant-api03-xxxxxxxxxxxxabcd']);
 
     const recusa = criarPlataformaElectron(ponteFalsa({ iaSalvarChave: async () => ({ ok: false, erro: 'Sem cifra no PC.' }) }));
-    await expect(recusa.iaSalvarChave?.('sk-ant-api03-xxxxxxxxxxxxabcd')).rejects.toThrow('Sem cifra no PC.');
+    await expect(recusa.iaSalvarChave?.('openai', 'sk-proj-xxxxxxxxxxxxabcd')).rejects.toThrow('Sem cifra no PC.');
   });
 
   it('o IPC que cai: nada da chave no console, frases padrão', async () => {
@@ -1028,7 +1062,7 @@ describe('criarPlataformaElectron: dicas com IA (v0.14.0)', () => {
         iaStatus: async () => {
           throw new Error('caiu');
         },
-        iaSalvarChave: async (c) => {
+        iaSalvarChave: async (_provedor, c) => {
           throw new Error(`Error invoking remote method 'benchmaxxing:ia:salvarChave': ${c}`);
         },
         iaRemoverChave: async () => {
@@ -1045,35 +1079,49 @@ describe('criarPlataformaElectron: dicas com IA (v0.14.0)', () => {
         },
       }),
     );
-    expect(await plataforma.iaStatus?.()).toEqual({ chaveSalva: false, final: null });
-    await expect(plataforma.iaSalvarChave?.(chave)).rejects.toThrow(ERRO_SALVAR_CHAVE_IA);
-    await expect(plataforma.iaRemoverChave?.()).rejects.toThrow(ERRO_REMOVER_CHAVE_IA);
-    expect(await plataforma.iaTestarChave?.()).toEqual({ ok: false, erro: ERRO_IA });
-    expect(await plataforma.iaPedirDicas?.(contextoIa())).toEqual({ ok: false, erro: ERRO_IA });
+    const sem = { chaveSalva: false, final: null };
+    expect(await plataforma.iaStatus?.()).toEqual({ anthropic: sem, openai: sem, google: sem });
+    await expect(plataforma.iaSalvarChave?.('anthropic', chave)).rejects.toThrow(ERRO_SALVAR_CHAVE_IA);
+    await expect(plataforma.iaRemoverChave?.('anthropic')).rejects.toThrow(ERRO_REMOVER_CHAVE_IA);
+    expect(await plataforma.iaTestarChave?.('anthropic')).toEqual({ ok: false, erro: ERRO_IA });
+    expect(await plataforma.iaPedirDicas?.('anthropic', contextoIa())).toEqual({ ok: false, erro: ERRO_IA });
     await expect(plataforma.iaCancelar?.()).resolves.toBeUndefined();
     expect(JSON.stringify(aviso.mock.calls.map((c) => c.map(String)))).not.toContain('segredo');
   });
 
-  it('pedir as dicas manda o contexto e confere a resposta com os candidatos dele', async () => {
-    let enviado: unknown = null;
+  it('pedir as dicas manda o provedor e o contexto e confere a resposta com os candidatos dele', async () => {
+    let enviado: unknown[] = [];
+    let testado: unknown = null;
+    const sem = { chaveSalva: false, final: null };
+    const status = { anthropic: sem, openai: { chaveSalva: true, final: 'abcd' }, google: sem };
     const plataforma = criarPlataformaElectron(
       ponteFalsa({
-        iaPedirDicas: async (ctx) => {
-          enviado = ctx;
-          return { ok: true, resposta: RESPOSTA_IA, modelo: MODELO_DICAS };
+        iaPedirDicas: async (provedor, ctx) => {
+          enviado = [provedor, ctx];
+          return { ok: true, resposta: RESPOSTA_IA, modelo: PROVEDORES_IA.openai.modelo, provedor };
         },
-        iaStatus: async () => ({ chaveSalva: true, final: 'abcd' }),
-        iaTestarChave: async () => ({ ok: true }),
+        iaStatus: async () => status,
+        iaTestarChave: async (provedor) => {
+          testado = provedor;
+          return { ok: true };
+        },
       }),
     );
     const ctx = contextoIa();
-    const fim = await plataforma.iaPedirDicas?.(ctx);
-    expect(enviado).toBe(ctx);
-    expect(fim).toMatchObject({ ok: true, modelo: MODELO_DICAS, resposta: { itens: [{ titulo: 'Hotspot alto' }] } });
-    expect(await plataforma.iaStatus?.()).toEqual({ chaveSalva: true, final: 'abcd' });
-    expect(await plataforma.iaTestarChave?.()).toEqual({ ok: true });
+    const fim = await plataforma.iaPedirDicas?.('openai', ctx);
+    expect(enviado).toEqual(['openai', ctx]);
+    expect(enviado[1]).toBe(ctx);
+    expect(fim).toMatchObject({
+      ok: true,
+      modelo: PROVEDORES_IA.openai.modelo,
+      provedor: 'openai',
+      resposta: { itens: [{ titulo: 'Hotspot alto' }] },
+    });
+    expect(await plataforma.iaStatus?.()).toEqual(status);
+    expect(await plataforma.iaTestarChave?.('openai')).toEqual({ ok: true });
+    expect(testado).toBe('openai');
     // Sem o candidato na lista, o mesmo upgrade não passa.
     const semCandidatos = { ...ctx, candidatos: [] };
-    expect(await plataforma.iaPedirDicas?.(semCandidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+    expect(await plataforma.iaPedirDicas?.('openai', semCandidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
   });
 });

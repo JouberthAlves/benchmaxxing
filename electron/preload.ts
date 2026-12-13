@@ -90,12 +90,12 @@ const ponte: PonteBenchmaxxing = {
     };
   },
   // v0.14.0: as dicas com IA. A chave só vai (no salvar), nunca volta; o contexto é conferido de novo
-  // no processo principal, que monta o pedido e fala com a API.
+  // no processo principal, que monta o pedido e fala com a API. v0.15.0: o provedor vai primeiro.
   iaStatus: () => ipcRenderer.invoke(CANAIS.iaStatus),
-  iaSalvarChave: (chave) => ipcRenderer.invoke(CANAIS.iaSalvarChave, chave),
-  iaRemoverChave: () => ipcRenderer.invoke(CANAIS.iaRemoverChave),
-  iaTestarChave: () => ipcRenderer.invoke(CANAIS.iaTestarChave),
-  iaPedirDicas: (contexto) => ipcRenderer.invoke(CANAIS.iaPedirDicas, contexto),
+  iaSalvarChave: (provedor, chave) => ipcRenderer.invoke(CANAIS.iaSalvarChave, provedor, chave),
+  iaRemoverChave: (provedor) => ipcRenderer.invoke(CANAIS.iaRemoverChave, provedor),
+  iaTestarChave: (provedor) => ipcRenderer.invoke(CANAIS.iaTestarChave, provedor),
+  iaPedirDicas: (provedor, contexto) => ipcRenderer.invoke(CANAIS.iaPedirDicas, provedor, contexto),
   iaCancelar: () => ipcRenderer.invoke(CANAIS.iaCancelar),
 };
 

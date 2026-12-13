@@ -1,6 +1,6 @@
 import type { TipoDispositivoGpu } from '../domain/blender/tipos';
 import type { ContextoIa } from '../domain/ia/pedido';
-import type { Perfil, Rodada } from '../domain/tipos';
+import type { Perfil, ProvedorIa, Rodada } from '../domain/tipos';
 
 /** Um arquivo solto na Nova rodada (v0.7.0): `chave` = id do bench ou `jogo:<id>`. */
 export interface ArquivoDaRodada {
@@ -195,18 +195,22 @@ export interface PonteBenchmaxxing {
   /*
    * v0.14.0: as dicas com IA (tudo cru: o renderer confere). A chave vai uma vez, no `iaSalvarChave`, e
    * fica cifrada no processo principal; nada aqui devolve a chave (o status traz só os 4 últimos
-   * caracteres). Um pedido por vez.
+   * caracteres). Um pedido por vez. v0.15.0: o provedor vai sempre como o primeiro argumento (o processo
+   * principal confere com `ehProvedorIa`; desconhecido = recusado com a frase).
    */
-  /** Há chave salva? E o final dela (`{ chaveSalva, final }`). */
+  /** A chave de cada provedor (`{ anthropic: { chaveSalva, final }, openai: …, google: … }`). */
   iaStatus(): Promise<unknown>;
-  /** Guarda a chave cifrada (`{ ok: true, status }` ou `{ ok: false, erro }` com a frase). */
-  iaSalvarChave(chave: string): Promise<unknown>;
-  /** Apaga o arquivo da chave. */
-  iaRemoverChave(): Promise<void>;
-  /** Um pedido mínimo com a chave salva (`{ ok: true }` ou `{ ok: false, erro }`). */
-  iaTestarChave(): Promise<unknown>;
-  /** As dicas da rodada (o processo principal confere o contexto de novo e a resposta do modelo). */
-  iaPedirDicas(contexto: ContextoIa): Promise<unknown>;
+  /** Guarda a chave cifrada do provedor (`{ ok: true, status }` com o status de todos, ou `{ ok: false, erro }`). */
+  iaSalvarChave(provedor: ProvedorIa, chave: string): Promise<unknown>;
+  /** Apaga o arquivo da chave do provedor. */
+  iaRemoverChave(provedor: ProvedorIa): Promise<void>;
+  /** Um pedido mínimo com a chave salva do provedor (`{ ok: true }` ou `{ ok: false, erro }`). */
+  iaTestarChave(provedor: ProvedorIa): Promise<unknown>;
+  /**
+   * As dicas da rodada (o processo principal confere o contexto de novo e a resposta do modelo):
+   * `{ ok: true, resposta, modelo, provedor }` ou `{ ok: false, erro, cancelado? }`.
+   */
+  iaPedirDicas(provedor: ProvedorIa, contexto: ContextoIa): Promise<unknown>;
   /** Cancela o pedido em andamento (ao sair da tela). */
   iaCancelar(): Promise<void>;
 }

@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useDados } from '../../dados';
 import { BASE } from '../../domain/base';
 import { candidatosDeUpgrade } from '../../domain/ia/candidatos';
 import { contextoIaDaRodada } from '../../domain/ia/doApp';
+import { provedorDoPerfil } from '../../domain/ia/provedor';
 import type { DicasIa, Rodada, SpecsPerfil } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
-import { usePlataforma, type StatusIa } from '../../platform/plataforma';
+import { usePlataforma, type StatusIaPorProvedor } from '../../platform/plataforma';
 import {
   dicasDoFim,
   mensagemDeErro,
@@ -19,7 +20,10 @@ import {
   ROTULO_GARGALO,
   TEXTO_DICA_NAO_GUARDADA,
   TEXTO_RESPOSTA_VAZIA,
+  textoComChaveDicas,
   textoDasDicas,
+  textoOutroProvedor,
+  textoSemChaveDicas,
 } from './logicaAvisos';
 
 /** v0.14.0: o texto do progresso (o pedido espera até 10 min; quase sempre volta bem antes). */
@@ -31,6 +35,9 @@ const TEXTO_PEDINDO = 'Pedindo as dicas… costuma levar de 10 segundos a 2 minu
  * Configurações. Com chave: "Pedir dicas com IA", o progresso com "Cancelar" e a resposta em texto
  * (nunca HTML), guardada na rodada pra não cobrar de novo, com "Pedir de novo". Sair da tela (ou trocar
  * de rodada) cancela o pedido.
+ * v0.15.0: o pedido vai pro provedor escolhido nas Configurações (o "Pedir de novo" também). Sem a chave
+ * dele, o botão fica travado (aria-disabled, continua no Tab) com a dica pra Configurações; a resposta
+ * guardada diz de quem veio e com que modelo.
  */
 export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boolean }) {
   const plataforma = usePlataforma();
@@ -38,7 +45,12 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
   const { perfil } = usePerfil();
   const irPara = useIrPara();
   const temIa = plataforma.iaStatus !== undefined && plataforma.iaPedirDicas !== undefined;
-  const [status, setStatus] = useState<StatusIa | null>(null);
+  // v0.15.0: o provedor escolhido nas Configurações (a chave e o pedido são dele).
+  const provedor = provedorDoPerfil(perfil);
+  const [statusTodos, setStatusTodos] = useState<StatusIaPorProvedor | null>(null);
+  const status = statusTodos?.[provedor] ?? null;
+  const idDica = useId();
+  const configRef = useRef<HTMLButtonElement>(null);
   const [pedindo, setPedindo] = useState(false);
   const [erro, setErro] = useState('');
   // A dica que chegou nesta tela (vale mesmo se não deu pra guardar na rodada).
@@ -59,10 +71,11 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
     let ativo = true;
     plataforma.iaStatus?.().then(
       (s) => {
-        if (ativo) setStatus(s);
+        if (ativo) setStatusTodos(s);
       },
       () => {
-        if (ativo) setStatus({ chaveSalva: false, final: null });
+        const sem = { chaveSalva: false, final: null };
+        if (ativo) setStatusTodos({ anthropic: sem, openai: sem, google: sem });
       },
     );
     return () => {
@@ -81,6 +94,8 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
 
   const modo = modoIa({ temIa, exemplo, status });
   const dicas = nova ?? (exemplo ? null : (rodada.dicasIa ?? null));
+  const semChave = modo === 'sem-chave';
+  const outroProvedor = dicas && !exemplo ? textoOutroProvedor(dicas, provedor) : null;
 
   async function pedir() {
     const pedirDicas = plataforma.iaPedirDicas;
@@ -91,7 +106,7 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
     setPedindo(true);
     pendente.current = true;
     try {
-      const fim = await pedirDicas(contextoIaDaRodada(rodada, salvasRef.current, perfil));
+      const fim = await pedirDicas(provedor, contextoIaDaRodada(rodada, salvasRef.current, perfil));
       if (!vivo.current) return;
       if (!fim.ok) {
         if (!fim.cancelado) setErro(fim.erro);
@@ -125,22 +140,26 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
 
       {dicas ? <RespostaDicas dicas={dicas} specs={rodada.pecas ?? perfil.specs} /> : null}
 
-      {modo === 'sem-chave' ? (
-        <p className="mudo dicas-ia-linha">
-          Pra pedir dicas sobre esta rodada, salve a sua chave da Anthropic em{' '}
-          <Button type="button" variant="ghost" size="texto" className="dicas-ia-link" onClick={() => irPara('configuracoes')}>
+      {outroProvedor && !pedindo ? <p className="mudo dicas-ia-linha">{outroProvedor}</p> : null}
+
+      {semChave ? (
+        <p className="mudo dicas-ia-linha" id={idDica}>
+          {textoSemChaveDicas(provedor)}{' '}
+          <Button
+            ref={configRef}
+            type="button"
+            variant="ghost"
+            size="texto"
+            className="dicas-ia-link"
+            onClick={() => irPara('configuracoes')}
+          >
             Configurações
           </Button>
           .
         </p>
       ) : null}
 
-      {modo === 'com-chave' && !dicas && !pedindo ? (
-        <p className="mudo dicas-ia-linha">
-          A IA lê os números desta rodada, os avisos e as peças e diz o que fazer primeiro. Usa a sua conta da Anthropic
-          (uns centavos por dica).
-        </p>
-      ) : null}
+      {modo === 'com-chave' && !dicas && !pedindo ? <p className="mudo dicas-ia-linha">{textoComChaveDicas(provedor)}</p> : null}
 
       {pedindo ? (
         <div className="dicas-ia-pedindo" aria-hidden="true">
@@ -159,14 +178,23 @@ export function DicasComIa({ rodada, exemplo }: { rodada: Rodada; exemplo: boole
         {pedindo ? TEXTO_PEDINDO : naoGuardou ? TEXTO_DICA_NAO_GUARDADA : anunciarPronto ? 'As dicas chegaram.' : ''}
       </p>
 
-      {modo === 'com-chave' ? (
+      {modo === 'com-chave' || semChave ? (
         <div className="botoes">
           {pedindo ? (
             <Button type="button" variant="outline" size="sm" onClick={() => void plataforma.iaCancelar?.()}>
               Cancelar
             </Button>
           ) : (
-            <Button type="button" variant={dicas ? 'outline' : 'default'} size="sm" onClick={() => void pedir()}>
+            // v0.15.0: sem a chave do provedor escolhido, travado com aria-disabled (não disabled): continua
+            // no Tab, o leitor lê a dica e o clique leva o foco pro "Configurações" da dica.
+            <Button
+              type="button"
+              variant={dicas ? 'outline' : 'default'}
+              size="sm"
+              aria-disabled={semChave ? true : undefined}
+              aria-describedby={semChave ? idDica : undefined}
+              onClick={() => (semChave ? configRef.current?.focus() : void pedir())}
+            >
               {dicas ? 'Pedir de novo' : 'Pedir dicas com IA'}
             </Button>
           )}

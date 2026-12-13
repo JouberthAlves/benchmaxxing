@@ -8,12 +8,12 @@ import {
 } from '../domain/blender/tipos';
 import { ehFonteDeFps } from '../domain/fontesFps';
 import type { CandidatoUpgrade } from '../domain/ia/pedido';
+import { IDS_PROVEDORES_IA, PROVEDORES_IA } from '../domain/ia/provedor';
 import { LIMITES_IA, validarRespostaIa } from '../domain/ia/resposta';
-import { MODELO_DICAS } from '../domain/ia/sistema';
 import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada, type ExecucaoBlender } from '../domain/rodada';
-import type { Perfil, Rodada } from '../domain/tipos';
+import type { Perfil, ProvedorIa, Rodada } from '../domain/tipos';
 import { arquivoAchado, conferirAchados } from './achados';
 import type {
   CenaRodadaBlender,
@@ -28,6 +28,7 @@ import type {
   ProgressoBlender,
   StatusBlender,
   StatusIa,
+  StatusIaPorProvedor,
 } from './plataforma';
 import {
   ERRO_FURMARK,
@@ -326,14 +327,26 @@ export function conferirStatusIa(v: unknown): StatusIa {
 }
 
 /**
- * v0.14.0: o fim do salvar a chave que veio da ponte: o status novo, ou a frase do erro (que a plataforma
- * lança).
+ * v0.15.0: o status das chaves de todos os provedores que veio da ponte, conferido um a um (o que falta
+ * ou não tem a forma certa vira "sem chave" daquele provedor).
  */
-export function conferirFimSalvarChaveIa(v: unknown): { ok: true; status: StatusIa } | { ok: false; erro: string } {
+export function conferirStatusIaPorProvedor(v: unknown): StatusIaPorProvedor {
+  const cru = ehObjeto(v) ? v : {};
+  return Object.fromEntries(IDS_PROVEDORES_IA.map((p) => [p, conferirStatusIa(cru[p])])) as StatusIaPorProvedor;
+}
+
+/**
+ * v0.14.0: o fim do salvar a chave que veio da ponte: o status novo, ou a frase do erro (que a plataforma
+ * lança). v0.15.0: o status de todos os provedores; deu certo só com a chave do `provedor` salva.
+ */
+export function conferirFimSalvarChaveIa(
+  v: unknown,
+  provedor: ProvedorIa,
+): { ok: true; status: StatusIaPorProvedor } | { ok: false; erro: string } {
   if (!ehObjeto(v)) return { ok: false, erro: ERRO_SALVAR_CHAVE_IA };
   if (v.ok === true) {
-    const status = conferirStatusIa(v.status);
-    return status.chaveSalva ? { ok: true, status } : { ok: false, erro: ERRO_SALVAR_CHAVE_IA };
+    const status = conferirStatusIaPorProvedor(v.status);
+    return status[provedor].chaveSalva ? { ok: true, status } : { ok: false, erro: ERRO_SALVAR_CHAVE_IA };
   }
   return { ok: false, erro: frase(v.erro, ERRO_SALVAR_CHAVE_IA) };
 }
@@ -348,15 +361,20 @@ export function conferirFimTesteChaveIa(v: unknown): FimTesteChaveIa {
 /**
  * v0.14.0: o fim das dicas que veio da ponte, conferido: a resposta passa de novo pelo `validarRespostaIa`
  * com os candidatos enviados (o upgrade só com um id da lista); o modelo é um texto curto, senão o das
- * dicas. Cancelado: a frase segue, com a marca.
+ * dicas. Cancelado: a frase segue, com a marca. v0.15.0: o provedor é o do pedido (`provedor`), e o
+ * modelo de reserva é o dele.
  */
-export function conferirFimDicasIa(v: unknown, candidatos: readonly CandidatoUpgrade[]): FimDicasIa {
+export function conferirFimDicasIa(
+  v: unknown,
+  candidatos: readonly CandidatoUpgrade[],
+  provedor: ProvedorIa,
+): FimDicasIa {
   if (!ehObjeto(v)) return { ok: false, erro: ERRO_IA };
   if (v.ok === true) {
     const validada = validarRespostaIa(v.resposta, candidatos);
     if (!validada.ok) return { ok: false, erro: validada.erro };
-    const modelo = ehTextoAte(v.modelo, LIMITES_IA.modelo) ? v.modelo.trim() : MODELO_DICAS;
-    return { ok: true, resposta: validada.resposta, modelo };
+    const modelo = ehTextoAte(v.modelo, LIMITES_IA.modelo) ? v.modelo.trim() : PROVEDORES_IA[provedor].modelo;
+    return { ok: true, resposta: validada.resposta, modelo, provedor };
   }
   if (v.cancelado === true) return { ok: false, erro: frase(v.erro, 'Pedido cancelado.'), cancelado: true };
   return { ok: false, erro: frase(v.erro, ERRO_IA) };
@@ -604,44 +622,44 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     },
     async iaStatus() {
       try {
-        return conferirStatusIa(await ponte.iaStatus());
+        return conferirStatusIaPorProvedor(await ponte.iaStatus());
       } catch (erro) {
         console.warn('Não deu pra ver se há chave da IA salva.', erro);
-        return conferirStatusIa(null);
+        return conferirStatusIaPorProvedor(null);
       }
     },
-    async iaSalvarChave(chave) {
+    async iaSalvarChave(provedor, chave) {
       let fim: unknown;
       try {
-        fim = await ponte.iaSalvarChave(chave);
+        fim = await ponte.iaSalvarChave(provedor, chave);
       } catch {
         // Sem o erro no console: o pedido levava a chave.
         console.warn('Não deu pra salvar a chave da IA.');
         throw new Error(ERRO_SALVAR_CHAVE_IA);
       }
-      const conferido = conferirFimSalvarChaveIa(fim);
+      const conferido = conferirFimSalvarChaveIa(fim, provedor);
       if (!conferido.ok) throw new Error(conferido.erro);
       return conferido.status;
     },
-    async iaRemoverChave() {
+    async iaRemoverChave(provedor) {
       try {
-        await ponte.iaRemoverChave();
+        await ponte.iaRemoverChave(provedor);
       } catch (erro) {
         console.warn('Não deu pra remover a chave da IA.', erro);
         throw new Error(ERRO_REMOVER_CHAVE_IA, { cause: erro });
       }
     },
-    async iaTestarChave() {
+    async iaTestarChave(provedor) {
       try {
-        return conferirFimTesteChaveIa(await ponte.iaTestarChave());
+        return conferirFimTesteChaveIa(await ponte.iaTestarChave(provedor));
       } catch (erro) {
         console.warn('Não deu pra testar a chave da IA.', erro);
         return { ok: false, erro: ERRO_IA };
       }
     },
-    async iaPedirDicas(contexto) {
+    async iaPedirDicas(provedor, contexto) {
       try {
-        return conferirFimDicasIa(await ponte.iaPedirDicas(contexto), contexto.candidatos);
+        return conferirFimDicasIa(await ponte.iaPedirDicas(provedor, contexto), contexto.candidatos, provedor);
       } catch (erro) {
         console.warn('Não deu pra pedir as dicas da IA.', erro);
         return { ok: false, erro: ERRO_IA };

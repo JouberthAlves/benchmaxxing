@@ -10,7 +10,17 @@ import { fmtDataHora } from '../../domain/formato';
 import { isoLocal } from '../../domain/rodada';
 import { ID_RAM_DOIS_PENTES } from '../../domain/ia/candidatos';
 import type { CandidatoUpgrade } from '../../domain/ia/pedido';
-import type { AvisoDispensado, ConfiancaIa, DicasIa, PecaGargalo, RespostaIa, Rodada, SpecsPerfil } from '../../domain/tipos';
+import { PROVEDORES_IA, provedorDasDicas } from '../../domain/ia/provedor';
+import type {
+  AvisoDispensado,
+  ConfiancaIa,
+  DicasIa,
+  PecaGargalo,
+  ProvedorIa,
+  RespostaIa,
+  Rodada,
+  SpecsPerfil,
+} from '../../domain/tipos';
 import type { FimDicasIa, StatusIa } from '../../platform/plataforma';
 
 /** v0.14.0: o que cada classe quer dizer, na etiqueta do aviso. */
@@ -179,10 +189,10 @@ export function modoIa(p: { temIa: boolean; exemplo: boolean; status: StatusIa |
 
 /**
  * v0.14.0: as dicas que vão pra rodada (`dicasIa`) a partir do fim do pedido que deu certo; a data na hora
- * local com o fuso (como a da rodada), pro "às 21:40" sair na hora de quem pediu.
+ * local com o fuso (como a da rodada), pro "às 21:40" sair na hora de quem pediu. v0.15.0: e o provedor.
  */
 export function dicasDoFim(fim: Extract<FimDicasIa, { ok: true }>, agora: Date): DicasIa {
-  return { modelo: fim.modelo, data: isoLocal(agora), resposta: fim.resposta };
+  return { modelo: fim.modelo, data: isoLocal(agora), resposta: fim.resposta, provedor: fim.provedor };
 }
 
 /** v0.14.0: a rodada com as dicas guardadas ("Pedir de novo" troca as de antes). */
@@ -190,9 +200,55 @@ export function rodadaComDicas<R extends Rodada>(rodada: R, dicas: DicasIa): R {
   return { ...rodada, dicasIa: dicas };
 }
 
-/** v0.14.0: a linha de baixo das dicas: o modelo e quando ("claude-opus-5-5, 13/12/2026 às 21:40"). */
-export function textoDasDicas(d: Pick<DicasIa, 'modelo' | 'data'>): string {
-  return `Resposta de ${d.modelo}, ${fmtDataHora(d.data)}.`;
+/** v0.15.0: o artigo de cada provedor nas frases ("a OpenAI", "o Google"). */
+const ARTIGO_PROVEDOR: Readonly<Record<ProvedorIa, 'a' | 'o'>> = { anthropic: 'a', openai: 'a', google: 'o' };
+
+/** v0.15.0: o nome do provedor na tela com o artigo ("a OpenAI (GPT)", "o Google (Gemini)"). */
+export function oProvedor(p: ProvedorIa): string {
+  return `${ARTIGO_PROVEDOR[p]} ${PROVEDORES_IA[p].nome}`;
+}
+
+/** v0.15.0: a empresa com a preposição ("da Anthropic", "do Google"). */
+export function daEmpresa(p: ProvedorIa): string {
+  return `${ARTIGO_PROVEDOR[p] === 'a' ? 'da' : 'do'} ${PROVEDORES_IA[p].empresa}`;
+}
+
+/**
+ * v0.15.0: o nome do modelo pra tela: o da tabela quando é o modelo padrão do provedor ("Claude Opus
+ * 5.5"); outro (o fallback do servidor, um modelo que mudou), o id como veio.
+ */
+export function nomeDoModelo(p: ProvedorIa, modelo: string): string {
+  return modelo === PROVEDORES_IA[p].modelo ? PROVEDORES_IA[p].nomeModelo : modelo;
+}
+
+/**
+ * v0.14.0: a linha de baixo das dicas: o modelo e quando. v0.15.0: e de quem ("Resposta de Claude Opus
+ * 5.5 (Anthropic), 13/12/2026 às 21:40."); as da 0.14.0, sem o provedor, foram da Anthropic.
+ */
+export function textoDasDicas(d: Pick<DicasIa, 'modelo' | 'data' | 'provedor'>): string {
+  const p = provedorDasDicas(d);
+  return `Resposta de ${nomeDoModelo(p, d.modelo)} (${PROVEDORES_IA[p].empresa}), ${fmtDataHora(d.data)}.`;
+}
+
+/** v0.15.0: a linha sem chave, antes do botão "Configurações" (a frase termina com ele e um ponto). */
+export function textoSemChaveDicas(p: ProvedorIa): string {
+  return `Pra pedir dicas sobre esta rodada com ${oProvedor(p)}, a IA escolhida, salve a chave ${daEmpresa(p)} em`;
+}
+
+/** v0.15.0: a linha de antes do primeiro pedido: o que a IA faz, quem responde e quem cobra. */
+export function textoComChaveDicas(p: ProvedorIa): string {
+  const info = PROVEDORES_IA[p];
+  return `A IA lê os números desta rodada, os avisos e as peças e diz o que fazer primeiro. Usa ${oProvedor(p)}, modelo ${info.nomeModelo}, e cobra na sua conta ${daEmpresa(p)}: uns centavos por dica.`;
+}
+
+/**
+ * v0.15.0: as dicas guardadas são de outro provedor que o escolhido agora: a linha que diz que o "Pedir
+ * de novo" vai pro escolhido. Do mesmo: null.
+ */
+export function textoOutroProvedor(dicas: Pick<DicasIa, 'provedor'>, atual: ProvedorIa): string | null {
+  const de = provedorDasDicas(dicas);
+  if (de === atual) return null;
+  return `Estas dicas vieram ${daEmpresa(de)}. "Pedir de novo" usa ${oProvedor(atual)}, a IA escolhida agora nas Configurações.`;
 }
 
 /**

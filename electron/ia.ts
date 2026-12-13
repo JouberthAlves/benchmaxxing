@@ -6,103 +6,63 @@
  * de novo aqui (`conferirContextoIa`: forma e teto de tamanho) e a resposta passa pelo `validarRespostaIa`.
  * Sem `import` de 'electron': o main passa o `safeStorage` e o `ipcMain`; os testes, falsos (cofre, cliente
  * e IPC), sem rede.
+ *
+ * v0.15.0: três provedores (Anthropic, OpenAI e Google Gemini), cada um com a sua chave num arquivo
+ * cifrado (`chave-<provedor>.bin`; o `chave.bin` da 0.14.0 vira o da Anthropic) e o seu adaptador
+ * (iaAnthropic.ts, iaOpenai.ts, iaGoogle.ts). O resto é um só: a conferência do contexto, um pedido por
+ * vez entre todos, o cancelamento, o log só com rótulos e as frases.
  */
-import Anthropic, {
-  APIConnectionError,
-  APIConnectionTimeoutError,
-  APIError,
-  APIUserAbortError,
-  AuthenticationError,
-  BadRequestError,
-  InternalServerError,
-  PaymentRequiredError,
-  PermissionDeniedError,
-  RateLimitError,
-} from '@anthropic-ai/sdk';
-import type { BetaMessage, MessageCreateParamsNonStreaming } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  chaveComPrefixoDoProvedor,
   conferirContextoIa,
-  ERRO_FORMATO_IA,
-  ESQUEMA_DICAS,
-  LIMITES_IA,
-  mensagemDoContexto,
-  MODELO_DICAS,
-  SISTEMA_DICAS,
-  validarRespostaIa,
-  type CandidatoUpgrade,
-  type ContextoIa,
+  ehProvedorIa,
+  IDS_PROVEDORES_IA,
+  PROVEDORES_IA,
+  type ProvedorIa,
 } from '../src/domain/ia';
-import type { FimDicasIa, FimTesteChaveIa, StatusIa } from '../src/platform/plataforma';
+import type { FimDicasIa, FimTesteChaveIa, StatusIa, StatusIaPorProvedor } from '../src/platform/plataforma';
 import { CANAIS } from './canais';
+import { adaptadorAnthropic, type FabricaClienteIa } from './iaAnthropic';
+import { ERROS_POR_PROVEDOR, type AdaptadorIa } from './iaComum';
+import { adaptadorGoogle, type FabricaClienteGoogle } from './iaGoogle';
+import { adaptadorOpenai, type FabricaClienteOpenai } from './iaOpenai';
 import type { Registrar } from './log';
 
-/** v0.14.0: o nome do arquivo da chave cifrada, dentro da pasta `ia` do userData. */
+// v0.14.0: o pedido da Anthropic ficou em iaAnthropic.ts; segue exportado daqui pra quem já importava.
+export {
+  BETA_FALLBACK,
+  clienteAnthropic,
+  falhaDaIa,
+  fimDasDicas,
+  MAX_TOKENS_TESTE,
+  pedidoDasDicas,
+  pedidoDoTeste,
+  tentativasDoPedido,
+  URL_API,
+  type EnviarPedidoIa,
+  type FabricaClienteIa,
+} from './iaAnthropic';
+export { MAX_TOKENS_DICAS, TEMPO_LIMITE_IA_MS, TENTATIVAS_IA, type FalhaIa } from './iaComum';
+
+/** v0.14.0: o nome do arquivo da chave cifrada da 0.14.0 (só da Anthropic). v0.15.0: migra pro `arquivoDaChave`. */
 export const ARQUIVO_CHAVE = 'chave.bin';
 
-/** v0.14.0: o endereço fixo da API (o `ANTHROPIC_BASE_URL` do ambiente não muda pra onde a chave vai). */
-export const URL_API = 'https://api.anthropic.com';
-
-/**
- * v0.14.0: o beta do fallback do servidor. O `fallbacks: 'default'` (a forma escalar) só vale com este
- * header; o SDK 1.20.0 tipa os dois no `client.beta.messages.create` (`BetaFallbacksParam`).
- */
-export const BETA_FALLBACK = 'server-side-fallback-2026-07-01';
-
-/**
- * v0.14.0: o teto de saída das dicas. O pensamento (sempre ligado no claude-opus-5-5) conta aqui também;
- * a resposta em si fica em ~2 mil tokens. Abaixo de ~21 mil, o SDK aceita o pedido sem streaming.
- */
-export const MAX_TOKENS_DICAS = 16000;
-
-/** v0.14.0: o pedido do "Testar chave": o menor que a API aceita e cobra quase nada. */
-export const MAX_TOKENS_TESTE = 16;
-
-/**
- * v0.14.0: quanto o pedido espera a resposta: o padrão do próprio SDK pra pedido sem streaming (10 min).
- * Com 16 mil tokens de saída e o pensamento adaptativo, uma resposta longa pode passar de 4 min.
- */
-export const TEMPO_LIMITE_IA_MS = 600_000;
-
-/**
- * v0.14.0: uma nova tentativa no máximo, só no "Testar chave" (o SDK repete 429, 5xx, queda de conexão
- * e também o tempo limite). O pedido das dicas nunca repete: repetir depois do tempo limite cobraria de
- * novo e faria a pessoa esperar o dobro (`tentativasDoPedido`).
- */
-export const TENTATIVAS_IA = 1;
-
-/** v0.14.0: quantas novas tentativas o SDK faz neste pedido: o teste (barato) repete uma vez; as dicas, nenhuma. */
-export function tentativasDoPedido(params: Pick<MessageCreateParamsNonStreaming, 'max_tokens'>): number {
-  return params.max_tokens > MAX_TOKENS_TESTE ? 0 : TENTATIVAS_IA;
+/** v0.15.0: o nome do arquivo da chave cifrada de cada provedor, dentro da pasta `ia` do userData. */
+export function arquivoDaChave(provedor: ProvedorIa): string {
+  return `chave-${provedor}.bin`;
 }
 
-/** Chave da API: só caracteres visíveis, sem espaço (as da Anthropic começam com `sk-ant-`). */
+/** Chave da API: só caracteres visíveis, sem espaço (o prefixo de cada provedor é conferido à parte). */
 const FORMA_CHAVE = /^[\x21-\x7E]{20,300}$/;
 
-/** v0.14.0: as frases de cada fim que não deu certo (a tela mostra como texto). */
-export const ERROS_IA = {
-  semCifra:
-    'Este PC não ofereceu um jeito de guardar a chave cifrada (safeStorage do sistema), então o app não salva a chave.',
-  chaveMalFormada: 'Isso não parece uma chave da API da Anthropic. Cole a chave inteira (ela começa com sk-ant-).',
-  naoSalvou: 'Não deu pra salvar a chave. Tente de novo.',
-  naoRemoveu: 'Não deu pra remover a chave. Tente de novo.',
-  semChave: 'Nenhuma chave salva. Cole a chave da API da Anthropic nas Configurações.',
-  ocupado: 'Já tem um pedido pra IA em andamento. Espere ele terminar.',
-  contexto: 'Os dados desta rodada não passaram na conferência do app. Tente de novo.',
-  chaveInvalida: 'A Anthropic recusou a chave (inválida ou revogada). Confira a chave e salve de novo.',
-  semPermissao: 'Esta chave não tem permissão pra usar o modelo. Confira a chave no console da Anthropic.',
-  semCredito:
-    'A conta da Anthropic está sem crédito ou chegou no limite de uso. Confira o saldo no console da Anthropic ou tente daqui a pouco.',
-  semInternet: 'Sem conexão com a Anthropic. Confira a internet e tente de novo.',
-  demorou: 'A IA demorou demais pra responder. Tente de novo.',
-  pedidoInvalido: 'A Anthropic recusou o pedido (formato inválido). Se repetir, atualize o app.',
-  instavel: 'O serviço da Anthropic está instável agora. Tente daqui a pouco.',
-  recusa: 'A IA se recusou a responder a este pedido. Tente pedir de novo; os avisos do app continuam valendo.',
-  formato: ERRO_FORMATO_IA,
-  cancelado: 'Pedido cancelado.',
-  desconhecido: 'Não deu pra falar com a IA agora. Tente de novo.',
-} as const;
+/**
+ * v0.14.0: as frases de cada fim que não deu certo (a tela mostra como texto). v0.15.0: as da Anthropic,
+ * iguais às da 0.14.0; as de cada provedor ficam em `ERROS_POR_PROVEDOR`.
+ */
+export const ERROS_IA = ERROS_POR_PROVEDOR.anthropic;
+export { ERROS_POR_PROVEDOR } from './iaComum';
 
 /** v0.14.0: o pedaço do `safeStorage` do Electron que a chave usa (o main passa o de verdade). */
 export interface CofreChave {
@@ -111,127 +71,33 @@ export interface CofreChave {
   decryptString(cifrado: Buffer): string;
 }
 
-/** v0.14.0: manda um pedido pra API (`client.beta.messages.create`, sem streaming) e devolve a mensagem. */
-export type EnviarPedidoIa = (params: MessageCreateParamsNonStreaming, opcoes: { signal: AbortSignal }) => Promise<BetaMessage>;
-
-/** v0.14.0: cria o cliente com a chave (um por pedido). Os testes passam um falso. */
-export type FabricaClienteIa = (chave: string) => EnviarPedidoIa;
-
-/**
- * v0.14.0: o cliente de verdade. A chave vai só no `apiKey` (o SDK não lê então nenhuma credencial do
- * ambiente); o endereço é o fixo; o log do SDK e a telemetria ficam desligados (nada de pedido no console).
- */
-export const clienteAnthropic: FabricaClienteIa = (chave) => {
-  const cliente = new Anthropic({
-    apiKey: chave,
-    baseURL: URL_API,
-    maxRetries: TENTATIVAS_IA,
-    timeout: TEMPO_LIMITE_IA_MS,
-    logLevel: 'off',
-    openTelemetry: false,
-  });
-  return (params, opcoes) =>
-    cliente.beta.messages.create(params, { signal: opcoes.signal, maxRetries: tentativasDoPedido(params) });
-};
-
-/**
- * v0.14.0: o pedido das dicas. Modelo `claude-opus-5-5`, pensamento adaptativo, esforço médio, saída
- * estruturada pelo `ESQUEMA_DICAS`, o sistema fixo como bloco cacheável (nada que muda vai nele) e, na
- * mensagem, o contexto em JSON. Com o fallback do servidor (`fallbacks: 'default'`): se o modelo recusar
- * por política, a própria API refaz no modelo de reserva recomendado, na mesma chamada.
- */
-export function pedidoDasDicas(contexto: ContextoIa): MessageCreateParamsNonStreaming {
-  return {
-    model: MODELO_DICAS,
-    max_tokens: MAX_TOKENS_DICAS,
-    betas: [BETA_FALLBACK],
-    fallbacks: 'default',
-    thinking: { type: 'adaptive' },
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: ESQUEMA_DICAS } },
-    system: [{ type: 'text', text: SISTEMA_DICAS, cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: mensagemDoContexto(contexto) }],
-  };
-}
-
-/** v0.14.0: o pedido do "Testar chave": o modelo das dicas, esforço baixo e poucos tokens. */
-export function pedidoDoTeste(): MessageCreateParamsNonStreaming {
-  return {
-    model: MODELO_DICAS,
-    max_tokens: MAX_TOKENS_TESTE,
-    output_config: { effort: 'low' },
-    messages: [{ role: 'user', content: 'Responda só: ok' }],
-  };
-}
-
-/** v0.14.0: o que deu errado num pedido: um rótulo curto pro log (nunca a mensagem crua) e a frase da tela. */
-export interface FalhaIa {
-  tipo: string;
-  frase: string;
-}
-
-/**
- * v0.14.0: traduz o erro do SDK pela classe tipada (nunca pelo texto da mensagem). Do mais específico pro
- * menos: o cancelado e o tempo esgotado são subclasses de erro de API e de conexão; `billing_error` (o
- * `type` tipado do corpo) é falta de crédito, qualquer que seja o status.
- */
-export function falhaDaIa(erro: unknown): FalhaIa {
-  if (erro instanceof APIUserAbortError) return { tipo: 'cancelado', frase: ERROS_IA.cancelado };
-  if (erro instanceof APIConnectionTimeoutError) return { tipo: 'tempo', frase: ERROS_IA.demorou };
-  if (erro instanceof APIConnectionError) return { tipo: 'conexao', frase: ERROS_IA.semInternet };
-  if (erro instanceof AuthenticationError) return { tipo: '401', frase: ERROS_IA.chaveInvalida };
-  if (erro instanceof PaymentRequiredError) return { tipo: '402', frase: ERROS_IA.semCredito };
-  if (erro instanceof RateLimitError) return { tipo: '429', frase: ERROS_IA.semCredito };
-  if (erro instanceof APIError && erro.type === 'billing_error') return { tipo: `credito-${erro.status ?? '?'}`, frase: ERROS_IA.semCredito };
-  if (erro instanceof PermissionDeniedError) return { tipo: '403', frase: ERROS_IA.semPermissao };
-  if (erro instanceof BadRequestError) return { tipo: '400', frase: ERROS_IA.pedidoInvalido };
-  if (erro instanceof InternalServerError) return { tipo: `${erro.status}`, frase: ERROS_IA.instavel };
-  if (erro instanceof APIError) return { tipo: `api-${erro.status ?? '?'}`, frase: ERROS_IA.desconhecido };
-  return { tipo: 'outro', frase: ERROS_IA.desconhecido };
-}
-
-/** O nome do modelo que respondeu (o de reserva, se o fallback rodou); o das dicas se vier estranho. */
-function modeloDaMensagem(m: BetaMessage): string {
-  const modelo: unknown = m.model;
-  return typeof modelo === 'string' && modelo.trim() !== '' && modelo.length <= LIMITES_IA.modelo ? modelo.trim() : MODELO_DICAS;
-}
-
-/**
- * v0.14.0: o fim das dicas a partir da mensagem da API. A recusa (`stop_reason: 'refusal'`, de toda a
- * cadeia de fallback) vem antes de ler o conteúdo; resposta cortada (`max_tokens`) é fora do formato; o
- * texto é o dos blocos `text` (o pensamento e o bloco `fallback` ficam de fora), conferido pelo
- * `validarRespostaIa` com os candidatos enviados.
- */
-export function fimDasDicas(m: BetaMessage, candidatos: readonly CandidatoUpgrade[]): { fim: FimDicasIa; tipo: string } {
-  if (m.stop_reason === 'refusal') return { fim: { ok: false, erro: ERROS_IA.recusa }, tipo: 'recusa' };
-  if (m.stop_reason === 'max_tokens') return { fim: { ok: false, erro: ERROS_IA.formato }, tipo: 'cortada' };
-  const conteudo: unknown = m.content;
-  const blocos = Array.isArray(conteudo) ? (conteudo as BetaMessage['content']) : [];
-  const texto = blocos.map((b) => (b.type === 'text' ? b.text : '')).join('');
-  const validada = validarRespostaIa(texto, candidatos);
-  if (!validada.ok) return { fim: { ok: false, erro: validada.erro }, tipo: 'formato' };
-  return { fim: { ok: true, resposta: validada.resposta, modelo: modeloDaMensagem(m) }, tipo: 'ok' };
-}
-
 /** v0.14.0: o fim do `ia:salvarChave` que vai pra tela (a plataforma lança a frase quando não deu). */
-export type FimSalvarChaveIa = { ok: true; status: StatusIa } | { ok: false; erro: string };
+export type FimSalvarChaveIa = { ok: true; status: StatusIaPorProvedor } | { ok: false; erro: string };
 
 export interface OpcoesCanaisIa {
-  /** A pasta da chave (`userData/ia`). */
+  /** A pasta das chaves (`userData/ia`). */
   pasta: string;
   cofre: CofreChave;
-  /** O cliente da API; padrão, o de verdade (`clienteAnthropic`). */
+  /** O cliente da API da Anthropic; padrão, o de verdade (`clienteAnthropic`). */
   criarCliente?: FabricaClienteIa;
+  /** v0.15.0: o cliente da OpenAI; padrão, o de verdade (`clienteOpenai`). */
+  criarClienteOpenai?: FabricaClienteOpenai;
+  /** v0.15.0: o cliente do Gemini; padrão, o de verdade (`clienteGoogle`). */
+  criarClienteGoogle?: FabricaClienteGoogle;
+  /** v0.15.0: troca um adaptador inteiro (os testes do Gemini encurtam o tempo limite). */
+  adaptadores?: Partial<Record<ProvedorIa, AdaptadorIa>>;
   registrar?: Registrar;
 }
 
-/** v0.14.0: o que os canais da IA fazem (o main registra; os testes chamam direto). */
+/** v0.14.0: o que os canais da IA fazem (o main registra; os testes chamam direto). v0.15.0: por provedor. */
 export interface CanaisIa {
-  status(): StatusIa;
-  salvarChave(dado: unknown): FimSalvarChaveIa;
-  removerChave(): void;
-  testarChave(): Promise<FimTesteChaveIa>;
-  pedirDicas(dado: unknown): Promise<FimDicasIa>;
-  /** Cancela o pedido em andamento (o fim dele sai como cancelado). */
+  /** A chave de cada provedor (sem a chave: só se há e os 4 últimos caracteres). */
+  status(): StatusIaPorProvedor;
+  salvarChave(provedor: ProvedorIa, dado: unknown): FimSalvarChaveIa;
+  removerChave(provedor: ProvedorIa): void;
+  testarChave(provedor: ProvedorIa): Promise<FimTesteChaveIa>;
+  pedirDicas(provedor: ProvedorIa, dado: unknown): Promise<FimDicasIa>;
+  /** Cancela o pedido em andamento, de qualquer provedor (o fim dele sai como cancelado). */
   cancelar(): void;
   /** O app fechando: cancela o pedido em andamento. */
   encerrar(): void;
@@ -241,74 +107,123 @@ function ehErroDeArquivoInexistente(erro: unknown): boolean {
   return (erro as { code?: unknown } | null)?.code === 'ENOENT';
 }
 
+/** v0.15.0: o status de uma chave que não está salva. */
+const SEM_CHAVE: StatusIa = { chaveSalva: false, final: null };
+
+/**
+ * v0.15.0: leva a chave da 0.14.0 (`chave.bin`, que era só da Anthropic) pro arquivo da Anthropic,
+ * quando ele ainda não existe. Se não der (arquivo preso), a leitura da Anthropic usa o antigo.
+ */
+function migrarChaveAntiga(pasta: string, registrar: Registrar): void {
+  const antigo = path.join(pasta, ARQUIVO_CHAVE);
+  const novo = path.join(pasta, arquivoDaChave('anthropic'));
+  try {
+    if (!fs.existsSync(antigo)) return;
+    if (fs.existsSync(novo)) {
+      // Já há chave nova da Anthropic: a antiga sobrou de uma migração que não apagou; sai.
+      fs.rmSync(antigo, { force: true });
+      registrar('ia: chave antiga descartada (já havia a da Anthropic)');
+      return;
+    }
+    fs.renameSync(antigo, novo);
+    registrar('ia: chave da 0.14.0 migrada pra Anthropic');
+  } catch (erro) {
+    registrar('ia: não deu pra migrar a chave da 0.14.0', erro);
+  }
+}
+
 /** v0.14.0: cria os canais da IA. A chave só é lida (decifrada) na hora de cada pedido e do status. */
 export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
   const { pasta, cofre } = opcoes;
-  const criarCliente = opcoes.criarCliente ?? clienteAnthropic;
   const registrar: Registrar = opcoes.registrar ?? (() => {});
-  const arquivo = path.join(pasta, ARQUIVO_CHAVE);
-  /** O pedido em andamento (um por vez, teste ou dicas). */
+  const adaptadores: Record<ProvedorIa, AdaptadorIa> = {
+    anthropic: opcoes.adaptadores?.anthropic ?? adaptadorAnthropic(opcoes.criarCliente),
+    openai: opcoes.adaptadores?.openai ?? adaptadorOpenai(opcoes.criarClienteOpenai),
+    google: opcoes.adaptadores?.google ?? adaptadorGoogle(opcoes.criarClienteGoogle),
+  };
+  /** O pedido em andamento (um por vez entre todos os provedores, teste ou dicas). */
   let emAndamento: AbortController | null = null;
 
-  /** A chave salva, decifrada; null sem chave ou quando o arquivo não abre (de outro usuário, estragado). */
-  function lerChave(): string | null {
-    let cifrado: Buffer;
-    try {
-      cifrado = fs.readFileSync(arquivo);
-    } catch (erro) {
-      if (!ehErroDeArquivoInexistente(erro)) registrar('ia: não deu pra ler o arquivo da chave', erro);
-      return null;
+  migrarChaveAntiga(pasta, registrar);
+
+  /** Os arquivos onde a chave do provedor pode estar, na ordem (o antigo só pra Anthropic, se a migração falhou). */
+  function arquivosDe(provedor: ProvedorIa): string[] {
+    const novo = path.join(pasta, arquivoDaChave(provedor));
+    return provedor === 'anthropic' ? [novo, path.join(pasta, ARQUIVO_CHAVE)] : [novo];
+  }
+
+  /** A chave salva do provedor, decifrada; null sem chave ou quando o arquivo não abre (de outro usuário, estragado). */
+  function lerChave(provedor: ProvedorIa): string | null {
+    let cifrado: Buffer | null = null;
+    for (const arquivo of arquivosDe(provedor)) {
+      try {
+        cifrado = fs.readFileSync(arquivo);
+        break;
+      } catch (erro) {
+        if (!ehErroDeArquivoInexistente(erro)) {
+          registrar(`ia: não deu pra ler o arquivo da chave (${provedor})`, erro);
+          return null;
+        }
+      }
     }
+    if (!cifrado) return null;
     try {
       if (!cofre.isEncryptionAvailable()) {
-        registrar('ia: a chave está salva, mas a cifra do sistema não está disponível');
+        registrar(`ia: a chave (${provedor}) está salva, mas a cifra do sistema não está disponível`);
         return null;
       }
       const chave = cofre.decryptString(cifrado);
       if (FORMA_CHAVE.test(chave)) return chave;
-      registrar('ia: a chave salva não tem a forma de uma chave');
+      registrar(`ia: a chave salva (${provedor}) não tem a forma de uma chave`);
     } catch {
       // Sem o erro no log: o da decifragem não ajuda e não precisa ir pra lá.
-      registrar('ia: a chave salva não abriu (cifrada por outro usuário do Windows ou arquivo estragado)');
+      registrar(`ia: a chave salva (${provedor}) não abriu (cifrada por outro usuário do Windows ou arquivo estragado)`);
     }
     return null;
   }
 
-  function status(): StatusIa {
-    const chave = lerChave();
-    return chave ? { chaveSalva: true, final: chave.slice(-4) } : { chaveSalva: false, final: null };
+  function statusDe(provedor: ProvedorIa): StatusIa {
+    const chave = lerChave(provedor);
+    return chave ? { chaveSalva: true, final: chave.slice(-4) } : SEM_CHAVE;
+  }
+
+  function status(): StatusIaPorProvedor {
+    return Object.fromEntries(IDS_PROVEDORES_IA.map((p) => [p, statusDe(p)])) as StatusIaPorProvedor;
   }
 
   /**
-   * Um pedido por vez: lê a chave, cria o cliente e espera. Cancelado (pelo `cancelar` ou pelo app
-   * fechando) sai como cancelado, mesmo que o SDK devolva outro erro no meio.
+   * Um pedido por vez (entre todos os provedores): lê a chave do provedor e espera o adaptador. Cancelado
+   * (pelo `cancelar` ou pelo app fechando) sai como cancelado, mesmo que o SDK devolva outro erro no meio.
    */
   async function comPedido<T>(
+    provedor: ProvedorIa,
     rotulo: string,
-    executar: (enviar: EnviarPedidoIa, signal: AbortSignal) => Promise<{ fim: T; tipo: string }>,
+    executar: (adaptador: AdaptadorIa, chave: string, signal: AbortSignal) => Promise<{ fim: T; tipo: string }>,
     falhou: (frase: string, cancelado: boolean) => T,
   ): Promise<T> {
-    if (emAndamento) return falhou(ERROS_IA.ocupado, false);
-    const chave = lerChave();
-    if (!chave) return falhou(ERROS_IA.semChave, false);
+    const erros = ERROS_POR_PROVEDOR[provedor];
+    if (emAndamento) return falhou(erros.ocupado, false);
+    const chave = lerChave(provedor);
+    if (!chave) return falhou(erros.semChave, false);
+    const adaptador = adaptadores[provedor];
     const controle = new AbortController();
     emAndamento = controle;
     try {
-      const { fim, tipo } = await executar(criarCliente(chave), controle.signal);
+      const { fim, tipo } = await executar(adaptador, chave, controle.signal);
       if (controle.signal.aborted) {
-        registrar(`ia: ${rotulo} cancelado`);
-        return falhou(ERROS_IA.cancelado, true);
+        registrar(`ia: ${rotulo} (${provedor}) cancelado`);
+        return falhou(erros.cancelado, true);
       }
-      registrar(`ia: ${rotulo} terminou (${tipo})`);
+      registrar(`ia: ${rotulo} (${provedor}) terminou (${tipo})`);
       return fim;
     } catch (erro) {
       if (controle.signal.aborted) {
-        registrar(`ia: ${rotulo} cancelado`);
-        return falhou(ERROS_IA.cancelado, true);
+        registrar(`ia: ${rotulo} (${provedor}) cancelado`);
+        return falhou(erros.cancelado, true);
       }
       // Só o rótulo da falha vai pro log, nunca a mensagem do erro (ela pode trazer trechos do pedido).
-      const falha = falhaDaIa(erro);
-      registrar(`ia: ${rotulo} falhou (${falha.tipo})`);
+      const falha = adaptador.falha(erro);
+      registrar(`ia: ${rotulo} (${provedor}) falhou (${falha.tipo})`);
       return falhou(falha.frase, falha.tipo === 'cancelado');
     } finally {
       if (emAndamento === controle) emAndamento = null;
@@ -318,9 +233,15 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
   return {
     status,
 
-    salvarChave(dado) {
+    salvarChave(provedor, dado) {
+      if (!ehProvedorIa(provedor)) return { ok: false, erro: ERROS_IA.provedor };
+      const erros = ERROS_POR_PROVEDOR[provedor];
       const chave = typeof dado === 'string' ? dado.trim() : '';
-      if (!FORMA_CHAVE.test(chave)) return { ok: false, erro: ERROS_IA.chaveMalFormada };
+      if (!FORMA_CHAVE.test(chave)) return { ok: false, erro: erros.chaveMalFormada };
+      if (!chaveComPrefixoDoProvedor(provedor, chave)) {
+        const deOutro = PROVEDORES_IA[provedor].prefixosDeOutro.some((p) => chave.startsWith(p));
+        return { ok: false, erro: deOutro ? erros.chaveDeOutro : erros.chaveMalFormada };
+      }
       let disponivel: boolean;
       try {
         disponivel = cofre.isEncryptionAvailable();
@@ -328,9 +249,10 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
         disponivel = false;
       }
       if (!disponivel) {
-        registrar('ia: chave não salva (safeStorage indisponível)');
-        return { ok: false, erro: ERROS_IA.semCifra };
+        registrar(`ia: chave não salva (${provedor}, safeStorage indisponível)`);
+        return { ok: false, erro: erros.semCifra };
       }
+      const arquivo = path.join(pasta, arquivoDaChave(provedor));
       const temporario = `${arquivo}.tmp`;
       try {
         const cifrado = cofre.encryptString(chave);
@@ -339,51 +261,63 @@ export function criarCanaisIa(opcoes: OpcoesCanaisIa): CanaisIa {
         fs.renameSync(temporario, arquivo);
       } catch (erro) {
         // O erro do fs (com o caminho, que o log troca por ~) não traz a chave: ela só existe cifrada no disco.
-        registrar('ia: chave não salva', erro);
+        registrar(`ia: chave não salva (${provedor})`, erro);
         try {
           fs.rmSync(temporario, { force: true });
         } catch {
           // Não havia temporário.
         }
-        return { ok: false, erro: ERROS_IA.naoSalvou };
+        return { ok: false, erro: erros.naoSalvou };
       }
-      registrar('ia: chave salva');
-      return { ok: true, status: { chaveSalva: true, final: chave.slice(-4) } };
+      if (provedor === 'anthropic') {
+        // A da 0.14.0, se a migração não levou: a nova vale, a antiga sai.
+        try {
+          fs.rmSync(path.join(pasta, ARQUIVO_CHAVE), { force: true });
+        } catch (erro) {
+          registrar('ia: a chave antiga não saiu', erro);
+        }
+      }
+      registrar(`ia: chave salva (${provedor})`);
+      return { ok: true, status: { ...status(), [provedor]: { chaveSalva: true, final: chave.slice(-4) } } };
     },
 
-    removerChave() {
+    removerChave(provedor) {
+      if (!ehProvedorIa(provedor)) throw new Error(ERROS_IA.provedor);
       try {
-        fs.rmSync(arquivo, { force: true });
+        for (const arquivo of arquivosDe(provedor)) fs.rmSync(arquivo, { force: true });
       } catch (erro) {
-        registrar('ia: chave não removida', erro);
+        registrar(`ia: chave não removida (${provedor})`, erro);
         // Sem `cause` de propósito: o erro cru (com caminho do disco) não atravessa o IPC; ele fica no log.
         // eslint-disable-next-line preserve-caught-error
-        throw new Error(ERROS_IA.naoRemoveu);
+        throw new Error(ERROS_POR_PROVEDOR[provedor].naoRemoveu);
       }
-      registrar('ia: chave removida');
+      registrar(`ia: chave removida (${provedor})`);
     },
 
-    testarChave() {
+    testarChave(provedor) {
+      if (!ehProvedorIa(provedor)) return Promise.resolve({ ok: false, erro: ERROS_IA.provedor });
       return comPedido<FimTesteChaveIa>(
+        provedor,
         'teste da chave',
-        async (enviar, signal) => {
-          await enviar(pedidoDoTeste(), { signal });
-          // Qualquer resposta (até a recusa de um "ok") quer dizer que a chave e a conta funcionam.
+        async (adaptador, chave, signal) => {
+          await adaptador.testarChave(chave, signal);
           return { fim: { ok: true }, tipo: 'ok' };
         },
         (frase) => ({ ok: false, erro: frase }),
       );
     },
 
-    async pedirDicas(dado) {
+    async pedirDicas(provedor, dado) {
+      if (!ehProvedorIa(provedor)) return { ok: false, erro: ERROS_IA.provedor };
       const contexto = conferirContextoIa(dado);
       if (!contexto) {
-        registrar('ia: dicas recusadas (contexto inválido ou grande demais)');
-        return { ok: false, erro: ERROS_IA.contexto };
+        registrar(`ia: dicas recusadas (${provedor}, contexto inválido ou grande demais)`);
+        return { ok: false, erro: ERROS_POR_PROVEDOR[provedor].contexto };
       }
       return comPedido<FimDicasIa>(
+        provedor,
         'dicas',
-        async (enviar, signal) => fimDasDicas(await enviar(pedidoDasDicas(contexto), { signal }), contexto.candidatos),
+        (adaptador, chave, signal) => adaptador.pedirDicas(chave, contexto, signal),
         (frase, cancelado) => (cancelado ? { ok: false, erro: frase, cancelado: true } : { ok: false, erro: frase }),
       );
     },
@@ -405,7 +339,10 @@ export interface IpcDosCanaisIa<E> {
 
 /**
  * v0.14.0: registra os 6 canais da IA, cada um com a `conferirRemetente` do main antes de tudo. Só vão
- * pra tela o status (sem a chave), os fins conferidos e as frases; nunca a chave.
+ * pra tela o status (sem a chave), os fins conferidos e as frases; nunca a chave. v0.15.0: o provedor
+ * vem sempre como o primeiro argumento (`ia:salvarChave` (provedor, chave), `ia:removerChave`
+ * (provedor), `ia:testarChave` (provedor), `ia:pedirDicas` (provedor, contexto)) e é conferido aqui
+ * (`ehProvedorIa`) antes de qualquer coisa; o status e o salvar devolvem o status de todos.
  */
 export function registrarCanaisIa<E>(
   ipc: IpcDosCanaisIa<E>,
@@ -416,21 +353,25 @@ export function registrarCanaisIa<E>(
     conferirRemetente(evento, 'ia:status');
     return canais.status();
   });
-  ipc.handle(CANAIS.iaSalvarChave, (evento, chave) => {
+  ipc.handle(CANAIS.iaSalvarChave, (evento, provedor, chave) => {
     conferirRemetente(evento, 'ia:salvarChave');
-    return canais.salvarChave(chave);
+    if (!ehProvedorIa(provedor)) return { ok: false, erro: ERROS_IA.provedor };
+    return canais.salvarChave(provedor, chave);
   });
-  ipc.handle(CANAIS.iaRemoverChave, (evento) => {
+  ipc.handle(CANAIS.iaRemoverChave, (evento, provedor) => {
     conferirRemetente(evento, 'ia:removerChave');
-    canais.removerChave();
+    if (!ehProvedorIa(provedor)) throw new Error(ERROS_IA.provedor);
+    canais.removerChave(provedor);
   });
-  ipc.handle(CANAIS.iaTestarChave, (evento) => {
+  ipc.handle(CANAIS.iaTestarChave, (evento, provedor) => {
     conferirRemetente(evento, 'ia:testarChave');
-    return canais.testarChave();
+    if (!ehProvedorIa(provedor)) return Promise.resolve({ ok: false, erro: ERROS_IA.provedor });
+    return canais.testarChave(provedor);
   });
-  ipc.handle(CANAIS.iaPedirDicas, (evento, contexto) => {
+  ipc.handle(CANAIS.iaPedirDicas, (evento, provedor, contexto) => {
     conferirRemetente(evento, 'ia:pedirDicas');
-    return canais.pedirDicas(contexto);
+    if (!ehProvedorIa(provedor)) return Promise.resolve({ ok: false, erro: ERROS_IA.provedor });
+    return canais.pedirDicas(provedor, contexto);
   });
   ipc.handle(CANAIS.iaCancelar, (evento) => {
     conferirRemetente(evento, 'ia:cancelar');

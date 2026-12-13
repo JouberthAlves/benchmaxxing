@@ -5,6 +5,7 @@
  */
 import { ehListaDensa, ehObjeto } from '../perfil';
 import type { ConfiancaIa, DicasIa, ItemDicaIa, PecaGargalo, RespostaIa } from '../tipos';
+import { ehProvedorIa } from './provedor';
 
 export type { ConfiancaIa, DicasIa, ItemDicaIa, PecaGargalo, RespostaIa } from '../tipos';
 
@@ -18,7 +19,7 @@ export const LIMITES_IA = {
   motivoUpgrade: 600,
   /** O id de um candidato (os da base têm menos de 80). */
   idCandidato: 80,
-  /** O nome do modelo guardado nas dicas ("claude-opus-5-5"). */
+  /** O nome do modelo guardado nas dicas ("claude-opus-5-5", "gpt-6.3-astra", "gemini-4-carbon"). */
   modelo: 80,
 } as const;
 
@@ -107,19 +108,32 @@ export function ehRespostaIa(v: unknown): v is RespostaIa {
   return respostaLimpa(v, null) !== null;
 }
 
-/** v0.14.0: as dicas guardadas na rodada: o modelo, a data ISO e a resposta (`ehRespostaIa`). */
+/**
+ * v0.14.0: as dicas guardadas na rodada: o modelo, a data ISO e a resposta (`ehRespostaIa`). v0.15.0: e
+ * o provedor, opcional (sem ele, as da 0.14.0: Anthropic); um provedor desconhecido (de um app mais novo)
+ * recusa as dicas, que saem da rodada e podem ser pedidas de novo.
+ */
 export function ehDicasIa(v: unknown): v is DicasIa {
   return (
     ehObjeto(v) &&
     texto(v.modelo, LIMITES_IA.modelo) !== null &&
     typeof v.data === 'string' &&
     DATA_ISO.test(v.data) &&
+    (v.provedor === undefined || ehProvedorIa(v.provedor)) &&
     ehRespostaIa(v.resposta)
   );
 }
 
-/** v0.14.0: cópia só com os campos das dicas (quem chama já conferiu com `ehDicasIa`). */
+/**
+ * v0.14.0: cópia só com os campos das dicas (quem chama já conferiu com `ehDicasIa`). v0.15.0: o
+ * provedor vai junto quando tem; sem ele continua sem (o `provedorDasDicas` lê como Anthropic).
+ */
 export function limparDicasIa(d: DicasIa): DicasIa {
   const r = respostaLimpa(d.resposta, null) as RespostaIa;
-  return { modelo: d.modelo.trim(), data: d.data, resposta: r };
+  return {
+    modelo: d.modelo.trim(),
+    data: d.data,
+    resposta: r,
+    ...(d.provedor === undefined ? {} : { provedor: d.provedor }),
+  };
 }

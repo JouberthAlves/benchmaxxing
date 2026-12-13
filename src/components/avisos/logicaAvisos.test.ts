@@ -2,24 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { perfilExemplo, rodadasExemplo, specsExemplo } from '../../data/exemplo';
 import { dispensar, MAX_AVISOS_VISIVEIS, type Aviso } from '../../domain/avisos';
 import { BASE } from '../../domain/base';
+import { PROVEDORES_IA } from '../../domain/ia/provedor';
 import { ehDicasIa } from '../../domain/ia/resposta';
 import type { Rodada } from '../../domain/tipos';
 import {
   acaoDoAviso,
   avisosPorRodada,
+  daEmpresa,
   dicasDoFim,
   linhaSemAvisos,
   listaDoPainel,
   mensagemDeErro,
   modoIa,
+  nomeDoModelo,
   nomeDoUpgrade,
+  oProvedor,
   respostaVazia,
   rodadaComDicas,
   rotuloDispensados,
   rotuloVerMais,
   seloDaRodada,
   seloDeAvisos,
+  textoComChaveDicas,
   textoDasDicas,
+  textoOutroProvedor,
+  textoSemChaveDicas,
 } from './logicaAvisos';
 
 function aviso(p: Partial<Aviso> & Pick<Aviso, 'id' | 'classe'>): Aviso {
@@ -160,13 +167,58 @@ describe('dicas com IA (v0.14.0)', () => {
     upgrade: null,
   };
 
-  it('dicasDoFim: o modelo, a data local com fuso (passa no ehDicasIa) e a resposta', () => {
-    const d = dicasDoFim({ ok: true, resposta, modelo: 'claude-opus-5-5' }, new Date(2026, 11, 13, 21, 40, 5));
+  it('dicasDoFim: o modelo, o provedor, a data local com fuso (passa no ehDicasIa) e a resposta', () => {
+    const d = dicasDoFim(
+      { ok: true, resposta, modelo: 'claude-opus-5-5', provedor: 'anthropic' },
+      new Date(2026, 11, 13, 21, 40, 5),
+    );
     expect(d.modelo).toBe('claude-opus-5-5');
+    expect(d.provedor).toBe('anthropic');
     expect(d.data).toMatch(/^2026-12-13T21:40:05[+-]\d{2}:\d{2}$/);
     expect(d.resposta).toBe(resposta);
     expect(ehDicasIa(d)).toBe(true);
-    expect(textoDasDicas(d)).toBe('Resposta de claude-opus-5-5, 13/12/2026 às 21:40.');
+    expect(textoDasDicas(d)).toBe('Resposta de Claude Opus 5.5 (Anthropic), 13/12/2026 às 21:40.');
+  });
+
+  it('textoDasDicas (v0.15.0): o provedor e o modelo; as da 0.14.0, sem provedor, foram da Anthropic', () => {
+    const data = '2026-12-13T21:40:05-03:00';
+    expect(textoDasDicas({ modelo: 'claude-opus-5-5', data })).toBe(
+      'Resposta de Claude Opus 5.5 (Anthropic), 13/12/2026 às 21:40.',
+    );
+    expect(textoDasDicas({ modelo: PROVEDORES_IA.openai.modelo, data, provedor: 'openai' })).toBe(
+      `Resposta de ${PROVEDORES_IA.openai.nomeModelo} (OpenAI), 13/12/2026 às 21:40.`,
+    );
+    expect(textoDasDicas({ modelo: PROVEDORES_IA.google.modelo, data, provedor: 'google' })).toBe(
+      `Resposta de ${PROVEDORES_IA.google.nomeModelo} (Google), 13/12/2026 às 21:40.`,
+    );
+    // Outro modelo (o fallback do servidor): o id como veio.
+    expect(textoDasDicas({ modelo: 'claude-outro-1', data, provedor: 'anthropic' })).toBe(
+      'Resposta de claude-outro-1 (Anthropic), 13/12/2026 às 21:40.',
+    );
+  });
+
+  it('nomeDoModelo, oProvedor e daEmpresa (v0.15.0)', () => {
+    expect(nomeDoModelo('openai', PROVEDORES_IA.openai.modelo)).toBe(PROVEDORES_IA.openai.nomeModelo);
+    expect(nomeDoModelo('openai', 'gpt-x')).toBe('gpt-x');
+    expect(oProvedor('anthropic')).toBe('a Anthropic (Claude)');
+    expect(oProvedor('openai')).toBe('a OpenAI (GPT)');
+    expect(oProvedor('google')).toBe('o Google (Gemini)');
+    expect(daEmpresa('anthropic')).toBe('da Anthropic');
+    expect(daEmpresa('openai')).toBe('da OpenAI');
+    expect(daEmpresa('google')).toBe('do Google');
+  });
+
+  it('as linhas do painel (v0.15.0): sem chave, antes do pedido e dicas de outro provedor', () => {
+    expect(textoSemChaveDicas('google')).toBe(
+      'Pra pedir dicas sobre esta rodada com o Google (Gemini), a IA escolhida, salve a chave do Google em',
+    );
+    expect(textoComChaveDicas('openai')).toContain(`Usa a OpenAI (GPT), modelo ${PROVEDORES_IA.openai.nomeModelo}`);
+    expect(textoComChaveDicas('openai')).toContain('cobra na sua conta da OpenAI');
+    expect(textoOutroProvedor({}, 'anthropic')).toBeNull();
+    expect(textoOutroProvedor({ provedor: 'openai' }, 'openai')).toBeNull();
+    expect(textoOutroProvedor({}, 'google')).toBe(
+      'Estas dicas vieram da Anthropic. "Pedir de novo" usa o Google (Gemini), a IA escolhida agora nas Configurações.',
+    );
   });
 
   it('rodadaComDicas troca as dicas e mantém o resto (ressalvas inclusive)', () => {

@@ -325,6 +325,20 @@ describe('banco', () => {
     expect(lido && 'bateria' in lido).toBe(false);
   });
 
+  it('v0.15.0: o provedor da IA grava e volta igual; perfil sem ele continua sem o campo', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    expect(limparPerfil({ ...perfilValido(), provedorIa: 'google' }).provedorIa).toBe('google');
+    expect('provedorIa' in limparPerfil(perfilValido())).toBe(false);
+    salvarPerfil(db, { ...perfilValido(), provedorIa: 'openai' });
+    expect(lerPerfil(db)).toEqual({ ...perfilValido(), provedorIa: 'openai' });
+    // Um provedor que esta versão não conhece (gravado por um app mais novo) sai; o perfil fica.
+    db.prepare('UPDATE perfil SET dados = ? WHERE id = 1').run(JSON.stringify({ ...perfilValido(), provedorIa: 'mistral' }));
+    const lido = lerPerfil(db);
+    expect(lido).toMatchObject({ iniciais: perfilValido().iniciais });
+    expect(lido && 'provedorIa' in lido).toBe(false);
+  });
+
   it('v0.12.0: bateria desconhecida gravada (app mais novo) volta à Clássica sem perder o perfil', () => {
     const db = bancoEmMemoria();
     migrar(db);
