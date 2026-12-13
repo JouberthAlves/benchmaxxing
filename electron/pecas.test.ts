@@ -72,6 +72,18 @@ describe('specsDoWindows', () => {
     expect(specsDoWindows(semVram)?.specs.gpu.nome).toBe('NVIDIA GeForce RTX 4070');
   });
 
+  it('v1.0.0: PC Intel: o nome do processador como o Windows dá; o "Intel(R) Graphics" do Core Ultra é vídeo integrado', () => {
+    const pc = amostra();
+    pc.cpu = [{ Name: 'Intel(R) Core(TM) Ultra 7 265K', NumberOfCores: 20, NumberOfLogicalProcessors: 20 }];
+    pc.gpus = [{ Name: 'Intel(R) Graphics' }, { Name: 'NVIDIA GeForce RTX 4070' }];
+    pc.vram = [{ DriverDesc: 'Intel(R) Graphics', MemorySize: 2147483648 }];
+    const specs = specsDoWindows(pc)?.specs;
+    expect(specs?.cpu).toEqual({ tipo: 'cpu', nome: 'Intel(R) Core(TM) Ultra 7 265K', detalhes: { núcleos: '20 núcleos, 20 threads' } });
+    expect(specs?.gpu.nome).toBe('NVIDIA GeForce RTX 4070');
+    pc.gpus = [{ Name: 'Intel(R) Graphics' }];
+    expect(specsDoWindows(pc)?.specs.gpu.nome).toBe('Intel(R) Graphics 2 GB');
+  });
+
   it('adaptador virtual (Parsec, área de trabalho remota) nunca vence o vídeo integrado nem a placa', () => {
     const comIgpu = amostra();
     comIgpu.gpus = [

@@ -71,10 +71,34 @@ export function comPecaDaBase<T extends PecasTrocaveis>(s: T, chave: string, p: 
 
 /** Texto curto de uma peça da base na busca do Meu PC: núcleos e soquete, VRAM, tipo do disco. */
 export function detalheDaPecaBase(p: PecaDaBase): string {
-  if ('soquete' in p) return p.nucleos > 0 ? `${p.nucleos} núcleos, ${p.threads} threads · ${p.soquete}` : p.soquete;
+  if ('soquete' in p) {
+    const nucleos = p.nucleos > 0 ? `${p.nucleos} núcleos, ${p.threads} threads` : '';
+    return [nucleos, p.soquete].filter((t) => t !== '').join(' · ');
+  }
   if ('classe' in p) return p.tipo;
   if ('cpu' in p) return `Vídeo integrado do ${p.cpu}`;
   return p.vram ? `${p.vram} GB` : p.fabricante;
+}
+
+/**
+ * O texto da busca do Meu PC e da boas-vindas: sem acento, minúsculas, espaços únicos. v1.0.0: hífen e
+ * sublinhado viram espaço, então "i5 12400f" acha o "Core i5-12400F".
+ */
+export function normalizarBusca(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[-_]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** As peças da base que têm o texto digitado no nome, no detalhe ou num apelido (vazio = todas). */
+export function buscarNaBase<P extends PecaDaBase>(pecas: readonly P[], texto: string): readonly P[] {
+  const termo = normalizarBusca(texto);
+  if (!termo) return pecas;
+  return pecas.filter((p) => normalizarBusca(`${p.nome} ${detalheDaPecaBase(p)} ${p.apelidos.join(' ')}`).includes(termo));
 }
 
 /**

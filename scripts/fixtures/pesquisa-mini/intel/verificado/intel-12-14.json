@@ -1,0 +1,16 @@
+{
+ "geracao": "intel-12-14",
+ "verificacoes": [
+  { "nome": "Core i5-13600K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/autobuy-13600k", "valorCodex": 830, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i5-13600K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/lanoc-13600k", "valorCodex": 820, "veredito": "nao-aberto", "nota": "" },
+  { "nome": "Core i5-12400F", "campo": "cpuzSingle", "url": "https://exemplo.invalid/comptoir-1270", "valorCodex": 682, "veredito": "confirmado", "nota": "" }
+ ],
+ "fichas": [],
+ "novasFontes": [
+  { "nome": "Core i5-13600K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/comptoir-1389", "fonte": "Le Comptoir du Hardware", "data": "2022-10-20", "valor": 822, "versaoBench": "17.01.64", "nota": "Limites Intel padrão." },
+  { "nome": "Core i5-12400F", "campo": "cpuzSingle", "url": "https://exemplo.invalid/comptoir-1389-12400f", "fonte": "Le Comptoir du Hardware", "data": "2022-10-20", "valor": 690, "versaoBench": "17.01.64", "nota": "Reteste do mesmo veículo." },
+  { "nome": "Core i5-13600K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/lanoc-14", "fonte": "LanOC", "data": "2024", "valor": 870, "versaoBench": "17.01.64", "nota": "Stock não confirmado. Contar só se o critério aceitar." }
+ ],
+ "bloqueados": [],
+ "resumo": "Mini."
+}

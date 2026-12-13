@@ -42,7 +42,11 @@ describe('base Blender versionada', () => {
 
   it('as placas sem suporte no 4.5 estão no mapa (e não ganham referência); as outras têm referência', () => {
     const b = base();
-    for (const i of BASE.igpus) expect(b.semSuporteGpu[i.id], i.id).toBe(TEXTO_IGPU_SEM_SUPORTE);
+    // As iGPUs AMD (Vega) estão no mapa; v1.0.0: as Intel não (a nota diz "só placa dedicada").
+    for (const i of BASE.igpus) {
+      if (i.id.startsWith('intel-')) expect(b.semSuporteGpu[i.id], i.id).toBeUndefined();
+      else expect(b.semSuporteGpu[i.id], i.id).toBe(TEXTO_IGPU_SEM_SUPORTE);
+    }
     for (const id of IDS_POLARIS) {
       expect(b.semSuporteGpu[id], id).toBe(TEXTO_POLARIS_SEM_SUPORTE);
       expect(b.gpus[id], id).toBeUndefined();

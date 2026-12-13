@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoNumero, CampoSelect, CampoTexto } from '../../components/Campo';
-import { CHIPSETS, chipsetDaPlaca } from '../../domain/nota';
+import { CHIPSETS, chipsetDaPlaca, TEXTO_PLACA_INTEL } from '../../domain/nota';
 import { lerRam, placaDigitada, textosDaRam, type ErrosRam, type TextosRam } from '../../domain/pecas';
 import type { Peca, SpecsPerfil, TipoDdr } from '../../domain/tipos';
 
@@ -106,9 +106,20 @@ export function EditarRam({
 
 /**
  * A placa-mãe digitada (v0.9.0: ela vale pelo chipset). O modelo é opcional; o chipset vem
- * escolhido do nome quando ele diz ("B550M-A PRO" → B550).
+ * escolhido do nome quando ele diz ("B550M-A PRO" → B550). v1.0.0: com processador Intel, só o
+ * modelo (a lista de chipsets é só AMD; a nota da placa ainda não cobre os Intel).
  */
-export function EditarPlaca({ id, atual, aoEscolher }: { id: string; atual: Peca | null; aoEscolher: (placa: Peca) => void }) {
+export function EditarPlaca({
+  id,
+  atual,
+  aoEscolher,
+  intel = false,
+}: {
+  id: string;
+  atual: Peca | null;
+  aoEscolher: (placa: Peca) => void;
+  intel?: boolean;
+}) {
   const [nome, setNome] = useState(atual?.nome ?? '');
   const [chipset, setChipset] = useState<string>(() => chipsetDaPlaca(atual) ?? '');
   const doNome = nome.trim() ? chipsetDaPlaca({ tipo: 'placa', nome, detalhes: {} }) : null;
@@ -124,22 +135,24 @@ export function EditarPlaca({ id, atual, aoEscolher }: { id: string; atual: Peca
             const achado = v.trim() ? chipsetDaPlaca({ tipo: 'placa', nome: v, detalhes: {} }) : null;
             if (achado) setChipset(achado);
           }}
-          placeholder="Ex.: B550M-A PRO"
-          dica="Opcional."
+          placeholder={intel ? 'Ex.: PRIME B460M-A' : 'Ex.: B550M-A PRO'}
+          dica={intel ? TEXTO_PLACA_INTEL : 'Opcional.'}
         />
-        <CampoChipset
-          valor={chipset}
-          aoMudar={setChipset}
-          dica={doNome ? `O nome diz ${doNome}.` : 'Está na caixa ou no site da placa.'}
-        />
+        {intel ? null : (
+          <CampoChipset
+            valor={chipset}
+            aoMudar={setChipset}
+            dica={doNome ? `O nome diz ${doNome}.` : 'Está na caixa ou no site da placa.'}
+          />
+        )}
       </div>
       <div className="botoes">
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={!chipset && !nome.trim()}
-          onClick={() => aoEscolher(placaDigitada(nome, chipset || null))}
+          disabled={intel ? !nome.trim() : !chipset && !nome.trim()}
+          onClick={() => aoEscolher(intel ? { tipo: 'placa', nome: nome.trim(), detalhes: {} } : placaDigitada(nome, chipset || null))}
         >
           Usar esta placa
         </Button>

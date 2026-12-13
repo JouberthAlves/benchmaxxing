@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-13",
+ "nota": "Ajustes do orquestrador sobre o intel-completo.json, tirados dos arquivos dos verificadores (verificado/*.json). O scripts/gerar-base.mjs aplica isto ao gerar o base.json. Cada item tem o motivo.",
+ "fichas": {
+  "Core i7-8705G": {
+   "tdpBaseW": 65,
+   "motivo": "Verificador intel-8-9: o ARK publica 65 W de Package TDP; o Codex deixou null."
+  },
+  "Core i5-8305G": {
+   "tdpBaseW": 65,
+   "motivo": "Verificador intel-8-9: o ARK publica 65 W de Package TDP; o Codex deixou null."
+  },
+  "Core i7-8709G": {
+   "tdpBaseW": 100,
+   "motivo": "Verificador intel-8-9: o ARK publica 100 W de Package TDP; o Codex deixou null."
+  },
+  "Pentium Gold G5400T": {
+   "tjmaxC": 88,
+   "motivo": "Verificador intel-8-9: o ARK lista 100/88 °C (um valor por stepping). Fica o menor, o mesmo dos outros Pentium Gold T (agente): o aviso de temperatura erra para o lado seguro."
+  }
+ },
+ "soquetes": {
+  "intel-8-9": {
+   "LGA1151": {
+    "para": "LGA1151 v2",
+    "motivo": "O ARK escreve FCLGA1151 para a 6ª/7ª e para a 8ª/9ª geração, mas elas não trocam entre si (as placas 300 só aceitam 8ª/9ª). O nome 'LGA1151 v2' separa as duas nos candidatos de upgrade (agente)."
+   }
+  }
+ },
+ "fontesExcluidas": [
+  {
+   "nome": "Core i5-8500",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3451392",
+   "motivo": "Verificador intel-8-9: o envio é Linux 7.0 com Mesa; o Benchmaxxing roda no Windows. Recomendado excluir."
+  }
+ ]
+}

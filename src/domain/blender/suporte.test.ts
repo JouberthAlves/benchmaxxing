@@ -157,7 +157,9 @@ describe('suporteGpuBlender', () => {
       ['AMD Radeon(TM) Graphics', { suportada: false, motivo: TEXTO_IGPU_FORA_DA_BASE }],
       ['AMD Radeon RX Vega 11 Graphics', { suportada: false, motivo: TEXTO_IGPU_SEM_SUPORTE }],
       ['Radeon Graphics', { suportada: false, motivo: TEXTO_IGPU_FORA_DA_BASE }],
-      ['Intel(R) UHD Graphics 630', { suportada: false, motivo: 'Não sei se o Blender 4.5 consegue usar esta placa de vídeo.' }],
+      // v1.0.0: vídeo integrado da Intel, "só placa dedicada" (não afirma que o Blender não roda nele).
+      ['Intel(R) UHD Graphics 630', { suportada: false, motivo: TEXTO_IGPU_FORA_DA_BASE }],
+      ['Intel(R) Graphics', { suportada: false, motivo: TEXTO_IGPU_FORA_DA_BASE }],
       // A regra da spec usa `\b` depois dos 4 dígitos: placa de notebook ("6600M") não casa.
       ['Radeon RX 6600M', { suportada: false, motivo: 'Não sei se o Blender 4.5 consegue usar esta placa de vídeo.' }],
       ['', { suportada: false, motivo: 'Não sei se o Blender 4.5 consegue usar esta placa de vídeo.' }],

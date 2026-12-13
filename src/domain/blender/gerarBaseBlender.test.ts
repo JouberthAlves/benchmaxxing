@@ -181,6 +181,16 @@ describe('normalizarNome, chaveCpu, chaveGpu', () => {
     expect(chaveCpu('Ryzen 5 AMD 3600')).toBe('ryzen 5 amd 3600');
   });
 
+  it('v1.0.0, Intel: chaveCpu tira "12th Gen", "Intel", "CPU" e o "@ x GHz"; chaveCpuDaBase tira o "Intel" do nome', () => {
+    expect(chaveCpu('12th Gen Intel(R) Core(TM) i5-12400F')).toBe('core i5-12400f');
+    expect(chaveCpu('Intel Core i7-8700K CPU @ 3.70GHz')).toBe('core i7-8700k');
+    expect(chaveCpu('11th Gen Intel Core i9-11900K @ 3.50GHz')).toBe('core i9-11900k');
+    expect(chaveCpu('Intel Pentium CPU G4560 @ 3.50GHz')).toBe('pentium g4560');
+    expect(chaveCpu('Intel Core Ultra 9 285K')).toBe('core ultra 9 285k');
+    expect(chaveCpuDaBase('Core i5-12400F')).toBe('core i5-12400f');
+    expect(chaveCpuDaBase('Intel Processor 300')).toBe('processor 300');
+  });
+
   it('chaveCpuDaBase: minúsculas e sem " (AF)"', () => {
     expect(chaveCpuDaBase('Ryzen 5 1600 (AF)')).toBe('ryzen 5 1600');
     expect(chaveCpuDaBase('Ryzen 7 5700X')).toBe('ryzen 7 5700x');
@@ -581,6 +591,16 @@ describe('montarBaseBlender', () => {
     expect(baseBlender.ancoras.cpu).toEqual({ id: 'topo-amd-ryzen-9-9950x3d', valor: 1020 });
   });
 
+  it('v1.0.0: âncora CPU só entre os Ryzen; o Intel acima dela ganha referência, mas não vira âncora', () => {
+    const base = { ...BASE_MINI, cpus: [...BASE_MINI.cpus, { id: 'intel-core-ultra-9-285k', nome: 'Core Ultra 9 285K' }] };
+    const { baseBlender } = montarBaseBlender(
+      [...ANCORAS, agregado('CPU', 'Intel Core Ultra 9 285K', [2000, 2000, 2000, 2000, 2000])],
+      { base, apelidos: {}, versao: '2026-12-10', snapshot: { arquivo: 'x.zip', sha256: 'abc' } },
+    );
+    expect(baseBlender.cpus['intel-core-ultra-9-285k']).toMatchObject({ valor: 2000, selo: 'fonte-unica' });
+    expect(baseBlender.ancoras.cpu).toEqual({ id: 'topo-amd-ryzen-9-9950x3d', valor: 1020 });
+  });
+
   it('âncora GPU: a RTX 5090 com fonte única, mesmo não sendo a maior', () => {
     const { baseBlender } = montar([...ANCORAS, agregado('HIP', 'AMD Radeon RX 9060 XT', [90000, 90000, 90000, 90000, 90000])]);
     expect(baseBlender.ancoras.gpu).toEqual({ id: 'geforce-rtx-5090', valor: 20200 });
@@ -634,11 +654,15 @@ describe('montarBaseBlender', () => {
     expect(baseBlender.snapshot).toEqual({ arquivo: 'x.zip', sha256: 'abc' });
   });
 
-  it('a base de peças versionada: toda iGPU e as 4 RX 500 viram sem suporte', () => {
+  it('a base de peças versionada: toda iGPU AMD e as 4 RX 500 viram sem suporte; as Intel (v1.0.0) ficam fora do mapa', () => {
     const { baseBlender } = montar(ANCORAS, baseVersionada);
     const ids = Object.keys(baseBlender.semSuporteGpu);
-    expect(ids).toHaveLength(baseVersionada.igpus.length + 4);
-    for (const i of baseVersionada.igpus) expect(baseBlender.semSuporteGpu[i.id]).toBe(TEXTO_IGPU_SEM_SUPORTE);
+    const amd = baseVersionada.igpus.filter((i) => !i.id.startsWith('intel-'));
+    const intel = baseVersionada.igpus.filter((i) => i.id.startsWith('intel-'));
+    expect(intel.length).toBeGreaterThan(0);
+    expect(ids).toHaveLength(amd.length + 4);
+    for (const i of amd) expect(baseBlender.semSuporteGpu[i.id]).toBe(TEXTO_IGPU_SEM_SUPORTE);
+    for (const i of intel) expect(baseBlender.semSuporteGpu[i.id]).toBeUndefined();
     for (const id of IDS_POLARIS) {
       expect(baseVersionada.gpus.some((g) => g.id === id)).toBe(true);
       expect(baseBlender.semSuporteGpu[id]).toBe(TEXTO_POLARIS_SEM_SUPORTE);

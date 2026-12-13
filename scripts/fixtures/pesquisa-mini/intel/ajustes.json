@@ -1,0 +1,12 @@
+{
+ "data": "2026-12-13",
+ "fichas": {
+  "Pentium Gold G5400T": { "tjmaxC": 88, "motivo": "Mini: o ARK lista 100/88." }
+ },
+ "soquetes": {
+  "intel-8-9": { "LGA1151": { "para": "LGA1151 v2", "motivo": "Mini." } }
+ },
+ "fontesExcluidas": [
+  { "nome": "Core i7-8700K", "campo": "furmarkIgpu", "url": "https://exemplo.invalid/gm-linux", "motivo": "Linux." }
+ ]
+}

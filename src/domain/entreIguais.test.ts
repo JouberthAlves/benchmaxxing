@@ -69,7 +69,7 @@ describe('quantis no gerador da base', () => {
   function miniComEnvios(envios: Record<string, number[]>): string {
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'benchmaxxing envios-'));
     pastas.push(pasta);
-    for (const nome of fs.readdirSync(PESQUISA_MINI)) fs.copyFileSync(path.join(PESQUISA_MINI, nome), path.join(pasta, nome));
+    fs.cpSync(PESQUISA_MINI, pasta, { recursive: true });
     fs.writeFileSync(path.join(pasta, 'furmark-envios.json'), JSON.stringify(envios));
     return pasta;
   }

@@ -1300,6 +1300,9 @@ A320 0,45 · B350 0,55 · A520 0,55 · X370 0,65 · B450 0,65 · X470 0,72 · B5
 0,90 · B650E 0,94 · X670 0,94 · X670E 0,97 · B850 0,95 · X870 0,97 · X870E 1,00 · TRX50 1,00 · WRX90 1,00.
 `nota = 10.000 × fator`. A explicação diz por quê (PCIe 3.0/4.0/5.0 e M.2 de cada chipset, tabela fixa no código com
 uma frase por chipset). Chipset desconhecido: `'sem-dado'` com o texto "Escolha o chipset da placa no Meu PC".
+v1.0.0: processador Intel (id `intel-…` na base; fora dela, "Intel" no nome): `'sem-dado'` com o texto "A nota da
+placa-mãe ainda não cobre chipsets Intel.", mesmo com um chipset AMD escolhido; o Meu PC e a boas-vindas não mostram o
+Select de chipset (só o modelo da placa).
 
 ### 2.6 Fonte (peso 5)
 `nota = 10.000 × folga × selo80Plus`:
@@ -2144,3 +2147,98 @@ formatos falhando: conserte o leitor ou a migração, nunca a fixture.
   `mudancas: {tipo: 'linhaDeBase'}`, dicas da 0.14.0 sem `provedor` e resposta com `gargalo` e `upgrade` `null`, e o
   localStorage sem a chave do tema. As rodadas da 1.0 no banco e no localStorage começam pela mínima. Campo novo
   depois da 1.0: opcional, e as fixtures continuam passando sem ele.
+
+## v1.0.0: processadores Intel na base
+Pedido do usuário (2026-12-13): pôr na base os processadores Intel pesquisados e fazer o app tratar deles. As
+decisões marcadas "(agente)" são minhas, a confirmar no teste.
+
+**Fontes.** `docs/pesquisa-base/intel/intel-completo.json` (a pesquisa do Codex: 339 processadores Intel de desktop em
+5 lotes, `intel-6-7`, `intel-8-9`, `intel-10-11`, `intel-12-14` e `intel-ultra`, com ficha do ARK, CPU-Z 17.01.64 e
+FurMark 2 da iGPU, cada número com URL) e `docs/pesquisa-base/intel/verificado/<lote>.json` (os verificadores: um
+veredito por fonte do Codex, as divergências de ficha e as fontes novas). Os ajustes do orquestrador ficam em
+`docs/pesquisa-base/intel/ajustes.json`, cada um com o motivo. O `npm run base` (scripts/gerar-base.mjs) lê os três e
+escreve o `base.json`; sem a pasta `intel/` (o CI, a mini pesquisa antiga) a base sai só com os Ryzen.
+
+**Regras das fontes.**
+- Fonte do Codex conta com veredito `confirmado`, `corrigido` (vale o valor corrigido) ou `nao-aberto`. `bloqueado`
+  e `derrubado` não contam; fonte sem veredito também não (agente: não verificada).
+- Fonte nova dos verificadores conta quando a versão do bench é 17.01.64 confirmada e a nota não diz "não contar",
+  "fraca", "stock não confirmado", "só conta se…" nem memória "acima da especificação" (agente). A ressalva escrita no
+  single vale pro multi da mesma captura (mesmo CPU e URL), porque o verificador escreve "Mesma captura" no multi.
+  Das 155 fontes novas de CPU-Z, 126 contam.
+- Fontes excluídas nos ajustes: o envio de Linux/Mesa do FurMark do i5-8500 (o verificador recomendou; a mediana vai
+  de 309,5 para 291).
+- Valor = mediana de todos os pontos que contam (par = média dos dois do meio, 2 casas). `fontes` = veículos
+  diferentes: o mesmo veículo conta uma vez (Comptoir 2022 e 2023, KOCPC escrito de dois jeitos, Kuaikeji/MyDrivers,
+  a referência interna da CPUID mostrada por vários sites); o CPU-Z Validator é uma fonte e os envios dele são a
+  amostra, como o validador e o GPU Magick na base AMD (`SeloMetrica`: "fonte única = uma fonte (validador, gpumagick,
+  ssd-tester)") (agente: os verificadores da 6ª/7ª contaram cada envio como fonte); post de fórum (ZOL) é uma fonte
+  por URL (pessoas diferentes). `amostra` = número de pontos quando passa do número de fontes.
+- Selo pela regra da base: 3 fontes ou mais = firme; 1 = fonte única; 2 = estimativa. A marca `estimativa` do Codex
+  não é usada (ele marcou tudo com menos de 3 fontes). iGPU Intel: como as da AMD, o FurMark do GPU Magick é uma
+  fonte, sempre estimativa (a memória de cada envio é desconhecida), com a amostra.
+
+**Campos.** `id` `intel-` + o nome ("intel-core-i5-12400f", "intel-core-ultra-7-270k-plus", "intel-processor-300");
+`nome` do Codex ("Core i5-12400F"); `apelidos` = o nome do Windows (`nomeWindows`, "12th Gen Intel(R) Core(TM)
+i5-12400F", "Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz") e "Intel " + nome (o que o CPU-Z e o HWiNFO mostram);
+`soquete`; `nucleos` = P + E; `threads`; `tjmaxC`; `tdpW` = TDP base; `igpuId`. iGPU: uma por CPU que tem vídeo
+integrado (como as da AMD), id "intel-uhd-graphics-730-core-i5-12400", nome "Intel UHD Graphics 730 (Core
+i5-12400)", apelidos = o nome no Windows ("Intel(R) UHD Graphics 730", "Intel(R) Iris(R) Pro Graphics 580",
+"Intel(R) UHD Graphics" nos 11ª "B", "Intel(R) Graphics" nos Core Ultra) e o nome do CPU no Windows; `furmark` só
+com envio que conta.
+
+**Decisões.**
+- Entram os 337 com núcleos e threads na ficha, com ou sem CPU-Z (o Core i3-7120 e o i3-7320T não têm ficha no ARK e
+  ficam fora). CPU sem CPU-Z entra com `metricas: {}`: casa o nome, mostra núcleos e soquete, dá o TjMax e o TDP; a
+  nota usa só o que a rodada mediu e a linha "vs média" some. Nos Ryzen continua a regra antiga (só com métrica).
+- Ajustes de ficha dos verificadores: Package TDP do i7-8705G (65 W), i5-8305G (65 W) e i7-8709G (100 W); o 8706G e
+  o 8809G ficam sem TDP (o verificador não conferiu). G5400T: o ARK diz 100/88 °C (um por stepping), fica 88 °C
+  (agente: o aviso erra pro lado seguro, igual aos outros Pentium Gold T). A 6ª geração fica sem TjMax (o ARK só
+  publica TCASE): a nota usa 95 °C com o aviso. i5-6585R, i5-6685R e i3-11100B ficam sem soquete (o ARK não lista).
+- "LGA1151 v2" na 8ª e 9ª geração (agente): o ARK escreve FCLGA1151 nas duas famílias, mas a 6ª/7ª e a 8ª/9ª não se
+  trocam; o nome separa as duas nos candidatos de upgrade.
+- Âncoras (agente): continuam as dos Ryzen (single 869 do 9950X3D, multi 17.182 do 9950X3D2), calculadas antes de
+  entrar a Intel. Pela regra de 0.9.0 ("maior entre os não Threadripper") elas passariam pro 14900K (single 908) e
+  pro 270K Plus (multi 19.173,85) e todas as notas de CPU já medidas cairiam um pouco. Assim, um Intel acima do topo
+  passa de 5.000 na parte dele, como o Threadripper no multi (sem teto). A base Blender segue a mesma regra: o
+  gerador escolhe a âncora de CPU só entre os Ryzen.
+- `base.json` passou de 300 kB para 324 kB; o teste agora pede menos de 400 kB (agente).
+- A base subiu para a versão 2026-12-13.
+
+**O app.**
+- Casamento: `acharCpu` já casava pelas palavras; os nomes do Windows entram como apelidos. Testado com nomes reais
+  ("Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz", "Intel(R) Core(TM) Ultra 7 265K", "12th Gen Intel(R) Core(TM)
+  i5-12400F", "11th Gen … @ 3.50GHz", "Intel(R) 300", espaços sobrando) e com o nome do CPU-Z ("Intel Core
+  i5-12400F"); "i5-12400" não casa com "i5-12400F" nem "270K" com "270K Plus".
+- Vídeo integrado: `ehNomeDeIgpu` reconhece "Intel(R) Graphics" (Core Ultra 200S) e "Intel(R) Arc(TM) Graphics" sem
+  número de modelo, com ou sem o " 2 GB" da leitura; a "Arc A770" continua placa de vídeo.
+- Busca do Meu PC e da boas-vindas: hífen vale como espaço ("i5 12400f" acha o "Core i5-12400F"); a busca saiu pra
+  `buscarNaBase` (src/domain/pecas.ts). O detalhe da peça sem soquete na ficha não termina em " · ".
+- Candidatos de upgrade da IA: mesmo soquete, só entre processadores com single e multi na base, e nenhum quando o
+  atual não tem CPU-Z na base, é soldado (FCBGA) ou não tem soquete na ficha (`soqueteTrocavel`).
+- Avisos da 0.14 e nota de temperatura: usam o TjMax do modelo (100 °C na maioria da 7ª à 14ª, 105 °C nos Core Ultra
+  e nos Celeron/Pentium J e N, 90 °C no 12900KS, 82 a 92 °C em vários T e nos X), nada a mudar no código.
+- Bateria Blender: os vídeos integrados Intel ficam com "Vídeo integrado: a bateria Blender só dá nota de placa de
+  vídeo dedicada." (o "Radeon Vega" é só dos AMD); o gerador da base Blender casa os nomes Intel do Open Data ("12th
+  Gen Intel Core i5-12400F", "Intel Core i7-8700K CPU @ 3.70GHz") e só põe as iGPUs AMD no mapa de sem suporte. O
+  `blender.json` não foi regerado (precisa do snapshot): 185 dos 337 Intel têm nome no relatório do Open Data
+  (`docs/pesquisa-blender/opendata-4.5.0.json`) e ganham referência no próximo `npm run base:blender`.
+- FPS estimado, builds, dados de exemplo e "desempenho parecido": sem mudança (o FPS usa o single medido quando a base
+  não tem; "parecido" já pula peça sem métrica).
+
+**Números.** 430 processadores (93 Ryzen e 337 Intel), 83 placas de vídeo, 281 vídeos integrados (23 AMD e 258
+Intel) e 71 discos. Intel com CPU-Z: 66 (single e multi nos 66); single 9 firmes, 44 fonte única, 13 estimativa;
+multi 8 firmes, 44 fonte única, 14 estimativa. Por lote: 6ª/7ª 68 na base, 17 com CPU-Z; 8ª/9ª 82 e 11; 10ª/11ª 79 e
+15; 12ª a 14ª 82 e 17; Core Ultra 26 e 6. iGPUs Intel com FurMark: 70.
+
+**Pendências.** Placa-mãe: a tabela de chipsets da nota (2.5) só tem AMD, então um PC Intel fica sem nota de placa
+("A nota da placa-mãe ainda não cobre chipsets Intel.", sem o Select de chipset) e a nota sai incompleta; os fatores
+dos chipsets Intel (H110 a Z890, X99, X299) são decisão do usuário.
+
+**Ajustes da revisão.** Candidatos de upgrade: placa de vídeo para um PC cuja peça atual não tem FurMark na base (a
+maioria das iGPUs Intel) não diz mais "contra 0 (+∞%)"; no LGA1200, um processador de 11ª geração sugerido para quem
+tem 10ª leva no motivo "A 11ª geração não liga em placa H410/B460; Z490/H470 precisam de BIOS atualizada." (a base não
+sabe o chipset Intel). A origem da nota do vídeo integrado Intel pela base diz ", sem separar por pentes", não "com 2
+pentes" (os envios Intel não são agrupados por pentes).
+HWiNFO em português: os nomes das colunas de potência e estrangulamento da Intel não foram conferidos numa amostra.
+Base Blender dos Intel: rodar `npm run base:blender` com o snapshot.

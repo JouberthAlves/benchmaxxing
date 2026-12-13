@@ -266,8 +266,25 @@ describe('specsComBase (peças lidas do PC × base real)', () => {
   });
 
   it('sem par: fica o nome lido, sem baseId', () => {
-    const s = specsComBase({ ...lidas, cpu: { tipo: 'cpu', nome: '12th Gen Intel(R) Core(TM) i5-12400F', detalhes: {} } });
-    expect(s.cpu).toEqual({ tipo: 'cpu', nome: '12th Gen Intel(R) Core(TM) i5-12400F', detalhes: {} });
+    const s = specsComBase({ ...lidas, cpu: { tipo: 'cpu', nome: 'Intel(R) Xeon(R) W-2295 CPU @ 3.00GHz', detalhes: {} } });
+    expect(s.cpu).toEqual({ tipo: 'cpu', nome: 'Intel(R) Xeon(R) W-2295 CPU @ 3.00GHz', detalhes: {} });
+  });
+
+  it('v1.0.0: processador Intel lido do Windows casa com a base; sem placa de vídeo, a iGPU do processador', () => {
+    const s = specsComBase({
+      ...lidas,
+      cpu: { tipo: 'cpu', nome: '12th Gen Intel(R) Core(TM) i5-12400', detalhes: {} },
+      gpu: { tipo: 'gpu', nome: 'Intel(R) UHD Graphics 730', detalhes: {} },
+    });
+    expect(s.cpu).toMatchObject({ nome: 'Core i5-12400', baseId: 'intel-core-i5-12400' });
+    expect(s.gpu).toMatchObject({ nome: 'Intel UHD Graphics 730 (Core i5-12400)', baseId: 'intel-uhd-graphics-730-core-i5-12400' });
+    const ultra = specsComBase({
+      ...lidas,
+      cpu: { tipo: 'cpu', nome: 'Intel(R) Core(TM) Ultra 7 265K', detalhes: {} },
+      gpu: { tipo: 'gpu', nome: 'Intel(R) Graphics', detalhes: {} },
+    });
+    expect(ultra.cpu.baseId).toBe('intel-core-ultra-7-265k');
+    expect(ultra.gpu.baseId).toBe('intel-graphics-core-ultra-7-265k');
   });
 });
 

@@ -294,8 +294,8 @@ describe('entrada do FPS estimado (v0.11.0)', () => {
     ...extra,
   });
   const comCpuz = (single: number) => [{ bench: 'cpuz' as const, origem: 'digitado' as const, valores: { single, multi: 5000 } }];
-  /** Um processador que não está na base (a base não tem Intel). */
-  const pecasIntel: SpecsPerfil = { ...specsExemplo, cpu: { tipo: 'cpu', nome: 'Core i5-12400F', detalhes: {} } };
+  /** Um processador que não está na base (Xeon; v1.0.0: os Core estão na base). */
+  const pecasIntel: SpecsPerfil = { ...specsExemplo, cpu: { tipo: 'cpu', nome: 'Intel(R) Xeon(R) W-2295 CPU @ 3.00GHz', detalhes: {} } };
 
   it('PC de exemplo: a placa e o single da base, e o Cyberpunk mais recente (High sem ray tracing, a mesma placa)', () => {
     const e = entradaFps(rodadasExemplo, specsExemplo);

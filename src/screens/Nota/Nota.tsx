@@ -475,7 +475,10 @@ function ComoECalculada({ bateria = 'classica' }: { bateria?: TipoBateria }) {
       </div>
 
       <h3 className="nota-subtitulo">Placa-mãe</h3>
-      <p className="nota-formula">Nota = 10.000 × o fator do chipset (PCIe e M.2 de cada um).</p>
+      <p className="nota-formula">
+        Nota = 10.000 × o fator do chipset (PCIe e M.2 de cada um). A tabela ainda não tem os chipsets Intel: num PC
+        Intel a placa-mãe fica sem nota.
+      </p>
       <div className="tabela-caixa">
         <table className="tabela nota-tabela nota-chipsets">
           <caption className="sr-only">Fator de cada chipset</caption>

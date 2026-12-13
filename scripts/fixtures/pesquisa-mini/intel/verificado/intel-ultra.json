@@ -1,0 +1,14 @@
+{
+ "geracao": "intel-ultra",
+ "verificacoes": [
+  { "nome": "Core Ultra 9 285K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/cpuid-285k", "valorCodex": 898, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core Ultra 9 285K", "campo": "cpuzMulti", "url": "https://exemplo.invalid/cpuid-285k", "valorCodex": 18855, "veredito": "confirmado", "nota": "" }
+ ],
+ "fichas": [],
+ "novasFontes": [
+  { "nome": "Core Ultra 9 285K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/autobuy-285k", "fonte": "AUTOBUY (https://exemplo.invalid/autobuy)", "data": "2024-10", "valor": 932.7, "versaoBench": "17.01.64", "nota": "BIOS padrão + XMP DDR5-8000 (acima dos 6400 da especificação)." },
+  { "nome": "Core Ultra 9 285K", "campo": "cpuzMulti", "url": "https://exemplo.invalid/autobuy-285k", "fonte": "AUTOBUY (https://exemplo.invalid/autobuy)", "data": "2024-10", "valor": 19036.2, "versaoBench": "17.01.64", "nota": "Mesma captura." }
+ ],
+ "bloqueados": [],
+ "resumo": "Mini."
+}

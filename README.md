@@ -81,7 +81,7 @@ Ideias aprovadas, ainda sem versão:
 - **Placar para compartilhar:** imagem do placar com a sua sigla, pronta para Discord ou fórum.
 - **"Quanto falta pra subir?":** a troca de peça que leva o seu PC à próxima posição do ranking.
 
-Depois da 1.0.0: servidor MCP local só de leitura (botão "Ligar ao Claude") e, depois, um MCP que conduz a bateria; processadores Intel; DDR5; CapFrameX e PresentMon.
+Depois da 1.0.0: servidor MCP local só de leitura (botão "Ligar ao Claude") e, depois, um MCP que conduz a bateria; DDR5; CapFrameX e PresentMon.
 
 ## Próximos passos
 
@@ -118,12 +118,12 @@ Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US
 
 Base de dados e nota:
 
-- [x] Base de peças: 93 Ryzen, 83 placas de vídeo, 23 vídeos integrados e 71 discos, com selo (firme, fonte única, estimativa)
+- [x] Base de peças: 430 processadores (93 Ryzen e 337 Intel), 83 placas de vídeo, 281 vídeos integrados (23 AMD e 258 Intel) e 71 discos, com selo (firme, fonte única, estimativa)
 - [x] As 15 builds com nota calculada da base, mais uma Threadripper acima do topo
 - [x] Pesos e regras da nota definidos (ver "Como a nota funciona")
 - [x] "Procurar uma peça com desempenho parecido" quando a sua não está na base
 - [x] "Entre iguais": melhor que X% das placas de vídeo do mesmo modelo
-- [ ] Processadores Intel
+- [x] Processadores Intel: 337, da 6ª geração ao Core Ultra 200S (66 com CPU-Z de fontes verificadas: 9 firmes, 44 de fonte única e 13 estimativas no single; os outros entram pela ficha, sem média) e 258 vídeos integrados (70 com FurMark)
 - [x] FPS estimado por jogo: número publicado em reviews ou estimativa com faixa, com o Cyberpunk medido como segunda estimativa (0.11.0)
 - [x] Bateria Blender, opcional: o Blender Benchmark no processador e na placa de vídeo, com base tirada do Blender Open Data e placar próprio (0.12.0)
 - [x] Conferir o launcher do Blender de verdade no Windows (0.12.1)

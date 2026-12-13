@@ -2,7 +2,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { gerarBase, metricaDaPesquisa, textoDaBase } from '../../scripts/gerar-base.mjs';
+import {
+  gerarBase,
+  idIntel,
+  igpuIntelNoWindows,
+  metricaDaPesquisa,
+  metricaIntel,
+  novaFonteConta,
+  textoDaBase,
+  veiculoDaFonte,
+  versaoConfirmada,
+} from '../../scripts/gerar-base.mjs';
 import baseVersionada from '../data/base/base.json';
 import {
   acharCpu,
@@ -34,7 +44,7 @@ afterEach(() => {
 function miniCom(arquivo: string, mudar: (dado: unknown[]) => unknown[]): string {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'benchmaxxing base-'));
   pastas.push(pasta);
-  for (const nome of fs.readdirSync(MINI)) fs.copyFileSync(path.join(MINI, nome), path.join(pasta, nome));
+  fs.cpSync(MINI, pasta, { recursive: true });
   const caminho = path.join(pasta, `${arquivo}.json`);
   fs.writeFileSync(caminho, JSON.stringify(mudar(JSON.parse(fs.readFileSync(caminho, 'utf8')) as unknown[])));
   return pasta;
@@ -50,7 +60,7 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
       const ids = lista.map((p) => p.id);
       expect(ids).toEqual([...ids].sort());
     }
-    expect(base.versao).toBe('2026-12-08');
+    expect(base.versao).toBe('2026-12-13');
   });
 
   it('selos: firme (3+ fontes), fonte única (1 fonte ou fonteUnica), estimativa (marcada, provisória ou 2 fontes)', () => {
@@ -96,7 +106,7 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
     expect(base.cpus.find((c) => c.id === 'amd-ryzen-7-5700x')?.apelidos).toEqual(['AMD Ryzen 7 5700X']);
     expect(base.gpus.find((g) => g.id === 'geforce-rtx-5090')?.apelidos).toEqual(['10DE:2B85']);
     expect(base.gpus.find((g) => g.id === 'geforce-gtx-1060-6gb')?.apelidos).toEqual(['10DE:1C03', '10DE:1B83']);
-    expect(base.igpus[0]?.apelidos).toEqual(['AMD Radeon(TM) Graphics', 'AMD Ryzen 5 5600G with Radeon Graphics']);
+    expect(base.igpus.find((i) => i.id === 'radeon-vega-7-ryzen-5-5600g')?.apelidos).toEqual(['AMD Radeon(TM) Graphics', 'AMD Ryzen 5 5600G with Radeon Graphics']);
     expect(base.discos.find((d) => d.id === 'kingston-nv3-1tb')?.apelidos).toEqual(['SNV3S/1000G', 'SNV3S1000G', 'KINGSTON SNV3S1000G']);
     expect(base.discos.find((d) => d.id === 'kingston-a400-240gb')?.apelidos).toEqual(['SA400S37/240G']);
   });
@@ -108,7 +118,7 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
     expect(base.gpus.find((g) => g.id === 'geforce-rtx-5090')).toMatchObject({ vram: 32, tbpW: 575, fabricante: 'NVIDIA' });
     // "4 GB ou 8 GB": sem VRAM.
     expect(base.gpus.find((g) => g.id === 'amd-radeon-rx-580')?.vram).toBeUndefined();
-    expect(base.igpus[0]).toMatchObject({ cpu: 'Ryzen 5 5600G', umPente: 428.5 });
+    expect(base.igpus.find((i) => i.id === 'radeon-vega-7-ryzen-5-5600g')).toMatchObject({ cpu: 'Ryzen 5 5600G', umPente: 428.5 });
     expect(base.discos.find((d) => d.id === 'kingston-a400-240gb')).toMatchObject({ tipo: 'SATA SSD', classe: 'sata', gb: 240 });
     expect(base.discos.find((d) => d.id === 'wd-blue-1tb-wd10ezex')).toMatchObject({ tipo: 'HD', classe: 'hd_7200', gb: 1000 });
     expect(base.discos.find((d) => d.id === 'classe-nvme-gen3')).toMatchObject({ classeMedia: true, tipo: 'NVMe' });
@@ -134,6 +144,84 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
     });
   });
 
+  it('v1.0.0, Intel: mediana das fontes que valem (veredito, novas fontes), veículo conta uma vez, ajustes da ficha', () => {
+    const cpu = (id: string) => base.cpus.find((c) => c.id === id);
+    // LanOC e AUTOBUY confirmados; smartPC사랑 bloqueado e a referência da CPUID sem veredito não contam.
+    expect(cpu('intel-core-i7-8700k')).toEqual({
+      id: 'intel-core-i7-8700k',
+      nome: 'Core i7-8700K',
+      apelidos: ['Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz', 'Intel Core i7-8700K'],
+      soquete: 'LGA1151 v2',
+      nucleos: 6,
+      threads: 12,
+      tjmaxC: 100,
+      tdpW: 95,
+      igpuId: 'intel-uhd-graphics-630-core-i7-8700k',
+      metricas: {
+        cpuzSingle: { valor: 522.45, selo: 'estimativa', fontes: 2 },
+        cpuzMulti: { valor: 3864.7, selo: 'estimativa', fontes: 2 },
+      },
+    });
+    // Nova fonte que conta; a do mesmo veículo marcada "NÃO contar" e a de versão não informada, não.
+    expect(cpu('intel-core-i5-9400f')?.metricas).toEqual({
+      cpuzSingle: { valor: 481, selo: 'fonte-unica', fontes: 1 },
+      cpuzMulti: { valor: 2685, selo: 'fonte-unica', fontes: 1 },
+    });
+    // 3 veículos (AUTOBUY, LanOC não aberto, Comptoir novo) = firme; o LanOC "stock não confirmado" fica fora.
+    expect(cpu('intel-core-i5-13600k')?.metricas).toEqual({ cpuzSingle: { valor: 822, selo: 'firme', fontes: 3 } });
+    expect(cpu('intel-core-i5-13600k')).toMatchObject({ nucleos: 14, threads: 20 });
+    // O Comptoir duas vezes: uma fonte, amostra 2.
+    expect(cpu('intel-core-i5-12400f')?.metricas.cpuzSingle).toEqual({ valor: 686, selo: 'fonte-unica', fontes: 1, amostra: 2 });
+    // A captura com memória acima da especificação sai no single e no multi ("Mesma captura").
+    expect(cpu('intel-core-ultra-9-285k')?.metricas).toEqual({
+      cpuzSingle: { valor: 898, selo: 'fonte-unica', fontes: 1 },
+      cpuzMulti: { valor: 18855, selo: 'fonte-unica', fontes: 1 },
+    });
+    // Sem CPU-Z: entra igual, sem métricas; o TjMax e o soquete vêm dos ajustes.
+    expect(cpu('intel-pentium-gold-g5400t')).toMatchObject({ tjmaxC: 88, soquete: 'LGA1151 v2', metricas: {} });
+    // Sem núcleos nem threads na ficha: não entra.
+    expect(base.cpus.some((c) => c.nome === 'Core i3-7120')).toBe(false);
+  });
+
+  it('v1.0.0, Intel: uma iGPU por CPU com o nome do Windows; FurMark do GPU Magick como estimativa, menos o excluído', () => {
+    const igpu = (id: string) => base.igpus.find((i) => i.id === id);
+    expect(igpu('intel-uhd-graphics-630-core-i7-8700k')).toEqual({
+      id: 'intel-uhd-graphics-630-core-i7-8700k',
+      nome: 'Intel UHD Graphics 630 (Core i7-8700K)',
+      apelidos: ['Intel(R) UHD Graphics 630', 'Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz'],
+      cpu: 'Core i7-8700K',
+      metricas: { furmark: { valor: 350, selo: 'estimativa', fontes: 1, amostra: 2 } },
+    });
+    expect(igpu('intel-graphics-core-ultra-9-285k')).toMatchObject({ apelidos: ['Intel(R) Graphics', 'Intel(R) Core(TM) Ultra 9 285K'], metricas: {} });
+    // CPU sem iGPU (F): sem igpuId.
+    expect(base.cpus.find((c) => c.id === 'intel-core-i5-9400f')?.igpuId).toBeUndefined();
+  });
+
+  it('v1.0.0: as âncoras continuam as dos Ryzen (o 285K da mini pesquisa tem single 898)', () => {
+    expect(base.ancoras.cpuzSingle).toEqual({ id: 'topo-amd-ryzen-9-9950x3d', valor: 869 });
+  });
+
+  it('v1.0.0, regras das fontes Intel', () => {
+    expect(versaoConfirmada('17.01.64 (CPU-Z 1.87)')).toBe(true);
+    expect(versaoConfirmada('não informada')).toBe(false);
+    expect(versaoConfirmada('nao-declarada')).toBe(false);
+    const nova = { valor: 500, versaoBench: '17.01.64', nota: 'Stock.' };
+    expect(novaFonteConta(nova)).toBe(true);
+    expect(novaFonteConta({ ...nova, nota: 'Preset ambíguo. Fraca.' })).toBe(false);
+    expect(novaFonteConta({ ...nova, nota: 'Mesma captura.' }, 'DDR5-8000 (acima da especificação).')).toBe(false);
+    expect(veiculoDaFonte('KOCPC (電腦王阿達)')).toBe(veiculoDaFonte('電腦王阿達 (kocpc.com.tw)'));
+    expect(veiculoDaFonte('LanOC Reviews')).toBe(veiculoDaFonte('LanOC'));
+    expect(veiculoDaFonte('CPUID via Sohu')).toBe(veiculoDaFonte('CPUID, referência interna exibida pelo Wccftech'));
+    expect(veiculoDaFonte('CPU-Z Validator (CPUID), envio anônimo 205j0z')).toBe(veiculoDaFonte('CPU-Z Validator (CPUID), envio anônimo rzvtjm'));
+    expect(veiculoDaFonte('ZOL fórum', 'a')).not.toBe(veiculoDaFonte('ZOL fórum', 'b'));
+    expect(metricaIntel([])).toBeNull();
+    expect(metricaIntel([{ valor: 1, veiculo: 'a' }, { valor: 2, veiculo: 'b' }, { valor: 4, veiculo: 'c' }])).toEqual({ valor: 2, selo: 'firme', fontes: 3 });
+    expect(idIntel('Core Ultra 7 270K Plus')).toBe('intel-core-ultra-7-270k-plus');
+    expect(idIntel('Intel Processor 300')).toBe('intel-processor-300');
+    expect(igpuIntelNoWindows('Intel Iris Pro Graphics 580')).toBe('Intel(R) Iris(R) Pro Graphics 580');
+    expect(igpuIntelNoWindows('Intel UHD Graphics for 11th Gen Intel Processors')).toBe('Intel(R) UHD Graphics');
+  });
+
   it('âncora faltando: o gerador falha com erro', () => {
     const semGpu = miniCom('gpus-nvidia', (l) =>
       l.map((g) => ({ ...(g as Record<string, unknown>), extras: { fabricante: 'NVIDIA' } })),
@@ -150,19 +238,20 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
 });
 
 describe('base.json versionado', () => {
-  it('passa no ehBase e tem as âncoras esperadas (869, 17182, 30172,5 e o 9100 PRO)', () => {
+  it('passa no ehBase e tem as âncoras esperadas (869, 17182, 30172,5 e o 9100 PRO; v1.0.0: as mesmas com os Intel)', () => {
     expect(ehBase(baseVersionada)).toBe(true);
     expect(BASE.ancoras.cpuzSingle.valor).toBe(869);
     expect(BASE.ancoras.cpuzMulti.valor).toBe(17182);
     expect(BASE.ancoras.furmark.valor).toBe(30172.5);
     expect(BASE.ancoras.disco.id).toBe('samsung-9100-pro-1tb');
     expect(BASE.ancoras.disco.leituraSeq).toBe(14661.23);
-    expect(BASE.versao).toBe('2026-12-08');
+    expect(BASE.versao).toBe('2026-12-13');
   });
 
-  it('fica abaixo de 300 kB', () => {
+  // v1.0.0: o alvo era 300 kB; com os 337 Intel e as iGPUs deles passou para 400 kB (agente).
+  it('fica abaixo de 400 kB', () => {
     const texto = fs.readFileSync(path.join(RAIZ, 'src', 'data', 'base', 'base.json'), 'utf8');
-    expect(Buffer.byteLength(texto)).toBeLessThan(300 * 1024);
+    expect(Buffer.byteLength(texto)).toBeLessThan(400 * 1024);
   });
 
   // A pesquisa (docs/pesquisa-base/) não vai pro CI: lá o teste é pulado.
@@ -196,7 +285,9 @@ describe('casamento com o nome lido do Windows', () => {
     expect(acharCpu('AMD Ryzen 5 5600X 6-Core Processor')?.id).toBe('amd-ryzen-5-5600x');
     expect(acharCpu('AMD Ryzen 9 9950X3D2 Dual Edition 16-Core Processor')?.id).toBe('topo-amd-ryzen-9-9950x3d2');
     expect(acharCpu('AMD Ryzen 5 5600G with Radeon Graphics')?.id).toBe('amd-ryzen-5-5600g');
-    expect(acharCpu('12th Gen Intel(R) Core(TM) i5-12400F')).toBeNull();
+    // v1.0.0: os Intel estão na base (mais casos em intel.test.ts); um Xeon não.
+    expect(acharCpu('12th Gen Intel(R) Core(TM) i5-12400F')?.id).toBe('intel-core-i5-12400f');
+    expect(acharCpu('Intel(R) Xeon(R) W-2295 CPU @ 3.00GHz')).toBeNull();
     expect(acharCpu('')).toBeNull();
   });
 

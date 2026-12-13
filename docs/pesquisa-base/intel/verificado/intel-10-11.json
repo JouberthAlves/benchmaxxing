@@ -1,0 +1,773 @@
+{
+ "geracao": "intel-10-11",
+ "verificacoes": [
+  {
+   "nome": "Core i9-10850K",
+   "campo": "cpuzSingle",
+   "url": "https://www.psscive.ac.in/storage/uploads/textbooks/pdf/english/field-technician-computing-and-peripherals-english-class-%2012.pdf#page=191",
+   "valorCodex": 557,
+   "veredito": "nao-aberto",
+   "nota": "PDF excede o limite do WebFetch (>10 MB). No visualizador do navegador a Fig. 3.11 (pag. 191) aparece com CPU-Z 1.96.1, Version 17.01.64 e linha Reference aparentemente 'i9-10850K @ 3.60GHz', mas os numeros nao ficam legiveis na resolucao disponivel. Valor mantido sem confirmacao."
+  },
+  {
+   "nome": "Core i9-10850K",
+   "campo": "cpuzMulti",
+   "url": "https://www.psscive.ac.in/storage/uploads/textbooks/pdf/english/field-technician-computing-and-peripherals-english-class-%2012.pdf#page=191",
+   "valorCodex": 7200,
+   "veredito": "nao-aberto",
+   "nota": "PDF excede o limite do WebFetch (>10 MB). No visualizador do navegador a Fig. 3.11 (pag. 191) aparece com CPU-Z 1.96.1, Version 17.01.64 e linha Reference aparentemente 'i9-10850K @ 3.60GHz', mas os numeros nao ficam legiveis na resolucao disponivel. Valor mantido sem confirmacao."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 606.6,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 582,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 7657.1,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 7506,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i7-10700F",
+   "campo": "cpuzSingle",
+   "url": "https://www.autobuy.tw/article_592a9d",
+   "valorCodex": 541.5,
+   "veredito": "confirmado",
+   "nota": "Texto: 17.01.64 single 541.5 / multi 5546.4; CPU-Z 1.92; ASUS TUF Z490-Plus Wi-Fi; Ballistix DDR4-3000 XMP; artigo diz sem overclock."
+  },
+  {
+   "nome": "Core i7-10700F",
+   "campo": "cpuzMulti",
+   "url": "https://www.autobuy.tw/article_592a9d",
+   "valorCodex": 5546.4,
+   "veredito": "confirmado",
+   "nota": "Texto: 17.01.64 single 541.5 / multi 5546.4; CPU-Z 1.92; ASUS TUF Z490-Plus Wi-Fi; Ballistix DDR4-3000 XMP; artigo diz sem overclock."
+  },
+  {
+   "nome": "Core i7-10700",
+   "campo": "cpuzSingle",
+   "url": "https://document.kdu.edu.ua/metod/2024_9325.pdf#page=12",
+   "valorCodex": 568,
+   "veredito": "bloqueado",
+   "nota": "HTTP 403 ao abrir o PDF. Nao contornado, conforme a regra. Nao conta a favor nem contra."
+  },
+  {
+   "nome": "Core i7-10700",
+   "campo": "cpuzMulti",
+   "url": "https://document.kdu.edu.ua/metod/2024_9325.pdf#page=12",
+   "valorCodex": 5625,
+   "veredito": "bloqueado",
+   "nota": "HTTP 403 ao abrir o PDF. Nao contornado, conforme a regra. Nao conta a favor nem contra."
+  },
+  {
+   "nome": "Core i7-10700",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3427510",
+   "valorCodex": 316,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i7-10700, Win11 22631. Score 316. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i7-10700",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3441861",
+   "valorCodex": 298,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.10.2.0, 1920x1080, 60 s, UHD 630, i7-10700, Win11 22621. Score 298. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i7-10700",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3482806",
+   "valorCodex": 348,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i7-10700. Score 348. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 539.2,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 574,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 4044.2,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 4131,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-10400T",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3488184",
+   "valorCodex": 352,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i5-10400T. Score 352. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "cpuzSingle",
+   "url": "https://www.autobuy.tw/article_8557bc",
+   "valorCodex": 493.2,
+   "veredito": "confirmado",
+   "nota": "Texto: 17.01.64 single 493.2 / multi 3701.7; CPU-Z 1.92 detecta i5-10400; Ballistix DDR4-3000 XMP; sem overclock."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "cpuzSingle",
+   "url": "https://quasarzone.com/bbs/qc_user/views/55893",
+   "valorCodex": 486.8,
+   "veredito": "bloqueado",
+   "nota": "HTTP 403 ao abrir. Nao contornado, e as republicacoes (Inven/Enuri) sao copias, nao usadas. Nao conta a favor nem contra."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "cpuzMulti",
+   "url": "https://www.autobuy.tw/article_8557bc",
+   "valorCodex": 3701.7,
+   "veredito": "confirmado",
+   "nota": "Texto: 17.01.64 single 493.2 / multi 3701.7; CPU-Z 1.92 detecta i5-10400; Ballistix DDR4-3000 XMP; sem overclock."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "cpuzMulti",
+   "url": "https://quasarzone.com/bbs/qc_user/views/55893",
+   "valorCodex": 3266.9,
+   "veredito": "bloqueado",
+   "nota": "HTTP 403 ao abrir. Nao contornado, e as republicacoes (Inven/Enuri) sao copias, nao usadas. Nao conta a favor nem contra."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3444198",
+   "valorCodex": 362,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i5-10400. Score 362. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3440270",
+   "valorCodex": 187,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i5-10400. Score 187: outlier (~metade das outras duas), provavel memoria single-channel/limitacao; a mediana de 3 nao muda. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-10400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3435528",
+   "valorCodex": 364,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i5-10400. Score 364. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-10600",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3483149",
+   "valorCodex": 317,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.5.0.0, 1920x1080, 60 s, UHD 630, i5-10600. Score 317. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10105",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3498968",
+   "valorCodex": 215,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i3-10105, Win10 19045. Score 215. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10105",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3428761",
+   "valorCodex": 255,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.10.2.0, 1920x1080, 60 s, UHD 630, i3-10105. Score 255. Pagina lista tambem um adaptador virtual MuMu (sem GPU dedicada). A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10105",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3485140",
+   "valorCodex": 195,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i3-10105. Score 195. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10105",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3447457",
+   "valorCodex": 379,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.10.2.0, 1920x1080, 60 s, UHD 630, i3-10105, Win10 19044. Score 379 (alto em relacao aos outros 3). A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3502561",
+   "valorCodex": 360,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i3-10100. Score 360. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10100",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3428309",
+   "valorCodex": 283,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i3-10100. Score 283. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3479782",
+   "valorCodex": 279,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 630, i3-10100. Score 279. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i3-10100",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3480637",
+   "valorCodex": 247,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.10.2.0, 1920x1080, 60 s, UHD 630, i3-10100. Score 247. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Pentium Gold G6400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3468200",
+   "valorCodex": 186,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, renderizador UHD 610, Pentium G6400. Score 186. Atencao: a pagina lista GPU0 como NVIDIA (PCI 10DE-20C2); o renderizador do teste foi a UHD 610. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 693.4,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 647,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 6644.6,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 6654,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3450838",
+   "valorCodex": 494,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 750, i9-11900K, sem GPU dedicada listada. Score 494. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i9-11900",
+   "campo": "cpuzSingle",
+   "url": "https://www.autobuy.tw/article_3d302c",
+   "valorCodex": 677.5,
+   "veredito": "confirmado",
+   "nota": "Tabela 17.01.64: i9-11900 677.5 / 6416.9; ADATA XPG D10 DDR4-3600 CL18 XMP; sem ajuste de CPU descrito."
+  },
+  {
+   "nome": "Core i9-11900",
+   "campo": "cpuzMulti",
+   "url": "https://www.autobuy.tw/article_3d302c",
+   "valorCodex": 6416.9,
+   "veredito": "confirmado",
+   "nota": "Tabela 17.01.64: i9-11900 677.5 / 6416.9; ADATA XPG D10 DDR4-3600 CL18 XMP; sem ajuste de CPU descrito."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzSingle",
+   "url": "https://www.autobuy.tw/article_3d302c",
+   "valorCodex": 667.6,
+   "veredito": "confirmado",
+   "nota": "Tabela 17.01.64: 667.6 / 6262.9 na linha rotulada 'Core i9-11700K' (erro de digitacao, e o i7-11700K). DDR4-3600 CL18 XMP; sem ajuste de CPU descrito."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 642,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzMulti",
+   "url": "https://www.autobuy.tw/article_3d302c",
+   "valorCodex": 6262.9,
+   "veredito": "confirmado",
+   "nota": "Tabela 17.01.64: 667.6 / 6262.9 na linha rotulada 'Core i9-11700K' (erro de digitacao, e o i7-11700K). DDR4-3600 CL18 XMP; sem ajuste de CPU descrito."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 6371,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i7-11700",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3484546",
+   "valorCodex": 618,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.10.2.0, 1920x1080, 60 s, UHD 750, i7-11700, sem dGPU. Score 618. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-11400F",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 555,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-11400F",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 4361,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "cpuzSingle",
+   "url": "https://pimg.1px.tw/wolflsi/1622654032-961874030-g.jpg",
+   "valorCodex": 585.7,
+   "veredito": "confirmado",
+   "nota": "Captura lida: CPU-Z 1.96.0, Version 17.01.64, '11th Gen Core i5-11400 @ 2.60GHz', 585.7 / 4317.8. Memoria ~3460 MT/s (acima do oficial 3200, OC moderado de memoria)."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "cpuzMulti",
+   "url": "https://pimg.1px.tw/wolflsi/1622654032-961874030-g.jpg",
+   "valorCodex": 4317.8,
+   "veredito": "confirmado",
+   "nota": "Captura lida: CPU-Z 1.96.0, Version 17.01.64, '11th Gen Core i5-11400 @ 2.60GHz', 585.7 / 4317.8. Memoria ~3460 MT/s (acima do oficial 3200, OC moderado de memoria)."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3455773",
+   "valorCodex": 482,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 730, i5-11400. Score 482. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3415904",
+   "valorCodex": 499,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 730, i5-11400. Score 499. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3466516",
+   "valorCodex": 498,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 730, i5-11400. Score 498. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-11400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3450019",
+   "valorCodex": 483,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 730, i5-11400. Score 483. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 618.8,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 606,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/review/cpus/intel-core-ultra-200s?showall=1",
+   "valorCodex": 4766.9,
+   "veredito": "confirmado",
+   "nota": "graph10.png (single) e graph11.png (multi) lidos; metodo declara 'CPUz built-in benchmark on 17.01.64'. Revisao original confirma MCE desligado e Corsair DDR4-3000."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 4770,
+   "veredito": "confirmado",
+   "nota": "Grafico CPU-Z 1.98 (bench 17.01.64 declarado no artigo 46248) lido no navegador: abas 1 Thread e X Threads conferem. Protocolo stock nao reaberto nesta verificacao."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3468157",
+   "valorCodex": 679,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.11.0.4, 1920x1080, 60 s, UHD 750, i5-11600K, sem dGPU. Score 679. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i9-11900KB",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3454297",
+   "valorCodex": 710,
+   "veredito": "confirmado",
+   "nota": "FurMark (GL) 2.8.2.0, 1920x1080, 60 s, 'Intel UHD Graphics' (32 EU), i9-11900KB, sem dGPU. Score 710. A pagina nao distingue preset de resolucao customizada; GPU Magick robots.txt pede Crawl-delay 10 (sem bloqueio)."
+  },
+  {
+   "nome": "Core i9-10980XE",
+   "campo": "cpuzSingle",
+   "url": "https://hk.xfastest.com/39456/",
+   "valorCodex": 537.8,
+   "veredito": "confirmado",
+   "nota": "Graficos _8 e _9 lidos: 'CPU-Z Brach 17.01.64' single 537.8 / multi 10434.6 na secao stock (a secao 4.6GHz OC e separada). DDR4-3200 CL19 4x8GB."
+  },
+  {
+   "nome": "Core i9-10980XE",
+   "campo": "cpuzMulti",
+   "url": "https://hk.xfastest.com/39456/",
+   "valorCodex": 10434.6,
+   "veredito": "confirmado",
+   "nota": "Graficos _8 e _9 lidos: 'CPU-Z Brach 17.01.64' single 537.8 / multi 10434.6 na secao stock (a secao 4.6GHz OC e separada). DDR4-3200 CL19 4x8GB."
+  }
+ ],
+ "fichas": [
+  {
+   "nome": "Core i5-11500B",
+   "campo": "memoria",
+   "codex": null,
+   "intel": "ARK: 'Memory Types: Up to 3200 MT/s' (sem tipo DDR4 explicito), 128 GB, 2 canais. Nao e erro de valor; o Codex deixou null por falta de tipo. Sugestao: [{tipo: DDR4, mtsMax: 3200}] so se aceitar a inferencia (o i7-11700B foi preenchido com DDR4).",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/128916/intel-core-i511500b-processor-12m-cache-up-to-4-60-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i3-11100B",
+   "campo": "soquete",
+   "codex": null,
+   "intel": "ARK nao lista o campo Sockets Supported nesta ficha; null do Codex e coerente (nao e divergencia, so registro). Irmaos B usam FCBGA1787.",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/215569/intel-core-i311100b-processor-12m-cache-3-60-ghz/specifications.html"
+  }
+ ],
+ "novasFontes": [
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzSingle",
+   "url": "https://www.kocpc.com.tw/archives/323492",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2020-05-20",
+   "valor": 591.4,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2020/05/1589981376-8aa1c453cb8a06fc099c3fb86677f892.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i9-10900K CPU @ 3.70GHz'. ROG STRIX Z490-A GAMING; texto diz sem overclock adicional. Memoria nao informada."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzMulti",
+   "url": "https://www.kocpc.com.tw/archives/323492",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2020-05-20",
+   "valor": 7379.3,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2020/05/1589981376-8aa1c453cb8a06fc099c3fb86677f892.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i9-10900K CPU @ 3.70GHz'. ROG STRIX Z490-A GAMING; texto diz sem overclock adicional. Memoria nao informada."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzSingle",
+   "url": "https://www.kocpc.com.tw/archives/323492",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2020-05-20",
+   "valor": 529.4,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2020/05/1589981394-dd809261d6a207e43c13bdca7dd8bce3.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i5-10600K CPU @ 4.10GHz'. Mesma plataforma e condicoes do i9-10900K. Memoria nao informada."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzMulti",
+   "url": "https://www.kocpc.com.tw/archives/323492",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2020-05-20",
+   "valor": 4013.5,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2020/05/1589981394-dd809261d6a207e43c13bdca7dd8bce3.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i5-10600K CPU @ 4.10GHz'. Mesma plataforma e condicoes do i9-10900K. Memoria nao informada."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzSingle",
+   "url": "https://www.kocpc.com.tw/archives/377022",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2021-03-30",
+   "valor": 692.1,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2021/03/1617178542-26e809b04b88a2d7382be805f65ffb5c.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i9-11900K @ 3.50GHz'. ROG MAXIMUS XIII HERO; sem OC declarado; memoria nao informada."
+  },
+  {
+   "nome": "Core i9-11900K",
+   "campo": "cpuzMulti",
+   "url": "https://www.kocpc.com.tw/archives/377022",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2021-03-30",
+   "valor": 6471.4,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2021/03/1617178542-26e809b04b88a2d7382be805f65ffb5c.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i9-11900K @ 3.50GHz'. ROG MAXIMUS XIII HERO; sem OC declarado; memoria nao informada."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzSingle",
+   "url": "https://www.kocpc.com.tw/archives/377022",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2021-03-30",
+   "valor": 635.1,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2021/03/1617178627-db9b965f88e4ab4c54b167ad8986a8c6.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i5-11600K @ 3.90GHz'. Mesma plataforma; sem OC declarado."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzMulti",
+   "url": "https://www.kocpc.com.tw/archives/377022",
+   "fonte": "KOCPC (電腦王阿達)",
+   "data": "2021-03-30",
+   "valor": 4640.7,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://www.kocpc.com.tw/wp-content/uploads/2021/03/1617178627-db9b965f88e4ab4c54b167ad8986a8c6.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i5-11600K @ 3.90GHz'. Mesma plataforma; sem OC declarado."
+  },
+  {
+   "nome": "Core i5-10400F",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/693/693470_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2020-06-05",
+   "valor": 480.0,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://img1.mydrivers.com/img/20200605/32dc58ae-739c-439a-bf6c-77c1b7b38a9e.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i5-10400F CPU @ 2.90GHz'. CPU sem OC (o OC do artigo e so no Ryzen). Kit G.Skill 3200C14; placa Intel (B460/H410 no texto) nao identificada, velocidade de memoria efetiva do Intel nao declarada."
+  },
+  {
+   "nome": "Core i5-10400F",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/693/693470_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2020-06-05",
+   "valor": 3640.3,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://img1.mydrivers.com/img/20200605/32dc58ae-739c-439a-bf6c-77c1b7b38a9e.jpg: CPU-Z 1.92.0, Version 17.01.64, 'i5-10400F CPU @ 2.90GHz'. CPU sem OC (o OC do artigo e so no Ryzen). Kit G.Skill 3200C14; placa Intel (B460/H410 no texto) nao identificada, velocidade de memoria efetiva do Intel nao declarada."
+  },
+  {
+   "nome": "Core i7-10700K",
+   "campo": "cpuzSingle",
+   "url": "https://www.gcores.com/articles/124068",
+   "fonte": "GCORES (机核), artigo de usuario 新昼",
+   "data": "2020-05-22",
+   "valor": 568.4,
+   "versaoBench": "17.01.64",
+   "nota": "Captura no artigo lida no navegador: CPU-Z 1.92.0, Version 17.01.64, 'i7-10700K CPU @ 3.80GHz'. PC pronto Thunderobot 911 Black Warrior III, ASRock Z490 Phantom Gaming 4, DDR4-2666 C19 2x8GB, sem overclock (all-core 4.7 GHz)."
+  },
+  {
+   "nome": "Core i7-10700K",
+   "campo": "cpuzMulti",
+   "url": "https://www.gcores.com/articles/124068",
+   "fonte": "GCORES (机核), artigo de usuario 新昼",
+   "data": "2020-05-22",
+   "valor": 5645.1,
+   "versaoBench": "17.01.64",
+   "nota": "Captura no artigo lida no navegador: CPU-Z 1.92.0, Version 17.01.64, 'i7-10700K CPU @ 3.80GHz'. PC pronto Thunderobot 911 Black Warrior III, ASRock Z490 Phantom Gaming 4, DDR4-2666 C19 2x8GB, sem overclock (all-core 4.7 GHz)."
+  },
+  {
+   "nome": "Core i7-10700K",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 585,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado. Valor lido do grafico (inteiro)."
+  },
+  {
+   "nome": "Core i7-10700K",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 5766,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado. Valor lido do grafico (inteiro)."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 674.6,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://img1.mydrivers.com/img/20210416/5e6cd168-a2a4-4ad8-8a1e-17b7fb79ab66.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i7-11700K @ 3.60GHz'. ATENCAO: o texto do artigo diz multi 6660, mas a captura e o grafico mostram 6327(.3); 6660 e o valor do Ryzen 7 5800X no grafico (erro do texto). Plataforma Z590 Maximus XIII Hero, G.Skill F4-4000C15D."
+  },
+  {
+   "nome": "Core i7-11700K",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 6327.3,
+   "versaoBench": "17.01.64",
+   "nota": "Captura https://img1.mydrivers.com/img/20210416/5e6cd168-a2a4-4ad8-8a1e-17b7fb79ab66.jpg: CPU-Z 1.95.0, Version 17.01.64, '11th Gen i7-11700K @ 3.60GHz'. ATENCAO: o texto do artigo diz multi 6660, mas a captura e o grafico mostram 6327(.3); 6660 e o valor do Ryzen 7 5800X no grafico (erro do texto). Plataforma Z590 Maximus XIII Hero, G.Skill F4-4000C15D."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 642,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado. Captura propria do 11600K (445bc4bf...jpg) nao aberta; valor do grafico e do texto coincidem."
+  },
+  {
+   "nome": "Core i5-11600K",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 4731,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado. Captura propria do 11600K (445bc4bf...jpg) nao aberta; valor do grafico e do texto coincidem."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 557,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado."
+  },
+  {
+   "nome": "Core i5-10600K",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 4142,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 614,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado."
+  },
+  {
+   "nome": "Core i9-10900K",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/751/751565_all.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2021-04-16",
+   "valor": 7500,
+   "versaoBench": "17.01.64",
+   "nota": "Grafico 'CPU-Z v1.95' do Kuaikeji (8ab60be9...jpg), mesma bateria cuja captura do i7-11700K mostra Version 17.01.64. Plataforma da tabela: ROG MAXIMUS XIII HERO (Z590), G.Skill F4-4000C15D 8GBx4 (no review do 11900K da mesma bateria os testes rodaram a DDR4-3600; velocidade exata para os chips de 10a ger. nao declarada). Sem OC de CPU declarado."
+  },
+  {
+   "nome": "Core i7-11700",
+   "campo": "cpuzSingle",
+   "url": "https://news.mydrivers.com/1/848/848130_1.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2022-07-26",
+   "valor": 640.3,
+   "versaoBench": "17.01.64",
+   "nota": "Fora da lista pedida, mas o modelo esta sem mediana CPU-Z. Captura https://img1.mydrivers.com/img/20220726/fa998438-3569-44d5-88ee-f145849ee7a5.png: CPU-Z 2.01.0, Version 17.01.64, '11th Gen i7-11700 @ 2.50GHz'. Dell OptiPlex 5090, DDR4-3200 2 canais, modo 'melhor desempenho' do Windows. O texto do artigo diz multi '599.7' (erro de virgula); a captura mostra 5997.7."
+  },
+  {
+   "nome": "Core i7-11700",
+   "campo": "cpuzMulti",
+   "url": "https://news.mydrivers.com/1/848/848130_1.htm",
+   "fonte": "Kuaikeji / MyDrivers (快科技)",
+   "data": "2022-07-26",
+   "valor": 5997.7,
+   "versaoBench": "17.01.64",
+   "nota": "Fora da lista pedida, mas o modelo esta sem mediana CPU-Z. Captura https://img1.mydrivers.com/img/20220726/fa998438-3569-44d5-88ee-f145849ee7a5.png: CPU-Z 2.01.0, Version 17.01.64, '11th Gen i7-11700 @ 2.50GHz'. Dell OptiPlex 5090, DDR4-3200 2 canais, modo 'melhor desempenho' do Windows. O texto do artigo diz multi '599.7' (erro de virgula); a captura mostra 5997.7."
+  }
+ ],
+ "bloqueados": [
+  "document.kdu.edu.ua",
+  "quasarzone.com",
+  "guru3d.com"
+ ],
+ "resumo": "Lote intel-10-11. Tarefa 1: 63 fontes verificadas (38 CPU-Z + 25 FurMark). Confirmadas 57: Le Comptoir (chart-group 1270, todas as 6 CPUs, single e multi), LanOC (graficos 10/11, 4 CPUs), AUTOBUY (10700F, 10400, 11900, 11700K), WolfLSI/Fox-Saying (11400), XFastest HK (10980XE) e todas as 25 paginas GPU Magick (FurMark (GL), 1920x1080, 60 s, iGPU e CPU certos). Nenhuma corrigida e nenhuma derrubada. Bloqueadas 4: KDU (i7-10700 single/multi, HTTP 403) e QuasarZone (i5-10400 multi/single, HTTP 403). Com isso o i7-10700 fica sem fonte CPU-Z valida e o i5-10400 fica com 1 (AUTOBUY). Nao abertas 2: PSSCIVE (i9-10850K), PDF grande demais e figura ilegivel. Ressalvas: GPU Magick 3440270 (i5-10400, 187) e outlier; G6400 3468200 tem NVIDIA listada como GPU0, mas o renderizador foi a UHD 610; o i5-11400 WolfLSI roda a memoria a ~3460 MT/s. Tarefa 2: 17 fichas ARK conferidas (10850K, 10900T, 10910, 10505, 10105F, G6405, G6505, G5925, 11400T, 11500B, 11100B, 11900KB, 10900X, 10920X, 10940X, 10980XE, N5095). intel.com liberado (robots.txt permite ClaudeBot/anthropic-ai). Soquete, nucleos, threads, TjMax, TDP, iGPU e memoria batem em todas. So dois registros menores: 11500B memoria null (o ARK nao diz o tipo) e 11100B soquete null (o ARK nao lista). Tarefa 3: 24 novas fontes (12 pares single/multi), todas com captura ou grafico mostrando 17.01.64 ou CPU-Z 1.92/1.95 da mesma bateria. 10900K, 10600K, 11900K e 11600K passam a 3-4 fontes (KOCPC + Kuaikeji). i7-10700K sai de 0 para 2 (GCORES 568.4/5645.1, Kuaikeji 585/5766). i5-10400F sai de 0 para 1 (Kuaikeji 480.0/3640.3). i7-11700K passa a 3 (Kuaikeji 674.6/6327.3, o texto do artigo diz 6660 por erro). Bonus: i7-11700 640.3/5997.7. Sem fonte valida encontrada para i3-10100F, i3-10105F, i7-10700F (continua 1), i7-10700 (0 apos o bloqueio), i5-11400F (continua 1), i5-11400 (continua 1), i7-11700F (0) e o 2o do i5-10400. Descartados: agregadores cpu-monkey/valid.x86.fr 'best' (proveniencia desconhecida ou melhores resultados), Notebookcheck (bench 19.01.64), QS do ChipHell via Kuaikeji (amostras pre-venda), Kuaikeji i9-11900K 708/6862 (ABT e DDR4-3600 Gear1, nao estritamente stock) e Quasarzone 10700K 577/5744 (bloqueado). Guru3D bloqueia ClaudeBot/anthropic-ai/Claude-Web no robots.txt e nao foi usado. LanOC respondeu HTTP 429 (limite de taxa, nao 403/bloqueio de agente) ao WebFetch, inclusive no robots.txt (nao verificado); a pagina e os graficos foram lidos pelo navegador embutido."
+}

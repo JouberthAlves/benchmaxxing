@@ -1,0 +1,186 @@
+{
+ "lotes": [
+  {
+   "geracao": "intel-8-9",
+   "dataPesquisa": "2026-12-13",
+   "cpus": [
+    {
+     "nome": "Core i7-8700K",
+     "nomeWindows": "Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz",
+     "soquete": "LGA1151",
+     "nucleosP": 6,
+     "nucleosE": 0,
+     "threads": 12,
+     "tjmaxC": 100,
+     "tdpBaseW": 95,
+     "igpu": "Intel UHD Graphics 630",
+     "cpuzSingle": {
+      "mediana": 528.9,
+      "nFontes": 3,
+      "estimativa": false,
+      "fontes": [
+       { "url": "https://exemplo.invalid/lanoc-8700k", "fonte": "LanOC Reviews", "valor": 528.9, "versaoBench": "17.01.64", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/autobuy-8700k", "fonte": "AUTOBUY", "valor": 516, "versaoBench": "17.01.64", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/ilovepc-8700k", "fonte": "smartPC사랑", "valor": 550, "versaoBench": "17.01.64", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/cpuid-8700k", "fonte": "CPUID, referência interna exibida pelo Wccftech", "valor": 530, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "cpuzMulti": {
+      "mediana": 3864.7,
+      "nFontes": 2,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/lanoc-8700k", "fonte": "LanOC Reviews", "valor": 3900, "versaoBench": "17.01.64", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/autobuy-8700k", "fonte": "AUTOBUY", "valor": 3829.4, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "furmarkIgpu": {
+      "mediana": 400,
+      "nFontes": 1,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/gm-1", "fonte": "GPU Magick / anonymous", "valor": 300, "versaoBench": "2.10.2.0", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/gm-2", "fonte": "GPU Magick / anonymous", "valor": 400, "versaoBench": "2.10.2.0", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/gm-linux", "fonte": "GPU Magick / anonymous", "valor": 999, "versaoBench": "2.10.2.0", "versaoConfirmada": true }
+      ]
+     },
+     "observacao": "Mini pesquisa: fontes inventadas para o teste."
+    },
+    {
+     "nome": "Core i5-9400F",
+     "nomeWindows": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+     "soquete": "LGA1151",
+     "nucleosP": 6,
+     "nucleosE": 0,
+     "threads": 6,
+     "tjmaxC": 100,
+     "tdpBaseW": 65,
+     "igpu": null,
+     "cpuzSingle": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "cpuzMulti": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "furmarkIgpu": null,
+     "observacao": "Mini pesquisa."
+    },
+    {
+     "nome": "Pentium Gold G5400T",
+     "nomeWindows": "Intel(R) Pentium(R) Gold G5400T CPU @ 3.10GHz",
+     "soquete": "LGA1151",
+     "nucleosP": 2,
+     "nucleosE": 0,
+     "threads": 4,
+     "tjmaxC": 100,
+     "tdpBaseW": 35,
+     "igpu": "Intel UHD Graphics 610",
+     "cpuzSingle": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "cpuzMulti": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "furmarkIgpu": null,
+     "observacao": "Mini pesquisa."
+    },
+    {
+     "nome": "Core i3-7120",
+     "nomeWindows": null,
+     "soquete": null,
+     "nucleosP": null,
+     "nucleosE": null,
+     "threads": null,
+     "tjmaxC": null,
+     "tdpBaseW": null,
+     "igpu": null,
+     "cpuzSingle": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "cpuzMulti": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "furmarkIgpu": null,
+     "observacao": "Sem ficha."
+    }
+   ],
+   "naoEncontrados": []
+  },
+  {
+   "geracao": "intel-12-14",
+   "dataPesquisa": "2026-12-13",
+   "cpus": [
+    {
+     "nome": "Core i5-13600K",
+     "nomeWindows": "13th Gen Intel(R) Core(TM) i5-13600K",
+     "soquete": "LGA1700",
+     "nucleosP": 6,
+     "nucleosE": 8,
+     "threads": 20,
+     "tjmaxC": 100,
+     "tdpBaseW": 125,
+     "igpu": "Intel UHD Graphics 770",
+     "cpuzSingle": {
+      "mediana": 825,
+      "nFontes": 2,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/autobuy-13600k", "fonte": "AUTOBUY", "valor": 830, "versaoBench": "17.01.64", "versaoConfirmada": true },
+       { "url": "https://exemplo.invalid/lanoc-13600k", "fonte": "LanOC", "valor": 820, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "cpuzMulti": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "furmarkIgpu": null,
+     "observacao": "Mini pesquisa."
+    },
+    {
+     "nome": "Core i5-12400F",
+     "nomeWindows": "12th Gen Intel(R) Core(TM) i5-12400F",
+     "soquete": "LGA1700",
+     "nucleosP": 6,
+     "nucleosE": 0,
+     "threads": 12,
+     "tjmaxC": 100,
+     "tdpBaseW": 65,
+     "igpu": null,
+     "cpuzSingle": {
+      "mediana": 682,
+      "nFontes": 1,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/comptoir-1270", "fonte": "Le Comptoir du Hardware", "valor": 682, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "cpuzMulti": { "mediana": null, "nFontes": 0, "estimativa": true, "fontes": [] },
+     "furmarkIgpu": null,
+     "observacao": "Mini pesquisa."
+    }
+   ],
+   "naoEncontrados": []
+  },
+  {
+   "geracao": "intel-ultra",
+   "dataPesquisa": "2026-12-13",
+   "cpus": [
+    {
+     "nome": "Core Ultra 9 285K",
+     "nomeWindows": "Intel(R) Core(TM) Ultra 9 285K",
+     "soquete": "LGA1851",
+     "nucleosP": 8,
+     "nucleosE": 16,
+     "threads": 24,
+     "tjmaxC": 105,
+     "tdpBaseW": 125,
+     "igpu": "Intel Graphics",
+     "cpuzSingle": {
+      "mediana": 898,
+      "nFontes": 1,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/cpuid-285k", "fonte": "CPUID via Sohu", "valor": 898, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "cpuzMulti": {
+      "mediana": 18855,
+      "nFontes": 1,
+      "estimativa": true,
+      "fontes": [
+       { "url": "https://exemplo.invalid/cpuid-285k", "fonte": "CPUID via Sohu", "valor": 18855, "versaoBench": "17.01.64", "versaoConfirmada": true }
+      ]
+     },
+     "furmarkIgpu": null,
+     "observacao": "Mini pesquisa."
+    }
+   ],
+   "naoEncontrados": []
+  }
+ ]
+}

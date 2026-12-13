@@ -1,0 +1,659 @@
+{
+  "geracao": "intel-8-9",
+  "verificacoes": [
+    {
+      "nome": "Core i9-9900KS",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32272_58774_2132.png",
+      "valorCodex": 571.9,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 571.9, Version 17.01.64, CPU-Z 1.90.0, i9-9900KS."
+    },
+    {
+      "nome": "Core i9-9900KS",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32272_58774_2132.png",
+      "valorCodex": 6073.3,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 6073.3."
+    },
+    {
+      "nome": "Core i9-9900KF",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32272_58774_2132.png",
+      "valorCodex": 543,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava referência CPUID i9-9900KF @3.60GHz 543."
+    },
+    {
+      "nome": "Core i9-9900KF",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32198_58473_1623.png",
+      "valorCodex": 542.2,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 542.2, Version 17.01.64, i9-9900KF."
+    },
+    {
+      "nome": "Core i9-9900KF",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32272_58774_2132.png",
+      "valorCodex": 5423,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava referência CPUID 5423."
+    },
+    {
+      "nome": "Core i9-9900KF",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201911/32198_58473_1623.png",
+      "valorCodex": 5505.7,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 5505.7."
+    },
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzSingle",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph10.png",
+      "valorCodex": 574.4,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido. Protocolo do 7800X3D cita 'CPUz's built-in benchmark on 17.01.64 version'. Teste original do i9-9900K: ROG Strix Z390-I, HyperX Fury 16GB 2666 (sem OC descrito)."
+    },
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzSingle",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 584,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzMulti",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph11.png",
+      "valorCodex": 5877.1,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido. Protocolo do 7800X3D cita 'CPUz's built-in benchmark on 17.01.64 version'. Teste original do i9-9900K: ROG Strix Z390-I, HyperX Fury 16GB 2666 (sem OC descrito)."
+    },
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzMulti",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 5713,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i7-9700",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3481340",
+      "valorCodex": 439,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i7-9700, sub 1028-869, shawn2704, 2026-12-03."
+    },
+    {
+      "nome": "Core i7-9700K",
+      "campo": "cpuzSingle",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 572,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i7-9700K",
+      "campo": "cpuzMulti",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 4201,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i5-9500T",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3486098",
+      "valorCodex": 257,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-9500T, sub 103C-8595, 2026-12-04."
+    },
+    {
+      "nome": "Core i5-9500F",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201910/31812_57060_585.png",
+      "valorCodex": 500.8,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Imagem não aberta."
+    },
+    {
+      "nome": "Core i5-9500F",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201910/31812_57060_585.png",
+      "valorCodex": 2778.4,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Imagem não aberta."
+    },
+    {
+      "nome": "Core i5-9600",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3498732",
+      "valorCodex": 282,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.4.3.0 (versão antiga do FurMark 2), FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-9600, sub 103C-8597, 2026-12-07."
+    },
+    {
+      "nome": "Core i5-9500",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3439443",
+      "valorCodex": 395,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-9500, sub 17AA-312A, pcdotrabalho, 2026-11-23."
+    },
+    {
+      "nome": "Core i5-9500",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3481938",
+      "valorCodex": 291,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-9500, sub 1028-92F, 2026-12-03."
+    },
+    {
+      "nome": "Core i5-9400",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3426676",
+      "valorCodex": 350,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-9400, sub 1849-3E98, 2026-11-20."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzSingle",
+      "url": "https://attach.mobile01.com/attach/201911/mobile01-cefe17a2106cddaa856c7d7869e9e6f4.png",
+      "valorCodex": 459.7,
+      "veredito": "bloqueado",
+      "nota": "mobile01.com responde HTTP 403 ao agente (robots.txt incluso). Não aberto, não conta."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzMulti",
+      "url": "https://attach.mobile01.com/attach/201911/mobile01-cefe17a2106cddaa856c7d7869e9e6f4.png",
+      "valorCodex": 2607.5,
+      "veredito": "bloqueado",
+      "nota": "mobile01.com responde HTTP 403 ao agente. Não aberto, não conta."
+    },
+    {
+      "nome": "Core i5-9600KF",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201912/32618_60078_1315.png",
+      "valorCodex": 531.9,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 531.9, Version 17.01.64, CPU-Z 1.90.1, i5-9600KF. Configuração de stock do artigo não verificada (artigo bloqueado)."
+    },
+    {
+      "nome": "Core i5-9600KF",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201912/32618_60078_1315.png",
+      "valorCodex": 3073.1,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava 3073.1."
+    },
+    {
+      "nome": "Core i5-9600K",
+      "campo": "cpuzSingle",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 539,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i5-9600K",
+      "campo": "cpuzMulti",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 2983,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i3-9100",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3519926",
+      "valorCodex": 201,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-9100, sub 1462-7B23, 2026-12-12."
+    },
+    {
+      "nome": "Core i3-9100",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3477061",
+      "valorCodex": 162,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-9100, sub 8086-2212, 2026-12-02."
+    },
+    {
+      "nome": "Core i7-8086K",
+      "campo": "cpuzSingle",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph10.png",
+      "valorCodex": 528.2,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64 no review do 7800X3D."
+    },
+    {
+      "nome": "Core i7-8086K",
+      "campo": "cpuzMulti",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph11.png",
+      "valorCodex": 3903.4,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64 no review do 7800X3D."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzSingle",
+      "url": "https://www.ilovepc.co.kr/news/photo/201912/32618_60078_1315.png",
+      "valorCodex": 550,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava referência CPUID i7-8700K @3.70GHz 550 (também na imagem 32198_58473_1623.png). Sem esta fonte a mediana cai para 522.45 (507.9; 537)."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzSingle",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph10.png",
+      "valorCodex": 507.9,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzSingle",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 537,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzMulti",
+      "url": "https://www.ilovepc.co.kr/news/photo/201912/32618_60078_1315.png",
+      "valorCodex": 3701,
+      "veredito": "bloqueado",
+      "nota": "ilovepc.co.kr redireciona o WebFetch (inclusive robots.txt e o artigo) para a página de erro do WAF se-cu.com/ndsoft/error.html: bloqueio de agente. Não conta. Transparência: antes de detectar o bloqueio, a imagem foi aberta uma vez no navegador embutido e mostrava referência CPUID 3701. Sem esta fonte a mediana fica 3864.7 (3828; 3901.4)."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzMulti",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph11.png",
+      "valorCodex": 3901.4,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64."
+    },
+    {
+      "nome": "Core i7-8700K",
+      "campo": "cpuzMulti",
+      "url": "https://graphs.comptoir.co/public/chart-group/1270",
+      "valorCodex": 3828,
+      "veredito": "confirmado",
+      "nota": "Gráfico renderizado no navegador embutido: legenda 'CPU-Z 1.98' (bench padrão 17.01.64). Protocolo (artigo 45832 ?start=3): valores de referência Intel PL1/PL2, TAU 56 s, ROG Maximus XI Hero, DDR4-3200 14-14-14-34, CPU-Z 1.98. Obs.: a matéria 46248 citada pelo Codex fala de 17.01.64 a respeito de uma amostra do 13900K e não traz link para este gráfico; a versão fica confirmada pela legenda CPU-Z 1.98 e pelo protocolo."
+    },
+    {
+      "nome": "Core i7-8700",
+      "campo": "cpuzSingle",
+      "url": "https://www.you2php.com/?id=235",
+      "valorCodex": 461.4,
+      "veredito": "confirmado",
+      "nota": "Página: i7-8700, CPU-Z 2.17.0, bench 17.01.64, HP EliteDesk 800 G4 DM 65W, 2x8GB DDR4-2400 dual-channel. Data do artigo na página: 2026-11-29 (Codex registrou a data de acesso 2026-12-13)."
+    },
+    {
+      "nome": "Core i7-8700",
+      "campo": "cpuzSingle",
+      "url": "https://images.autobuy.tw/articles/8700_cpuz_06.png",
+      "valorCodex": 538,
+      "veredito": "confirmado",
+      "nota": "Captura: 538.0, CPUID Benchmark Version 17.01.64, CPU-Z 1.81.0, i7-8700 @3.20GHz. ROG STRIX Z370-E, DDR4-3000 XMP CL16. Atenção: multi 4010.7 supera os 8700K de stock (3828-3901); placas ASUS Z370 de 2017 vinham com MCE/limites de potência relaxados por padrão, o artigo não fala de BIOS."
+    },
+    {
+      "nome": "Core i7-8700",
+      "campo": "cpuzMulti",
+      "url": "https://www.you2php.com/?id=235",
+      "valorCodex": 3208.6,
+      "veredito": "confirmado",
+      "nota": "Ver nota do single (mesma página)."
+    },
+    {
+      "nome": "Core i7-8700",
+      "campo": "cpuzMulti",
+      "url": "https://images.autobuy.tw/articles/8700_cpuz_06.png",
+      "valorCodex": 4010.7,
+      "veredito": "confirmado",
+      "nota": "Captura confirma 4010.7 e 17.01.64. Possível MCE de fábrica da placa ASUS Z370 (ver nota do single)."
+    },
+    {
+      "nome": "Core i7-8700",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3472135",
+      "valorCodex": 319,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i7-8700, sub 8086-2212, 2026-12-01."
+    },
+    {
+      "nome": "Core i5-8500T",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3506351",
+      "valorCodex": 247,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500T, sub 1028-85C, 2026-12-09."
+    },
+    {
+      "nome": "Core i5-8600",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3484672",
+      "valorCodex": 418,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8600, sub 1849-3E92, 2026-12-04."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3515067",
+      "valorCodex": 291,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500, sub 103C-83EE, 2026-12-11."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3489523",
+      "valorCodex": 399,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500, sub 1458-D000, 2026-12-05."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3489470",
+      "valorCodex": 388,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500, sub 1028-84B, 2026-12-05."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3482963",
+      "valorCodex": 260,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500, sub 1028-85A, 2026-12-03."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3424354",
+      "valorCodex": 248,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8500, sub 103C-83F2, 2026-11-20."
+    },
+    {
+      "nome": "Core i5-8500",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3451392",
+      "valorCodex": 328,
+      "veredito": "confirmado",
+      "nota": "Valor, teste e resolução conferem, mas o registro é Linux 7.0 com Mesa 26.2.5 (OpenGL 4.6 Core). O Benchmaxxing roda no Windows; recomendo excluir. Sem ele a mediana do i5-8500 vai de 309.5 para 291."
+    },
+    {
+      "nome": "Core i5-8600K",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3511214",
+      "valorCodex": 411,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630 como 3D Renderer, CPU i5-8600K, 2026-12-10. GPU0 é uma NVIDIA P106-100 (placa de mineração sem saída de vídeo) com 0% de uso, o que bate com a iGPU renderizando. Fonte única."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "cpuzSingle",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph10.png",
+      "valorCodex": 465.6,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "cpuzSingle",
+      "url": "https://www.autobuy.tw/article_ca3eea",
+      "valorCodex": 478.4,
+      "veredito": "confirmado",
+      "nota": "Tabela do artigo: i5-8400 478.4/2607.1. O artigo cita CPU-Z 1.81.0 (bench padrão 17.01.64) e a captura do i7-8700 da mesma rodada mostra 17.01.64. ROG STRIX Z370-E, DDR4-3000 XMP. Mesma ressalva de MCE da ASUS Z370: multi 2607 é ~24% acima do LanOC (2106)."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "cpuzMulti",
+      "url": "https://lanoc.org/images/reviews/2023/amd_ryzen_7_7800x3d/graph11.png",
+      "valorCodex": 2106.3,
+      "veredito": "confirmado",
+      "nota": "Imagem lida no navegador embutido; protocolo 17.01.64."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "cpuzMulti",
+      "url": "https://www.autobuy.tw/article_ca3eea",
+      "valorCodex": 2607.1,
+      "veredito": "confirmado",
+      "nota": "Ver nota do single."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3516942",
+      "valorCodex": 345,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8400, sub 1028-84B, 2026-12-11."
+    },
+    {
+      "nome": "Core i5-8400",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3437673",
+      "valorCodex": 209,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i5-8400, sub 1462-7C13, 2026-11-23."
+    },
+    {
+      "nome": "Core i3-8100T",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3427628",
+      "valorCodex": 234,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-8100T, sub 103C-83F3, usuário Ross, 2026-11-21."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "cpuzSingle",
+      "url": "https://www.autobuy.tw/article_ca3eea",
+      "valorCodex": 443.7,
+      "veredito": "confirmado",
+      "nota": "Tabela do artigo: i3-8100 443.7/1683.7; CPU-Z 1.81.0, rodada com 17.01.64 demonstrada na captura do i7-8700. i3-8100 não tem turbo, MCE não altera."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "cpuzMulti",
+      "url": "https://www.autobuy.tw/article_ca3eea",
+      "valorCodex": 1683.7,
+      "veredito": "confirmado",
+      "nota": "Ver nota do single."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3516045",
+      "valorCodex": 362,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-8100, sub 17AA-36EB, 2026-12-11."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3480024",
+      "valorCodex": 272,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-8100, sub 1043-8694, 2026-12-03."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3472789",
+      "valorCodex": 356,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.11.0.4, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-8100, sub 17AA-313A, 2026-12-01."
+    },
+    {
+      "nome": "Core i3-8100",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3413103",
+      "valorCodex": 351,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, renderizador Intel UHD Graphics 630, CPU i3-8100, sub 1028-869, 2026-11-17."
+    },
+    {
+      "nome": "Pentium Gold G5400",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/2264642",
+      "valorCodex": 201,
+      "veredito": "confirmado",
+      "nota": "FurMark 2.10.2.0, FurMark (GL), OpenGL, 1920x1080, 60000 ms, Intel UHD Graphics 610, CPU G5400, sub 1849-3E90, 2026-02-12."
+    }
+  ],
+  "fichas": [
+    {
+      "nome": "Pentium Gold G5400T",
+      "campo": "tjmaxC",
+      "codex": 100,
+      "intel": "100/88 °C (ARK lista dois valores, um por stepping)",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/129949/intel-pentium-gold-g5400t-processor-4m-cache-3-10-ghz/specifications.html"
+    },
+    {
+      "nome": "Core i7-8705G",
+      "campo": "tdpBaseW",
+      "codex": null,
+      "intel": "65 W (Package TDP)",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/130411/intel-core-i78705g-processor-with-radeon-rx-vega-m-gl-graphics-8m-cache-up-to-4-10-ghz/specifications.html"
+    },
+    {
+      "nome": "Core i7-8709G",
+      "campo": "tdpBaseW",
+      "codex": null,
+      "intel": "100 W (Package TDP)",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/130407/intel-core-i78709g-processor-with-radeon-rx-vega-m-gh-graphics-8m-cache-up-to-4-10-ghz/specifications.html"
+    },
+    {
+      "nome": "Core i5-8305G",
+      "campo": "tdpBaseW",
+      "codex": null,
+      "intel": "65 W (Package TDP)",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/130408/intel-core-i58305g-processor-with-radeon-rx-vega-m-gl-graphics-6m-cache-up-to-3-80-ghz/specifications.html"
+    }
+  ],
+  "novasFontes": [
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzSingle",
+      "url": "https://www.kocpc.com.tw/wp-content/uploads/2018/10/1539947551-476e5ba6eeeb5510619b7e805098c387.jpg",
+      "fonte": "電腦王阿達 (kocpc.com.tw)",
+      "data": "2018-10-19",
+      "valor": 545.2,
+      "versaoBench": "17.01.64",
+      "nota": "Captura do CPU-Z 1.86.0 com 'CPUID Benchmark Version 17.01.64', i9-9900K @3.60GHz. Artigo https://www.kocpc.com.tw/archives/223733: placa ASUS Z390, Turbo Boost ligado a 4.9 GHz como descrito, sem OC; memória não informada. Amostra de imprensa de lançamento, sem indício de ES."
+    },
+    {
+      "nome": "Core i9-9900K",
+      "campo": "cpuzMulti",
+      "url": "https://www.kocpc.com.tw/wp-content/uploads/2018/10/1539947551-476e5ba6eeeb5510619b7e805098c387.jpg",
+      "fonte": "電腦王阿達 (kocpc.com.tw)",
+      "data": "2018-10-19",
+      "valor": 5709.2,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura. Com LanOC (5877.1) e Comptoir (5713): 3 fontes, mediana 5713. Single: 545.2, 574.4, 584, mediana 574.4."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzSingle",
+      "url": "https://img1.mydrivers.com/img/20190404/2a7ee647-830a-49cb-b0e9-13c1f6d44269.png",
+      "fonte": "快科技 / MyDrivers (laboratório próprio)",
+      "data": "2019-04-04",
+      "valor": 481,
+      "versaoBench": "17.01.64 (CPU-Z 1.87)",
+      "nota": "Gráfico 'CPU-Z v1.87' do artigo https://news.mydrivers.com/1/621/621819_1.htm (i5-9400F de stock vs R5 2600). Memória G.Skill F4-3200C14 a 3200 14-14-14-36 (XMP). O mesmo par 481/2685 reaparece no artigo de 2020-05-07 (https://img1.mydrivers.com/img/20200507/f242aa71-bf05-4194-bc9c-4c8c50c74543.jpg, 'CPU-Z v1.91', ROG Maximus XI Apex, texto diz DDR4-2666): dado reutilizado, conta como uma fonte. Versão inferida pelo número do CPU-Z (1.79+ usa 17.01.64 por padrão) e pela escala; a aba Bench não aparece."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzMulti",
+      "url": "https://img1.mydrivers.com/img/20190404/2a7ee647-830a-49cb-b0e9-13c1f6d44269.png",
+      "fonte": "快科技 / MyDrivers (laboratório próprio)",
+      "data": "2019-04-04",
+      "valor": 2685,
+      "versaoBench": "17.01.64 (CPU-Z 1.87)",
+      "nota": "Ver nota do single. Com a Mobile01 bloqueada, esta é a única fonte aberta do i5-9400F."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzSingle",
+      "url": "https://img1.mydrivers.com/img/20200722/5610ee04-73cc-4200-b57e-5bf7abec9b81.png",
+      "fonte": "快科技 / MyDrivers (captura de origem não identificada)",
+      "data": "2020-07-22",
+      "valor": 463.7,
+      "versaoBench": "17.01.64",
+      "nota": "A captura mostra Version 17.01.64, CPU-Z 1.91.0, i5-9400F @2.90GHz, 463.7/2546.5, e vem rotulada '官方截图 (不间断连续10次取均值)', ou seja copiada de outra plataforma, sem bancada informada. Artigo https://news.mydrivers.com/1/701/701986.htm. Mesmo veículo da fonte acima: NÃO contar como independente; só para referência."
+    },
+    {
+      "nome": "Core i5-9400F",
+      "campo": "cpuzMulti",
+      "url": "https://img1.mydrivers.com/img/20200722/5610ee04-73cc-4200-b57e-5bf7abec9b81.png",
+      "fonte": "快科技 / MyDrivers (captura de origem não identificada)",
+      "data": "2020-07-22",
+      "valor": 2546.5,
+      "versaoBench": "17.01.64",
+      "nota": "Ver nota do single: não contar como independente."
+    },
+    {
+      "nome": "Core i3-9100F",
+      "campo": "cpuzSingle",
+      "url": "https://www.inspire2rise.com/intel-core-i3-9100f-review-benchmarks.html/intel-core-i3-9100f-cpu-z-benchmark",
+      "fonte": "Inspire2Rise (Aditya Nath Jha)",
+      "data": "2019-06-02",
+      "valor": 463.3,
+      "versaoBench": "17.01.64",
+      "nota": "A captura mostra Benchmark Version 17.01.64, CPU-Z 1.89.0, Intel Core i3-9100F @3.60GHz, 463.3/1766.3 (referência i7-6700K 474/2377). Artigo https://www.inspire2rise.com/intel-core-i3-9100f-review-benchmarks.html; placa e memória não informadas. CPU bloqueado, sem OC possível de multiplicador."
+    },
+    {
+      "nome": "Core i3-9100F",
+      "campo": "cpuzMulti",
+      "url": "https://www.inspire2rise.com/intel-core-i3-9100f-review-benchmarks.html/intel-core-i3-9100f-cpu-z-benchmark",
+      "fonte": "Inspire2Rise (Aditya Nath Jha)",
+      "data": "2019-06-02",
+      "valor": 1766.3,
+      "versaoBench": "17.01.64",
+      "nota": "Ver nota do single. Fonte única."
+    },
+    {
+      "nome": "Core i3-9100",
+      "campo": "cpuzSingle",
+      "url": "https://img1.mydrivers.com/img/20200507/f242aa71-bf05-4194-bc9c-4c8c50c74543.jpg",
+      "fonte": "快科技 / MyDrivers (laboratório próprio)",
+      "data": "2020-05-07",
+      "valor": 498,
+      "versaoBench": "17.01.64 (CPU-Z 1.91)",
+      "nota": "Fora da lista pedida, mas o i3-9100 não tem CPU-Z no lote. Gráfico 'CPU-Z v1.91' do review do Ryzen 3 3100/3300X (https://news.mydrivers.com/1/687/687718_all.htm); o texto diz i3-9100 com DDR4-2133; placas da bancada: MEG X570 Godlike, ROG Maximus XI Apex, Z170 UD5. Versão inferida pelo número do CPU-Z."
+    },
+    {
+      "nome": "Core i3-9100",
+      "campo": "cpuzMulti",
+      "url": "https://img1.mydrivers.com/img/20200507/f242aa71-bf05-4194-bc9c-4c8c50c74543.jpg",
+      "fonte": "快科技 / MyDrivers (laboratório próprio)",
+      "data": "2020-05-07",
+      "valor": 1836,
+      "versaoBench": "17.01.64 (CPU-Z 1.91)",
+      "nota": "Ver nota do single."
+    }
+  ],
+  "bloqueados": [
+    "ilovepc.co.kr",
+    "mobile01.com",
+    "guru3d.com",
+    "unikoshardware.com",
+    "quasarzone.com",
+    "xfastest.com",
+    "hkepc.com"
+  ],
+  "resumo": "Lote intel-8-9: 64 fontes conferidas. 50 confirmadas (todas as do Comptoir, LanOC, AUTOBUY, you2php e as 26 do GPU Magick), 0 corrigidas, 0 derrubadas, 14 bloqueadas: as 12 da smartPC사랑/ilovepc, incluindo as referências CPUID do 9900KF e do 8700K, (WAF redireciona o WebFetch para se-cu.com/ndsoft/error.html) e as 2 da Mobile01 (HTTP 403). Transparência: três imagens da ilovepc (9900KS, 9900KF, 9600KF) foram abertas uma vez no navegador embutido antes de eu detectar o bloqueio. Os valores batiam com o Codex, mas pela regra do cofre não contam; não usei curl, outro User-Agent nem cópia. Efeito nas medianas se as bloqueadas saírem: 9900KS, 9900KF, 9500F e 9600KF ficam sem CPU-Z; i7-8700K vira 522.45 / 3864.7 (2 fontes); i5-9400F fica só com a fonte nova do 快科技 (481/2685). Ressalvas: AUTOBUY (i7-8700 4010.7, i5-8400 2607.1) usou ASUS ROG STRIX Z370-E com BIOS não descrita; as placas ASUS Z370 de 2017 vinham com MCE ligado, o que explica o multi acima do 8700K/LanOC. Não derrubei porque é padrão de fábrica da placa, mas pode ser outlier. O FurMark 3451392 (i5-8500) é Linux/Mesa: recomendo excluir (mediana 309.5 -> 291). O i5-9600 usa FurMark 2.4.3.0, versão antiga. Fichas: 21 modelos conferidos no ARK, sem bloqueio da Intel (robots.txt libera ClaudeBot/anthropic-ai): 9900KS, 9900K, 9900T, 8700K, 8400, 9100F, 9100T, 8100T, 8300T, 8100B, G5400T, G5400, G5600T, G4930T, 9980XE, 9920X, 9800X, J5005, 8705G, 8709G, 8305G. Núcleos, threads, iGPU, memória e TDP batem em todos. Divergências: G5400T tjmax (ARK '100/88', Codex 100, mas usa 88 nos outros Pentium T) e tdpBaseW nulo nos Kaby Lake-G (8705G/8305G 65 W, 8709G 100 W de Package TDP; 8706G e 8809G provavelmente iguais, não conferidos). O ARK escreve o soquete como FCLGA1151/FCLGA2066/FCBGA..., o Codex como LGA1151: é só normalização. Lacunas: achei fontes novas válidas para i9-9900K (kocpc 545.2/5709.2 com 17.01.64; agora 3 fontes), i5-9400F (快科技 481/2685), i3-9100F (Inspire2Rise 463.3/1766.3 com 17.01.64) e, como extra, i3-9100 (快科技 498/1836). Sem fonte primária válida nesta rodada para i3-8100 (segue 1), i5-8500, i5-8600K, i7-8700 (segue com 2), i5-9400, i5-9600K (segue 1), i7-9700, i7-9700K (segue 1), i7-9700F e i9-9900KF. Descartadas: Sohu/科技视讯 i9-9900K 571.3/5349.3 (engineering sample); PConline i7-9700K (clock fixo de 4.7 GHz); 快科技 i7-9700K 2018 (CPU-Z 1.78, bench antigo, escala ~2400); 快科技 i7-8700K 2017 548/4150 (versão não comprovada, imagem perdida); KOC/PC工房 sem CPU-Z; rankings do valid.x86.fr/valid.cpuid.com e agregadores (cpu-monkey, gadgetversus, zhuangjitang), que são envios de usuários e não referência CPUID. Não abertos: coolenjoy.net (timeout), bit-tech.net (HTTP 502), web.archive.org (indisponível para a ferramenta)."
+}

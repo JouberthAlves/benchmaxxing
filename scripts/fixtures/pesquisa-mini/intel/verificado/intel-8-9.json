@@ -1,0 +1,22 @@
+{
+ "geracao": "intel-8-9",
+ "verificacoes": [
+  { "nome": "Core i7-8700K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/lanoc-8700k", "valorCodex": 528.9, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/autobuy-8700k", "valorCodex": 516, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "cpuzSingle", "url": "https://exemplo.invalid/ilovepc-8700k", "valorCodex": 550, "veredito": "bloqueado", "nota": "HTTP 403." },
+  { "nome": "Core i7-8700K", "campo": "cpuzMulti", "url": "https://exemplo.invalid/lanoc-8700k", "valorCodex": 3900, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "cpuzMulti", "url": "https://exemplo.invalid/autobuy-8700k", "valorCodex": 3829.4, "veredito": "corrigido", "valorCorrigido": 3829.4, "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "furmarkIgpu", "url": "https://exemplo.invalid/gm-1", "valorCodex": 300, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "furmarkIgpu", "url": "https://exemplo.invalid/gm-2", "valorCodex": 400, "veredito": "confirmado", "nota": "" },
+  { "nome": "Core i7-8700K", "campo": "furmarkIgpu", "url": "https://exemplo.invalid/gm-linux", "valorCodex": 999, "veredito": "confirmado", "nota": "Linux/Mesa." }
+ ],
+ "fichas": [],
+ "novasFontes": [
+  { "nome": "Core i5-9400F", "campo": "cpuzSingle", "url": "https://exemplo.invalid/mydrivers-1", "fonte": "快科技 / MyDrivers (laboratório próprio)", "data": "2019-04-04", "valor": 481, "versaoBench": "17.01.64 (CPU-Z 1.87)", "nota": "Stock." },
+  { "nome": "Core i5-9400F", "campo": "cpuzMulti", "url": "https://exemplo.invalid/mydrivers-1", "fonte": "快科技 / MyDrivers (laboratório próprio)", "data": "2019-04-04", "valor": 2685, "versaoBench": "17.01.64 (CPU-Z 1.87)", "nota": "Ver nota do single." },
+  { "nome": "Core i5-9400F", "campo": "cpuzSingle", "url": "https://exemplo.invalid/mydrivers-2", "fonte": "快科技 / MyDrivers (captura de origem não identificada)", "data": "2020-07-22", "valor": 463.7, "versaoBench": "17.01.64", "nota": "Mesmo veículo: NÃO contar como independente." },
+  { "nome": "Core i5-9400F", "campo": "cpuzSingle", "url": "https://exemplo.invalid/wccftech", "fonte": "Wccftech", "data": "2019", "valor": 470, "versaoBench": "não informada", "nota": "" }
+ ],
+ "bloqueados": ["exemplo.invalid/ilovepc"],
+ "resumo": "Mini."
+}

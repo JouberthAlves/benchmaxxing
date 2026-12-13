@@ -69,6 +69,12 @@ export function chaveCpu(nome) {
   return normalizarNome(nome)
     .toLowerCase()
     .replace(/^amd\s+/, '')
+    // v1.0.0, Intel: "12th Gen Intel Core i5-12400F", "Intel Core i7-8700K CPU @ 3.70GHz",
+    // "Intel Pentium CPU G4560 @ 3.50GHz" → "core i5-12400f", "core i7-8700k", "pentium g4560".
+    .replace(/^\d+th gen\s+/, '')
+    .replace(/^intel\s+/, '')
+    .replace(/\s*@\s*[\d.]+\s*ghz$/, '')
+    .replace(/\s+cpu\b/g, '')
     .replace(/\s+(?:with|w\/)\s+radeon.*$/, '')
     .replace(/\s+\d+-core processor$/, '')
     .replace(new RegExp(`\\s+(?:${NUMEROS_POR_EXTENSO})-core processor$`), '')
@@ -82,6 +88,7 @@ export function chaveCpuDaBase(nome) {
   return normalizarNome(nome)
     .toLowerCase()
     .replace(/\s*\(af\)/g, '')
+    .replace(/^intel\s+/, '')
     .trim();
 }
 
@@ -352,7 +359,9 @@ export function montarBaseBlender(agregados, opcoes) {
   const igpus = [...(base.igpus ?? [])].sort(porId);
 
   const semSuporteGpu = {};
-  for (const i of igpus) semSuporteGpu[i.id] = TEXTO_IGPU_SEM_SUPORTE;
+  // Os vídeos integrados AMD (Vega) da base. v1.0.0: os da Intel (id "intel-…") ficam fora do mapa (a
+  // nota diz "só placa dedicada", sem afirmar que o Blender não roda neles).
+  for (const i of igpus) if (!i.id.startsWith('intel-')) semSuporteGpu[i.id] = TEXTO_IGPU_SEM_SUPORTE;
   for (const id of IDS_POLARIS) semSuporteGpu[id] = TEXTO_POLARIS_SEM_SUPORTE;
 
   const linhasCpu = cpus.map((c) => ({ ...linhaDe(c, 'cpu', casarCpu(c, agregados, apelidos), 'CPU'), threadripper: c.threadripper === true }));
@@ -365,7 +374,9 @@ export function montarBaseBlender(agregados, opcoes) {
   marcarCompartilhadas(linhasCpu);
   marcarCompartilhadas(linhasGpu);
 
-  const ancoraCpu = maiorFonteUnica(linhasCpu, (l) => l.threadripper);
+  // v1.0.0 (agente): a âncora continua entre os Ryzen, como a do CPU-Z na base de peças (a nota de quem
+  // já mediu não muda com a entrada da Intel).
+  const ancoraCpu = maiorFonteUnica(linhasCpu, (l) => l.threadripper || l.id.startsWith('intel-'));
   if (!ancoraCpu) {
     throw new Error(`Âncora CPU não existe: nenhum processador fora do Threadripper com selo fonte única (${MIN_FONTE_UNICA} execuções ou mais no sistema usado).`);
   }

@@ -74,6 +74,8 @@ export const AVISO_MUITO_ABAIXO = 'Bem abaixo da média deste modelo: confira te
 export const AVISO_TJMAX = 'Limite do processador não confirmado (usei 95 °C)';
 export const TEXTO_TEMPERATURA_REFERENCIA = 'Temperatura de referência: o ranking não sabe o cooler de cada build.';
 export const TEXTO_SEM_CHIPSET = 'Escolha o chipset da placa no Meu PC';
+/** v1.0.0: a tabela de chipsets só tem AMD; num PC Intel a placa-mãe fica sem nota (os fatores Intel são decisão pendente). */
+export const TEXTO_PLACA_INTEL = 'A nota da placa-mãe ainda não cobre chipsets Intel.';
 export const TEXTO_SEM_FONTE = 'Informe a fonte no Meu PC';
 export const AVISO_PECAS_ANTIGAS = 'Peças do perfil atual (esta rodada é de antes da 0.9.0)';
 /** v0.9.1: o `title` da linha "entre iguais" da GPU. */
@@ -415,7 +417,10 @@ function ehIgpuDaBase(g: PecaBaseGpu | PecaBaseIgpu): g is PecaBaseIgpu {
   return 'cpu' in g;
 }
 
-/** nota = 10.000 × r(pontos FurMark, âncora), sem teto. Sem placa de vídeo, a iGPU (grupo de 2 pentes). */
+/**
+ * nota = 10.000 × r(pontos FurMark, âncora), sem teto. Sem placa de vídeo, a iGPU (AMD: o grupo de 2
+ * pentes; v1.0.0, Intel: a mediana dos envios, que não separa por pentes).
+ */
 export function notaGpu(e: EntradaGpu, base: BaseDePecas = BASE): NotaPeca {
   const ancora = base.ancoras.furmark;
   const pontos = usar(e.pontos, e.gpu?.metricas.furmark);
@@ -434,7 +439,11 @@ export function notaGpu(e: EntradaGpu, base: BaseDePecas = BASE): NotaPeca {
   const nomeBase = e.gpu?.nome ?? e.modelo;
   let origem: string;
   if (selo === 'medida') origem = `FurMark 2 desta rodada: ${num(pontos.valor)} pontos`;
-  else if (integrada) origem = `Vídeo integrado, média pública do ${nomeBase} com 2 pentes: ${num(pontos.valor)} pontos no FurMark 2`;
+  else if (integrada) {
+    // v1.0.0: a média das iGPUs AMD é a do grupo de 2 pentes; a das Intel não separa por pentes.
+    const pentesDaMedia = e.gpu?.id.startsWith('intel-') ? ', sem separar por pentes' : ' com 2 pentes';
+    origem = `Vídeo integrado, média pública do ${nomeBase}${pentesDaMedia}: ${num(pontos.valor)} pontos no FurMark 2`;
+  }
   else origem = `Média pública da ${nomeBase} no FurMark 2: ${num(pontos.valor)} pontos`;
   if (selo !== 'medida' && !e.build) origem += ' (a rodada não tem o FurMark 2)';
   const medias: LinhaMedia[] = [];
@@ -723,8 +732,22 @@ export function chipsetDaPlaca(placa: Peca | null): Chipset | null {
   return m?.[1] ? (m[1].toUpperCase() as Chipset) : null;
 }
 
-/** nota = 10.000 × fator do chipset. Chipset desconhecido: sem-dado. */
-export function notaPlaca(placa: Peca | null): NotaPeca {
+/**
+ * v1.0.0: o processador é Intel (na base, id "intel-…"; fora dela, "Intel" no nome lido). A tabela de
+ * chipsets só tem AMD: num PC Intel a placa-mãe fica sem nota e o Select de chipset não aparece.
+ */
+export function processadorIntel(cpu: Pick<Peca, 'nome' | 'baseId'> | null, base: BaseDePecas = BASE): boolean {
+  if (!cpu) return false;
+  const naBase = cpuPorId(cpu.baseId, base) ?? acharCpu(cpu.nome, base);
+  return naBase ? naBase.id.startsWith('intel-') : /\bintel\b/i.test(cpu.nome);
+}
+
+/**
+ * nota = 10.000 × fator do chipset. Chipset desconhecido: sem-dado. v1.0.0: PC Intel, sem-dado com o
+ * texto da pendência (um chipset AMD escolhido antes não vale numa placa Intel).
+ */
+export function notaPlaca(placa: Peca | null, opcoes: { intel?: boolean } = {}): NotaPeca {
+  if (opcoes.intel) return semDado('placa', TEXTO_PLACA_INTEL, placa?.nome);
   const chipset = chipsetDaPlaca(placa);
   const linha = chipset ? CHIPSETS.find((c) => c.chipset === chipset) : undefined;
   if (!linha) return semDado('placa', TEXTO_SEM_CHIPSET, placa?.nome);
@@ -922,7 +945,7 @@ function oQueFaltou(n: NotaPeca): string {
     case 'fonte':
       return n.selo === 'sem-dado' ? 'a fonte no Meu PC' : 'o consumo do HWiNFO';
     case 'placa':
-      return 'o chipset da placa';
+      return n.explicacao === TEXTO_PLACA_INTEL ? 'a nota da placa-mãe (chipsets Intel ainda sem nota)' : 'o chipset da placa';
     case 'ram':
       return 'a memória';
   }
@@ -1038,7 +1061,7 @@ export function notasDoPc(
       semPlacaDeVideo: naBase.semPlacaDeVideo,
       build,
     }),
-    placa: notaPlaca(s.placa),
+    placa: notaPlaca(s.placa, { intel: processadorIntel(s.cpu, base) }),
     temperatura: build ? notaTemperaturaReferencia() : notaTemperatura({ pico: medidas.tempMaxCpu, cpu: naBase.cpu }),
   };
   return ORDEM_NOTA.map((t) => porTipo[t]);

@@ -1,0 +1,987 @@
+{
+ "geracao": "intel-6-7",
+ "verificacoes": [
+  {
+   "nome": "Core i7-6700T",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3446831",
+   "valorCodex": 319,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.10.2.0, Intel HD Graphics 530, i7-6700T, Windows 11 22621, 2026-11-25."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3452081",
+   "valorCodex": 372,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 530, SUB 103C-2B4B, Windows 10 19045, 2026-11-26."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3418460",
+   "valorCodex": 356,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.10.2.0, HD 530, SUB 1028-6C7, Windows 10 19045, 2026-11-18."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzSingle",
+   "url": "https://cdn.wccftech.com/wp-content/uploads/2017/08/Intel-Core-i3-8350K-Processor_CPUz_1.jpg",
+   "valorCodex": 474,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: CPU-Z 1.80.1 x64, CPUID Benchmark Version 17.01.64, referência 'Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz (4C/8T)' = 474. É a referência interna da CPUID (a CPU testada na imagem é um i3-8350K). robots.txt do Wccftech bloqueia ClaudeBot/anthropic-ai, não Claude-User; a imagem está no CDN."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzMulti",
+   "url": "https://cdn.wccftech.com/wp-content/uploads/2017/08/Intel-Core-i3-8350K-Processor_CPUz_1.jpg",
+   "valorCodex": 2377,
+   "veredito": "confirmado",
+   "nota": "Mesma imagem: a referência i7-6700K multi é 2377, benchmark 17.01.64."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3467720",
+   "valorCodex": 276,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.3.0.0 (versão antiga do FurMark 2) com driver Intel de 2016 (20.19.15.4474), HD 530, Windows 11 22631, 2026-11-30."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3513041",
+   "valorCodex": 292,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.10.2.0, HD 530, Windows 10 19045, 2026-12-10."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3504731",
+   "valorCodex": 175,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 530, Windows 11 26200, 2026-12-08."
+  },
+  {
+   "nome": "Pentium G4500",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3477346",
+   "valorCodex": 324,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 530, Windows 11 26300, 2026-12-02. Valor alto para um Pentium (maior que o i3-6100 de 175), mas a página confere."
+  },
+  {
+   "nome": "Pentium G4400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3500888",
+   "valorCodex": 165,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 510, Windows 10 19045, 2026-12-07."
+  },
+  {
+   "nome": "Pentium G4400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3500816",
+   "valorCodex": 179,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 510, Windows 10 19045, 2026-12-07."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzSingle",
+   "url": "https://torano-maki.net/common/img/review/gaming-desktop/18_galleria_sv/galleria_sv_004.png",
+   "valorCodex": 474.1,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: CPU-Z 1.83.0 x64, CPUID Benchmark Version 17.01.64, Intel Core i7-7700 (Max TDP 65 W, multiplicador 8-42) = 474.1. O review (torano-maki.net/review/gamig-desktop/18_galleria_sv.html) cita placa H270 Mini-ITX e 2x4 GB DDR4-2400 e não menciona overclock."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzMulti",
+   "url": "https://torano-maki.net/common/img/review/gaming-desktop/18_galleria_sv/galleria_sv_004.png",
+   "valorCodex": 2405.2,
+   "veredito": "confirmado",
+   "nota": "Mesma imagem: multi 2405.2, ratio 5.07, 17.01.64."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3502425",
+   "valorCodex": 243,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 11 26100, 2026-12-08."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzSingle",
+   "url": "https://torano-maki.net/common/img/review/gaming-desktop/18_galleria_sv/galleria_sv_004.png",
+   "valorCodex": 492,
+   "veredito": "confirmado",
+   "nota": "Mesma imagem: referência CPUID 'Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz (4C/8T)' = 492, 17.01.64."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzMulti",
+   "url": "https://torano-maki.net/common/img/review/gaming-desktop/18_galleria_sv/galleria_sv_004.png",
+   "valorCodex": 2648,
+   "veredito": "confirmado",
+   "nota": "Mesma imagem: referência CPUID i7-7700K multi = 2648."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3450903",
+   "valorCodex": 338,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.10.2.0, HD 630, Windows 10 19045, 2026-11-26."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3450609",
+   "valorCodex": 215,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 11 26100, 2026-11-26."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3421447",
+   "valorCodex": 294,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 10 19045, 2026-11-19."
+  },
+  {
+   "nome": "Core i5-7600",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3510187",
+   "valorCodex": 259,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 11 26100, 2026-12-10."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3498121",
+   "valorCodex": 260,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 10 19045, 2026-12-07."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3472798",
+   "valorCodex": 176,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 11 26100, 2026-12-01. A diferença grande para o outro registro (260) indica memória ou driver diferentes, mas os dois conferem."
+  },
+  {
+   "nome": "Pentium G4600",
+   "campo": "cpuzSingle",
+   "url": "https://www.you2php.com/?id=236",
+   "valorCodex": 381.8,
+   "veredito": "confirmado",
+   "nota": "Captura lida (zb_users/upload/2026/12/202612021796202045346234.png): CPU-Z 1.99.0 x64, base 'Version 17.01.64', Pentium G4600 @ 3.60GHz, 381.8. HP EliteDesk 800 G3 DM 35W, Q270, 2x DDR4 a 2400 MT/s. Sem overclock. O chassi é a versão 35 W, mas o G4600 não tem turbo."
+  },
+  {
+   "nome": "Pentium G4600",
+   "campo": "cpuzMulti",
+   "url": "https://www.you2php.com/?id=236",
+   "valorCodex": 1033,
+   "veredito": "confirmado",
+   "nota": "Mesma captura: multi 1033.0, ratio 2.71."
+  },
+  {
+   "nome": "Pentium G4600",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3420367",
+   "valorCodex": 244,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 630, Windows 10 19045, 2026-11-19."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3505761",
+   "valorCodex": 119,
+   "veredito": "confirmado",
+   "nota": "GPU Magick aberto: FurMark (GL), OpenGL, 1920x1080, 60 s; GPU e CPU conferem; a página não mostra o preset. FurMark 2.11.0.4, HD 610, Windows 10 19045, 2026-12-09."
+  },
+  {
+   "nome": "Core i9-7960X",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "valorCodex": 494.7,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: 'Intel i9-7960X' 494.7. A metodologia (lanoc.org/review/cpus/intel-core-ultra-200s) diz 'CPUz's built-in benchmark on 17.01.64 version'. O review original do 7960X lista ASUS X299 Rampage VI Apex e Kingston DDR4-2666 4x8 GB, mas não cita o CPU-Z. A página da metodologia deu HTTP 429 na primeira tentativa e abriu na segunda."
+  },
+  {
+   "nome": "Core i9-7960X",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "valorCodex": 8515,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: i9-7960X 8515, 17.01.64."
+  },
+  {
+   "nome": "Core i9-7980XE",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "valorCodex": 489.8,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: i9-7980XE 489.8, 17.01.64."
+  },
+  {
+   "nome": "Core i9-7980XE",
+   "campo": "cpuzSingle",
+   "url": "https://cdn.xfastest.com.hk/2019/11/intel_core_i9_10980xe_compare_amd_ryzen_threadripper_3960x_3970x_8.png",
+   "valorCodex": 487.3,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: 'CPU-Z Brach 17.01.64 Single Thread', Core i9-7980XE 487.3. O artigo hk.xfastest.com/39456 usa DDR4-3200 CL19 4x8 GB em todas as plataformas. É XMP acima da especificação Intel (DDR4-2666), moderado e não extremo. Placa X299 sem modelo informado."
+  },
+  {
+   "nome": "Core i9-7980XE",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "valorCodex": 9048,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: i9-7980XE 9048, 17.01.64."
+  },
+  {
+   "nome": "Core i9-7980XE",
+   "campo": "cpuzMulti",
+   "url": "https://cdn.xfastest.com.hk/2019/11/intel_core_i9_10980xe_compare_amd_ryzen_threadripper_3960x_3970x_9.png",
+   "valorCodex": 9223.8,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: 'CPU-Z Brach 17.01.64 Multi Thread', Core i9-7980XE 9223.8. Mesma ressalva da DDR4-3200 XMP."
+  },
+  {
+   "nome": "Core i7-7820X",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "valorCodex": 504.1,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: i7-7820X 504.1, 17.01.64. A LanOC não publica a configuração individual deste SKU (placa, RAM, BIOS), então o stock não pode ser confirmado de forma independente."
+  },
+  {
+   "nome": "Core i7-7820X",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "valorCodex": 4719.9,
+   "veredito": "confirmado",
+   "nota": "Gráfico lido: i7-7820X 4719.9. Mesma ressalva sobre a configuração."
+  }
+ ],
+ "fichas": [
+  {
+   "nome": "Core i7-6950X",
+   "campo": "soquete",
+   "codex": "LGA2011-v3",
+   "intel": "FCLGA2011",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/94456/intel-core-i76950x-processor-extreme-edition-25m-cache-up-to-3-50-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i3-7120",
+   "campo": "soquete/nucleosP/threads/tdpBaseW/igpu/memoria",
+   "codex": null,
+   "intel": "não verificado (sem ficha ARK; o Codex só cita o boletim de microcódigo)",
+   "url": "https://software.intel.com/content/dam/www/public/us/en/documents/sa00115-microcode-update-guidance.pdf#page=12"
+  },
+  {
+   "nome": "Core i3-7320T",
+   "campo": "soquete/nucleosP/threads/tdpBaseW/igpu/memoria",
+   "codex": null,
+   "intel": "não verificado (sem ficha ARK; o Codex só cita o PDF CTP)",
+   "url": "https://www.intel.com/content/dam/support/us/en/documents/processors/CTP-Metrics-for-all-Intel-Processors.pdf#page=14"
+  }
+ ],
+ "novasFontes": [
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/205j0z",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 205j0z",
+   "data": "2017-05-16",
+   "valor": 358,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.71 MHz (máx 33, de fábrica), Asus B150M-PLUS (B150, sem OC), DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/205j0z",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 205j0z",
+   "data": "2017-05-16",
+   "valor": 1463,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.71 MHz (máx 33, de fábrica), Asus B150M-PLUS (B150, sem OC), DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/rzvtjm",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo rzvtjm",
+   "data": "2017-05-11",
+   "valor": 339,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.78 MHz (máx 33), Dell OEM 0J4NFV, DDR3(L)-1596 dual channel."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/rzvtjm",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo rzvtjm",
+   "data": "2017-05-11",
+   "valor": 1431,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.78 MHz (máx 33), Dell OEM 0J4NFV, DDR3(L)-1596 dual channel."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/jaifqr",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo jaifqr",
+   "data": "2017-11-16",
+   "valor": 348,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.81.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.73 MHz (máx 33), Asus H110M-K, DDR4-2128 single channel."
+  },
+  {
+   "nome": "Core i5-6400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/jaifqr",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo jaifqr",
+   "data": "2017-11-16",
+   "valor": 1409,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.81.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 31x99.73 MHz (máx 33), Asus H110M-K, DDR4-2128 single channel."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/w7q4vs",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo w7q4vs",
+   "data": "2017-08-10",
+   "valor": 383,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.78 MHz (máx 36), Asus EX-B150M-V3, DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/w7q4vs",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo w7q4vs",
+   "data": "2017-08-10",
+   "valor": 1531,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.78 MHz (máx 36), Asus EX-B150M-V3, DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/1f8rbcve",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 1f8rbcve",
+   "data": "2026-09-18",
+   "valor": 384,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 3.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.78 MHz (máx 36), AFOX IH110D4-MA2-V4 (H110), DDR4-2128 single channel."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/1f8rbcve",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 1f8rbcve",
+   "data": "2026-09-18",
+   "valor": 1471,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 3.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.78 MHz (máx 36), AFOX IH110D4-MA2-V4 (H110), DDR4-2128 single channel."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/4s29h8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 4s29h8",
+   "data": "2025-09-13",
+   "valor": 414,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.16.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.73 MHz (máx 36), HP 8061 OEM, DDR4-2128 single channel. O single está acima dos outros dois envios."
+  },
+  {
+   "nome": "Core i5-6500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/4s29h8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 4s29h8",
+   "data": "2025-09-13",
+   "valor": 1458,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.16.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.73 MHz (máx 36), HP 8061 OEM, DDR4-2128 single channel. O single está acima dos outros dois envios."
+  },
+  {
+   "nome": "Core i5-6600K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/zrp9qg",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo zrp9qg",
+   "data": "2024-01-18",
+   "valor": 431,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.08.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 39, de fábrica), MSI Z170A GAMING PRO, DDR4-2132 dual channel."
+  },
+  {
+   "nome": "Core i5-6600K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/zrp9qg",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo zrp9qg",
+   "data": "2024-01-18",
+   "valor": 1595,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.08.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 39, de fábrica), MSI Z170A GAMING PRO, DDR4-2132 dual channel."
+  },
+  {
+   "nome": "Core i5-6600K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/z1fqic",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo z1fqic",
+   "data": "2021-01-24",
+   "valor": 427,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.95.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x99.93 MHz (máx 39), Gigabyte Z170-Gaming K3, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i5-6600K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/z1fqic",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo z1fqic",
+   "data": "2021-01-24",
+   "valor": 1636,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.95.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x99.93 MHz (máx 39), Gigabyte Z170-Gaming K3, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/yir2d6",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo yir2d6",
+   "data": "2018-10-16",
+   "valor": 440,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.86.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.73 MHz (máx 40), Lenovo 30C0 OEM (C236), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/yir2d6",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo yir2d6",
+   "data": "2018-10-16",
+   "valor": 2213,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.86.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.73 MHz (máx 40), Lenovo 30C0 OEM (C236), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/sv3pip",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo sv3pip",
+   "data": "2023-05-26",
+   "valor": 426,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.05.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.98 MHz (máx 40), ASRock H170M Pro4S, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/sv3pip",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo sv3pip",
+   "data": "2023-05-26",
+   "valor": 2107,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.05.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.98 MHz (máx 40), ASRock H170M Pro4S, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/32eibn",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 32eibn",
+   "data": "2024-10-06",
+   "valor": 420,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.11.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.83 MHz (máx 40), Dell 09WH54 OEM (C236), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i7-6700",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/32eibn",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 32eibn",
+   "data": "2024-10-06",
+   "valor": 2137,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.11.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.83 MHz (máx 40), Dell 09WH54 OEM (C236), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/nqrwyx",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo nqrwyx",
+   "data": "2017-05-11",
+   "valor": 431,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 42x100.05 MHz (máx 42, de fábrica), Gigabyte Z170X-Gaming 7, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/nqrwyx",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo nqrwyx",
+   "data": "2017-05-11",
+   "valor": 2438,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 42x100.05 MHz (máx 42, de fábrica), Gigabyte Z170X-Gaming 7, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/v6a0gs",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo v6a0gs",
+   "data": "2025-01-11",
+   "valor": 443,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.13.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100.05 MHz (máx 42), Gigabyte H110M-DS2V (H110, sem OC), DDR4-2132 dual channel."
+  },
+  {
+   "nome": "Core i7-6700K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/v6a0gs",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo v6a0gs",
+   "data": "2025-01-11",
+   "valor": 2276,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.13.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100.05 MHz (máx 42), Gigabyte H110M-DS2V (H110, sem OC), DDR4-2132 dual channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/tzinb8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo tzinb8",
+   "data": "2017-06-12",
+   "valor": 417,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x100 MHz (máx 37), ASRock H110M-STX, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/tzinb8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo tzinb8",
+   "data": "2017-06-12",
+   "valor": 1114,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x100 MHz (máx 37), ASRock H110M-STX, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/dgbzqe",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo dgbzqe",
+   "data": "2021-03-14",
+   "valor": 390,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.95.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.8 MHz (máx 37), Asus B150I PRO GAMING, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/dgbzqe",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo dgbzqe",
+   "data": "2021-03-14",
+   "valor": 1069,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.95.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.8 MHz (máx 37), Asus B150I PRO GAMING, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/qwmrky",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo qwmrky",
+   "data": "2022-11-18",
+   "valor": 384,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.03.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.8 MHz (máx 37), Fujitsu D3402-B1 (Q170), DDR4-2130 single channel."
+  },
+  {
+   "nome": "Core i3-6100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/qwmrky",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo qwmrky",
+   "data": "2022-11-18",
+   "valor": 1041,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.03.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 37x99.8 MHz (máx 37), Fujitsu D3402-B1 (Q170), DDR4-2130 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/8j6q7x",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 8j6q7x",
+   "data": "2017-07-17",
+   "valor": 398,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.80.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.76 MHz (máx 35), MSI H110M PRO-VH PLUS, DDR4-2396 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/8j6q7x",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 8j6q7x",
+   "data": "2017-07-17",
+   "valor": 1544,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.80.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.76 MHz (máx 35), MSI H110M PRO-VH PLUS, DDR4-2396 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/cp5inu",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo cp5inu",
+   "data": "2017-05-31",
+   "valor": 400,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.8 MHz (máx 35), Asus B150M-C/BR, DDR4-2396 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/cp5inu",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo cp5inu",
+   "data": "2017-05-31",
+   "valor": 1557,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 33x99.8 MHz (máx 35), Asus B150M-C/BR, DDR4-2396 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/0mwlt8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 0mwlt8",
+   "data": "2017-07-02",
+   "valor": 398,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), ASRock H110M-HDV R3.0, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7400",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/0mwlt8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 0mwlt8",
+   "data": "2017-07-02",
+   "valor": 1567,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), ASRock H110M-HDV R3.0, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/ydk4e5",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo ydk4e5",
+   "data": "2017-05-14",
+   "valor": 438,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 38), Gigabyte H110M-H, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/ydk4e5",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo ydk4e5",
+   "data": "2017-05-14",
+   "valor": 1698,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 38), Gigabyte H110M-H, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/elyh12",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo elyh12",
+   "data": "2019-10-25",
+   "valor": 427,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.90.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100.05 MHz (máx 38), ASRock H270M Pro4, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/elyh12",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo elyh12",
+   "data": "2019-10-25",
+   "valor": 1596,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.90.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100.05 MHz (máx 38), ASRock H270M Pro4, DDR4-2400 single channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/jhnrm8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo jhnrm8",
+   "data": "2017-05-25",
+   "valor": 414,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 38), MSI B250 PC MATE, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i5-7500",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/jhnrm8",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo jhnrm8",
+   "data": "2017-05-25",
+   "valor": 1704,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 36x100 MHz (máx 38), MSI B250 PC MATE, DDR4-2134 dual channel."
+  },
+  {
+   "nome": "Core i5-7600K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/gdmcay",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo gdmcay",
+   "data": "2024-05-29",
+   "valor": 423,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x99.71 MHz (máx 42, de fábrica), Asus H110M-A/M.2 (H110, sem OC), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i5-7600K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/gdmcay",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo gdmcay",
+   "data": "2024-05-29",
+   "valor": 1755,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x99.71 MHz (máx 42, de fábrica), Asus H110M-A/M.2 (H110, sem OC), DDR4-2130 dual channel."
+  },
+  {
+   "nome": "Core i5-7600K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/9ec0tc",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 9ec0tc",
+   "data": "2017-09-25",
+   "valor": 472,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.80.2)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100.39 MHz (máx 42, multiplicadores de fábrica; BCLK 0,4% acima de 100), Asus Z170 PRO GAMING, DDR4-2142 dual channel."
+  },
+  {
+   "nome": "Core i5-7600K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/9ec0tc",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo 9ec0tc",
+   "data": "2017-09-25",
+   "valor": 1873,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.80.2)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100.39 MHz (máx 42, multiplicadores de fábrica; BCLK 0,4% acima de 100), Asus Z170 PRO GAMING, DDR4-2142 dual channel."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/brqqqw",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo brqqqw",
+   "data": "2017-07-01",
+   "valor": 479,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x99.85 MHz (máx 42), Asus PRIME B250M-K, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/brqqqw",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo brqqqw",
+   "data": "2017-07-01",
+   "valor": 2408,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x99.85 MHz (máx 42), Asus PRIME B250M-K, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/g8ffvk",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo g8ffvk",
+   "data": "2022-08-11",
+   "valor": 434,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100 MHz (máx 42), Gigabyte B250M-DS3H, DDR4-2400 dual channel."
+  },
+  {
+   "nome": "Core i7-7700",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/g8ffvk",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo g8ffvk",
+   "data": "2022-08-11",
+   "valor": 2269,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 40x100 MHz (máx 42), Gigabyte B250M-DS3H, DDR4-2400 dual channel."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/j1tbfu",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo j1tbfu",
+   "data": "2019-05-26",
+   "valor": 495,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.89.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 44x99.73 MHz (máx 45, de fábrica), Colorful DJ H310M-E (placa chinesa reportada como H310), DDR4-2396 dual channel."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/j1tbfu",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo j1tbfu",
+   "data": "2019-05-26",
+   "valor": 2526,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.89.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 44x99.73 MHz (máx 45, de fábrica), Colorful DJ H310M-E (placa chinesa reportada como H310), DDR4-2396 dual channel."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/lzh66c",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo lzh66c",
+   "data": "2024-06-13",
+   "valor": 505,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 45x100.93 MHz (máx 45, multiplicadores de fábrica; BCLK 0,9% acima de 100), ASRock Z270 Extreme4, DDR4-2152 dual channel. Quase stock: o orquestrador pode descartar por causa do BCLK."
+  },
+  {
+   "nome": "Core i7-7700K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/lzh66c",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo lzh66c",
+   "data": "2024-06-13",
+   "valor": 2618,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 45x100.93 MHz (máx 45, multiplicadores de fábrica; BCLK 0,9% acima de 100), ASRock Z270 Extreme4, DDR4-2152 dual channel. Quase stock: o orquestrador pode descartar por causa do BCLK."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/lq8mlv",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo lq8mlv",
+   "data": "2024-01-29",
+   "valor": 404,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x99.88 MHz (máx 39), ECS H110M4-C21, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/lq8mlv",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo lq8mlv",
+   "data": "2024-01-29",
+   "valor": 1105,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.09.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x99.88 MHz (máx 39), ECS H110M4-C21, DDR4-2128 dual channel."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/aerm2j",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo aerm2j",
+   "data": "2023-10-11",
+   "valor": 414,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.07.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x100 MHz (máx 39), Gigabyte H110M-DS2, DDR4-2400 dual channel."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/aerm2j",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo aerm2j",
+   "data": "2023-10-11",
+   "valor": 1154,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.07.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x100 MHz (máx 39), Gigabyte H110M-DS2, DDR4-2400 dual channel."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/r9nr1a",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo r9nr1a",
+   "data": "2022-04-23",
+   "valor": 423,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x99.98 MHz (máx 39), Gigabyte B250M-DS3H, DDR4-2000 dual channel (abaixo da especificação)."
+  },
+  {
+   "nome": "Core i3-7100",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/r9nr1a",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo r9nr1a",
+   "data": "2022-04-23",
+   "valor": 1128,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 2.01.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 39x99.98 MHz (máx 39), Gigabyte B250M-DS3H, DDR4-2000 dual channel (abaixo da especificação)."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/qzcy3b",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo qzcy3b",
+   "data": "2017-06-07",
+   "valor": 302,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), Gigabyte H110M-S2V, DDR4-2134 dual channel. Single baixo em relação aos outros envios."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/qzcy3b",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo qzcy3b",
+   "data": "2017-06-07",
+   "valor": 1038,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), Gigabyte H110M-S2V, DDR4-2134 dual channel. Single baixo em relação aos outros envios."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/d27ekz",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo d27ekz",
+   "data": "2017-07-12",
+   "valor": 321,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x99.98 MHz (máx 35), ASRock H110M-HDS, DDR4-2134 single channel."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/d27ekz",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo d27ekz",
+   "data": "2017-07-12",
+   "valor": 996,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.79.1)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x99.98 MHz (máx 35), ASRock H110M-HDS, DDR4-2134 single channel."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/l7i7sh",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo l7i7sh",
+   "data": "2017-12-03",
+   "valor": 332,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.81.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), Gigabyte H110M-H, DDR4-2400 dual channel."
+  },
+  {
+   "nome": "Pentium G4560",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/l7i7sh",
+   "fonte": "CPU-Z Validator (CPUID), envio anônimo l7i7sh",
+   "data": "2017-12-03",
+   "valor": 1023,
+   "versaoBench": "17.01.64 (Validator 'x64 - 2017.1', CPU-Z 1.81.0)",
+   "nota": "Dump do Validator; x64 2017.1 = 17.01.64. 35x100 MHz (máx 35), Gigabyte H110M-H, DDR4-2400 dual channel."
+  }
+ ],
+ "bloqueados": [
+  "guru3d.com",
+  "hkepc.com"
+ ],
+ "resumo": "Verificação: 34 fontes do lote intel-6-7. As 34 foram abertas e confirmadas: 18 do FurMark 2 no GPU Magick (FurMark GL, OpenGL, 1920x1080, 60 s; a página não mostra o nome do preset) e 16 do CPU-Z, com as imagens lidas e a versão 17.01.64 visível ou declarada. Nenhuma fonte foi corrigida ou derrubada. Ressalvas: o i7-6700K (474/2377) e o i7-7700K (492/2648) são referências internas da CPUID e contam como uma fonte cada. O 7980XE da XFastest usa DDR4-3200 XMP. O 7820X da LanOC não tem configuração publicada. Fichas: 17 modelos conferidos no intel.com (o robots.txt permite o acesso): i7-6700K, i5-6400, i3-6100, G4400, i7-7700K, i5-7400, G4560, i3-7100, i7-7740X, i7-6950X, i9-7980XE, J3455, i3-7100T, G3930, i7-7800X, i5-6585R e i5-7600K. Soquete, núcleos, threads, TDP, iGPU, memória e TJMAX (quando a Intel publica) conferem em todos. Única diferença é de nome: o i7-6950X aparece como FCLGA2011 no ARK e como LGA2011-v3 no Codex. O tjmaxC nulo da 6ª geração está coerente, porque o ARK só publica TCASE. O i5-6585R tem soquete nulo, e o ARK também não o lista; o i7-6785R está como FCBGA1440, o que deixa o lote inconsistente. As entradas Core i3-7120 e i3-7320T estão com todos os campos de ficha nulos. Lacunas: 33 envios do CPU-Z Validator com dump completo (multiplicador e BCLK de fábrica, placa, memória, CPU-Z 1.79 ou mais novo = x64 2017.1 = 17.01.64) para os 13 modelos. Medianas se só as novas fontes forem usadas: i5-6400 348/1431; i5-6500 384/1471; i5-6600K 429/1615.5 (2 fontes); i7-6700 426/2137; i7-6700K 443/2377 (com a referência CPUID); i3-6100 390/1069; i5-7400 398/1557; i5-7500 427/1698; i5-7600K 447.5/1814 (2 fontes); i7-7700 474.1/2405.2 (com o Torano Maki); i7-7700K 495/2618 (com a referência CPUID); i3-7100 414/1128; Pentium G4560 321/1023. Descartados por OC ou benchmark antigo: dumps com BCLK 102-133 MHz, multiplicador acima do turbo ou benchmark 2015.1 (ex.: dcb239, 2uitg0, bfvl7k, k0kyrp, 7nu8w1, 9br985, zqz1lx, bskw0s, ans0mc, um7g1b, 0z4lvu). Stock mas fora da conta por serem outliers ou pelo limite de 3 fontes: i5-6400 j4qwu8l0 389/1409; i5-7400 bn4ntx 398/1471; i5-7500 nmuqzf 331/1432; i3-7100 6857dn 344/1018; i3-6100 fythzw 305/1035; i7-6700 v0gvrw 409/2141 e y97x8m 438/2189 (DDR4-2667); i7-6700K 58wgfxfq 296/1830 (Lenovo a 38x); G4560 7tqemu 354/1025. Envios recentes, com CPU-Z 2.x/3.x e Windows com mitigações, tendem a dar single um pouco mais baixo. Bloqueados: guru3d.com (HTTP 403 no review do i7-8700K com CPU-Z 1.80) e hkepc.com (HTTP 403). Não houve contorno. O pc841.com (comparativo i3-8100 x i5-7500) estava fora do ar (HTTP 521) e não foi usado. Agregadores (cpu-monkey, cpu-panda) e rankings 'best' do Validator foram ignorados."
+}

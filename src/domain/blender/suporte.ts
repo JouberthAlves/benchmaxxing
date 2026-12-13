@@ -4,6 +4,7 @@
  * do PC. Funções puras. Spec: `_spec/v0.12.0-blender.md`, seção 5.
  */
 import type { PecaBaseGpu, PecaBaseIgpu } from '../base';
+import { ehNomeDeIgpu } from '../videoIntegrado';
 import { normalizarNomeDispositivo } from './saidaLauncher';
 import {
   TEXTO_IGPU_FORA_DA_BASE,
@@ -76,14 +77,24 @@ function suportePeloNome(nome: string): SuporteGpu {
   if (/radeon\s+rx\s*[5-9]\d{3}\b/i.test(nome)) return com('HIP');
   if (/intel.*\barc\b|\barc\s+[ab]\d{3}/i.test(nome)) return com('ONEAPI');
   if (/vega/i.test(nome)) return semSuporte(TEXTO_IGPU_SEM_SUPORTE);
-  // "Radeon Graphics" pode ser Vega ou RDNA (Ryzen 7000): o texto não afirma que é Vega.
-  if (/radeon\(tm\)\s+graphics|radeon\s+graphics/i.test(nome)) return semSuporte(TEXTO_IGPU_FORA_DA_BASE);
+  // "Radeon Graphics" pode ser Vega ou RDNA (Ryzen 7000): o texto não afirma que é Vega. v1.0.0: o
+  // vídeo integrado da Intel (UHD, HD, Iris, "Intel(R) Graphics") também fica fora da nota de GPU.
+  if (/radeon\(tm\)\s+graphics|radeon\s+graphics/i.test(nome) || ehNomeDeIgpu(nome)) return semSuporte(TEXTO_IGPU_FORA_DA_BASE);
   return semSuporte(TEXTO_PLACA_DESCONHECIDA);
 }
 
 /**
- * A placa de vídeo do PC roda no Blender 4.5? Na ordem: vídeo integrado da base (sem suporte), id no
- * mapa `semSuporte` da base Blender, fabricante da peça da base e, fora da base, o nome lido.
+ * v1.0.0: o motivo padrão de um vídeo integrado da base sem nota de GPU no Blender: os da AMD são Vega
+ * (o Blender 4.5 não renderiza neles); os da Intel (id "intel-…") ficam "só placa dedicada".
+ */
+export function textoIgpuDaBase(igpu: Pick<PecaBaseIgpu, 'id'>): string {
+  return igpu.id.startsWith('intel-') ? TEXTO_IGPU_FORA_DA_BASE : TEXTO_IGPU_SEM_SUPORTE;
+}
+
+/**
+ * A placa de vídeo do PC roda no Blender 4.5? Na ordem: vídeo integrado da base (sem suporte; v1.0.0: o
+ * da Intel fica "só placa dedicada", ver `textoIgpuDaBase`), id no mapa
+ * `semSuporte` da base Blender, fabricante da peça da base e, fora da base, o nome lido.
  */
 export function suporteGpuBlender(
   gpu: PecaBaseGpu | PecaBaseIgpu | null,
@@ -91,7 +102,7 @@ export function suporteGpuBlender(
   semSuporteGpu: Readonly<Record<string, string>>,
 ): SuporteGpu {
   if (gpu === null) return suportePeloNome(nomeLido);
-  if ('cpu' in gpu) return semSuporte(TEXTO_IGPU_SEM_SUPORTE);
+  if ('cpu' in gpu) return semSuporte(textoIgpuDaBase(gpu));
   const motivo = Object.hasOwn(semSuporteGpu, gpu.id) ? semSuporteGpu[gpu.id] : undefined;
   if (motivo !== undefined) return semSuporte(motivo);
   const tipo = backendDoFabricante(gpu.fabricante);

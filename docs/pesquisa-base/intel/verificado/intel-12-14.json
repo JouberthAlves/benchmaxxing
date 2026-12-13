@@ -1,0 +1,985 @@
+{
+ "geracao": "intel-12-14",
+ "verificacoes": [
+  {
+   "nome": "Pentium Gold G7400",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 567,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Pentium Gold G7400",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 1530,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900KS",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 876,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900KS",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 12115,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 822,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 11444,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900F",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 807,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i9-12900F",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 11034,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i7-12700T",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3415745",
+   "valorCodex": 692,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"12th Gen Intel(R) Core(TM) i7-12700T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i7-12700K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 799,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i7-12700K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 9444,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i7-12700",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3511257",
+   "valorCodex": 640,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"12th Gen Intel(R) Core(TM) i7-12700\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12600K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 784,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12600K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 7231,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12600",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 735,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12600",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 5474,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12500T",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3501004",
+   "valorCodex": 749,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"12th Gen Intel(R) Core(TM) i5-12500T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12500",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 725,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12500",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 5099,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12490F",
+   "campo": "cpuzSingle",
+   "url": "https://finance.sina.com.cn/tech/2022-06-29/doc-imizmscu9332105.shtml",
+   "valorCodex": 691.2,
+   "veredito": "confirmado",
+   "nota": "Texto do artigo: CPU-Z 2.01.0 x64, bench 17.01.64, 691.2 / 4907.8. Overclock não declarado; memória e placa do teste só em imagem."
+  },
+  {
+   "nome": "Core i5-12490F",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/a8p3w5k6/",
+   "valorCodex": 683.8,
+   "veredito": "confirmado",
+   "nota": "Texto do artigo: Version 17.01.64, 683.8 / 4823.4. MSI Mortar, DDR4-3600 CL14 (XMP comum). Overclock de CPU não declarado."
+  },
+  {
+   "nome": "Core i5-12490F",
+   "campo": "cpuzMulti",
+   "url": "https://finance.sina.com.cn/tech/2022-06-29/doc-imizmscu9332105.shtml",
+   "valorCodex": 4907.8,
+   "veredito": "confirmado",
+   "nota": "Texto do artigo: CPU-Z 2.01.0 x64, bench 17.01.64, 691.2 / 4907.8. Overclock não declarado; memória e placa do teste só em imagem."
+  },
+  {
+   "nome": "Core i5-12490F",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/a8p3w5k6/",
+   "valorCodex": 4823.4,
+   "veredito": "confirmado",
+   "nota": "Texto do artigo: Version 17.01.64, 683.8 / 4823.4. MSI Mortar, DDR4-3600 CL14 (XMP comum). Overclock de CPU não declarado."
+  },
+  {
+   "nome": "Core i5-12400T",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3472352",
+   "valorCodex": 495,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i5-12400T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12400F",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 682,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12400F",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 5001,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i5-12400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3521007",
+   "valorCodex": 566,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i5-12400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3507094",
+   "valorCodex": 550,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i5-12400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3498094",
+   "valorCodex": 539,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i5-12400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-12400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3450580",
+   "valorCodex": 576,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i5-12400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-12100T",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3428395",
+   "valorCodex": 537,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i3-12100T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 677,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "cpuzSingle",
+   "url": "https://i.imgur.com/Z1wQqku.jpg",
+   "valorCodex": 677.7,
+   "veredito": "bloqueado",
+   "nota": "i.imgur.com recusado pela ferramenta de fetch (não aberto) e o post de origem ptt.cc respondeu HTTP 403. Nada contornado; valor nem confirmado nem derrubado."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1270",
+   "valorCodex": 3281,
+   "veredito": "confirmado",
+   "nota": "Valor lido nos dados do gráfico (chart-group 1270, abas '1 thread'/'x threads'). O gráfico não imprime a versão; o protocolo do veículo (artigo 45832, p.4) lista CPU-Z 1.98, cujo bench é o 17.01.64, e aplica PL1/PL2 de referência Intel com DDR5-4800/DDR4-3200."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "cpuzMulti",
+   "url": "https://i.imgur.com/Z1wQqku.jpg",
+   "valorCodex": 3415.6,
+   "veredito": "bloqueado",
+   "nota": "i.imgur.com recusado pela ferramenta de fetch (não aberto) e o post de origem ptt.cc respondeu HTTP 403. Nada contornado; valor nem confirmado nem derrubado."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3451179",
+   "valorCodex": 552,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.1.0.2, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i3-12100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3424462",
+   "valorCodex": 513,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i3-12100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-12100",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3493941",
+   "valorCodex": 507,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.3.0.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"12th Gen Intel(R) Core(TM) i3-12100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Celeron G6900",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3476962",
+   "valorCodex": 351,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 710, CPU \"Intel(R) Celeron(R) G6900\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i9-13900KS",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3511736",
+   "valorCodex": 826,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"13th Gen Intel(R) Core(TM) i9-13900KS\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i9-13900K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "valorCodex": 885.4,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: 13900K 885.4/16692.5, 13600K 830.2/9939.1. Metodologia da review Ultra 200S diz bench 17.01.64; review original de 2022 usou PL1=PL2 253 W (13900K) / 181 W (13600K), Tau 56, DDR5-4800 XMP."
+  },
+  {
+   "nome": "Core i9-13900K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "valorCodex": 16692.5,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: 13900K 885.4/16692.5, 13600K 830.2/9939.1. Metodologia da review Ultra 200S diz bench 17.01.64; review original de 2022 usou PL1=PL2 253 W (13900K) / 181 W (13600K), Tau 56, DDR5-4800 XMP."
+  },
+  {
+   "nome": "Core i7-13700K",
+   "campo": "cpuzSingle",
+   "url": "https://www.xfastest.com/thread-271640-1-1.html",
+   "valorCodex": 880.4,
+   "veredito": "bloqueado",
+   "nota": "xfastest.com respondeu HTTP 403 ao agente. Não contornado. A data 2026-12-13 do Codex é data de acesso, não de publicação."
+  },
+  {
+   "nome": "Core i7-13700K",
+   "campo": "cpuzMulti",
+   "url": "https://www.xfastest.com/thread-271640-1-1.html",
+   "valorCodex": 12727.3,
+   "veredito": "bloqueado",
+   "nota": "xfastest.com respondeu HTTP 403 ao agente. Não contornado. A data 2026-12-13 do Codex é data de acesso, não de publicação."
+  },
+  {
+   "nome": "Core i7-13700",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3433021",
+   "valorCodex": 796,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"13th Gen Intel(R) Core(TM) i7-13700\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzSingle",
+   "url": "https://www.autobuy.tw/article_15fecf",
+   "valorCodex": 825.4,
+   "veredito": "confirmado",
+   "nota": "Texto: CPU-Z 17.01.64, 825.4 / 9936.0, ASUS TUF Z790-PLUS WIFI D4, Kingston DDR4-3600. Overclock não declarado. Corrigir data: artigo de 2022-10-20 (Codex pôs a data de acesso 2026-12-13)."
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "valorCodex": 830.2,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: 13900K 885.4/16692.5, 13600K 830.2/9939.1. Metodologia da review Ultra 200S diz bench 17.01.64; review original de 2022 usou PL1=PL2 253 W (13900K) / 181 W (13600K), Tau 56, DDR5-4800 XMP."
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzMulti",
+   "url": "https://www.autobuy.tw/article_15fecf",
+   "valorCodex": 9936,
+   "veredito": "confirmado",
+   "nota": "Texto: CPU-Z 17.01.64, 825.4 / 9936.0, ASUS TUF Z790-PLUS WIFI D4, Kingston DDR4-3600. Overclock não declarado. Corrigir data: artigo de 2022-10-20 (Codex pôs a data de acesso 2026-12-13)."
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "valorCodex": 9939.1,
+   "veredito": "confirmado",
+   "nota": "Imagem lida: 13900K 885.4/16692.5, 13600K 830.2/9939.1. Metodologia da review Ultra 200S diz bench 17.01.64; review original de 2022 usou PL1=PL2 253 W (13900K) / 181 W (13600K), Tau 56, DDR5-4800 XMP."
+  },
+  {
+   "nome": "Core i5-13500",
+   "campo": "cpuzSingle",
+   "url": "https://en.overclocking.com/review-intel-core-i5-13500/",
+   "valorCodex": 783,
+   "veredito": "bloqueado",
+   "nota": "en.overclocking.com respondeu HTTP 403 ao agente. Não contornado; não contado nem derrubado."
+  },
+  {
+   "nome": "Core i5-13500",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3502050",
+   "valorCodex": 801,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"13th Gen Intel(R) Core(TM) i5-13500\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-13500",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3472324",
+   "valorCodex": 776,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"13th Gen Intel(R) Core(TM) i5-13500\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-13400T",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3454177",
+   "valorCodex": 558,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"13th Gen Intel(R) Core(TM) i5-13400T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-13400F",
+   "campo": "cpuzSingle",
+   "url": "https://en.overclocking.com/review-intel-core-i5-13400f/5/",
+   "valorCodex": 750,
+   "veredito": "bloqueado",
+   "nota": "en.overclocking.com respondeu HTTP 403 ao agente. Não contornado; não contado nem derrubado."
+  },
+  {
+   "nome": "Core i5-13400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3515427",
+   "valorCodex": 595,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"13th Gen Intel(R) Core(TM) i5-13400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-13100T",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3452596",
+   "valorCodex": 602,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.2.0.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"13th Gen Intel(R) Core(TM) i3-13100T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-13100",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/1488428",
+   "valorCodex": 591,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.9.0.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"13th Gen Intel(R) Core(TM) i3-13100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-13100",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3421245",
+   "valorCodex": 600,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"13th Gen Intel(R) Core(TM) i3-13100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Intel Processor 300",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3446277",
+   "valorCodex": 393,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 710, CPU \"Intel(R) 300\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3505897",
+   "valorCodex": 857,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i9-14900K\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3508547",
+   "valorCodex": 811,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.4.1.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i9-14900K\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/aeqpqd63/",
+   "valorCodex": 897,
+   "veredito": "confirmado",
+   "nota": "Texto: bench 17.01.64, 14832.8 multi / 897.0 single; Maxsun B760M Terminator (chipset sem OC de CPU), G.Skill DDR5-6400. Limites de potência do teste não declarados."
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/aeqpqd63/",
+   "valorCodex": 14832.8,
+   "veredito": "confirmado",
+   "nota": "Texto: bench 17.01.64, 14832.8 multi / 897.0 single; Maxsun B760M Terminator (chipset sem OC de CPU), G.Skill DDR5-6400. Limites de potência do teste não declarados."
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3511195",
+   "valorCodex": 776,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i7-14700K\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i7-14700",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3469216",
+   "valorCodex": 835,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i7-14700\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3512225",
+   "valorCodex": 756,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i5-14600K\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14500T",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3472765",
+   "valorCodex": 818,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i5-14500T\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14500",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3504226",
+   "valorCodex": 752,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 770, CPU \"Intel(R) Core(TM) i5-14500\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3505655",
+   "valorCodex": 616,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3514546",
+   "valorCodex": 587,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3496025",
+   "valorCodex": 576,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3495656",
+   "valorCodex": 587,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://www.gpumagick.com/scores/3476110",
+   "valorCodex": 583,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3477025",
+   "valorCodex": 621,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i5-14400",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3472545",
+   "valorCodex": 621,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.10.2.0, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i5-14400\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  },
+  {
+   "nome": "Core i3-14100",
+   "campo": "furmarkIgpu",
+   "url": "https://gpumagick.com/scores/3508073",
+   "valorCodex": 518,
+   "veredito": "confirmado",
+   "nota": "FurMark2 2.11.0.4, FurMark (GL) OpenGL, 1920x1080, 60000 ms, renderer Intel(R) UHD Graphics 730, CPU \"Intel(R) Core(TM) i3-14100\". A página não nomeia o preset, mas resolução/duração/teste batem com o preset 1080p."
+  }
+ ],
+ "fichas": [
+  {
+   "nome": "Core i3-12100",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-12400F",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-12600K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i7-12700K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134594/intel-core-i712700k-processor-25m-cache-up-to-5-00-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i9-12900K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i9-12900KS",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/225916/intel-core-i912900ks-processor-30m-cache-up-to-5-50-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i9-12900T",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/134601/intel-core-i912900t-processor-30m-cache-up-to-4-90-ghz/specifications.html"
+  },
+  {
+   "nome": "Pentium Gold G7400T",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/219436/intel-pentium-gold-g7400t-processor-6m-cache-3-10-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i3-13100F",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230576/intel-core-i313100f-processor-12m-cache-up-to-4-50-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-13400F",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-13600T",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230573/intel-core-i513600t-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i7-13700K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i9-13900K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-14400F",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-14600",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-14600T",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236782/intel-core-i5-processor-14600t-24m-cache-up-to-5-10-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html"
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "soquete,nucleosP,nucleosE,threads,tjmaxC,tdpBaseW,tdpTurboW,igpu,memoria",
+   "codex": "ok",
+   "intel": "igual (sem divergência)",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html"
+  }
+ ],
+ "novasFontes": [
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 822,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i5-13600K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 9937,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i7-13700K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 854,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i7-13700K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 12689,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i9-13900K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 896,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i9-13900K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1389",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2022-10-20",
+   "valor": 16843,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 13ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/46770-test-intel-core-i9-13900k-core-i7-13700k-core-i5-13600k-a-z790.html?start=7). Protocolo (p.6): \"CPU-Z Test 17.0.64\" (grafia do veículo para 17.01.64), limites Intel padrão (os resultados com PL1 125 W são série à parte), ASUS ROG Maximus Z790 Hero, DDR5-5200 30-32-32. Unidade enviada pela Intel. Mesmo veículo da fonte 1270 só para 12ª geração."
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 858,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 10003,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 890,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i7-14700K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 14759,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "cpuzSingle",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 908,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "cpuzMulti",
+   "url": "https://graphs.comptoir.co/public/chart-group/1503",
+   "fonte": "Le Comptoir du Hardware",
+   "data": "2023-10-17",
+   "valor": 17033,
+   "versaoBench": "17.01.64",
+   "nota": "Le Comptoir du Hardware, review 14ª geração (https://www.comptoir-hardware.com/articles/cpu-mobo-ram/47288-test-intel-core-i9-14900k-core-i7-14700k-a-core-i5-14600k.html?start=4). Protocolo (p.3): \"CPU-Z Test 17.0.64\", limites Intel padrão, ASUS ROG Strix Z790-E Gaming WiFi II, DDR5-5200 30-32-32."
+  },
+  {
+   "nome": "Core i9-12900K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 800.2,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico republicado na review Ultra 200S (metodologia: bench 17.01.64). Teste original na review de 2021 (https://lanoc.org/review/cpus/intel-core-i9-12900k-and-i5-12600k-adler-lake?showall=1): ASUS ROG Maximus Z690 Extreme, DDR5 Micron, PL1=PL2 250 W (12900K, Intel indica 241 W) / 150 W (12600K), Tau 56/28. Velocidade da memória não declarada."
+  },
+  {
+   "nome": "Core i9-12900K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 11242.2,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico republicado na review Ultra 200S (metodologia: bench 17.01.64). Teste original na review de 2021 (https://lanoc.org/review/cpus/intel-core-i9-12900k-and-i5-12600k-adler-lake?showall=1): ASUS ROG Maximus Z690 Extreme, DDR5 Micron, PL1=PL2 250 W (12900K, Intel indica 241 W) / 150 W (12600K), Tau 56/28. Velocidade da memória não declarada."
+  },
+  {
+   "nome": "Core i5-12600K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 741.1,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico republicado na review Ultra 200S (metodologia: bench 17.01.64). Teste original na review de 2021 (https://lanoc.org/review/cpus/intel-core-i9-12900k-and-i5-12600k-adler-lake?showall=1): ASUS ROG Maximus Z690 Extreme, DDR5 Micron, PL1=PL2 250 W (12900K, Intel indica 241 W) / 150 W (12600K), Tau 56/28. Velocidade da memória não declarada."
+  },
+  {
+   "nome": "Core i5-12600K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 7071.5,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico republicado na review Ultra 200S (metodologia: bench 17.01.64). Teste original na review de 2021 (https://lanoc.org/review/cpus/intel-core-i9-12900k-and-i5-12600k-adler-lake?showall=1): ASUS ROG Maximus Z690 Extreme, DDR5 Micron, PL1=PL2 250 W (12900K, Intel indica 241 W) / 150 W (12600K), Tau 56/28. Velocidade da memória não declarada."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 940.5,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico da review Ultra 200S (metodologia: bench 17.01.64). A página NÃO documenta placa, memória nem limites dos 14ª geração e o LanOC não tem review própria deles; stock não confirmado. Contar só se o critério aceitar."
+  },
+  {
+   "nome": "Core i9-14900K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 16406,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico da review Ultra 200S (metodologia: bench 17.01.64). A página NÃO documenta placa, memória nem limites dos 14ª geração e o LanOC não tem review própria deles; stock não confirmado. Contar só se o critério aceitar."
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "cpuzSingle",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph10.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 865.9,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico da review Ultra 200S (metodologia: bench 17.01.64). A página NÃO documenta placa, memória nem limites dos 14ª geração e o LanOC não tem review própria deles; stock não confirmado. Contar só se o critério aceitar."
+  },
+  {
+   "nome": "Core i5-14600K",
+   "campo": "cpuzMulti",
+   "url": "https://lanoc.org/images/reviews/2024/intel_core_ultra_200s/graph11.png",
+   "fonte": "LanOC",
+   "data": "2024-10-24",
+   "valor": 9991.8,
+   "versaoBench": "17.01.64",
+   "nota": "LanOC, gráfico da review Ultra 200S (metodologia: bench 17.01.64). A página NÃO documenta placa, memória nem limites dos 14ª geração e o LanOC não tem review própria deles; stock não confirmado. Contar só se o critério aceitar."
+  },
+  {
+   "nome": "Core i5-13400F",
+   "campo": "cpuzSingle",
+   "url": "https://news.qq.com/rain/a/20230514A02UJY00",
+   "fonte": "ZOL via Tencent News",
+   "data": "2023-05-14",
+   "valor": 681.1,
+   "versaoBench": "nao-declarada",
+   "nota": "NÃO CONTAR: versão do bench, placa, memória e limites não declarados no texto. Multi 6441.9."
+  },
+  {
+   "nome": "Core i5-14400F",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/arren3zg/",
+   "fonte": "Beta科技 / SMZDM",
+   "data": "2024-04-26",
+   "valor": 750,
+   "versaoBench": "nao-declarada",
+   "nota": "NÃO CONTAR: PC montado MSI, valor \"约\" (aproximado, ~750 / ~6518), versão do bench não declarada. B760M Bomber WiFi, DDR5-5600."
+  }
+ ],
+ "bloqueados": [
+  "xfastest.com",
+  "en.overclocking.com",
+  "ptt.cc",
+  "i.imgur.com",
+  "guru3d.com"
+ ],
+ "resumo": "76 fontes verificadas: 70 confirmadas, 6 bloqueadas, 0 corrigidas, 0 derrubadas. CPU-Z: os 20 valores do Comptoir (chart 1270) batem com os dados do gráfico; Sina e SMZDM (12490F), LanOC (13900K, 13600K), AUTOBUY (13600K) e SMZDM (14700K) confirmados. A data do AUTOBUY deve ser 2022-10-20 (o Codex pôs a data de acesso); a data do XFastest também é de acesso. Bloqueadas (HTTP 403 ou recusa da ferramenta, nada contornado): XFastest 13700K, Overclocking.com 13500/13400F, PTT/imgur 12100. FurMark: as 38 páginas do GPU Magick conferem o score, FurMark (GL) OpenGL 1920x1080 60 s, a iGPU como renderer e o modelo exato da CPU (respeitado o crawl-delay de 10 s). Fichas: 20 modelos conferidos no intel.com sem nenhuma divergência (inclusive TjMax 90 °C do 12900KS e 110 W do 13100F). Lacunas: com novas fontes contáveis, 13600K fica com 3 fontes (AUTOBUY, LanOC, Comptoir) e 13900K com 2 (LanOC, Comptoir); 13700K e 14700K ganham Comptoir; 14900K e 14600K ganham Comptoir mais LanOC (setup do LanOC não documentado, ver nota); 12900K e 12600K ganham LanOC. Sem nenhuma fonte contável achada (versão 17.01.64 confirmada e configuração de fábrica): i3-12100F, i5-12400 (só FurMark), i5-12600KF, i7-12700F, i3-13100F, i5-13400F (só a do Overclocking.com, bloqueada), i7-13700F, i5-14400F, i7-14700F; 12400F e 12700K seguem só com o Comptoir. Artigos chineses com números (ZOL 13400F, SMZDM 14400F) não declaram a versão do bench nem a configuração, por isso foram registrados como não contáveis. O CPU-Z Validator só tem envios de usuários sem configuração conhecida, então não foi usado. As retestagens de 12ª geração do próprio Comptoir nos charts 1389/1503 (por exemplo 12900K 818/11302, 12400F 682/5002) são do mesmo veículo e não contam como fonte independente."
+}

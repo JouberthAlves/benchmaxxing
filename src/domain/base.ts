@@ -38,7 +38,12 @@ interface PecaBaseComum<M extends IdMetrica> {
   metricas: Partial<Record<M, MetricaBase>>;
 }
 
+/**
+ * v1.0.0: um processador da base. Os Ryzen só entram com CPU-Z; os Intel entram todos (as métricas podem
+ * faltar: sem `cpuzSingle`/`cpuzMulti`, a nota usa só o que a rodada mediu e a linha "vs média" some).
+ */
 export interface PecaBaseCpu extends PecaBaseComum<IdMetricaCpu> {
+  /** "AM4", "AM5", "LGA1700", "LGA1151 v2"…; vazio quando a ficha não diz; "FCBGA…" = soldado na placa. */
   soquete: string;
   nucleos: number;
   threads: number;
@@ -46,7 +51,7 @@ export interface PecaBaseCpu extends PecaBaseComum<IdMetricaCpu> {
   tjmaxC?: number;
   /** TDP oficial, em W. */
   tdpW?: number;
-  /** A iGPU da base deste CPU, quando ele tem uma com medição. */
+  /** A iGPU da base deste CPU: nos Ryzen, quando ela tem medição; nos Intel (v1.0.0), sempre que o CPU tem iGPU. */
   igpuId?: string;
   threadripper?: true;
 }
@@ -66,8 +71,9 @@ export interface PecaBaseGpu extends PecaBaseComum<IdMetricaGpu> {
   amostra?: number;
 }
 
+/** Vídeo integrado, um por CPU ("Radeon Vega 7 (Ryzen 5 5600G)", v1.0.0: "Intel UHD Graphics 730 (Core i5-12400)"). */
 export interface PecaBaseIgpu extends PecaBaseComum<IdMetricaGpu> {
-  /** Nome do CPU ("Ryzen 5 5600G"). */
+  /** Nome do CPU ("Ryzen 5 5600G", "Core i5-12400"). */
   cpu: string;
   /** Mediana do grupo de 1 pente (a métrica `furmark` é a do grupo de 2 pentes). */
   umPente?: number;
@@ -264,6 +270,14 @@ export function discoPorId(id: string | undefined, base: BaseDePecas = BASE): Pe
 /** As peças que a busca do Meu PC oferece: CPUs; placas de vídeo e iGPUs; discos (sem as linhas "Classe …"). */
 export function cpusDaBase(base: BaseDePecas = BASE): readonly PecaBaseCpu[] {
   return base.cpus;
+}
+
+/**
+ * v1.0.0: o processador sai da placa e outro do mesmo soquete entra? Não quando ele é soldado (BGA:
+ * Celeron J, Core "B", Kaby Lake-G) ou a ficha não diz o soquete.
+ */
+export function soqueteTrocavel(soquete: string): boolean {
+  return soquete.trim() !== '' && !/^FCBGA/i.test(soquete.trim());
 }
 
 export function gpusDaBase(base: BaseDePecas = BASE): readonly (PecaBaseGpu | PecaBaseIgpu)[] {

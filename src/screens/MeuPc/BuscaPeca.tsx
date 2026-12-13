@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoTexto } from '../../components/Campo';
 import { BASE, cpusDaBase, discosDaBase, gpusDaBase, type PecaDaBase } from '../../domain/base';
-import { detalheDaPecaBase, pecasSimilares } from '../../domain/pecas';
+import { buscarNaBase, detalheDaPecaBase, pecasSimilares } from '../../domain/pecas';
 
 /** As peças que têm busca na base (v0.9.0): placa-mãe, RAM e fonte são digitadas. */
 export type TipoBusca = 'cpu' | 'gpu' | 'armazenamento';
@@ -23,17 +23,8 @@ interface Props {
   aoEscolher: (peca: PecaDaBase) => void;
 }
 
-/** Quantas peças a lista mostra de uma vez (a base tem perto de 100 de cada tipo). */
+/** Quantas peças a lista mostra de uma vez (a base tem centenas de processadores desde a v1.0.0). */
 const MAX_LISTA = 25;
-
-function normalizarBusca(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function pecasDoTipo(tipo: TipoBusca): readonly PecaDaBase[] {
   if (tipo === 'cpu') return cpusDaBase();
@@ -47,10 +38,7 @@ export function BuscaPeca({ id, tipo, rotuloTipo, atual, foraDaBase = false, ref
   const [verSimilares, setVerSimilares] = useState(false);
 
   const daBase = pecasDoTipo(tipo);
-  const termo = normalizarBusca(busca);
-  const achadas = termo
-    ? daBase.filter((p) => normalizarBusca(`${p.nome} ${detalheDaPecaBase(p)} ${p.apelidos.join(' ')}`).includes(termo))
-    : daBase;
+  const achadas = buscarNaBase(daBase, busca);
   const parecidas = pecasSimilares(daBase, atual?.baseId, referencia);
   const contagem =
     achadas.length === 0

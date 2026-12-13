@@ -1,9 +1,11 @@
 /**
  * v0.14.0: os candidatos de upgrade que o app calcula da base de peças (a IA só escolhe um, pelo id):
- * processador do mesmo soquete com nota maior; placa de vídeo com nota maior que cabe na fonte; disco
+ * processador do mesmo soquete com nota maior (v1.0.0: AMD ou Intel, pelo soquete; "LGA1151" e
+ * "LGA1151 v2" não se misturam; no LGA1200, a 11ª geração para quem tem 10ª vai com o aviso da placa
+ * H410/B460); placa de vídeo com nota maior que cabe na fonte; disco
  * NVMe se o atual for SATA ou HD; RAM em dois pentes se está em um. Só no renderer (usa a base).
  */
-import { BASE, discosDaBase, type BaseDePecas, type PecaBaseDisco } from '../base';
+import { BASE, discosDaBase, soqueteTrocavel, type BaseDePecas, type PecaBaseCpu, type PecaBaseDisco } from '../base';
 import { notaArmazenamento, notaCpu, notaGpu, pecasNaBase } from '../nota';
 import type { Perfil } from '../tipos';
 import type { CandidatoUpgrade } from './pedido';
@@ -32,6 +34,21 @@ function ganho(nova: number, atual: number): string {
   return `+${fmtInteiro.format(Math.round((nova / atual - 1) * 100))}%`;
 }
 
+/** v1.0.0: 11ª geração Intel (Rocket Lake), pelo nome da base ("Core i9-11900K"). */
+const ONZE_GERACAO = /-11\d{3}/;
+
+/**
+ * v1.0.0: no LGA1200 a 10ª geração (Comet Lake) vai em placa H410/B460, onde a 11ª (Rocket Lake) não liga;
+ * a base não sabe o chipset Intel, então o motivo do candidato de 11ª avisa. O contrário (10ª numa placa
+ * 500) vale.
+ */
+export const AVISO_ONZE_EM_PLACA_400 = 'A 11ª geração não liga em placa H410/B460; Z490/H470 precisam de BIOS atualizada.';
+
+/** v1.0.0: o processador tem os dois números do CPU-Z na base (a nota pela base precisa dos dois). */
+function temCpuZ(c: PecaBaseCpu): boolean {
+  return c.metricas.cpuzSingle !== undefined && c.metricas.cpuzMulti !== undefined;
+}
+
 function melhores<T>(lista: readonly T[], nota: (x: T) => number): { peca: T; nota: number }[] {
   return lista
     .map((peca) => ({ peca, nota: nota(peca) }))
@@ -48,20 +65,29 @@ export function candidatosDeUpgrade(perfil: Pick<Perfil, 'specs'>, base: BaseDeP
   const naBase = pecasNaBase(s, base);
   const saida: CandidatoUpgrade[] = [];
 
-  // Processador do mesmo soquete com nota maior (Threadripper só pra quem já tem um).
+  // Processador do mesmo soquete com nota maior (Threadripper só pra quem já tem um). v1.0.0: só entre
+  // processadores com o CPU-Z na base (sem ele não há nota pra comparar) e só em soquete de verdade
+  // (processador soldado, BGA, não se troca; ficha sem soquete também não).
   const cpu = naBase.cpu;
-  if (cpu) {
+  if (cpu && temCpuZ(cpu) && soqueteTrocavel(cpu.soquete)) {
     const notaDe = (c: typeof cpu) => notaCpu({ cpu: c, modelo: c.nome, build: true }, base).nota;
     const atual = notaDe(cpu);
     const opcoes = base.cpus.filter(
-      (c) => c.id !== cpu.id && c.soquete === cpu.soquete && (!c.threadripper || cpu.threadripper) && notaDe(c) >= atual * GANHO_MINIMO,
+      (c) =>
+        c.id !== cpu.id &&
+        temCpuZ(c) &&
+        c.soquete === cpu.soquete &&
+        (!c.threadripper || cpu.threadripper) &&
+        notaDe(c) >= atual * GANHO_MINIMO,
     );
+    const dezEmLga1200 = cpu.soquete === 'LGA1200' && !ONZE_GERACAO.test(cpu.nome);
     for (const { peca, nota } of melhores(opcoes, notaDe)) {
+      const aviso = dezEmLga1200 && ONZE_GERACAO.test(peca.nome) ? ` ${AVISO_ONZE_EM_PLACA_400}` : '';
       saida.push({
         id: peca.id,
         tipo: 'cpu',
         nome: peca.nome,
-        motivo: `Mesmo soquete (${cpu.soquete}): nota de processador ${fmtInteiro.format(nota)} contra ${fmtInteiro.format(atual)} do ${cpu.nome} (${ganho(nota, atual)}).`,
+        motivo: `Mesmo soquete (${cpu.soquete}): nota de processador ${fmtInteiro.format(nota)} contra ${fmtInteiro.format(atual)} do ${cpu.nome} (${ganho(nota, atual)}).${aviso}`,
       });
     }
   }
@@ -83,7 +109,13 @@ export function candidatosDeUpgrade(perfil: Pick<Perfil, 'specs'>, base: BaseDeP
     );
     for (const { peca, nota } of melhores(opcoes, notaDe)) {
       const consumo = tdp + (peca.tbpW ?? 0) + RESTO_DO_PC_W;
-      const contra = naBase.gpu ? ` contra ${fmtInteiro.format(atual)} da ${naBase.gpu.nome} (${ganho(nota, atual)})` : ' (hoje o PC usa o vídeo integrado)';
+      // v1.0.0: sem a nota atual (vídeo, integrado ou não, sem FurMark na base), sem "contra 0 (+∞%)".
+      const contra =
+        naBase.gpu && atual > 0
+          ? ` contra ${fmtInteiro.format(atual)} da ${naBase.gpu.nome} (${ganho(nota, atual)})`
+          : naBase.semPlacaDeVideo
+            ? ' (hoje o PC usa o vídeo integrado)'
+            : ` (a ${naBase.gpu?.nome ?? 'placa atual'} não tem FurMark 2 na base para comparar)`;
       saida.push({
         id: peca.id,
         tipo: 'gpu',

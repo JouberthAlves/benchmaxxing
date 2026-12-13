@@ -1,0 +1,759 @@
+{
+  "geracao": "intel-ultra",
+  "dataPesquisa": "2026-12-13",
+  "cpus": [
+    {
+      "nome": "Core Ultra 9 285T",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 9 285T",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 16,
+      "threads": 24,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 112,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241059/intel-core-ultra-9-processor-285t-36m-cache-up-to-5-40-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/404640. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews, CPU-Monkey, NanoReview ou YouTube. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 9 285K",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 16,
+      "threads": 24,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 250,
+      "igpu": "Intel Graphics",
+      "lancamento": "2024-10",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 898,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://q9.itc.cn/images01/20260323/de7dda8e65814feeb85054a3703d1bd8.jpeg",
+            "fonte": "CPUID via Sohu",
+            "data": "2026-03-23",
+            "valor": 898,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Referência interna do CPU-Z 2.19.0 x64, linha Reference. BIOS e memória da referência não informadas. Configuração de fábrica não verificável independentemente."
+          }
+        ]
+      },
+      "cpuzMulti": {
+        "mediana": 18855,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://q9.itc.cn/images01/20260323/de7dda8e65814feeb85054a3703d1bd8.jpeg",
+            "fonte": "CPUID via Sohu",
+            "data": "2026-03-23",
+            "valor": 18855,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Referência interna do CPU-Z 2.19.0 x64, linha Reference, 24C/24T. BIOS e memória da referência não informadas. Configuração de fábrica não verificável independentemente."
+          }
+        ]
+      },
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3523303. Lançamento confirmado pela Intel em https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf#page=44. A referência CPUID aparece em duas capturas do mesmo artigo https://www.sohu.com/a/1000201356_596879 e foi contada uma vez. Excluídos testes com amostras de engenharia e XMP-8000. Sem FurMark 2 compatível para a iGPU no GPU Magick ou YouTube."
+    },
+    {
+      "nome": "Core Ultra 9 285",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 9 285",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 16,
+      "threads": 24,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 182,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3514166. Intel informa apenas o trimestre na ficha individual. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 270K Plus",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 16,
+      "threads": 24,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 7200}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 250,
+      "igpu": "Intel Graphics",
+      "lancamento": "2026-03",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 913,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://znyj.ofweek.com/news/2026-03/ART-12300-8330-30683595.html",
+            "fonte": "OFweek",
+            "data": "2026-12-13",
+            "valor": 913,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Data de acesso. Intel Default Settings, XMP DDR5-7200 C34, APO e iBOT ativos. A publicação distingue 17.01.64 de 19.01.64 AVX2."
+          }
+        ]
+      },
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": {
+        "mediana": 1247.5,
+        "nFontes": 2,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://www.gpumagick.com/scores/3503035",
+            "fonte": "GPU Magick / Achim",
+            "data": "2026-12-08",
+            "valor": 1453,
+            "versaoBench": "2.11.0.4",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 1043-88EF. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          },
+          {
+            "url": "https://www.gpumagick.com/scores/3438176",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2026-11-23",
+            "valor": 1042,
+            "versaoBench": "2.10.2.0",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 1462-7E42. Uso máximo registrado de 14%, resultado sujeito a investigação."
+          }
+        ]
+      },
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome confirmado no registro 3503035. Lançamento em https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-announces-new-intel-core-ultra-200s-plus-series-desktop-processors.html. Multi indisponível no texto da OFweek e gráfico inacessível. Outros testes encontrados em Sohu e AUTOBUY usam kits DDR5-8000. FurMark com subsistemas distintos, independência dos autores incerta."
+    },
+    {
+      "nome": "Core Ultra 7 265T",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 265T",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 112,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241065/intel-core-ultra-7-processor-265t-30m-cache-up-to-5-30-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://gpumagick.com/scores/3485576. Intel informa apenas o trimestre. O Validator https://valid.x86.fr/bench/03pfqi/1 indica x64 - 2017.1, sem confirmação literal de 17.01.64 ou configuração de fábrica. Sem resultado elegível em reviews e agregadores. O registro GPU Magick usa GPU dedicada NVIDIA."
+    },
+    {
+      "nome": "Core Ultra 7 265KF",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 265KF",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 250,
+      "igpu": null,
+      "lancamento": "2024-10",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 880.7,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://q7.itc.cn/images01/20250509/3e4924024f17439b820f43d11152905a.jpeg",
+            "fonte": "如风飞天虎 / Sohu",
+            "data": "2025-05-09",
+            "valor": 880.7,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "CPU-Z 2.14.0 x64, DDR5-5600 padrão, antes dos ajustes no BIOS. A legenda diverge da captura. Foi utilizado o valor visível na tela. Artigo em https://www.sohu.com/a/893676151_266700."
+          }
+        ]
+      },
+      "cpuzMulti": {
+        "mediana": 15575,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://q7.itc.cn/images01/20250509/3e4924024f17439b820f43d11152905a.jpeg",
+            "fonte": "如风飞天虎 / Sohu",
+            "data": "2025-05-09",
+            "valor": 15575,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "CPU-Z 2.14.0 x64, DDR5-5600 padrão, antes dos ajustes no BIOS. Artigo em https://www.sohu.com/a/893676151_266700."
+          }
+        ]
+      },
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/575919. Lançamento em https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf#page=44. Republicação do teste no PConline contabilizada uma única vez. Modelo KF sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 265K",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 250,
+      "igpu": "Intel Graphics",
+      "lancamento": "2024-10",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3483188. Lançamento em https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf#page=44. Buscas no Validator, AUTOBUY, PC Unboxing, Zhihu e Overclocking.com. Excluídos testes com amostra de engenharia ou perfil de memória não comprovado. Registro https://www.gpumagick.com/scores/3460395 usa 3840x2160. Sem FurMark compatível no GPU Magick e YouTube."
+    },
+    {
+      "nome": "Core Ultra 7 265F",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 265F",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 182,
+      "igpu": null,
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241064/intel-core-ultra-7-processor-265f-30m-cache-up-to-5-30-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/671000. Intel informa apenas o trimestre. Análise de um MSI Trident AS em https://www.sohu.com/a/1034796907_473110 apresenta CPU-Z, mas a versão do benchmark não foi confirmada. Sem outra medição elegível no Validator, reviews ou agregadores. Modelo F sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 7 265",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 265",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 182,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241068/intel-core-ultra-7-processor-265-30m-cache-up-to-5-30-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": {
+        "mediana": 1711,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://www.gpumagick.com/scores/3470254",
+            "fonte": "GPU Magick / david",
+            "data": "2026-11-30",
+            "valor": 1711,
+            "versaoBench": "2.11.0.4",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 1028-D01. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          }
+        ]
+      },
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome confirmado no registro 3470254. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Repetições do FurMark no mesmo subsistema foram excluídas."
+    },
+    {
+      "nome": "Core Ultra 7 260K",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 7 260K",
+      "soquete": "LGA1851",
+      "nucleosP": 8,
+      "nucleosE": 12,
+      "threads": 20,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 250,
+      "igpu": "Intel Graphics",
+      "lancamento": "2026-Q3",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245690/intel-core-ultra-7-processor-260k-30m-cache-up-to-5-40-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e PassMark consultados em 2026-12-13. Identificação pelo campo Other names em https://test.cpubenchmark.net/cpu.php?cpu=Intel+Core+Ultra+7+260K&id=7617, sem captura direta do Windows. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 250KF Plus",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 250KF Plus",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 12,
+      "threads": 18,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 7200}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 159,
+      "igpu": null,
+      "lancamento": "2026-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3523564. Intel informa apenas o trimestre para este SKU. Validator https://valid.x86.fr/bench/cm3afl/1 indica x64 - 2017.1, sem confirmação literal de 17.01.64 ou configuração de fábrica. Sem evidência adicional elegível em reviews e agregadores. Modelo KF sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 250K Plus",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 12,
+      "threads": 18,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 7200}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 159,
+      "igpu": "Intel Graphics",
+      "lancamento": "2026-03",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 847,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://znyj.ofweek.com/news/2026-03/ART-12300-8330-30683595.html",
+            "fonte": "OFweek",
+            "data": "2026-12-13",
+            "valor": 847,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Data de acesso. Intel Default Settings, XMP DDR5-7200 C34, APO e iBOT ativos. A publicação distingue 17.01.64 de 19.01.64 AVX2."
+          }
+        ]
+      },
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3524026. Lançamento em https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-announces-new-intel-core-ultra-200s-plus-series-desktop-processors.html. Multi indisponível no texto da OFweek e gráfico inacessível. Outros testes sem perfil de memória comum confirmado. Registro https://www.gpumagick.com/scores/3445377 usa 2560x1440. Sem FurMark compatível no GPU Magick e YouTube."
+    },
+    {
+      "nome": "Core Ultra 5 245T",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 245T",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 114,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241874/intel-core-ultra-5-processor-245t-24m-cache-up-to-5-10-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/v7/gpu/188923. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 245KF",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 245KF",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 159,
+      "igpu": null,
+      "lancamento": "2024-10",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/667332. Lançamento em https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf#page=44. Sem medição elegível no Validator, reviews e agregadores. PC Unboxing https://pcunboxing.com/intel-core-ultra-200s/ utilizou amostra de engenharia e XMP-8000. Modelo KF sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 245K",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 125,
+      "tdpTurboW": 159,
+      "igpu": "Intel Graphics",
+      "lancamento": "2024-10",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 857.2,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+            "fonte": "AUTOBUY",
+            "data": "2026-12-13",
+            "valor": 857.2,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Data de acesso. Captura à direita, BIOS padrão e XMP DDR5-6400. Artigo em https://www.autobuy.tw/article_253d53."
+          }
+        ]
+      },
+      "cpuzMulti": {
+        "mediana": 10905.7,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+            "fonte": "AUTOBUY",
+            "data": "2026-12-13",
+            "valor": 10905.7,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "Data de acesso. Captura à direita, BIOS padrão e XMP DDR5-6400. Artigo em https://www.autobuy.tw/article_253d53."
+          }
+        ]
+      },
+      "furmarkIgpu": {
+        "mediana": 1361,
+        "nFontes": 2,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://gpumagick.com/scores/1489318",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2025-08-18",
+            "valor": 1277,
+            "versaoBench": "2.9.0.0",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 1458-D000. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          },
+          {
+            "url": "https://gpumagick.com/scores/3423550",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2026-11-20",
+            "valor": 1445,
+            "versaoBench": "2.10.2.0",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 8086-2212. Uso máximo registrado de 14%, resultado sujeito a investigação."
+          }
+        ]
+      },
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome confirmado no registro 3423550. Lançamento em https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf#page=44. Excluído teste PC Unboxing com amostra de engenharia. No FurMark foram considerados dois subsistemas distintos. Autores anônimos, independência pessoal não comprovada."
+    },
+    {
+      "nome": "Core Ultra 5 245",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 245",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241876/intel-core-ultra-5-processor-245-24m-cache-up-to-5-10-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://www.gpumagick.com/scores/3480462. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Registro https://www.gpumagick.com/scores/3437575 utiliza Knot VK. Sem FurMark OpenGL compatível no GPU Magick e YouTube."
+    },
+    {
+      "nome": "Core Ultra 5 235TA",
+      "nomeWindows": null,
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 114,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q3",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/243757/intel-core-ultra-5-processor-235ta-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK consultado em 2026-12-13. Modelo classificado pela Intel como Desktop. Nome Windows não confirmado no Geekbench, GPU Magick ou PassMark. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 235T",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 235T",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 114,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241872/intel-core-ultra-5-processor-235t-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/388524. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 235A",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 235A",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q3",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/243758/intel-core-ultra-5-processor-235a-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e PassMark consultados em 2026-12-13. Identificação pelo campo Other names em https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+Ultra+5+235A&id=7303, sem captura direta do Windows. Intel classifica o modelo como Desktop e informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 235",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 235",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 8,
+      "threads": 14,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241674/intel-core-ultra-5-processor-235-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": {
+        "mediana": 1453,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://www.gpumagick.com/scores/3454191",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2026-11-27",
+            "valor": 1453,
+            "versaoBench": "2.10.2.0",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 103C-8D3C. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          }
+        ]
+      },
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome confirmado no registro 3454191. Intel informa apenas o trimestre. O teste 17.01.64 em https://pcunboxing.com/wp-content/uploads/Intel-Core-Ultra-5-235-5.jpg mostra uma amostra de engenharia. Sem outra medição elegível no Validator, reviews ou agregadores."
+    },
+    {
+      "nome": "Core Ultra 5 230F",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 230F",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 4,
+      "threads": 10,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": null,
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241875/intel-core-ultra-5-processor-230f-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome em https://gpumagick.com/scores/3523508. Modelo regional chinês. Intel informa apenas o trimestre. Testes em https://www.ithome.com/0/835/441.htm e https://www.ithome.com/0/884/208.htm sem confirmação da versão do benchmark. Validator https://valid.x86.fr/bench/w8av0a sem comprovação suficiente da configuração. Modelo F sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 5 225T",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 225T",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 4,
+      "threads": 10,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 35,
+      "tdpTurboW": 114,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241870/intel-core-ultra-5-processor-225t-20m-cache-up-to-4-90-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/v6/cpu/18981517. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da iGPU no GPU Magick."
+    },
+    {
+      "nome": "Core Ultra 5 225F",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 225F",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 4,
+      "threads": 10,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": null,
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
+      "cpuzSingle": {
+        "mediana": 753.9,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://playday.one/2026/06/22/ibuypower-slate-gaming-desktop-sbi5i5701-review/2/",
+            "fonte": "DayOne",
+            "data": "2026-06-22",
+            "valor": 753.9,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "PC pronto iBUYPOWER Slate, coluna Balanced, DDR5-4800 de fábrica em canal único. A tabela repete valores na linha beta. Considerada somente a linha 17.01.64."
+          }
+        ]
+      },
+      "cpuzMulti": {
+        "mediana": 7238.5,
+        "nFontes": 1,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://playday.one/2026/06/22/ibuypower-slate-gaming-desktop-sbi5i5701-review/2/",
+            "fonte": "DayOne",
+            "data": "2026-06-22",
+            "valor": 7238.5,
+            "versaoBench": "17.01.64",
+            "versaoConfirmada": true,
+            "observacao": "PC pronto iBUYPOWER Slate, coluna Balanced, DDR5-4800 de fábrica em canal único. A tabela repete valores na linha beta. Considerada somente a linha 17.01.64."
+          }
+        ]
+      },
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/ai/v1/666155. Intel informa apenas o trimestre. Configuração do PC em https://playday.one/2026/06/22/ibuypower-slate-gaming-desktop-sbi5i5701-review/. Outros testes encontrados em SMZDM e Sohu sem comprovação da versão ou configuração padrão. Modelo F sem vídeo integrado."
+    },
+    {
+      "nome": "Core Ultra 5 225",
+      "nomeWindows": "Intel(R) Core(TM) Ultra 5 225",
+      "soquete": "LGA1851",
+      "nucleosP": 6,
+      "nucleosE": 4,
+      "threads": 10,
+      "memoria": [{"tipo": "DDR5", "mtsMax": 6400}],
+      "tjmaxC": 105,
+      "tdpBaseW": 65,
+      "tdpTurboW": 121,
+      "igpu": "Intel Graphics",
+      "lancamento": "2025-Q1",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": {
+        "mediana": 802.5,
+        "nFontes": 2,
+        "estimativa": true,
+        "fontes": [
+          {
+            "url": "https://www.gpumagick.com/scores/3438034",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2026-11-23",
+            "valor": 801,
+            "versaoBench": "2.11.0.4",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 1025-200F. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          },
+          {
+            "url": "https://gpumagick.com/scores/3445685",
+            "fonte": "GPU Magick / anonymous",
+            "data": "2026-11-25",
+            "valor": 804,
+            "versaoBench": "2.11.0.4",
+            "versaoConfirmada": true,
+            "observacao": "FurMark (GL), OpenGL 1920x1080, 60 segundos, Intel(R) Graphics. SUB 103C-8D14. Registro consultado pelo conteúdo indexado, sem reabertura direta."
+          }
+        ]
+      },
+      "observacao": "Intel ARK e GPU Magick Windows consultados em 2026-12-13. Nome confirmado no registro 3445685. Intel informa apenas o trimestre. Teste em https://pcunboxing.com/wp-content/uploads/Intel-Core-Ultra-5-225-1.jpg identificado como amostra de engenharia. Sem outra medição elegível no Validator, reviews e agregadores. FurMark em dois subsistemas distintos, autores anônimos e independência pessoal não comprovada."
+    },
+    {
+      "nome": "Core 5 120F",
+      "nomeWindows": "Intel(R) Core(TM) 5 120F",
+      "soquete": "LGA1700",
+      "nucleosP": 6,
+      "nucleosE": 0,
+      "threads": 12,
+      "memoria": [
+        {"tipo": "DDR4", "mtsMax": 3200},
+        {"tipo": "DDR5", "mtsMax": 4800}
+      ],
+      "tjmaxC": 100,
+      "tdpBaseW": 65,
+      "tdpTurboW": 110,
+      "igpu": null,
+      "lancamento": "2025-Q3",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245111/intel-core-5-processor-120f-18m-cache-up-to-4-50-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e PassMark consultados em 2026-12-13. Identificação pelo campo Other names em https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+5+120, sem captura direta do Windows. Incluído por ser uma linha Raptor Lake de desktop lançada depois dos 200S. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Modelo F sem vídeo integrado."
+    },
+    {
+      "nome": "Core 5 120",
+      "nomeWindows": "Intel(R) Core(TM) 5 120",
+      "soquete": "LGA1700",
+      "nucleosP": 6,
+      "nucleosE": 0,
+      "threads": 12,
+      "memoria": [
+        {"tipo": "DDR4", "mtsMax": 3200},
+        {"tipo": "DDR5", "mtsMax": 4800}
+      ],
+      "tjmaxC": 100,
+      "tdpBaseW": 65,
+      "tdpTurboW": 110,
+      "igpu": "Intel UHD Graphics 730",
+      "lancamento": "2025-Q3",
+      "fichaUrl": "https://www.intel.com/content/www/us/en/products/sku/245112/intel-core-5-processor-120-18m-cache-up-to-4-50-ghz/specifications.html",
+      "cpuzSingle": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "cpuzMulti": {"mediana": null, "nFontes": 0, "estimativa": true, "fontes": []},
+      "furmarkIgpu": null,
+      "observacao": "Intel ARK e Geekbench Windows consultados em 2026-12-13. Nome em https://browser.geekbench.com/v6/cpu/15977849. Incluído por ser uma linha Raptor Lake de desktop lançada depois dos 200S. Intel informa apenas o trimestre. Sem CPU-Z 17.01.64 de fábrica verificável no Validator, reviews ou agregadores. Sem FurMark 2 OpenGL 1080p da UHD Graphics 730 associado especificamente a este processador no GPU Magick."
+    }
+  ],
+  "naoEncontrados": []
+}

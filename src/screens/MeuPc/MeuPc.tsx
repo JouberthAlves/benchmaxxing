@@ -8,7 +8,7 @@ import { mediasDoPerfil, referenciasDoPerfil, ultimaRodada } from '../../data/de
 import { CERTIFICACOES } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
 import { descricaoJogo } from '../../domain/jogos';
-import { chipsetDaPlaca, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
+import { chipsetDaPlaca, processadorIntel, TEXTO_PLACA_INTEL, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
@@ -57,7 +57,9 @@ function itensDe(
   medias: ReturnType<typeof mediasDoPerfil>,
   referencias: ReturnType<typeof referenciasDoPerfil>,
 ): ItemPc[] {
-  const chipset = chipsetDaPlaca(s.placa);
+  // v1.0.0: a lista de chipsets é só AMD; num PC Intel a placa fica sem nota e sem o Select.
+  const intel = processadorIntel(s.cpu);
+  const chipset = intel ? null : chipsetDaPlaca(s.placa);
   return [
     {
       chave: 'cpu',
@@ -87,9 +89,9 @@ function itensDe(
       edicao: 'placa',
       rotulo: 'Placa-mãe',
       nome: s.placa?.nome ?? 'Não sei',
-      detalhe: chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: escolha abaixo.',
+      detalhe: intel ? TEXTO_PLACA_INTEL : chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: escolha abaixo.',
       fora: false,
-      semChipset: !chipset,
+      semChipset: !intel && !chipset,
     },
     {
       chave: 'ram',
@@ -311,6 +313,7 @@ export function MeuPc() {
                     <EditarPlaca
                       id={idBusca}
                       atual={specs.placa}
+                      intel={processadorIntel(specs.cpu)}
                       aoEscolher={(placa) => {
                         mudarSpecs((s) => ({ ...s, placa }));
                         fecharEFocar(item.chave, anuncioDaPeca(item.rotulo, placa.nome));

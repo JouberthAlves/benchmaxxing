@@ -22,17 +22,19 @@ import {
   ORDEM_NOTA,
   PESOS,
   pecasNaBase,
+  processadorIntel,
   raiz,
   textoMedia,
+  TEXTO_PLACA_INTEL,
   TJMAX_PADRAO,
   type NotaDaRodada,
 } from '../nota';
 import type { LinhaMedia, NotaPeca, SpecsPerfil, TipoNota } from '../tipos';
 import { referenciaCpu, referenciaGpu } from './baseBlender';
+import { textoIgpuDaBase } from './suporte';
 import {
   BENCH_BLENDER,
   TEXTO_IGPU_FORA_DA_BASE,
-  TEXTO_IGPU_SEM_SUPORTE,
   VERSAO_BLENDER,
   type BaseBlender,
   type MedidasBlender,
@@ -345,8 +347,9 @@ export function notasDoPcBlender(
   let semSuporte: string | undefined;
   if (naBase.semPlacaDeVideo) {
     const id = naBase.gpu?.id;
-    // Os vídeos integrados da base são todos Vega; fora da base, o texto não afirma que é Vega.
-    const padrao = naBase.gpu ? TEXTO_IGPU_SEM_SUPORTE : TEXTO_IGPU_FORA_DA_BASE;
+    // Os vídeos integrados AMD da base são todos Vega; v1.0.0: os da Intel e o vídeo fora da base ficam
+    // com o texto que não afirma que o Blender não roda neles.
+    const padrao = naBase.gpu ? textoIgpuDaBase(naBase.gpu) : TEXTO_IGPU_FORA_DA_BASE;
     semSuporte = (id && Object.hasOwn(baseBlender.semSuporteGpu, id) ? baseBlender.semSuporteGpu[id] : undefined) ?? padrao;
   } else if (placa && Object.hasOwn(baseBlender.semSuporteGpu, placa.id)) {
     semSuporte = baseBlender.semSuporteGpu[placa.id];
@@ -389,7 +392,7 @@ export function notasDoPcBlender(
       semPlacaDeVideo: naBase.semPlacaDeVideo,
       build,
     }),
-    placa: notaPlaca(s.placa),
+    placa: notaPlaca(s.placa, { intel: processadorIntel(s.cpu, base) }),
     temperatura: build ? notaTemperaturaReferencia() : notaTemperaturaBlender({ pico: medidas.tempMaxCpu, cpu: naBase.cpu }),
   };
   return ORDEM_NOTA.map((t) => porTipo[t]);
@@ -409,7 +412,7 @@ function oQueFaltou(n: NotaPeca): string {
     case 'fonte':
       return n.selo === 'sem-dado' ? 'a fonte no Meu PC' : 'o consumo do HWiNFO';
     case 'placa':
-      return 'o chipset da placa';
+      return n.explicacao === TEXTO_PLACA_INTEL ? 'a nota da placa-mãe (chipsets Intel ainda sem nota)' : 'o chipset da placa';
     case 'ram':
       return 'a memória';
   }

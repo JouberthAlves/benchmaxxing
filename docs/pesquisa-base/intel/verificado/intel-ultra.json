@@ -1,0 +1,470 @@
+{
+  "geracao": "intel-ultra",
+  "verificacoes": [
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzSingle",
+      "url": "https://q9.itc.cn/images01/20260323/de7dda8e65814feeb85054a3703d1bd8.jpeg",
+      "valorCodex": 898,
+      "veredito": "confirmado",
+      "nota": "Imagem lida: CPU-Z 2.19.0, Version 17.01.64, linha Referência = Intel Core Ultra 9 285K (24C/24T), 898. É o valor de referência da CPUID (config. da CPUID não divulgada). O 'Este processador' da mesma captura é um Core Ultra 7 270K Plus (880.7 / 19236.9), sem artigo de origem localizado. A mesma referência 898/18855 aparece na captura da PChome (Tencent News 20260323A07S0400): é a mesma fonte, não conta duas vezes."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzMulti",
+      "url": "https://q9.itc.cn/images01/20260323/de7dda8e65814feeb85054a3703d1bd8.jpeg",
+      "valorCodex": 18855,
+      "veredito": "confirmado",
+      "nota": "Referência CPUID 285K dentro do CPU-Z 2.19.0, Version 17.01.64, multi 18855."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://znyj.ofweek.com/news/2026-03/ART-12300-8330-30683595.html",
+      "valorCodex": 913,
+      "veredito": "confirmado",
+      "nota": "O texto (GBK) diz 270K Plus 913 em 17.01.64 e 1453 em 19.01.64 AVX2. BIOS em Intel Default Settings com XMP ligado, ROG STRIX Z890-F, 32GB DDR5-7200 C34 (dentro da especificação 7200), APO e iBOT ligados. Multi não aparece no texto. O gráfico (mp.ofweek.com/...24132421329085.jpg) devolve HTTP 403: registrado como bloqueado, não contornado. O campo data do Codex (2026-12-13) é a data de acesso; artigo de 2026-03 (imagens enviadas em 2026-03-24)."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3503035",
+      "valorCodex": 1453,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.11.0.4, OpenGL, 1920x1080, 60000 ms, score 1453, Intel(R) Graphics, CPU Intel Core Ultra 7 270K Plus, 2026-12-08, usuário Achim. A página abriu normalmente."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3438176",
+      "valorCodex": 1042,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.10.2.0, OpenGL, 1920x1080, 60 s, score 1042 (17 FPS), Intel(R) Graphics 8086-7D67, 270K Plus, 2026-11-23, anônimo. Uso máximo de GPU registrado de 14%. O mesmo aparece no 245K 3423550, ambos com o driver 32.0.101.9033: provável falha do sensor, mas vale um peso menor."
+    },
+    {
+      "nome": "Core Ultra 7 265KF",
+      "campo": "cpuzSingle",
+      "url": "https://q7.itc.cn/images01/20250509/3e4924024f17439b820f43d11152905a.jpeg",
+      "valorCodex": 880.7,
+      "veredito": "confirmado",
+      "nota": "Imagem lida: CPU-Z 2.14.0, Version 17.01.64, Intel Core Ultra 7 265KF, single 880.7. O texto do artigo (sohu.com/a/893676151_266700) diz 860.7, mas a captura mostra 880.7. Captura antes do ajuste, memória padrão 5600. O artigo não informa o perfil de BIOS."
+    },
+    {
+      "nome": "Core Ultra 7 265KF",
+      "campo": "cpuzMulti",
+      "url": "https://q7.itc.cn/images01/20250509/3e4924024f17439b820f43d11152905a.jpeg",
+      "valorCodex": 15575,
+      "veredito": "confirmado",
+      "nota": "Mesma captura: multi 15575.0, 17.01.64, 265KF, antes do XMP/Game Boost (depois do ajuste: 890.3 / 16010.5, fora de fábrica)."
+    },
+    {
+      "nome": "Core Ultra 7 265",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3470254",
+      "valorCodex": 1711,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.11.0.4, OpenGL, 1920x1080, 60 s, score 1711 (28 FPS), Intel(R) Graphics 8086-7D67, Core Ultra 7 265, 2026-11-30, usuário david."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://znyj.ofweek.com/news/2026-03/ART-12300-8330-30683595.html",
+      "valorCodex": 847,
+      "veredito": "confirmado",
+      "nota": "O texto diz 250K Plus 847 (17.01.64) e 1350 (19.01.64 AVX2). Mesma bancada do 270K Plus: Intel Default, XMP DDR5-7200, APO e iBOT. Sem multi no texto. Gráfico com 403 (mp.ofweek.com)."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzSingle",
+      "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+      "valorCodex": 857.2,
+      "veredito": "confirmado",
+      "nota": "Imagem lida: CPU-Z 2.11.0, Version 17.01.64, Intel Core Ultra 5 245K, 857.2 (painel da direita). Artigo autobuy.tw/article_253d53: ASUS PRIME Z890P WIFI-CSM, BIOS padrão só com XMP DDR5-6400 (dentro da especificação), CPU de varejo ('正式市售')."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzMulti",
+      "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+      "valorCodex": 10905.7,
+      "veredito": "confirmado",
+      "nota": "Mesma captura: multi 10905.7, 17.01.64."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/1489318",
+      "valorCodex": 1277,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.9.0.0, OpenGL, 1920x1080, 60 s, score 1277 (21 FPS), Intel(R) Graphics 8086-7D67, 245K, 2025-08-18, uso máximo 100%, GPU até 1900 MHz."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3423550",
+      "valorCodex": 1445,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.10.2.0, OpenGL, 1920x1080, 60 s, score 1445 (24 FPS), 245K, 2026-11-20. Uso máximo de GPU registrado de 14% (driver 9033, igual ao 3438176)."
+    },
+    {
+      "nome": "Core Ultra 5 235",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3454191",
+      "valorCodex": 1453,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.10.2.0, OpenGL, 1920x1080, 60 s, score 1453, Core Ultra 5 235, 2026-11-27, uso máximo 100%."
+    },
+    {
+      "nome": "Core Ultra 5 225F",
+      "campo": "cpuzSingle",
+      "url": "https://playday.one/2026/06/22/ibuypower-slate-gaming-desktop-sbi5i5701-review/2/",
+      "valorCodex": 753.9,
+      "veredito": "confirmado",
+      "nota": "Tabela em texto (sem captura): 17.01.64 Balanced, single 753.9. Ressalva: a linha 19.01.64 (Beta) Balanced repete exatamente 753.9 / 7238.5, então há erro de transcrição numa das linhas (provavelmente na Beta, já que no Power Saving as duas diferem muito). Sistema pronto iBUYPOWER Slate, ASRock B860M-C, 1 pente TEAMGroup DDR5-4800 16GB em canal único (página 1). É de fábrica, mas pouco representativo do 225F."
+    },
+    {
+      "nome": "Core Ultra 5 225F",
+      "campo": "cpuzMulti",
+      "url": "https://playday.one/2026/06/22/ibuypower-slate-gaming-desktop-sbi5i5701-review/2/",
+      "valorCodex": 7238.5,
+      "veredito": "confirmado",
+      "nota": "Mesma tabela: 17.01.64 Balanced multi 7238.5. Mesma ressalva (linha Beta duplicada, canal único DDR5-4800)."
+    },
+    {
+      "nome": "Core Ultra 5 225",
+      "campo": "furmarkIgpu",
+      "url": "https://www.gpumagick.com/scores/3438034",
+      "valorCodex": 801,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.11.0.4, OpenGL, 1920x1080, 60 s, score 801 (13 FPS), Core Ultra 5 225, 2026-11-23, uso máximo 100%."
+    },
+    {
+      "nome": "Core Ultra 5 225",
+      "campo": "furmarkIgpu",
+      "url": "https://gpumagick.com/scores/3445685",
+      "valorCodex": 804,
+      "veredito": "confirmado",
+      "nota": "FurMark (GL) 2.11.0.4, OpenGL, 1920x1080, 60 s, score 804 (13 FPS), Core Ultra 5 225, 2026-11-25, uso máximo 100%."
+    }
+  ],
+  "fichas": [],
+  "novasFontes": [
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://img.ithome.com/newsuploadfiles/2026/3/bc8434ca-7060-4821-b06a-1577646f600b.png",
+      "fonte": "IT之家 (https://www.ithome.com/0/931/899.htm)",
+      "data": "2026-03-23",
+      "valor": 890.0,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.19.0, Version 17.01.64, 24T, Intel Core Ultra 7 270K Plus, 890.0. Modo Intel Default performance. O HWiNFO do artigo mostra DDR5-7200 CUDIMM (dentro da especificação). O texto cita uma placa Gigabyte Z890M e a captura uma MSI MAG B860M MORTAR."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://img.ithome.com/newsuploadfiles/2026/3/bc8434ca-7060-4821-b06a-1577646f600b.png",
+      "fonte": "IT之家 (https://www.ithome.com/0/931/899.htm)",
+      "data": "2026-03-23",
+      "valor": 19251.9,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 19251.9, Intel Default, DDR5-7200."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://inews.gtimg.com/news_bt/OQlTA-oeiAnZf9NRrf2H1KEL3wwbnPvgOESZIGZhHS2fAAA/641",
+      "fonte": "PChome电脑之家 via Tencent News (https://news.qq.com/rain/a/20260323A07S0400)",
+      "data": "2026-03-23",
+      "valor": 907.3,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.19.0, Version 17.01.64, 24T, 270K Plus, 907.3 (referência 285K 898). BIOS Default, ROG STRIX Z890-A GAMING WIFI S, G.SKILL DDR5-7200 16GBx2 (dentro da especificação)."
+    },
+    {
+      "nome": "Core Ultra 7 270K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://inews.gtimg.com/news_bt/OQlTA-oeiAnZf9NRrf2H1KEL3wwbnPvgOESZIGZhHS2fAAA/641",
+      "fonte": "PChome电脑之家 via Tencent News (https://news.qq.com/rain/a/20260323A07S0400)",
+      "data": "2026-03-23",
+      "valor": 19095.8,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 19095.8 (referência 285K 18855)."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://img.ithome.com/newsuploadfiles/2026/3/94f19d00-30ff-48ae-bbe2-79fb0fee7442.png",
+      "fonte": "IT之家 (https://www.ithome.com/0/931/902.htm)",
+      "data": "2026-03-23",
+      "valor": 851.4,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.19.0, Version 17.01.64, 18T, Intel Core Ultra 5 250K Plus, 851.4. Intel Default performance, MSI MAG B860M MORTAR WIFI. Kit de memória não declarado no texto."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://img.ithome.com/newsuploadfiles/2026/3/94f19d00-30ff-48ae-bbe2-79fb0fee7442.png",
+      "fonte": "IT之家 (https://www.ithome.com/0/931/902.htm)",
+      "data": "2026-03-23",
+      "valor": 13890.0,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 13890.0."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://newbbs-fd.zol-img.com.cn/t_s1000x1000/g8/M00/0D/08/ChMkLWnCk4WIc0JdAAIG9VsX96oAAH2NQLwU84AAgcN265.jpg",
+      "fonte": "ZOL fórum / wewalk (https://m.zol.com.cn/diybbs/d34433_263250.html)",
+      "data": "2026-03-24",
+      "valor": 831.5,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.19.0, Version 17.01.64, todos os núcleos (18T), 250K Plus, 831.5 (a referência na tela é o Ryzen 5 9600X, ignorada). Gigabyte Z890M AORUS ELITE WIFI7 ICE, DDR5-7200 C34-44-44-108, frequências de fábrica segundo o post."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://newbbs-fd.zol-img.com.cn/t_s1000x1000/g8/M00/0D/08/ChMkLWnCk4WIc0JdAAIG9VsX96oAAH2NQLwU84AAgcN265.jpg",
+      "fonte": "ZOL fórum / wewalk (https://m.zol.com.cn/diybbs/d34433_263250.html)",
+      "data": "2026-03-24",
+      "valor": 13728.7,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 13728.7 com todos os núcleos (a mesma imagem tem rodadas só P-core e só E-core, que não servem)."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzSingle",
+      "url": "https://newbbs-fd.zol-img.com.cn/t_s1000x1000/g8/M00/0E/0C/ChMkLWnLzzCISCnhAAGUeQDEaJ0AAH7KgMA4SAAAZSR359.jpg",
+      "fonte": "ZOL fórum (https://m.zol.com.cn/diybbs/d231_888254.html)",
+      "data": "2026-03-31",
+      "valor": 843.1,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.19.0, Version 17.01.64, 18T, 250K Plus, 843.1. MSI MPG Z890 EDGE TI WIFI, ZADAK SPARK DDR5-7200 2x16GB com XMP. Perfil de BIOS não declarado. Autor não identificado."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://newbbs-fd.zol-img.com.cn/t_s1000x1000/g8/M00/0E/0C/ChMkLWnLzzCISCnhAAGUeQDEaJ0AAH7KgMA4SAAAZSR359.jpg",
+      "fonte": "ZOL fórum (https://m.zol.com.cn/diybbs/d231_888254.html)",
+      "data": "2026-03-31",
+      "valor": 13365.8,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 13365.8. BIOS não declarada: peso menor."
+    },
+    {
+      "nome": "Core Ultra 5 250K Plus",
+      "campo": "cpuzMulti",
+      "url": "https://hwbusters.com/cpu/intel-core-ultra-5-250k-plus-review/4/",
+      "fonte": "Hardware Busters",
+      "data": "2026",
+      "valor": 13678,
+      "versaoBench": "não informada",
+      "nota": "Single 830 / multi 13678. ASRock Z890 Lightning WiFi, BIOS 3.10 padrão, só XMP DDR5-6000 CL36. Versão do bench não declarada: só conta se a regra aceitar versão não confirmada."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzSingle",
+      "url": "https://www.ithome.com/0/931/902.htm",
+      "fonte": "IT之家 (comparativo da análise do 250K Plus)",
+      "data": "2026-03-23",
+      "valor": 850.1,
+      "versaoBench": "não confirmada",
+      "nota": "Só no texto (single 850.1 / multi 10930), modo Intel Default, mesma bancada do 250K Plus (que usou CPU-Z 2.19 em 17.01.64). Não há captura do 245K."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzMulti",
+      "url": "https://www.ithome.com/0/931/902.htm",
+      "fonte": "IT之家 (comparativo da análise do 250K Plus)",
+      "data": "2026-03-23",
+      "valor": 10930,
+      "versaoBench": "não confirmada",
+      "nota": "Só no texto, Intel Default, sem captura."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzMulti",
+      "url": "https://hwbusters.com/cpu/intel-core-ultra-5-250k-plus-review/4/",
+      "fonte": "Hardware Busters",
+      "data": "2026",
+      "valor": 10683,
+      "versaoBench": "não informada",
+      "nota": "Single 822 / multi 10683. BIOS padrão + XMP DDR5-6000 (dentro da especificação). Versão não declarada."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzSingle",
+      "url": "https://article.pchome.net/content-2180276-all.html",
+      "fonte": "PChome电脑之家",
+      "data": "2024-10-24",
+      "valor": 822.2,
+      "versaoBench": "não confirmada (CPU-Z 2.11)",
+      "nota": "Single 822.2 / multi 10754.6. Colorful iGame Z890 FLOW V20, BIOS padrão, Kingston FURY DDR5-7200 com XMP (acima dos 6400 da especificação). O texto não mostra o número da versão do bench."
+    },
+    {
+      "nome": "Core Ultra 5 245K",
+      "campo": "cpuzMulti",
+      "url": "https://wccftech.com/review/intel-core-ultra-9-285k-core-ultra-5-245k-arrow-lake-cpus-review/5/",
+      "fonte": "Wccftech",
+      "data": "2024-10-24",
+      "valor": 10972,
+      "versaoBench": "não informada",
+      "nota": "Preset Performance: single 900 / multi 10972 (Extreme: 905 / 11600, fora de fábrica). Gigabyte Z890 AORUS Master, G.Skill DDR5-8000 CL40 (bem acima da especificação). Versão não declarada. Fraca."
+    },
+    {
+      "nome": "Core Ultra 5 245KF",
+      "campo": "cpuzSingle",
+      "url": "https://image.yesky.com/uploadImages/2025/020/34/XZ49ZUR4C435.png",
+      "fonte": "Yesky / Lord_ViTa (https://diy.yesky.com/487/282487.shtml)",
+      "data": "2025-01-20",
+      "valor": 814.6,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.11.0, Version 17.01.64, Intel Core Ultra 5 245KF, 814.6. iGame B860M ULTRA V20 com o preset iGame (P-core a 5.2 GHz, igual ao padrão Intel). O texto cita um modo com PL de 400/450 W e XMP de 8400, sem dizer qual valeu nesta rodada. Fraca."
+    },
+    {
+      "nome": "Core Ultra 5 245KF",
+      "campo": "cpuzMulti",
+      "url": "https://image.yesky.com/uploadImages/2025/020/34/XZ49ZUR4C435.png",
+      "fonte": "Yesky / Lord_ViTa (https://diy.yesky.com/487/282487.shtml)",
+      "data": "2025-01-20",
+      "valor": 10605.7,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 10605.7. Mesma ressalva de preset e memória."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzSingle",
+      "url": "https://www.ithome.com/0/931/899.htm",
+      "fonte": "IT之家 (comparativo da análise do 270K Plus)",
+      "data": "2026-03-23",
+      "valor": 886,
+      "versaoBench": "não confirmada",
+      "nota": "Só no texto (886 / 15789), modo Intel Default, mesma bancada do 270K Plus (CPU-Z 2.19 em 17.01.64). Não há captura do 265K."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzMulti",
+      "url": "https://www.ithome.com/0/931/899.htm",
+      "fonte": "IT之家 (comparativo da análise do 270K Plus)",
+      "data": "2026-03-23",
+      "valor": 15789,
+      "versaoBench": "não confirmada",
+      "nota": "Só no texto, Intel Default, sem captura."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzSingle",
+      "url": "https://c.m.163.com/news/a/JVMLUT3T05118A8G.html",
+      "fonte": "PChome电脑之家 via NetEase",
+      "data": "2025-05-16",
+      "valor": 813.8,
+      "versaoBench": "17.01.64 (texto: CPU-Z v2.15, V17.01.64)",
+      "nota": "Single 813.8 / multi 15316.7. Gigabyte Z890 AORUS ELITE WIFI7, BIOS padrão, mas com DDR5-8000 XMP (acima da especificação). Sem captura legível."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzMulti",
+      "url": "https://c.m.163.com/news/a/JVMLUT3T05118A8G.html",
+      "fonte": "PChome电脑之家 via NetEase",
+      "data": "2025-05-16",
+      "valor": 15316.7,
+      "versaoBench": "17.01.64 (texto)",
+      "nota": "DDR5-8000 XMP, BIOS padrão."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzSingle",
+      "url": "https://vortexgaming.io/postdetail/450779",
+      "fonte": "IT Inven / 파웍스 (análise de usuário)",
+      "data": "2024-12-27",
+      "valor": 872.7,
+      "versaoBench": "não informada",
+      "nota": "Single 872.7 / multi 15702.0. ASUS PRIME Z890-P WiFi, OLOy DDR5-6400 CL32 com XMP (dentro da especificação), BIOS não declarada. As capturas ficam em img.danawa.com, que não resolveu no DNS: versão não verificada."
+    },
+    {
+      "nome": "Core Ultra 7 265K",
+      "campo": "cpuzMulti",
+      "url": "https://vortexgaming.io/postdetail/450779",
+      "fonte": "IT Inven / 파웍스 (análise de usuário)",
+      "data": "2024-12-27",
+      "valor": 15702.0,
+      "versaoBench": "não informada",
+      "nota": "DDR5-6400 XMP. Versão não verificada."
+    },
+    {
+      "nome": "Core Ultra 7 265KF",
+      "campo": "cpuzSingle",
+      "url": "https://inews.gtimg.com/om_bt/OS3wvL0ZB3__PqwAc9sXmCw68mIM4Wm4U4hhLTfualrSUAA/641",
+      "fonte": "Tencent News / dior (https://news.qq.com/rain/a/20250611A03PZT00)",
+      "data": "2025-06-11",
+      "valor": 878.6,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida: CPU-Z 2.14.0, Version 17.01.64, Intel Core Ultra 7 265KF, 878.6. MSI MPG Z890 EDGE TI WIFI com memória a 8000 (acima da especificação). BIOS não declarada."
+    },
+    {
+      "nome": "Core Ultra 7 265KF",
+      "campo": "cpuzMulti",
+      "url": "https://inews.gtimg.com/om_bt/OS3wvL0ZB3__PqwAc9sXmCw68mIM4Wm4U4hhLTfualrSUAA/641",
+      "fonte": "Tencent News / dior (https://news.qq.com/rain/a/20250611A03PZT00)",
+      "data": "2025-06-11",
+      "valor": 16200.8,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura: multi 16200.8. Memória a 8000."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzSingle",
+      "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+      "fonte": "AUTOBUY (https://www.autobuy.tw/article_253d53)",
+      "data": "2024-10",
+      "valor": 932.7,
+      "versaoBench": "17.01.64",
+      "nota": "Captura lida (painel da esquerda): CPU-Z 2.11.0, Version 17.01.64, Intel Core Ultra 9 285K, 932.7 / 19036.2. ROG MAXIMUS Z890 HERO, BIOS padrão + XMP Kingston DDR5-8000 (acima dos 6400 da especificação). CPU de varejo. O Codex provavelmente excluiu por causa da memória."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzMulti",
+      "url": "https://images.autobuy.tw/articles/285K_245K_CPU-Z.png",
+      "fonte": "AUTOBUY (https://www.autobuy.tw/article_253d53)",
+      "data": "2024-10",
+      "valor": 19036.2,
+      "versaoBench": "17.01.64",
+      "nota": "Mesma captura. DDR5-8000 XMP."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzSingle",
+      "url": "https://post.smzdm.com/p/a964dm4p/",
+      "fonte": "PChome电脑之家 via 什么值得买",
+      "data": "2024-10-25",
+      "valor": 908,
+      "versaoBench": "17.01.64 (texto: CPU-Z v2.11, V17.01.64)",
+      "nota": "908 / 18632. Gigabyte Z890 AORUS MASTER em 'GBT Default' (padrão da placa, não o Intel Default), Kingston FURY DDR5 com XMP a 7200 (acima da especificação). Sem captura verificada."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzMulti",
+      "url": "https://post.smzdm.com/p/a964dm4p/",
+      "fonte": "PChome电脑之家 via 什么值得买",
+      "data": "2024-10-25",
+      "valor": 18632,
+      "versaoBench": "17.01.64 (texto)",
+      "nota": "GBT Default, DDR5-7200 XMP."
+    },
+    {
+      "nome": "Core Ultra 9 285K",
+      "campo": "cpuzMulti",
+      "url": "https://wccftech.com/review/intel-core-ultra-9-285k-core-ultra-5-245k-arrow-lake-cpus-review/5/",
+      "fonte": "Wccftech",
+      "data": "2024-10-24",
+      "valor": 18885,
+      "versaoBench": "não informada",
+      "nota": "Preset Performance (PL1=PL2=250 W): 912 / 18885 (Extreme 916 / 19258, fora de fábrica). DDR5-8000 CL40. Versão não declarada. Fraca."
+    }
+  ],
+  "bloqueados": [
+    "mp.ofweek.com",
+    "zhuanlan.zhihu.com",
+    "mobile01.com",
+    "gnn.gamer.com.tw",
+    "xfastest.com"
+  ],
+  "resumo": "Tarefa 1: 18 fontes conferidas (CPU-Z e FurMark), 18 confirmadas, nenhuma corrigida, derrubada ou bloqueada. Abri as 4 capturas de CPU-Z (285K/270K Plus no Sohu, 265KF no Sohu, 245K no AUTOBUY) e todas mostram Version 17.01.64 e o modelo certo. Os registros de FurMark 2 mostram FurMark (GL), OpenGL, 1920x1080, 60 s, com o CPU certo. Ressalvas: (a) 285K 898/18855 é a referência interna da CPUID: conta como uma fonte só, mesmo aparecendo em duas capturas; (b) os 225F 753.9/7238.5 da DayOne estão só em texto, com a linha 19.01.64 Beta duplicada (erro de transcrição) e memória DDR5-4800 em canal único; (c) os FurMark 3438176 (270K Plus) e 3423550 (245K) registram 14% de uso máximo de GPU (driver 9033, provável falha do sensor); (d) o texto do Sohu do 265KF diz 860.7, mas a captura diz 880.7: vale a captura; (e) o gráfico da OFweek devolve 403, mas o texto confirma 913/847 em 17.01.64 com Intel Default + XMP 7200. Tarefa 2: conferi 19 fichas na Intel ARK, que abriu normalmente: 285K, 285T, 270K Plus, 265K, 265F, 265, 260K, 250K Plus, 250KF Plus, 245K, 245KF, 245T, 235, 235TA, 230F, 225F, 225, Core 5 120, Core 5 120F. Nenhuma divergência em soquete, P/E, threads, Tjmax (105 °C, ou 100 °C no Core 5 120), TDP base/turbo, iGPU e memória (6400, ou 7200 nos Plus; DDR4-3200/DDR5-4800 no Core 5 120/120F). Tarefa 3, melhores achados com captura lida e 17.01.64 visível: 270K Plus IT之家 890.0/19251.9 (Intel Default, DDR5-7200) e PChome 907.3/19095.8 (BIOS Default, DDR5-7200). Com a OFweek, o 270K Plus fica com 3 singles (890, 907.3, 913) e 2 multis (19251.9, 19095.8). 250K Plus: IT之家 851.4/13890.0, ZOL/wewalk 831.5/13728.7 e ZOL 843.1/13365.8; com a OFweek, 4 singles e 3 multis. 265KF: 878.6/16200.8 (captura 17.01.64, mas memória a 8000). 245KF: Yesky 814.6/10605.7 (captura 17.01.64, preset de placa ambíguo). Achados fracos (versão não confirmada ou memória acima da especificação), listados com nota: 285K AUTOBUY 932.7/19036.2 (17.01.64 confirmado, DDR5-8000), PChome 908/18632 (GBT Default, 7200), Wccftech 912/18885 (8000, sem versão); 265K IT之家 886/15789 (Intel Default, só texto), PChome 813.8/15316.7 (17.01.64 no texto, DDR5-8000), IT Inven 872.7/15702.0 (DDR5-6400, sem versão); 245K IT之家 850.1/10930 (só texto), Hardware Busters 822/10683 (sem versão), PChome 822.2/10754.6, Wccftech 900/10972. Não achei nada aproveitável para o 225F nem para o 265F. Fora das fontes: o ranking do CPU-Z Validator (valid.x86.fr/bench/1, 'x64 - 2017.1', que corresponde ao 17.01.64) mostra single 270K Plus 893, 285K 890, 265K/265KF 862, 265F 800 e 225F 755, sem dizer como calcula nem a configuração, por isso não entrou como fonte de fábrica. Bloqueados (403, não contornados): mp.ofweek.com, zhuanlan.zhihu.com, mobile01.com, gnn.gamer.com.tw, xfastest.com. Não abertos: jb51.net (página vazia), dpg.danawa.com e img.danawa.com (DNS), zhongce.sina.com.cn e cgmagonline.com (timeout), windowscentral.com (corpo truncado)."
+}
