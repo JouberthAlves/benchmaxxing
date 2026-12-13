@@ -1,0 +1,296 @@
+/* ---------------------------------------------------------------- */
+/* v0.14.0: o painel "Avisos desta rodada" da Nota e as dicas com IA. */
+/* Só tokens: os 7 temas valem aqui.                                  */
+/* ---------------------------------------------------------------- */
+
+.avisos-ok {
+  padding-left: 10px;
+  border-left: 3px solid var(--ok);
+  overflow-wrap: anywhere;
+}
+
+.avisos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Um aviso: a barra da esquerda na cor da gravidade (grave/C = erro, média = aviso). */
+.aviso-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+}
+
+.aviso-item--media {
+  border-left-color: var(--aviso);
+}
+
+.aviso-item--grave {
+  border-left-color: var(--erro);
+}
+
+.aviso-item--recolhido {
+  gap: 6px;
+  padding-block: 8px;
+}
+
+.aviso-item-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.aviso-item-titulo {
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aviso-item-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aviso-etiqueta--grave {
+  color: var(--erro);
+}
+
+/* O que viu → por que importa → o que fazer (também nos itens das dicas com IA). */
+.aviso-item-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.aviso-item-corpo dt {
+  color: var(--muted);
+  font-family: var(--fonte-rotulo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--rotulo-espaco);
+  text-transform: uppercase;
+}
+
+.aviso-item-corpo dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.avisos-mais {
+  margin-top: 10px;
+}
+
+.avisos-dispensados {
+  margin-top: 10px;
+}
+
+.avisos-dispensados-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aviso-dispensado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--line-controle);
+  color: var(--muted);
+}
+
+.aviso-dispensado-texto {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.aviso-dispensado-titulo {
+  color: var(--fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aviso-dispensado-viu {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* A linha do que aconteceu (dispensado, ressalva, erro): vazia, não ocupa espaço. */
+.avisos-status {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.avisos-status:empty {
+  display: none;
+}
+
+.avisos-status:focus {
+  outline: none;
+}
+
+.avisos-status:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Dicas com IA (só no desktop)                                      */
+/* ---------------------------------------------------------------- */
+
+.dicas-ia {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.dicas-ia-titulo {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.dicas-ia-linha {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.dicas-ia-link {
+  color: var(--brand-hi);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  vertical-align: baseline;
+}
+
+.dicas-ia-pedindo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+/* Sem medida: um trecho que corre no trilho (o tempo da IA não se sabe). */
+.dicas-ia-barra {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.dicas-ia-barra::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--brand);
+  animation: dicas-ia-correr 1.6s ease-in-out infinite;
+}
+
+@keyframes dicas-ia-correr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dicas-ia-barra::after {
+    width: 100%;
+    background: repeating-linear-gradient(-45deg, var(--brand) 0 6px, transparent 6px 12px);
+    animation: none;
+  }
+}
+
+.dicas-ia-erro {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.dicas-ia-resposta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dicas-ia-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dica-ia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--raio-painel);
+  background: var(--bg);
+}
+
+.dica-ia-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.dica-ia-titulo {
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dicas-ia-extra {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dicas-ia-rodape {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}

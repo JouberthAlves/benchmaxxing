@@ -7,6 +7,7 @@ import type { Rodada } from '../src/domain/tipos';
 import { abrirBanco, migrar } from './banco';
 import {
   apagarSemSeguirLinks,
+  atualizarRodada,
   conferirArquivos,
   descreverErroFs,
   ErroDaRodada,
@@ -235,6 +236,63 @@ describe('salvar, listar e excluir', () => {
     fs.rmSync(path.join(raiz, pasta), { recursive: true });
     excluirRodada(db, raiz, rodada().id);
     expect(listarRodadas(db)).toEqual([]);
+  });
+});
+
+describe('atualizar uma rodada já salva (v0.14.0)', () => {
+  it('troca a linha (UPDATE) e reescreve o resumo.json mantendo os arquivos; nunca cria outra', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const fora = pastaTemporaria();
+    const a = arquivo(fora, 'sensores.csv', 'a,b\n1,2\n');
+    const { pasta } = salvarRodada(db, raiz, rodada(), [{ chave: 'hwinfo', caminho: a }], '0.13.0');
+    const nova = rodada({ nome: 'Rodada 1 (ok)', ressalvas: ['sem-hwinfo'] });
+
+    atualizarRodada(db, raiz, nova, '0.14.0');
+
+    expect(listarRodadas(db)).toEqual([nova]);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM rodadas').get()).toEqual({ n: 1 });
+    expect(db.prepare('SELECT nome, pasta, completa FROM rodadas').get()).toEqual({ nome: 'Rodada 1 (ok)', pasta, completa: 0 });
+    const destino = path.join(raiz, pasta);
+    const resumo = JSON.parse(fs.readFileSync(path.join(destino, 'resumo.json'), 'utf8')) as Record<string, unknown>;
+    expect(resumo).toMatchObject({ id: nova.id, ressalvas: ['sem-hwinfo'], versaoApp: '0.14.0' });
+    expect(resumo.arquivos).toEqual({ hwinfo: ['sensores.csv'] });
+    // Sem o temporário pra trás e com o original intacto.
+    expect(fs.readdirSync(destino).sort()).toEqual(['originais', 'resumo.json']);
+    expect(fs.readFileSync(path.join(destino, 'originais', 'sensores.csv'), 'utf8')).toBe('a,b\n1,2\n');
+  });
+
+  it('rodada que não existe (ou de outra data) lança e não cria nada', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    expect(() => atualizarRodada(db, raiz, rodada(), '0.14.0')).toThrow(/não encontrada/);
+    salvarRodada(db, raiz, rodada(), [], '0.13.0');
+    expect(() => atualizarRodada(db, raiz, rodada({ data: '2026-11-23T10:00:00-03:00', nome: 'Outra' }), '0.14.0')).toThrow(
+      /não encontrada/,
+    );
+    expect(listarRodadas(db)).toEqual([rodada()]);
+    expect(fs.readdirSync(raiz)).toHaveLength(1);
+  });
+
+  it('pasta que sumiu: só o banco muda (nunca recria a pasta)', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const { pasta } = salvarRodada(db, raiz, rodada(), [], '0.13.0');
+    fs.rmSync(path.join(raiz, pasta), { recursive: true });
+    const nova = rodada({ ressalvas: ['condicoes-diferentes'] });
+    atualizarRodada(db, raiz, nova, '0.14.0');
+    expect(listarRodadas(db)[0]?.ressalvas).toEqual(['condicoes-diferentes']);
+    expect(fs.existsSync(path.join(raiz, pasta))).toBe(false);
+  });
+
+  it('resumo.json quebrado: o novo sai sem a lista de arquivos', () => {
+    const db = banco();
+    const raiz = path.join(pastaTemporaria(), 'rodadas');
+    const { pasta } = salvarRodada(db, raiz, rodada(), [], '0.13.0');
+    fs.writeFileSync(path.join(raiz, pasta, 'resumo.json'), '{quebrado');
+    atualizarRodada(db, raiz, rodada({ ressalvas: ['sem-hwinfo'] }), '0.14.0');
+    const resumo = JSON.parse(fs.readFileSync(path.join(raiz, pasta, 'resumo.json'), 'utf8')) as Record<string, unknown>;
+    expect(resumo).toMatchObject({ ressalvas: ['sem-hwinfo'], arquivos: {} });
   });
 });
 

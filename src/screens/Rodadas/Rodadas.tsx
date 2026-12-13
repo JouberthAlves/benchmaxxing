@@ -10,6 +10,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { seloDaRodada, type SeloAvisos as SeloAvisosDaRodada } from '../../components/avisos/logicaAvisos';
+import { useAvisosDaTela } from '../../components/avisos/useAvisosDaTela';
 import { BotaoVerExemplo, EstadoVazio } from '../../components/EstadoVazio';
 import { Painel } from '../../components/Painel';
 import { useDados, useNotasDaTela } from '../../dados';
@@ -88,6 +90,20 @@ function EtiquetaBateria({ rodada }: { rodada: Rodada }) {
     <span className="etiqueta etiqueta--bateria">
       <span className="sr-only">bateria </span>
       {NOME_BATERIA.blender}
+    </span>
+  );
+}
+
+/**
+ * v0.14.0: o selo com a contagem dos avisos da rodada (os que aparecem na Nota, sem os dispensados); na
+ * cor de erro com algum grave ou de risco ao hardware. Sem aviso, sem selo.
+ */
+function SeloAvisos({ selo }: { selo: SeloAvisosDaRodada | null }) {
+  if (!selo) return null;
+  return (
+    <span className={`etiqueta ${selo.grave ? 'etiqueta--grave' : 'etiqueta--aviso'}`} title={selo.titulo}>
+      <span aria-hidden="true">{selo.texto}</span>
+      <span className="sr-only">{selo.titulo}</span>
     </span>
   );
 }
@@ -180,6 +196,7 @@ function CompararCom({ rodada, outras }: { rodada: Rodada; outras: readonly Roda
 function RodadasExemplo() {
   const irPara = useIrPara();
   const { rodadas: daTela, notas } = useNotasDaTela();
+  const { avisos, dispensas } = useAvisosDaTela();
   const rodadas = emOrdemDeData(daTela);
 
   return (
@@ -198,6 +215,7 @@ function RodadasExemplo() {
                     <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
                       {r.completa ? 'completa' : 'incompleta'}
                     </span>
+                    <SeloAvisos selo={seloDaRodada(avisos.get(r.id) ?? [], dispensas, r, rodadas)} />
                     {!r.completa && faltam.length ? (
                       <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
                     ) : null}
@@ -224,6 +242,7 @@ function RodadasExemplo() {
 function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDepoisDeExcluir: () => void }) {
   const { carregando, abrirPastaRodada } = useDados();
   const { rodadas, notas } = useNotasDaTela();
+  const { avisos, dispensas } = useAvisosDaTela();
   const irPara = useIrPara();
   const [mensagem, setMensagem] = useState('');
   const focoRef = useRef<HTMLHeadingElement>(null);
@@ -299,6 +318,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                     <span className={`etiqueta ${r.completa ? 'etiqueta--ok' : 'etiqueta--aviso'}`}>
                       {r.completa ? 'completa' : 'incompleta'}
                     </span>
+                    <SeloAvisos selo={seloDaRodada(avisos.get(r.id) ?? [], dispensas, r, rodadas)} />
                     {!r.completa && faltam.length ? (
                       <span className="cor-aviso rodada-falta">falta {faltam.join(', ')}</span>
                     ) : null}

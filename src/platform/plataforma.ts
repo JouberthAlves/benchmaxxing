@@ -1,8 +1,9 @@
 import { createContext, useContext } from 'react';
 import type { DispositivoListado, EscolhaGpu } from '../domain/blender/suporte';
 import type { AlvoBlender, CenaBlender, CenaMedida, TipoDispositivoGpu } from '../domain/blender/tipos';
+import type { ContextoIa } from '../domain/ia/pedido';
 import type { ExecucaoBlender } from '../domain/rodada';
-import type { Perfil, Rodada, SpecsPerfil } from '../domain/tipos';
+import type { Perfil, RespostaIa, Rodada, SpecsPerfil } from '../domain/tipos';
 import type {
   ArquivoAchado,
   ArquivoDaRodada,
@@ -152,6 +153,31 @@ export interface FimBlender {
   execucoes: ExecucaoBlender[];
 }
 
+/* ------------------------------------------------------------------ */
+/* v0.14.0: dicas com IA (só no desktop, com a chave da pessoa)        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v0.14.0: o que o `iaStatus` diz: se há chave salva (cifrada no processo principal) e o final dela
+ * ("abcd", pro "chave salva, termina em ••••abcd"); a chave inteira nunca volta pra tela.
+ */
+export interface StatusIa {
+  chaveSalva: boolean;
+  final: string | null;
+}
+
+/** v0.14.0: o fim do `iaTestarChave`. Falhou: `erro` = a frase pra tela (chave inválida, sem crédito…). */
+export type FimTesteChaveIa = { ok: true } | { ok: false; erro: string };
+
+/**
+ * v0.14.0: o fim do `iaPedirDicas`: a resposta conferida (`validarRespostaIa`) e o modelo que respondeu,
+ * ou a frase do erro (chave inválida, sem crédito ou limite, sem internet, recusa do modelo, resposta fora
+ * do formato). `cancelado`: a pessoa saiu da tela (sem mensagem).
+ */
+export type FimDicasIa =
+  | { ok: true; resposta: RespostaIa; modelo: string }
+  | { ok: false; erro: string; cancelado?: true };
+
 /** O que a plataforma devolve ao receber um arquivo de resultado. */
 export interface ArquivoLido {
   nome: string;
@@ -174,15 +200,24 @@ export interface Plataforma {
   lerSpecsDoPc(): Promise<SpecsPerfil | null>;
   /** Versão e build do Windows (desktop); null no navegador. */
   versaoDoWindows(): Promise<string | null>;
-  /** Grava a rodada; no desktop, também copia os originais pra pasta dela (o navegador ignora os arquivos). */
+  /**
+   * Grava a rodada; no desktop, também copia os originais pra pasta dela (o navegador ignora os arquivos).
+   * v0.14.0: a rodada leva as `ressalvas` e as `dicasIa`, quando tem (o `conferirRodada` confere).
+   */
   salvarRodada(rodada: Rodada, arquivos: ArquivoDaRodada[]): Promise<void>;
   /** Só as rodadas salvas (o exemplo vem do `verExemplo`, nunca daqui). */
   listarRodadas(): Promise<Rodada[]>;
   excluirRodada(id: string): Promise<void>;
+  /**
+   * v0.14.0: grava de novo uma rodada já salva (as `ressalvas` e as `dicasIa`), sem criar outra. Só no
+   * desktop; o navegador troca a rodada do mesmo id pelo `salvarRodada`.
+   */
+  atualizarRodada?(rodada: Rodada): Promise<void>;
   /** Abre a pasta da rodada no Explorador (só no desktop). */
   abrirPastaRodada?(id: string): Promise<void>;
   /** Perfil do usuário (iniciais, peças, jogos); null antes da primeira boas-vindas. */
   lerPerfil(): Promise<Perfil | null>;
+  /** v0.14.0: o perfil leva os `avisosDispensados`, quando tem (o `migrarPerfil` confere). */
   salvarPerfil(perfil: Perfil): Promise<void>;
   /*
    * v0.8.0 (tutoriais). Só no desktop: no navegador ficam de fora e a tela mostra o caminho em texto,
@@ -251,6 +286,23 @@ export interface Plataforma {
   blenderRodar?(plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void): Promise<FimBlender>;
   /** Cancela o download ou a bateria em andamento (o processo principal mata a árvore do launcher). */
   blenderCancelar?(): Promise<void>;
+  /*
+   * v0.14.0: as dicas com IA. Só no desktop: no navegador ficam de fora e o bloco das Configurações diz
+   * que é só no app de desktop. A chave vai pro processo principal (guardada cifrada) e nunca volta.
+   * Uma dica por vez.
+   */
+  /** Há chave salva? E o final dela. */
+  iaStatus?(): Promise<StatusIa>;
+  /** Guarda a chave (cifrada) e devolve o status novo. Falhou (sem cifra no sistema, chave vazia): lança com a frase. */
+  iaSalvarChave?(chave: string): Promise<StatusIa>;
+  /** Apaga a chave salva. */
+  iaRemoverChave?(): Promise<void>;
+  /** Testa a chave salva com um pedido mínimo. */
+  iaTestarChave?(): Promise<FimTesteChaveIa>;
+  /** Pede as dicas da rodada (o contexto do `montarContextoIa`; o processo principal confere de novo). */
+  iaPedirDicas?(contexto: ContextoIa): Promise<FimDicasIa>;
+  /** Cancela o pedido em andamento (ao sair da tela). */
+  iaCancelar?(): Promise<void>;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

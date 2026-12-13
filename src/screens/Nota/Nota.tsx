@@ -4,6 +4,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { IconeChevronBaixo } from '@/components/ui/icones';
 import { useEstadoGuardado } from '../../estadoGuardado';
 import { Aviso } from '../../components/Aviso';
+import { PainelAvisos } from '../../components/avisos/PainelAvisos';
 import { CampoSelect } from '../../components/Campo';
 import { estiloCorPeca } from '../../components/corPeca';
 import { NotaSemRodada } from '../../components/EstadoVazio';
@@ -34,6 +35,7 @@ import {
   TITULO_ENTRE_IGUAIS,
   type NotaDaRodada,
 } from '../../domain/nota';
+import { diferencaHotspot, LIMIARES, temRessalva } from '../../domain/avisos';
 import { BASE } from '../../domain/base';
 import { bateriaDe } from '../../domain/perfil';
 import { dataLocalIso, montarRelatorio, nomeDoArquivo, relatorioEmMarkdown } from '../../domain/relatorio';
@@ -67,6 +69,7 @@ function rotuloDaRodada(r: Rodada): string {
  * Nota do seu PC (v0.9.0): a mesma tela nos dois modos. A rodada escolhida (padrão: a última), a
  * geral no odômetro e a nota de cada peça, calculada das medições da rodada e da base de peças.
  * v0.12.0: a nota sai pela bateria da rodada; a da bateria Blender ganha o selo "bateria Blender".
+ * v0.14.0: o painel "Avisos desta rodada" acima de "Nota por peça" e a marca "rodada com ressalva".
  */
 export function Nota({ rodadaInicial }: Props) {
   const { rodadas, exemplo, notas } = useNotasDaTela();
@@ -111,6 +114,8 @@ export function Nota({ rodadaInicial }: Props) {
             <div className="nota-cab-titulo-linha">
               <h1 className="nota-cab-titulo">Nota do seu PC</h1>
               {bateria === 'blender' ? <SeloBateria bateria={bateria} /> : null}
+              {/* v0.14.0: um aviso da classe A aceito com "Usar mesmo assim". */}
+              {temRessalva(rodada) ? <span className="etiqueta etiqueta--aviso">rodada com ressalva</span> : null}
             </div>
             <p className="nota-cab-numero">
               <Odometro
@@ -146,11 +151,19 @@ export function Nota({ rodadaInicial }: Props) {
 
       <AvisosDaNota nota={nota} />
 
+      {/* v0.14.0: os avisos da rodada (e as dicas com IA), acima de "Nota por peça". */}
+      <PainelAvisos key={rodada.id} rodada={rodada} />
+
       <div className="grade-2">
         <Painel titulo="Nota por peça" exemplo={exemplo}>
           <ul className="nota-lista">
             {nota.pecas.map((n) => (
-              <ItemNota key={n.tipo} n={n} specs={nota.specs} />
+              <ItemNota
+                key={n.tipo}
+                n={n}
+                specs={nota.specs}
+                difHotspot={n.tipo === 'gpu' ? diferencaHotspot(rodada) : null}
+              />
             ))}
           </ul>
         </Painel>
@@ -265,7 +278,15 @@ function AvisosDaNota({ nota }: { nota: NotaDaRodada }) {
 }
 
 /** Uma peça: rótulo, modelo, barra, número, peso, selos, explicação, os números usados e a média. */
-function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
+/** v0.14.0: a diferença hotspot − GPU no detalhe da placa de vídeo (uma casa, sem o ",0" de inteiro). */
+const fmtAte1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+
+/**
+ * Uma peça em "Nota por peça". v0.14.0: `difHotspot` (só na placa de vídeo) é a diferença hotspot − GPU da
+ * rodada, mostrada no detalhe sempre que tem (até 15 °C é o normal; de 16 a 20, só aqui; acima, também
+ * nos avisos). Fica na tela, pra `nota.ts` não importar os avisos.
+ */
+function ItemNota({ n, specs, difHotspot }: { n: NotaPeca; specs: SpecsPerfil; difHotspot: number | null }) {
   const semDado = n.selo === 'sem-dado';
   const largura = semDado ? 0 : Math.min(1, Math.max(0, n.nota / NOTA_MAXIMA)) * 100;
   return (
@@ -294,7 +315,7 @@ function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
       <div className="nota-item-corpo">
         <SelosNota tipos={selosDaNota(n)} titulos={titulosDosSelos(n)} />
         <p className="nota-item-expl">{n.explicacao}</p>
-        {n.detalhes.length > 0 ? (
+        {n.detalhes.length > 0 || difHotspot !== null ? (
           <dl className="nota-item-detalhes">
             {n.detalhes.map((d) => (
               <div key={d.rotulo}>
@@ -302,6 +323,14 @@ function ItemNota({ n, specs }: { n: NotaPeca; specs: SpecsPerfil }) {
                 <dd>{d.valor}</dd>
               </div>
             ))}
+            {difHotspot !== null ? (
+              <div>
+                <dt>Hotspot − GPU</dt>
+                <dd>
+                  {fmtAte1.format(difHotspot)} °C (normal até {LIMIARES.hotspot.normalAte})
+                </dd>
+              </div>
+            ) : null}
           </dl>
         ) : null}
         {n.medias?.map((m) => (

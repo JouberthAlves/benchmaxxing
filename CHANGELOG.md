@@ -14,6 +14,22 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.14.0] - 2026-12-13
+
+Avisos da rodada por regra, sem chave nenhuma, e dicas com IA, opcionais, no app de desktop.
+
+### Adicionado
+- **Avisos desta rodada** na Nota: hotspot da placa muito acima da temperatura dela (ou subindo desde a rodada anterior), processador perto do limite, condições diferentes da rodada anterior sem marcar em "o que mudou", temperatura ambiente faltando, RAM em um pente só ou abaixo da velocidade e rodada sem log do HWiNFO. Até 5 visíveis, do mais grave pro mais leve.
+  - Classe A: "Usar mesmo assim" marca a rodada "com ressalva".
+  - Classe B: "Já sei, não avisar de novo neste PC"; o aviso volta se piorar ou quando "o que mudou" marca aquela peça.
+  - Classe C: "Entendi" só fecha na tela.
+- O número de avisos de cada rodada na aba Rodadas.
+- **Dicas com IA (opcional, só desktop):** em Configurações você cola a sua chave da API da Anthropic (fica cifrada no PC e nunca volta pra tela), testa e remove. Na Nota, "Pedir dicas com IA" manda um resumo da rodada, sem nomes de arquivo nem pastas, e traz até 3 dicas (o que viu, por que importa, o que fazer), o gargalo e um upgrade escolhido só entre as peças da base. A resposta fica salva na rodada, com "Pedir de novo". Usa o Claude Opus 5.5 e cobra na sua conta.
+
+### Corrigido
+- A comparação do disco com a média do modelo agora vem em duas linhas. **Sequencial** mostra o SSD em si: na média até ±5%, alerta só abaixo de −15%, com dica conforme o tipo (slot M.2, SATA, HD). **4K** depende também do processador e do Windows: na média até ±15% e sem alerta. Um NV3 com 5,9 mil de leitura não aparece mais "abaixo da média" por causa do 4K das máquinas de review.
+- O app de desktop atualiza uma rodada já salva (ressalvas e dicas guardadas).
+
 ## [0.13.0] - 2026-12-13
 
 Acabamento: a Bateria de testes passou no app inteiro, nos 7 temas, e o que ela achou foi corrigido. O relatório está em [`docs/bateria-0.13.md`](docs/bateria-0.13.md).
@@ -285,7 +301,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.13.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...v0.12.0

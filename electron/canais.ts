@@ -34,4 +34,13 @@ export const CANAIS = {
   blenderCancelar: 'benchmaxxing:blender:cancelar',
   // v0.12.0: evento do processo principal pra janela (não é `invoke`): o progresso do download e da bateria
   blenderProgresso: 'benchmaxxing:blender:progresso',
+  // v0.14.0: as dicas com IA (só no desktop): a chave fica no processo principal e nunca volta pra tela
+  iaStatus: 'benchmaxxing:ia:status',
+  iaSalvarChave: 'benchmaxxing:ia:salvarChave',
+  iaRemoverChave: 'benchmaxxing:ia:removerChave',
+  iaTestarChave: 'benchmaxxing:ia:testarChave',
+  iaPedirDicas: 'benchmaxxing:ia:pedirDicas',
+  iaCancelar: 'benchmaxxing:ia:cancelar',
+  // v0.14.0: grava de novo uma rodada já salva (ressalvas e dicas com IA); nunca cria pasta nem linha
+  atualizarRodada: 'benchmaxxing:rodadas:atualizar',
 } as const;

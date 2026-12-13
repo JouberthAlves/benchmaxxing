@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.13.0)
+# Benchmaxxing: spec (atual: 0.14.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -2089,3 +2089,25 @@ minhas, a confirmar no teste.
 Regras com os dados reais de 16/11 e casos de borda (sem sensor, uma rodada só, dispensado que piora); o montador do
 contexto (nada de caminho ou nome de usuário); o validador da resposta; o canal da IA com um cliente falso (sucesso,
 401, 429, recusa, JSON quebrado); perfil e rodada antigos sem os campos novos continuam válidos.
+
+## v0.14.0: média do disco em duas linhas
+- Motivo: o dono de um Kingston NV3 1 TB via o disco "abaixo da média" com o sequencial (o que o SSD faz sozinho) bem
+  na média do modelo. A linha única era a média dos deltas das 4 métricas do CrystalDiskMark contra a base (6.092,38 /
+  5.337,51 / 78,82 / 247,72 MB/s), e o 4K de fila 1 depende mais do processador, do plano de energia e do Windows que
+  do SSD (as máquinas das reviews são rápidas). Rodada de 13/12: 5.945 / 5.213 / 72,5 / 180 MB/s → deltas −2,4%,
+  −2,3%, −8,1% e −27,3% → média −10% ("10% abaixo da média"). Rodada de 08/12: 5.856 / 5.069 / 67,4 / 187,9 MB/s →
+  média −11,9% ("muito abaixo", com o aviso de temperatura, plano de energia e BIOS).
+- Agora `notaArmazenamento` dá até duas `LinhaMedia` (cada uma só com as métricas medidas na rodada e presentes na
+  base; "média estimada" igual a antes):
+  - **"Sequencial"**: média dos deltas de leitura e escrita sequencial. Faixa (agente): |delta| ≤ 5% na média; abaixo
+    de −5% abaixo; abaixo de −15% muito abaixo, com o aviso de disco "Sequencial bem abaixo da média deste modelo:
+    confira se o slot M.2 é PCIe 4.0 (não 3.0 nem do chipset), a temperatura do SSD e o espaço livre." (agente).
+  - **"4K"**: média dos deltas de leitura e escrita 4K Q1T1. Faixa (agente): |delta| ≤ 15% na média; abaixo disso
+    "abaixo", nunca "muito abaixo" e nunca aviso; o texto do "abaixo" termina em "(o 4K depende também do processador e
+    do Windows)" (agente).
+- CPU, GPU e Blender continuam na faixa de 2.8 (±3%, −10%). Os limites viraram parâmetro (`LimitesMedia`:
+  `LIMITES_MEDIA`, `LIMITES_DISCO_SEQUENCIAL`, `LIMITES_DISCO_4K`) de `compararComMedia` e `faixaDoDelta`.
+- Com as rodadas do usuário: 13/12 → "Sequencial: Na média do Kingston NV3 1 TB (−2%)" e "4K: 18% abaixo da média (o
+  4K depende também do processador e do Windows)"; 08/12 → "Sequencial: Na média do Kingston NV3 1 TB (−4%)" e "4K:
+  19% abaixo da média (o 4K depende também do processador e do Windows)", sem aviso.
+- Dicas com IA: a média do modelo de cada peça vai com o texto da tela e `deltaPct` em porcentagem (antes ia a fração).

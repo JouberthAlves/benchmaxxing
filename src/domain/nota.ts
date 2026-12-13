@@ -16,6 +16,7 @@ import {
   gpuPorId,
   igpuPorId,
   type BaseDePecas,
+  type ClasseDisco,
   type IdMetricaDisco,
   type MetricaBase,
   type PecaBaseCpu,
@@ -154,20 +155,86 @@ function semDado(tipo: TipoNota, explicacao: string, modelo?: string): NotaPeca 
 /* ------------------------------------------------------------------ */
 
 /**
- * Medido contra a média pública do modelo: delta = medido ÷ base − 1; até ±3% = na média; acima de
- * +3% = acima; abaixo de −3% = abaixo; abaixo de −10% = muito abaixo. null sem os dois números.
+ * v0.14.0: os limites de uma faixa da média: |delta| até `naMediaAte` = na média; abaixo de
+ * −`muitoAbaixoDe` = muito abaixo (null: nunca vira "muito abaixo").
  */
-export function compararComMedia(medido: number | undefined, base: number | undefined): { delta: number; faixa: FaixaMedia } | null {
+export interface LimitesMedia {
+  naMediaAte: number;
+  muitoAbaixoDe: number | null;
+}
+
+/** A faixa de sempre (CPU, GPU, Blender): ±3% na média, abaixo de −10% muito abaixo. */
+export const LIMITES_MEDIA: LimitesMedia = { naMediaAte: 0.03, muitoAbaixoDe: 0.1 };
+
+/**
+ * v0.14.0 (agente): o sequencial do disco (o que o SSD faz sozinho) varia mais entre reviews que o
+ * CPU-Z: ±5% na média, abaixo de −15% muito abaixo.
+ */
+export const LIMITES_DISCO_SEQUENCIAL: LimitesMedia = { naMediaAte: 0.05, muitoAbaixoDe: 0.15 };
+
+/**
+ * v0.14.0 (agente): o 4K de fila 1 depende mais do processador, do plano de energia e do Windows que
+ * do SSD (e as máquinas das reviews são rápidas): ±15% na média e nunca "muito abaixo" nem aviso.
+ */
+export const LIMITES_DISCO_4K: LimitesMedia = { naMediaAte: 0.15, muitoAbaixoDe: null };
+
+/**
+ * v0.14.0: o aviso do sequencial bem abaixo, pela classe do disco (no lugar do aviso de CPU): slot
+ * PCIe da geração certa só para NVMe; porta e cabo SATA para SSD SATA; espaço livre e fragmentação
+ * para HD. Sem classe, o aviso de sempre.
+ */
+export function avisoDiscoMuitoAbaixo(classe: ClasseDisco | undefined): string {
+  const inicio = 'Sequencial bem abaixo da média deste modelo:';
+  if (classe === 'nvme_gen4') {
+    return `${inicio} confira se o slot M.2 é PCIe 4.0 (não 3.0 nem do chipset), a temperatura do SSD e o espaço livre.`;
+  }
+  if (classe === 'nvme_gen5') {
+    return `${inicio} confira se o slot M.2 é PCIe 5.0 (não 4.0 nem do chipset), a temperatura do SSD e o espaço livre.`;
+  }
+  if (classe === 'nvme_gen3') {
+    return `${inicio} confira se o slot M.2 roda com as 4 linhas PCIe (x4, não x2 nem dividido com outro dispositivo), a temperatura do SSD e o espaço livre.`;
+  }
+  if (classe === 'sata') {
+    return `${inicio} confira se a porta e o cabo são SATA III (6 Gb/s), o modo AHCI na BIOS e o espaço livre.`;
+  }
+  if (classe === 'hd_7200' || classe === 'hd_5400') {
+    return `${inicio} confira o espaço livre, a fragmentação (o HD fica mais lento no fim do disco) e se ele não está ocupado com outra tarefa.`;
+  }
+  return AVISO_MUITO_ABAIXO;
+}
+
+/** v0.14.0: o aviso do sequencial bem abaixo de um NVMe Gen4 (o NV3 do usuário). */
+export const AVISO_DISCO_MUITO_ABAIXO = avisoDiscoMuitoAbaixo('nvme_gen4');
+
+/** v0.14.0: o que a linha do 4K abaixo da média diz junto (não é aviso; não vale para HD). */
+export const NOTA_DISCO_4K = 'o 4K depende também do processador e do Windows';
+
+/** v0.14.0: HD tem o 4K preso à mecânica do disco, não ao processador. */
+function ehHd(classe: ClasseDisco | undefined): boolean {
+  return classe === 'hd_7200' || classe === 'hd_5400';
+}
+
+/**
+ * Medido contra a média pública do modelo: delta = medido ÷ base − 1; na faixa de sempre, até ±3% = na
+ * média; acima de +3% = acima; abaixo de −3% = abaixo; abaixo de −10% = muito abaixo (v0.14.0: o
+ * disco passa os limites dele). null sem os dois números.
+ */
+export function compararComMedia(
+  medido: number | undefined,
+  base: number | undefined,
+  limites: LimitesMedia = LIMITES_MEDIA,
+): { delta: number; faixa: FaixaMedia } | null {
   if (!valido(medido) || !valido(base)) return null;
   // Arredondado a 1e-9: 103 ÷ 100 − 1 dá 0,030000000000000027 na conta de ponto flutuante.
   const delta = Math.round((medido / base - 1) * 1e9) / 1e9;
-  return { delta, faixa: faixaDoDelta(delta) };
+  return { delta, faixa: faixaDoDelta(delta, limites) };
 }
 
-function faixaDoDelta(delta: number): FaixaMedia {
-  if (Math.abs(delta) <= 0.03) return 'na-media';
+/** A faixa de um delta pelos limites (v0.14.0: os limites viraram parâmetro). */
+export function faixaDoDelta(delta: number, limites: LimitesMedia = LIMITES_MEDIA): FaixaMedia {
+  if (Math.abs(delta) <= limites.naMediaAte) return 'na-media';
   if (delta > 0) return 'acima';
-  return delta < -0.1 ? 'muito-abaixo' : 'abaixo';
+  return limites.muitoAbaixoDe !== null && delta < -limites.muitoAbaixoDe ? 'muito-abaixo' : 'abaixo';
 }
 
 /**
@@ -185,14 +252,28 @@ export function textoMedia(c: { delta: number; faixa: FaixaMedia }, modelo: stri
   return estimada ? `${texto} (média estimada)` : texto;
 }
 
-function linhaMedia(rotulo: string, delta: number, modelo: string, estimada: boolean): LinhaMedia {
-  const faixa = faixaDoDelta(delta);
+/** v0.14.0: os limites, o aviso de "muito abaixo" e o complemento do "abaixo" de uma linha. */
+interface OpcoesLinhaMedia {
+  limites?: LimitesMedia;
+  aviso?: string;
+  /** Vai entre parênteses no fim do texto quando a faixa é "abaixo" ou "muito abaixo". */
+  notaAbaixo?: string;
+}
+
+function linhaMedia(rotulo: string, delta: number, modelo: string, estimada: boolean, opcoes: OpcoesLinhaMedia = {}): LinhaMedia {
+  const faixa = faixaDoDelta(delta, opcoes.limites);
+  const abaixo = faixa === 'abaixo' || faixa === 'muito-abaixo';
+  // Um parêntese só: "18% abaixo da média (média estimada; o 4K depende também do processador e do Windows)".
+  const nota = abaixo ? opcoes.notaAbaixo : undefined;
+  const texto = nota
+    ? `${textoMedia({ delta, faixa }, modelo)} (${estimada ? 'média estimada; ' : ''}${nota})`
+    : textoMedia({ delta, faixa }, modelo, estimada);
   return {
     rotulo,
     delta,
     faixa,
-    texto: textoMedia({ delta, faixa }, modelo, estimada),
-    ...(faixa === 'muito-abaixo' ? { aviso: AVISO_MUITO_ABAIXO } : {}),
+    texto,
+    ...(faixa === 'muito-abaixo' ? { aviso: opcoes.aviso ?? AVISO_MUITO_ABAIXO } : {}),
   };
 }
 
@@ -428,6 +509,30 @@ function classeDoTipo(tipo: TipoArmazenamento): PecaBaseDisco['classe'] {
 }
 
 /**
+ * v0.14.0: a média dos deltas de um grupo de métricas do disco (só as medidas na rodada e que a base
+ * tem); null sem nenhuma. `estimada` se alguma métrica usada da base é estimativa.
+ */
+function mediaDoGrupoDisco(
+  grupo: readonly IdMetricaDisco[],
+  usados: Partial<Record<IdMetricaDisco, Usado>>,
+  disco: PecaBaseDisco,
+): { delta: number; estimada: boolean } | null {
+  const deltas: number[] = [];
+  let estimada = false;
+  for (const m of grupo) {
+    const u = usados[m];
+    const daBase = disco.metricas[m];
+    if (!u || u.daBase || !daBase) continue;
+    const c = compararComMedia(u.valor, daBase.valor);
+    if (!c) continue;
+    deltas.push(c.delta);
+    if (daBase.selo === 'estimativa') estimada = true;
+  }
+  if (deltas.length === 0) return null;
+  return { delta: Math.round((deltas.reduce((a, b) => a + b, 0) / deltas.length) * 1e9) / 1e9, estimada };
+}
+
+/**
  * nota = 10.000 × (0,25 × r(leitura seq) + 0,15 × r(escrita seq) + 0,40 × r(leitura 4K) + 0,20 ×
  * r(escrita 4K)), cada r com teto 1, contra o disco âncora. Faltando o teste: o disco casado na base;
  * sem casar (ou sem a métrica), a linha "Classe …".
@@ -467,20 +572,23 @@ export function notaArmazenamento(e: EntradaDisco, base: BaseDePecas = BASE): No
   const v = (m: IdMetricaDisco) => num(usados[m]?.valor ?? 0);
   const medias: LinhaMedia[] = [];
   if (e.disco && !e.disco.classeMedia) {
-    const deltas: number[] = [];
-    let estimada = false;
-    for (const m of METRICAS_DISCO) {
-      const u = usados[m];
-      const daBase = e.disco.metricas[m];
-      if (!u || u.daBase || !daBase) continue;
-      const c = compararComMedia(u.valor, daBase.valor);
-      if (!c) continue;
-      deltas.push(c.delta);
-      if (daBase.selo === 'estimativa') estimada = true;
+    const sequencial = mediaDoGrupoDisco(['leituraSeq', 'escritaSeq'], usados, e.disco);
+    if (sequencial) {
+      medias.push(
+        linhaMedia('Sequencial', sequencial.delta, e.disco.nome, sequencial.estimada, {
+          limites: LIMITES_DISCO_SEQUENCIAL,
+          aviso: avisoDiscoMuitoAbaixo(e.disco.classe),
+        }),
+      );
     }
-    if (deltas.length > 0) {
-      const media = Math.round((deltas.reduce((a, b) => a + b, 0) / deltas.length) * 1e9) / 1e9;
-      medias.push(linhaMedia('CrystalDiskMark', media, e.disco.nome, estimada));
+    const q1 = mediaDoGrupoDisco(['leitura4k', 'escrita4k'], usados, e.disco);
+    if (q1) {
+      medias.push(
+        linhaMedia('4K', q1.delta, e.disco.nome, q1.estimada, {
+          limites: LIMITES_DISCO_4K,
+          ...(ehHd(e.disco.classe) ? {} : { notaAbaixo: NOTA_DISCO_4K }),
+        }),
+      );
     }
   }
   const seloBase = seloBaseDe(definidos.map((u) => u.seloBase));

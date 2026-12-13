@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { BASE, cpuPorId, discoPorId, gpuPorId, igpuPorId } from './base';
 import {
+  AVISO_DISCO_MUITO_ABAIXO,
   AVISO_FURMARK,
   AVISO_MUITO_ABAIXO,
   AVISO_PECAS_ANTIGAS,
   AVISO_TJMAX,
+  avisoDiscoMuitoAbaixo,
   avisoNotaIncompleta,
   calcularNotaGeral,
   chipsetDaPlaca,
@@ -14,6 +16,10 @@ import {
   fatorCapacidade,
   fatorFolga,
   fatorVelocidade,
+  faixaDoDelta,
+  LIMITES_DISCO_4K,
+  LIMITES_DISCO_SEQUENCIAL,
+  LIMITES_MEDIA,
   medidasDaRodada,
   NOTA_MAXIMA,
   notaArmazenamento,
@@ -24,6 +30,7 @@ import {
   notaPlaca,
   notaRam,
   notaTemperatura,
+  NOTA_DISCO_4K,
   notaTemperaturaReferencia,
   ORDEM_NOTA,
   PESOS,
@@ -186,13 +193,184 @@ describe('2.3 Armazenamento', () => {
     expect(n.explicacao).toContain('completada com a Classe SATA SSD');
   });
 
-  it('a média do disco é a média dos deltas das 4 métricas; classe nunca é média do modelo', () => {
+  it('v0.14.0: a média do disco sai em duas linhas (Sequencial e 4K); classe nunca é média do modelo', () => {
     const nv3 = discoPorId('kingston-nv3-1tb');
     const medidos = { leituraSeq: 6092.38 * 1.1, escritaSeq: 5337.51 * 1.1, leitura4k: 78.82 * 0.9, escrita4k: 247.72 * 0.9 };
     const n = notaArmazenamento({ medidos, disco: nv3, tipoLido: 'NVMe', modelo: 'x' });
     expect(n.selo).toBe('medida');
-    expect(n.medias?.[0]?.faixa).toBe('na-media');
+    expect(n.medias?.map((m) => [m.rotulo, m.faixa, m.texto])).toEqual([
+      ['Sequencial', 'acima', '10% acima da média'],
+      ['4K', 'na-media', 'Na média do Kingston NV3 1 TB (−10%)'],
+    ]);
+    expect(n.medias?.some((m) => m.rotulo === 'CrystalDiskMark')).toBe(false);
     expect(notaArmazenamento({ medidos, disco: null, tipoLido: 'NVMe', modelo: 'x' }).medias).toBeUndefined();
+  });
+});
+
+describe('v0.14.0: média do disco em duas linhas (o NV3 1 TB do usuário)', () => {
+  const nv3 = discoPorId('kingston-nv3-1tb');
+  const disco = (medidos: Partial<Record<'leituraSeq' | 'escritaSeq' | 'leitura4k' | 'escrita4k', number>>) =>
+    notaArmazenamento({ medidos, disco: nv3, tipoLido: 'NVMe', modelo: 'Kingston NV3 1 TB' });
+
+  it('rodada real de 13/12: sequencial na média (−2%); 4K abaixo, sem aviso e dizendo que depende do processador', () => {
+    const n = disco({ leituraSeq: 5945.051, escritaSeq: 5212.997, leitura4k: 72.452, escrita4k: 180.022 });
+    const [seq, q1] = n.medias ?? [];
+    expect(n.medias).toHaveLength(2);
+    expect(seq).toMatchObject({ rotulo: 'Sequencial', faixa: 'na-media', texto: 'Na média do Kingston NV3 1 TB (−2%)' });
+    expect(seq?.delta).toBeCloseTo(-0.0238, 3);
+    expect(seq?.aviso).toBeUndefined();
+    expect(q1).toMatchObject({
+      rotulo: '4K',
+      faixa: 'abaixo',
+      texto: `18% abaixo da média (${NOTA_DISCO_4K})`,
+    });
+    expect(q1?.delta).toBeCloseTo(-0.177, 3);
+    expect(q1?.aviso).toBeUndefined();
+    expect(n.medias?.some((m) => m.texto.includes('10% abaixo'))).toBe(false);
+  });
+
+  it('rodada real de 08/12: sequencial na média (−4%), 4K abaixo sem aviso; nada de "muito abaixo"', () => {
+    const n = disco({ leituraSeq: 5855.607, escritaSeq: 5069.249, leitura4k: 67.412, escrita4k: 187.868 });
+    const [seq, q1] = n.medias ?? [];
+    expect(seq).toMatchObject({ rotulo: 'Sequencial', faixa: 'na-media', texto: 'Na média do Kingston NV3 1 TB (−4%)' });
+    expect(q1).toMatchObject({ rotulo: '4K', faixa: 'abaixo', texto: `19% abaixo da média (${NOTA_DISCO_4K})` });
+    expect(n.medias?.map((m) => m.faixa)).not.toContain('muito-abaixo');
+    expect(n.medias?.some((m) => m.aviso)).toBe(false);
+  });
+
+  it('sequencial abaixo de −5% é "abaixo"; abaixo de −15% é "muito abaixo", com o aviso de disco', () => {
+    const abaixo = disco({ leituraSeq: 6092.38 * 0.92, escritaSeq: 5337.51 * 0.92 });
+    expect(abaixo.medias).toEqual([
+      { rotulo: 'Sequencial', delta: expect.closeTo(-0.08, 9), faixa: 'abaixo', texto: '8% abaixo da média' },
+    ]);
+    const muito = disco({ leituraSeq: 6092.38 * 0.5, escritaSeq: 5337.51 * 0.5, leitura4k: 78.82, escrita4k: 247.72 });
+    expect(muito.medias?.[0]).toMatchObject({ rotulo: 'Sequencial', faixa: 'muito-abaixo', texto: '50% abaixo da média', aviso: AVISO_DISCO_MUITO_ABAIXO });
+    expect(muito.medias?.[1]).toMatchObject({ rotulo: '4K', faixa: 'na-media', texto: 'Na média do Kingston NV3 1 TB (0%)' });
+    expect(AVISO_DISCO_MUITO_ABAIXO).toContain('M.2');
+    expect(AVISO_DISCO_MUITO_ABAIXO).not.toBe(AVISO_MUITO_ABAIXO);
+  });
+
+  describe('v0.14.0: o aviso do sequencial bem abaixo segue a classe do disco', () => {
+    /** O disco a 70% da base nas quatro métricas: sequencial −30% (muito abaixo), 4K −30% (abaixo). */
+    const a70 = (id: string) => {
+      const d = discoPorId(id);
+      if (!d) throw new Error(id);
+      const medidos = {
+        leituraSeq: (d.metricas.leituraSeq?.valor ?? 0) * 0.7,
+        escritaSeq: (d.metricas.escritaSeq?.valor ?? 0) * 0.7,
+        leitura4k: (d.metricas.leitura4k?.valor ?? 0) * 0.7,
+        escrita4k: (d.metricas.escrita4k?.valor ?? 0) * 0.7,
+      };
+      return { d, n: notaArmazenamento({ medidos, disco: d, tipoLido: d.tipo, modelo: d.nome }) };
+    };
+
+    it('SSD SATA: fala de porta e cabo SATA, nada de M.2 nem PCIe', () => {
+      const { d, n } = a70('adata-su650-480gb');
+      expect(d.classe).toBe('sata');
+      const [seq, q1] = n.medias ?? [];
+      expect(seq).toMatchObject({ rotulo: 'Sequencial', faixa: 'muito-abaixo', aviso: avisoDiscoMuitoAbaixo('sata') });
+      expect(seq?.aviso).toContain('SATA III');
+      expect(seq?.aviso).not.toMatch(/M\.2|PCIe/);
+      // O SU650 da base é estimativa: "(média estimada; …)".
+      expect(q1?.texto).toBe(`30% abaixo da média (média estimada; ${NOTA_DISCO_4K})`);
+    });
+
+    it('HD (7200 e 5400): espaço livre e fragmentação, sem M.2/PCIe e sem a nota do processador no 4K', () => {
+      for (const id of ['seagate-barracuda-1tb-st1000dm010', 'seagate-barracuda-2-5-1tb-st1000lm048']) {
+        const { d, n } = a70(id);
+        expect(d.classe).toMatch(/^hd_/);
+        const [seq, q1] = n.medias ?? [];
+        expect(seq).toMatchObject({ rotulo: 'Sequencial', faixa: 'muito-abaixo', aviso: avisoDiscoMuitoAbaixo(d.classe) });
+        expect(seq?.aviso).toContain('fragmentação');
+        expect(seq?.aviso).not.toMatch(/M\.2|PCIe|SSD/);
+        // Os HDs da base são estimativa: só "(média estimada)", sem a nota do processador.
+        expect(q1).toMatchObject({ rotulo: '4K', faixa: 'abaixo', texto: '30% abaixo da média (média estimada)' });
+        expect(q1?.texto).not.toContain(NOTA_DISCO_4K);
+      }
+    });
+
+    it('NVMe Gen3: fala das 4 linhas do slot, não de PCIe 4.0', () => {
+      const { d, n } = a70('adata-legend-710-1tb');
+      expect(d.classe).toBe('nvme_gen3');
+      const aviso = n.medias?.[0]?.aviso;
+      expect(aviso).toBe(avisoDiscoMuitoAbaixo('nvme_gen3'));
+      expect(aviso).toContain('x4');
+      expect(aviso).not.toMatch(/PCIe [45]\.0/);
+    });
+
+    it('NVMe Gen5: pede slot PCIe 5.0, não 4.0', () => {
+      const { d, n } = a70('corsair-mp700-1tb');
+      expect(d.classe).toBe('nvme_gen5');
+      const aviso = n.medias?.[0]?.aviso;
+      expect(aviso).toBe(avisoDiscoMuitoAbaixo('nvme_gen5'));
+      expect(aviso).toContain('PCIe 5.0');
+      expect(aviso).not.toContain('PCIe 4.0 (');
+    });
+
+    it('NVMe Gen4 mantém o texto de antes; sem classe, o aviso de sempre', () => {
+      expect(avisoDiscoMuitoAbaixo('nvme_gen4')).toBe(AVISO_DISCO_MUITO_ABAIXO);
+      expect(AVISO_DISCO_MUITO_ABAIXO).toContain('PCIe 4.0');
+      expect(avisoDiscoMuitoAbaixo(undefined)).toBe(AVISO_MUITO_ABAIXO);
+    });
+  });
+
+  it('os limites: sequencial ±5% e −15%; 4K ±15% e nunca "muito abaixo"', () => {
+    expect(LIMITES_DISCO_SEQUENCIAL).toEqual({ naMediaAte: 0.05, muitoAbaixoDe: 0.15 });
+    expect(LIMITES_DISCO_4K).toEqual({ naMediaAte: 0.15, muitoAbaixoDe: null });
+    expect(faixaDoDelta(-0.05, LIMITES_DISCO_SEQUENCIAL)).toBe('na-media');
+    expect(faixaDoDelta(-0.051, LIMITES_DISCO_SEQUENCIAL)).toBe('abaixo');
+    expect(faixaDoDelta(-0.15, LIMITES_DISCO_SEQUENCIAL)).toBe('abaixo');
+    expect(faixaDoDelta(-0.151, LIMITES_DISCO_SEQUENCIAL)).toBe('muito-abaixo');
+    expect(faixaDoDelta(0.06, LIMITES_DISCO_SEQUENCIAL)).toBe('acima');
+    expect(faixaDoDelta(-0.15, LIMITES_DISCO_4K)).toBe('na-media');
+    expect(faixaDoDelta(-0.9, LIMITES_DISCO_4K)).toBe('abaixo');
+    expect(faixaDoDelta(0.2, LIMITES_DISCO_4K)).toBe('acima');
+    const q1 = disco({ leitura4k: 78.82 * 0.1, escrita4k: 247.72 * 0.1 });
+    expect(q1.medias).toEqual([
+      { rotulo: '4K', delta: expect.closeTo(-0.9, 9), faixa: 'abaixo', texto: `90% abaixo da média (${NOTA_DISCO_4K})` },
+    ]);
+  });
+
+  it('só o sequencial medido: só a linha Sequencial', () => {
+    const n = disco({ leituraSeq: 6092.38, escritaSeq: 5337.51 });
+    expect(n.medias?.map((m) => m.rotulo)).toEqual(['Sequencial']);
+    expect(n.medias?.[0]?.texto).toBe('Na média do Kingston NV3 1 TB (0%)');
+  });
+
+  it('média estimada: o texto avisa, num parêntese só junto com o do 4K', () => {
+    if (!nv3) throw new Error('disco da base sumiu');
+    const estimado = {
+      ...nv3,
+      metricas: {
+        leituraSeq: { ...nv3.metricas.leituraSeq, selo: 'estimativa' as const, valor: 6000 },
+        escritaSeq: { ...nv3.metricas.escritaSeq, selo: 'firme' as const, valor: 5000 },
+        leitura4k: { ...nv3.metricas.leitura4k, selo: 'estimativa' as const, valor: 100 },
+        escrita4k: { ...nv3.metricas.escrita4k, selo: 'firme' as const, valor: 200 },
+      },
+    } as NonNullable<typeof nv3>;
+    const n = notaArmazenamento({
+      medidos: { leituraSeq: 6000, escritaSeq: 5000, leitura4k: 70, escrita4k: 140 },
+      disco: estimado,
+      tipoLido: 'NVMe',
+      modelo: 'x',
+    });
+    expect(n.medias?.map((m) => m.texto)).toEqual([
+      'Na média do Kingston NV3 1 TB (0%) (média estimada)',
+      `30% abaixo da média (média estimada; ${NOTA_DISCO_4K})`,
+    ]);
+  });
+
+  it('CPU e GPU continuam na faixa de sempre (±3%, −10% com o aviso de CPU)', () => {
+    expect(LIMITES_MEDIA).toEqual({ naMediaAte: 0.03, muitoAbaixoDe: 0.1 });
+    expect(compararComMedia(95, 100)?.faixa).toBe('abaixo');
+    expect(compararComMedia(95, 100, LIMITES_DISCO_SEQUENCIAL)?.faixa).toBe('na-media');
+    const c = notaCpu({ single: 631, multi: 5000, cpu: cpu5700x, modelo: 'x' });
+    expect(c.medias?.map((m) => [m.rotulo, m.faixa, m.texto, m.aviso])).toEqual([
+      ['Single', 'na-media', 'Na média do Ryzen 7 5700X (+1%)', undefined],
+      ['Multi', 'muito-abaixo', '15% abaixo da média', AVISO_MUITO_ABAIXO],
+    ]);
+    const g = notaGpu({ pontos: 6272 * 0.95, gpu: gpuPorId('geforce-rtx-3060-12gb'), modelo: 'x' });
+    expect(g.medias?.map((m) => [m.rotulo, m.faixa, m.texto])).toEqual([['FurMark', 'abaixo', '5% abaixo da média']]);
   });
 });
 

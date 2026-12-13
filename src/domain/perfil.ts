@@ -6,7 +6,17 @@
 import { iniciaisCompletas } from './iniciais';
 import { ehResolucao, JOGOS_CONHECIDOS, MAX_JOGOS, MAX_NOME_JOGO, MAX_TRECHO } from './jogos';
 import { ehIdTema } from './temas';
-import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil, TipoBateria } from './tipos';
+import type {
+  Armazenamento,
+  AvisoDispensado,
+  IdPreparacao,
+  PecaAfetada,
+  Peca,
+  Perfil,
+  Preparacao,
+  SpecsPerfil,
+  TipoBateria,
+} from './tipos';
 
 /** Versão do formato do perfil gravado. */
 export const VERSAO_PERFIL = 1;
@@ -119,6 +129,52 @@ export function ehPreparacao(v: unknown): v is Preparacao {
   return pasta === undefined || (typeof pasta === 'string' && pasta.trim() !== '' && pasta.length <= MAX_CAMINHO_PASTA);
 }
 
+/* ------------------------------------------------------------------ */
+/* v0.14.0: avisos dispensados                                         */
+/* ------------------------------------------------------------------ */
+
+/** v0.14.0: quantos avisos dispensados o perfil guarda. */
+export const MAX_AVISOS_DISPENSADOS = 50;
+
+/** v0.14.0: o id de um aviso (o mesmo `ID_AVISO_VALIDO` da rodada; aqui pra não importar a rodada). */
+const ID_AVISO = /^[a-z0-9-]{1,60}$/;
+
+/** Data ISO (AAAA-MM-DD, com hora e fuso opcionais), como as da rodada. */
+const DATA_ISO = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?)?$/;
+
+/**
+ * v0.14.0: as peças do "o que mudou" (as de `PECAS_AFETADAS` em `mudancas.ts`, que importa daqui; um
+ * teste confere que são as mesmas).
+ */
+export const PECAS_DE_AVISO: readonly PecaAfetada[] = ['cpu', 'gpu', 'disco', 'ram', 'placa', 'fonte', 'fans'];
+
+function ehAvisoDispensado(v: unknown): v is AvisoDispensado {
+  return (
+    ehObjeto(v) &&
+    typeof v.id === 'string' &&
+    ID_AVISO.test(v.id) &&
+    (v.valor === null || ehNumero(v.valor)) &&
+    typeof v.data === 'string' &&
+    DATA_ISO.test(v.data) &&
+    (v.peca === null || PECAS_DE_AVISO.includes(v.peca as PecaAfetada))
+  );
+}
+
+/** v0.14.0: os avisos dispensados (campo opcional do perfil): até 50, um por id. */
+export function ehAvisosDispensados(v: unknown): v is AvisoDispensado[] {
+  return (
+    ehListaDensa(v) &&
+    v.length <= MAX_AVISOS_DISPENSADOS &&
+    v.every(ehAvisoDispensado) &&
+    new Set(v.map((d) => d.id)).size === v.length
+  );
+}
+
+/** v0.14.0: cópia só com os campos de cada aviso dispensado (quem chama já conferiu). */
+export function limparAvisosDispensados(lista: readonly AvisoDispensado[]): AvisoDispensado[] {
+  return lista.map(({ id, valor, data, peca }) => ({ id, valor, data, peca }));
+}
+
 /** Confere o perfil inteiro: um campo errado (de versão velha ou editado à mão) não pode derrubar uma tela. */
 export function ehPerfil(dado: unknown): dado is Perfil {
   if (!ehObjeto(dado)) return false;
@@ -131,6 +187,7 @@ export function ehPerfil(dado: unknown): dado is Perfil {
   if (dado.preparacao !== undefined && !ehPreparacao(dado.preparacao)) return false;
   if (dado.tema !== undefined && !ehIdTema(dado.tema)) return false;
   if (dado.bateria !== undefined && !ehTipoBateria(dado.bateria)) return false;
+  if (dado.avisosDispensados !== undefined && !ehAvisosDispensados(dado.avisosDispensados)) return false;
   return ehSpecsPerfil(specs);
 }
 
@@ -214,11 +271,13 @@ export function specsNosLimites(s: SpecsPerfil): boolean {
 /**
  * v0.13.0: o perfil inteiro nos limites dos campos: as peças (`specsNosLimites`) e os jogos (até 57, id
  * até 80, nome até 60, trecho até 80, preset até 60). Quem chama já conferiu a forma (`migrarPerfil`).
+ * v0.14.0: e os avisos dispensados (até 50, id até 60, `ehAvisosDispensados`).
  */
 export function perfilNosLimites(p: Perfil): boolean {
   const L = LIMITES_PERFIL;
   return (
     specsNosLimites(p.specs) &&
+    (p.avisosDispensados === undefined || ehAvisosDispensados(p.avisosDispensados)) &&
     p.jogos.length <= L.jogos &&
     p.jogos.every(
       (j) =>
@@ -262,12 +321,14 @@ export function limparSpecsPerfil(specs: SpecsPerfil): SpecsPerfil {
  * Campos opcionais que saem sozinhos quando não passam na conferência: um deles errado não pode jogar
  * fora as iniciais e as peças. v0.8.0: a `preparacao`; v0.10.0: o `tema` (um tema que esta versão não
  * conhece, gravado por um app mais novo, volta ao padrão); v0.12.0: a `bateria` (uma bateria
- * desconhecida volta à Clássica).
+ * desconhecida volta à Clássica); v0.14.0: os `avisosDispensados` (uma lista estragada some e os
+ * avisos voltam a aparecer).
  */
 const OPCIONAIS_QUE_SAEM: Readonly<Record<string, (v: unknown) => boolean>> = {
   preparacao: ehPreparacao,
   tema: ehIdTema,
   bateria: ehTipoBateria,
+  avisosDispensados: ehAvisosDispensados,
 };
 
 /**
@@ -289,8 +350,8 @@ export function migrarPerfil(dado: unknown): Perfil | null {
 
 /**
  * O perfil que a boas-vindas devolve (iniciais, peças, jogos) por cima do atual: a boas-vindas não
- * mexe na `preparacao` (v0.8.0), no `tema` (v0.10.0) nem na `bateria` (v0.12.0), então o que já estava
- * salvo continua.
+ * mexe na `preparacao` (v0.8.0), no `tema` (v0.10.0), na `bateria` (v0.12.0) nem nos
+ * `avisosDispensados` (v0.14.0), então o que já estava salvo continua.
  */
 export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
   return {
@@ -298,6 +359,7 @@ export function perfilDaBoasVindas(atual: Perfil, novo: Perfil): Perfil {
     ...(atual.preparacao ? { preparacao: atual.preparacao } : {}),
     ...(atual.tema ? { tema: atual.tema } : {}),
     ...(atual.bateria ? { bateria: atual.bateria } : {}),
+    ...(atual.avisosDispensados ? { avisosDispensados: atual.avisosDispensados } : {}),
   };
 }
 

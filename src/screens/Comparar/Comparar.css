@@ -50,3 +50,13 @@
   color: var(--muted);
   font-size: 0.8125rem;
 }
+
+/* v0.14.0: as mudanças dentro da variação normal (sinal 5), nota neutra, sem marcador. */
+.comparar-ruido {
+  list-style: none;
+  padding: 0;
+}
+
+.comparar-ruido li + li {
+  margin-top: 2px;
+}

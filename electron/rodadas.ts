@@ -244,6 +244,77 @@ export function pastaDaRodada(db: DatabaseSync, raiz: string, id: string): strin
   return pasta;
 }
 
+/** v0.14.0: o `arquivos` do resumo.json que já está na pasta (o que as cópias em `originais/` são). */
+function arquivosDoResumo(caminho: string): Record<string, string[]> {
+  // Link no lugar do resumo: nunca segue (o resumo novo troca o link, não o alvo).
+  if (!fs.lstatSync(caminho).isFile()) return {};
+  try {
+    const lido = JSON.parse(fs.readFileSync(caminho, 'utf8')) as { arquivos?: unknown } | null;
+    const arquivos = lido?.arquivos;
+    if (!arquivos || typeof arquivos !== 'object' || Array.isArray(arquivos)) return {};
+    const saida: Record<string, string[]> = {};
+    for (const [chave, nomes] of Object.entries(arquivos)) {
+      if (Array.isArray(nomes) && nomes.every((n) => typeof n === 'string')) saida[chave] = nomes as string[];
+    }
+    return saida;
+  } catch {
+    // resumo.json quebrado: o novo sai sem a lista (os originais continuam na pasta).
+    return {};
+  }
+}
+
+/**
+ * v0.14.0: grava de novo uma rodada já salva (as `ressalvas` do "usar mesmo assim" e as `dicasIa`).
+ * Nunca cria pasta nem linha: troca `nome`, `completa` e `dados` da linha do mesmo `id` e `data` e
+ * reescreve o `resumo.json` da pasta (mantém o `arquivos` dele; o arquivo novo é escrito ao lado e
+ * renomeado por cima). Rodada que não existe lança com `code` RODADA_NAO_ENCONTRADA; falha no fs ou
+ * no banco, um `ErroDaRodada` com a etapa. Pasta que sumiu: só o banco muda.
+ */
+export function atualizarRodada(db: DatabaseSync, raiz: string, rodada: Rodada, versaoApp: string): void {
+  const linha = db.prepare('SELECT data FROM rodadas WHERE id = ?').get(rodada.id) as { data?: unknown } | undefined;
+  if (linha?.data !== rodada.data) {
+    throw Object.assign(new Error('Rodada não encontrada.'), { code: 'RODADA_NAO_ENCONTRADA' });
+  }
+  const pasta = pastaDaRodada(db, raiz, rodada.id);
+  const resumo = path.join(pasta, 'resumo.json');
+  const temporario = path.join(pasta, `resumo.json.${process.pid}.tmp`);
+  let escreveu = false;
+  try {
+    if (fs.existsSync(pasta)) {
+      const arquivos = fs.existsSync(resumo) ? arquivosDoResumo(resumo) : {};
+      fs.writeFileSync(temporario, `${JSON.stringify({ ...rodada, arquivos, versaoApp }, null, 2)}\n`, {
+        encoding: 'utf8',
+        flag: 'w',
+      });
+      escreveu = true;
+    }
+  } catch (erro) {
+    if (escreveu) fs.rmSync(temporario, { force: true });
+    throw new ErroDaRodada('resumo', erro);
+  }
+  try {
+    emTransacao(db, () => {
+      const r = db
+        .prepare('UPDATE rodadas SET nome = ?, completa = ?, dados = ? WHERE id = ? AND data = ?')
+        .run(rodada.nome, rodada.completa ? 1 : 0, JSON.stringify(rodada), rodada.id, rodada.data);
+      if (r.changes !== 1) {
+        throw Object.assign(new Error('Rodada não encontrada.'), { code: 'RODADA_NAO_ENCONTRADA' });
+      }
+    });
+  } catch (erro) {
+    if (escreveu) fs.rmSync(temporario, { force: true });
+    if ((erro as { code?: unknown }).code === 'RODADA_NAO_ENCONTRADA') throw erro;
+    throw new ErroDaRodada('banco', erro);
+  }
+  if (!escreveu) return;
+  try {
+    fs.renameSync(temporario, resumo);
+  } catch (erro) {
+    fs.rmSync(temporario, { force: true });
+    throw new ErroDaRodada('resumo', erro);
+  }
+}
+
 /** Exclui a rodada: apaga a pasta (conferida, sem seguir link que esteja dentro dela) e a linha. */
 export function excluirRodada(db: DatabaseSync, raiz: string, id: string): void {
   const pasta = pastaDaRodada(db, raiz, id);

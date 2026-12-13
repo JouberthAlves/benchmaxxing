@@ -55,6 +55,11 @@
   color: var(--brand-hi);
 }
 
+/* v0.14.0: o selo com a contagem de avisos; com algum grave (ou de risco ao hardware), na cor de erro. */
+.etiqueta--grave {
+  color: var(--erro);
+}
+
 /* v0.8.0 (Parte 3): o que mudou desde a rodada anterior. */
 .rodada-mudancas {
   font-size: 0.875rem;

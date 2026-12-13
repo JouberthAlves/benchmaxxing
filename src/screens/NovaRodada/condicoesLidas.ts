@@ -2,6 +2,7 @@
  * v0.9.1: o plano de energia e o driver da GPU lidos do Windows nas condições da Nova rodada (passo 1).
  * Funções puras: o que aparece nos campos e o que o checklist marca sozinho.
  */
+import { mesmoDriver, normalizado } from '../../domain/driver';
 import type { Condicoes } from '../../domain/tipos';
 import type { CondicoesDoPc } from '../../platform/plataforma';
 
@@ -38,23 +39,6 @@ export function condicoesComLidas<T extends ComCamposLidos>(
   };
 }
 
-function normalizado(texto: string): string {
-  return texto.replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR');
-}
-
-/** A versão do texto do driver ("AMD Software 26.11.2" → "26.11.2"; "Adrenalin 26.11.2" → "26.11.2"). */
-function versaoDoDriver(texto: string): string | null {
-  return /\d+(?:\.\d+)+/.exec(texto)?.[0] ?? null;
-}
-
-/**
- * O texto de reserva, quando o pacote do fabricante não foi achado: a versão do Windows ("driver
- * 32.0.32029.2010"), que não se compara com a do pacote ("AMD Software 26.11.2").
- */
-function ehVersaoDoWindows(texto: string): boolean {
-  return /^driver\s/i.test(texto.trim());
-}
-
 /** Um item do checklist comparado com o lido: igual (marca sozinho), diferente ou sem como comparar. */
 export interface ComparacaoLida {
   igual: boolean;
@@ -80,19 +64,11 @@ export function comparacaoComLidas(
       hoje: lidas.planoEnergia,
     };
   }
-  // Um da versão do Windows e o outro do pacote: são números de tipos diferentes (a pessoa confere).
-  if (
-    lidas.driverGpu &&
-    base.versaoDriverGpu.trim() &&
-    ehVersaoDoWindows(base.versaoDriverGpu) === ehVersaoDoWindows(lidas.driverGpu)
-  ) {
-    const antes = versaoDoDriver(base.versaoDriverGpu);
-    const hoje = versaoDoDriver(lidas.driverGpu);
-    saida.driver = {
-      igual:
-        antes && hoje ? antes === hoje : normalizado(base.versaoDriverGpu) === normalizado(lidas.driverGpu),
-      hoje: lidas.driverGpu,
-    };
+  // v0.14.0: a mesma regra do sinal 3 dos avisos (`mesmoDriver`). Um da versão do Windows e o outro do
+  // pacote: são números de tipos diferentes (null: a pessoa confere).
+  if (lidas.driverGpu && base.versaoDriverGpu.trim()) {
+    const igual = mesmoDriver(base.versaoDriverGpu, lidas.driverGpu);
+    if (igual !== null) saida.driver = { igual, hoje: lidas.driverGpu };
   }
   return saida;
 }

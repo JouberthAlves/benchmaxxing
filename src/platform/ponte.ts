@@ -1,4 +1,5 @@
 import type { TipoDispositivoGpu } from '../domain/blender/tipos';
+import type { ContextoIa } from '../domain/ia/pedido';
 import type { Perfil, Rodada } from '../domain/tipos';
 
 /** Um arquivo solto na Nova rodada (v0.7.0): `chave` = id do bench ou `jogo:<id>`. */
@@ -133,6 +134,11 @@ export interface PonteBenchmaxxing {
   salvarRodada(rodada: Rodada, arquivos: (ArquivoDaRodada | ArquivoAchadoDaRodada)[]): Promise<void>;
   /** Apaga a rodada e a pasta dela. */
   excluirRodada(id: string): Promise<void>;
+  /**
+   * v0.14.0: grava de novo uma rodada já salva (ressalvas, dicas com IA). Nunca cria pasta nem linha:
+   * a rodada do mesmo id e data tem que existir.
+   */
+  atualizarRodada(rodada: Rodada): Promise<void>;
   /** Abre a pasta da rodada no Explorador. */
   abrirPastaRodada(id: string): Promise<void>;
   /** Peças do PC e versão do Windows. */
@@ -186,6 +192,23 @@ export interface PonteBenchmaxxing {
    * o dado, nunca o evento do IPC). Devolve a função que para de ouvir.
    */
   aoProgressoBlender(ouvinte: (progresso: unknown) => void): () => void;
+  /*
+   * v0.14.0: as dicas com IA (tudo cru: o renderer confere). A chave vai uma vez, no `iaSalvarChave`, e
+   * fica cifrada no processo principal; nada aqui devolve a chave (o status traz só os 4 últimos
+   * caracteres). Um pedido por vez.
+   */
+  /** Há chave salva? E o final dela (`{ chaveSalva, final }`). */
+  iaStatus(): Promise<unknown>;
+  /** Guarda a chave cifrada (`{ ok: true, status }` ou `{ ok: false, erro }` com a frase). */
+  iaSalvarChave(chave: string): Promise<unknown>;
+  /** Apaga o arquivo da chave. */
+  iaRemoverChave(): Promise<void>;
+  /** Um pedido mínimo com a chave salva (`{ ok: true }` ou `{ ok: false, erro }`). */
+  iaTestarChave(): Promise<unknown>;
+  /** As dicas da rodada (o processo principal confere o contexto de novo e a resposta do modelo). */
+  iaPedirDicas(contexto: ContextoIa): Promise<unknown>;
+  /** Cancela o pedido em andamento (ao sair da tela). */
+  iaCancelar(): Promise<void>;
 }
 
 declare global {

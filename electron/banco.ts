@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { limparSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
+import { limparAvisosDispensados, limparSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../src/domain/perfil';
 import type { Perfil, Preparacao } from '../src/domain/tipos';
 
 /** Migrações em ordem: a de índice i leva o banco à versão i + 1 (`PRAGMA user_version`). */
@@ -133,6 +133,10 @@ export function limparPerfil(perfil: Perfil): Perfil {
     ...(perfil.tema === undefined ? {} : { tema: perfil.tema }),
     // v0.12.0: a bateria escolhida em Configurações (sem o campo: a Clássica).
     ...(perfil.bateria === undefined ? {} : { bateria: perfil.bateria }),
+    // v0.14.0: os avisos da classe B dispensados neste PC.
+    ...(perfil.avisosDispensados === undefined
+      ? {}
+      : { avisosDispensados: limparAvisosDispensados(perfil.avisosDispensados) }),
     jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
     // v0.9.0: as peças levam o `baseId` (limparSpecsPerfil copia).
     specs: limparSpecsPerfil(perfil.specs),

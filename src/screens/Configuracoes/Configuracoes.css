@@ -129,3 +129,62 @@
   margin-top: 10px;
   font-size: 0.875rem;
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.14.0: "Dicas com IA (opcional)". Só tokens: os 7 temas valem.   */
+/* ---------------------------------------------------------------- */
+
+.ia-config-texto {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-nota {
+  padding: 8px 10px;
+  border-left: 3px solid var(--line-controle);
+  background: var(--bg);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ia-config-campo {
+  max-width: 28rem;
+}
+
+.ia-config-salva {
+  margin-bottom: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-salva:focus {
+  outline: none;
+}
+
+.ia-config-mensagem {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.ia-config-mensagem:empty {
+  display: none;
+}

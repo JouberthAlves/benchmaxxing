@@ -19,6 +19,11 @@ export interface DadosValor {
   verExemplo: boolean;
   setVerExemplo: (v: boolean) => void;
   salvarRodada: (rodada: Rodada, arquivos: ArquivoDaRodada[]) => Promise<void>;
+  /**
+   * v0.14.0: grava de novo uma rodada já salva (as `ressalvas` do "Usar mesmo assim" e as `dicasIa`),
+   * sem arquivos. Lança quando a plataforma não consegue (ver `atualizarNaPlataforma`).
+   */
+  atualizarRodada: (rodada: Rodada) => Promise<void>;
   excluirRodada: (id: string) => Promise<void>;
   /** Só no desktop. */
   abrirPastaRodada: ((id: string) => Promise<void>) | undefined;
@@ -84,6 +89,18 @@ export function useFpsDaTela(): {
   return { rodadas, exemplo, carregando, pecas, jogos, entrada };
 }
 
+/**
+ * v0.14.0: grava de novo a rodada. Com o `atualizarRodada` da plataforma (o desktop: UPDATE na linha e
+ * o resumo.json reescrito), por ele; no navegador, pelo `salvarRodada` (que troca a rodada do mesmo id);
+ * plataforma de desktop sem o canal lança (nunca chama o `salvarRodada` de novo com o mesmo id: ele cria
+ * a pasta e faz um INSERT, então a segunda gravação falharia).
+ */
+export async function atualizarNaPlataforma(plataforma: Plataforma, rodada: Rodada): Promise<void> {
+  if (plataforma.atualizarRodada) return plataforma.atualizarRodada(rodada);
+  if (plataforma.tipo === 'navegador') return plataforma.salvarRodada(rodada, []);
+  throw new Error('Esta versão do app ainda não grava mudanças numa rodada já salva.');
+}
+
 /** Monta o valor do contexto (o App provê). */
 export function useValorDados(plataforma: Plataforma): DadosValor {
   const [rodadas, setRodadas] = useState<Rodada[]>([]);
@@ -129,6 +146,14 @@ export function useValorDados(plataforma: Plataforma): DadosValor {
     [plataforma, recarregar],
   );
 
+  const atualizarRodada = useCallback(
+    async (rodada: Rodada) => {
+      await atualizarNaPlataforma(plataforma, rodada);
+      await recarregar();
+    },
+    [plataforma, recarregar],
+  );
+
   const excluirRodada = useCallback(
     async (id: string) => {
       await plataforma.excluirRodada(id);
@@ -149,10 +174,11 @@ export function useValorDados(plataforma: Plataforma): DadosValor {
       verExemplo,
       setVerExemplo,
       salvarRodada,
+      atualizarRodada,
       excluirRodada,
       abrirPastaRodada,
       recarregar,
     }),
-    [rodadas, carregando, verExemplo, salvarRodada, excluirRodada, abrirPastaRodada, recarregar],
+    [rodadas, carregando, verExemplo, salvarRodada, atualizarRodada, excluirRodada, abrirPastaRodada, recarregar],
   );
 }

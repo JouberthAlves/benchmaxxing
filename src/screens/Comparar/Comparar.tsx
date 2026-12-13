@@ -14,6 +14,7 @@ import '../../components/jogos/jogos.css';
 import { useNotasDaTela } from '../../dados';
 import { CATEGORIAS_BARRAS, nomeCurto, rodadaPorId, serieBarras } from '../../data/derivados';
 import { DURACAO_BATERIA_MIN, faixasBateria, temperaturaPorRodada } from '../../data/exemplo';
+import { variacoesDentroDoRuido } from '../../domain/avisos';
 import { fmt, fmtData } from '../../domain/formato';
 import { textoNotaGeral, type NotaDaRodada } from '../../domain/nota';
 import { condicaoJogo, JOGOS_CONHECIDOS, idDoJogo, medicaoDe, mesmasCondicoes } from '../../domain/jogos';
@@ -165,6 +166,9 @@ function CompararRodadas({
   const temTraco = a ? linhas.some((l) => l.valor(a) === null || (b ? l.valor(b) === null : false)) : false;
   // v0.12.0: rodadas de baterias diferentes (Clássica e Blender): CPU, GPU e a nota geral sem a %.
   const avisoBaterias = avisoDasBaterias(a, b);
+  // v0.14.0 (sinal 5 dos avisos): a mudança menor que a variação normal entre rodadas, só informativa.
+  // Rodadas de baterias diferentes não se comparam (a tabela já tira a % nesse caso).
+  const dentroDoRuido = a && b && !avisoBaterias ? variacoesDentroDoRuido(b, a) : [];
 
   function mudarA(novo: string) {
     setIdA(novo);
@@ -313,6 +317,13 @@ function CompararRodadas({
                   CPU, GPU e a nota geral ficam lado a lado, sem a %: a diferença só aparece entre rodadas da mesma
                   bateria. Disco, temperatura e jogos continuam com a %.
                 </p>
+              ) : null}
+              {dentroDoRuido.length > 0 ? (
+                <ul className="comparar-nota comparar-ruido">
+                  {dentroDoRuido.map((v) => (
+                    <li key={`${v.bench}.${v.chave}`}>{v.texto}</li>
+                  ))}
+                </ul>
               ) : null}
             </Painel>
 

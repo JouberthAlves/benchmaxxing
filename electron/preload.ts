@@ -1,7 +1,8 @@
 /**
  * Preload do app de desktop (v0.6.0; rodadas e peças na v0.7.0; arquivos achados, pastas e sites na
  * v0.8.0; o FurMark 2 rodando pelo app e as condições lidas do Windows na v0.9.1; exportar na v0.10.0;
- * o link das fontes do FPS estimado na v0.11.0; a bateria Blender na v0.12.0). Expõe só
+ * o link das fontes do FPS estimado na v0.11.0; a bateria Blender na v0.12.0; as dicas com IA na
+ * v0.14.0). Expõe só
  * `window.benchmaxxing`; cada método é um `ipcRenderer.invoke`, menos o `aoProgressoBlender`, que ouve
  * um evento e repassa só o dado. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
  * o `File` não tem `.path`: o caminho de cada arquivo solto sai daqui, pelo `webUtils`.
@@ -50,6 +51,8 @@ const ponte: PonteBenchmaxxing = {
   listarRodadas: () => ipcRenderer.invoke(CANAIS.listarRodadas),
   salvarRodada: (rodada, arquivos) => ipcRenderer.invoke(CANAIS.salvarRodada, rodada, caminhosDosArquivos(arquivos)),
   excluirRodada: (id) => ipcRenderer.invoke(CANAIS.excluirRodada, id),
+  // v0.14.0
+  atualizarRodada: (rodada) => ipcRenderer.invoke(CANAIS.atualizarRodada, rodada),
   abrirPastaRodada: (id) => ipcRenderer.invoke(CANAIS.abrirPastaRodada, id),
   lerSpecsDoPc: () => ipcRenderer.invoke(CANAIS.lerSpecsDoPc),
   abrirSiteOficial: (url) => ipcRenderer.invoke(CANAIS.abrirSiteOficial, url),
@@ -86,6 +89,14 @@ const ponte: PonteBenchmaxxing = {
       ipcRenderer.removeListener(CANAIS.blenderProgresso, repassar);
     };
   },
+  // v0.14.0: as dicas com IA. A chave só vai (no salvar), nunca volta; o contexto é conferido de novo
+  // no processo principal, que monta o pedido e fala com a API.
+  iaStatus: () => ipcRenderer.invoke(CANAIS.iaStatus),
+  iaSalvarChave: (chave) => ipcRenderer.invoke(CANAIS.iaSalvarChave, chave),
+  iaRemoverChave: () => ipcRenderer.invoke(CANAIS.iaRemoverChave),
+  iaTestarChave: () => ipcRenderer.invoke(CANAIS.iaTestarChave),
+  iaPedirDicas: (contexto) => ipcRenderer.invoke(CANAIS.iaPedirDicas, contexto),
+  iaCancelar: () => ipcRenderer.invoke(CANAIS.iaCancelar),
 };
 
 contextBridge.exposeInMainWorld('benchmaxxing', ponte);

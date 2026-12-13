@@ -7,6 +7,9 @@ import {
   type TipoDispositivo,
 } from '../domain/blender/tipos';
 import { ehFonteDeFps } from '../domain/fontesFps';
+import type { CandidatoUpgrade } from '../domain/ia/pedido';
+import { LIMITES_IA, validarRespostaIa } from '../domain/ia/resposta';
+import { MODELO_DICAS } from '../domain/ia/sistema';
 import { perfilComBaseId, specsComBase } from '../domain/pecas';
 import { ehSpecsPerfil, migrarPerfil, VERSAO_PERFIL } from '../domain/perfil';
 import { conferirRodada, type ExecucaoBlender } from '../domain/rodada';
@@ -18,10 +21,13 @@ import type {
   FalhaBlender,
   FimBaixarBlender,
   FimBlender,
+  FimDicasIa,
+  FimTesteChaveIa,
   Plataforma,
   ProgressoBaixarBlender,
   ProgressoBlender,
   StatusBlender,
+  StatusIa,
 } from './plataforma';
 import {
   ERRO_FURMARK,
@@ -301,6 +307,61 @@ export function conferirFimBlender(v: unknown): FimBlender {
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* v0.14.0: as dicas com IA                                            */
+/* ------------------------------------------------------------------ */
+
+/** v0.14.0: quando o canal da IA falha sem dizer por quê (o IPC caiu, a resposta veio estranha). */
+export const ERRO_IA = 'Não deu pra falar com a IA agora. Tente de novo.';
+export const ERRO_SALVAR_CHAVE_IA = 'Não deu pra salvar a chave. Tente de novo.';
+export const ERRO_REMOVER_CHAVE_IA = 'Não deu pra remover a chave. Tente de novo.';
+
+/** O final da chave: até 4 caracteres visíveis (o processo principal nunca manda mais que isso). */
+const FINAL_CHAVE = /^[\x21-\x7E]{1,4}$/;
+
+/** v0.14.0: o status da chave que veio da ponte, conferido (o que não tem a forma certa vira "sem chave"). */
+export function conferirStatusIa(v: unknown): StatusIa {
+  if (!ehObjeto(v) || v.chaveSalva !== true) return { chaveSalva: false, final: null };
+  return { chaveSalva: true, final: typeof v.final === 'string' && FINAL_CHAVE.test(v.final) ? v.final : null };
+}
+
+/**
+ * v0.14.0: o fim do salvar a chave que veio da ponte: o status novo, ou a frase do erro (que a plataforma
+ * lança).
+ */
+export function conferirFimSalvarChaveIa(v: unknown): { ok: true; status: StatusIa } | { ok: false; erro: string } {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_SALVAR_CHAVE_IA };
+  if (v.ok === true) {
+    const status = conferirStatusIa(v.status);
+    return status.chaveSalva ? { ok: true, status } : { ok: false, erro: ERRO_SALVAR_CHAVE_IA };
+  }
+  return { ok: false, erro: frase(v.erro, ERRO_SALVAR_CHAVE_IA) };
+}
+
+/** v0.14.0: o fim do "Testar chave" que veio da ponte, conferido. */
+export function conferirFimTesteChaveIa(v: unknown): FimTesteChaveIa {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_IA };
+  if (v.ok === true) return { ok: true };
+  return { ok: false, erro: frase(v.erro, ERRO_IA) };
+}
+
+/**
+ * v0.14.0: o fim das dicas que veio da ponte, conferido: a resposta passa de novo pelo `validarRespostaIa`
+ * com os candidatos enviados (o upgrade só com um id da lista); o modelo é um texto curto, senão o das
+ * dicas. Cancelado: a frase segue, com a marca.
+ */
+export function conferirFimDicasIa(v: unknown, candidatos: readonly CandidatoUpgrade[]): FimDicasIa {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_IA };
+  if (v.ok === true) {
+    const validada = validarRespostaIa(v.resposta, candidatos);
+    if (!validada.ok) return { ok: false, erro: validada.erro };
+    const modelo = ehTextoAte(v.modelo, LIMITES_IA.modelo) ? v.modelo.trim() : MODELO_DICAS;
+    return { ok: true, resposta: validada.resposta, modelo };
+  }
+  if (v.cancelado === true) return { ok: false, erro: frase(v.erro, 'Pedido cancelado.'), cancelado: true };
+  return { ok: false, erro: frase(v.erro, ERRO_IA) };
+}
+
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
@@ -312,6 +373,8 @@ export function conferirFimBlender(v: unknown): FimBlender {
  * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
  * v0.12.0: a bateria Blender pelo app (status, download, dispositivos, bateria e cancelar), com cada
  * resposta e cada aviso de progresso conferidos; o progresso é ouvido só durante a chamada.
+ * v0.14.0: as dicas com IA (status, salvar, remover e testar a chave, pedir e cancelar), com cada resposta
+ * conferida; a chave só vai no salvar e nunca vem de volta.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -405,6 +468,9 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
     },
     async excluirRodada(id) {
       await ponte.excluirRodada(id);
+    },
+    async atualizarRodada(rodada) {
+      await ponte.atualizarRodada(rodada);
     },
     async abrirPastaRodada(id) {
       await ponte.abrirPastaRodada(id);
@@ -534,6 +600,59 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
       } catch (erro) {
         // O processo principal já registrou; quem chama não tem o que fazer com o erro.
         console.warn('Não deu pra cancelar o Blender.', erro);
+      }
+    },
+    async iaStatus() {
+      try {
+        return conferirStatusIa(await ponte.iaStatus());
+      } catch (erro) {
+        console.warn('Não deu pra ver se há chave da IA salva.', erro);
+        return conferirStatusIa(null);
+      }
+    },
+    async iaSalvarChave(chave) {
+      let fim: unknown;
+      try {
+        fim = await ponte.iaSalvarChave(chave);
+      } catch {
+        // Sem o erro no console: o pedido levava a chave.
+        console.warn('Não deu pra salvar a chave da IA.');
+        throw new Error(ERRO_SALVAR_CHAVE_IA);
+      }
+      const conferido = conferirFimSalvarChaveIa(fim);
+      if (!conferido.ok) throw new Error(conferido.erro);
+      return conferido.status;
+    },
+    async iaRemoverChave() {
+      try {
+        await ponte.iaRemoverChave();
+      } catch (erro) {
+        console.warn('Não deu pra remover a chave da IA.', erro);
+        throw new Error(ERRO_REMOVER_CHAVE_IA, { cause: erro });
+      }
+    },
+    async iaTestarChave() {
+      try {
+        return conferirFimTesteChaveIa(await ponte.iaTestarChave());
+      } catch (erro) {
+        console.warn('Não deu pra testar a chave da IA.', erro);
+        return { ok: false, erro: ERRO_IA };
+      }
+    },
+    async iaPedirDicas(contexto) {
+      try {
+        return conferirFimDicasIa(await ponte.iaPedirDicas(contexto), contexto.candidatos);
+      } catch (erro) {
+        console.warn('Não deu pra pedir as dicas da IA.', erro);
+        return { ok: false, erro: ERRO_IA };
+      }
+    },
+    async iaCancelar() {
+      try {
+        await ponte.iaCancelar();
+      } catch (erro) {
+        // O processo principal já registrou; quem chama não tem o que fazer com o erro.
+        console.warn('Não deu pra cancelar o pedido da IA.', erro);
       }
     },
     async lerPerfil() {

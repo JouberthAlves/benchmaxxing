@@ -4,10 +4,12 @@
  * Electron confere tudo que vem do renderer). Sem DOM e sem Electron: o main e o renderer usam.
  * v0.12.0: a bateria da rodada (`bateria`, sem o campo = Clássica) e os resultados do Blender
  * (`blender-cpu`/`blender-gpu`, rodados pelo app ou digitados).
+ * v0.14.0: as `ressalvas` (avisos da classe A aceitos) e as `dicasIa` guardadas, opcionais.
  */
 import { valoresDoResultado } from './blender/resultado';
 import { CENAS_BLENDER, type AlvoBlender, type CenaBlender, type ResultadoBlender } from './blender/tipos';
 import { lerNumero } from './formato';
+import { ehDicasIa, limparDicasIa } from './ia/resposta';
 import { arredondar } from './importar/comum';
 import { ehResolucao } from './jogos';
 import { ehMudancas, limparMudancas, normalizarMudancas } from './mudancas';
@@ -96,6 +98,12 @@ export const MAX_PONTOS_SERIE_RODADA = 1000;
 
 /** Nome da rodada: o mesmo limite do campo de texto da Nova rodada. */
 export const MAX_NOME_RODADA = 60;
+
+/** v0.14.0: quantas ressalvas (avisos da classe A aceitos) uma rodada guarda. */
+export const MAX_RESSALVAS = 20;
+
+/** v0.14.0: o id de um aviso (o de uma ressalva ou de um aviso dispensado no perfil). */
+export const ID_AVISO_VALIDO = /^[a-z0-9-]{1,60}$/;
 
 /** Teto de cada texto livre que a rodada guarda (driver, BIOS, versão do programa, nome de arquivo). */
 const MAX_TEXTO_RODADA = 260;
@@ -583,7 +591,7 @@ function ehMedicao(v: unknown): v is MedicaoJogo {
  */
 export function ehRodada(dado: unknown): dado is Rodada {
   if (!ehObjeto(dado)) return false;
-  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas, pecas, bateria } = dado;
+  const { id, data, nome, condicoes, resultados, completa, jogos, mudancas, pecas, bateria, ressalvas, dicasIa } = dado;
   if (typeof id !== 'string' || !ID_VALIDO.test(id)) return false;
   if (typeof data !== 'string' || !DATA_VALIDA.test(data)) return false;
   if (!ehTexto(nome, MAX_NOME_RODADA) || nome.trim() === '') return false;
@@ -598,7 +606,20 @@ export function ehRodada(dado: unknown): dado is Rodada {
   if (mudancas !== undefined && !ehMudancas(mudancas)) return false;
   // v0.9.0: opcional (as rodadas de antes não têm).
   if (pecas !== undefined && !ehSpecsPerfil(pecas)) return false;
+  // v0.14.0: opcionais (as rodadas de antes não têm).
+  if (ressalvas !== undefined && !ehRessalvas(ressalvas)) return false;
+  if (dicasIa !== undefined && !ehDicasIa(dicasIa)) return false;
   return jogos === undefined || (ehListaDensa(jogos) && jogos.length <= 50 && jogos.every(ehMedicao));
+}
+
+/** v0.14.0: as ressalvas: até 20 ids de aviso, sem repetir. */
+export function ehRessalvas(v: unknown): v is string[] {
+  return (
+    ehListaDensa(v) &&
+    v.length <= MAX_RESSALVAS &&
+    v.every((x) => typeof x === 'string' && ID_AVISO_VALIDO.test(x)) &&
+    new Set(v).size === v.length
+  );
 }
 
 /**
@@ -699,6 +720,9 @@ export function limparRodada(r: Rodada): Rodada {
     ...(r.mudancas === undefined ? {} : { mudancas: limparMudancas(r.mudancas) }),
     ...(r.pecas === undefined ? {} : { pecas: limparSpecsPerfil(r.pecas) }),
     ...(r.bateria === undefined ? {} : { bateria: r.bateria }),
+    // v0.14.0: as ressalvas e as dicas com IA (opcionais).
+    ...(r.ressalvas === undefined ? {} : { ressalvas: [...r.ressalvas] }),
+    ...(r.dicasIa === undefined ? {} : { dicasIa: limparDicasIa(r.dicasIa) }),
   };
 }
 
@@ -714,7 +738,8 @@ function entre0eMax(n: number): boolean {
  * no `rodadas:salvar`, depois do `conferirRodada`): pontuações e FPS de 0 a 9.999.999, as leituras do
  * HWiNFO (sensores, que podem ser negativos) até 9.999.999 em módulo, a temperatura ambiente de 0 a
  * 9.999.999 e as peças nos limites do perfil (`specsNosLimites`). Só no caminho de salvar: a leitura do
- * banco continua só com o `ehRodada`.
+ * banco continua só com o `ehRodada`. v0.14.0: as ressalvas (até 20 ids) e as dicas com IA nos tetos de
+ * texto (`ehRessalvas`, `ehDicasIa`).
  */
 export function rodadaNosLimites(r: Rodada): boolean {
   const resultadosOk = r.resultados.every((x) =>
@@ -722,12 +747,36 @@ export function rodadaNosLimites(r: Rodada): boolean {
   );
   const jogosOk = (r.jogos ?? []).every((m) => [m.fpsMedio, m.low1, m.low01, m.minimo].every(entre0eMax));
   const ambienteOk = r.condicoes.ambienteC === undefined || entre0eMax(r.condicoes.ambienteC);
-  return resultadosOk && jogosOk && ambienteOk && (r.pecas === undefined || specsNosLimites(r.pecas));
+  const extrasOk =
+    (r.ressalvas === undefined || ehRessalvas(r.ressalvas)) && (r.dicasIa === undefined || ehDicasIa(r.dicasIa));
+  return resultadosOk && jogosOk && ambienteOk && extrasOk && (r.pecas === undefined || specsNosLimites(r.pecas));
 }
 
-/** Confere, limpa e aplica o teto de tamanho. null = rodada recusada. */
+/**
+ * v0.14.0: os opcionais que saem sozinhos quando não passam na conferência (como os do perfil): umas
+ * ressalvas ou dicas de um app mais novo, ou estragadas, não podem tirar a rodada da lista. Sem elas, os
+ * avisos voltam a aparecer e as dicas podem ser pedidas de novo.
+ */
+const OPCIONAIS_QUE_SAEM_DA_RODADA: Readonly<Record<string, (v: unknown) => boolean>> = {
+  ressalvas: ehRessalvas,
+  dicasIa: ehDicasIa,
+};
+
+function semOpcionaisErrados(dado: unknown): unknown {
+  if (!ehObjeto(dado)) return dado;
+  const errados = Object.entries(OPCIONAIS_QUE_SAEM_DA_RODADA)
+    .filter(([k, confere]) => dado[k] !== undefined && !confere(dado[k]))
+    .map(([k]) => k);
+  return errados.length > 0 ? Object.fromEntries(Object.entries(dado).filter(([k]) => !errados.includes(k))) : dado;
+}
+
+/**
+ * Confere, limpa e aplica o teto de tamanho. null = rodada recusada. v0.14.0: `ressalvas` e `dicasIa`
+ * que não passam saem antes (a rodada fica sem elas).
+ */
 export function conferirRodada(dado: unknown): Rodada | null {
-  if (!ehRodada(dado)) return null;
-  const limpa = limparRodada(dado);
+  const semErrados = semOpcionaisErrados(dado);
+  if (!ehRodada(semErrados)) return null;
+  const limpa = limparRodada(semErrados);
   return JSON.stringify(limpa).length > LIMITE_RODADA_BYTES ? null : limpa;
 }

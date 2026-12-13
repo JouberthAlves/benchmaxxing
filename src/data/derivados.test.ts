@@ -225,7 +225,8 @@ describe('mediasDoPerfil (Meu PC: linha da média da última rodada)', () => {
     const m = mediasDoPerfil(n, specsExemplo);
     expect(m.cpu?.map((x) => x.rotulo)).toEqual(['Single', 'Multi']);
     expect(m.gpu).toHaveLength(1);
-    expect(m.disco).toHaveLength(1);
+    // v0.14.0: o disco em duas linhas, sequencial e 4K.
+    expect(m.disco?.map((x) => x.rotulo)).toEqual(['Sequencial', '4K']);
   });
 
   it('peça trocada depois da rodada, ou fora da base: a linha some', () => {
@@ -239,7 +240,7 @@ describe('mediasDoPerfil (Meu PC: linha da média da última rodada)', () => {
     const m = mediasDoPerfil(n, trocado);
     expect(m.cpu).toBeUndefined();
     expect(m.gpu).toBeUndefined();
-    expect(m.disco).toHaveLength(1);
+    expect(m.disco).toHaveLength(2);
   });
 
   it('sem rodada: nada', () => {

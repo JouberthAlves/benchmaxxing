@@ -189,6 +189,60 @@ export interface Rodada {
    * de antes da 0.12.0). Os resultados são sempre da bateria da rodada (a conferência recusa misturar).
    */
   bateria?: TipoBateria;
+  /**
+   * v0.14.0: os avisos da classe A (validade) aceitos com "Usar mesmo assim", pelo id (a Nota mostra
+   * "rodada com ressalva"). Rodadas de antes da 0.14.0 não têm.
+   */
+  ressalvas?: string[];
+  /** v0.14.0: as dicas com IA guardadas (pra não cobrar de novo); "Pedir de novo" troca. */
+  dicasIa?: DicasIa;
+}
+
+/* ------------------------------------------------------------------ */
+/* v0.14.0: avisos dispensados e dicas com IA                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v0.14.0: um aviso da classe B dispensado neste PC ("Já sei, não avisar de novo"): o id do aviso, o
+ * número que o motivou na hora (null quando o aviso não tem número), a data ISO da dispensa e a peça
+ * (um "o que mudou" que marca essa peça zera a dispensa; null = nenhuma).
+ */
+export interface AvisoDispensado {
+  id: string;
+  valor: number | null;
+  data: string;
+  peca: PecaAfetada | null;
+}
+
+/** v0.14.0: o quanto a IA confia num item (honesta: 'baixa' quando falta dado). */
+export type ConfiancaIa = 'alta' | 'media' | 'baixa';
+
+/** v0.14.0: um item das dicas com IA: o que viu → por que importa → o que fazer. */
+export interface ItemDicaIa {
+  titulo: string;
+  viu: string;
+  porque: string;
+  fazer: string;
+  confianca: ConfiancaIa;
+}
+
+/** v0.14.0: a peça que a IA aponta como gargalo. */
+export type PecaGargalo = 'cpu' | 'gpu' | 'ram' | 'disco' | 'fonte' | 'placa' | 'refrigeracao';
+
+/** v0.14.0: a resposta das dicas com IA, já conferida (`validarRespostaIa`). */
+export interface RespostaIa {
+  /** De 0 a 3 itens, do mais importante pro menos. */
+  itens: ItemDicaIa[];
+  gargalo: { peca: PecaGargalo; explicacao: string } | null;
+  /** O id de um dos candidatos de upgrade enviados (`candidatosDeUpgrade`), ou null. */
+  upgrade: { id: string; motivo: string } | null;
+}
+
+/** v0.14.0: as dicas guardadas na rodada: o modelo que respondeu, a data ISO e a resposta. */
+export interface DicasIa {
+  modelo: string;
+  data: string;
+  resposta: RespostaIa;
 }
 
 /**
@@ -202,15 +256,18 @@ export type SeloNota = 'medida' | 'pela-base' | 'estimativa' | 'referencia' | 's
 /** Faixa da peça contra a média pública do modelo (v0.9.0). */
 export type FaixaMedia = 'acima' | 'na-media' | 'abaixo' | 'muito-abaixo';
 
-/** Uma linha "acima ou abaixo da média" (CPU: single e multi; GPU; disco: a média das 4 métricas). */
+/**
+ * Uma linha "acima ou abaixo da média" (CPU: single e multi; GPU; v0.14.0: disco em duas linhas, a
+ * média dos deltas do sequencial e a do 4K, cada uma com os limites dela).
+ */
 export interface LinhaMedia {
-  /** "Single", "Multi", "FurMark", "CrystalDiskMark". */
+  /** "Single", "Multi", "FurMark", "Blender", "Sequencial", "4K". */
   rotulo: string;
   delta: number;
   faixa: FaixaMedia;
   /** "Na média do Ryzen 7 5700X (+1%)", "14% acima da média"… */
   texto: string;
-  /** Só em 'muito-abaixo'. */
+  /** Só em 'muito-abaixo' (o 4K do disco nunca chega lá). */
   aviso?: string;
 }
 
@@ -337,4 +394,9 @@ export interface Perfil {
    * versão continua 1.
    */
   bateria?: TipoBateria;
+  /**
+   * v0.14.0: os avisos da classe B dispensados neste PC ("Já sei, não avisar de novo"). Campo
+   * opcional: a versão continua 1.
+   */
+  avisosDispensados?: AvisoDispensado[];
 }

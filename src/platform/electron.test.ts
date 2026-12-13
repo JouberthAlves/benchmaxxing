@@ -1,23 +1,33 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DispositivoListado } from '../domain/blender/suporte';
 import type { CenaBlender, CenaMedida } from '../domain/blender/tipos';
+import type { ContextoIa } from '../domain/ia/pedido';
+import { ERRO_FORMATO_IA } from '../domain/ia/resposta';
+import { MODELO_DICAS } from '../domain/ia/sistema';
 import type { Perfil, Rodada } from '../domain/tipos';
 import {
   conferirCondicoes,
   conferirDispositivosBlender,
   conferirFimBaixarBlender,
   conferirFimBlender,
+  conferirFimDicasIa,
   conferirFimExportar,
   conferirFimFurmark,
+  conferirFimSalvarChaveIa,
+  conferirFimTesteChaveIa,
   conferirProgressoBaixar,
   conferirProgressoBlender,
   conferirStatusBlender,
   conferirStatusFurmark,
+  conferirStatusIa,
   criarPlataformaElectron,
   ERRO_BAIXAR_BLENDER,
   ERRO_DISPOSITIVOS_BLENDER,
   ERRO_EXPORTAR,
+  ERRO_IA,
+  ERRO_REMOVER_CHAVE_IA,
   ERRO_RODAR_BLENDER,
+  ERRO_SALVAR_CHAVE_IA,
 } from './electron';
 import type { FimBlender, ProgressoBaixarBlender, ProgressoBlender } from './plataforma';
 import { ERRO_FURMARK, type PonteBenchmaxxing } from './ponte';
@@ -64,6 +74,7 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     listarRodadas: async () => [],
     salvarRodada: async () => undefined,
     excluirRodada: async () => undefined,
+    atualizarRodada: async () => undefined,
     abrirPastaRodada: async () => undefined,
     lerSpecsDoPc: async () => ({ specs: null, windows: null }),
     abrirSiteOficial: async () => undefined,
@@ -85,6 +96,12 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     blenderRodar: async () => ({ cenas: [], cancelado: true, falhaGeral: null, erroGeral: null, execucoes: [] }),
     blenderCancelar: async () => undefined,
     aoProgressoBlender: () => () => undefined,
+    iaStatus: async () => ({ chaveSalva: false, final: null }),
+    iaSalvarChave: async () => ({ ok: false, erro: 'x' }),
+    iaRemoverChave: async () => undefined,
+    iaTestarChave: async () => ({ ok: false, erro: 'x' }),
+    iaPedirDicas: async () => ({ ok: false, erro: 'x' }),
+    iaCancelar: async () => undefined,
     ...mudar,
   };
 }
@@ -146,6 +163,22 @@ describe('criarPlataformaElectron', () => {
     );
     expect((await plataforma.listarRodadas()).map((r) => r.nome)).toEqual(['Rodada 1']);
     expect(await criarPlataformaElectron(ponteFalsa({ listarRodadas: async () => null })).listarRodadas()).toEqual([]);
+  });
+
+  it('atualizarRodada (v0.14.0) vai pela ponte e o erro dela chega a quem chamou', async () => {
+    const atualizarRodada = vi.fn(async () => undefined);
+    const plataforma = criarPlataformaElectron(ponteFalsa({ atualizarRodada }));
+    const r = { ...rodadaValida(), ressalvas: ['sem-hwinfo'] };
+    await plataforma.atualizarRodada?.(r);
+    expect(atualizarRodada).toHaveBeenCalledWith(r);
+    const falha = criarPlataformaElectron(
+      ponteFalsa({
+        atualizarRodada: async () => {
+          throw new Error('Não deu pra gravar a mudança na rodada.');
+        },
+      }),
+    );
+    await expect(falha.atualizarRodada?.(r)).rejects.toThrow(/gravar a mudança/);
   });
 
   it('peças lidas do PC: confere, casa com a base e lê uma vez só', async () => {
@@ -874,5 +907,173 @@ describe('bateria Blender: a plataforma (v0.12.0)', () => {
     expect(await plataforma.blenderBaixar?.(() => undefined)).toEqual({ ok: true });
     await plataforma.blenderCancelar?.();
     expect(cancelou).toBe(true);
+  });
+});
+
+/* v0.14.0: as dicas com IA */
+
+function contextoIa(): ContextoIa {
+  const condicoes = {
+    gabineteFechado: true,
+    programasFechados: true,
+    planoEnergia: 'Alto desempenho',
+    versaoDriverGpu: '25.11.1',
+    perfilBios: 'padrão',
+    ambienteC: 24,
+    windows: 'Windows 11 Pro (10.0.26300)',
+  };
+  return {
+    versao: 1,
+    rodada: { data: '2026-11-16', bateria: 'classica', completa: true, condicoes, resultados: [], jogos: [] },
+    anterior: null,
+    diferencas: [],
+    mudancas: { tipo: 'linhaDeBase', itens: [] },
+    pecas: {
+      processador: 'Ryzen 7 5700X',
+      placaDeVideo: 'Radeon RX 9060 XT 16 GB',
+      placaMae: null,
+      chipset: null,
+      ram: { gb: 32, mts: 3200, pentes: 2, tipo: 'DDR4' },
+      fonte: null,
+      discos: [],
+    },
+    notas: { geral: 7, pecas: [] },
+    avisos: [],
+    dispensados: [],
+    ressalvas: [],
+    candidatos: [{ id: 'amd-ryzen-7-5800x3d', tipo: 'cpu', nome: 'Ryzen 7 5800X3D', motivo: 'Mesmo soquete (AM4).' }],
+  };
+}
+
+const RESPOSTA_IA = {
+  itens: [{ titulo: 'Hotspot alto', viu: '38 °C de diferença.', porque: 'Pasta seca.', fazer: 'Limpe a poeira.', confianca: 'alta' }],
+  gargalo: null,
+  upgrade: { id: 'amd-ryzen-7-5800x3d', motivo: 'Mesmo soquete.' },
+};
+
+describe('conferência das respostas da IA (v0.14.0)', () => {
+  it('status: só com chave salva e final curto', () => {
+    expect(conferirStatusIa({ chaveSalva: true, final: 'abcd' })).toEqual({ chaveSalva: true, final: 'abcd' });
+    expect(conferirStatusIa({ chaveSalva: true, final: 'sk-ant-api03-inteira' })).toEqual({ chaveSalva: true, final: null });
+    expect(conferirStatusIa({ chaveSalva: 'sim', final: 'abcd' })).toEqual({ chaveSalva: false, final: null });
+    expect(conferirStatusIa(null)).toEqual({ chaveSalva: false, final: null });
+  });
+
+  it('salvar a chave: o status novo ou a frase', () => {
+    expect(conferirFimSalvarChaveIa({ ok: true, status: { chaveSalva: true, final: 'wxyz' } })).toEqual({
+      ok: true,
+      status: { chaveSalva: true, final: 'wxyz' },
+    });
+    expect(conferirFimSalvarChaveIa({ ok: true, status: { chaveSalva: false } })).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
+    expect(conferirFimSalvarChaveIa({ ok: false, erro: 'Sem cifra.' })).toEqual({ ok: false, erro: 'Sem cifra.' });
+    expect(conferirFimSalvarChaveIa('x')).toEqual({ ok: false, erro: ERRO_SALVAR_CHAVE_IA });
+  });
+
+  it('testar a chave: ok ou a frase curta', () => {
+    expect(conferirFimTesteChaveIa({ ok: true })).toEqual({ ok: true });
+    expect(conferirFimTesteChaveIa({ ok: false, erro: 'Chave inválida.' })).toEqual({ ok: false, erro: 'Chave inválida.' });
+    expect(conferirFimTesteChaveIa({ ok: false, erro: 'x'.repeat(1000) })).toEqual({ ok: false, erro: 'x'.repeat(300) });
+    expect(conferirFimTesteChaveIa(undefined)).toEqual({ ok: false, erro: ERRO_IA });
+  });
+
+  it('dicas: a resposta passa de novo pelo validador, com os candidatos enviados', () => {
+    const { candidatos } = contextoIa();
+    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 'claude-opus-4-8' }, candidatos)).toMatchObject({
+      ok: true,
+      modelo: 'claude-opus-4-8',
+      resposta: { upgrade: { id: 'amd-ryzen-7-5800x3d' } },
+    });
+    // Modelo estranho: fica o das dicas.
+    expect(conferirFimDicasIa({ ok: true, resposta: RESPOSTA_IA, modelo: 42 }, candidatos)).toMatchObject({ ok: true, modelo: MODELO_DICAS });
+    // Upgrade com id fora da lista: fora do formato.
+    const fora = { ...RESPOSTA_IA, upgrade: { id: 'intel-core-i9-14900k', motivo: 'x' } };
+    expect(conferirFimDicasIa({ ok: true, resposta: fora, modelo: MODELO_DICAS }, candidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+    expect(conferirFimDicasIa({ ok: false, erro: 'Pedido cancelado.', cancelado: true }, candidatos)).toEqual({
+      ok: false,
+      erro: 'Pedido cancelado.',
+      cancelado: true,
+    });
+    expect(conferirFimDicasIa({ ok: false }, candidatos)).toEqual({ ok: false, erro: ERRO_IA });
+    expect(conferirFimDicasIa([], candidatos)).toEqual({ ok: false, erro: ERRO_IA });
+  });
+});
+
+describe('criarPlataformaElectron: dicas com IA (v0.14.0)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('salvar a chave manda a chave e devolve o status; a frase do erro vira exceção', async () => {
+    let recebida: unknown = null;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        iaSalvarChave: async (chave) => {
+          recebida = chave;
+          return { ok: true, status: { chaveSalva: true, final: 'abcd' } };
+        },
+      }),
+    );
+    expect(await plataforma.iaSalvarChave?.('sk-ant-api03-xxxxxxxxxxxxabcd')).toEqual({ chaveSalva: true, final: 'abcd' });
+    expect(recebida).toBe('sk-ant-api03-xxxxxxxxxxxxabcd');
+
+    const recusa = criarPlataformaElectron(ponteFalsa({ iaSalvarChave: async () => ({ ok: false, erro: 'Sem cifra no PC.' }) }));
+    await expect(recusa.iaSalvarChave?.('sk-ant-api03-xxxxxxxxxxxxabcd')).rejects.toThrow('Sem cifra no PC.');
+  });
+
+  it('o IPC que cai: nada da chave no console, frases padrão', async () => {
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const chave = 'sk-ant-api03-segredosegredoabcd';
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        iaStatus: async () => {
+          throw new Error('caiu');
+        },
+        iaSalvarChave: async (c) => {
+          throw new Error(`Error invoking remote method 'benchmaxxing:ia:salvarChave': ${c}`);
+        },
+        iaRemoverChave: async () => {
+          throw new Error('caiu');
+        },
+        iaTestarChave: async () => {
+          throw new Error('caiu');
+        },
+        iaPedirDicas: async () => {
+          throw new Error('caiu');
+        },
+        iaCancelar: async () => {
+          throw new Error('caiu');
+        },
+      }),
+    );
+    expect(await plataforma.iaStatus?.()).toEqual({ chaveSalva: false, final: null });
+    await expect(plataforma.iaSalvarChave?.(chave)).rejects.toThrow(ERRO_SALVAR_CHAVE_IA);
+    await expect(plataforma.iaRemoverChave?.()).rejects.toThrow(ERRO_REMOVER_CHAVE_IA);
+    expect(await plataforma.iaTestarChave?.()).toEqual({ ok: false, erro: ERRO_IA });
+    expect(await plataforma.iaPedirDicas?.(contextoIa())).toEqual({ ok: false, erro: ERRO_IA });
+    await expect(plataforma.iaCancelar?.()).resolves.toBeUndefined();
+    expect(JSON.stringify(aviso.mock.calls.map((c) => c.map(String)))).not.toContain('segredo');
+  });
+
+  it('pedir as dicas manda o contexto e confere a resposta com os candidatos dele', async () => {
+    let enviado: unknown = null;
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        iaPedirDicas: async (ctx) => {
+          enviado = ctx;
+          return { ok: true, resposta: RESPOSTA_IA, modelo: MODELO_DICAS };
+        },
+        iaStatus: async () => ({ chaveSalva: true, final: 'abcd' }),
+        iaTestarChave: async () => ({ ok: true }),
+      }),
+    );
+    const ctx = contextoIa();
+    const fim = await plataforma.iaPedirDicas?.(ctx);
+    expect(enviado).toBe(ctx);
+    expect(fim).toMatchObject({ ok: true, modelo: MODELO_DICAS, resposta: { itens: [{ titulo: 'Hotspot alto' }] } });
+    expect(await plataforma.iaStatus?.()).toEqual({ chaveSalva: true, final: 'abcd' });
+    expect(await plataforma.iaTestarChave?.()).toEqual({ ok: true });
+    // Sem o candidato na lista, o mesmo upgrade não passa.
+    const semCandidatos = { ...ctx, candidatos: [] };
+    expect(await plataforma.iaPedirDicas?.(semCandidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
   });
 });

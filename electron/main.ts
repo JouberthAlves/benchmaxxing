@@ -12,6 +12,8 @@
  * v0.13.0: as decisões da seção 7 (remetente, página, janelas novas, navegação) foram pra guardas.ts,
  * com teste; o zoom pelo teclado e pela roda (WCAG 1.4.4); o diálogo da pasta do log só abre numa pasta
  * conhecida; os limites do perfil e da rodada ao salvar.
+ * v0.14.0: as dicas com IA (ia.ts): a chave cifrada pelo safeStorage na pasta do app, o pedido pelo SDK
+ * oficial, um por vez, cancelado ao fechar.
  */
 import {
   app,
@@ -19,6 +21,7 @@ import {
   dialog,
   ipcMain,
   Menu,
+  safeStorage,
   shell,
   type IpcMainInvokeEvent,
   type OpenDialogOptions,
@@ -55,6 +58,7 @@ import { criarCanaisBlender, registrarCanaisBlender, type CanaisBlender } from '
 import { abrirBanco, LIMITE_PERFIL_BYTES, lerPerfil, limparPerfil, migrar, salvarPerfil, VERSAO_BANCO } from './banco';
 import { CANAIS } from './canais';
 import { lerCondicoesDoPc } from './condicoes';
+import { criarCanaisIa, registrarCanaisIa, type CanaisIa } from './ia';
 import {
   conferirPedidoPdf,
   conferirTextoMd,
@@ -82,7 +86,15 @@ import {
 } from './guardas';
 import { criarLog } from './log';
 import { lerPecasDoPc } from './pecas';
-import { conferirArquivos, descreverErroFs, excluirRodada, listarRodadas, pastaDaRodada, salvarRodada } from './rodadas';
+import {
+  atualizarRodada,
+  conferirArquivos,
+  descreverErroFs,
+  excluirRodada,
+  listarRodadas,
+  pastaDaRodada,
+  salvarRodada,
+} from './rodadas';
 
 /** Código do Chromium pra carga cancelada por outra navegação (não é erro de verdade). */
 const ERR_ABORTED = -3;
@@ -124,6 +136,8 @@ let exportando = false;
  * quando o app fecha). Nascem no `registrarIpcBlender`, com o userData já definido.
  */
 let canaisBlender: CanaisBlender | null = null;
+/** v0.14.0: os canais da IA (um pedido por vez); nascem no `registrarIpcIa`, com o userData já definido. */
+let canaisIa: CanaisIa | null = null;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -281,6 +295,26 @@ function registrarIpcRodadas(): void {
       // Sem `cause`: o erro cru (com caminho do disco) não atravessa o IPC.
       // eslint-disable-next-line preserve-caught-error
       throw new Error('Não deu pra salvar a rodada.');
+    }
+  });
+
+  // v0.14.0: grava de novo uma rodada já salva (as ressalvas do "usar mesmo assim" e as dicas com IA).
+  // Nunca cria pasta nem linha: a rodada do mesmo id e data tem que existir.
+  ipcMain.handle(CANAIS.atualizarRodada, (evento, dado: unknown) => {
+    conferirRemetente(evento, 'rodadas:atualizar');
+    const rodada = conferirRodada(dado);
+    if (!rodada || !rodadaNosLimites(rodada)) {
+      registrar('ipc: rodadas:atualizar recusado (rodada inválida)');
+      throw new Error('Rodada inválida.');
+    }
+    const db = bancoDasRodadas('rodadas:atualizar');
+    try {
+      atualizarRodada(db, pastaDasRodadas(), rodada, app.getVersion());
+      registrar('rodada atualizada');
+    } catch (erro) {
+      registrar(`ipc: rodadas:atualizar falhou (${descreverErroFs(erro)})`);
+      // eslint-disable-next-line preserve-caught-error
+      throw new Error('Não deu pra gravar a mudança na rodada.');
     }
   });
 
@@ -581,6 +615,17 @@ function registrarIpcBlender(): void {
   registrarCanaisBlender(ipcMain, conferirRemetente, blender, registrar);
 }
 
+/**
+ * v0.14.0: as dicas com IA. Os 6 canais ficam em ia.ts (testados com cofre, cliente e IPC falsos), cada um
+ * com a `conferirRemetente` daqui. A chave fica cifrada pelo `safeStorage` em `userData/ia` e só é lida
+ * na hora do pedido; nunca volta pra tela nem vai pro log.
+ */
+function registrarIpcIa(): void {
+  const ia = criarCanaisIa({ pasta: path.join(app.getPath('userData'), 'ia'), cofre: safeStorage, registrar });
+  canaisIa = ia;
+  registrarCanaisIa(ipcMain, conferirRemetente, ia);
+}
+
 /** v0.10.0: o diálogo de salvar do relatório, na pasta Documentos com o nome sugerido; null = cancelou. */
 async function escolherDestino(extensao: ExtensaoRelatorio): Promise<DestinoRelatorio | null> {
   const opcoes: SaveDialogOptions = {
@@ -734,6 +779,7 @@ function registrarIpc(): void {
   registrarIpcBenchs();
   registrarIpcBlender();
   registrarIpcExportar();
+  registrarIpcIa();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê o perfil também (peças e iniciais).
     conferirRemetente(evento, 'perfil:ler');
@@ -888,6 +934,8 @@ function iniciar(): void {
     furmarkRodando?.abort();
     // v0.12.0: o mesmo com o launcher do Blender (e o blender.exe que ele abre) e o download em andamento.
     canaisBlender?.encerrar();
+    // v0.14.0: o pedido pra IA em andamento é cancelado.
+    canaisIa?.encerrar();
     fecharOBanco();
   });
 
