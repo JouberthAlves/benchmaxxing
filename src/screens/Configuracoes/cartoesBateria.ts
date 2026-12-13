@@ -9,6 +9,7 @@ import type { SuporteGpu } from '../../domain/blender/suporte';
 import { VERSAO_BLENDER, type BaseBlender } from '../../domain/blender/tipos';
 import { NOME_BATERIA } from '../../domain/perfil';
 import type { TipoBateria } from '../../domain/tipos';
+import { minutosDoBlender } from '../NovaRodada/blender';
 
 const fmtInteiro = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 
@@ -39,7 +40,8 @@ export const NOTA_NAVEGADOR = 'Rodar o Blender é só no app de desktop; aqui vo
 /**
  * Os dois cartões, na ordem da tela: o que cada bateria roda, o tempo, a placa de vídeo aceita e a base
  * (com as contas das bases de verdade). Na Blender, no desktop, o download da 1ª vez (o tamanho do
- * `estimativaPreparo`, só depois do "sim"); no navegador, a nota de que rodar é só no desktop.
+ * `estimativaPreparo`, só depois do "sim"); no navegador, a nota de que rodar é só no desktop. v0.12.1:
+ * o tempo do Blender é o do plano da Nova rodada (`minutosDoBlender`, medido na conferência: uns 5 min).
  */
 export function cartoesDaBateria(o: { desktop: boolean; baseBlender: BaseBlender; base?: BaseDePecas }): CartaoBateria[] {
   const base = o.base ?? BASE;
@@ -53,7 +55,7 @@ export function cartoesDaBateria(o: { desktop: boolean; baseBlender: BaseBlender
       o.desktop ? 'O app roda as cenas do Blender sozinho.' : 'Você digita as amostras por minuto de cada cena.'
     }`,
     ficha: [
-      { rotulo: 'Tempo', valor: 'uns 7 min de Blender, mais o CrystalDiskMark' },
+      { rotulo: 'Tempo', valor: `uns ${minutosDoBlender(true)} min de Blender, mais o CrystalDiskMark` },
       { rotulo: 'Placa de vídeo', valor: 'RX 570 a 590 e vídeo integrado não rodam no Blender 4.5' },
       {
         rotulo: 'Base',

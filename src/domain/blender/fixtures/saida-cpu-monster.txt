@@ -1,29 +1,43 @@
 [
   {
-    "timestamp": "2026-12-10T12:00:00",
+    "timestamp": "2026-12-12T15:40:30.261928+00:00",
     "blender_version": {
       "version": "4.5.0",
       "build_date": "2025-07-15",
-      "label": "4.5.0"
+      "build_time": "01:36:24",
+      "build_commit_date": "2025-07-14",
+      "build_commit_time": "17:45",
+      "build_hash": "8cb6b388974a",
+      "label": "4.5.0",
+      "checksum": "2ee75e9466d293a784fdf020f60fe1309c1e0610ecf73c64f1fc09b01e5eec56"
     },
     "benchmark_launcher": {
-      "label": "3.3.0"
+      "label": "3.3.0",
+      "checksum": "9d01636a9f9cf2386289bc4ab0cf1be9cd88b65097f0664066d519a197aee236"
     },
     "benchmark_script": {
-      "label": "3.3.0"
+      "label": "3.1.2",
+      "checksum": "2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272"
     },
     "scene": {
       "label": "monster",
-      "checksum": "0000000000000000000000000000000000000000000000000000000000000000"
+      "checksum": "8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce"
     },
     "system_info": {
-      "system": "Windows",
       "bitness": "64bit",
       "machine": "AMD64",
+      "system": "Windows",
+      "dist_name": "",
+      "dist_version": "",
       "devices": [
         {
           "type": "CPU",
           "name": "AMD Ryzen 7 5700X 8-Core Processor"
+        },
+        {
+          "type": "HIP",
+          "name": "AMD Radeon RX 9060 XT",
+          "is_display": false
         }
       ],
       "num_cpu_sockets": 1,
@@ -41,12 +55,12 @@
       "num_cpu_threads": 16
     },
     "stats": {
-      "device_peak_memory": 512.5,
-      "number_of_samples": 56,
-      "time_for_samples": 29.887,
-      "samples_per_minute": 112.43,
-      "total_render_time": 30.101,
-      "render_time_no_sync": 29.95,
+      "device_peak_memory": 634.34,
+      "number_of_samples": 49,
+      "time_for_samples": 32.218605,
+      "samples_per_minute": 91.2516230916888,
+      "total_render_time": 33.5676,
+      "render_time_no_sync": 32.2188,
       "time_limit": 30
     }
   }

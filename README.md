@@ -13,7 +13,7 @@
 **Mexeu no PC? Prove no placar.**<br>
 Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe o seu PC num placar.
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.12.0_beta-1fb8a8?style=flat-square" alt="Versão 0.12.0 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versão-0.12.1_beta-1fb8a8?style=flat-square" alt="Versão 0.12.1 beta"></a> <img src="https://img.shields.io/badge/React-19-202020?style=flat-square&logo=react" alt="React 19"> <img src="https://img.shields.io/badge/Vite-8-202020?style=flat-square&logo=vite" alt="Vite 8"> <img src="https://img.shields.io/badge/TypeScript-strict-202020?style=flat-square&logo=typescript" alt="TypeScript strict"> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-202020?style=flat-square&logo=tailwindcss" alt="Tailwind CSS v4"> <img src="https://img.shields.io/badge/shadcn-ui-202020?style=flat-square" alt="shadcn/ui"> <img src="https://img.shields.io/badge/Electron-45-202020?style=flat-square&logo=electron" alt="Electron 45"> <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-202020?style=flat-square" alt="Licença MIT"></a>
 
 [Roteiro](#roteiro) · [Próximos passos](#próximos-passos) · [Bateria de testes](#bateria-de-testes) · [Como a nota funciona](#como-a-nota-funciona) · [Como rodar](#como-rodar) · [Changelog](CHANGELOG.md)
 
@@ -23,7 +23,7 @@ Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe
 
 Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. Dá nota por peça e geral (0 a 10.000) a partir de uma base de peças pesquisada, compara cada peça com a média do mesmo modelo e põe o seu PC num placar de 15 builds. E mostra quanto a sua placa de vídeo deve render em 6 jogos, com a fonte de cada número.
 
-> **Beta 0.12.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente (o FurMark ele roda sozinho, se estiver instalado) e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota já sai da base de peças pesquisada (desde a 0.9.0). Desde a 0.10.0 dá para exportar os resultados em PDF e em `.md` (aba Nota) e escolher entre 7 temas (aba Configurações). Desde a 0.11.0 a aba FPS estimado mostra, para 6 jogos, o número publicado em reviews ou uma estimativa com faixa, sempre com a fonte (o Minecraft aparece na tabela, sem estimativa). Desde a 0.12.0 dá para escolher, em Configurações, a bateria Blender, opcional: o app de desktop baixa e roda o Blender Benchmark sozinho, e cada tema com arte tem um desenho diferente em cada aba. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
+> **Beta 0.12.1.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente (o FurMark ele roda sozinho, se estiver instalado) e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota já sai da base de peças pesquisada (desde a 0.9.0). Desde a 0.10.0 dá para exportar os resultados em PDF e em `.md` (aba Nota) e escolher entre 7 temas (aba Configurações). Desde a 0.11.0 a aba FPS estimado mostra, para 6 jogos, o número publicado em reviews ou uma estimativa com faixa, sempre com a fonte (o Minecraft aparece na tabela, sem estimativa). Desde a 0.12.0 dá para escolher, em Configurações, a bateria Blender, opcional: o app de desktop baixa e roda o Blender Benchmark sozinho, e cada tema com arte tem um desenho diferente em cada aba. A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
 <img src=".github/readme/ranking.webp" alt="Aba Ranking: a pontuação 7.482 pts em destaque, posição 8 de 16 e +6,1% acima da rodada 1; o placar com as 16 builds e a sua linha em verde-água; e as barras rodada 1 (listrada) × rodada 2 (cheia) de CPU, GPU, SSD, RAM e temperatura" width="100%">
 
@@ -65,7 +65,6 @@ O que já está pensado para as próximas versões, na ordem. Esta seção é at
 
 | Versão | O que entra | Situação |
 |---|---|---|
-| 0.12.1 | **Conferência do launcher do Blender.** Rodar `scripts/conferir-launcher-blender.mjs` no Windows com o launcher de verdade e ajustar o que ela mostrar: o Blender já baixado, o tamanho do download, o tempo de cada cena, os exemplos de teste reais e o cancelar sem sobrar processo. | Esperando a conferência (a 0.12.0 saiu sem ela) |
 | 0.13.0 | **Acabamento.** Leitor de tela, detector do Impeccable, bateria de testes completa e contraste de cada tema. | Planejada |
 | 0.14.0 | **Resumos com IA, opcional.** Com a chave de API do usuário: explica o antes × depois, aponta rodada inválida, diz o que fazer para melhorar, que peça pode estar segurando as outras e qual upgrade cabe na build (só entre as peças da base). Sem chave, o app fica igual. | Spec aberta |
 | 1.0.0 | Sai o "beta", o formato do banco congela e o zip baixado do zero mede uma rodada. | — |
@@ -127,7 +126,7 @@ Base de dados e nota:
 - [ ] Processadores Intel
 - [x] FPS estimado por jogo: número publicado em reviews ou estimativa com faixa, com o Cyberpunk medido como segunda estimativa (0.11.0)
 - [x] Bateria Blender, opcional: o Blender Benchmark no processador e na placa de vídeo, com base tirada do Blender Open Data e placar próprio (0.12.0)
-- [ ] Conferir o launcher do Blender de verdade no Windows (0.12.1)
+- [x] Conferir o launcher do Blender de verdade no Windows (0.12.1)
 
 Depois:
 

@@ -951,3 +951,26 @@
 .checklist-hoje {
   color: var(--aviso);
 }
+
+/* ---------------------------------------------------------------- */
+/* v0.12.1 (item 7): "Recomeçar rodada", opção A                     */
+/* ---------------------------------------------------------------- */
+
+/* À direita do título, na mesma linha: o botão e, com os dados de exemplo, o seletor depois dele. Em
+   telas estreitas o par desce pra baixo do título e quebra entre si. Na frente das artes dos temas (a
+   garota do Mangá, o carro, a árvore e a vinha ficam por cima da lista de passos, com z-index 2): a vinha
+   da Natureza sobe até o cabeçalho em algumas larguras e cobriria o botão. */
+.nova-cab-lado {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-4);
+  min-width: 0;
+}
+
+/* O título recebe o foco depois do recomeço (como na Preparar): o anel com folga. */
+.nova-rodada .tela-titulo:focus-visible {
+  outline-offset: 4px;
+}

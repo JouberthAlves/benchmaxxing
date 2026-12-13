@@ -1,4 +1,14 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+  type SetStateAction,
+} from 'react';
 import { limparGuardados, useEstadoGuardado, useValorGuardado } from '../../estadoGuardado';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -61,7 +71,9 @@ import {
 } from './procura';
 import { ItemBateriaView, type EstadoItem } from './ItemBateria';
 import { ItemBlenderView } from './ItemBlender';
-import { esquecerFimRodada, lerTarefaBlender, useTarefaBlender } from './tarefaBlender';
+import { AVISO_RECOMECADA, blenderEmAndamento, rascunhoTemAlgo } from './recomecar';
+import { RecomecarRodada } from './RecomecarRodada';
+import { descartarTarefaBlender, esquecerFimRodada, lerTarefaBlender, useTarefaBlender } from './tarefaBlender';
 import { TelaBlender } from './TelaBlender';
 import { etiquetaDoItem } from './vez';
 import { JogosRodada } from './JogosRodada';
@@ -263,32 +275,76 @@ function condicoesFinais(c: CondicoesRascunho, windows: string | null): Condicoe
   };
 }
 
+/**
+ * v0.12.1: o `useEstadoGuardado` do rascunho, que para de gravar depois do "Recomeçar rodada" (e do
+ * salvar). A tela que sai pode ter uma leitura de arquivo em curso: quando ela acaba, o setter ainda
+ * grava no guardado (o React calcula o estado novo mesmo com a tela desmontada) e um pedaço do rascunho
+ * descartado voltaria na próxima visita.
+ */
+function useRascunho<T>(descartado: RefObject<boolean>, chave: string, inicial: T | (() => T)) {
+  const [valor, definir] = useEstadoGuardado<T>(chave, inicial);
+  const definirSeVale = useCallback(
+    (novo: SetStateAction<T>) => {
+      if (!descartado.current) definir(novo);
+    },
+    [descartado, definir],
+  );
+  return [valor, definirSeVale] as const;
+}
+
+/**
+ * A Nova rodada. v0.12.1 (item 7): o "Recomeçar rodada" troca a chave e a tela remonta do zero, no
+ * passo 1 (o estado dela mora no componente: limpar o guardado não bastaria). A região viva fica aqui
+ * fora, pra sobreviver à troca e anunciar o recomeço.
+ */
 export function NovaRodada() {
+  const [recomecos, setRecomecos] = useState(0);
+  return (
+    <>
+      <TelaNovaRodada key={recomecos} recomecada={recomecos > 0} aoRecomecar={() => setRecomecos((n) => n + 1)} />
+      {/* Sempre no DOM (muda só o texto); a chave troca o nó, pra anunciar de novo a cada recomeço. */}
+      <p className="sr-only" role="status">
+        {recomecos > 0 ? <span key={recomecos}>{AVISO_RECOMECADA}</span> : null}
+      </p>
+    </>
+  );
+}
+
+interface PropsTela {
+  /** A tela nasceu de um "Recomeçar rodada" (não da visita à aba): o foco vai pro título. */
+  recomecada: boolean;
+  /** "Recomeçar" confirmado, com o que rodava parado e o rascunho limpo: a tela nova, no passo 1. */
+  aoRecomecar: () => void;
+}
+
+function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
   const plataforma = usePlataforma();
   const irPara = useIrPara();
   const idCenario = useId();
   const { rodadas, exemplo } = useRodadasDaTela();
   // As salvas (não as de exemplo): a procura não volta a oferecer os arquivos da última rodada salva.
   const { salvarRodada, rodadas: rodadasSalvas } = useDados();
-  const [cenarioExemplo, setCenario] = useEstadoGuardado<Cenario>('nova.cenario', 'seguinte');
-  const [passo, setPasso] = useEstadoGuardado<Passo>('nova.passo', 1);
-  const [conferidos, setConferidos] = useEstadoGuardado<Record<string, boolean>>('nova.conferidos', {});
-  const [estados, setEstados] = useEstadoGuardado<Record<IdBateria, EstadoItem>>('nova.estados', estadosIniciais);
-  const [versoes, setVersoes] = useEstadoGuardado<Partial<Record<IdBench, string>>>('nova.versoes', {});
-  const [nome, setNome] = useEstadoGuardado('nova.nome', '');
-  const [estadosJogos, setEstadosJogos] = useEstadoGuardado<Record<string, EstadoJogo>>('nova.jogos', {});
+  // v0.12.1: true depois do "Recomeçar rodada" (ou do salvar): esta tela não grava mais no rascunho.
+  const descartado = useRef(false);
+  const [cenarioExemplo, setCenario] = useRascunho<Cenario>(descartado, 'nova.cenario', 'seguinte');
+  const [passo, setPasso] = useRascunho<Passo>(descartado, 'nova.passo', 1);
+  const [conferidos, setConferidos] = useRascunho<Record<string, boolean>>(descartado, 'nova.conferidos', {});
+  const [estados, setEstados] = useRascunho<Record<IdBateria, EstadoItem>>(descartado, 'nova.estados', estadosIniciais);
+  const [versoes, setVersoes] = useRascunho<Partial<Record<IdBench, string>>>(descartado, 'nova.versoes', {});
+  const [nome, setNome] = useRascunho(descartado, 'nova.nome', '');
+  const [estadosJogos, setEstadosJogos] = useRascunho<Record<string, EstadoJogo>>(descartado, 'nova.jogos', {});
   // Os arquivos soltos ficam em memória (por chave: id do bench ou jogo:<id>) até salvar a rodada. O
   // Cyberpunk 2077 pode ter dois (summary.json e frames.csv).
-  const [arquivos, setArquivos] = useEstadoGuardado<Record<string, File[]>>('nova.arquivos', {});
+  const [arquivos, setArquivos] = useRascunho<Record<string, File[]>>(descartado, 'nova.arquivos', {});
   // Começo do rascunho (o FurMark 2 avisa quando o teste do arquivo é de antes da rodada). Guardado na
   // primeira visita: a tela remonta a cada visita, e o início não pode virar a hora da última.
   const inicioRascunho = useValorGuardado<string>('nova.inicio', () => new Date().toISOString());
   // Chave do arquivo sendo lido agora (id do bench ou jogo:<id>).
   const [lendo, setLendo] = useState<string | null>(null);
   // Condições desta rodada: null = ainda não mexeu (vale o pré-preenchido da rodada anterior).
-  const [condEditadas, setCondEditadas] = useEstadoGuardado<CondicoesRascunho | null>('nova.condicoes', null);
+  const [condEditadas, setCondEditadas] = useRascunho<CondicoesRascunho | null>(descartado, 'nova.condicoes', null);
   // v0.8.0 (Parte 3): "O que você mudou desde a última rodada?" (obrigatório, menos na primeira).
-  const [mudancas, setMudancas] = useEstadoGuardado<MudancasRascunho>('nova.mudancas', rascunhoInicial);
+  const [mudancas, setMudancas] = useRascunho<MudancasRascunho>(descartado, 'nova.mudancas', rascunhoInicial);
   // Clicou num botão travado: o bloco leva o foco ao campo que falta (no próximo render do passo 1).
   const [focarMudancas, setFocarMudancas] = useState(false);
   const [windows, setWindows] = useState<string | null>(null);
@@ -297,7 +353,7 @@ export function NovaRodada() {
   const [lidas, setLidas] = useState<CondicoesDoPc | null>(null);
   // Lendo desde a abertura (a leitura começa sozinha), só onde dá pra ler.
   const [lendoCondicoes, setLendoCondicoes] = useState(() => plataforma.lerCondicoesDoPc !== undefined);
-  const [camposDigitados, setCamposDigitados] = useEstadoGuardado<CamposDigitados>('nova.condDigitadas', {});
+  const [camposDigitados, setCamposDigitados] = useRascunho<CamposDigitados>(descartado, 'nova.condDigitadas', {});
   const [salvando, setSalvando] = useState(false);
   const [erroSalvar, setErroSalvar] = useState('');
   const { perfil } = usePerfil();
@@ -308,8 +364,10 @@ export function NovaRodada() {
   const itensDaTela = ITENS_DA_BATERIA[bateria];
   const deArquivo = itensDeArquivo(bateria);
   // O item Blender: rodado pelo app (desktop) ou digitado (navegador e dados de exemplo).
-  const [estadoBlender, setEstadoBlender] = useEstadoGuardado<EstadoBlender>('nova.blender', { estado: 'pendente' });
-  const [mensagensBlender, setMensagensBlender] = useEstadoGuardado<string[]>('nova.blenderMensagens', []);
+  const [estadoBlender, setEstadoBlender] = useRascunho<EstadoBlender>(descartado, 'nova.blender', {
+    estado: 'pendente',
+  });
+  const [mensagensBlender, setMensagensBlender] = useRascunho<string[]>(descartado, 'nova.blenderMensagens', []);
   const { blenderStatus, blenderBaixar, blenderDispositivos, blenderRodar, blenderCancelar } = plataforma;
   const modoBlender =
     plataforma.tipo === 'desktop' &&
@@ -319,10 +377,11 @@ export function NovaRodada() {
       : 'digitar';
   const processador = useMemo(() => processadorDoPerfil(perfil.specs), [perfil.specs]);
   // v0.8.0 (Parte 2): marcas da bateria, a procura dos arquivos de hoje (C) e a conferência dos trechos.
-  const [marcas, setMarcas] = useEstadoGuardado<MarcasRodada>('nova.marcas', {});
+  const [marcas, setMarcas] = useRascunho<MarcasRodada>(descartado, 'nova.marcas', {});
   // v0.12.0: a bateria que terminou (na tela cheia) vira o item Blender uma vez só. O fim fica na tarefa
-  // até esta tela aplicar (mesmo se ela estava fora quando terminou) e sai de lá logo depois.
-  const { fimRodada } = useTarefaBlender();
+  // até esta tela aplicar (mesmo se ela estava fora quando terminou) e sai de lá logo depois. v0.12.1:
+  // a tarefa em andamento entra no "Recomeçar rodada" (o botão aparece e o recomeço cancela ela).
+  const { fimRodada, tarefa: tarefaBlender } = useTarefaBlender();
   const [fimAplicado, setFimAplicado] = useState<number | null>(null);
   if (fimRodada && fimRodada.id !== fimAplicado) {
     setFimAplicado(fimRodada.id);
@@ -341,10 +400,10 @@ export function NovaRodada() {
     if (fimRodada) esquecerFimRodada(fimRodada.id);
   }, [fimRodada]);
   // Os arquivos já mostrados no cartão (usados ou deixados de lado): não voltam na próxima procura.
-  const [vistos, setVistos] = useEstadoGuardado<string[]>('nova.achadosVistos', []);
+  const [vistos, setVistos] = useRascunho<string[]>(descartado, 'nova.achadosVistos', []);
   // A pessoa já respondeu ao cartão ("Usar" ou "Escolher à mão"): o "Como pegar" do Cyberpunk 2077
   // pendente abre sozinho.
-  const [respondeuProcura, setRespondeuProcura] = useEstadoGuardado('nova.respondeuProcura', false);
+  const [respondeuProcura, setRespondeuProcura] = useRascunho(descartado, 'nova.respondeuProcura', false);
   // Cada abertura do passo 2 (e o "Procurar de novo") é uma procura nova.
   const [aberturaBateria, setAberturaBateria] = useState(0);
   const [procura, setProcura] = useState<{ abertura: number; achados: AchadoPronto[] } | null>(null);
@@ -359,6 +418,19 @@ export function NovaRodada() {
   const listaBateria = useRef<HTMLUListElement>(null);
   const [lendoTrechos, setLendoTrechos] = useState(false);
   const [erroTrechos, setErroTrechos] = useState('');
+  // v0.12.1: o FurMark rodando pelo app (o RodarFurmark avisa): entra no "Recomeçar rodada".
+  const [furmarkRodando, setFurmarkRodando] = useState(false);
+  // v0.12.1: a confirmação do recomeço aberta segura o botão (o download do Blender pode acabar no meio
+  // dela e deixar o rascunho sem nada).
+  const [confirmandoRecomeco, setConfirmandoRecomeco] = useState(false);
+  // v0.12.1: a tela remontou por um "Recomeçar rodada": o foco vai pro título (o botão saiu junto com a
+  // tela antiga) e a janela volta pro topo, no passo 1. A região viva, lá fora, anuncia o recomeço.
+  const titulo = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!recomecada) return;
+    titulo.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [recomecada]);
   const pastaLog = perfil.preparacao?.pastaLogHwinfo;
   const procurar = plataforma.procurarArquivos;
   const lerAchado = plataforma.lerArquivoAchado;
@@ -527,9 +599,13 @@ export function NovaRodada() {
         { id: 'programas', texto: 'Programas em segundo plano fechados' },
       ]
     : [];
-  /** Marcado: o que a pessoa marcou ou desmarcou; sem isso, o plano e o driver iguais aos da base. */
+  /** O que o checklist marca sozinho: o plano e o driver iguais aos da base. */
+  function conferidoPadrao(c: (typeof checklist)[number]): boolean {
+    return 'lido' in c && c.lido?.igual === true;
+  }
+  /** Marcado: o que a pessoa marcou ou desmarcou; sem isso, o que o checklist marca sozinho. */
   function conferido(c: (typeof checklist)[number]): boolean {
-    return conferidos[c.id] ?? ('lido' in c && c.lido?.igual === true);
+    return conferidos[c.id] ?? conferidoPadrao(c);
   }
   const totalConferidos = checklist.filter(conferido).length;
 
@@ -958,9 +1034,26 @@ export function NovaRodada() {
       return;
     }
     // Rascunho limpo: a próxima Nova rodada começa do zero (e um fim do Blender que sobrou não volta).
+    // v0.12.1: e esta tela, que sai, não grava mais nele.
+    descartado.current = true;
     limparGuardados('nova.');
     esquecerFimRodada();
     irPara('rodadas', { rodadaId: rodada.id });
+  }
+
+  /**
+   * v0.12.1 (item 7): "Recomeçar" confirmado. Para o que roda pelo app (o download ou a bateria do
+   * Blender, e o FurMark), limpa o rascunho como o salvar faz e pede a tela nova, no passo 1.
+   */
+  function recomecar() {
+    // Daqui em diante esta tela (a que sai) não grava mais no rascunho.
+    descartado.current = true;
+    // O download ou a bateria do Blender para; o fim dela, quando vier, não volta (nem os que sobraram).
+    descartarTarefaBlender(blenderCancelar);
+    // O FurMark fecha já no clique (o RodarFurmark também fecharia ao sair da tela com a antiga).
+    if (furmarkRodando) void plataforma.cancelarFurmark?.().catch(() => undefined);
+    limparGuardados('nova.');
+    aoRecomecar();
   }
 
   function cabecalho(p: Passo) {
@@ -1022,6 +1115,29 @@ export function NovaRodada() {
     />
   );
 
+  // v0.12.1 (item 7): o "Recomeçar rodada" só aparece com algo no rascunho ou um teste rodando pelo app
+  // (o download ou a bateria do Blender que já está sendo cancelado não conta: vai parar de qualquer jeito),
+  // e fica enquanto a confirmação está aberta.
+  const temAlgo = rascunhoTemAlgo({
+    passo,
+    conferidos,
+    conferidosPadrao: Object.fromEntries(checklist.map((c) => [c.id, conferidoPadrao(c)])),
+    estados,
+    jogos: estadosJogos,
+    arquivos,
+    versoes,
+    condicoes: condEditadas,
+    camposDigitados,
+    mudancas,
+    nome,
+    marcas,
+    blender: estadoBlender,
+    mensagensBlender,
+    blenderRodando: blenderEmAndamento(tarefaBlender),
+    furmarkRodando,
+  });
+  const mostrarRecomecar = temAlgo || confirmandoRecomeco;
+
   return (
     <div className="tela nova-rodada">
       {/* v0.12.0: o Blender rodando, em tela cheia por cima do app (só enquanto a bateria roda). Ao
@@ -1034,36 +1150,52 @@ export function NovaRodada() {
       />
       <div className="tela-cab">
         <div>
-          <h1 className="tela-titulo">Nova rodada</h1>
+          {/* tabIndex -1: recebe o foco depois do "Recomeçar rodada" (e quando o botão sai com o foco nele). */}
+          <h1 className="tela-titulo" ref={titulo} tabIndex={-1}>
+            Nova rodada
+          </h1>
           <p className="tela-sub">Quatro passos: conferir, rodar a bateria, medir os jogos e concluir.</p>
         </div>
-        {exemplo ? (
-          <div className="seletor">
-            <span className="seletor-rotulo" id={idCenario}>
-              Exemplo
-            </span>
-            <RadioGroup
-              className="segmentos"
-              orientation="horizontal"
-              aria-labelledby={idCenario}
-              value={cenario}
-              onValueChange={(v) => {
-                if (v === 'primeira' || v === 'seguinte') setCenario(v);
-              }}
-            >
-              <Label className="segmento" htmlFor={`${idCenario}-primeira`}>
-                <RadioGroupItem id={`${idCenario}-primeira`} value="primeira" />
-                <span className="segmento-texto" data-texto="primeira rodada">
-                  primeira rodada
+        {/* v0.12.1: à direita do título, o "Recomeçar rodada" e, com os dados de exemplo, o seletor. */}
+        {mostrarRecomecar || exemplo ? (
+          <div className="nova-cab-lado">
+            {mostrarRecomecar ? (
+              <RecomecarRodada
+                desabilitado={salvando}
+                aoMudarAberto={setConfirmandoRecomeco}
+                focarSemBotao={() => titulo.current?.focus({ preventScroll: true })}
+                aoRecomecar={recomecar}
+              />
+            ) : null}
+            {exemplo ? (
+              <div className="seletor">
+                <span className="seletor-rotulo" id={idCenario}>
+                  Exemplo
                 </span>
-              </Label>
-              <Label className="segmento" htmlFor={`${idCenario}-seguinte`}>
-                <RadioGroupItem id={`${idCenario}-seguinte`} value="seguinte" />
-                <span className="segmento-texto" data-texto="rodada seguinte">
-                  rodada seguinte
-                </span>
-              </Label>
-            </RadioGroup>
+                <RadioGroup
+                  className="segmentos"
+                  orientation="horizontal"
+                  aria-labelledby={idCenario}
+                  value={cenario}
+                  onValueChange={(v) => {
+                    if (v === 'primeira' || v === 'seguinte') setCenario(v);
+                  }}
+                >
+                  <Label className="segmento" htmlFor={`${idCenario}-primeira`}>
+                    <RadioGroupItem id={`${idCenario}-primeira`} value="primeira" />
+                    <span className="segmento-texto" data-texto="primeira rodada">
+                      primeira rodada
+                    </span>
+                  </Label>
+                  <Label className="segmento" htmlFor={`${idCenario}-seguinte`}>
+                    <RadioGroupItem id={`${idCenario}-seguinte`} value="seguinte" />
+                    <span className="segmento-texto" data-texto="rodada seguinte">
+                      rodada seguinte
+                    </span>
+                  </Label>
+                </RadioGroup>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -1337,6 +1469,7 @@ export function NovaRodada() {
                                 setConferirFoco((n) => n + 1),
                               );
                             }}
+                            aoMudarRodando={setFurmarkRodando}
                           />
                         ) : undefined
                       }

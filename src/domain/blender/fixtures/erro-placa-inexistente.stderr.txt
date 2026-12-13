@@ -1,0 +1,3 @@
+Warming up monster
+ERROR: An unexpected error occurred. Run with '--verbosity 3' for detailed logs.
+ERROR: Did not receive Benchmark JSON Data.

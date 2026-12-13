@@ -6,13 +6,20 @@
 import { CENAS_BLENDER, VERSAO_BLENDER } from './tipos';
 
 /**
- * Tamanhos aproximados de cada download, em bytes (a conferir com o `blender list` e o `scenes list`
- * do launcher no PC de casa): o zip do launcher 3.3.0, o Blender 4.5.0 e as 3 cenas juntas.
+ * Tamanhos aproximados de cada download, em bytes: o zip do launcher 3.3.0, o Blender 4.5.0 e as 3 cenas
+ * juntas. v0.12.1: o do Blender bate com a barra do `blender download` na conferência do launcher
+ * (2026-12-12); o das cenas segue aproximado.
  */
 export const TAMANHOS_APROX = { launcher: 7_755_878, blender: 399_946_398, cenas: 497_385_000 } as const;
 
 /** Espaço livre pedido antes de baixar: os zips e o que sai deles (estimativa). */
 export const ESPACO_LIVRE_BYTES = 3 * 1024 ** 3;
+
+/**
+ * v0.12.1: o que o Blender 4.5.0 e as 3 cenas ocupam no disco depois de baixados (o cache do launcher
+ * medido na conferência de 2026-12-12: 1,54 GB).
+ */
+export const OCUPA_DEPOIS_BYTES = 1_544_114_363;
 
 /** As velocidades de internet da estimativa, em Mbps. */
 export const FAIXAS_MBPS = [10, 50, 200] as const;
@@ -79,8 +86,9 @@ function juntar(itens: readonly string[]): string {
 /**
  * O tamanho e o tempo estimado do que falta baixar, pra mostrar antes de pedir o "sim". Nada faltando →
  * null. Ex. (tudo faltando, SSD NVMe): `Vamos baixar cerca de 0,9 GB (launcher, Blender 4.5.0 e as 3
- * cenas) e precisamos de 3 GB livres. Download: uns 13 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a
- * 200 Mbps. Preparo no seu SSD NVMe: menos de 1 min.`
+ * cenas) e precisamos de 3 GB livres. Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB.
+ * Download: uns 13 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. Preparo no seu SSD NVMe:
+ * menos de 1 min.` (v0.12.1: o que fica no disco, só quando falta o Blender ou as cenas.)
  */
 export function estimativaPreparo(f: FaltaPreparo): EstimativaPreparo | null {
   const partes: { bytes: number; nome: string }[] = [];
@@ -103,8 +111,10 @@ export function estimativaPreparo(f: FaltaPreparo): EstimativaPreparo | null {
   });
   const frases = [
     `Vamos baixar cerca de ${tamanhoTexto} (${juntar(partes.map((p) => p.nome))}) e precisamos de ${espaco} livres.`,
-    `Download: ${tempos.join(', ')}.`,
   ];
+  // v0.12.1: o que fica no disco depois de baixar e extrair (faltando só o launcher, que é pequeno, não entra).
+  if (temPreparo) frases.push(`Depois de baixar, o Blender e as cenas ocupam cerca de ${textoTamanho(OCUPA_DEPOIS_BYTES)}.`);
+  frases.push(`Download: ${tempos.join(', ')}.`);
   if (temPreparo) frases.push(`Preparo ${disco.onde}: ${disco.tempo}.`);
   return { bytes, tamanhoTexto, downloads, preparoTexto: temPreparo ? disco.tempo : null, texto: frases.join(' ') };
 }

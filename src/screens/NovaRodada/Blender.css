@@ -94,10 +94,12 @@
 }
 
 /*
- * v0.12.0: download sem os bytes (o Blender e as cenas: o launcher ainda não diz quanto baixou). Sem
- * medida: um trecho correndo pela barra, pra mostrar que o download não parou.
+ * v0.12.0: download sem os bytes (v0.12.1: o começo de cada etapa, ou o launcher sem dizer; o Blender e
+ * as cenas já chegam com eles). Sem medida: um trecho correndo pela barra, pra mostrar que o download
+ * não parou. v0.12.1: a cena aquecendo, na tela cheia, usa o mesmo trecho.
  */
-.blender-barra--sem-medida .blender-barra-cheia {
+.blender-barra--sem-medida .blender-barra-cheia,
+.blender-cena--aquecendo .blender-cena-cheia {
   width: 40%;
   transition: none;
   animation: blender-barra-correr 1.6s ease-in-out infinite;
@@ -113,9 +115,10 @@
   }
 }
 
-/* Movimento reduzido: parada, a barra inteira em listras (sem parecer uma fração do download). */
+/* Movimento reduzido: parada, a barra inteira em listras (sem parecer uma fração do download ou da cena). */
 @media (prefers-reduced-motion: reduce) {
-  .blender-barra--sem-medida .blender-barra-cheia {
+  .blender-barra--sem-medida .blender-barra-cheia,
+  .blender-cena--aquecendo .blender-cena-cheia {
     width: 100%;
     background: repeating-linear-gradient(-45deg, var(--brand) 0 6px, transparent 6px 12px);
     animation: none;

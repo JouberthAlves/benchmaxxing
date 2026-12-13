@@ -1,0 +1,3 @@
+monster	0
+junkshop	0
+classroom	0

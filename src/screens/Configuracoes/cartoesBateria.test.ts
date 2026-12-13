@@ -3,6 +3,7 @@ import { BASE } from '../../domain/base';
 import { BASE_BLENDER } from '../../domain/blender/baseBlenderDados';
 import { TAMANHOS_APROX } from '../../domain/blender/preparo';
 import { TEXTO_POLARIS_SEM_SUPORTE } from '../../domain/blender/tipos';
+import { minutosDoBlender } from '../NovaRodada/blender';
 import {
   AVISO_AMD_CARTAO,
   avisoDaTroca,
@@ -28,6 +29,9 @@ describe('bloco "Bateria de testes" (v0.12.0)', () => {
       'Blender 4.5.0 no processador e na placa de vídeo, mais CrystalDiskMark e HWiNFO. O app roda as cenas do Blender sozinho.',
     );
     expect(blender?.ficha.map((l) => l.rotulo)).toEqual(['Tempo', 'Placa de vídeo', 'Base', 'Na 1ª vez']);
+    // v0.12.1: o tempo medido na conferência do launcher (6 cenas de 39 a 59 s), o mesmo do plano da Nova rodada.
+    expect(blender?.ficha[0]?.valor).toBe('uns 5 min de Blender, mais o CrystalDiskMark');
+    expect(blender?.ficha[0]?.valor).toContain(`uns ${minutosDoBlender(true)} min`);
     expect(blender?.ficha[2]?.valor).toBe(
       `Open Data da Blender (${Object.keys(BASE_BLENDER.cpus).length} processadores, ${Object.keys(BASE_BLENDER.gpus).length} placas)`,
     );
@@ -42,6 +46,7 @@ describe('bloco "Bateria de testes" (v0.12.0)', () => {
     const [classica, blender] = cartoesDaBateria({ desktop: false, baseBlender: BASE_BLENDER });
     expect(classica?.texto).toBe('CPU-Z, FurMark 2, CrystalDiskMark e HWiNFO. Você roda cada programa e solta o arquivo ou digita os resultados.');
     expect(blender?.ficha.map((l) => l.rotulo)).toEqual(['Tempo', 'Placa de vídeo', 'Base']);
+    expect(blender?.ficha[0]?.valor).toBe('uns 5 min de Blender, mais o CrystalDiskMark');
     expect(blender?.nota).toBe(NOTA_NAVEGADOR);
     expect(NOTA_NAVEGADOR).toBe('Rodar o Blender é só no app de desktop; aqui você digita os resultados.');
   });

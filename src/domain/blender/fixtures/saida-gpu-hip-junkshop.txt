@@ -1,15 +1,47 @@
 [
   {
-    "timestamp": "2026-12-10T12:20:00",
+    "timestamp": "2026-12-12T15:43:40.155939+00:00",
     "blender_version": {
       "version": "4.5.0",
-      "label": "4.5.0"
+      "build_date": "2025-07-15",
+      "build_time": "01:36:24",
+      "build_commit_date": "2025-07-14",
+      "build_commit_time": "17:45",
+      "build_hash": "8cb6b388974a",
+      "label": "4.5.0",
+      "checksum": "2ee75e9466d293a784fdf020f60fe1309c1e0610ecf73c64f1fc09b01e5eec56"
+    },
+    "benchmark_launcher": {
+      "label": "3.3.0",
+      "checksum": "9d01636a9f9cf2386289bc4ab0cf1be9cd88b65097f0664066d519a197aee236"
+    },
+    "benchmark_script": {
+      "label": "3.1.2",
+      "checksum": "2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272"
     },
     "scene": {
-      "label": "junkshop"
+      "label": "junkshop",
+      "checksum": "f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce"
     },
     "system_info": {
+      "bitness": "64bit",
+      "machine": "AMD64",
       "system": "Windows",
+      "dist_name": "",
+      "dist_version": "",
+      "devices": [
+        {
+          "type": "CPU",
+          "name": "AMD Ryzen 7 5700X 8-Core Processor"
+        },
+        {
+          "type": "HIP",
+          "name": "AMD Radeon RX 9060 XT",
+          "is_display": false
+        }
+      ],
+      "num_cpu_sockets": 1,
+      "num_cpu_cores": 8,
       "num_cpu_threads": 16
     },
     "device_info": {
@@ -17,16 +49,19 @@
       "compute_devices": [
         {
           "type": "HIP",
-          "name": "AMD Radeon RX 9060 XT  (Display)",
-          "is_display": true
+          "name": "AMD Radeon RX 9060 XT",
+          "is_display": false
         }
       ],
       "num_cpu_threads": 16
     },
     "stats": {
-      "number_of_samples": 512,
-      "time_for_samples": 18.42,
-      "samples_per_minute": 1667.75,
+      "device_peak_memory": 4599,
+      "number_of_samples": 205,
+      "time_for_samples": 30.198985,
+      "samples_per_minute": 407.2984572163601,
+      "total_render_time": 40.9,
+      "render_time_no_sync": 30.1993,
       "time_limit": 30
     }
   }

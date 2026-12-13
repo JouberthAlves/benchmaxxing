@@ -10,11 +10,28 @@
  * o status, o download, a lista de dispositivos e a bateria, uma execução por vez, com o progresso por
  * aviso e cada cena lida aqui (a tela nunca recebe o stdout cru); e as conferências do que chega do
  * renderer (`conferirNomeGpu`, `conferirPlanoBlender`).
+ * v0.12.1 (o que a conferência do launcher de 2026-12-12 mostrou, seção do `_spec/spec.md`): o status lê
+ * o `blender list` e o `scenes … list` (o "pronto pra rodar" de verdade); os downloads mandam os bytes
+ * lidos da barra do stderr; cada cena avisa quando aquece e quando começa a renderizar; e o erro de placa
+ * que o Blender não acha ganhou a falha própria.
  */
 import { spawn as spawnNode, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ERRO_SEM_RESULTADO, lerSaidaBlender } from '../src/domain/blender/saidaLauncher';
+import { StringDecoder } from 'node:string_decoder';
+import {
+  bytesDasCenas,
+  bytesDoDownload,
+  ERRO_SEM_RESULTADO,
+  faltaPelasListas,
+  LEITURA_DOWNLOAD_VAZIA,
+  LEITURA_FASES_VAZIA,
+  lerPedacoDownload,
+  lerPedacoFases,
+  lerSaidaBlender,
+  type FaltaNasListas,
+  type FaseCena,
+} from '../src/domain/blender/saidaLauncher';
 import {
   escolherDispositivoGpu,
   lerDispositivos,
@@ -143,6 +160,16 @@ export function argsDispositivos(): string[] {
   return ['devices', '--blender-version', VERSAO_BLENDER];
 }
 
+/** v0.12.1: `blender list`: uma linha por versão, `nome<TAB>bytes do download` (0 = já baixada). */
+export function argsListaBlender(): string[] {
+  return ['blender', 'list'];
+}
+
+/** v0.12.1: `scenes --blender-version 4.5.0 list`: uma linha por cena, `nome<TAB>bytes` (0 = já baixada). */
+export function argsListaCenas(): string[] {
+  return ['scenes', '--blender-version', VERSAO_BLENDER, 'list'];
+}
+
 /**
  * `benchmark <cena> --blender-version 4.5.0 --device-type <tipo> [--device-name <nome>] --json --verbosity 1`.
  * CPU nunca leva nome; GPU exige o nome exato da lista do `devices` (não vazio, até 200 caracteres,
@@ -198,6 +225,11 @@ export interface OpcoesLauncher {
   env?: NodeJS.ProcessEnv;
   /** Bytes do stdout a guardar (padrão: `LIMITE_STDOUT_PADRAO`). */
   limiteStdout?: number;
+  /**
+   * v0.12.1: cada pedaço do stderr, em texto, assim que chega (a barra dos downloads e as fases da cena).
+   * O pedaço pode acabar no meio de uma linha ou de uma barra; um aviso que lança é ignorado.
+   */
+  aoStderr?: (pedaco: string) => void;
 }
 
 function paraBuffer(dado: unknown): Buffer {
@@ -283,15 +315,29 @@ function executarProcesso(
       pedacos.push(pedaco);
       guardado += pedaco.length;
     });
+    // v0.12.1: o texto do stderr vai pra quem pediu assim que chega; o decodificador segura o caractere
+    // UTF-8 partido entre dois pedaços.
+    const decodificador = o.aoStderr ? new StringDecoder('utf8') : null;
+    const avisarStderr = (texto: string) => {
+      if (texto === '') return;
+      try {
+        o.aoStderr?.(texto);
+      } catch {
+        // Quem lê o progresso não pode derrubar a execução.
+      }
+    };
     filho.stderr?.on('data', (dado: unknown) => {
-      const junto = Buffer.concat([fimDoErro, paraBuffer(dado)]);
+      const pedaco = paraBuffer(dado);
+      const junto = Buffer.concat([fimDoErro, pedaco]);
       fimDoErro = junto.length > LIMITE_STDERR ? junto.subarray(junto.length - LIMITE_STDERR) : junto;
+      if (decodificador) avisarStderr(decodificador.write(pedaco));
     });
     let terminou = false;
     let folga: ReturnType<typeof setTimeout> | undefined;
     const terminar = (codigo: number | null, erro = false) => {
       if (terminou) return;
       terminou = true;
+      if (decodificador) avisarStderr(decodificador.end());
       clearTimeout(relogio);
       clearTimeout(folga);
       o.sinal?.removeEventListener('abort', aoAbortar);
@@ -328,6 +374,7 @@ export type FalhaBlender =
   | 'arquivos-faltando'
   | 'versao-indisponivel'
   | 'cena-falhou'
+  | 'placa-nao-encontrada'
   | 'tempo'
   | 'cancelado'
   | 'desconhecida';
@@ -336,8 +383,12 @@ export type FalhaBlender =
  * O que deu errado numa execução, pelas mensagens do launcher no stderr; null quando deu certo.
  * Código 0 com o resultado no stdout vale como certo antes das mensagens: o progresso de uma cena boa
  * pode falar de "metadata" ou "timeout", e isso não pode virar "sem internet" (que para a bateria).
+ * v0.12.1: `alvo` é o da cena (só a bateria sabe). Na conferência de 2026-12-12, uma placa que o Blender
+ * não acha deu "Warming up <cena>" e logo "Did not receive Benchmark JSON Data" (código 1), sem
+ * "Benchmarking": na placa de vídeo, isso é a placa não encontrada. Morrer depois de começar a medir, ou
+ * no processador, continua sendo a cena que falhou.
  */
-export function classificarFalha(s: SaidaLauncher): FalhaBlender | null {
+export function classificarFalha(s: SaidaLauncher, alvo?: AlvoBlender): FalhaBlender | null {
   if (s.motivo === 'cancelado') return 'cancelado';
   if (s.motivo === 'tempo') return 'tempo';
   if (s.motivo === 'ok' && s.stdout.includes('[')) return null;
@@ -345,7 +396,10 @@ export function classificarFalha(s: SaidaLauncher): FalhaBlender | null {
   if (/launcher.*not supported/i.test(erro)) return 'launcher-desatualizado';
   if (/seems to be broken|clear_cache/i.test(erro)) return 'arquivos-faltando';
   if (/version.*not found/i.test(erro)) return 'versao-indisponivel';
-  if (/did not receive benchmark json data/i.test(erro)) return 'cena-falhou';
+  if (/did not receive benchmark json data/i.test(erro)) {
+    const morreuAquecendo = /warming up/i.test(erro) && !/benchmarking/i.test(erro);
+    return alvo === 'gpu' && morreuAquecendo ? 'placa-nao-encontrada' : 'cena-falhou';
+  }
   if (/communicat|metadata|no such host|dial tcp|connection refused|timeout/i.test(erro)) return 'sem-internet';
   return 'desconhecida';
 }
@@ -357,6 +411,8 @@ const TEXTOS_FALHA: Readonly<Record<FalhaBlender, string>> = {
   'arquivos-faltando': 'Faltam arquivos do Blender ou das cenas. Prepare o Blender de novo e tente outra vez.',
   'versao-indisponivel': `O servidor do Open Data não oferece mais o Blender ${VERSAO_BLENDER}. Atualize o Benchmaxxing.`,
   'cena-falhou': 'O Blender fechou antes de terminar a cena. Costuma ser falta de memória de vídeo ou driver antigo.',
+  'placa-nao-encontrada':
+    'O Blender não encontrou a placa de vídeo escolhida. Confira se o driver da placa está atualizado e rode de novo.',
   tempo: 'O Blender passou do tempo limite e foi parado. Feche os outros programas e tente de novo.',
   cancelado: 'Você cancelou o Blender. Rode de novo quando quiser.',
   desconhecida: 'O launcher do Blender falhou sem dizer o motivo. Tente de novo; se repetir, reinicie o PC.',
@@ -376,13 +432,35 @@ export function lerVersaoLauncher(stdout: string): string | null {
 /* Preparo (downloads)                                                 */
 /* ------------------------------------------------------------------ */
 
-export type OpcoesPreparo = Omit<OpcoesLauncher, 'timeoutMs'> & {
+/** v0.12.1: teto do `blender list` e do `scenes … list` (cada um busca os metadados no servidor: ~1,3 s em casa). */
+export const TEMPO_LIMITE_LISTA_MS = 30_000;
+
+/** v0.12.1: espera mínima entre dois avisos de bytes de um download (no máximo 4 por segundo pra tela). */
+export const INTERVALO_PROGRESSO_MS = 250;
+
+/** v0.12.1: os bytes de uma etapa do download, lidos da barra do stderr do launcher. */
+export interface BytesDoDownload {
+  etapa: 'blender' | 'cenas';
+  bytes: number;
+  total: number;
+}
+
+export type OpcoesPreparo = Omit<OpcoesLauncher, 'timeoutMs' | 'aoStderr'> & {
   timeoutMs?: number;
   /**
-   * v0.12.0 (canais): avisa antes de cada download, pro progresso do `blender:baixar` (o launcher não diz
-   * os bytes de um jeito conferido). Um aviso que lança é ignorado.
+   * v0.12.0 (canais): avisa antes de cada download, pro progresso do `blender:baixar`. Um aviso que lança
+   * é ignorado.
    */
   aoEtapa?: (etapa: 'blender' | 'cenas') => void;
+  /**
+   * v0.12.1: os bytes da etapa, lidos da barra do stderr (no Blender, os da barra; nas cenas, a etapa
+   * inteira quando o `scenes … list` disse o tamanho de cada uma), no máximo um aviso a cada
+   * `INTERVALO_PROGRESSO_MS`. Sem barra que ande (o item já estava no PC), nenhum aviso. Um aviso que
+   * lança é ignorado.
+   */
+  aoBytes?: (p: BytesDoDownload) => void;
+  /** v0.12.1: o relógio do intervalo entre os avisos de bytes (padrão: `Date.now`). */
+  agora?: () => number;
 };
 
 /** Download: vale o código 0 (não há JSON no stdout); o resto é classificado pelas mensagens. */
@@ -391,14 +469,62 @@ function falhaDoDownload(s: SaidaLauncher): FalhaBlender | null {
 }
 
 /**
+ * v0.12.1: lê o stderr de um download aos pedaços (`lerPedacoDownload`) e avisa os bytes da etapa, sem
+ * repetir o mesmo número e com um intervalo mínimo entre dois avisos; o número que o intervalo segurou
+ * sai no `terminar`.
+ */
+function acompanharDownload(
+  etapa: 'blender' | 'cenas',
+  tamanhos: Readonly<Record<string, number>> | null,
+  aoBytes: (p: BytesDoDownload) => void,
+  agora: () => number,
+): { aoStderr: (pedaco: string) => void; terminar: () => void } {
+  const itens: readonly string[] = etapa === 'blender' ? [VERSAO_BLENDER] : CENAS_BLENDER;
+  let leitura = LEITURA_DOWNLOAD_VAZIA;
+  let enviado: { bytes: number; total: number } | null = null;
+  let segurado: { bytes: number; total: number } | null = null;
+  let quando = -Infinity;
+  const enviar = (p: { bytes: number; total: number }) => {
+    enviado = p;
+    segurado = null;
+    quando = agora();
+    try {
+      aoBytes({ etapa, ...p });
+    } catch {
+      // A tela pode ter fechado: o download segue.
+    }
+  };
+  return {
+    aoStderr(pedaco) {
+      leitura = lerPedacoDownload(leitura, pedaco);
+      const p = bytesDoDownload(leitura, itens, tamanhos);
+      if (!p) return;
+      if (enviado && p.bytes === enviado.bytes && p.total === enviado.total) {
+        segurado = null;
+        return;
+      }
+      if (agora() - quando < INTERVALO_PROGRESSO_MS) segurado = p;
+      else enviar(p);
+    },
+    terminar() {
+      if (segurado) enviar(segurado);
+    },
+  };
+}
+
+/**
  * Baixa o Blender 4.5.0 e as 3 cenas (~900 MB), cada um com `TEMPO_LIMITE_DOWNLOAD_MS`; para no
  * primeiro erro. Só chamar depois de a pessoa confirmar o download.
+ * v0.12.1: os bytes de cada etapa saem da barra do stderr (`aoBytes`). Antes das cenas, o `scenes …
+ * list` diz quanto falta de cada uma, pra barra medir a etapa inteira; a lista que falha só tira essa
+ * medida (vale a barra da vez), e a cancelada para tudo.
  */
 export async function prepararBlender(
   exe: string,
   o: OpcoesPreparo = {},
 ): Promise<{ ok: true } | { ok: false; falha: FalhaBlender }> {
-  const { aoEtapa, ...opcoes } = o;
+  const { aoEtapa, aoBytes, agora = Date.now, ...opcoes } = o;
+  const timeoutMs = opcoes.timeoutMs ?? TEMPO_LIMITE_DOWNLOAD_MS;
   const etapas: readonly { etapa: 'blender' | 'cenas'; args: string[] }[] = [
     { etapa: 'blender', args: argsBaixarBlender() },
     { etapa: 'cenas', args: argsBaixarCenas() },
@@ -409,7 +535,18 @@ export async function prepararBlender(
     } catch {
       // A tela pode ter fechado: o download segue.
     }
-    const saida = await executarLauncher(exe, args, { ...opcoes, timeoutMs: opcoes.timeoutMs ?? TEMPO_LIMITE_DOWNLOAD_MS });
+    let tamanhos: Readonly<Record<string, number>> | null = null;
+    if (etapa === 'cenas' && aoBytes) {
+      const lista = await executarLauncher(exe, argsListaCenas(), {
+        ...opcoes,
+        timeoutMs: Math.min(timeoutMs, TEMPO_LIMITE_LISTA_MS),
+      });
+      if (lista.motivo === 'cancelado') return { ok: false, falha: 'cancelado' };
+      tamanhos = lista.motivo === 'ok' ? bytesDasCenas(lista.stdout) : null;
+    }
+    const barra = aoBytes ? acompanharDownload(etapa, tamanhos, aoBytes, agora) : null;
+    const saida = await executarLauncher(exe, args, { ...opcoes, timeoutMs, ...(barra ? { aoStderr: barra.aoStderr } : {}) });
+    barra?.terminar();
     const falha = falhaDoDownload(saida);
     if (falha) return { ok: false, falha };
   }
@@ -739,10 +876,16 @@ export interface ProgressoBlender {
   indice: number;
   total: number;
   estado: 'comecou' | 'terminou' | 'falhou';
+  /**
+   * v0.12.1: só num `comecou` a mais, pelas linhas do stderr da cena: "Warming up <cena>" → `aquecendo`,
+   * "Benchmarking <cena>" → `renderizando` (cada uma uma vez por cena). O `comecou` de antes de abrir o
+   * launcher continua sem a fase.
+   */
+  fase?: FaseCena;
   medida?: CenaMedida;
 }
 
-export type OpcoesBateria = Omit<OpcoesLauncher, 'timeoutMs'> & {
+export type OpcoesBateria = Omit<OpcoesLauncher, 'timeoutMs' | 'aoStderr'> & {
   /** Teto de cada cena (padrão: `TEMPO_LIMITE_CENA_MS`). */
   timeoutMs?: number;
   aoProgresso?: (p: ProgressoBlender) => void;
@@ -767,8 +910,9 @@ let bateriaRodando = false;
 
 /**
  * Roda a bateria em sequência: as 3 cenas na CPU e depois as 3 na placa de vídeo do plano. Cancelado
- * para tudo; falha geral (launcher, internet, arquivos, versão) para tudo; cena que falhou ou passou do
- * tempo segue pra próxima. Com outra bateria em andamento, não roda nada (`falhaGeral: 'desconhecida'`).
+ * para tudo; falha geral (launcher, internet, arquivos, versão) para tudo; cena que falhou (v0.12.1: até
+ * a placa não encontrada) ou passou do tempo segue pra próxima. Com outra bateria em andamento, não roda
+ * nada (`falhaGeral: 'desconhecida'`).
  * Um `aoProgresso` que lança (tela fechada) é ignorado: as cenas medidas não se perdem.
  * Plano com nome de placa inválido lança erro (antes de rodar qualquer coisa).
  */
@@ -805,8 +949,18 @@ export async function rodarBateriaBlender(
       }
       const aviso = { alvo: item.alvo, cena: item.cena, indice: i + 1, total: fila.length };
       avisar({ ...aviso, estado: 'comecou' });
-      const saida = await executarLauncher(exe, item.args, { ...opcoes, timeoutMs: timeoutMs ?? TEMPO_LIMITE_CENA_MS });
-      const falha = classificarFalha(saida);
+      // v0.12.1: as fases da cena pelo stderr, cada uma uma vez; o aquecimento visto depois do render
+      // (não acontece) não faz a tela voltar.
+      let fases = LEITURA_FASES_VAZIA;
+      const aoStderr = (pedaco: string) => {
+        const antes = fases;
+        fases = lerPedacoFases(antes, pedaco, item.cena);
+        const aqueceu = fases.aquecendo && !antes.aquecendo && !antes.renderizando;
+        if (aqueceu) avisar({ ...aviso, estado: 'comecou', fase: 'aquecendo' });
+        if (fases.renderizando && !antes.renderizando) avisar({ ...aviso, estado: 'comecou', fase: 'renderizando' });
+      };
+      const saida = await executarLauncher(exe, item.args, { ...opcoes, timeoutMs: timeoutMs ?? TEMPO_LIMITE_CENA_MS, aoStderr });
+      const falha = classificarFalha(saida, item.alvo);
       cenas.push({ alvo: item.alvo, cena: item.cena, saida, falha });
       // v0.12.0: a cena lida aqui, como no `fimDaBateria`: valeu → `terminou` com a medida (só ela sai
       // daqui, nunca o stdout); o launcher falhou ou a saída não serviu → `falhou` (a cena não conta).
@@ -1009,11 +1163,11 @@ interface ExecucaoEmAndamento {
 
 /**
  * Os canais do Blender no processo principal (sem `import` de 'electron': o main só confere o remetente
- * e repassa). Uma execução do launcher por vez: o status só abre o `--version` com a trava livre (e cede
- * o lugar, cancelado, a quem chega pra baixar, listar ou rodar); dois pedidos da lista pra mesma placa
- * esperam o mesmo `devices`; o resto recusa com `ERRO_BLENDER_OCUPADO` sem abrir nada. Guarda o pid de
- * cada processo aberto pra matar a árvore ao fechar o app (como o FurMark). A bateria só aceita uma placa
- * da última lista do `devices`.
+ * e repassa). Uma execução do launcher por vez: o status só abre o `--version` e (v0.12.1) as listas do
+ * que já está baixado com a trava livre (e cede o lugar, cancelado, a quem chega pra baixar, listar ou
+ * rodar); dois pedidos da lista pra mesma placa esperam o mesmo `devices`; o resto recusa com
+ * `ERRO_BLENDER_OCUPADO` sem abrir nada. Guarda o pid de cada processo aberto pra matar a árvore ao
+ * fechar o app (como o FurMark). A bateria só aceita uma placa da última lista do `devices`.
  */
 export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
   const registrar: Registrar = o.registrar ?? (() => {});
@@ -1079,16 +1233,51 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
     return { sinal: e.controle.signal, spawn: o.spawn, matar: o.matar, folgaMs: o.folgaMs, aoAbrir: guardarPid };
   }
 
-  async function versaoDoLauncher(exe: string): Promise<string | null> {
-    if (versaoConferida?.exe === exe) return versaoConferida.versao;
-    // Outra execução em andamento: o launcher não abre agora (a resposta sai sem a versão).
-    if (atual) return null;
+  /** O `--version` do launcher (a trava já é do status): a versão lida, guardada quando veio certa. */
+  async function lerVersao(exe: string, e: ExecucaoEmAndamento): Promise<string | null> {
+    const saida = await executarLauncher(exe, argsVersao(), { ...opcoesDoProcesso(e), timeoutMs: TEMPO_LIMITE_VERSAO_MS });
+    const versao = lerVersaoLauncher(saida.stdout);
+    if (versao !== null && saida.motivo === 'ok') versaoConferida = { exe, versao };
+    return versao;
+  }
+
+  /**
+   * v0.12.1: o que falta baixar do Blender 4.5.0 e das 3 cenas (nada faltando = pronto pra rodar). O
+   * `blender list` e o `scenes … list` (a trava já é do status), cada um com `TEMPO_LIMITE_LISTA_MS`,
+   * lidos pelo `faltaPelasListas`. Uma lista que falha, passa do tempo ou é cancelada (quem chega pra
+   * baixar, listar ou rodar cancela o status) → null; a segunda nem abre.
+   */
+  async function lerProntoParaRodar(exe: string, e: ExecucaoEmAndamento): Promise<FaltaNasListas | null> {
+    const saidas: string[] = [];
+    for (const args of [argsListaBlender(), argsListaCenas()]) {
+      const saida = await executarLauncher(exe, args, { ...opcoesDoProcesso(e), timeoutMs: TEMPO_LIMITE_LISTA_MS });
+      if (saida.motivo !== 'ok') {
+        // Cancelada: alguém pegou a trava (nada a registrar).
+        const falha = saida.motivo === 'cancelado' ? null : (classificarFalha(saida) ?? 'desconhecida');
+        if (falha) registrar(`blender: a lista do que já está baixado falhou (${falha})`);
+        return null;
+      }
+      saidas.push(saida.stdout);
+    }
+    const [blender = '', cenas = ''] = saidas;
+    return faltaPelasListas(blender, cenas);
+  }
+
+  /**
+   * O que o status pergunta ao launcher, só com a trava livre: a versão (uma vez por abertura do app:
+   * todo comando do launcher fala com o servidor) e, v0.12.1, se o Blender e as cenas já estão baixados
+   * (a cada status), com o que falta. Sem a versão (sem internet, launcher bloqueado), as listas nem abrem.
+   * Outra execução em andamento (download, lista de dispositivos, bateria): nada abre, e a resposta sai
+   * sem o que falta (e sem a versão, se ela ainda não foi conferida).
+   */
+  async function perguntarAoLauncher(exe: string): Promise<{ versao: string | null; falta: FaltaNasListas | null }> {
+    const guardada = versaoConferida?.exe === exe ? versaoConferida.versao : null;
+    if (atual) return { versao: guardada, falta: null };
     const e = ocupar('status');
     try {
-      const saida = await executarLauncher(exe, argsVersao(), { ...opcoesDoProcesso(e), timeoutMs: TEMPO_LIMITE_VERSAO_MS });
-      const versao = lerVersaoLauncher(saida.stdout);
-      if (versao !== null && saida.motivo === 'ok') versaoConferida = { exe, versao };
-      return versao;
+      const versao = guardada ?? (await lerVersao(exe, e));
+      const falta = versao === null ? null : await lerProntoParaRodar(exe, e);
+      return { versao, falta };
     } finally {
       liberar(e);
     }
@@ -1103,14 +1292,16 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
     } catch {
       espacoLivreBytes = null;
     }
-    const versaoLauncher = exe ? await versaoDoLauncher(exe) : null;
+    // v0.12.1: o "pronto" sai das listas do launcher (true/false), com o que falta (o Blender, as cenas:
+    // um download que parou no meio oferece só o resto); null quando não deu pra ler ou com o launcher
+    // ocupado, e a tela oferece o download (com o tamanho e o tempo antes, e só depois do "sim").
+    const lido = exe ? await perguntarAoLauncher(exe) : { versao: null, falta: null };
+    const f = lido.falta;
     return {
       launcher: exe !== null,
-      versaoLauncher,
-      // Como saber se o Blender 4.5.0 e as 3 cenas já estão baixados depende da conferência do launcher
-      // de verdade (seção 13 do `_spec/v0.12.0-blender.md`): até lá, null ("não sei"), e a tela oferece o
-      // download (com o tamanho e o tempo antes, e só depois do "sim").
-      prontoParaRodar: null,
+      versaoLauncher: lido.versao,
+      prontoParaRodar: f === null ? null : !f.blender && !f.cenas,
+      falta: f,
       espacoLivreBytes,
     };
   }
@@ -1152,7 +1343,13 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
         versaoConferida = { exe, versao: VERSAO_LAUNCHER_TESTADA };
         registrar('blender: launcher baixado');
       }
-      const preparo = await prepararBlender(exe, { ...opcoesDoProcesso(e), aoEtapa: (etapa) => avisar({ etapa }) });
+      // v0.12.1: os bytes do Blender e das cenas vêm da barra do stderr (a barra sem medida fica pra quando
+      // o launcher não disser).
+      const preparo = await prepararBlender(exe, {
+        ...opcoesDoProcesso(e),
+        aoEtapa: (etapa) => avisar({ etapa }),
+        aoBytes: (p) => avisar(p),
+      });
       if (!preparo.ok) {
         registrar(`blender: o Blender e as cenas não baixaram (${preparo.falha})`);
         return preparo.falha === 'cancelado' ? { ok: false, cancelado: true } : { ok: false, erro: textoDaFalha(preparo.falha) };

@@ -14,6 +14,21 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.12.1] - 2026-12-13
+
+A bateria Blender conferida com o launcher de verdade, e um jeito de recomeçar a Nova rodada.
+
+### Adicionado
+- **Recomeçar rodada**, no topo da Nova rodada: com confirmação, para o que estiver rodando (o download ou a bateria do Blender, o FurMark), descarta o que você já fez na rodada e volta pro passo 1. As rodadas salvas não mudam.
+- Na tela cheia do Blender, cada cena mostra quando está aquecendo e quando está renderizando ("Renderizando: 0:12 de 0:30").
+
+### Corrigido
+- O app reconhece o Blender 4.5.0 e as cenas já baixados: ao reabrir, o item do Blender vai direto pro plano, sem pedir o download de novo.
+- O download do Blender e das cenas mostra quanto já baixou, em vez de uma barra sem número.
+- Quando o Blender não acha a placa de vídeo escolhida, o aviso diz isso e pede pra conferir o driver.
+- Depois de um download que parou no meio, o cartão diz só o que falta baixar.
+- Os tempos da bateria Blender: "uns 5 min" (cada cena tem 30 s de render) em vez de "uns 7 min". O preparo também avisa que o Blender e as cenas ocupam cerca de 1,5 GB depois de baixar.
+
 ## [0.12.0] - 2026-12-11
 
 Uma segunda bateria de testes, opcional: o Blender mede o processador e a placa de vídeo, e o app de desktop baixa e roda tudo sozinho.
@@ -253,7 +268,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...HEAD
+[0.12.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.9.1...v0.10.0

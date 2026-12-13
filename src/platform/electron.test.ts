@@ -477,7 +477,7 @@ const FIM_VALIDO: FimBlender = {
   execucoes: [{ alvo: 'cpu', inicio: '2026-12-10T15:00:00.000Z', fim: '2026-12-10T15:03:00.000Z' }],
 };
 
-const STATUS_NAO_SEI = { launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null };
+const STATUS_NAO_SEI = { launcher: false, versaoLauncher: null, prontoParaRodar: null, falta: null, espacoLivreBytes: null };
 
 /** O evento de progresso falso: guarda quem ouve e entrega o aviso a todos. */
 function progressoFalso() {
@@ -498,21 +498,46 @@ function progressoFalso() {
 
 describe('bateria Blender: conferências (v0.12.0)', () => {
   it('status: só o que tem a forma certa passa; o resto vira "não sei"', () => {
-    const pronto = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: null, espacoLivreBytes: 123_456_789_012 };
+    const pronto = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: null, falta: null, espacoLivreBytes: 123_456_789_012 };
     expect(conferirStatusBlender(pronto)).toEqual(pronto);
     expect(conferirStatusBlender({ ...pronto, prontoParaRodar: true, espacoLivreBytes: 0 })).toEqual({
       ...pronto,
       prontoParaRodar: true,
       espacoLivreBytes: 0,
     });
+    // v0.12.1: as listas do launcher dizem que falta baixar: false passa como false (não vira "não sei").
+    expect(conferirStatusBlender({ ...pronto, prontoParaRodar: false })).toEqual({ ...pronto, prontoParaRodar: false });
+    expect(conferirStatusBlender({ ...pronto, prontoParaRodar: 0 }).prontoParaRodar).toBeNull();
     expect(
       conferirStatusBlender({ launcher: true, versaoLauncher: 'version 3.3.0 & calc', prontoParaRodar: 'sim', espacoLivreBytes: -1 }),
-    ).toEqual({ launcher: true, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null });
+    ).toEqual({ launcher: true, versaoLauncher: null, prontoParaRodar: null, falta: null, espacoLivreBytes: null });
     // Sem o launcher, não há versão; espaço fracionário ou em texto não vale.
     expect(conferirStatusBlender({ launcher: 'sim', versaoLauncher: '3.3.0', espacoLivreBytes: 1.5 })).toEqual(STATUS_NAO_SEI);
     expect(conferirStatusBlender({ ...pronto, espacoLivreBytes: '10 GB' }).espacoLivreBytes).toBeNull();
     expect(conferirStatusBlender(null)).toEqual(STATUS_NAO_SEI);
     expect(conferirStatusBlender([pronto])).toEqual(STATUS_NAO_SEI);
+  });
+
+  it('v0.12.1: status: o que falta só passa com o launcher, o "pronto" false e algo faltando', () => {
+    const parou = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: false, espacoLivreBytes: 1 };
+    // O download que parou no meio: o Blender baixou e as cenas não.
+    const soCenas = { blender: false, cenas: true };
+    expect(conferirStatusBlender({ ...parou, falta: soCenas })).toEqual({ ...parou, falta: soCenas });
+    expect(conferirStatusBlender({ ...parou, falta: { blender: true, cenas: true } }).falta).toEqual({ blender: true, cenas: true });
+    // Campos a mais ficam de fora.
+    expect(conferirStatusBlender({ ...parou, falta: { blender: true, cenas: false, caminho: 'C:\\x' } }).falta).toEqual({
+      blender: true,
+      cenas: false,
+    });
+    // Nada faltando, campo que não é booleano ou sem o objeto: null (a tela conta os dois como faltando).
+    const invalidos: unknown[] = [{ blender: false, cenas: false }, { blender: 'sim', cenas: true }, { cenas: true }, [true], 'cenas'];
+    for (const falta of [...invalidos, undefined]) {
+      expect(conferirStatusBlender({ ...parou, falta }).falta, String(JSON.stringify(falta))).toBeNull();
+    }
+    // Com o "pronto" true ou null, ou sem o launcher, o que falta não vale.
+    expect(conferirStatusBlender({ ...parou, prontoParaRodar: true, falta: soCenas }).falta).toBeNull();
+    expect(conferirStatusBlender({ ...parou, prontoParaRodar: null, falta: soCenas }).falta).toBeNull();
+    expect(conferirStatusBlender({ ...parou, launcher: false, falta: soCenas }).falta).toBeNull();
   });
 
   it('progresso do download e da bateria: cada um só com a forma dele', () => {
@@ -547,6 +572,40 @@ describe('bateria Blender: conferências (v0.12.0)', () => {
       null,
     ]) {
       expect(conferirProgressoBlender(errado), JSON.stringify(errado)).toBeNull();
+    }
+  });
+
+  it('v0.12.1: os bytes do Blender e das cenas passam como os do launcher', () => {
+    expect(conferirProgressoBaixar({ etapa: 'blender', bytes: 1_048_576, total: 399_946_398 })).toEqual({
+      etapa: 'blender',
+      bytes: 1_048_576,
+      total: 399_946_398,
+    });
+    expect(conferirProgressoBaixar({ etapa: 'cenas', bytes: 68_394_083, total: 420_882_124 })).toEqual({
+      etapa: 'cenas',
+      bytes: 68_394_083,
+      total: 420_882_124,
+    });
+    // Bytes fracionários ou em texto ficam de fora; o aviso segue com a etapa (a barra sem medida).
+    expect(conferirProgressoBaixar({ etapa: 'cenas', bytes: 1.5, total: '420882124' })).toEqual({ etapa: 'cenas' });
+  });
+
+  it('v0.12.1: a fase da cena só no "comecou" e só aquecendo ou renderizando; o resto fica de fora e o aviso segue', () => {
+    const comecou = { alvo: 'cpu', cena: 'monster', indice: 1, total: 6, estado: 'comecou' };
+    expect(conferirProgressoBlender({ ...comecou, fase: 'aquecendo' })).toEqual({ ...comecou, fase: 'aquecendo' });
+    expect(conferirProgressoBlender({ ...comecou, fase: 'renderizando' })).toEqual({ ...comecou, fase: 'renderizando' });
+    // O "comecou" sem fase (o de antes de o launcher abrir) continua valendo.
+    expect(conferirProgressoBlender(comecou)).toEqual(comecou);
+    for (const fase of ['AQUECENDO', 'renderizou', 'Warming up monster', '', 1, true, null, { fase: 'aquecendo' }, ['aquecendo']]) {
+      const lido = conferirProgressoBlender({ ...comecou, fase });
+      expect(lido, JSON.stringify(fase)).toEqual(comecou);
+      expect(lido, JSON.stringify(fase)).not.toHaveProperty('fase');
+    }
+    // No fim da cena, a fase não vale.
+    for (const estado of ['terminou', 'falhou']) {
+      const lido = conferirProgressoBlender({ ...comecou, estado, fase: 'renderizando' });
+      expect(lido, estado).toEqual({ ...comecou, estado });
+      expect(lido, estado).not.toHaveProperty('fase');
     }
   });
 
@@ -652,6 +711,16 @@ describe('bateria Blender: conferências (v0.12.0)', () => {
     expect([threadsCpu, momento]).toEqual([16, '2026-12-10T12:00:00']);
     expect(semExtras.cenas).toEqual([{ alvo: 'cpu', cena: 'monster', ok: true, medida: base }]);
 
+    // v0.12.1: a placa que o Blender não achou é uma falha conhecida (passa com a frase).
+    const semPlaca = {
+      alvo: 'gpu',
+      cena: 'monster',
+      ok: false,
+      falha: 'placa-nao-encontrada',
+      erro: 'O Blender não encontrou a placa de vídeo escolhida. Confira se o driver da placa está atualizado e rode de novo.',
+    };
+    expect(conferirFimBlender({ ...FIM_VALIDO, cenas: [semPlaca] }).cenas).toEqual([semPlaca]);
+
     const geral = { ...FIM_VALIDO, falhaGeral: 'sem-internet', erroGeral: 'Confira a internet.' };
     expect(conferirFimBlender(geral)).toEqual(geral);
     expect(conferirFimBlender({ ...geral, erroGeral: 42 }).erroGeral).toBe(ERRO_RODAR_BLENDER);
@@ -669,7 +738,14 @@ describe('bateria Blender: a plataforma (v0.12.0)', () => {
 
   it('status e dispositivos repassam o que a ponte deu, conferido', async () => {
     const nomes: unknown[] = [];
-    const status = { launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: null, espacoLivreBytes: 5_000_000_000 };
+    // v0.12.1: com o que falta das listas (o download que parou nas cenas).
+    const status = {
+      launcher: true,
+      versaoLauncher: '3.3.0',
+      prontoParaRodar: false,
+      falta: { blender: false, cenas: true },
+      espacoLivreBytes: 5_000_000_000,
+    };
     const dispositivos = { ok: true, lista: LISTA_BLENDER, escolha: { ok: true, dispositivo: LISTA_BLENDER[1] } };
     const plataforma = criarPlataformaElectron(
       ponteFalsa({

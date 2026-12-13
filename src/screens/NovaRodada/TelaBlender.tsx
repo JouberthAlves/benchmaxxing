@@ -27,6 +27,7 @@ import {
   processadorDoPerfil,
   rastreador,
   textoDaCena,
+  ultimoAviso,
   type EstadoDaCena,
 } from './blender';
 import { cancelarTarefaBlender, useTarefaBlender, type TarefaBlender } from './tarefaBlender';
@@ -52,7 +53,9 @@ const ESTADO_NO_LEITOR: Readonly<Record<EstadoDaCena, string>> = {
  * grande, o dispositivo, o tempo, a barra e "Cena N de 6 · faltam uns X min"; embaixo, o processador
  * pronto (amostras por minuto e nota), a média do modelo no Open Data e o aviso do PC em 100%.
  * "Cancelar" e o Esc pedem confirmação. A região viva fala só quando a cena muda. Com movimento
- * reduzido, as barras e a cena trocam sem animação.
+ * reduzido, as barras e a cena trocam sem animação. v0.12.1: as fases da cena pelos avisos do launcher:
+ * aquecendo ("Aquecendo · há 0:05", a barra da cena sem medida) e renderizando ("Renderizando: 0:12 de
+ * 0:30", a barra no tempo sobre os 30 s); a região viva fala cada troca de fase uma vez.
  */
 export function TelaBlender({ aoFechar }: Props) {
   const { tarefa } = useTarefaBlender();
@@ -76,9 +79,8 @@ function TelaRodando({ tarefa, aoFechar }: Props & { tarefa: Extract<TarefaBlend
   const cpu = useMemo(() => processadorDoPerfil(perfil.specs), [perfil.specs]);
 
   const { fila, rotulos } = tarefa;
-  // Um aviso de cena pode chegar entre dois tiques: o relógio nunca fica atrás dele.
-  const ultimoAviso = fila.reduce((m, c) => Math.max(m, c.fim ?? c.inicio ?? 0), tarefa.inicio);
-  const agora = Math.max(relogioTela, ultimoAviso);
+  // Um aviso de cena (ou de fase) pode chegar entre dois tiques: o relógio nunca fica atrás dele.
+  const agora = Math.max(relogioTela, ultimoAviso(fila, tarefa.inicio));
   const vez = cenaDaVez(fila);
   const grupos = rastreador(fila, rotulos, agora);
   const fracao = fracaoDoAndamento(fila, agora);
@@ -146,9 +148,19 @@ function TelaRodando({ tarefa, aoFechar }: Props & { tarefa: Extract<TarefaBlend
                   </div>
                   <ol className="blender-cenas">
                     {g.cenas.map((c) => (
-                      <li key={c.cena} className={`blender-cena blender-cena--${c.estado}`}>
+                      <li
+                        key={c.cena}
+                        className={`blender-cena blender-cena--${c.estado}${c.fracao === null ? ' blender-cena--aquecendo' : ''}`}
+                      >
                         <span className="blender-cena-barra" aria-hidden="true">
-                          <span className="blender-cena-cheia" style={{ transform: `scaleX(${c.fracao})` }} />
+                          {/* v0.12.1: aquecendo, a barra sem medida (um trecho correndo). A chave troca o
+                              elemento quando a medida chega (no render): sem ela, a transição de 1 s
+                              sairia da barra inteira até o zero. */}
+                          <span
+                            key={c.fracao === null ? 'sem-medida' : 'medida'}
+                            className="blender-cena-cheia"
+                            style={c.fracao === null ? undefined : { transform: `scaleX(${c.fracao})` }}
+                          />
                         </span>
                         <span className="blender-cena-linha">
                           <span className="blender-cena-nome">{c.cena}</span>

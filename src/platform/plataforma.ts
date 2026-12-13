@@ -36,7 +36,8 @@ export type {
 
 /**
  * v0.12.0: as falhas do launcher do Blender que chegam na tela (as mesmas do `FalhaBlender` do
- * `electron/blender.ts`; a tela não importa do processo principal).
+ * `electron/blender.ts`; a tela não importa do processo principal). v0.12.1: `placa-nao-encontrada` (o
+ * Blender morreu no aquecimento com a placa de vídeo escolhida).
  */
 export type FalhaBlender =
   | 'launcher-desatualizado'
@@ -44,6 +45,7 @@ export type FalhaBlender =
   | 'arquivos-faltando'
   | 'versao-indisponivel'
   | 'cena-falhou'
+  | 'placa-nao-encontrada'
   | 'tempo'
   | 'cancelado'
   | 'desconhecida';
@@ -55,17 +57,27 @@ export interface StatusBlender {
   /** A versão que o `--version` do launcher disse ("3.3.0"); null sem launcher ou sem resposta. */
   versaoLauncher: string | null;
   /**
-   * O Blender 4.5.0 e as 3 cenas já estão baixados? null = não sei (até a conferência do launcher de
-   * verdade no PC de casa): a tela trata como "falta" e oferece o download.
+   * O Blender 4.5.0 e as 3 cenas já estão baixados? v0.12.1: true/false sempre que o launcher está na
+   * pasta e as duas listas (`blender list` e `scenes … list`) foram lidas; null = não sei (sem launcher,
+   * lista que não deu pra ler ou o launcher ocupado com um download ou a bateria): a tela trata como
+   * "falta" e oferece o download.
    */
   prontoParaRodar: boolean | null;
+  /**
+   * v0.12.1: o que falta, pelas mesmas listas: o Blender 4.5.0 e as cenas (alguma das 3). Só vale com
+   * `prontoParaRodar` false (um download que parou no meio: o Blender baixou e as cenas não → o preparo
+   * oferece só as cenas); null ou ausente = não sei (a tela conta o Blender e as cenas como faltando).
+   */
+  falta?: { blender: boolean; cenas: boolean } | null;
   /** Espaço livre no disco da pasta do app, em bytes; null quando não deu pra ler. */
   espacoLivreBytes: number | null;
 }
 
 /**
  * v0.12.0: o progresso do `blenderBaixar` (evento `benchmaxxing:blender:progresso`): a etapa e, quando
- * o processo principal sabe, os bytes baixados e o total.
+ * o processo principal sabe, os bytes baixados e o total. v0.12.1: as etapas `blender` e `cenas` também
+ * trazem os bytes, lidos da barra do stderr do launcher (nas cenas, a etapa inteira quando dá pra saber
+ * o tamanho de cada uma); sem os bytes, a tela mostra a barra sem medida.
  */
 export interface ProgressoBaixarBlender {
   etapa: 'launcher' | 'blender' | 'cenas';
@@ -109,6 +121,12 @@ export interface ProgressoBlender {
   indice: number;
   total: number;
   estado: 'comecou' | 'terminou' | 'falhou';
+  /**
+   * v0.12.1: só no `comecou`. O processo principal manda um `comecou` a mais (mesmo alvo, cena, índice e
+   * total) quando o stderr da cena diz "Warming up <cena>" (`aquecendo`) e outro quando diz "Benchmarking
+   * <cena>" (`renderizando`). O `comecou` sem a fase (antes de o launcher abrir) continua valendo.
+   */
+  fase?: 'aquecendo' | 'renderizando';
   medida?: CenaMedida;
 }
 

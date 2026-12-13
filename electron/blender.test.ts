@@ -12,6 +12,8 @@ import {
   argsBaixarCenas,
   argsBenchmark,
   argsDispositivos,
+  argsListaBlender,
+  argsListaCenas,
   argsVersao,
   baixarLauncher,
   caminhoLauncher,
@@ -19,6 +21,7 @@ import {
   classificarFalha,
   comandoExtrair,
   executarLauncher,
+  INTERVALO_PROGRESSO_MS,
   LIMITE_STDERR,
   LIMITE_STDOUT_PADRAO,
   LIMITE_ZIP_LAUNCHER,
@@ -32,11 +35,13 @@ import {
   TEMPO_LIMITE_DOWNLOAD_MS,
   TEMPO_LIMITE_EXTRAIR_MS,
   TEMPO_LIMITE_LAUNCHER_MS,
+  TEMPO_LIMITE_LISTA_MS,
   TEMPO_LIMITE_VERSAO_MS,
   textoDaFalha,
   textoDaFalhaLauncher,
   URL_LAUNCHER,
   VERSAO_LAUNCHER_TESTADA,
+  type BytesDoDownload,
   type FalhaBlender,
   type FalhaLauncher,
   type ProgressoBlender,
@@ -52,10 +57,16 @@ vi.mock('./benchs', async (importOriginal) => {
 });
 
 /*
- * Tudo aqui é sintético: as saídas e as mensagens do launcher foram montadas a partir da seção 2 da
- * spec (`_spec/v0.12.0-blender.md`), sem rodar o `benchmark-launcher-cli.exe` de verdade. Viram reais
- * na conferência no PC de casa (seção 13).
+ * Nenhum teste roda o `benchmark-launcher-cli.exe` (o `spawn` é falso). v0.12.1: as saídas e as
+ * mensagens do launcher são as reais, gravadas na conferência de 2026-12-12 no PC de casa
+ * (`src/domain/blender/fixtures`); o que a conferência não produz (um download de verdade, uma cena
+ * morrendo no meio do render) é montado no mesmo formato e dito no próprio teste.
  */
+
+/** v0.12.1: uma saída real da conferência (`src/domain/blender/fixtures`). */
+function fixture(nome: string): string {
+  return fs.readFileSync(path.join(import.meta.dirname, '..', 'src', 'domain', 'blender', 'fixtures', nome), 'utf8');
+}
 
 type Falso = EventEmitter & { pid: number; kill: () => boolean; stdout: EventEmitter; stderr: EventEmitter };
 
@@ -76,11 +87,15 @@ interface Chamada {
   filho: Falso;
 }
 
+/** O que o processo falso escreve: o stderr pode vir em pedaços (o pipe entrega pedaços de qualquer tamanho). */
+type RespostaFalsa = { stdout?: string; stderr?: string | readonly string[]; codigo: number | null } | null;
+
 /**
  * Um `spawn` falso que guarda cada chamada e responde sozinho (no próximo tick) com o que `responder`
- * devolver: stdout, stderr e código; `null` deixa o processo aberto (pra tempo limite, cancelamento e trava).
+ * devolver: stdout, stderr (um pedaço ou vários) e código; `null` deixa o processo aberto (pra tempo
+ * limite, cancelamento e trava).
  */
-function spawnFalso(responder: (args: string[], n: number) => { stdout?: string; stderr?: string; codigo: number | null } | null) {
+function spawnFalso(responder: (args: string[], n: number) => RespostaFalsa) {
   const chamadas: Chamada[] = [];
   const spawn = ((exe: string, args: string[], opcoes: Record<string, unknown>) => {
     const filho = processoFalso(1000 + chamadas.length);
@@ -89,7 +104,8 @@ function spawnFalso(responder: (args: string[], n: number) => { stdout?: string;
     if (r) {
       setTimeout(() => {
         if (r.stdout) filho.stdout.emit('data', Buffer.from(r.stdout));
-        if (r.stderr) filho.stderr.emit('data', Buffer.from(r.stderr));
+        const pedacos = typeof r.stderr === 'string' ? [r.stderr] : (r.stderr ?? []);
+        for (const pedaco of pedacos) if (pedaco) filho.stderr.emit('data', Buffer.from(pedaco));
         filho.emit('close', r.codigo);
       }, 0);
     }
@@ -98,25 +114,52 @@ function spawnFalso(responder: (args: string[], n: number) => { stdout?: string;
   return { spawn, chamadas };
 }
 
-const CPU_FALSA = 'AMD Ryzen 7 5700X 8-Core Processor';
-
-/** O array que o launcher imprime no stdout, com os campos da seção 2 da spec (sintético). */
-function jsonCena(cena: string, tipo: string, nome: string): string {
-  const item = {
-    timestamp: '2026-12-10T12:00:00',
-    blender_version: { label: VERSAO_BLENDER },
-    scene: { label: cena },
-    device_info: {
-      device_type: tipo,
-      compute_devices: [{ type: tipo, name: nome }],
-      num_cpu_threads: 16,
-    },
-    stats: { samples_per_minute: 112.43 },
-  };
-  return `${JSON.stringify([item], null, 2)}\n`;
+/** O texto em pedaços do tamanho pedido. */
+function emPedacos(texto: string, tamanho: number): string[] {
+  const pedacos: string[] = [];
+  for (let i = 0; i < texto.length; i += tamanho) pedacos.push(texto.slice(i, i + tamanho));
+  return pedacos;
 }
 
-const JSON_CENA = jsonCena('monster', 'CPU', CPU_FALSA);
+/** O processador da conferência (Ryzen 7 5700X), como o launcher o imprime. */
+const CPU_REAL = 'AMD Ryzen 7 5700X 8-Core Processor';
+
+/**
+ * O array que o launcher imprime no stdout com `--json`: a saída real do monster na CPU (conferência de
+ * 2026-12-12) com a cena, o tipo e o dispositivo do pedido. Do monster na CPU, sai igual à real, byte a byte.
+ */
+function jsonCena(cena: string, tipo: string, nome: string): string {
+  const dados = JSON.parse(fixture('saida-cpu-monster.txt')) as Record<string, unknown>[];
+  const item = dados[0] ?? {};
+  (item.scene as Record<string, unknown>).label = cena;
+  const info = item.device_info as Record<string, unknown>;
+  info.device_type = tipo;
+  info.compute_devices = [{ type: tipo, name: nome }];
+  return `${JSON.stringify(dados, null, 2)}\n`;
+}
+
+const JSON_CENA = jsonCena('monster', 'CPU', CPU_REAL);
+
+/** As amostras por minuto e a hora da saída real do monster na CPU (as de toda cena do `jsonCena`). */
+const AMOSTRAS_REAIS = 91.2516230916888;
+const MOMENTO_REAL = '2026-12-12T15:40:30.261928+00:00';
+
+/**
+ * Uma barra no formato que o launcher desenha no stderr (linha de 100 colunas, sem quebra de linha:
+ * `N / TOTAL [--->____] P% V p/s`), pros downloads que a conferência não pegou (tudo já estava baixado).
+ */
+function barra(feitos: number, total: number, velocidade = '5242880'): string {
+  const inicio = `${feitos} / ${total} [`;
+  const fim = `] ${((feitos / total) * 100).toFixed(2)}% ${velocidade} p/s`;
+  const largura = Math.max(0, 100 - inicio.length - fim.length);
+  const cheio = Math.min(largura, Math.floor((largura * Math.min(feitos, total)) / total));
+  return `${inicio}${cheio > 0 ? `${'-'.repeat(cheio - 1)}>` : ''}${'_'.repeat(largura - cheio)}${fim}`;
+}
+
+/** O stderr de uma cena boa no formato real: as duas linhas das fases e a barra do render (`N / 100`). */
+function stderrCena(cena: string): string {
+  return `Warming up ${cena}\nBenchmarking ${cena}\n${[0, 1, 50, 100, 104].map((n) => barra(n, 100, '3')).join('')}`;
+}
 
 function saida(parcial: Partial<SaidaLauncher>): SaidaLauncher {
   return { codigo: 0, motivo: 'ok', stdout: JSON_CENA, stderr: '', inicio: new Date(0), fim: new Date(1), ...parcial };
@@ -174,6 +217,11 @@ describe('argumentos', () => {
     expect(argsDispositivos()).toEqual(['devices', '--blender-version', '4.5.0']);
   });
 
+  it('v0.12.1: as listas do que já está baixado, exatas (as que a conferência rodou)', () => {
+    expect(argsListaBlender()).toEqual(['blender', 'list']);
+    expect(argsListaCenas()).toEqual(['scenes', '--blender-version', '4.5.0', 'list']);
+  });
+
   it('benchmark na CPU: sem --device-name', () => {
     expect(argsBenchmark('monster', 'CPU')).toEqual([
       'benchmark',
@@ -212,6 +260,8 @@ describe('argumentos', () => {
       argsBaixarBlender(),
       argsBaixarCenas(),
       argsDispositivos(),
+      argsListaBlender(),
+      argsListaCenas(),
       argsBenchmark('monster', 'CPU'),
       argsBenchmark('monster', 'OPTIX', 'NVIDIA GeForce RTX 3060'),
     ];
@@ -364,6 +414,58 @@ describe('executarLauncher', () => {
     expect(s.stderr.length).toBe(LIMITE_STDERR);
     expect(s.stderr.endsWith('Did not receive Benchmark JSON Data')).toBe(true);
     expect(s.stderr).not.toContain('INICIO');
+  });
+
+  it('v0.12.1: aoStderr recebe cada pedaço do stderr em texto, na ordem, assim que chega (o stdout não)', async () => {
+    const real = fixture('saida-cpu-monster.stderr.txt');
+    const filho = processoFalso();
+    const pedacos: string[] = [];
+    const fim = executarLauncher('x.exe', [], { timeoutMs: 5000, spawn: (() => filho) as never, aoStderr: (p) => pedacos.push(p) });
+    filho.stdout.emit('data', Buffer.from(JSON_CENA));
+    const enviados = emPedacos(real, 333);
+    for (const [i, p] of enviados.entries()) {
+      filho.stderr.emit('data', Buffer.from(p));
+      // Chegou, foi avisado: não espera o processo fechar.
+      expect(pedacos).toHaveLength(i + 1);
+    }
+    filho.emit('close', 0);
+    const s = await fim;
+    expect(pedacos).toEqual(enviados);
+    expect(pedacos.join('')).toBe(real);
+    expect(pedacos.join('')).not.toContain('samples_per_minute');
+    // O stderr guardado e o stdout continuam como antes.
+    expect(s).toMatchObject({ motivo: 'ok', stdout: JSON_CENA, stderr: real });
+  });
+
+  it('v0.12.1: aoStderr não recebe caractere UTF-8 partido entre dois pedaços', async () => {
+    const filho = processoFalso();
+    const pedacos: string[] = [];
+    const fim = executarLauncher('x.exe', [], { timeoutMs: 5000, spawn: (() => filho) as never, aoStderr: (p) => pedacos.push(p) });
+    const bytes = Buffer.from('Placa ç');
+    filho.stderr.emit('data', bytes.subarray(0, bytes.length - 1));
+    filho.stderr.emit('data', bytes.subarray(bytes.length - 1));
+    filho.emit('close', 0);
+    await fim;
+    expect(pedacos).toEqual(['Placa ', 'ç']);
+  });
+
+  it('v0.12.1: aoStderr que lança não derruba a execução', async () => {
+    const filho = processoFalso();
+    let chamadas = 0;
+    const fim = executarLauncher('x.exe', [], {
+      timeoutMs: 5000,
+      spawn: (() => filho) as never,
+      aoStderr: () => {
+        chamadas++;
+        throw new Error('tela fechou');
+      },
+    });
+    filho.stderr.emit('data', Buffer.from('Warming up monster\n'));
+    filho.stderr.emit('data', Buffer.from('Benchmarking monster\n'));
+    filho.stdout.emit('data', Buffer.from('[1]'));
+    filho.emit('close', 0);
+    expect(await fim).toMatchObject({ motivo: 'ok', stdout: '[1]', stderr: 'Warming up monster\nBenchmarking monster\n' });
+    expect(chamadas).toBe(2);
   });
 
   it('tempo limite chama matar e devolve tempo', async () => {
@@ -547,17 +649,56 @@ describe('classificarFalha', () => {
 
   it('ok sem [ no stdout, ou falhou sem mensagem conhecida: desconhecida', () => {
     expect(classificarFalha(saida({ stdout: 'nada' }))).toBe('desconhecida');
-    expect(classificarFalha(saida({ motivo: 'falhou', codigo: 2, stderr: 'panic: runtime error' }))).toBe('desconhecida');
+    // O pânico real do Go com um argumento que o launcher não conhece (código 2; o app nunca manda).
+    const panico = fixture('erro-argumento-desconhecido.stderr.txt');
+    expect(panico).toMatch(/^panic: runtime error/);
+    expect(classificarFalha(saida({ motivo: 'falhou', codigo: 2, stdout: '', stderr: panico }))).toBe('desconhecida');
+    expect(classificarFalha(saida({ motivo: 'falhou', codigo: 2, stdout: '', stderr: panico }), 'gpu')).toBe('desconhecida');
     expect(classificarFalha(saida({ motivo: 'falhou', codigo: 1 }))).toBe('desconhecida');
   });
 
+  it('v0.12.1: os erros reais da conferência: versão inexistente e placa inexistente', () => {
+    const versao = fixture('erro-versao-inexistente.stderr.txt');
+    expect(versao).toMatch(/^ERROR: Blender version not found: 9\.9\.9\. Valid values are: \[/);
+    for (const alvo of [undefined, 'cpu', 'gpu'] as const) {
+      expect(classificarFalha(saida({ motivo: 'falhou', codigo: 1, stdout: '', stderr: versao }), alvo), String(alvo)).toBe(
+        'versao-indisponivel',
+      );
+    }
+    const placa = fixture('erro-placa-inexistente.stderr.txt');
+    expect(placa).toBe(
+      "Warming up monster\nERROR: An unexpected error occurred. Run with '--verbosity 3' for detailed logs.\nERROR: Did not receive Benchmark JSON Data.\n",
+    );
+    const semPlaca = saida({ motivo: 'falhou', codigo: 1, stdout: '', stderr: placa });
+    expect(classificarFalha(semPlaca, 'gpu')).toBe('placa-nao-encontrada');
+    // No processador (ou sem dizer o alvo: download, lista), a mesma mensagem é a cena que falhou.
+    expect(classificarFalha(semPlaca, 'cpu')).toBe('cena-falhou');
+    expect(classificarFalha(semPlaca)).toBe('cena-falhou');
+  });
+
+  it('v0.12.1: placa não encontrada só quando o Blender morreu no aquecimento (sem "Benchmarking")', () => {
+    // Montado no formato real: a placa achada, o render começado e o Blender morrendo no meio.
+    const noMeio = `Warming up junkshop\nBenchmarking junkshop\n${barra(40, 100, '3')}ERROR: Did not receive Benchmark JSON Data.\n`;
+    expect(classificarFalha(saida({ motivo: 'falhou', codigo: 1, stdout: '', stderr: noMeio }), 'gpu')).toBe('cena-falhou');
+    // Sem a linha do aquecimento (o fim do stderr que sobrou não diz onde morreu): a cena que falhou.
+    expect(classificarFalha(saida({ motivo: 'falhou', codigo: 1, stdout: '', stderr: 'ERROR: Did not receive Benchmark JSON Data.\n' }), 'gpu')).toBe(
+      'cena-falhou',
+    );
+    // Cancelado ou passou do tempo no aquecimento: continua cancelado e tempo.
+    const aquecendo = 'Warming up monster\n';
+    expect(classificarFalha(saida({ motivo: 'cancelado', codigo: null, stdout: '', stderr: aquecendo }), 'gpu')).toBe('cancelado');
+    expect(classificarFalha(saida({ motivo: 'tempo', codigo: null, stdout: '', stderr: aquecendo }), 'gpu')).toBe('tempo');
+  });
+
   it('cada mensagem conhecida do stderr', () => {
+    // A versão e a cena com as mensagens reais da conferência; o resto (launcher velho, arquivos e internet,
+    // que a conferência não produziu) como a seção 2 da spec descreve.
     const casos: [string, FalhaBlender][] = [
       ['Error: current launcher not supported, please update', 'launcher-desatualizado'],
       ['blender 4.5.0 seems to be broken, run clear_cache', 'arquivos-faltando'],
       ['please run CLEAR_CACHE', 'arquivos-faltando'],
-      ['blender version 4.5.0 not found', 'versao-indisponivel'],
-      ['Did not receive Benchmark JSON Data', 'cena-falhou'],
+      [fixture('erro-versao-inexistente.stderr.txt'), 'versao-indisponivel'],
+      [fixture('erro-placa-inexistente.stderr.txt'), 'cena-falhou'],
       ['error communicating with the server', 'sem-internet'],
       ['could not fetch metadata', 'sem-internet'],
       ['dial tcp: lookup opendata: no such host', 'sem-internet'],
@@ -591,6 +732,10 @@ describe('classificarFalha', () => {
       'versao-indisponivel',
     );
     expect(classificarFalha(saida({ motivo: 'falhou', stderr: 'did not receive benchmark json data; timeout' }))).toBe('cena-falhou');
+    // v0.12.1: a versão vem antes da placa; a placa não encontrada, antes da internet.
+    const placa = fixture('erro-placa-inexistente.stderr.txt');
+    expect(classificarFalha(saida({ motivo: 'falhou', stderr: `version x not found\n${placa}` }), 'gpu')).toBe('versao-indisponivel');
+    expect(classificarFalha(saida({ motivo: 'falhou', stderr: `${placa}timeout\n` }), 'gpu')).toBe('placa-nao-encontrada');
   });
 
   it('só olha o stderr (mensagem no stdout não conta)', () => {
@@ -605,6 +750,7 @@ describe('textoDaFalha e lerVersaoLauncher', () => {
     'arquivos-faltando',
     'versao-indisponivel',
     'cena-falhou',
+    'placa-nao-encontrada',
     'tempo',
     'cancelado',
     'desconhecida',
@@ -616,6 +762,10 @@ describe('textoDaFalha e lerVersaoLauncher', () => {
     );
     expect(textoDaFalha('cena-falhou')).toBe(
       'O Blender fechou antes de terminar a cena. Costuma ser falta de memória de vídeo ou driver antigo.',
+    );
+    // v0.12.1: a placa que o Blender não achou pede pra conferir o driver e rodar de novo.
+    expect(textoDaFalha('placa-nao-encontrada')).toBe(
+      'O Blender não encontrou a placa de vídeo escolhida. Confira se o driver da placa está atualizado e rode de novo.',
     );
   });
 
@@ -639,9 +789,19 @@ describe('textoDaFalha e lerVersaoLauncher', () => {
   });
 });
 
+/** O launcher falso dos downloads e das listas, com as saídas reais da conferência (tudo já estava baixado). */
+function launcherReal(args: string[]): RespostaFalsa {
+  const [comando, , , quarto] = args;
+  if (comando === 'blender' && args[1] === 'download') return { stderr: fixture('baixar-blender.stderr.txt'), codigo: 0 };
+  if (comando === 'blender' && args[1] === 'list') return { stdout: fixture('lista-blender.txt'), codigo: 0 };
+  if (comando === 'scenes' && quarto === 'download') return { stderr: fixture('baixar-cenas.stderr.txt'), codigo: 0 };
+  if (comando === 'scenes' && quarto === 'list') return { stdout: fixture('lista-cenas.txt'), codigo: 0 };
+  return { stderr: fixture('erro-argumento-desconhecido.stderr.txt'), codigo: 2 };
+}
+
 describe('prepararBlender', () => {
   it('baixa o Blender e depois as cenas, com o tempo limite de download', async () => {
-    const { spawn, chamadas } = spawnFalso(() => ({ stderr: 'Downloading 100%', codigo: 0 }));
+    const { spawn, chamadas } = spawnFalso(launcherReal);
     const tempos: number[] = [];
     const real = globalThis.setTimeout;
     // Confere o tempo limite pelo relógio pedido ao setTimeout.
@@ -737,10 +897,198 @@ describe('prepararBlender', () => {
   });
 });
 
+describe('prepararBlender: os bytes do download (v0.12.1)', () => {
+  const BLENDER = 399_946_398;
+  // Tamanhos inventados das cenas (na conferência a lista dizia 0 pra todas: já estavam baixadas).
+  const MONSTER = 68_394_083;
+  const JUNKSHOP = 76_502_876;
+  const CLASSROOM = 352_488_041;
+  const CENAS = MONSTER + JUNKSHOP + CLASSROOM;
+  /** Um relógio que anda 1 s a cada leitura: o intervalo entre avisos nunca segura nada. */
+  const relogioSolto = () => {
+    let t = 0;
+    return () => (t += 1000);
+  };
+
+  it('com tudo já baixado (as saídas reais): nenhum aviso de bytes; o scenes list roda antes das cenas', async () => {
+    const { spawn, chamadas } = spawnFalso(launcherReal);
+    const etapas: string[] = [];
+    const bytes: BytesDoDownload[] = [];
+    expect(
+      await prepararBlender('x.exe', {
+        spawn,
+        aoEtapa: (e) => etapas.push(`${e}:${chamadas.length}`),
+        aoBytes: (p) => bytes.push(p),
+        agora: relogioSolto(),
+      }),
+    ).toEqual({ ok: true });
+    expect(chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsListaCenas(), argsBaixarCenas()]);
+    // A etapa das cenas é avisada antes da lista (a tela já mostra "Baixando as 3 cenas…").
+    expect(etapas).toEqual(['blender:0', 'cenas:1']);
+    expect(bytes).toEqual([]);
+  });
+
+  it('sem aoBytes (ninguém lê os bytes), a lista nem abre', async () => {
+    const { spawn, chamadas } = spawnFalso(launcherReal);
+    expect(await prepararBlender('x.exe', { spawn })).toEqual({ ok: true });
+    expect(chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsBaixarCenas()]);
+  });
+
+  it('baixando de verdade (montado no formato real, em pedaços que partem as barras): o Blender e a etapa inteira das cenas', async () => {
+    const stderrBlender = [0, 1_048_576, 200_000_000, BLENDER].map((n) => barra(n, BLENDER)).join('');
+    const stderrCenas = [
+      barra(0, MONSTER),
+      barra(30_000_000, MONSTER),
+      barra(MONSTER, MONSTER),
+      barra(0, JUNKSHOP),
+      barra(JUNKSHOP, JUNKSHOP),
+      barra(0, CLASSROOM),
+      barra(100_000_000, CLASSROOM),
+      barra(CLASSROOM, CLASSROOM),
+    ].join('');
+    const { spawn, chamadas } = spawnFalso((args) => {
+      if (args[1] === 'download') return { stderr: emPedacos(stderrBlender, 37), codigo: 0 };
+      if (args[3] === 'list') return { stdout: `monster\t${MONSTER}\njunkshop\t${JUNKSHOP}\nclassroom\t${CLASSROOM}\n`, codigo: 0 };
+      return { stderr: emPedacos(stderrCenas, 41), codigo: 0 };
+    });
+    const bytes: BytesDoDownload[] = [];
+    expect(await prepararBlender('x.exe', { spawn, aoBytes: (p) => bytes.push(p), agora: relogioSolto() })).toEqual({ ok: true });
+    expect(chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsListaCenas(), argsBaixarCenas()]);
+    expect(bytes).toEqual([
+      { etapa: 'blender', bytes: 1_048_576, total: BLENDER },
+      { etapa: 'blender', bytes: 200_000_000, total: BLENDER },
+      { etapa: 'blender', bytes: BLENDER, total: BLENDER },
+      // As cenas: as terminadas mais a barra da vez, sobre a soma das 3.
+      { etapa: 'cenas', bytes: 30_000_000, total: CENAS },
+      { etapa: 'cenas', bytes: MONSTER, total: CENAS },
+      { etapa: 'cenas', bytes: MONSTER + JUNKSHOP, total: CENAS },
+      { etapa: 'cenas', bytes: MONSTER + JUNKSHOP + 100_000_000, total: CENAS },
+      { etapa: 'cenas', bytes: CENAS, total: CENAS },
+    ]);
+  });
+
+  it('a cena que já estava no PC fica fora do total da etapa', async () => {
+    const { spawn } = spawnFalso((args) => {
+      if (args[1] === 'download') return launcherReal(args);
+      if (args[3] === 'list') return { stdout: `monster\t0\njunkshop\t0\nclassroom\t${CLASSROOM}\n`, codigo: 0 };
+      const local = 'Scene already available locally: monster\nScene already available locally: junkshop\n';
+      return { stderr: [local, barra(0, MONSTER), barra(0, CLASSROOM), barra(5_000, CLASSROOM)], codigo: 0 };
+    });
+    const bytes: BytesDoDownload[] = [];
+    await prepararBlender('x.exe', { spawn, aoBytes: (p) => bytes.push(p), agora: relogioSolto() });
+    expect(bytes).toEqual([{ etapa: 'cenas', bytes: 5_000, total: CLASSROOM }]);
+  });
+
+  it(`no máximo um aviso a cada ${INTERVALO_PROGRESSO_MS} ms; o que o intervalo segurou sai no fim da etapa`, async () => {
+    expect(INTERVALO_PROGRESSO_MS).toBe(250);
+    let t = 0;
+    const { spawn, chamadas } = spawnFalso(() => null);
+    const bytes: BytesDoDownload[] = [];
+    const fim = prepararBlender('x.exe', { spawn, agora: () => t, aoBytes: (p) => bytes.push(p) });
+    await vi.waitFor(() => expect(chamadas).toHaveLength(1));
+    const blender = chamadas[0]?.filho;
+    const escrever = (instante: number, n: number) => {
+      t = instante;
+      blender?.stderr.emit('data', Buffer.from(barra(n, BLENDER)));
+    };
+    escrever(0, 1_000);
+    escrever(100, 2_000);
+    escrever(200, 3_000);
+    expect(bytes.map((b) => b.bytes)).toEqual([1_000]);
+    escrever(250, 4_000);
+    expect(bytes.map((b) => b.bytes)).toEqual([1_000, 4_000]);
+    // O mesmo número de novo não vira aviso nem conta como segurado.
+    escrever(600, 4_000);
+    expect(bytes.map((b) => b.bytes)).toEqual([1_000, 4_000]);
+    escrever(700, 5_000);
+    expect(bytes.map((b) => b.bytes)).toEqual([1_000, 4_000, 5_000]);
+    escrever(800, 6_000);
+    expect(bytes).toHaveLength(3);
+    blender?.emit('close', 0);
+    await vi.waitFor(() => expect(chamadas).toHaveLength(2));
+    expect(bytes.map((b) => b.bytes)).toEqual([1_000, 4_000, 5_000, 6_000]);
+    // A lista e as cenas (o intervalo começa de novo na etapa nova).
+    chamadas[1]?.filho.stdout.emit('data', Buffer.from(`monster\t0\njunkshop\t0\nclassroom\t${CLASSROOM}\n`));
+    chamadas[1]?.filho.emit('close', 0);
+    await vi.waitFor(() => expect(chamadas).toHaveLength(3));
+    chamadas[2]?.filho.stderr.emit('data', Buffer.from(barra(7_000, CLASSROOM)));
+    chamadas[2]?.filho.emit('close', 0);
+    expect(await fim).toEqual({ ok: true });
+    expect(bytes.at(-1)).toEqual({ etapa: 'cenas', bytes: 7_000, total: CLASSROOM });
+    expect(bytes).toHaveLength(5);
+  });
+
+  it('a lista das cenas que falha só tira a medida da etapa inteira: vale a barra da vez', async () => {
+    const { spawn, chamadas } = spawnFalso((args) => {
+      if (args[1] === 'download') return launcherReal(args);
+      if (args[3] === 'list') return { stderr: 'dial tcp: lookup opendata.blender.org: no such host', codigo: 1 };
+      return { stderr: [barra(1_000, MONSTER), barra(MONSTER, MONSTER), barra(2_000, JUNKSHOP)], codigo: 0 };
+    });
+    const bytes: BytesDoDownload[] = [];
+    expect(await prepararBlender('x.exe', { spawn, aoBytes: (p) => bytes.push(p), agora: relogioSolto() })).toEqual({ ok: true });
+    expect(chamadas).toHaveLength(3);
+    expect(bytes).toEqual([
+      { etapa: 'cenas', bytes: 1_000, total: MONSTER },
+      { etapa: 'cenas', bytes: MONSTER, total: MONSTER },
+      { etapa: 'cenas', bytes: 2_000, total: JUNKSHOP },
+    ]);
+  });
+
+  it('cancelado durante a lista das cenas: para, sem abrir o download das cenas', async () => {
+    const controle = new AbortController();
+    const { spawn, chamadas } = spawnFalso((args) => (args[3] === 'list' ? null : launcherReal(args)));
+    const fim = prepararBlender('x.exe', {
+      spawn,
+      sinal: controle.signal,
+      matar: (f) => (f as unknown as Falso).emit('close', null),
+      aoBytes: () => undefined,
+    });
+    await vi.waitFor(() => expect(chamadas).toHaveLength(2));
+    controle.abort();
+    expect(await fim).toEqual({ ok: false, falha: 'cancelado' });
+    expect(chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsListaCenas()]);
+  });
+
+  it(`a lista tem o próprio tempo limite (${TEMPO_LIMITE_LISTA_MS} ms), nunca maior que o do download`, async () => {
+    expect(TEMPO_LIMITE_LISTA_MS).toBe(30_000);
+    const tempos = async (timeoutMs?: number) => {
+      const lidos: number[] = [];
+      const real = globalThis.setTimeout;
+      globalThis.setTimeout = ((f: () => void, ms?: number) => {
+        lidos.push(ms ?? 0);
+        return real(f, (ms ?? 0) > 1000 ? 1e9 : ms);
+      }) as typeof setTimeout;
+      try {
+        await prepararBlender('x.exe', { spawn: spawnFalso(launcherReal).spawn, aoBytes: () => undefined, ...(timeoutMs ? { timeoutMs } : {}) });
+      } finally {
+        globalThis.setTimeout = real;
+      }
+      return lidos.filter((ms) => ms > 1000);
+    };
+    expect(await tempos()).toEqual([TEMPO_LIMITE_DOWNLOAD_MS, TEMPO_LIMITE_LISTA_MS, TEMPO_LIMITE_DOWNLOAD_MS]);
+    expect(await tempos(20_000)).toEqual([20_000, 20_000, 20_000]);
+  });
+
+  it('aoBytes que lança (tela fechada) não derruba o download', async () => {
+    const { spawn } = spawnFalso((args) => (args[1] === 'download' ? { stderr: barra(1_000, BLENDER), codigo: 0 } : launcherReal(args)));
+    let chamadas = 0;
+    const r = await prepararBlender('x.exe', {
+      spawn,
+      agora: relogioSolto(),
+      aoBytes: () => {
+        chamadas++;
+        throw new Error('tela fechou');
+      },
+    });
+    expect(r).toEqual({ ok: true });
+    expect(chamadas).toBe(1);
+  });
+});
+
 describe('rodarBateriaBlender', () => {
-  /** Cada cena devolve o JSON dela, no dispositivo pedido (sintético). */
+  /** Cada cena devolve o JSON dela, no dispositivo pedido (a saída real do monster na CPU, adaptada). */
   const okJson = (args: string[] = argsBenchmark('monster', 'CPU')) => ({
-    stdout: jsonCena(args[1] ?? '', args[5] ?? '', args.includes('--device-name') ? (args[7] ?? '') : CPU_FALSA),
+    stdout: jsonCena(args[1] ?? '', args[5] ?? '', args.includes('--device-name') ? (args[7] ?? '') : CPU_REAL),
     codigo: 0,
   });
   const plano = { cpu: true, gpu: { tipo: 'HIP' as const, nome: 'AMD Radeon RX 9060 XT' } };
@@ -800,14 +1148,84 @@ describe('rodarBateriaBlender', () => {
   });
 
   /** A cena como o `lerSaidaBlender` lê do `jsonCena` (o que vai no aviso de fim: nunca o stdout). */
-  const medidaFalsa = (cena: CenaBlender, tipoDispositivo: TipoDispositivo = 'CPU', dispositivo = CPU_FALSA) => ({
+  const medidaFalsa = (cena: CenaBlender, tipoDispositivo: TipoDispositivo = 'CPU', dispositivo = CPU_REAL) => ({
     cena,
-    amostrasPorMinuto: 112.43,
+    amostrasPorMinuto: AMOSTRAS_REAIS,
     versaoBlender: VERSAO_BLENDER,
     tipoDispositivo,
     dispositivo,
     threadsCpu: 16,
-    momento: '2026-12-10T12:00:00',
+    momento: MOMENTO_REAL,
+  });
+
+  it('v0.12.1: a saída falsa do monster na CPU é a real da conferência, byte a byte', () => {
+    expect(jsonCena('monster', 'CPU', CPU_REAL)).toBe(fixture('saida-cpu-monster.txt'));
+    expect(lerSaidaBlender(JSON_CENA, { cena: 'monster', tipoDispositivo: 'CPU' })).toEqual({
+      ok: true,
+      cena: medidaFalsa('monster'),
+      avisos: [],
+    });
+  });
+
+  it('v0.12.1: as fases de cada cena pelo stderr (a saída real do monster), uma vez cada, antes do fim da cena', async () => {
+    const { spawn } = spawnFalso((a) => {
+      // O monster com o stdout e o stderr reais; as outras no mesmo formato. O stderr chega aos pedaços.
+      if (a[1] === 'monster') return { stdout: fixture('saida-cpu-monster.txt'), stderr: emPedacos(fixture('saida-cpu-monster.stderr.txt'), 5), codigo: 0 };
+      return { ...okJson(a), stderr: emPedacos(stderrCena(a[1] ?? ''), 7) };
+    });
+    const avisos: ProgressoBlender[] = [];
+    const r = await rodarBateriaBlender('x.exe', { cpu: true, gpu: null }, { spawn, aoProgresso: (p) => avisos.push(p) });
+    const daCena = (cena: CenaBlender, indice: number): ProgressoBlender[] => [
+      { alvo: 'cpu', cena, indice, total: 3, estado: 'comecou' },
+      { alvo: 'cpu', cena, indice, total: 3, estado: 'comecou', fase: 'aquecendo' },
+      { alvo: 'cpu', cena, indice, total: 3, estado: 'comecou', fase: 'renderizando' },
+      { alvo: 'cpu', cena, indice, total: 3, estado: 'terminou', medida: medidaFalsa(cena) },
+    ];
+    expect(avisos).toEqual([...daCena('monster', 1), ...daCena('junkshop', 2), ...daCena('classroom', 3)]);
+    expect(r.cenas.map((c) => c.falha)).toEqual([null, null, null]);
+    expect(JSON.stringify(avisos)).not.toMatch(/Warming|Benchmarking|p\/s/);
+  });
+
+  it('v0.12.1: placa não encontrada (o erro real): aqueceu, falhou com a falha própria, e a bateria segue', async () => {
+    const placa = { tipo: 'HIP' as const, nome: 'Placa Que Nao Existe 123' };
+    const { spawn, chamadas } = spawnFalso((a) => (a[1] === 'monster' ? { stderr: fixture('erro-placa-inexistente.stderr.txt'), codigo: 1 } : { ...okJson(a), stderr: stderrCena(a[1] ?? '') }));
+    const avisos: ProgressoBlender[] = [];
+    const r = await rodarBateriaBlender('x.exe', { cpu: false, gpu: placa }, { spawn, aoProgresso: (p) => avisos.push(p) });
+    expect(avisos.slice(0, 3)).toEqual([
+      { alvo: 'gpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' },
+      { alvo: 'gpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou', fase: 'aquecendo' },
+      { alvo: 'gpu', cena: 'monster', indice: 1, total: 3, estado: 'falhou' },
+    ]);
+    expect(chamadas).toHaveLength(3);
+    expect(r.cenas.map((c) => c.falha)).toEqual(['placa-nao-encontrada', null, null]);
+    expect(r).toMatchObject({ cancelado: false, falhaGeral: null });
+    // No processador, o mesmo erro é a cena que falhou.
+    const cpu = spawnFalso((a) => (a[1] === 'monster' ? { stderr: fixture('erro-placa-inexistente.stderr.txt'), codigo: 1 } : okJson(a)));
+    expect((await rodarBateriaBlender('x.exe', { cpu: true, gpu: null }, { spawn: cpu.spawn })).cenas.map((c) => c.falha)).toEqual([
+      'cena-falhou',
+      null,
+      null,
+    ]);
+  });
+
+  it('v0.12.1: só as linhas da própria cena, cada fase uma vez, e o aquecimento visto depois do render não volta', async () => {
+    const stderr = [
+      'Warming up junkshop\n',
+      'Benchmarking monster\n',
+      'Warming up monster\nBenchmarking monster\n',
+      `Benchmarking monster\n${barra(10, 100, '3')}`,
+    ];
+    const { spawn } = spawnFalso((a) => ({ ...okJson(a), stderr }));
+    const avisos: ProgressoBlender[] = [];
+    await rodarBateriaBlender('x.exe', { cpu: true, gpu: null }, { spawn, aoProgresso: (p) => avisos.push(p) });
+    const doMonster = avisos.filter((p) => p.cena === 'monster');
+    expect(doMonster.map((p) => `${p.estado}:${p.fase ?? '-'}`)).toEqual(['comecou:-', 'comecou:renderizando', 'terminou:-']);
+    // O stderr do monster fala do junkshop, mas o junkshop (com o mesmo stderr) só vê o próprio aquecimento.
+    expect(avisos.filter((p) => p.cena === 'junkshop').map((p) => `${p.estado}:${p.fase ?? '-'}`)).toEqual([
+      'comecou:-',
+      'comecou:aquecendo',
+      'terminou:-',
+    ]);
   });
 
   it('progresso: começou e terminou (com a cena medida) ou falhou de cada cena, com índice de 1 a total', async () => {
@@ -830,7 +1248,7 @@ describe('rodarBateriaBlender', () => {
     const { spawn } = spawnFalso((a, n) => {
       // monster: o JSON de outra cena; junkshop: a cena certa, mas no processador (e não em HIP).
       if (n === 0) return { stdout: jsonCena('junkshop', 'HIP', 'AMD Radeon RX 9060 XT'), codigo: 0 };
-      if (n === 1) return { stdout: jsonCena('junkshop', 'CPU', CPU_FALSA), codigo: 0 };
+      if (n === 1) return { stdout: jsonCena('junkshop', 'CPU', CPU_REAL), codigo: 0 };
       return okJson(a);
     });
     const avisos: ProgressoBlender[] = [];

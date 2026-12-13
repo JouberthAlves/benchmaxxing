@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.12.0)
+# Benchmaxxing: spec (atual: 0.12.1)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -1953,3 +1953,75 @@ Igual às anteriores (sem commit, sem start/package/make, sem navegador, sem REA
   tudo que não é perna congelado no 1º quadro, num WebP animado de 0,7 MB a 83 ms por quadro; parada com movimento
   reduzido. O recorte dos quadros do vídeo engrossa o contorno do adesivo antes de tirar o fundo (as falhas do contorno
   deixavam o branco de fora vazar pra dentro dela).
+
+# v0.12.1: o que a conferência do launcher mostrou (2026-12-12, PC de casa)
+Teste pela interface (app de desenvolvimento): launcher baixado, Blender 4.5.0 e cenas em ~2 min, 2 dispositivos
+achados, 6 de 6 cenas em 4 min 33 s (5700X + RX 9060 XT em HIP). Depois, `scripts/conferir-launcher-blender.mjs`
+no launcher que o app baixou (`out/conferencia-blender/2026-12-12_113943/`, fora do git):
+- `--version`: `benchmark-launcher-cli version 3.3.0`.
+- `blender list` e `scenes --blender-version 4.5.0 list`: uma linha por item, `nome<TAB>bytes do download`; **0 =
+  já baixado** (4.5.0 → 0; monster, junkshop e classroom → 0). É a detecção do `prontoParaRodar` (hoje `null`):
+  pronto = 4.5.0 com 0 e as 3 cenas com 0.
+- `blender download` / `scenes download` já baixados: stderr "Blender version already available locally: 4.5.0" e
+  "Scene already available locally: <cena>"; a barra de progresso vai no stderr, `N / TOTAL [____] P% ? p/s` (Blender
+  4.5.0 = 399.946.398 bytes, igual ao `TAMANHOS_APROX`). Dá pra ler os bytes do download do Blender e das cenas.
+- `devices`: `nome<TAB>tipo`; a placa veio como "AMD Radeon RX 9060 XT" (sem " (Display)").
+- `benchmark … --json`: array com 1 objeto; `stats.samples_per_minute`, `stats.time_limit` = 30,
+  `device_info.device_type` e `compute_devices[].name`; `system_info` só tem peças (nenhum nome de usuário ou pasta):
+  serve de exemplo real nos testes. No stderr: "Warming up <cena>", "Benchmarking <cena>" e a barra `N / 100`
+  (passa de 100). Cada cena levou de 39 a 59 s; o limite é de tempo (30 s de render), então o total fica perto de
+  5 min em qualquer PC (o texto "uns 7 min" exagera).
+- Erros: versão inexistente → código 1, "ERROR: Blender version not found: 9.9.9. Valid values are: […]"; placa
+  inexistente → código 1, "Warming up monster" + "ERROR: An unexpected error occurred…" + "ERROR: Did not receive
+  Benchmark JSON Data."; argumento desconhecido → o launcher entra em pânico (Go, código 2; o app nunca manda).
+- Cancelar no meio: a árvore morre (1 `blender.exe` antes, 0 depois). Cache do launcher: 1,54 GB em disco.
+
+O que muda na 0.12.1:
+1. `prontoParaRodar` de verdade no `blender:status`: rodar `blender list` e `scenes … list` (só com o launcher
+   presente, uma execução por vez) e ler os zeros; com o Blender pronto, o item vai direto pro plano, sem o cartão
+   de preparo depois de reabrir o app.
+2. Bytes no download do Blender e das cenas: ler a barra do stderr e mandar `{ etapa, bytes, total }` (a barra sem
+   medida fica só pra quando o launcher não disser).
+3. Os exemplos sintéticos de `src/domain/blender/fixtures/` viram as saídas reais (CPU e GPU de uma cena, a lista de
+   dispositivos, os erros de versão e de placa).
+4. `classificarFalha`: "Did not receive Benchmark JSON Data" depois de "Warming up" com a placa escolhida = placa não
+   encontrada (texto pedindo pra conferir o driver); a mensagem de versão inexistente como hoje.
+5. Textos: "uns 5 min" em vez de "uns 7 min"; o preparo diz que ocupa cerca de 1,5 GB depois de baixar.
+6. Tela cheia: "aquecendo" × "renderizando" pelas linhas "Warming up" e "Benchmarking" do stderr.
+
+# v0.13.0: acabamento (plano, 2026-12-12)
+Passar a [[Bateria de testes]] do vault no app inteiro, nos 7 temas, no navegador e no desktop, e corrigir o que
+aparecer. Na entrega, um relatório (`docs/bateria-0.13.md`) com o que passou, o que falhou e o que não deu pra testar.
+1. **Campos no pior caso** (seção 1): todos os campos de todas as telas (iniciais, nome da rodada, condições, os
+   resultados digitados de CPU-Z, FurMark, CrystalDiskMark, HWiNFO e Blender, Meu PC, jogos, "o que mudou", busca de
+   peça). Colar 600 letras, letra em número, negativo, `1e5`, vírgula e ponto, vazio, clique duplo em salvar. Tem que
+   dar: limite no campo, erro claro com foco no primeiro, um registro só. O processo principal recusa o mesmo pior
+   caso pela ponte (o "servidor" do app).
+2. **Fluxos de ponta a ponta** (seção 2): primeira abertura, perfil, rodada Clássica e Blender (digitada e com os
+   arquivos reais de exemplo), Nota, Ranking, Comparar, Rodadas (excluir), Exportar PDF e .md, Configurações (tema e
+   bateria). Apagar os dados de teste no fim.
+3. **Larguras** (seção 3): versão de navegador em 375, 768 e 1440 px; janela mínima do desktop. Sem rolagem lateral,
+   alvos de 44 px, diálogos inteiros na tela.
+4. **Acessibilidade** (seção 5, WCAG 2.2 AA): contraste de todo texto nos 7 temas (teste automático pelos tokens e
+   conferência na página); navegação só com teclado em todas as abas e diálogos (foco visível, ordem, foco preso nos
+   diálogos e devolvido ao fechar); nomes e papéis pela árvore de acessibilidade; uma passada de leitor de tela
+   (Narrador ou NVDA, roteiro curto pro usuário); `prefers-reduced-motion` em tudo que anima (transição de tema,
+   odômetro, logo, artes animadas).
+5. **Detector do Impeccable** na página servida, em 1440 e 390 px: contraste, texto abaixo de 11 px, palavra sozinha
+   na última linha. Precisa da liberação do usuário (`npx impeccable detect` foi barrado duas vezes).
+6. **Segurança do desktop** (seção 7, o que vale pra app local): conferir de novo a ponte (remetente, entrada
+   validada), CSP, navegação e janelas novas bloqueadas, nenhum conteúdo remoto.
+7. **README**: prints novos (temas, Blender) e a seção de versões; Roteiro e selo no lançamento.
+Execução: auditoria em paralelo por parte (agentes só leem e rodam testes), um cético por achado, um corretor, e a
+conferência final no navegador e no app; o que precisar do usuário (leitor de tela, Impeccable) vai num roteiro.
+
+## v0.12.1, item 7: "Recomeçar rodada" (pedido do usuário, 2026-12-12, opção A de 3)
+Hoje, depois que a rodada começa, não dá pra abandonar nem recomeçar: o rascunho (`useEstadoGuardado('nova.*')`) só
+some ao salvar. Botão "Recomeçar rodada" (outline) no topo da Nova rodada, à direita do título (antes do seletor de
+exemplo quando ele aparece), só quando o rascunho tem algo (passo além do 1, item feito, condições ou "o que mudou"
+editados, nome, jogo medido, Blender ou download em andamento). Clique → confirmação no estilo do diálogo de troca de
+bateria: "Recomeçar a rodada?" / "O que você já fez nesta rodada (condições, arquivos e números) é descartado e você
+volta pro passo 1. Se algum teste estiver rodando, ele para. As rodadas salvas não mudam." / "Continuar a rodada"
+(foco) e "Recomeçar". Recomeçar: cancela o que roda (download ou bateria do Blender, FurMark pelo app), limpa
+`nova.*` como o salvar faz (`limparGuardados`, `esquecerFimRodada`, o fim do download) e remonta a tela no passo 1.
+Função pura que diz se o rascunho tem algo, com teste.

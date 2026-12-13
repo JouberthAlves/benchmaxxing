@@ -103,6 +103,7 @@ const FALHAS_BLENDER: readonly FalhaBlender[] = [
   'arquivos-faltando',
   'versao-indisponivel',
   'cena-falhou',
+  'placa-nao-encontrada',
   'tempo',
   'cancelado',
   'desconhecida',
@@ -138,15 +139,27 @@ function frase(v: unknown, padrao: string): string {
   return typeof v === 'string' && v.trim() !== '' ? v.slice(0, MAX_FRASE) : padrao;
 }
 
-/** v0.12.0: o status do Blender que veio da ponte, conferido (o que não tem a forma certa vira "não sei"). */
+/** v0.12.1: o `falta` do status, só com algo faltando (os dois campos booleanos, um deles true); senão null. */
+function faltaConferida(v: unknown): { blender: boolean; cenas: boolean } | null {
+  if (!ehObjeto(v) || typeof v.blender !== 'boolean' || typeof v.cenas !== 'boolean') return null;
+  return v.blender || v.cenas ? { blender: v.blender, cenas: v.cenas } : null;
+}
+
+/**
+ * v0.12.0: o status do Blender que veio da ponte, conferido (o que não tem a forma certa vira "não sei").
+ * v0.12.1: o `falta` só vale com o launcher e o `prontoParaRodar` false (`faltaConferida`); senão, null (a
+ * tela conta o Blender e as cenas como faltando).
+ */
 export function conferirStatusBlender(v: unknown): StatusBlender {
-  if (!ehObjeto(v)) return { launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: null };
+  if (!ehObjeto(v)) return { launcher: false, versaoLauncher: null, prontoParaRodar: null, falta: null, espacoLivreBytes: null };
   const launcher = v.launcher === true;
   const versao = v.versaoLauncher;
+  const prontoParaRodar = typeof v.prontoParaRodar === 'boolean' ? v.prontoParaRodar : null;
   return {
     launcher,
     versaoLauncher: launcher && typeof versao === 'string' && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(versao) ? versao : null,
-    prontoParaRodar: typeof v.prontoParaRodar === 'boolean' ? v.prontoParaRodar : null,
+    prontoParaRodar,
+    falta: launcher && prontoParaRodar === false ? faltaConferida(v.falta) : null,
     espacoLivreBytes: ehBytes(v.espacoLivreBytes) ? v.espacoLivreBytes : null,
   };
 }
@@ -164,15 +177,18 @@ export function conferirProgressoBaixar(v: unknown): ProgressoBaixarBlender | nu
  * v0.12.0: um aviso de progresso da bateria (a cena da vez), conferido; null quando não é da bateria. A
  * medida só vale no `terminou` e passa pela mesma conferência do fim da bateria (`cenaMedida`: a cena do
  * aviso, amostras finitas e maiores que 0, textos curtos); a que não passa fica de fora e o aviso segue.
+ * v0.12.1: a fase só vale no `comecou` e só `aquecendo` ou `renderizando`; o resto fica de fora e o
+ * aviso segue (como um `comecou` sem fase).
  */
 export function conferirProgressoBlender(v: unknown): ProgressoBlender | null {
   if (!ehObjeto(v)) return null;
-  const { alvo, cena, indice, total, estado } = v;
+  const { alvo, cena, indice, total, estado, fase } = v;
   if (!ehAlvo(alvo) || !ehCena(cena)) return null;
   if (typeof total !== 'number' || !Number.isInteger(total) || total < 1 || total > MAX_CENAS) return null;
   if (typeof indice !== 'number' || !Number.isInteger(indice) || indice < 1 || indice > total) return null;
   if (estado !== 'comecou' && estado !== 'terminou' && estado !== 'falhou') return null;
   const p: ProgressoBlender = { alvo, cena, indice, total, estado };
+  if (estado === 'comecou' && (fase === 'aquecendo' || fase === 'renderizando')) p.fase = fase;
   const medida = estado === 'terminou' && v.medida !== undefined ? cenaMedida(v.medida, cena) : null;
   return medida ? { ...p, medida } : p;
 }

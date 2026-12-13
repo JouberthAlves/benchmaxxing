@@ -3,6 +3,8 @@
  * `_spec/spec.md`). Funções puras, testadas em blender.test.ts: o "Digitar resultado", o resumo do item
  * feito, o preparo (o que falta baixar e o progresso do download), o plano, o andamento das cenas na
  * tela cheia ("cena N de 6 · faltam uns X min") e o resultado do fim (`montarResultado`).
+ * v0.12.1: os tempos medidos na conferência do launcher (uns 5 min as 6 cenas) e as fases de cada cena na
+ * tela cheia (aquecendo × renderizando, pelo "Warming up" e o "Benchmarking" do launcher).
  */
 import { BASE, type BaseDePecas } from '../../domain/base';
 import { referenciaCpu } from '../../domain/blender/baseBlender';
@@ -247,18 +249,43 @@ export interface FaltaBlender {
 }
 
 /**
- * O que falta baixar pelo status. `prontoParaRodar` null (ainda não dá pra saber se o Blender 4.5.0 e
- * as cenas estão no PC) conta como faltando. Baixado nesta abertura do app: nada falta.
+ * O que falta baixar pelo status. `prontoParaRodar` false (v0.12.1: o `blender list` ou o `scenes list`
+ * sem o zero de já baixado) ou null (não deu pra ler as listas) conta como faltando; com o launcher na
+ * pasta do app, ele não entra no download. v0.12.1: com o `falta` das listas, só o que ele diz (um
+ * download que parou no meio: o Blender baixou e as cenas não → só as cenas); sem ele, ou sem nada
+ * faltando nele, o Blender e as cenas. Pronto nesta abertura do app (baixado agora, ou um status de antes
+ * disse que sim): nada falta.
  */
-export function faltaDoStatus(s: StatusBlender, baixado: boolean): FaltaBlender {
-  if (baixado) return { faltaLauncher: false, faltaBlender: false, faltaCenas: false };
+export function faltaDoStatus(s: StatusBlender, pronto: boolean): FaltaBlender {
+  if (pronto) return { faltaLauncher: false, faltaBlender: false, faltaCenas: false };
   const falta = s.prontoParaRodar !== true;
-  return { faltaLauncher: !s.launcher, faltaBlender: falta, faltaCenas: falta };
+  const f = falta && s.falta && (s.falta.blender || s.falta.cenas) ? s.falta : null;
+  return { faltaLauncher: !s.launcher, faltaBlender: f ? f.blender : falta, faltaCenas: f ? f.cenas : falta };
 }
 
 /** O tamanho e o tempo do que falta (`estimativaPreparo`); null = nada falta, dá pra rodar. */
-export function estimativaDoStatus(s: StatusBlender, baixado: boolean, tipoDisco: TipoDiscoPreparo): EstimativaPreparo | null {
-  return estimativaPreparo({ ...faltaDoStatus(s, baixado), tipoDisco });
+export function estimativaDoStatus(s: StatusBlender, pronto: boolean, tipoDisco: TipoDiscoPreparo): EstimativaPreparo | null {
+  return estimativaPreparo({ ...faltaDoStatus(s, pronto), tipoDisco });
+}
+
+/** v0.12.1: o botão do preparo com o tamanho do que falta: "Baixar agora (0,5 GB)" (só as cenas). */
+export function rotuloDoBaixar(e: EstimativaPreparo | null): string {
+  return `Baixar agora (${e?.tamanhoTexto ?? '0,9 GB'})`;
+}
+
+/**
+ * v0.12.1: a linha do "Agora não": faltando só as cenas (o Blender e o launcher já no PC, um download que
+ * parou no meio), elas; senão, o Blender.
+ */
+export function textoDoAdiado(f: FaltaBlender): string {
+  const sem = 'esta bateria fica sem o processador e a placa de vídeo.';
+  if (!f.faltaLauncher && !f.faltaBlender && f.faltaCenas) return `As cenas do Blender ainda não estão no PC: sem elas, ${sem}`;
+  return `O Blender ainda não está no PC: sem ele, ${sem}`;
+}
+
+/** v0.12.1: o status diz que o Blender 4.5.0 e as cenas estão no PC (o item vai direto pro plano). */
+export function prontoDoStatus(s: StatusBlender): boolean {
+  return s.launcher && s.prontoParaRodar === true;
 }
 
 /** O disco do app sem os 3 GB livres pedidos: o aviso (e o "Baixar agora" travado); sem saber o espaço, null. */
@@ -279,7 +306,10 @@ function mb(bytes: number): string {
   return fmtInteiro.format(Math.max(0, bytes) / 1e6);
 }
 
-/** "Baixando o Blender 4.5.0: 123 de 400 MB"; sem o total, "…: 123 MB"; sem os bytes, "…". */
+/**
+ * "Baixando o Blender 4.5.0: 123 de 400 MB"; sem o total, "…: 123 MB"; sem os bytes, "…". v0.12.1: o
+ * Blender e as cenas também chegam com os bytes (a barra do stderr do launcher).
+ */
 export function textoDoBaixar(p: ProgressoBaixarBlender | null): string {
   if (!p) return 'Começando o download…';
   const etapa = NOME_ETAPA[p.etapa];
@@ -369,13 +399,21 @@ export function linhasDoPlano(p: Omit<PlanoNaTela, 'plano'>): LinhaPlano[] {
   return linhas;
 }
 
-/** Tempo típico de uma cena (o aquecimento e até 30 s de render), enquanto nenhuma terminou. */
-export const MS_POR_CENA = 70_000;
+/**
+ * Tempo típico de uma cena (o aquecimento e os 30 s de render), enquanto nenhuma terminou. v0.12.1: na
+ * conferência do launcher cada cena levou de 39 a 59 s (o limite é de tempo, então vale pra qualquer PC).
+ */
+export const MS_POR_CENA = 50_000;
 
-/** "Uns 7 min, com o PC em 100%. Deixe o HWiNFO gravando." (só o processador: uns 4 min). */
-export function textoTempoDoPlano(comGpu: boolean): string {
+/** v0.12.1: os minutos de Blender de uma bateria: 5 com a placa de vídeo (6 cenas), 3 só com o processador. */
+export function minutosDoBlender(comGpu: boolean): number {
   const cenas = CENAS_BLENDER.length * (comGpu ? 2 : 1);
-  return `Uns ${Math.round((cenas * MS_POR_CENA) / 60_000)} min, com o PC em 100%. Deixe o HWiNFO gravando.`;
+  return Math.round((cenas * MS_POR_CENA) / 60_000);
+}
+
+/** "Uns 5 min, com o PC em 100%. Deixe o HWiNFO gravando." (só o processador: uns 3 min). */
+export function textoTempoDoPlano(comGpu: boolean): string {
+  return `Uns ${minutosDoBlender(comGpu)} min, com o PC em 100%. Deixe o HWiNFO gravando.`;
 }
 
 /** O botão: "Rodar o Blender", ou "Rodar só o processador" quando a placa fica de fora. */
@@ -393,6 +431,16 @@ export const AVISO_AMD_BLENDER =
 
 export type EstadoDaCena = 'fila' | 'rodando' | 'feita' | 'falhou';
 
+/**
+ * v0.12.1: a fase da cena que está rodando, pela `fase` dos avisos 'comecou' (o stderr do launcher:
+ * "Warming up <cena>" → aquecendo, o Blender abre e renderiza 1 amostra; "Benchmarking <cena>" →
+ * renderizando, o render medido, com limite de 30 s). Os avisos sem a fase continuam valendo.
+ */
+export type FaseDaCena = NonNullable<ProgressoBlender['fase']>;
+
+/** v0.12.1: o limite de render de cada cena (o `stats.time_limit` do launcher). */
+export const MS_RENDER = 30_000;
+
 /** Uma cena do plano na tela cheia. */
 export interface CenaNaFila {
   alvo: AlvoBlender;
@@ -401,6 +449,9 @@ export interface CenaNaFila {
   /** Quando começou e terminou (ms, o relógio da tela). */
   inicio?: number;
   fim?: number;
+  /** v0.12.1: quando chegaram os avisos de fase, "Warming up" e "Benchmarking" (ms, o relógio da tela). */
+  aquecendo?: number;
+  renderizando?: number;
   /** As amostras por minuto, quando o aviso de fim da cena trouxe a medida. */
   amostras?: number;
 }
@@ -423,13 +474,31 @@ function amostrasDoProgresso(p: ProgressoBlender): number | undefined {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
-/** Um aviso de progresso do `blenderRodar` na fila: a cena começou, terminou ou falhou (`agora` em ms). */
+/**
+ * v0.12.1: o 'comecou' de uma cena. A mesma cena recebe até 3: o do início e os das fases ("Warming up"
+ * e "Benchmarking", com a `fase`). O início fica o do primeiro (o tempo da cena conta do launcher
+ * aberto), cada fase guarda a hora do primeiro aviso dela, e fase de uma cena que já acabou não muda
+ * nada. Sem a fase, numa cena que não está rodando: começa do zero, como antes.
+ */
+function comecou(c: CenaNaFila, fase: FaseDaCena | undefined, agora: number): CenaNaFila {
+  if (fase !== undefined && acabou(c)) return c;
+  const rodando: CenaNaFila =
+    c.estado === 'rodando' && c.inicio !== undefined ? c : { alvo: c.alvo, cena: c.cena, estado: 'rodando', inicio: agora };
+  if (fase === 'aquecendo' && rodando.aquecendo === undefined) return { ...rodando, aquecendo: agora };
+  if (fase === 'renderizando' && rodando.renderizando === undefined) return { ...rodando, renderizando: agora };
+  return rodando;
+}
+
+/**
+ * Um aviso de progresso do `blenderRodar` na fila: a cena começou (v0.12.1: ou mudou de fase), terminou
+ * ou falhou (`agora` em ms).
+ */
 export function aplicarProgresso(fila: readonly CenaNaFila[], p: ProgressoBlender, agora: number): CenaNaFila[] {
   return fila.map((c) => {
     if (c.alvo !== p.alvo || c.cena !== p.cena) return c;
     switch (p.estado) {
       case 'comecou':
-        return { alvo: c.alvo, cena: c.cena, estado: 'rodando', inicio: agora };
+        return comecou(c, p.fase, agora);
       case 'terminou': {
         const amostras = amostrasDoProgresso(p);
         return { ...c, estado: 'feita', inicio: c.inicio ?? agora, fim: agora, ...(amostras === undefined ? {} : { amostras }) };
@@ -442,6 +511,13 @@ export function aplicarProgresso(fila: readonly CenaNaFila[], p: ProgressoBlende
 
 function acabou(c: CenaNaFila): boolean {
   return c.estado === 'feita' || c.estado === 'falhou';
+}
+
+/** v0.12.1: a fase da cena que está rodando; null = a cena não está rodando, ou os avisos não trouxeram a fase. */
+export function faseDaCena(c: CenaNaFila): FaseDaCena | null {
+  if (c.estado !== 'rodando') return null;
+  if (c.renderizando !== undefined) return 'renderizando';
+  return c.aquecendo !== undefined ? 'aquecendo' : null;
 }
 
 /** A cena da vez: a que está rodando; antes do primeiro aviso, a primeira da fila; tudo acabado: null. */
@@ -499,7 +575,23 @@ export function fracaoDaCena(c: CenaNaFila, fila: readonly CenaNaFila[], agora: 
   return Math.min(0.95, Math.max(0, (agora - c.inicio) / duracaoPrevista(fila, c.alvo)));
 }
 
-/** A fração da bateria inteira (a barra grande): as acabadas mais o que já foi da cena da vez. */
+/**
+ * v0.12.1: a barra da cena no rastreador. Aquecendo: null (sem medida: um trecho correndo, parado com
+ * movimento reduzido). Renderizando: o tempo de render sobre os 30 s, cheia nos 30 s (o launcher ainda
+ * acaba a amostra da vez). Sem os avisos de fase: a fração de antes (`fracaoDaCena`).
+ */
+export function barraDaCena(c: CenaNaFila, fila: readonly CenaNaFila[], agora: number): number | null {
+  if (c.estado === 'rodando' && c.renderizando !== undefined) {
+    return Math.min(1, Math.max(0, (agora - c.renderizando) / MS_RENDER));
+  }
+  if (c.estado === 'rodando' && c.aquecendo !== undefined) return null;
+  return fracaoDaCena(c, fila, agora);
+}
+
+/**
+ * A fração da bateria inteira (a barra grande): as acabadas mais o que já foi da cena da vez (pelo tempo,
+ * com ou sem os avisos de fase: a barra grande nunca volta pra trás).
+ */
 export function fracaoDoAndamento(fila: readonly CenaNaFila[], agora: number): number {
   if (fila.length === 0) return 0;
   return fila.reduce((soma, c) => soma + fracaoDaCena(c, fila, agora), 0) / fila.length;
@@ -511,10 +603,30 @@ export function relogio(ms: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-/** A linha embaixo do nome da cena: o tempo da cena que está rodando, ou o que está acontecendo. */
+/**
+ * A hora do último aviso da fila (o início, v0.12.1: uma fase, ou o fim de alguma cena; sem nenhum,
+ * `desde`): um aviso pode chegar entre dois tiques do relógio da tela, e o relógio nunca fica atrás dele.
+ */
+export function ultimoAviso(fila: readonly CenaNaFila[], desde: number): number {
+  return fila.reduce((m, c) => Math.max(m, c.inicio ?? m, c.aquecendo ?? m, c.renderizando ?? m, c.fim ?? m), desde);
+}
+
+/**
+ * A linha embaixo do nome da cena: o tempo da cena que está rodando, ou o que está acontecendo. v0.12.1:
+ * com os avisos de fase, "Aquecendo · há 0:05" (desde o "Warming up") e "Renderizando: 0:12 de 0:30"
+ * (desde o "Benchmarking"; passou dos 30 s, fica em "0:30 de 0:30 · terminando" enquanto o launcher
+ * acaba a amostra da vez). Sem eles, como antes.
+ */
 export function textoDaCena(c: CenaNaFila | null, agora: number): string {
   if (!c) return 'Lendo os resultados…';
   if (c.estado !== 'rodando' || c.inicio === undefined) return 'Abrindo o Blender…';
+  if (c.renderizando !== undefined) {
+    const decorrido = agora - c.renderizando;
+    const limite = relogio(MS_RENDER);
+    if (decorrido >= MS_RENDER) return `Renderizando: ${limite} de ${limite} · terminando`;
+    return `Renderizando: ${relogio(decorrido)} de ${limite}`;
+  }
+  if (c.aquecendo !== undefined) return `Aquecendo · há ${relogio(agora - c.aquecendo)}`;
   return `Rodando há ${relogio(agora - c.inicio)} · um aquecimento e até 30 s de render`;
 }
 
@@ -526,12 +638,14 @@ export function dispositivoDaCena(alvo: AlvoBlender, r: RotulosBlender): string 
 
 /**
  * O texto da região viva da tela cheia (muda só quando a cena muda, pra o leitor de tela não falar a
- * cada segundo): "Cena 4 de 6: monster na placa de vídeo."
+ * cada segundo): "Cena 4 de 6: monster na placa de vídeo." v0.12.1: a troca de fase também fala, uma
+ * vez cada ("…placa de vídeo, aquecendo." e "…placa de vídeo, renderizando.").
  */
 export function anuncioDoAndamento(fila: readonly CenaNaFila[]): string {
   const vez = cenaDaVez(fila);
   if (!vez) return 'As cenas acabaram. Lendo os resultados.';
-  return `Cena ${vez.indice + 1} de ${fila.length}: ${vez.cena.cena} ${NO_ALVO[vez.cena.alvo]}.`;
+  const fase = faseDaCena(vez.cena);
+  return `Cena ${vez.indice + 1} de ${fila.length}: ${vez.cena.cena} ${NO_ALVO[vez.cena.alvo]}${fase ? `, ${fase}` : ''}.`;
 }
 
 /** Uma cena no rastreador do topo: o nome, o que mostrar ao lado ("84,6", "rodando"…) e a fração da barra. */
@@ -539,7 +653,8 @@ export interface CenaNoRastreador {
   cena: CenaBlender;
   estado: EstadoDaCena;
   valor: string;
-  fracao: number;
+  /** v0.12.1: null = a barra sem medida (a cena aquecendo; `barraDaCena`). */
+  fracao: number | null;
 }
 
 export interface GrupoNoRastreador {
@@ -566,7 +681,7 @@ export function rastreador(fila: readonly CenaNaFila[], r: RotulosBlender, agora
           cena: c.cena,
           estado: c.estado,
           valor: c.estado === 'feita' && c.amostras !== undefined ? fmtAte1.format(c.amostras) : VALOR_DA_CENA[c.estado],
-          fracao: fracaoDaCena(c, fila, agora),
+          fracao: barraDaCena(c, fila, agora),
         })),
       },
     ];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { specsExemplo } from '../../data/exemplo';
 import { BASE_BLENDER } from '../../domain/blender/baseBlenderDados';
-import { ESPACO_LIVRE_BYTES, TAMANHOS_APROX } from '../../domain/blender/preparo';
+import { ESPACO_LIVRE_BYTES, OCUPA_DEPOIS_BYTES, TAMANHOS_APROX } from '../../domain/blender/preparo';
 import { TEXTO_DRIVER_ANTIGO, TEXTO_NAO_LISTADA, TEXTO_PLACA_DESCONHECIDA } from '../../domain/blender/suporte';
 import {
   TEXTO_IGPU_FORA_DA_BASE,
@@ -11,12 +11,13 @@ import {
 } from '../../domain/blender/tipos';
 import { conferirRodada, montarRodada, type EstadoBlender } from '../../domain/rodada';
 import type { SpecsPerfil } from '../../domain/tipos';
-import type { DispositivosBlender, FimBlender, StatusBlender } from '../../platform/plataforma';
+import type { DispositivosBlender, FimBlender, ProgressoBlender, StatusBlender } from '../../platform/plataforma';
 import {
   anuncioDoAndamento,
   anuncioDoBaixar,
   aplicarProgresso,
   avisoEspaco,
+  barraDaCena,
   cartaoMedia,
   cartaoProcessador,
   cenaDaVez,
@@ -28,6 +29,7 @@ import {
   estimativaDoStatus,
   faltaDoStatus,
   faltasDoBlender,
+  faseDaCena,
   filaDoPlano,
   fracaoDaCena,
   fracaoDoAndamento,
@@ -37,26 +39,33 @@ import {
   marcasDoBlender,
   marcasDoDigitado,
   MENSAGEM_CANCELADO,
+  minutosDoBlender,
   MS_POR_CENA,
+  MS_RENDER,
   notaDoDigitar,
   planoDaTela,
   pontosDoBlender,
   previaDoPlano,
   problemaDoDigitado,
   processadorDoPerfil,
+  prontoDoStatus,
   suporteBlenderDoPerfil,
   rastreador,
   relogio,
   restanteMs,
   resumoBlender,
+  rotuloDoBaixar,
   rotuloEstadoBlender,
   rotuloRodar,
   textoDaCena,
+  textoDoAdiado,
   textoDoBaixar,
   textoFaltam,
   textoTempoDoPlano,
   threadsDoProcessador,
+  ultimoAviso,
   type CenaNaFila,
+  type FaseDaCena,
 } from './blender';
 import { ITEM_BLENDER } from './bateria';
 
@@ -295,7 +304,7 @@ describe('preparo do Blender', () => {
     ...s,
   });
 
-  it('o que falta pelo status (desconhecido conta como faltando; baixado agora: nada)', () => {
+  it('o que falta pelo status (desconhecido conta como faltando; pronto nesta abertura: nada)', () => {
     expect(faltaDoStatus(status({}), false)).toEqual({ faltaLauncher: true, faltaBlender: true, faltaCenas: true });
     expect(faltaDoStatus(status({ launcher: true }), false)).toEqual({ faltaLauncher: false, faltaBlender: true, faltaCenas: true });
     expect(faltaDoStatus(status({ launcher: true, prontoParaRodar: true }), false)).toEqual({
@@ -306,12 +315,88 @@ describe('preparo do Blender', () => {
     expect(faltaDoStatus(status({}), true)).toEqual({ faltaLauncher: false, faltaBlender: false, faltaCenas: false });
   });
 
-  it('a estimativa: tudo (0,9 GB), sem o launcher, e nada faltando', () => {
+  it('v0.12.1: o status com as listas lidas. Pronto vai direto pro plano; sem o zero, o preparo sem o launcher', () => {
+    const pronto = status({ launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: true });
+    expect(prontoDoStatus(pronto)).toBe(true);
+    expect(estimativaDoStatus(pronto, false, 'NVMe')).toBeNull();
+    // O `blender list` ou o `scenes list` sem o zero de já baixado: falta o Blender e as cenas, e o
+    // launcher (que está na pasta do app) não entra no download nem no tamanho.
+    const semBlender = status({ launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: false });
+    expect(prontoDoStatus(semBlender)).toBe(false);
+    expect(faltaDoStatus(semBlender, false)).toEqual({ faltaLauncher: false, faltaBlender: true, faltaCenas: true });
+    const estimativa = estimativaDoStatus(semBlender, false, 'NVMe');
+    expect(estimativa?.bytes).toBe(TAMANHOS_APROX.blender + TAMANHOS_APROX.cenas);
+    expect(estimativa?.tamanhoTexto).toBe('0,9 GB');
+    expect(estimativa?.texto).toBe(
+      'Vamos baixar cerca de 0,9 GB (Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
+        'Download: uns 12 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
+        'Preparo no seu SSD NVMe: menos de 1 min.',
+    );
+    expect(estimativa?.texto).not.toContain('launcher');
+    expect(rotuloDoBaixar(estimativa)).toBe('Baixar agora (0,9 GB)');
+    // Sem saber (as listas não vieram, ou o launcher ocupado): conta como faltando, sem pronto.
+    expect(prontoDoStatus(status({ launcher: true, prontoParaRodar: null }))).toBe(false);
+    // Sem o launcher, nunca pronto (as listas saem dele).
+    expect(prontoDoStatus(status({ launcher: false, prontoParaRodar: true }))).toBe(false);
+  });
+
+  it('v0.12.1: o download que parou nas cenas: com o que falta das listas, o preparo oferece só as cenas', () => {
+    // O Blender 4.5.0 baixou e as cenas não (cancelado ou sem internet): o `blender list` com o 0 e o
+    // `scenes list` sem o 0 em alguma cena. O cartão volta igual depois de reabrir o app.
+    const soCenas = status({ launcher: true, versaoLauncher: '3.3.0', prontoParaRodar: false, falta: { blender: false, cenas: true } });
+    expect(prontoDoStatus(soCenas)).toBe(false);
+    expect(faltaDoStatus(soCenas, false)).toEqual({ faltaLauncher: false, faltaBlender: false, faltaCenas: true });
+    const estimativa = estimativaDoStatus(soCenas, false, 'NVMe');
+    expect(estimativa?.bytes).toBe(TAMANHOS_APROX.cenas);
+    expect(estimativa?.texto).toBe(
+      'Vamos baixar cerca de 0,5 GB (as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
+        'Download: uns 7 min a 10 Mbps, 2 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
+        'Preparo no seu SSD NVMe: menos de 1 min.',
+    );
+    expect(rotuloDoBaixar(estimativa)).toBe('Baixar agora (0,5 GB)');
+    expect(textoDoAdiado(faltaDoStatus(soCenas, false))).toBe(
+      'As cenas do Blender ainda não estão no PC: sem elas, esta bateria fica sem o processador e a placa de vídeo.',
+    );
+
+    // Só o Blender faltando (as cenas no PC): só ele, e a linha do "Agora não" fala do Blender.
+    const soBlender = status({ launcher: true, prontoParaRodar: false, falta: { blender: true, cenas: false } });
+    expect(estimativaDoStatus(soBlender, false, 'NVMe')?.texto).toMatch(/^Vamos baixar cerca de 0,4 GB \(Blender 4\.5\.0\) /);
+    expect(rotuloDoBaixar(estimativaDoStatus(soBlender, false, 'NVMe'))).toBe('Baixar agora (0,4 GB)');
+    expect(textoDoAdiado(faltaDoStatus(soBlender, false))).toBe(
+      'O Blender ainda não está no PC: sem ele, esta bateria fica sem o processador e a placa de vídeo.',
+    );
+    expect(textoDoAdiado(faltaDoStatus(status({}), false))).toMatch(/^O Blender ainda não está no PC: sem ele/);
+
+    // Sem o que falta (não deu pra ler as listas), ou com ele sem nada faltando (não combina com o
+    // "pronto" false): o Blender e as cenas, como antes.
+    for (const falta of [undefined, null, { blender: false, cenas: false }]) {
+      expect(faltaDoStatus(status({ launcher: true, prontoParaRodar: false, falta }), false), String(JSON.stringify(falta))).toEqual({
+        faltaLauncher: false,
+        faltaBlender: true,
+        faltaCenas: true,
+      });
+    }
+    // Pronto (pelo status ou nesta abertura do app): o que falta não conta.
+    const nada = { faltaLauncher: false, faltaBlender: false, faltaCenas: false };
+    expect(faltaDoStatus(status({ launcher: true, prontoParaRodar: true, falta: { blender: true, cenas: true } }), false)).toEqual(nada);
+    expect(faltaDoStatus(soCenas, true)).toEqual(nada);
+    // Sem estimativa (nada faltando), o botão fica com o tamanho de tudo.
+    expect(rotuloDoBaixar(null)).toBe('Baixar agora (0,9 GB)');
+  });
+
+  it('a estimativa: tudo (0,9 GB e 1,5 GB depois de baixar), sem o launcher, e nada faltando', () => {
     const tudo = estimativaDoStatus(status({}), false, 'NVMe');
     expect(tudo?.bytes).toBe(TAMANHOS_APROX.launcher + TAMANHOS_APROX.blender + TAMANHOS_APROX.cenas);
     expect(tudo?.texto).toBe(
-      'Vamos baixar cerca de 0,9 GB (launcher, Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres. Download: uns 13 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. Preparo no seu SSD NVMe: menos de 1 min.',
+      'Vamos baixar cerca de 0,9 GB (launcher, Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
+        'Download: uns 13 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
+        'Preparo no seu SSD NVMe: menos de 1 min.',
     );
+    // O "1,5 GB" é o cache medido na conferência do launcher (1,54 GB).
+    expect(OCUPA_DEPOIS_BYTES).toBe(1_544_114_363);
     expect(estimativaDoStatus(status({ launcher: true }), false, null)?.bytes).toBe(TAMANHOS_APROX.blender + TAMANHOS_APROX.cenas);
     expect(estimativaDoStatus(status({ launcher: true, prontoParaRodar: true }), false, 'HD')).toBeNull();
   });
@@ -333,8 +418,12 @@ describe('preparo do Blender', () => {
     expect(fracaoDoBaixar({ etapa: 'blender', bytes: 500, total: 400 })).toBe(1);
     expect(fracaoDoBaixar({ etapa: 'blender', bytes: 100 })).toBeNull();
     expect(fracaoDoBaixar(null)).toBeNull();
-    // O Blender e as cenas chegam sem os bytes (o launcher ainda não diz quanto baixou): a barra fica
-    // sem medida (um trecho correndo, no item), e não some.
+    // v0.12.1: o Blender e as cenas chegam com os bytes da barra do launcher (a das cenas da conferência).
+    expect(textoDoBaixar({ etapa: 'cenas', bytes: 38_251_438, total: 76_502_876 })).toBe('Baixando as 3 cenas: 38 de 77 MB');
+    expect(fracaoDoBaixar({ etapa: 'cenas', bytes: 38_251_438, total: 76_502_876 })).toBe(0.5);
+    expect(fracaoDoBaixar({ etapa: 'blender', bytes: 0, total: 399_946_398 })).toBe(0);
+    // Sem os bytes (o começo de cada etapa, ou o launcher sem dizer): a barra fica sem medida (um trecho
+    // correndo, no item), e não some.
     expect(fracaoDoBaixar({ etapa: 'blender' })).toBeNull();
     expect(fracaoDoBaixar({ etapa: 'cenas' })).toBeNull();
     // A região viva só muda na troca de etapa.
@@ -365,7 +454,18 @@ describe('plano do Blender', () => {
       { titulo: 'Placa de vídeo (HIP)', detalhe: 'AMD Radeon RX 9060 XT · as mesmas 3 cenas', fora: false },
     ]);
     expect(rotuloRodar(p)).toBe('Rodar o Blender');
-    expect(textoTempoDoPlano(true)).toBe('Uns 7 min, com o PC em 100%. Deixe o HWiNFO gravando.');
+    expect(textoTempoDoPlano(true)).toBe('Uns 5 min, com o PC em 100%. Deixe o HWiNFO gravando.');
+  });
+
+  it('v0.12.1: os tempos da conferência do launcher (cada cena de 39 a 59 s): uns 5 min as 6, uns 3 só o processador', () => {
+    expect(MS_POR_CENA).toBe(50_000);
+    expect(minutosDoBlender(true)).toBe(5);
+    expect(minutosDoBlender(false)).toBe(3);
+    // As 6 cenas da conferência (42,1 + 50,4 + 38,9 + 41,4 + 59,4 + 40,4 s = 4 min 33 s): os mesmos "uns 5
+    // min", sem prometer menos do que levou.
+    const conferencia = [42.1, 50.4, 38.9, 41.4, 59.4, 40.4].reduce((a, b) => a + b, 0) * 1000;
+    expect(Math.round(conferencia / 60_000)).toBe(minutosDoBlender(true));
+    expect(conferencia).toBeLessThanOrEqual(6 * MS_POR_CENA);
   });
 
   it('placa sem suporte, não achada ou com driver antigo: só o processador, com o texto', () => {
@@ -380,7 +480,7 @@ describe('plano do Blender', () => {
     if ('erro' in antigo) throw new Error(antigo.erro);
     expect(rotuloRodar(antigo)).toBe('Rodar só o processador');
     expect(linhasDoPlano(antigo)[1]).toEqual({ titulo: 'Placa de vídeo', detalhe: TEXTO_DRIVER_ANTIGO, fora: true });
-    expect(textoTempoDoPlano(false)).toBe('Uns 4 min, com o PC em 100%. Deixe o HWiNFO gravando.');
+    expect(textoTempoDoPlano(false)).toBe('Uns 3 min, com o PC em 100%. Deixe o HWiNFO gravando.');
     // Um item que não é placa de vídeo (não devia vir assim): fica de fora.
     const cpuComoGpu = planoDaTela({ ok: true, lista, escolha: { ok: true, dispositivo: lista[0]! } }, hip, 'x');
     expect(cpuComoGpu).toMatchObject({ plano: { gpu: null }, semGpu: TEXTO_NAO_LISTADA });
@@ -476,7 +576,9 @@ describe('tela cheia: o andamento das cenas', () => {
     const inicio = filaDoPlano({ cpu: true, gpu: null });
     expect(cenaDaVez(inicio)?.indice).toBe(0);
     expect(restanteMs(inicio, 0)).toBe(3 * MS_POR_CENA);
-    expect(linhaDoAndamento(inicio, 0)).toBe('Cena 1 de 3 · faltam uns 4 min');
+    expect(linhaDoAndamento(inicio, 0)).toBe('Cena 1 de 3 · faltam uns 3 min');
+    // v0.12.1: com a placa, uns 50 s por cena antes de alguma terminar: uns 5 min.
+    expect(linhaDoAndamento(filaDoPlano(plano), 0)).toBe('Cena 1 de 6 · faltam uns 5 min');
     expect(textoDaCena(inicio[0] ?? null, 0)).toBe('Abrindo o Blender…');
     const fim = inicio.map((c) => ({ ...c, estado: 'feita' as const, inicio: 0, fim: 1 }));
     expect(cenaDaVez(fim)).toBeNull();
@@ -559,6 +661,151 @@ describe('tela cheia: o andamento das cenas', () => {
       detalhe: 'O Open Data não tem resultados do Blender 4.5.0 deste processador.',
     });
     expect(cartaoMedia([], BASE, { modelo: 'Raro', id: 'raro' }).detalhe).toBe('1 execução no Linux');
+  });
+});
+
+describe('tela cheia: as fases da cena (v0.12.1)', () => {
+  const plano = { cpu: true, gpu: { tipo: 'HIP' as const, nome: 'AMD Radeon RX 9060 XT' } };
+  const rotulos = { cpu: 'Ryzen 7 5700X', gpu: { nome: 'Radeon RX 9060 XT', backend: 'HIP' as const } };
+  /** Um aviso 'comecou' do monster no processador (sem a fase: o do início da cena, como antes). */
+  const comecou = (fase?: FaseDaCena): ProgressoBlender => ({
+    alvo: 'cpu',
+    cena: 'monster',
+    indice: 1,
+    total: 6,
+    estado: 'comecou',
+    ...(fase ? { fase } : {}),
+  });
+
+  /**
+   * O monster no processador como na conferência do launcher (tempos SINTÉTICOS perto dos de verdade): o
+   * launcher abre em 0, "Warming up" aos 1,3 s e "Benchmarking" aos 8 s.
+   */
+  function monster(): CenaNaFila[] {
+    let fila = aplicarProgresso(filaDoPlano(plano), comecou(), 0);
+    fila = aplicarProgresso(fila, comecou('aquecendo'), 1_300);
+    return aplicarProgresso(fila, comecou('renderizando'), 8_000);
+  }
+
+  it('os 3 avisos "comecou" da mesma cena: o início fica o do primeiro; cada fase guarda a hora dela', () => {
+    const fila = monster();
+    expect(fila[0]).toEqual({ alvo: 'cpu', cena: 'monster', estado: 'rodando', inicio: 0, aquecendo: 1_300, renderizando: 8_000 });
+    // Aviso repetido da mesma fase não muda a hora; o "comecou" sem fase numa cena rodando também não.
+    expect(aplicarProgresso(fila, comecou('aquecendo'), 9_000)[0]).toEqual(fila[0]);
+    expect(aplicarProgresso(fila, comecou(), 9_000)[0]).toEqual(fila[0]);
+    // As outras cenas não mudam.
+    expect(fila.slice(1).every((c) => c.estado === 'fila' && c.inicio === undefined)).toBe(true);
+  });
+
+  it('o tempo da cena conta do primeiro aviso (a média das acabadas não encolhe com as fases)', () => {
+    const terminou = { ...comecou(), estado: 'terminou' as const, medida: medida('monster', 84.6) };
+    const fila = aplicarProgresso(monster(), terminou, 42_100);
+    expect(fila[0]).toMatchObject({ estado: 'feita', inicio: 0, fim: 42_100, amostras: 84.6 });
+    expect(duracaoPrevista(fila, 'cpu')).toBe(42_100);
+    // Aviso de fase atrasado de uma cena que já acabou: nada muda (ela não volta a rodar).
+    expect(aplicarProgresso(fila, comecou('renderizando'), 43_000)).toEqual(fila);
+    // Sem a fase, numa cena acabada: começa do zero, como antes.
+    expect(aplicarProgresso(fila, comecou(), 43_000)[0]).toEqual({ alvo: 'cpu', cena: 'monster', estado: 'rodando', inicio: 43_000 });
+  });
+
+  it('a fase como primeiro aviso também começa a cena', () => {
+    const fila = aplicarProgresso(filaDoPlano(plano), comecou('aquecendo'), 2_000);
+    expect(fila[0]).toEqual({ alvo: 'cpu', cena: 'monster', estado: 'rodando', inicio: 2_000, aquecendo: 2_000 });
+    const direto = aplicarProgresso(filaDoPlano(plano), comecou('renderizando'), 3_000);
+    expect(faseDaCena(direto[0]!)).toBe('renderizando');
+  });
+
+  it('a fase da cena: só na que está rodando, e só com os avisos de fase', () => {
+    let fila = aplicarProgresso(filaDoPlano(plano), comecou(), 0);
+    expect(faseDaCena(fila[0]!)).toBeNull();
+    expect(faseDaCena(fila[1]!)).toBeNull();
+    fila = aplicarProgresso(fila, comecou('aquecendo'), 1_300);
+    expect(faseDaCena(fila[0]!)).toBe('aquecendo');
+    fila = aplicarProgresso(fila, comecou('renderizando'), 8_000);
+    expect(faseDaCena(fila[0]!)).toBe('renderizando');
+    expect(faseDaCena({ ...fila[0]!, estado: 'feita', fim: 40_000 })).toBeNull();
+  });
+
+  it('"Aquecendo · há 0:05" e "Renderizando: 0:12 de 0:30" (parado nos 30 s, terminando); sem fase, como antes', () => {
+    const inicio = aplicarProgresso(filaDoPlano(plano), comecou(), 0);
+    expect(textoDaCena(inicio[0]!, 1_000)).toBe('Rodando há 0:01 · um aquecimento e até 30 s de render');
+    const aquecendo = aplicarProgresso(inicio, comecou('aquecendo'), 1_300);
+    expect(textoDaCena(aquecendo[0]!, 6_300)).toBe('Aquecendo · há 0:05');
+    // O aviso chegou depois do último tique do relógio: nunca tempo negativo.
+    expect(textoDaCena(aquecendo[0]!, 1_000)).toBe('Aquecendo · há 0:00');
+    const fila = monster();
+    expect(textoDaCena(fila[0]!, 8_000)).toBe('Renderizando: 0:00 de 0:30');
+    expect(textoDaCena(fila[0]!, 20_500)).toBe('Renderizando: 0:12 de 0:30');
+    expect(textoDaCena(fila[0]!, 8_000 + MS_RENDER - 1)).toBe('Renderizando: 0:29 de 0:30');
+    // O launcher acaba a amostra da vez depois dos 30 s (na conferência, a barra dele passou de 100).
+    expect(textoDaCena(fila[0]!, 8_000 + MS_RENDER)).toBe('Renderizando: 0:30 de 0:30 · terminando');
+    expect(textoDaCena(fila[0]!, 8_000 + 37_000)).toBe('Renderizando: 0:30 de 0:30 · terminando');
+  });
+
+  it('a barra da cena: sem medida aquecendo; no render, o tempo sobre os 30 s (cheia nos 30 s); sem fase, como antes', () => {
+    const inicio = aplicarProgresso(filaDoPlano(plano), comecou(), 0);
+    expect(barraDaCena(inicio[0]!, inicio, 10_000)).toBe(fracaoDaCena(inicio[0]!, inicio, 10_000));
+    expect(barraDaCena(inicio[0]!, inicio, 10_000)).toBeCloseTo(10_000 / MS_POR_CENA);
+    const aquecendo = aplicarProgresso(inicio, comecou('aquecendo'), 1_300);
+    expect(barraDaCena(aquecendo[0]!, aquecendo, 5_000)).toBeNull();
+    const fila = monster();
+    expect(barraDaCena(fila[0]!, fila, 8_000)).toBe(0);
+    expect(barraDaCena(fila[0]!, fila, 20_000)).toBeCloseTo(12 / 30);
+    expect(barraDaCena(fila[0]!, fila, 7_000)).toBe(0);
+    expect(barraDaCena(fila[0]!, fila, 8_000 + MS_RENDER)).toBe(1);
+    expect(barraDaCena(fila[0]!, fila, 8_000 + 45_000)).toBe(1);
+    // As cenas da fila e as acabadas, como antes.
+    expect(barraDaCena(fila[1]!, fila, 20_000)).toBe(0);
+    expect(barraDaCena({ ...fila[0]!, estado: 'feita', fim: 42_100 }, fila, 50_000)).toBe(1);
+  });
+
+  it('o rastreador leva a barra da fase; a barra grande segue pelo tempo (nunca volta pra trás)', () => {
+    const semFase = aplicarProgresso(filaDoPlano(plano), comecou(), 0);
+    const aquecendo = aplicarProgresso(semFase, comecou('aquecendo'), 1_300);
+    expect(rastreador(aquecendo, rotulos, 5_000)[0]?.cenas.map((c) => c.fracao)).toEqual([null, 0, 0]);
+    expect(rastreador(aquecendo, rotulos, 5_000)[0]?.cenas[0]?.valor).toBe('rodando');
+    const fila = monster();
+    expect(rastreador(fila, rotulos, 20_000)[0]?.cenas[0]?.fracao).toBeCloseTo(12 / 30);
+    // A barra grande é a mesma com ou sem os avisos de fase (o tempo desde o início da cena).
+    for (const agora of [5_000, 8_000, 20_000, 40_000]) {
+      expect(fracaoDoAndamento(fila, agora)).toBe(fracaoDoAndamento(semFase, agora));
+      expect(restanteMs(fila, agora)).toBe(restanteMs(semFase, agora));
+    }
+  });
+
+  it('a região viva fala cada troca de fase uma vez (o tempo não muda o texto)', () => {
+    const sequencia: CenaNaFila[][] = [];
+    let fila = filaDoPlano(plano);
+    const avisos: [ProgressoBlender, number][] = [
+      [comecou(), 0],
+      [comecou('aquecendo'), 1_300],
+      [comecou('aquecendo'), 1_400],
+      [comecou('renderizando'), 8_000],
+      [{ ...comecou(), estado: 'terminou', medida: medida('monster', 84.6) }, 42_100],
+      [{ alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'comecou' }, 42_200],
+      [{ alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'comecou', fase: 'aquecendo' }, 43_500],
+    ];
+    for (const [aviso, agora] of avisos) {
+      fila = aplicarProgresso(fila, aviso, agora);
+      sequencia.push(fila);
+    }
+    const anuncios = sequencia.map((f) => anuncioDoAndamento(f));
+    expect(anuncios).toEqual([
+      'Cena 1 de 6: monster no processador.',
+      'Cena 1 de 6: monster no processador, aquecendo.',
+      'Cena 1 de 6: monster no processador, aquecendo.',
+      'Cena 1 de 6: monster no processador, renderizando.',
+      'Cena 2 de 6: junkshop no processador.',
+      'Cena 2 de 6: junkshop no processador.',
+      'Cena 2 de 6: junkshop no processador, aquecendo.',
+    ]);
+  });
+
+  it('o relógio da tela nunca fica atrás do último aviso, de cena ou de fase', () => {
+    expect(ultimoAviso(filaDoPlano(plano), 500)).toBe(500);
+    expect(ultimoAviso(monster(), 0)).toBe(8_000);
+    const terminou = aplicarProgresso(monster(), { ...comecou(), estado: 'terminou' }, 42_100);
+    expect(ultimoAviso(terminou, 0)).toBe(42_100);
   });
 });
 

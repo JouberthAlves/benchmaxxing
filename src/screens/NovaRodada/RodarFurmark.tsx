@@ -14,16 +14,25 @@ import { ERRO_FURMARK } from '../../platform/ponte';
 
 type Fase = 'parado' | 'confirmando' | 'rodando' | 'lendo';
 
+interface Props {
+  aoArquivo: (arquivo: File) => void;
+  /**
+   * v0.12.1: o FurMark começou (true) ou parou (false) de rodar pelo app, contando a leitura da
+   * pontuação; sair da tela no meio também avisa o false. A Nova rodada usa no "Recomeçar rodada".
+   */
+  aoMudarRodando?: (rodando: boolean) => void;
+}
+
 /**
  * v0.9.1: "Rodar pelo app" no item do FurMark 2 (só no desktop e com o FurMark 2 achado nos caminhos
  * fixos; senão, nada). Pede confirmação, roda (até 60 s em tela cheia, com "Cancelar") e, no fim,
  * entrega o `_scores.csv` ao mesmo caminho de um arquivo solto no item (o importador de sempre, os
  * mesmos avisos).
- * Se o componente sai da tela no meio do teste (troca de passo, ou o item ficou feito por outro
- * caminho), o FurMark é cancelado: sem isso, ele seguiria rodando sem "Cancelar" na tela e com o
- * resultado jogado fora.
+ * Se o componente sai da tela no meio do teste (troca de passo, o item ficou feito por outro caminho
+ * ou, v0.12.1, a rodada recomeçou), o FurMark é cancelado: sem isso, ele seguiria rodando sem
+ * "Cancelar" na tela e com o resultado jogado fora.
  */
-export function RodarFurmark({ aoArquivo }: { aoArquivo: (arquivo: File) => void }) {
+export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
   const plataforma = usePlataforma();
   const { furmarkStatus, rodarFurmark, cancelarFurmark, lerArquivoAchado } = plataforma;
   const disponivel = plataforma.tipo === 'desktop' && Boolean(furmarkStatus && rodarFurmark && lerArquivoAchado);
@@ -46,6 +55,18 @@ export function RodarFurmark({ aoArquivo }: { aoArquivo: (arquivo: File) => void
       if (emCurso.current) void cancelar.current?.().catch(() => undefined);
     };
   }, []);
+
+  // v0.12.1: quem está em volta fica sabendo enquanto roda (até a pontuação ser lida, ou sair da tela).
+  const ocupado = fase === 'rodando' || fase === 'lendo';
+  const avisarRodando = useRef(aoMudarRodando);
+  useEffect(() => {
+    avisarRodando.current = aoMudarRodando;
+  }, [aoMudarRodando]);
+  useEffect(() => {
+    if (!ocupado) return;
+    avisarRodando.current?.(true);
+    return () => avisarRodando.current?.(false);
+  }, [ocupado]);
 
   useEffect(() => {
     if (!disponivel || !furmarkStatus) return;
@@ -89,8 +110,6 @@ export function RodarFurmark({ aoArquivo }: { aoArquivo: (arquivo: File) => void
       if (montado.current) setFase('parado');
     }
   }
-
-  const ocupado = fase === 'rodando' || fase === 'lendo';
 
   return (
     <div className="bench-marca bench-furmark">

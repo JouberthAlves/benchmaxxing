@@ -1,14 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { ESPACO_LIVRE_BYTES, estimativaPreparo, FAIXAS_MBPS, TAMANHOS_APROX, type FaltaPreparo } from './preparo';
+import {
+  ESPACO_LIVRE_BYTES,
+  estimativaPreparo,
+  FAIXAS_MBPS,
+  OCUPA_DEPOIS_BYTES,
+  TAMANHOS_APROX,
+  type FaltaPreparo,
+} from './preparo';
 
 const tudo: FaltaPreparo = { faltaLauncher: true, faltaBlender: true, faltaCenas: true, tipoDisco: 'NVMe' };
 const TOTAL = 7_755_878 + 399_946_398 + 497_385_000;
+/** v0.12.1: a frase do que fica no disco (o cache de 1,54 GB medido na conferência do launcher). */
+const OCUPA = 'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB.';
 
 describe('constantes do preparo', () => {
   it('tamanhos e espaço livre da spec (seção 13b, decisão 2)', () => {
     expect(TAMANHOS_APROX).toEqual({ launcher: 7_755_878, blender: 399_946_398, cenas: 497_385_000 });
     expect(ESPACO_LIVRE_BYTES).toBe(3_221_225_472);
     expect([...FAIXAS_MBPS]).toEqual([10, 50, 200]);
+  });
+
+  it('v0.12.1: o que o Blender e as cenas ocupam depois de baixados é o cache medido na conferência', () => {
+    expect(OCUPA_DEPOIS_BYTES).toBe(1_544_114_363);
+    // Ocupa mais que o download (vem compactado) e cabe nos 3 GB livres pedidos.
+    expect(OCUPA_DEPOIS_BYTES).toBeGreaterThan(TAMANHOS_APROX.blender + TAMANHOS_APROX.cenas);
+    expect(OCUPA_DEPOIS_BYTES).toBeLessThan(ESPACO_LIVRE_BYTES);
   });
 });
 
@@ -32,6 +48,7 @@ describe('estimativaPreparo', () => {
     expect(e?.preparoTexto).toBe('menos de 1 min');
     expect(e?.texto).toBe(
       'Vamos baixar cerca de 0,9 GB (launcher, Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
         'Download: uns 13 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
         'Preparo no seu SSD NVMe: menos de 1 min.',
     );
@@ -64,6 +81,7 @@ describe('estimativaPreparo', () => {
     expect(e?.tamanhoTexto).toBe('8 MB');
     expect(e?.preparoTexto).toBeNull();
     expect(e?.downloads.map((d) => d.texto)).toEqual(['menos de 1 min', 'menos de 1 min', 'menos de 1 min']);
+    // Sem o Blender e as cenas pra baixar, nada da frase do que fica no disco (v0.12.1).
     expect(e?.texto).toBe(
       'Vamos baixar cerca de 8 MB (launcher) e precisamos de 3 GB livres. ' +
         'Download: menos de 1 min a 10 Mbps, menos de 1 min a 50 Mbps, menos de 1 min a 200 Mbps.',
@@ -76,13 +94,25 @@ describe('estimativaPreparo', () => {
     expect(blenderECenas?.texto.startsWith('Vamos baixar cerca de 0,9 GB (Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres.')).toBe(true);
     const launcherEBlender = estimativaPreparo({ ...tudo, faltaCenas: false });
     expect(launcherEBlender?.texto.startsWith('Vamos baixar cerca de 0,4 GB (launcher e Blender 4.5.0) ')).toBe(true);
-    // Falta só uma parte grande: ainda tem preparo.
+    // Falta só uma parte grande: ainda tem preparo (e a frase do que fica no disco).
     expect(launcherEBlender?.preparoTexto).toBe('menos de 1 min');
+    expect(launcherEBlender?.texto).toContain(OCUPA);
     const cenas = estimativaPreparo({ ...tudo, faltaLauncher: false, faltaBlender: false });
     expect(cenas?.texto).toBe(
       'Vamos baixar cerca de 0,5 GB (as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
         'Download: uns 7 min a 10 Mbps, 2 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
         'Preparo no seu SSD NVMe: menos de 1 min.',
+    );
+  });
+
+  it('v0.12.1: com o launcher no PC (o status sem o Blender pronto), o texto inteiro do Blender e das cenas', () => {
+    // O caso do `prontoParaRodar` false: o launcher já está na pasta do app e não entra no download.
+    expect(estimativaPreparo({ ...tudo, faltaLauncher: false, tipoDisco: 'SATA SSD' })?.texto).toBe(
+      'Vamos baixar cerca de 0,9 GB (Blender 4.5.0 e as 3 cenas) e precisamos de 3 GB livres. ' +
+        'Depois de baixar, o Blender e as cenas ocupam cerca de 1,5 GB. ' +
+        'Download: uns 12 min a 10 Mbps, 3 min a 50 Mbps, menos de 1 min a 200 Mbps. ' +
+        'Preparo no seu SSD SATA: 1 a 2 min.',
     );
   });
 

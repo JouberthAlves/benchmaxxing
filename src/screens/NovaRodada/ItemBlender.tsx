@@ -14,6 +14,7 @@ import {
   digitadoDoEstado,
   digitadoLimpo,
   estimativaDoStatus,
+  faltaDoStatus,
   fracaoDoBaixar,
   linhasDoPlano,
   NO_ALVO,
@@ -21,9 +22,12 @@ import {
   planoDaTela,
   previaDoPlano,
   problemaDoDigitado,
+  prontoDoStatus,
   resumoBlender,
+  rotuloDoBaixar,
   rotuloRodar,
   suporteBlenderDoPerfil,
+  textoDoAdiado,
   textoDoBaixar,
   textoTempoDoPlano,
   type DigitadoBlender,
@@ -36,6 +40,7 @@ import {
   cancelarTarefaBlender,
   ERRO_BAIXAR,
   esquecerFimDownload,
+  marcarBlenderPronto,
   rodarBlender,
   useTarefaBlender,
 } from './tarefaBlender';
@@ -80,7 +85,8 @@ const ALVOS: readonly AlvoBlender[] = ['cpu', 'gpu'];
  *   tamanho e o tempo (`estimativaPreparo`) e "Baixar agora" / "Agora não" (nada baixa sem o sim);
  *   baixando, a etapa, os bytes e "Cancelar"; pronto, o plano pela lista do launcher
  *   (`blenderDispositivos`) e "Rodar o Blender" (ou "Rodar só o processador"), que abre a tela cheia;
- *   feito, a linha com as amostras por minuto e "Rodar de novo";
+ *   feito, a linha com as amostras por minuto e "Rodar de novo". v0.12.1: o status diz se o Blender e as
+ *   cenas já estão no PC (`prontoParaRodar`): depois de reabrir o app, o item vai direto pro plano;
  * - no navegador e com os dados de exemplo: "Digitar resultado", as 3 cenas no processador e na placa.
  * O download e a bateria vivem em `tarefaBlender.ts`: sair da aba não perde o andamento.
  */
@@ -230,11 +236,14 @@ export function ItemBlenderView({ estado, etiqueta, modo, notaDigitar, pecas, le
 function CorpoRodar({ pecas, lembrarHwinfo, aoRodar }: { pecas: SpecsPerfil; lembrarHwinfo: boolean; aoRodar: () => void }) {
   const plataforma = usePlataforma();
   const { blenderStatus, blenderBaixar, blenderDispositivos, blenderRodar, blenderCancelar } = plataforma;
-  const { tarefa, fimDownload, baixado } = useTarefaBlender();
+  // v0.12.1: pronto = baixado nesta abertura do app ou dito pelo status (fica na tarefa, não se perde ao
+  // sair da aba nem quando um status de depois volta sem saber, com o launcher ocupado).
+  const { tarefa, fimDownload, pronto } = useTarefaBlender();
   const livre = tarefa.tipo === 'livre';
   // "Agora não": o cartão de preparo vira uma linha (até a pessoa pedir de novo, nesta rodada).
   const [adiado, setAdiado] = useEstadoGuardado('nova.blenderAdiado', false);
-  // Cada "Tentar de novo" é uma consulta nova; a resposta guarda de que consulta veio.
+  // Cada "Tentar de novo" é uma consulta nova; a resposta guarda de que consulta veio. Aqui fica só o
+  // status que não deu pra rodar (o que falta baixar) ou a falha da consulta.
   const [pedidoStatus, setPedidoStatus] = useState(0);
   const [status, setStatus] = useState<{ pedido: number; s: StatusBlender | null } | null>(null);
   const [pedidoDisp, setPedidoDisp] = useState(0);
@@ -242,17 +251,17 @@ function CorpoRodar({ pecas, lembrarHwinfo, aoRodar }: { pecas: SpecsPerfil; lem
   const suporte = useMemo(() => suporteBlenderDoPerfil(pecas, BASE_BLENDER), [pecas]);
   const nomeGpu = pecas.gpu.nome;
 
-  const statusPronto = status?.s ? status.s.launcher && status.s.prontoParaRodar === true : false;
-  const pronto = baixado || statusPronto;
-
   // O status só com o app parado (uma execução do launcher por vez) e enquanto não se sabe que está pronto.
-  const consultarStatus = livre && !baixado;
+  const consultarStatus = livre && !pronto;
   useEffect(() => {
     if (!consultarStatus || !blenderStatus) return;
     let vivo = true;
     void blenderStatus().then(
       (s) => {
-        if (vivo) setStatus({ pedido: pedidoStatus, s });
+        if (!vivo) return;
+        // v0.12.1: o Blender e as cenas no PC → vale pra esta abertura do app (o item vai pro plano).
+        if (prontoDoStatus(s)) marcarBlenderPronto();
+        else setStatus({ pedido: pedidoStatus, s });
       },
       () => {
         if (vivo) setStatus({ pedido: pedidoStatus, s: null });
@@ -312,8 +321,9 @@ function CorpoRodar({ pecas, lembrarHwinfo, aoRodar }: { pecas: SpecsPerfil; lem
     return (
       <div className="blender-baixando">
         <p className="blender-baixando-texto num">{textoDoBaixar(tarefa.progresso)}</p>
-        {/* Sempre a barra: com os bytes e o total, a fração; sem eles (o Blender e as cenas: o launcher
-            ainda não diz quanto baixou), sem medida, com um trecho correndo (o download não parou). */}
+        {/* Sempre a barra: com os bytes e o total, a fração (v0.12.1: o Blender e as cenas também, pela
+            barra do launcher); sem eles (o começo de cada etapa, ou o launcher sem dizer), sem medida,
+            com um trecho correndo (o download não parou). */}
         <div className={fracao === null ? 'blender-barra blender-barra--sem-medida' : 'blender-barra'} aria-hidden="true">
           <span className="blender-barra-cheia" style={fracao === null ? undefined : { transform: `scaleX(${fracao})` }} />
         </div>
@@ -343,11 +353,10 @@ function CorpoRodar({ pecas, lembrarHwinfo, aoRodar }: { pecas: SpecsPerfil; lem
     const carregando = !disp || disp.pedido !== pedidoDisp;
     return (
       <div className="blender-corpo">
-        {fimDownload?.ok ? (
-          <p className="cor-ok blender-estado" role="status">
-            Pronto: o Blender {VERSAO_BLENDER} e as cenas estão no PC.
-          </p>
-        ) : null}
+        {/* v0.12.1: baixado agora ou dito pelo status (depois de reabrir o app), a mesma linha. */}
+        <p className="cor-ok blender-estado" role="status">
+          Pronto: o Blender {VERSAO_BLENDER} e as cenas estão no PC.
+        </p>
         {plano && 'erro' in plano ? (
           <div className="blender-erro">
             <p className="campo-erro" role="alert">
@@ -400,18 +409,20 @@ function CorpoRodar({ pecas, lembrarHwinfo, aoRodar }: { pecas: SpecsPerfil; lem
     );
   }
 
-  // Falta baixar: o cartão de preparo (ou a linha, depois de "Agora não").
+  // Falta baixar: o cartão de preparo (ou a linha, depois de "Agora não"). v0.12.1: com o launcher na
+  // pasta do app (`prontoParaRodar` false), só o Blender e as cenas entram no download; e, com o `falta`
+  // das listas, só o que falta (um download que parou no meio: só as cenas).
   const s = statusAtual.s;
-  const estimativa = estimativaDoStatus(s, baixado, pecas.armazenamento[0]?.tipo ?? null);
+  const estimativa = estimativaDoStatus(s, pronto, pecas.armazenamento[0]?.tipo ?? null);
   const semEspaco = avisoEspaco(s.espacoLivreBytes);
   const erroBaixar = fimDownload && !fimDownload.ok && !fimDownload.cancelado ? (fimDownload.erro ?? ERRO_BAIXAR) : undefined;
   const cancelouBaixar = fimDownload && !fimDownload.ok && fimDownload.cancelado === true;
-  const rotuloBaixar = `Baixar agora (${estimativa?.tamanhoTexto ?? '0,9 GB'})`;
+  const rotuloBaixar = rotuloDoBaixar(estimativa);
 
   if (adiado) {
     return (
       <div className="blender-adiado">
-        <p className="mudo">O Blender ainda não está no PC: sem ele, esta bateria fica sem o processador e a placa de vídeo.</p>
+        <p className="mudo">{textoDoAdiado(faltaDoStatus(s, pronto))}</p>
         <Button type="button" variant="outline" size="sm" onClick={() => setAdiado(false)}>
           Baixar o Blender…
         </Button>

@@ -1,0 +1,2 @@
+AMD Ryzen 7 5700X 8-Core Processor	CPU
+AMD Radeon RX 9060 XT	HIP

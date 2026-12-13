@@ -1,0 +1,14 @@
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal 0xc0000005 code=0x0 addr=0x24 pc=0x7ff7275bc1f4]
+
+goroutine 1 [running]:
+sync/atomic.(*Bool).Load(...)
+	C:/Program Files/Go/src/sync/atomic/type.go:19
+log.(*Logger).output(0xdb53e27020?, 0x28?, 0x7ff727a825e0?, 0x7ff7274fb11f?)
+	C:/Program Files/Go/src/log/log.go:202 +0x34
+log.(*Logger).Printf(...)
+	C:/Program Files/Go/src/log/log.go:267
+git.blender.org/blender-open-data/launcher/internal.ExitWithError({0x7ff727a825e0?, 0xdb53e3aa30?})
+	C:/Users/blender/Developer/blender-open-data/launcher/internal/application.go:10 +0xa5
+main.main()
+	C:/Users/blender/Developer/blender-open-data/launcher/cmd/benchmark-launcher-cli/main.go:14 +0x35

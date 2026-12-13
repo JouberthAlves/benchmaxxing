@@ -2,7 +2,8 @@
  * v0.12.0: o download e a bateria do Blender em andamento, fora do React (uma tarefa por vez, como o
  * processo principal). A Nova rodada remonta a cada visita: o download continua se a pessoa sai da aba
  * e, na volta, o item mostra o andamento. O fim que a tela ainda não aplicou fica guardado até ela
- * pegar (`esquecerFimRodada`). As contas do andamento são as de blender.ts.
+ * pegar (`esquecerFimRodada`). As contas do andamento são as de blender.ts. v0.12.1: o Blender pronto
+ * (baixado agora ou dito pelo status) vale pra esta abertura do app inteira.
  */
 import { useSyncExternalStore } from 'react';
 import type {
@@ -33,16 +34,23 @@ export interface EstadoTarefaBlender {
   tarefa: TarefaBlender;
   /** O fim do último download (o item mostra o erro, ou que ficou pronto); null depois de "Tentar de novo". */
   fimDownload: FimBaixarBlender | null;
-  /** Um download deu certo desde que o app abriu (o status ainda não sabe dizer se o Blender está baixado). */
-  baixado: boolean;
+  /**
+   * O Blender 4.5.0 e as cenas estão no PC desde que o app abriu: um download deu certo ou (v0.12.1) o
+   * status disse que sim (`marcarBlenderPronto`). Um status de depois que não soube dizer (pedido com o
+   * launcher ocupado, por exemplo com a lista de dispositivos) não desfaz; uma bateria que achou os
+   * arquivos faltando, sim.
+   */
+  pronto: boolean;
   /** A bateria que terminou e a Nova rodada ainda não aplicou (`id` = o da tarefa que rodou). */
   fimRodada: { id: number; fim: FimBlender } | null;
 }
 
-const INICIAL: EstadoTarefaBlender = { tarefa: { tipo: 'livre' }, fimDownload: null, baixado: false, fimRodada: null };
+const INICIAL: EstadoTarefaBlender = { tarefa: { tipo: 'livre' }, fimDownload: null, pronto: false, fimRodada: null };
 
 let estado: EstadoTarefaBlender = INICIAL;
 let proximoId = 1;
+/** v0.12.1: a tarefa em andamento foi descartada ("Recomeçar rodada"): o fim dela, quando vier, não fica. */
+let descartarFim = false;
 const ouvintes = new Set<() => void>();
 
 function mudar(novo: Partial<EstadoTarefaBlender>): void {
@@ -70,7 +78,15 @@ export function useTarefaBlender(): EstadoTarefaBlender {
 export function reiniciarTarefaBlender(): void {
   estado = INICIAL;
   proximoId = 1;
+  descartarFim = false;
   ouvintes.clear();
+}
+
+/** A tarefa que terminou agora foi descartada? Lê e zera (uma tarefa por vez: vale só pra que estava rodando). */
+function fimDescartado(): boolean {
+  const descartado = descartarFim;
+  descartarFim = false;
+  return descartado;
 }
 
 export const ERRO_BAIXAR = 'Não deu pra baixar o Blender. Confira a internet e o espaço no disco e tente de novo.';
@@ -118,7 +134,9 @@ export async function baixarBlender(baixar: (aoProgresso: (p: ProgressoBaixarBle
     fim = { ok: false, erro: ERRO_BAIXAR };
   }
   if (espera) clearTimeout(espera);
-  mudar({ tarefa: { tipo: 'livre' }, fimDownload: fim, baixado: estado.baixado || fim.ok });
+  // v0.12.1: descartado ("Recomeçar rodada"), o fim não vira aviso no item; o pronto vale (o Blender está no PC).
+  const descartado = fimDescartado();
+  mudar({ tarefa: { tipo: 'livre' }, fimDownload: descartado ? null : fim, pronto: estado.pronto || fim.ok });
 }
 
 /** Esquece o fim do download (o item volta ao cartão de preparo, sem o erro). */
@@ -127,8 +145,19 @@ export function esquecerFimDownload(): void {
 }
 
 /**
- * Roda a bateria (o `blenderRodar` da plataforma): a tela cheia abre com o plano e acompanha cada cena.
- * Outra tarefa em andamento: não faz nada. Nunca lança: a falha vira um fim com a falha geral.
+ * v0.12.1: o status disse que o Blender 4.5.0 e as cenas estão no PC (`prontoParaRodar` true). Vale pra
+ * esta abertura do app: a Nova rodada vai direto pro plano e não pergunta o status de novo (pedido com o
+ * launcher ocupado, ele volta sem saber, e o item ofereceria o download à toa).
+ */
+export function marcarBlenderPronto(): void {
+  if (!estado.pronto) mudar({ pronto: true });
+}
+
+/**
+ * Roda a bateria (o `blenderRodar` da plataforma): a tela cheia abre com o plano e acompanha cada cena
+ * (v0.12.1: e as fases dela, aquecendo e renderizando). Outra tarefa em andamento: não faz nada. Nunca
+ * lança: a falha vira um fim com a falha geral. v0.12.1: a falha geral `arquivos-faltando` (o launcher,
+ * o Blender ou as cenas sumiram do PC) desfaz o pronto: o item confere o status de novo e oferece o download.
  */
 export async function rodarBlender(
   rodar: (plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void) => Promise<FimBlender>,
@@ -152,7 +181,14 @@ export async function rodarBlender(
   } catch {
     fim = { cenas: [], cancelado: false, falhaGeral: 'desconhecida', erroGeral: ERRO_RODAR, execucoes: [] };
   }
-  mudar({ tarefa: { tipo: 'livre' }, fimRodada: { id, fim } });
+  const faltaArquivo = fim.falhaGeral === 'arquivos-faltando';
+  // v0.12.1: descartada ("Recomeçar rodada"), o fim não chega à Nova rodada (nem resultado, nem aviso).
+  const descartada = fimDescartado();
+  mudar({
+    tarefa: { tipo: 'livre' },
+    fimRodada: descartada ? null : { id, fim },
+    ...(faltaArquivo ? { pronto: false } : {}),
+  });
 }
 
 /** A Nova rodada aplicou o fim: ele sai daqui (só se ainda é o mesmo). */
@@ -169,4 +205,20 @@ export function cancelarTarefaBlender(cancelar: (() => Promise<void>) | undefine
   if (t.tipo === 'livre' || t.cancelando) return;
   mudar({ tarefa: { ...t, cancelando: true } });
   void cancelar?.().catch(() => undefined);
+}
+
+/**
+ * v0.12.1 ("Recomeçar rodada"): cancela o download ou a bateria em andamento, como o "Cancelar", e o fim
+ * dela, quando a plataforma responder, não vira resultado nem aviso: a rodada recomeçada não herda o
+ * "Download cancelado" nem os avisos da bateria que parou. O fim que já tinha chegado e ninguém aplicou
+ * também sai (`esquecerFimRodada` e o fim do download, como no salvar). O pronto fica: o Blender continua
+ * no PC. Nunca lança.
+ */
+export function descartarTarefaBlender(cancelar: (() => Promise<void>) | undefined): void {
+  if (estado.tarefa.tipo !== 'livre') {
+    descartarFim = true;
+    cancelarTarefaBlender(cancelar);
+  }
+  esquecerFimRodada();
+  esquecerFimDownload();
 }

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { lerSaidaBlender } from '../src/domain/blender/saidaLauncher';
+import { lerSaidaBlender, type FaltaNasListas } from '../src/domain/blender/saidaLauncher';
 import { TEXTO_NAO_LISTADA, TEXTO_PLACA_DESCONHECIDA, type DispositivoListado } from '../src/domain/blender/suporte';
 import {
   TEXTO_IGPU_FORA_DA_BASE,
@@ -20,6 +20,8 @@ import {
   argsBaixarCenas,
   argsBenchmark,
   argsDispositivos,
+  argsListaBlender,
+  argsListaCenas,
   caminhoLauncher,
   conferirNomeGpu,
   conferirPlanoBlender,
@@ -35,6 +37,7 @@ import {
   NOME_ZIP_LAUNCHER,
   registrarCanaisBlender,
   TEMPO_LIMITE_DISPOSITIVOS_MS,
+  TEMPO_LIMITE_LISTA_MS,
   TEMPO_LIMITE_VERSAO_MS,
   textoDaFalha,
   textoDaFalhaLauncher,
@@ -56,10 +59,17 @@ vi.mock('./benchs', async (importOriginal) => {
 });
 
 /*
- * Os canais do desktop (v0.12.0, Parte 4). Tudo aqui é sintético: o launcher, o `tar.exe` e o `fetch`
- * são falsos e respondem como a seção 2 do `_spec/v0.12.0-blender.md` diz (nada roda nem baixa de
- * verdade, e nenhum teste fala com site da Blender).
+ * Os canais do desktop (v0.12.0, Parte 4). O launcher, o `tar.exe` e o `fetch` são falsos (nada roda nem
+ * baixa de verdade, e nenhum teste fala com site da Blender). v0.12.1: o launcher falso responde com as
+ * saídas reais da conferência de 2026-12-12 (`src/domain/blender/fixtures`): as listas, os downloads com
+ * tudo já baixado, o `devices` e o JSON do monster na CPU; o resto (a placa com " (Display)", uma barra de
+ * download andando) vai no mesmo formato e é dito no teste.
  */
+
+/** v0.12.1: uma saída real da conferência (`src/domain/blender/fixtures`). */
+function fixture(nome: string): string {
+  return fs.readFileSync(path.join(import.meta.dirname, '..', 'src', 'domain', 'blender', 'fixtures', nome), 'utf8');
+}
 
 // Rede proibida: um `fetch` de verdade que escapasse de um teste falha na hora.
 beforeAll(() => {
@@ -87,44 +97,72 @@ interface Chamada {
   filho: Falso;
 }
 
-type Resposta = { stdout?: string; stderr?: string; codigo: number | null } | null;
+type Resposta = { stdout?: string; stderr?: string | readonly string[]; codigo: number | null } | null;
 
 const USER_DATA = 'C:\\Users\\Ana\\AppData\\Roaming\\Benchmaxxing';
 const CPU = 'AMD Ryzen 7 5700X 8-Core Processor';
 const PLACA = 'AMD Radeon RX 9060 XT';
-/** Como o launcher imprime a placa que liga o monitor (seção 2 da spec). */
+/**
+ * A placa com " (Display)", como a seção 2 da spec dizia que o launcher imprime a que liga o monitor. Na
+ * conferência a placa veio sem (o `devices` real, `dispositivos.txt`, tem teste próprio): o falso continua
+ * com o sufixo pra conferir que o nome exato da lista é o que vai pro `--device-name`.
+ */
 const PLACA_LAUNCHER = `${PLACA} (Display)`;
 /** O `devices` falso: o processador e a placa, uma linha cada, `nome<TAB>tipo` com CRLF. */
 const DEVICES = `${CPU}\tCPU\r\n${PLACA_LAUNCHER}\tHIP\r\n`;
 
-/** O array que o launcher imprime no stdout com `--json` (sintético, com os campos da seção 2). */
+/** As amostras por minuto e a hora da saída real do monster na CPU (as de toda cena do `jsonCena`). */
+const AMOSTRAS_REAIS = 91.2516230916888;
+const MOMENTO_REAL = '2026-12-12T15:40:30.261928+00:00';
+
+/**
+ * O array que o launcher imprime no stdout com `--json`: a saída real do monster na CPU (conferência de
+ * 2026-12-12) com a cena, o tipo e o dispositivo do pedido.
+ */
 function jsonCena(cena: string, tipo: string, nome: string): string {
-  const item = {
-    timestamp: '2026-12-10T12:00:00',
-    blender_version: { label: VERSAO_BLENDER },
-    scene: { label: cena },
-    device_info: { device_type: tipo, compute_devices: [{ type: tipo, name: nome }], num_cpu_threads: 16 },
-    stats: { samples_per_minute: 112.43 },
-  };
-  return `${JSON.stringify([item], null, 2)}\n`;
+  const dados = JSON.parse(fixture('saida-cpu-monster.txt')) as Record<string, unknown>[];
+  const item = dados[0] ?? {};
+  (item.scene as Record<string, unknown>).label = cena;
+  const info = item.device_info as Record<string, unknown>;
+  info.device_type = tipo;
+  info.compute_devices = [{ type: tipo, name: nome }];
+  return `${JSON.stringify(dados, null, 2)}\n`;
 }
 
-/** O launcher falso: cada comando responde como a seção 2 da spec diz. */
+/** Uma barra no formato que o launcher desenha no stderr (100 colunas, sem quebra de linha). */
+function barra(feitos: number, total: number, velocidade = '3'): string {
+  const inicio = `${feitos} / ${total} [`;
+  const fim = `] ${((feitos / total) * 100).toFixed(2)}% ${velocidade} p/s`;
+  const largura = Math.max(0, 100 - inicio.length - fim.length);
+  const cheio = Math.min(largura, Math.floor((largura * Math.min(feitos, total)) / total));
+  return `${inicio}${cheio > 0 ? `${'-'.repeat(cheio - 1)}>` : ''}${'_'.repeat(largura - cheio)}${fim}`;
+}
+
+/** O stderr de uma cena boa no formato real: as duas linhas das fases e a barra do render (`N / 100`). */
+function stderrCena(cena: string): string {
+  return `Warming up ${cena}\nBenchmarking ${cena}\n${[0, 1, 50, 100, 104].map((n) => barra(n, 100)).join('')}`;
+}
+
+/** O launcher falso: as listas, os downloads (com tudo já baixado) e o JSON saem das saídas reais. */
 function launcherFalso(args: string[]): Resposta {
-  switch (args[0]) {
+  const [comando, , , quarto] = args;
+  switch (comando) {
     case '--version':
-      return { stdout: `benchmark-launcher-cli version ${VERSAO_LAUNCHER_TESTADA}\n`, codigo: 0 };
+      return { stdout: fixture('versao.txt'), codigo: 0 };
     case 'devices':
       return { stdout: DEVICES, codigo: 0 };
     case 'blender':
+      if (args[1] === 'list') return { stdout: fixture('lista-blender.txt'), codigo: 0 };
+      return { stderr: fixture('baixar-blender.stderr.txt'), codigo: 0 };
     case 'scenes':
-      return { stderr: 'Downloading 100%', codigo: 0 };
+      if (quarto === 'list') return { stdout: fixture('lista-cenas.txt'), codigo: 0 };
+      return { stderr: fixture('baixar-cenas.stderr.txt'), codigo: 0 };
     case 'benchmark': {
       const nome = args.includes('--device-name') ? (args[7] ?? '') : CPU;
-      return { stdout: jsonCena(args[1] ?? '', args[5] ?? '', nome), stderr: 'Rendering...', codigo: 0 };
+      return { stdout: jsonCena(args[1] ?? '', args[5] ?? '', nome), stderr: stderrCena(args[1] ?? ''), codigo: 0 };
     }
     default:
-      return { stderr: 'panic: comando desconhecido', codigo: 2 };
+      return { stderr: fixture('erro-argumento-desconhecido.stderr.txt'), codigo: 2 };
   }
 }
 
@@ -136,8 +174,9 @@ function extrairFalso(args: string[], cwd: string): Resposta {
 }
 
 /**
- * Um `spawn` falso que guarda cada chamada e responde sozinho (no próximo tick); `null` deixa o processo
- * aberto (pra cancelar, tempo limite e trava). Padrão: o `tar.exe` extrai e o resto é o launcher falso.
+ * Um `spawn` falso que guarda cada chamada e responde sozinho (no próximo tick; o stderr num pedaço ou em
+ * vários); `null` deixa o processo aberto (pra cancelar, tempo limite e trava). Padrão: o `tar.exe` extrai
+ * e o resto é o launcher falso.
  */
 function spawnFalso(
   responder: (args: string[], n: number, exe: string) => Resposta = (args) => launcherFalso(args),
@@ -150,7 +189,8 @@ function spawnFalso(
     if (r) {
       setTimeout(() => {
         if (r.stdout) filho.stdout.emit('data', Buffer.from(r.stdout));
-        if (r.stderr) filho.stderr.emit('data', Buffer.from(r.stderr));
+        const pedacos = typeof r.stderr === 'string' ? [r.stderr] : (r.stderr ?? []);
+        for (const pedaco of pedacos) if (pedaco) filho.stderr.emit('data', Buffer.from(pedaco));
         filho.emit('close', r.codigo);
       }, 0);
     }
@@ -307,7 +347,7 @@ describe('fimDaBateria (v0.12.0)', () => {
         codigo: falha ? 1 : 0,
         motivo: falha ? 'falhou' : 'ok',
         stdout,
-        stderr: falha ? 'Did not receive Benchmark JSON Data' : 'Rendering...',
+        stderr: falha ? `Warming up ${nome}\nERROR: Did not receive Benchmark JSON Data.\n` : stderrCena(nome),
         inicio: new Date(T0 + de * 1000),
         fim: new Date(T0 + ate * 1000),
       },
@@ -315,7 +355,9 @@ describe('fimDaBateria (v0.12.0)', () => {
   }
 
   it('lê cada cena no processo principal: a medida, a falha do launcher ou a frase do leitor', () => {
-    const monsterCpu = jsonCena('monster', 'CPU', CPU);
+    // O monster na CPU é a saída real da conferência, byte a byte.
+    const monsterCpu = fixture('saida-cpu-monster.txt');
+    expect(jsonCena('monster', 'CPU', CPU)).toBe(monsterCpu);
     const fim = fimDaBateria(
       {
         cenas: [
@@ -334,8 +376,17 @@ describe('fimDaBateria (v0.12.0)', () => {
       PLANO_COMPLETO,
     );
     const lida = lerSaidaBlender(monsterCpu, { cena: 'monster', tipoDispositivo: 'CPU' });
-    if (!lida.ok) throw new Error('a fixture sintética devia ser lida');
+    if (!lida.ok) throw new Error('a saída real devia ser lida');
     expect(fim.cenas[0]).toEqual({ alvo: 'cpu', cena: 'monster', ok: true, medida: lida.cena });
+    expect(lida.cena).toEqual({
+      cena: 'monster',
+      amostrasPorMinuto: AMOSTRAS_REAIS,
+      versaoBlender: VERSAO_BLENDER,
+      tipoDispositivo: 'CPU',
+      dispositivo: CPU,
+      threadsCpu: 16,
+      momento: MOMENTO_REAL,
+    });
     expect(fim.cenas[1]).toEqual({ alvo: 'cpu', cena: 'junkshop', ok: false, falha: 'cena-falhou', erro: textoDaFalha('cena-falhou') });
     expect(fim.cenas[2]).toMatchObject({ alvo: 'cpu', cena: 'classroom', ok: true });
     // O nome da placa sai sem " (Display)", como o leitor normaliza.
@@ -345,12 +396,12 @@ describe('fimDaBateria (v0.12.0)', () => {
       ok: true,
       medida: {
         cena: 'monster',
-        amostrasPorMinuto: 112.43,
+        amostrasPorMinuto: AMOSTRAS_REAIS,
         versaoBlender: VERSAO_BLENDER,
         tipoDispositivo: 'HIP',
         dispositivo: PLACA,
         threadsCpu: 16,
-        momento: '2026-12-10T12:00:00',
+        momento: MOMENTO_REAL,
       },
     });
     expect(fim.cenas[4]).toEqual({ alvo: 'gpu', cena: 'junkshop', ok: false, falha: null, erro: 'O teste rodou em CPU, e não em HIP.' });
@@ -362,7 +413,29 @@ describe('fimDaBateria (v0.12.0)', () => {
     ]);
     expect(fim).toMatchObject({ cancelado: false, falhaGeral: null, erroGeral: null });
     // Nada do stdout nem do stderr cru vai pra tela.
-    expect(JSON.stringify(fim)).not.toMatch(/samples_per_minute|Rendering|Did not receive/);
+    expect(JSON.stringify(fim)).not.toMatch(/samples_per_minute|Warming up|Benchmarking|p\/s|Did not receive/);
+  });
+
+  it('v0.12.1: a placa não encontrada chega com a frase própria (conferir o driver e rodar de novo)', () => {
+    const fim = fimDaBateria(
+      {
+        cenas: [
+          cena('cpu', 'monster', fixture('saida-cpu-monster.txt'), null, 0, 60),
+          cena('gpu', 'monster', '', 'placa-nao-encontrada', 60, 62),
+        ],
+        cancelado: false,
+        falhaGeral: null,
+      },
+      PLANO_COMPLETO,
+    );
+    expect(fim.cenas[1]).toEqual({
+      alvo: 'gpu',
+      cena: 'monster',
+      ok: false,
+      falha: 'placa-nao-encontrada',
+      erro: 'O Blender não encontrou a placa de vídeo escolhida. Confira se o driver da placa está atualizado e rode de novo.',
+    });
+    expect(fim).toMatchObject({ falhaGeral: null, erroGeral: null });
   });
 
   it('falha geral e cancelado chegam com a frase; alvo que não rodou fica sem marca', () => {
@@ -438,13 +511,19 @@ describe('espacoLivreNoDisco (v0.12.0)', () => {
 });
 
 describe('criarCanaisBlender: status (v0.12.0)', () => {
-  it('sem o launcher: nada abre; o espaço livre vem; "pronto" fica null até a conferência', async () => {
+  it('sem o launcher: nada abre; o espaço livre vem; "pronto" fica null (não sei)', async () => {
     const { canais, proc } = canaisDeTeste({ existe: () => false, espacoLivre: async () => 123 });
-    expect(await canais.status()).toEqual({ launcher: false, versaoLauncher: null, prontoParaRodar: null, espacoLivreBytes: 123 });
+    expect(await canais.status()).toEqual({
+      launcher: false,
+      versaoLauncher: null,
+      prontoParaRodar: null,
+      falta: null,
+      espacoLivreBytes: 123,
+    });
     expect(proc.chamadas).toHaveLength(0);
   });
 
-  it('com o launcher: o --version roda uma vez por abertura do app, no exe da pasta fixa, sem shell', async () => {
+  it('com o launcher: o --version roda uma vez por abertura do app; v0.12.1: as listas, a cada status; no exe da pasta fixa, sem shell', async () => {
     const vistos: string[] = [];
     const { canais, proc } = canaisDeTeste({
       existe: (c) => {
@@ -453,12 +532,86 @@ describe('criarCanaisBlender: status (v0.12.0)', () => {
       },
     });
     const exe = caminhoLauncher(USER_DATA);
-    const pronto = { launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: null, espacoLivreBytes: 50_000_000_000 };
+    // As listas reais da conferência: o 4.5.0 e as 3 cenas com 0 (tudo baixado, nada faltando).
+    const pronto = {
+      launcher: true,
+      versaoLauncher: VERSAO_LAUNCHER_TESTADA,
+      prontoParaRodar: true,
+      falta: { blender: false, cenas: false },
+      espacoLivreBytes: 50_000_000_000,
+    };
     expect(await canais.status()).toEqual(pronto);
     expect(await canais.status()).toEqual(pronto);
-    expect(proc.chamadas.map((c) => [c.exe, c.args])).toEqual([[exe, ['--version']]]);
-    expect(proc.chamadas[0]?.opcoes).toMatchObject({ shell: false, windowsHide: true });
+    expect(proc.chamadas.map((c) => [c.exe, c.args])).toEqual([
+      [exe, ['--version']],
+      [exe, argsListaBlender()],
+      [exe, argsListaCenas()],
+      [exe, argsListaBlender()],
+      [exe, argsListaCenas()],
+    ]);
+    for (const c of proc.chamadas) expect(c.opcoes).toMatchObject({ shell: false, windowsHide: true });
     expect(new Set(vistos)).toEqual(new Set([exe]));
+  });
+
+  it('v0.12.1: o "pronto" e o que falta pelas listas: falta o Blender ou uma cena → false; lista que falha ou não dá pra ler → null', async () => {
+    // As listas reais com o que falta (bytes inventados: na conferência estava tudo baixado).
+    const faltaBlender = fixture('lista-blender.txt').replace('4.5.0\t0', '4.5.0\t399946398');
+    const faltaCena = fixture('lista-cenas.txt').replace('classroom\t0', 'classroom\t352488041');
+    // O download que parou nas cenas: o `blender list` real (o 4.5.0 com 0) e o junkshop e o classroom
+    // faltando, com os tamanhos das barras reais do `scenes … download`.
+    const parouNasCenas = 'monster\t0\njunkshop\t76502876\nclassroom\t352488041\n';
+    const soBlender: FaltaNasListas = { blender: true, cenas: false };
+    const soCenas: FaltaNasListas = { blender: false, cenas: true };
+    const casos: [string, (args: string[]) => Resposta, boolean | null, FaltaNasListas | null][] = [
+      ['falta o Blender', (args) => (args[1] === 'list' ? { stdout: faltaBlender, codigo: 0 } : launcherFalso(args)), false, soBlender],
+      ['falta uma cena', (args) => (args[3] === 'list' ? { stdout: faltaCena, codigo: 0 } : launcherFalso(args)), false, soCenas],
+      ['parou nas cenas', (args) => (args[3] === 'list' ? { stdout: parouNasCenas, codigo: 0 } : launcherFalso(args)), false, soCenas],
+      ['blender list sem o 4.5.0', (args) => (args[1] === 'list' ? { stdout: '5.3.0\t425299259\n', codigo: 0 } : launcherFalso(args)), null, null],
+      ['scenes list ilegível', (args) => (args[3] === 'list' ? { stdout: 'monster 0\n', codigo: 0 } : launcherFalso(args)), null, null],
+      ['blender list falhou', (args) => (args[1] === 'list' ? { stderr: 'dial tcp: no such host', codigo: 1 } : launcherFalso(args)), null, null],
+      ['scenes list falhou', (args) => (args[3] === 'list' ? { stdout: fixture('lista-cenas.txt'), codigo: 1 } : launcherFalso(args)), null, null],
+    ];
+    for (const [caso, responder, pronto, falta] of casos) {
+      const { canais } = canaisDeTeste({}, responder);
+      expect(await canais.status(), caso).toEqual({
+        launcher: true,
+        versaoLauncher: VERSAO_LAUNCHER_TESTADA,
+        prontoParaRodar: pronto,
+        falta,
+        espacoLivreBytes: 50_000_000_000,
+      });
+    }
+    expect(fixture('baixar-cenas.stderr.txt')).toContain('0 / 76502876 [');
+    expect(fixture('baixar-cenas.stderr.txt')).toContain('0 / 352488041 [');
+    // A primeira lista falhou: a segunda nem abre, e a falha fica no log (sem caminho nem peça).
+    const { canais, proc, log } = canaisDeTeste({}, (args) =>
+      args[1] === 'list' ? { stderr: 'dial tcp: no such host', codigo: 1 } : launcherFalso(args),
+    );
+    await canais.status();
+    expect(proc.chamadas.map((c) => c.args)).toEqual([['--version'], argsListaBlender()]);
+    expect(log).toEqual(['blender: a lista do que já está baixado falhou (sem-internet)']);
+  });
+
+  it('v0.12.1: sem a versão (o --version falhou), as listas nem abrem', async () => {
+    const { canais, proc } = canaisDeTeste({}, (args) =>
+      args[0] === '--version' ? { stderr: 'dial tcp: no such host', codigo: 1 } : launcherFalso(args),
+    );
+    expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: null, prontoParaRodar: null });
+    expect(proc.chamadas.map((c) => c.args)).toEqual([['--version']]);
+  });
+
+  it('v0.12.1: lista presa passa do tempo curto e o "pronto" fica null', async () => {
+    const { canais, proc, matar } = canaisDeTeste({}, (args) => (args[3] === 'list' ? null : launcherFalso(args)));
+    const real = globalThis.setTimeout;
+    // O tempo limite da lista vira 5 ms (o resto, como pedido).
+    globalThis.setTimeout = ((fn: () => void, ms?: number) => real(fn, ms === TEMPO_LIMITE_LISTA_MS ? 5 : ms)) as typeof setTimeout;
+    try {
+      expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: null });
+    } finally {
+      globalThis.setTimeout = real;
+    }
+    expect(matar).toHaveBeenCalledTimes(1);
+    expect(matar.mock.calls[0]?.[0]).toBe(proc.chamadas[2]?.filho);
   });
 
   it('pedidos ao mesmo tempo esperam o mesmo --version; versão que não veio não fica guardada', async () => {
@@ -482,8 +635,9 @@ describe('criarCanaisBlender: status (v0.12.0)', () => {
     expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, espacoLivreBytes: null });
   });
 
-  it('tempos limite: o do --version no status e o do devices na lista', async () => {
+  it('tempos limite: o do --version e (v0.12.1) o das duas listas no status, e o do devices na lista', async () => {
     expect(TEMPO_LIMITE_DISPOSITIVOS_MS).toBe(120_000);
+    expect(TEMPO_LIMITE_LISTA_MS).toBe(30_000);
     const { canais } = canaisDeTeste();
     const doStatus: number[] = [];
     const daLista: number[] = [];
@@ -501,6 +655,7 @@ describe('criarCanaisBlender: status (v0.12.0)', () => {
       globalThis.setTimeout = real;
     }
     expect(doStatus).toContain(TEMPO_LIMITE_VERSAO_MS);
+    expect(doStatus.filter((ms) => ms === TEMPO_LIMITE_LISTA_MS)).toHaveLength(2);
     expect(daLista).toContain(TEMPO_LIMITE_DISPOSITIVOS_MS);
   });
 });
@@ -510,8 +665,37 @@ describe('criarCanaisBlender: download (v0.12.0)', () => {
     const { canais, proc } = canaisDeTeste();
     const avisos: ProgressoBaixarBlender[] = [];
     expect(await canais.baixar((p) => avisos.push(p))).toEqual({ ok: true });
-    expect(proc.chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsBaixarCenas()]);
+    // v0.12.1: o scenes list antes das cenas (o tamanho de cada uma, pra medir a etapa inteira).
+    expect(proc.chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsListaCenas(), argsBaixarCenas()]);
+    // Os downloads reais com tudo já baixado: nenhuma barra anda, então nenhum aviso de bytes.
     expect(avisos).toEqual([{ etapa: 'blender' }, { etapa: 'cenas' }]);
+  });
+
+  it('v0.12.1: os bytes do Blender e da etapa inteira das cenas, lidos da barra do stderr (montada no formato real)', async () => {
+    const BLENDER = 399_946_398;
+    // Tamanhos inventados das cenas (na conferência a lista dizia 0 pra todas).
+    const MONSTER = 68_394_083;
+    const CLASSROOM = 352_488_041;
+    const { canais } = canaisDeTeste({}, (args) => {
+      if (args[0] === 'blender') return { stderr: [barra(1_000, BLENDER, '5242880'), barra(BLENDER, BLENDER, '5242880')], codigo: 0 };
+      if (args[3] === 'list') return { stdout: `monster\t${MONSTER}\njunkshop\t0\nclassroom\t${CLASSROOM}\n`, codigo: 0 };
+      if (args[0] === 'scenes') {
+        const local = 'Scene already available locally: junkshop\n';
+        return { stderr: [barra(MONSTER, MONSTER), local, barra(0, 76_502_876), barra(7_000, CLASSROOM)], codigo: 0 };
+      }
+      return launcherFalso(args);
+    });
+    const avisos: ProgressoBaixarBlender[] = [];
+    expect(await canais.baixar((p) => avisos.push(p))).toEqual({ ok: true });
+    // A primeira de cada etapa sai na hora; a que o intervalo segurou sai no fim da etapa.
+    expect(avisos).toEqual([
+      { etapa: 'blender' },
+      { etapa: 'blender', bytes: 1_000, total: BLENDER },
+      { etapa: 'blender', bytes: BLENDER, total: BLENDER },
+      { etapa: 'cenas' },
+      { etapa: 'cenas', bytes: MONSTER, total: MONSTER + CLASSROOM },
+      { etapa: 'cenas', bytes: MONSTER + 7_000, total: MONSTER + CLASSROOM },
+    ]);
   });
 
   it('sem o launcher: baixa o zip, extrai, confere a versão e segue; o status depois não abre o launcher', async () => {
@@ -542,16 +726,18 @@ describe('criarCanaisBlender: download (v0.12.0)', () => {
         ['D:\\Win\\System32\\tar.exe', ['-xf', NOME_ZIP_LAUNCHER]],
         [exe, ['--version']],
         [exe, argsBaixarBlender()],
+        [exe, argsListaCenas()],
         [exe, argsBaixarCenas()],
       ]);
-      // O download já conferiu a versão: o status não abre o launcher de novo.
+      // O download já conferiu a versão: o status não roda o --version de novo (v0.12.1: só as listas).
       expect(await canais.status()).toEqual({
         launcher: true,
         versaoLauncher: VERSAO_LAUNCHER_TESTADA,
-        prontoParaRodar: null,
+        prontoParaRodar: true,
+        falta: { blender: false, cenas: false },
         espacoLivreBytes: 1,
       });
-      expect(proc.chamadas).toHaveLength(4);
+      expect(proc.chamadas.slice(5).map((c) => c.args)).toEqual([argsListaBlender(), argsListaCenas()]);
     });
   });
 
@@ -610,14 +796,33 @@ describe('criarCanaisBlender: uma execução por vez (v0.12.0)', () => {
       erroGeral: ERRO_BLENDER_OCUPADO,
       execucoes: [],
     });
-    // O status responde sem abrir o launcher (a versão fica pra depois).
-    expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: null });
+    // O status responde sem abrir o launcher (a versão fica pra depois; v0.12.1: as listas também, e o
+    // "pronto" e o que falta saem null).
+    expect(await canais.status()).toEqual({
+      launcher: true,
+      versaoLauncher: null,
+      prontoParaRodar: null,
+      falta: null,
+      espacoLivreBytes: 50_000_000_000,
+    });
     expect(proc.chamadas).toHaveLength(1);
 
-    // O download do Blender termina, as cenas baixam e a trava solta.
+    // O download do Blender termina, a lista e as cenas rodam e a trava solta.
     proc.chamadas[0]?.filho.emit('close', 0);
     expect(await download).toEqual({ ok: true });
+    expect(proc.chamadas.map((c) => c.args)).toEqual([argsBaixarBlender(), argsListaCenas(), argsBaixarCenas()]);
     expect((await canais.rodar(SO_CPU, nada)).cenas.map((c) => c.ok)).toEqual([true, true, true]);
+  });
+
+  it('v0.12.1: com a bateria rodando, o status não abre as listas (o "pronto" sai null) e a versão guardada vem', async () => {
+    const { canais, proc } = canaisDeTeste({}, (args) => (args[0] === 'benchmark' ? null : launcherFalso(args)));
+    expect(await canais.status()).toMatchObject({ versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: true });
+    const fim = canais.rodar(SO_CPU, nada);
+    await vi.waitFor(() => expect(proc.chamadas).toHaveLength(4));
+    expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: null });
+    expect(proc.chamadas.map((c) => c.args[0])).toEqual(['--version', 'blender', 'scenes', 'benchmark']);
+    canais.cancelar();
+    expect((await fim).cancelado).toBe(true);
   });
 
   it('o status cede o lugar: quem chega pra rodar cancela o --version e espera ele fechar', async () => {
@@ -627,9 +832,28 @@ describe('criarCanaisBlender: uma execução por vez (v0.12.0)', () => {
     const fim = await canais.rodar(SO_CPU, nada);
     expect(matar).toHaveBeenCalledTimes(1);
     expect(matar.mock.calls[0]?.[0]).toBe(proc.chamadas[0]?.filho);
-    expect(await status).toMatchObject({ launcher: true, versaoLauncher: null });
+    expect(await status).toMatchObject({ launcher: true, versaoLauncher: null, prontoParaRodar: null });
     expect(fim.cenas.map((c) => c.ok)).toEqual([true, true, true]);
     expect(proc.chamadas.map((c) => c.args[0])).toEqual(['--version', 'benchmark', 'benchmark', 'benchmark']);
+  });
+
+  it('v0.12.1: o status cede o lugar no meio das listas: a lista é cancelada, a segunda nem abre, e nada vai pro log', async () => {
+    const { canais, proc, matar, log } = canaisDeTeste({}, (args) => (args[0] === 'blender' && args[1] === 'list' ? null : launcherFalso(args)));
+    const status = canais.status();
+    await vi.waitFor(() => expect(proc.chamadas).toHaveLength(2));
+    const fim = await canais.rodar(SO_CPU, nada);
+    expect(matar).toHaveBeenCalledTimes(1);
+    expect(matar.mock.calls[0]?.[0]).toBe(proc.chamadas[1]?.filho);
+    expect(await status).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: null });
+    expect(fim.cenas.map((c) => c.ok)).toEqual([true, true, true]);
+    expect(proc.chamadas.map((c) => c.args.slice(0, 2))).toEqual([
+      ['--version'],
+      ['blender', 'list'],
+      ['benchmark', 'monster'],
+      ['benchmark', 'junkshop'],
+      ['benchmark', 'classroom'],
+    ]);
+    expect(log.some((l) => l.includes('lista do que já está baixado'))).toBe(false);
   });
 });
 
@@ -677,6 +901,34 @@ describe('criarCanaisBlender: dispositivos (v0.12.0)', () => {
     expect(proc.chamadas.filter((c) => c.args[0] === 'devices')).toHaveLength(2);
   });
 
+  it('v0.12.1: o devices real da conferência (a placa sem " (Display)"): achada pelo nome do perfil, e o nome exato vai pro --device-name', async () => {
+    const real = fixture('dispositivos.txt');
+    expect(real).toBe('AMD Ryzen 7 5700X 8-Core Processor\tCPU\nAMD Radeon RX 9060 XT\tHIP\n');
+    const { canais, proc } = canaisDeTeste({}, (args) => (args[0] === 'devices' ? { stdout: real, codigo: 0 } : launcherFalso(args)));
+    const placa = { nome: PLACA, tipo: 'HIP', nomeLauncher: PLACA };
+    expect(await canais.dispositivos('Radeon RX 9060 XT 16 GB')).toEqual({
+      ok: true,
+      lista: [{ nome: CPU, tipo: 'CPU', nomeLauncher: CPU }, placa],
+      escolha: { ok: true, dispositivo: placa },
+    });
+    const fim = await canais.rodar({ cpu: false, gpu: { tipo: 'HIP', nome: PLACA } }, nada);
+    expect(fim.cenas.map((c) => c.ok)).toEqual([true, true, true]);
+    // Os argumentos que a conferência rodou com a placa de verdade.
+    expect(proc.chamadas[1]?.args).toEqual([
+      'benchmark',
+      'monster',
+      '--blender-version',
+      '4.5.0',
+      '--device-type',
+      'HIP',
+      '--device-name',
+      'AMD Radeon RX 9060 XT',
+      '--json',
+      '--verbosity',
+      '1',
+    ]);
+  });
+
   it('a falha do launcher vira a frase; a lista é cortada no teto', async () => {
     const semInternet = canaisDeTeste({}, () => ({ stderr: 'error communicating with server', codigo: 1 }));
     expect(await semInternet.canais.dispositivos(PLACA)).toEqual({ ok: false, erro: textoDaFalha('sem-internet') });
@@ -708,11 +960,11 @@ describe('criarCanaisBlender: bateria (v0.12.0)', () => {
     expect((await canais.rodar({ cpu: false, gpu: { tipo: 'HIP', nome: PLACA } }, nada)).cenas).toHaveLength(3);
   });
 
-  it('CPU → GPU, progresso repassado, cada cena lida aqui; a resposta não leva o stdout cru', async () => {
+  it('CPU → GPU, progresso repassado (v0.12.1: com as fases), cada cena lida aqui; a resposta não leva o stdout cru', async () => {
+    // O junkshop na CPU morre logo depois de aquecer (as mensagens no formato do erro real).
+    const morreu = 'Warming up junkshop\nERROR: An unexpected error occurred.\nERROR: Did not receive Benchmark JSON Data.\n';
     const { canais, proc } = canaisDeTeste({}, (args) =>
-      args[0] === 'benchmark' && args[1] === 'junkshop' && args[5] === 'CPU'
-        ? { stderr: 'Did not receive Benchmark JSON Data', codigo: 1 }
-        : launcherFalso(args),
+      args[0] === 'benchmark' && args[1] === 'junkshop' && args[5] === 'CPU' ? { stderr: morreu, codigo: 1 } : launcherFalso(args),
     );
     await canais.dispositivos(PLACA);
     const avisos: ProgressoBlender[] = [];
@@ -725,8 +977,14 @@ describe('criarCanaisBlender: bateria (v0.12.0)', () => {
       argsBenchmark('junkshop', 'HIP', PLACA_LAUNCHER),
       argsBenchmark('classroom', 'HIP', PLACA_LAUNCHER),
     ]);
-    expect(avisos).toHaveLength(12);
-    expect(avisos[3]).toEqual({ alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'falhou' });
+    // 5 cenas boas com 4 avisos (começou, aquecendo, renderizando, terminou) e o junkshop com 3.
+    expect(avisos).toHaveLength(23);
+    expect(avisos.filter((p) => p.cena === 'junkshop' && p.alvo === 'cpu')).toEqual([
+      { alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'comecou' },
+      { alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'comecou', fase: 'aquecendo' },
+      { alvo: 'cpu', cena: 'junkshop', indice: 2, total: 6, estado: 'falhou' },
+    ]);
+    expect(avisos.slice(0, 3).map((p) => p.fase ?? null)).toEqual([null, 'aquecendo', 'renderizando']);
     // O fim de cada cena leva a cena lida aqui (a tela cheia mostra as amostras antes do fim).
     expect(avisos.at(-1)).toEqual({
       alvo: 'gpu',
@@ -736,16 +994,16 @@ describe('criarCanaisBlender: bateria (v0.12.0)', () => {
       estado: 'terminou',
       medida: {
         cena: 'classroom',
-        amostrasPorMinuto: 112.43,
+        amostrasPorMinuto: AMOSTRAS_REAIS,
         versaoBlender: VERSAO_BLENDER,
         tipoDispositivo: 'HIP',
         dispositivo: PLACA,
         threadsCpu: 16,
-        momento: '2026-12-10T12:00:00',
+        momento: MOMENTO_REAL,
       },
     });
-    expect(avisos[1]?.medida).toMatchObject({ cena: 'monster', tipoDispositivo: 'CPU', dispositivo: CPU });
-    expect(JSON.stringify(avisos)).not.toMatch(/samples_per_minute|Rendering|Did not receive/);
+    expect(avisos[3]?.medida).toMatchObject({ cena: 'monster', tipoDispositivo: 'CPU', dispositivo: CPU });
+    expect(JSON.stringify(avisos)).not.toMatch(/samples_per_minute|Warming up|Benchmarking|p\/s|Did not receive/);
     expect(fim.cenas.map((c) => `${c.alvo}:${c.cena}:${c.ok ? 'ok' : c.falha}`)).toEqual([
       'cpu:monster:ok',
       'cpu:junkshop:cena-falhou',
@@ -756,11 +1014,43 @@ describe('criarCanaisBlender: bateria (v0.12.0)', () => {
     ]);
     expect(fim.cenas[1]).toEqual({ alvo: 'cpu', cena: 'junkshop', ok: false, falha: 'cena-falhou', erro: textoDaFalha('cena-falhou') });
     const placa = fim.cenas[3];
-    expect(placa?.ok && placa.medida).toMatchObject({ tipoDispositivo: 'HIP', dispositivo: PLACA, amostrasPorMinuto: 112.43 });
+    expect(placa?.ok && placa.medida).toMatchObject({ tipoDispositivo: 'HIP', dispositivo: PLACA, amostrasPorMinuto: AMOSTRAS_REAIS });
     expect(fim.execucoes.map((e) => e.alvo)).toEqual(['cpu', 'gpu']);
     for (const e of fim.execucoes) expect(Date.parse(e.fim)).toBeGreaterThanOrEqual(Date.parse(e.inicio));
     expect(fim).toMatchObject({ cancelado: false, falhaGeral: null, erroGeral: null });
-    expect(JSON.stringify(fim)).not.toMatch(/samples_per_minute|Rendering|Did not receive/);
+    expect(JSON.stringify(fim)).not.toMatch(/samples_per_minute|Warming up|Benchmarking|p\/s|Did not receive/);
+  });
+
+  it('v0.12.1: a placa que o Blender não acha (o erro real) chega com a frase própria; as cenas da CPU valem', async () => {
+    // O erro real é do monster; nas outras cenas, o mesmo texto com o nome da cena da vez.
+    const erroReal = fixture('erro-placa-inexistente.stderr.txt');
+    const { canais } = canaisDeTeste({}, (args) =>
+      args[0] === 'benchmark' && args[5] === 'HIP' ? { stderr: erroReal.replace('monster', args[1] ?? ''), codigo: 1 } : launcherFalso(args),
+    );
+    await canais.dispositivos(PLACA);
+    const avisos: ProgressoBlender[] = [];
+    const fim = await canais.rodar(PLANO_COMPLETO, (p) => avisos.push(p));
+    expect(fim.cenas.map((c) => `${c.alvo}:${c.cena}:${c.ok ? 'ok' : c.falha}`)).toEqual([
+      'cpu:monster:ok',
+      'cpu:junkshop:ok',
+      'cpu:classroom:ok',
+      'gpu:monster:placa-nao-encontrada',
+      'gpu:junkshop:placa-nao-encontrada',
+      'gpu:classroom:placa-nao-encontrada',
+    ]);
+    expect(fim.cenas[3]).toEqual({
+      alvo: 'gpu',
+      cena: 'monster',
+      ok: false,
+      falha: 'placa-nao-encontrada',
+      erro: textoDaFalha('placa-nao-encontrada'),
+    });
+    expect(fim).toMatchObject({ cancelado: false, falhaGeral: null, erroGeral: null });
+    expect(avisos.filter((p) => p.alvo === 'gpu' && p.cena === 'monster').map((p) => `${p.estado}:${p.fase ?? '-'}`)).toEqual([
+      'comecou:-',
+      'comecou:aquecendo',
+      'falhou:-',
+    ]);
   });
 
   it('cena presa passa do tempo e segue pra próxima, matando a árvore dela', async () => {
@@ -894,6 +1184,7 @@ describe('registrarCanaisBlender: os canais no ipcMain (v0.12.0)', () => {
       launcher: false,
       versaoLauncher: null,
       prontoParaRodar: null,
+      falta: null,
       espacoLivreBytes: 7,
     });
   });
@@ -910,8 +1201,13 @@ describe('registrarCanaisBlender: os canais no ipcMain (v0.12.0)', () => {
     const rodou = eventoFalso();
     const fim = (await chamar(CANAIS.blenderRodar, rodou, SO_CPU)) as FimBlender;
     expect(fim.cenas.map((c) => c.ok)).toEqual([true, true, true]);
-    expect(rodou.enviados.map((e) => e.canal)).toEqual(Array<string>(6).fill(CANAIS.blenderProgresso));
-    expect(rodou.enviados[0]?.dado).toEqual({ alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' });
+    // v0.12.1: 4 avisos por cena (começou, aquecendo, renderizando, terminou).
+    expect(rodou.enviados.map((e) => e.canal)).toEqual(Array<string>(12).fill(CANAIS.blenderProgresso));
+    expect(rodou.enviados.slice(0, 3).map((e) => e.dado)).toEqual([
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou' },
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou', fase: 'aquecendo' },
+      { alvo: 'cpu', cena: 'monster', indice: 1, total: 3, estado: 'comecou', fase: 'renderizando' },
+    ]);
     expect(rodou.enviados.at(-1)?.dado).toEqual({
       alvo: 'cpu',
       cena: 'classroom',
@@ -920,12 +1216,12 @@ describe('registrarCanaisBlender: os canais no ipcMain (v0.12.0)', () => {
       estado: 'terminou',
       medida: {
         cena: 'classroom',
-        amostrasPorMinuto: 112.43,
+        amostrasPorMinuto: AMOSTRAS_REAIS,
         versaoBlender: VERSAO_BLENDER,
         tipoDispositivo: 'CPU',
         dispositivo: CPU,
         threadsCpu: 16,
-        momento: '2026-12-10T12:00:00',
+        momento: MOMENTO_REAL,
       },
     });
 
@@ -1005,12 +1301,21 @@ describe('criarCanaisBlender: o fluxo inteiro (v0.12.0)', () => {
       });
       expect(await canais.status()).toMatchObject({ launcher: false });
       expect(await canais.baixar(nada)).toEqual({ ok: true });
-      expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA });
+      expect(await canais.status()).toMatchObject({ launcher: true, versaoLauncher: VERSAO_LAUNCHER_TESTADA, prontoParaRodar: true });
       expect(await canais.dispositivos('Radeon RX 9060 XT 16 GB')).toMatchObject({ ok: true, escolha: { ok: true } });
       const fim = await canais.rodar(PLANO_COMPLETO, nada);
       expect(fim.cenas.every((c) => c.ok)).toBe(true);
-      // tar, --version, Blender, cenas, devices e as 6 cenas.
-      expect(proc.chamadas).toHaveLength(11);
+      // tar, --version, o Blender, a lista e as cenas (download), as duas listas do status (v0.12.1), o
+      // devices e as 6 cenas.
+      expect(proc.chamadas).toHaveLength(14);
+      expect(proc.chamadas.slice(2, 8).map((c) => c.args)).toEqual([
+        argsBaixarBlender(),
+        argsListaCenas(),
+        argsBaixarCenas(),
+        argsListaBlender(),
+        argsListaCenas(),
+        argsDispositivos(),
+      ]);
       for (const c of proc.chamadas) {
         expect(c.opcoes.shell).toBe(false);
         for (const a of c.args) expect(a).not.toMatch(/submit|authenticate/i);
