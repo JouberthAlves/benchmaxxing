@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testesFaltandoNaBateria } from '../data/derivados';
+import { rodadasExemplo } from '../data/exemplo';
 import { montarResultado, valoresDoResultado } from './blender/resultado';
 import { trechosDaBateriaBlender } from './blender/trechos';
 import { BENCH_BLENDER, type CenaBlender, type CenaMedida, type ResultadoBlender } from './blender/tipos';
@@ -18,11 +19,13 @@ import {
   LIMITE_RODADA_BYTES,
   medicaoCompleta,
   montarRodada,
+  nomePadraoRodada,
+  rodadaNosLimites,
   testeFeito,
   type EntradaRodada,
   type EstadoBlender,
 } from './rodada';
-import type { JogoAcompanhado, MedicaoJogo, PontoSerie, SpecsPerfil, TrechoBateria } from './tipos';
+import type { JogoAcompanhado, MedicaoJogo, PontoSerie, Rodada, SpecsPerfil, TrechoBateria } from './tipos';
 
 const cyberpunk: JogoAcompanhado = {
   id: 'cyberpunk-2077',
@@ -1051,5 +1054,70 @@ describe('execucoesDoBlender (v0.12.0)', () => {
       { teste: 'blender-cpu', inicio: 120, fim: 330, confianca: 'alta' },
       { teste: 'blender-gpu', inicio: 335, fim: 420, confianca: 'alta' },
     ]);
+  });
+});
+
+describe('nomePadraoRodada (v0.13.0: o nome vazio não repete um que já existe)', () => {
+  it('sem exclusão, a conta de sempre', () => {
+    expect(nomePadraoRodada(0)).toBe('Rodada 1');
+    expect(nomePadraoRodada(2, ['Rodada 1', 'Rodada 2'])).toBe('Rodada 3');
+    expect(nomePadraoRodada(2, ['Rodada base', 'Depois da pasta'])).toBe('Rodada 3');
+  });
+
+  it('depois de excluir uma rodada, passa do maior "Rodada K" salvo', () => {
+    expect(nomePadraoRodada(1, ['Rodada 2'])).toBe('Rodada 3');
+    expect(nomePadraoRodada(2, ['Rodada 1', 'Rodada 3'])).toBe('Rodada 4');
+    expect(nomePadraoRodada(1, ['  rodada 2 · BIOS nova '])).toBe('Rodada 3');
+    expect(nomePadraoRodada(1, ['Rodada 20x'])).toBe('Rodada 21');
+  });
+
+  it('o montarRodada usa os nomes salvos', () => {
+    expect(montarRodada(entrada({ quantasSalvas: 1, nomesSalvos: ['Rodada 2'] })).nome).toBe('Rodada 3');
+    expect(montarRodada(entrada({ quantasSalvas: 2, nomesSalvos: ['Rodada base', 'Rodada 2'] })).nome).toBe('Rodada 3');
+  });
+});
+
+describe('rodadaNosLimites (v0.13.0: o rodadas:salvar recusa o que os campos não deixam digitar)', () => {
+  const base = (): Rodada => structuredClone(conferirRodada(montarRodada(entrada({ pecas: rodadasExemplo[0]?.pecas })))!);
+
+  it('aceita a rodada montada e as rodadas de exemplo', () => {
+    expect(rodadaNosLimites(base())).toBe(true);
+    for (const r of rodadasExemplo) expect(rodadaNosLimites(r)).toBe(true);
+  });
+
+  it('recusa pontuação negativa ou absurda', () => {
+    const r = base();
+    r.resultados[1]!.valores.single = -5;
+    expect(rodadaNosLimites(r)).toBe(false);
+    r.resultados[1]!.valores.single = 1e300;
+    expect(rodadaNosLimites(r)).toBe(false);
+    r.resultados[1]!.valores.single = 9_999_999;
+    expect(rodadaNosLimites(r)).toBe(true);
+  });
+
+  it('no HWiNFO, aceita sensor negativo e recusa o absurdo', () => {
+    const r = base();
+    r.resultados[0]!.valores.tempMaxCpu = -40;
+    expect(rodadaNosLimites(r)).toBe(true);
+    r.resultados[0]!.valores.tempMaxCpu = -1e9;
+    expect(rodadaNosLimites(r)).toBe(false);
+  });
+
+  it('recusa temperatura ambiente e FPS fora dos limites', () => {
+    const r = base();
+    r.condicoes.ambienteC = -500;
+    expect(rodadaNosLimites(r)).toBe(false);
+    r.condicoes.ambienteC = 9_999_999.5;
+    expect(rodadaNosLimites(r)).toBe(false);
+    r.condicoes.ambienteC = 24;
+    expect(rodadaNosLimites(r)).toBe(true);
+    r.jogos![0]!.fpsMedio = -1;
+    expect(rodadaNosLimites(r)).toBe(false);
+  });
+
+  it('recusa peças fora dos limites do perfil', () => {
+    const r = base();
+    r.pecas!.ram.gb = 1e300;
+    expect(rodadaNosLimites(r)).toBe(false);
   });
 });

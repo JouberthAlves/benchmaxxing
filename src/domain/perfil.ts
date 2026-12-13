@@ -4,7 +4,7 @@
  * entra nada de DOM nem de Electron.
  */
 import { iniciaisCompletas } from './iniciais';
-import { ehResolucao } from './jogos';
+import { ehResolucao, JOGOS_CONHECIDOS, MAX_JOGOS, MAX_NOME_JOGO, MAX_TRECHO } from './jogos';
 import { ehIdTema } from './temas';
 import type { Armazenamento, IdPreparacao, Peca, Perfil, Preparacao, SpecsPerfil, TipoBateria } from './tipos';
 
@@ -145,6 +145,88 @@ export function ehSpecsPerfil(specs: unknown): specs is SpecsPerfil {
     ehListaDensa(specs.armazenamento) &&
     specs.armazenamento.every(ehDisco) &&
     ehFonte(specs.fonte)
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* v0.13.0: limites ao salvar (processo principal)                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v0.13.0: os limites que os campos já impõem, conferidos de novo no `perfil:salvar` e no
+ * `rodadas:salvar` (quem chama a ponte direto, sem o formulário). Só no caminho de salvar: o `ehPerfil`
+ * e o `ehSpecsPerfil` também guardam a leitura e continuam como estão. Os números copiam os de
+ * `pecas.ts` (`WATTS_MIN`, `WATTS_MAX`, `LIMITES_RAM`), que não entra aqui pra não trazer a base de
+ * peças pro processo principal; o teste confere que são os mesmos.
+ */
+export const LIMITES_PERFIL = {
+  /** Nome de peça, de disco, da certificação e cada detalhe (os nomes lidos do Windows vão até 200). */
+  texto: 200,
+  /** Chaves de `detalhes` numa peça. */
+  detalhes: 20,
+  wattsMin: 100,
+  wattsMax: 2000,
+  ramGb: { min: 1, max: 2048 },
+  /**
+   * v0.13.0: só o teto do campo. Embaixo vale qualquer inteiro positivo (0 = velocidade não lida do PC),
+   * porque a leitura do Windows copia o ConfiguredClockSpeed como vem, e SMBIOS antigo dá o clock e não
+   * os MT/s (DDR3-1333 lida como 667). Recusar isso travava todo perfil:salvar e rodadas:salvar no PC.
+   */
+  ramMhzMax: 12000,
+  /** v0.13.0: mais folgado que os 16 pentes do campo: estação de trabalho e servidor leem mais que isso. */
+  ramModulos: { min: 1, max: 64 },
+  discoGbMax: 9_999_999,
+  /** v0.13.0: os 50 do "+ Outro jogo" (`MAX_JOGOS`) mais os chips dos jogos conhecidos, ligados depois. */
+  jogos: MAX_JOGOS + JOGOS_CONHECIDOS.length,
+  idJogo: 80,
+  preset: 60,
+} as const;
+
+function inteiroEntre(n: number, min: number, max: number): boolean {
+  return Number.isInteger(n) && n >= min && n <= max;
+}
+
+function textoCurto(t: string): boolean {
+  return t.length <= LIMITES_PERFIL.texto;
+}
+
+function pecaNosLimites(p: Peca, tipo: Peca['tipo']): boolean {
+  const detalhes = Object.values(p.detalhes);
+  return p.tipo === tipo && textoCurto(p.nome) && detalhes.length <= LIMITES_PERFIL.detalhes && detalhes.every(textoCurto);
+}
+
+/** v0.13.0: as peças (do perfil ou gravadas na rodada) nos limites dos campos. Quem chama já conferiu a forma. */
+export function specsNosLimites(s: SpecsPerfil): boolean {
+  const L = LIMITES_PERFIL;
+  const { ram, fonte } = s;
+  return (
+    pecaNosLimites(s.cpu, 'cpu') &&
+    pecaNosLimites(s.gpu, 'gpu') &&
+    (s.placa === null || pecaNosLimites(s.placa, 'placa')) &&
+    inteiroEntre(ram.gb, L.ramGb.min, L.ramGb.max) &&
+    inteiroEntre(ram.modulos, L.ramModulos.min, L.ramModulos.max) &&
+    inteiroEntre(ram.mhz, 0, L.ramMhzMax) &&
+    (fonte === null || (inteiroEntre(fonte.watts, L.wattsMin, L.wattsMax) && textoCurto(fonte.certificacao))) &&
+    s.armazenamento.every((d) => textoCurto(d.nome) && inteiroEntre(d.gb, 0, L.discoGbMax))
+  );
+}
+
+/**
+ * v0.13.0: o perfil inteiro nos limites dos campos: as peças (`specsNosLimites`) e os jogos (até 57, id
+ * até 80, nome até 60, trecho até 80, preset até 60). Quem chama já conferiu a forma (`migrarPerfil`).
+ */
+export function perfilNosLimites(p: Perfil): boolean {
+  const L = LIMITES_PERFIL;
+  return (
+    specsNosLimites(p.specs) &&
+    p.jogos.length <= L.jogos &&
+    p.jogos.every(
+      (j) =>
+        j.id.length <= L.idJogo &&
+        j.nome.length <= MAX_NOME_JOGO &&
+        j.trecho.length <= MAX_TRECHO &&
+        j.preset.length <= L.preset,
+    )
   );
 }
 

@@ -14,6 +14,23 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [0.13.0] - 2026-12-13
+
+Acabamento: a Bateria de testes passou no app inteiro, nos 7 temas, e o que ela achou foi corrigido. O relatório está em [`docs/bateria-0.13.md`](docs/bateria-0.13.md).
+
+### Corrigido
+- **Ponto decimal:** os campos de número aceitam o ponto, como o CPU-Z e o CrystalDiskMark mostram (559.6 não vira mais 5596), e colar "1.234,5" funciona.
+- Formulários: cada campo com erro diz o que falta e o foco vai pro primeiro campo errado; o nome digitado em "+ Outro jogo" não se perde mais.
+- Versão de navegador: com o app aberto em duas abas, uma não apaga mais as rodadas nem o perfil da outra.
+- O nome padrão da rodada não repete depois de excluir uma ("Rodada 2" duas vezes).
+- O app de desktop recusa perfil e rodada com valores absurdos mesmo sem passar pelo formulário.
+- Teclado e leitor de tela: os diálogos devolvem o foco a quem os abriu, escolher ou remover peça e ligar ou desligar jogo não perdem o foco, a lista de abas não troca de tela só com as setas, os botões "Ver nota" têm o nome que aparece, e o painel do FPS estimado não lê a tabela inteira a cada clique.
+- Contraste: o cabeçalho do Ranking na Cerejeira, as artes da Natureza e do Mangá em cima de texto, os nomes dos trechos do log, o vermelho do Mangá e o interruptor do Padrão passam de 4,5:1 (3:1 nos controles).
+- Telas estreitas (375 px): a coluna de abas vira uma barra rolável, nada rola pro lado, o diálogo de jogos cabe na tela e as artes somem.
+- Alvos de toque maiores nos botões, abas, opções e interruptores.
+- PDF: texto comprido sem espaço quebra a linha em vez de sair da folha.
+- App de desktop: Ctrl + / - / 0 e Ctrl + roda dão zoom; o launcher do Blender só roda se o arquivo for o original (SHA-256 conferido) e vier do site oficial.
+
 ## [0.12.1] - 2026-12-13
 
 A bateria Blender conferida com o launcher de verdade, e um jeito de recomeçar a Nova rodada.
@@ -268,7 +285,8 @@ Nada muda na tela. Esta versão arruma a casa antes do app de desktop.
 - Nota por peça (0 a 10.000) com pesos provisórios, ranking com 15 builds, FPS estimado em faixas, checklist de rodada válida e gráfico de temperatura.
 - Movimento de placar: a pontuação rola até assentar e a sua linha sobe no placar.
 
-[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...HEAD
+[Não lançado]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/JouberthAlves/benchmaxxing/compare/v0.10.0...v0.11.0

@@ -12,6 +12,7 @@ import { perfilDaBoasVindas, preparacaoAbreSozinha } from './domain/perfil';
 import { temaDoPerfil } from './domain/temas';
 import type { Perfil } from './domain/tipos';
 import { NavegacaoContexto, type Aba, type ParametrosNav } from './navegacao';
+import { CONSULTA_ESTREITA, novaRodadaPedePreparacao, proximaAba, rolagemParaMostrar } from './navegacaoAbas';
 import { criarPlataformaElectron } from './platform/electron';
 import { criarPlataformaNavegador } from './platform/navegador';
 import { PerfilContexto, type PerfilValor } from './perfil';
@@ -42,6 +43,20 @@ const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'configuracoes', rotulo: 'Configurações' },
 ];
 
+/** Se a consulta de mídia vale agora (e atualiza quando muda). */
+function useMidia(consulta: string): boolean {
+  const [vale, setVale] = useState(() => window.matchMedia?.(consulta).matches ?? false);
+  useEffect(() => {
+    const m = window.matchMedia?.(consulta);
+    if (!m) return;
+    const mudou = () => setVale(m.matches);
+    mudou();
+    m.addEventListener('change', mudou);
+    return () => m.removeEventListener('change', mudou);
+  }, [consulta]);
+  return vale;
+}
+
 export function App() {
   // No desktop o preload expõe window.benchmaxxing (perfil no SQLite); no navegador ela não existe.
   const plataforma = useMemo(
@@ -54,6 +69,10 @@ export function App() {
   const [aba, setAba] = useState<Aba>('ranking');
   const [parametros, setParametros] = useState<ParametrosNav>({});
   const [visita, setVisita] = useState(0);
+  // v0.13.0: a aba aberta pelas setas. Só o painel muda: a "Preparar a bateria" troca a tela inteira e por
+  // isso não abre no foco (WCAG 3.2.1); abre no clique, no Enter ou no Espaço (navegacaoAbas.ts).
+  const [porSeta, setPorSeta] = useState(false);
+  const estreita = useMidia(CONSULTA_ESTREITA);
   // Perfil do usuário (v0.4.0). null = ainda lendo da plataforma.
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const perfilRef = useRef<Perfil>(perfilExemplo);
@@ -80,8 +99,9 @@ export function App() {
   const painelRef = useRef<HTMLDivElement>(null);
   const focarPainel = useRef(false);
 
-  const ativar = useCallback((nova: Aba, novosParametros: ParametrosNav = {}) => {
+  const ativar = useCallback((nova: Aba, novosParametros: ParametrosNav = {}, seta = false) => {
     setAba(nova);
+    setPorSeta(seta);
     setParametros(novosParametros);
     setVisita((v) => v + 1);
     setAvisoTeste('');
@@ -109,6 +129,24 @@ export function App() {
       vivo = false;
     };
   }, [plataforma]);
+
+  // v0.13.0: outra aba do navegador gravou: relê o perfil e as rodadas, pra esta aba não seguir com a
+  // cópia velha (base da mescla no salvarPerfil e o "Rodada N" padrão). O ouvinte da plataforma foi
+  // registrado antes, ao criá-la, então a leitura aqui já vem nova.
+  const recarregarDados = dados.recarregar;
+  useEffect(() => {
+    if (plataforma.tipo !== 'navegador') return;
+    const aoMudarEmOutraAba = () => {
+      void recarregarDados();
+      void plataforma.lerPerfil().then((lido) => {
+        const p = lido ?? perfilExemplo;
+        perfilRef.current = p;
+        setPerfil(p);
+      });
+    };
+    window.addEventListener('storage', aoMudarEmOutraAba);
+    return () => window.removeEventListener('storage', aoMudarEmOutraAba);
+  }, [plataforma, recarregarDados]);
 
   const atualizarPerfil = useCallback<PerfilValor['atualizarPerfil']>(
     (mudar) => {
@@ -161,31 +199,24 @@ export function App() {
     }
   }, [visita]);
 
+  // v0.13.0: na barra das telas estreitas (que rola pro lado), a aba aberta fica à vista.
+  useEffect(() => {
+    const el = abasRef.current[ABAS.findIndex((a) => a.id === aba)];
+    const faixa = el?.parentElement;
+    if (!el || !faixa || faixa.scrollWidth <= faixa.clientWidth) return;
+    const item = el.getBoundingClientRect();
+    const caixa = faixa.getBoundingClientRect();
+    const delta = rolagemParaMostrar({ esquerda: item.left, direita: item.right }, { esquerda: caixa.left, direita: caixa.right });
+    if (delta !== 0) faixa.scrollLeft += delta;
+  }, [aba, estreita]);
+
   function aoTeclarAba(e: KeyboardEvent<HTMLButtonElement>, indice: number) {
-    const total = ABAS.length;
-    let proximo: number;
-    switch (e.key) {
-      case 'ArrowDown':
-      case 'ArrowRight':
-        proximo = (indice + 1) % total;
-        break;
-      case 'ArrowUp':
-      case 'ArrowLeft':
-        proximo = (indice - 1 + total) % total;
-        break;
-      case 'Home':
-        proximo = 0;
-        break;
-      case 'End':
-        proximo = total - 1;
-        break;
-      default:
-        return;
-    }
+    const proximo = proximaAba(indice, e.key, ABAS.length);
+    if (proximo === null) return;
     e.preventDefault();
     const alvo = ABAS[proximo];
     if (!alvo) return;
-    if (alvo.id !== aba) ativar(alvo.id);
+    if (alvo.id !== aba) ativar(alvo.id, {}, true);
     abasRef.current[proximo]?.focus();
   }
 
@@ -302,7 +333,7 @@ export function App() {
 
   // Antes da primeira rodada (nenhuma rodada salva, preparação não concluída), a Nova rodada abre na preparação.
   const prepararAntesDaPrimeira = preparacaoAbreSozinha({
-    naNovaRodada: aba === 'nova-rodada',
+    naNovaRodada: novaRodadaPedePreparacao(aba, porSeta),
     carregando: dados.carregando,
     rodadasSalvas: dados.rodadas.length,
     preparacao: perfil.preparacao,
@@ -341,7 +372,12 @@ export function App() {
                 <div className="logo">
                   <Logo tema={tema} tamanho="barra" />
                 </div>
-                <div className="abas" role="tablist" aria-orientation="vertical" aria-label="Telas">
+                <div
+                  className="abas"
+                  role="tablist"
+                  aria-orientation={estreita ? 'horizontal' : 'vertical'}
+                  aria-label="Telas"
+                >
                   {ABAS.map((a, i) => {
                     const ativa = a.id === aba;
                     return (
@@ -358,7 +394,10 @@ export function App() {
                         aria-controls={ativa ? `painel-${a.id}` : undefined}
                         tabIndex={ativa ? 0 : -1}
                         onClick={() => {
+                          // Clique, Enter ou Espaço: na aba que as setas abriram, vale como escolha (a
+                          // preparação pode abrir).
                           if (!ativa) ativar(a.id);
+                          else if (porSeta) setPorSeta(false);
                         }}
                         onKeyDown={(e) => aoTeclarAba(e, i)}
                       >

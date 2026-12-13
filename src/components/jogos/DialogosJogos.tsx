@@ -13,7 +13,7 @@ import {
 import type { JogoAcompanhado } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
 import { ConfirmarPararDialogo } from './ConfirmarParar';
-import { EscolhaJogos } from './EscolhaJogos';
+import { EscolhaJogos, type EscolhaJogosAlca } from './EscolhaJogos';
 
 /** "+ Acompanhar outro jogo": o mesmo formulário do passo 3 da boas-vindas, num Dialog; grava no perfil. */
 export function AcompanharJogoDialogo({
@@ -27,6 +27,8 @@ export function AcompanharJogoDialogo({
   const { perfil, atualizarPerfil } = usePerfil();
   const [aberto, setAberto] = useState(false);
   const [rascunho, setRascunho] = useState<JogoAcompanhado[]>(perfil.jogos);
+  // v0.13.0: o "Salvar jogos" leva também o nome digitado em "+ Outro jogo" e não adicionado.
+  const escolhaRef = useRef<EscolhaJogosAlca>(null);
 
   return (
     <Dialog
@@ -50,6 +52,7 @@ export function AcompanharJogoDialogo({
           </DialogDescription>
         </DialogHeader>
         <EscolhaJogos
+          ref={escolhaRef}
           jogos={rascunho}
           aoMudar={setRascunho}
           confirmarDesligar={new Set(perfil.jogos.map((j) => j.id))}
@@ -63,7 +66,9 @@ export function AcompanharJogoDialogo({
           <Button
             type="button"
             onClick={() => {
-              atualizarPerfil((p) => ({ ...p, jogos: rascunho }));
+              const jogos = escolhaRef.current ? escolhaRef.current.jogosParaSalvar() : rascunho;
+              if (!jogos) return;
+              atualizarPerfil((p) => ({ ...p, jogos }));
               setAberto(false);
             }}
           >

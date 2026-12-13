@@ -223,3 +223,10 @@
 .jogo-nota {
   font-size: 0.8125rem;
 }
+
+/* v0.13.0: com toque ou em tela estreita, o chip tem 44 px de altura (alvo de toque). */
+@media (pointer: coarse), (max-width: 760px) {
+  .chip {
+    min-height: 44px;
+  }
+}

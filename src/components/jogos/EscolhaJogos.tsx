@@ -1,21 +1,20 @@
-import { useId, useState } from 'react';
+import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoSelect, CampoTexto } from '../Campo';
 import { useDados } from '../../dados';
 import {
   ehResolucao,
   idDoJogo,
-  idNovoJogo,
   JOGOS_CONHECIDOS,
   MAX_NOME_JOGO,
   MAX_TRECHO,
-  mesmoNome,
   presetsPara,
   RESOLUCOES_JOGO,
   sugerirJogo,
 } from '../../domain/jogos';
-import type { JogoAcompanhado, Rodada } from '../../domain/tipos';
+import type { JogoAcompanhado } from '../../domain/tipos';
 import { ConfirmarPararDialogo } from './ConfirmarParar';
+import { jogosParaSalvar, novoOutroJogo } from './outroJogo';
 import './jogos.css';
 
 interface Props {
@@ -26,11 +25,17 @@ interface Props {
    * "Parar de acompanhar" (no diálogo de jogos). Sem isso (boas-vindas), desliga direto.
    */
   confirmarDesligar?: ReadonlySet<string>;
+  /** v0.13.0: o "Salvar jogos" e o "Concluir" pedem a lista por aqui (ver EscolhaJogosAlca). */
+  ref?: Ref<EscolhaJogosAlca>;
 }
 
-/** Jogos medidos em alguma rodada (inclusive os que não são mais acompanhados): id e nome guardado. */
-function jogosMedidos(rodadas: readonly Rodada[]): { id: string; nome: string }[] {
-  return rodadas.flatMap((r) => (r.jogos ?? []).map((m) => ({ id: m.jogoId, nome: m.nome })));
+/** v0.13.0: o que o diálogo de jogos e a boas-vindas pedem antes de gravar. */
+export interface EscolhaJogosAlca {
+  /**
+   * A lista a gravar, com o nome digitado em "+ Outro jogo" (e ainda não adicionado) já dentro. null
+   * se esse nome não vale: o erro aparece no campo e o foco vai pra ele.
+   */
+  jogosParaSalvar(): JogoAcompanhado[] | null;
 }
 
 /**
@@ -38,8 +43,14 @@ function jogosMedidos(rodadas: readonly Rodada[]): { id: string; nome: string }[
  * e, para cada jogo escolhido, resolução, preset e trecho (já sugeridos). Usado no passo 3 da
  * boas-vindas e no diálogo "+ Acompanhar outro jogo".
  */
-export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
+export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar, ref }: Props) {
   const id = useId();
+  const idOutroNome = `${id}-outro-nome`;
+  // v0.13.0: o "+ Outro jogo" (sempre montado) e os chips: pra onde o foco vai quando o campo fecha,
+  // um chip sai ou a confirmação de "Parar de acompanhar" fecha (sem isso, cai no body).
+  const outroRef = useRef<HTMLButtonElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const idDaConfirmacao = useRef<string | null>(null);
   // O perfil é sempre real: o jogo já medido se procura nas rodadas salvas, mesmo com a chave de exemplo.
   const { rodadas } = useDados();
   const [outroAberto, setOutroAberto] = useState(false);
@@ -52,8 +63,14 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
   const extras = jogos.filter((j) => !idsConhecidos.has(j.id));
 
   function desligar(jogo: JogoAcompanhado) {
-    if (confirmarDesligar?.has(jogo.id)) setDesligando(jogo);
-    else aoMudar(jogos.filter((j) => j.id !== jogo.id));
+    if (confirmarDesligar?.has(jogo.id)) {
+      idDaConfirmacao.current = jogo.id;
+      setDesligando(jogo);
+      return;
+    }
+    // O chip de um jogo do "+ Outro jogo" some junto: o foco vai antes pro "+ Outro jogo".
+    if (!idsConhecidos.has(jogo.id)) outroRef.current?.focus();
+    aoMudar(jogos.filter((j) => j.id !== jogo.id));
   }
 
   function alternar(nome: string) {
@@ -68,40 +85,48 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
   }
 
   function adicionarOutro() {
-    const nome = outroNome.trim().replace(/\s+/g, ' ');
-    if (!nome) {
-      setErroOutro('Digite o nome do jogo.');
+    const novo = novoOutroJogo(outroNome, jogos, rodadas);
+    if (typeof novo === 'string') {
+      setErroOutro(novo);
       return;
     }
-    // Repetido só quando o nome já existe (sem diferença de maiúsculas), não quando o id coincide.
-    if (JOGOS_CONHECIDOS.some((j) => mesmoNome(j.nome, nome))) {
-      setErroOutro('Esse jogo já está na lista: é só ligar o chip dele.');
-      return;
-    }
-    if (jogos.some((j) => mesmoNome(j.nome, nome))) {
-      setErroOutro('Esse jogo já está na lista.');
-      return;
-    }
-    // Voltou a acompanhar um jogo que já foi medido: usa o mesmo id, pra comparação seguir.
-    const medidos = jogosMedidos(rodadas);
-    const antigo = medidos.find((m) => mesmoNome(m.nome, nome) && !escolhidos.has(m.id));
-    const ocupados = new Set([...escolhidos, ...idsConhecidos, ...medidos.map((m) => m.id)]);
-    aoMudar([...jogos, sugerirJogo(nome, antigo?.id ?? idNovoJogo(nome, ocupados))]);
+    aoMudar([...jogos, novo]);
     setOutroNome('');
     setErroOutro(undefined);
     setOutroAberto(false);
+    // v0.13.0: o campo some com o foco nele: o foco vai pro "+ Outro jogo" (não pro body nem pro diálogo).
+    outroRef.current?.focus();
   }
+
+  // v0.13.0: "Salvar jogos" e "Concluir" levam o nome digitado e não adicionado; se ele não vale, o
+  // erro aparece no campo e nada é gravado (antes o nome sumia sem aviso).
+  useImperativeHandle(ref, () => ({
+    jogosParaSalvar() {
+      const r = jogosParaSalvar(outroAberto ? outroNome : null, jogos, rodadas);
+      if ('jogos' in r) return r.jogos;
+      setErroOutro(r.erro);
+      document.getElementById(idOutroNome)?.focus();
+      return null;
+    },
+  }));
 
   return (
     <div className="escolha-jogos">
-      <div className="chips" role="group" aria-labelledby={`${id}-chips`}>
+      <div className="chips" role="group" aria-labelledby={`${id}-chips`} ref={chipsRef}>
         <span className="sr-only" id={`${id}-chips`}>
           Jogos que você quer acompanhar
         </span>
         {JOGOS_CONHECIDOS.map((j) => {
           const ligado = escolhidos.has(idDoJogo(j.nome));
           return (
-            <button key={j.nome} type="button" className="chip" aria-pressed={ligado} onClick={() => alternar(j.nome)}>
+            <button
+              key={j.nome}
+              type="button"
+              className="chip"
+              aria-pressed={ligado}
+              data-jogo={idDoJogo(j.nome)}
+              onClick={() => alternar(j.nome)}
+            >
               {j.nome}
             </button>
           );
@@ -112,12 +137,14 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
             type="button"
             className="chip"
             aria-pressed
+            data-jogo={j.id}
             onClick={() => desligar(j)}
           >
             {j.nome}
           </button>
         ))}
         <button
+          ref={outroRef}
           type="button"
           className="chip chip--acao"
           aria-expanded={outroAberto}
@@ -140,6 +167,7 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
           }}
         >
           <CampoTexto
+            idControle={idOutroNome}
             rotulo="Nome do jogo"
             valor={outroNome}
             aoMudar={(v) => {
@@ -209,6 +237,14 @@ export function EscolhaJogos({ jogos, aoMudar, confirmarDesligar }: Props) {
           aoConfirmar={() => {
             aoMudar(jogos.filter((j) => j.id !== desligando.id));
             setDesligando(null);
+          }}
+          aoFecharFoco={(e) => {
+            // v0.13.0: sem gatilho, o Radix deixaria o foco no body (e o diálogo de jogos, aberto por
+            // baixo, perderia a armadilha de foco). Volta pro chip; se ele saiu (jogo do "+ Outro
+            // jogo" confirmado), vai pro "+ Outro jogo".
+            e.preventDefault();
+            const chip = chipsRef.current?.querySelector<HTMLElement>(`[data-jogo="${CSS.escape(idDaConfirmacao.current ?? '')}"]`);
+            (chip ?? outroRef.current)?.focus();
           }}
         />
       ) : null}

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,7 +21,10 @@ import {
   caminhoZipLauncher,
   classificarFalha,
   comandoExtrair,
+  conferirLauncher,
+  ehEnderecoDoLauncher,
   executarLauncher,
+  HOST_LAUNCHER,
   INTERVALO_PROGRESSO_MS,
   LIMITE_STDERR,
   LIMITE_STDOUT_PADRAO,
@@ -31,6 +35,7 @@ import {
   pastaLauncher,
   prepararBlender,
   rodarBateriaBlender,
+  SHA256_LAUNCHER,
   TEMPO_LIMITE_CENA_MS,
   TEMPO_LIMITE_DOWNLOAD_MS,
   TEMPO_LIMITE_EXTRAIR_MS,
@@ -44,6 +49,7 @@ import {
   type BytesDoDownload,
   type FalhaBlender,
   type FalhaLauncher,
+  type OpcoesBaixarLauncher,
   type ProgressoBlender,
   type ProgressoDownload,
   type SaidaLauncher,
@@ -1474,14 +1480,37 @@ function resposta(pedacos: readonly Uint8Array[] = ZIP_FALSO, init: ResponseInit
   return new Response(corpo(pedacos, pendurar), { status: 200, headers: { 'content-length': String(tamanho) }, ...init });
 }
 
-/** Um `fetch` falso que guarda cada chamada e devolve o que `responder` der. */
+/**
+ * Um `fetch` falso que guarda cada chamada e devolve o que `responder` der. A `Response` montada aqui não
+ * tem endereço (`url` vazio): ganha o pedido, como o `fetch` de verdade sem redirecionamento (v0.13.0: o
+ * endereço final é conferido). Uma `Response` que já tem `url` fica com ele.
+ */
 function fetchFalso(responder: (init: RequestInit | undefined) => Response | Promise<Response>) {
   const chamadas: { url: string; init: RequestInit | undefined }[] = [];
   const f = ((url: string | URL | Request, init?: RequestInit) => {
     chamadas.push({ url: String(url), init });
-    return Promise.resolve().then(() => responder(init));
+    return Promise.resolve()
+      .then(() => responder(init))
+      .then((r) => (r.url === '' ? comEndereco(r, String(url)) : r));
   }) as typeof fetch;
   return { fetch: f, chamadas };
+}
+
+/** A resposta com o endereço final dado (o `url` da `Response` é só leitura). */
+function comEndereco(r: Response, url: string): Response {
+  Object.defineProperty(r, 'url', { value: url });
+  return r;
+}
+
+/** v0.13.0: o SHA-256 do exe que o `tar` falso escreve (`extrairFalso`). */
+const SHA_EXE_FALSO = createHash('sha256').update('exe falso').digest('hex');
+
+/**
+ * O `baixarLauncher` dos testes: o exe falso não é o oficial, então a conferência é a de verdade (lê o
+ * arquivo e calcula o SHA-256) contra o hash dele.
+ */
+function baixar(userData: string, o: OpcoesBaixarLauncher = {}) {
+  return baixarLauncher(userData, { conferir: (exe) => conferirLauncher(exe, SHA_EXE_FALSO), ...o });
 }
 
 type RespostaProcesso = { stdout?: string; stderr?: string; codigo: number | null } | null;
@@ -1582,12 +1611,115 @@ describe('baixarLauncher: constantes e caminhos', () => {
       'versao-diferente',
       'launcher-desatualizado',
       'launcher-nao-abriu',
+      'origem',
+      'integridade',
     ];
     const textos = todas.map(textoDaFalhaLauncher);
     for (const t of textos) expect(t).toMatch(/^[A-ZÀ-Ú].*\.$/);
     expect(new Set(textos).size).toBe(todas.length);
     expect(textoDaFalhaLauncher('launcher-desatualizado')).toBe(textoDaFalha('launcher-desatualizado'));
     expect(textoDaFalhaLauncher('versao-diferente')).toContain('3.3.0');
+  });
+});
+
+describe('baixarLauncher: origem e integridade (v0.13.0)', () => {
+  it('o SHA-256 fixo do exe 3.3.0 e o host do download', () => {
+    expect(SHA256_LAUNCHER).toBe('9d01636a9f9cf2386289bc4ab0cf1be9cd88b65097f0664066d519a197aee236');
+    expect(HOST_LAUNCHER).toBe('download.blender.org');
+    expect(new URL(URL_LAUNCHER).hostname).toBe(HOST_LAUNCHER);
+    expect(ehEnderecoDoLauncher(URL_LAUNCHER)).toBe(true);
+  });
+
+  it('endereço final: só https no download.blender.org, sem credencial nem porta', () => {
+    expect(ehEnderecoDoLauncher('https://download.blender.org/outra/pasta/launcher.zip')).toBe(true);
+    expect(ehEnderecoDoLauncher('https://DOWNLOAD.blender.org/x.zip')).toBe(true);
+    for (const url of [
+      'http://download.blender.org/release/x.zip',
+      'https://mirror.exemplo.com/release/x.zip',
+      'https://download.blender.org.exemplo.com/x.zip',
+      'https://exemplo.com/download.blender.org/x.zip',
+      'https://user:senha@download.blender.org/x.zip',
+      'https://download.blender.org:8443/x.zip',
+      'ftp://download.blender.org/x.zip',
+      '',
+      'não é endereço',
+      undefined,
+    ]) {
+      expect(ehEnderecoDoLauncher(url)).toBe(false);
+    }
+  });
+
+  it('conferirLauncher lê o arquivo (nada roda): oficial, diferente ou ilegível', async () => {
+    await comUserData(async (pasta) => {
+      const exe = path.join(pasta, NOME_LAUNCHER);
+      fs.writeFileSync(exe, 'exe falso');
+      expect(await conferirLauncher(exe, SHA_EXE_FALSO)).toBe('oficial');
+      expect(await conferirLauncher(exe, SHA_EXE_FALSO.toUpperCase())).toBe('oficial');
+      // O padrão é o hash fixo do 3.3.0: outros bytes não passam.
+      expect(await conferirLauncher(exe)).toBe('diferente');
+      expect(await conferirLauncher(path.join(pasta, 'nao-existe.exe'))).toBe('ilegivel');
+      expect(await conferirLauncher(pasta)).toBe('ilegivel');
+    });
+  });
+
+  it('redirecionado pra fora (http ou outro host): origem, sem gravar nada nem abrir o tar', async () => {
+    for (const final of ['http://download.blender.org/release/x.zip', 'https://mirror.exemplo.com/evil.zip']) {
+      await comUserData(async (userData) => {
+        const proc = spawnDownload();
+        const progresso: ProgressoDownload[] = [];
+        const r = await baixar(userData, {
+          fetch: fetchFalso(() => comEndereco(resposta(), final)).fetch,
+          spawn: proc.spawn,
+          aoProgresso: (p) => progresso.push(p),
+        });
+        expect(r).toEqual({ ok: false, falha: 'origem' });
+        expect(proc.chamadas).toHaveLength(0);
+        expect(progresso).toEqual([]);
+        expect(conteudo(userData)).toEqual([]);
+      });
+    }
+  });
+
+  it('redirecionado dentro do download.blender.org por https: segue', async () => {
+    await comUserData(async (userData) => {
+      const r = await baixar(userData, {
+        fetch: fetchFalso(() => comEndereco(resposta(), 'https://download.blender.org/outro/launcher.zip')).fetch,
+        spawn: spawnDownload().spawn,
+      });
+      expect(r).toEqual({ ok: true, exe: caminhoLauncher(userData) });
+    });
+  });
+
+  it('exe extraído que não é o oficial: integridade, sem rodar o --version, e o que o zip trouxe é apagado', async () => {
+    await comUserData(async (userData) => {
+      fs.mkdirSync(pastaLauncher(userData), { recursive: true });
+      fs.writeFileSync(path.join(pastaLauncher(userData), 'ja-estava.txt'), 'antigo');
+      const proc = spawnDownload();
+      // Sem `conferir`: o padrão, pelo SHA256_LAUNCHER (o exe falso não bate).
+      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      expect(r).toEqual({ ok: false, falha: 'integridade' });
+      expect(proc.chamadas.map((c) => c.args)).toEqual([['-xf', NOME_ZIP_LAUNCHER]]);
+      expect(conteudo(userData)).toEqual(['ja-estava.txt']);
+    });
+  });
+
+  it('exe extraído que não dá pra ler (antivírus): launcher-nao-abriu, sem rodar o --version', async () => {
+    await comUserData(async (userData) => {
+      const proc = spawnDownload();
+      const vistos: string[] = [];
+      const r = await baixar(userData, {
+        fetch: fetchFalso(() => resposta()).fetch,
+        spawn: proc.spawn,
+        conferir: async (exe) => {
+          vistos.push(exe);
+          return 'ilegivel';
+        },
+      });
+      expect(r).toEqual({ ok: false, falha: 'launcher-nao-abriu' });
+      expect(vistos).toEqual([caminhoLauncher(userData)]);
+      expect(proc.chamadas).toHaveLength(1);
+      expect(conteudo(userData)).toEqual([]);
+    });
   });
 });
 
@@ -1598,7 +1730,7 @@ describe('baixarLauncher', () => {
       const proc = spawnDownload();
       const progresso: ProgressoDownload[] = [];
       const abertos: unknown[] = [];
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: rede.fetch,
         spawn: proc.spawn,
         raizDoSistema: RAIZ_WINDOWS,
@@ -1646,7 +1778,7 @@ describe('baixarLauncher', () => {
       }) as typeof setTimeout;
       let r;
       try {
-        r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload().spawn });
+        r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload().spawn });
       } finally {
         globalThis.setTimeout = real;
       }
@@ -1660,7 +1792,7 @@ describe('baixarLauncher', () => {
         return real(fn, ms);
       }) as typeof setTimeout;
       try {
-        await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload().spawn, timeoutMs: 1234 });
+        await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload().spawn, timeoutMs: 1234 });
       } finally {
         globalThis.setTimeout = real;
       }
@@ -1672,7 +1804,7 @@ describe('baixarLauncher', () => {
   it('resposta HTTP de erro: http, sem tar, sem sobrar nada', async () => {
     await comUserData(async (userData) => {
       const proc = spawnDownload();
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta([Uint8Array.from([1])], { status: 404 })).fetch,
         spawn: proc.spawn,
       });
@@ -1684,7 +1816,7 @@ describe('baixarLauncher', () => {
 
   it('resposta vazia: http', async () => {
     await comUserData(async (userData) => {
-      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta([])).fetch, spawn: spawnDownload().spawn });
+      const r = await baixar(userData, { fetch: fetchFalso(() => resposta([])).fetch, spawn: spawnDownload().spawn });
       expect(r).toEqual({ ok: false, falha: 'http' });
       expect(conteudo(userData)).toEqual([]);
     });
@@ -1692,14 +1824,14 @@ describe('baixarLauncher', () => {
 
   it('sem internet (o fetch falha) ou download cortado no meio: sem-internet, sem sobrar o zip', async () => {
     await comUserData(async (userData) => {
-      const caiu = await baixarLauncher(userData, {
+      const caiu = await baixar(userData, {
         fetch: fetchFalso(() => Promise.reject(new TypeError('fetch failed'))).fetch,
         spawn: spawnDownload().spawn,
       });
       expect(caiu).toEqual({ ok: false, falha: 'sem-internet' });
 
       // O servidor anunciou 1.000 bytes e mandou 10.
-      const cortado = await baixarLauncher(userData, {
+      const cortado = await baixar(userData, {
         fetch: fetchFalso(() => resposta(ZIP_FALSO, { headers: { 'content-length': '1000' } })).fetch,
         spawn: spawnDownload().spawn,
       });
@@ -1713,7 +1845,7 @@ describe('baixarLauncher', () => {
           else c.error(new TypeError('terminated'));
         },
       });
-      const caiuNoMeio = await baixarLauncher(userData, {
+      const caiuNoMeio = await baixar(userData, {
         fetch: fetchFalso(() => new Response(quebrado, { status: 200 })).fetch,
         spawn: spawnDownload().spawn,
       });
@@ -1725,7 +1857,7 @@ describe('baixarLauncher', () => {
   it('sem Content-Length: progresso com total null, e baixa do mesmo jeito', async () => {
     await comUserData(async (userData) => {
       const progresso: ProgressoDownload[] = [];
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => new Response(corpo(ZIP_FALSO), { status: 200 })).fetch,
         spawn: spawnDownload().spawn,
         aoProgresso: (p) => progresso.push(p),
@@ -1741,7 +1873,7 @@ describe('baixarLauncher', () => {
   it('arquivo anunciado maior que o limite: grande-demais, sem ler o corpo', async () => {
     await comUserData(async (userData) => {
       const progresso: ProgressoDownload[] = [];
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta(ZIP_FALSO, { headers: { 'content-length': String(LIMITE_ZIP_LAUNCHER + 1) } })).fetch,
         spawn: spawnDownload().spawn,
         aoProgresso: (p) => progresso.push(p),
@@ -1769,7 +1901,7 @@ describe('baixarLauncher', () => {
         },
       });
       const proc = spawnDownload();
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => new Response(enorme, { status: 200 })).fetch,
         spawn: proc.spawn,
       });
@@ -1786,7 +1918,7 @@ describe('baixarLauncher', () => {
     for (const headers of [{ 'content-length': '3', 'content-encoding': 'gzip' }, { 'content-length': 'abc' }]) {
       await comUserData(async (userData) => {
         const progresso: ProgressoDownload[] = [];
-        const r = await baixarLauncher(userData, {
+        const r = await baixar(userData, {
           fetch: fetchFalso(() => new Response(corpo(ZIP_FALSO), { status: 200, headers })).fetch,
           spawn: spawnDownload().spawn,
           aoProgresso: (p) => progresso.push(p),
@@ -1800,7 +1932,7 @@ describe('baixarLauncher', () => {
   it('tempo limite: para o download mesmo que o fetch nunca responda, e aborta o sinal dele', async () => {
     await comUserData(async (userData) => {
       const rede = fetchFalso(() => new Promise<Response>(() => {}));
-      const r = await baixarLauncher(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn, timeoutMs: 20 });
+      const r = await baixar(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn, timeoutMs: 20 });
       expect(r).toEqual({ ok: false, falha: 'tempo' });
       expect(rede.chamadas[0].init?.signal?.aborted).toBe(true);
       expect(conteudo(userData)).toEqual([]);
@@ -1809,7 +1941,7 @@ describe('baixarLauncher', () => {
 
   it('tempo limite com o corpo preso no meio: tempo', async () => {
     await comUserData(async (userData) => {
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta([ZIP_FALSO[0]], {}, true)).fetch,
         spawn: spawnDownload().spawn,
         timeoutMs: 20,
@@ -1823,7 +1955,7 @@ describe('baixarLauncher', () => {
     await comUserData(async (userData) => {
       const controle = new AbortController();
       const proc = spawnDownload();
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta([ZIP_FALSO[0]], {}, true)).fetch,
         spawn: proc.spawn,
         sinal: controle.signal,
@@ -1840,7 +1972,7 @@ describe('baixarLauncher', () => {
       const controle = new AbortController();
       controle.abort();
       const rede = fetchFalso(() => resposta());
-      const r = await baixarLauncher(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn, sinal: controle.signal });
+      const r = await baixar(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn, sinal: controle.signal });
       expect(r).toEqual({ ok: false, falha: 'cancelado' });
       expect(rede.chamadas).toHaveLength(0);
       expect(fs.existsSync(pastaLauncher(userData))).toBe(false);
@@ -1858,7 +1990,7 @@ describe('baixarLauncher', () => {
           return null;
         },
       });
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta()).fetch,
         spawn: proc.spawn,
         sinal: controle.signal,
@@ -1883,7 +2015,7 @@ describe('baixarLauncher', () => {
           return { codigo: 1, stderr: 'tar.exe: Error opening archive' };
         },
       });
-      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      const r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
       expect(r).toEqual({ ok: false, falha: 'extrair' });
       expect(proc.chamadas).toHaveLength(1);
       expect(conteudo(userData)).toEqual(['ja-estava.txt']);
@@ -1898,7 +2030,7 @@ describe('baixarLauncher', () => {
           return { codigo: 0 };
         },
       });
-      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      const r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
       expect(r).toEqual({ ok: false, falha: 'sem-exe' });
       expect(proc.chamadas).toHaveLength(1);
       expect(conteudo(userData)).toEqual([]);
@@ -1908,7 +2040,7 @@ describe('baixarLauncher', () => {
   it('a conferência do exe usa o `existe` pedido, no caminho fixo', async () => {
     await comUserData(async (userData) => {
       const vistos: string[] = [];
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta()).fetch,
         spawn: spawnDownload().spawn,
         existe: (c) => {
@@ -1924,7 +2056,7 @@ describe('baixarLauncher', () => {
   it('--version de outra versão: versao-diferente, e o exe baixado é apagado', async () => {
     await comUserData(async (userData) => {
       const proc = spawnDownload({ versao: { stdout: 'benchmark-launcher-cli version 3.4.0\n', codigo: 0 } });
-      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      const r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
       expect(r).toEqual({ ok: false, falha: 'versao-diferente' });
       expect(conteudo(userData)).toEqual([]);
     });
@@ -1941,7 +2073,7 @@ describe('baixarLauncher', () => {
     ];
     for (const [versao, falha] of casos) {
       await comUserData(async (userData) => {
-        const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload({ versao }).spawn });
+        const r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: spawnDownload({ versao }).spawn });
         expect(r).toEqual({ ok: false, falha });
         expect(conteudo(userData)).toEqual([]);
       });
@@ -1964,7 +2096,7 @@ describe('baixarLauncher', () => {
         real(fn, versaoAberta && ms === TEMPO_LIMITE_VERSAO_MS ? 5 : ms)) as typeof setTimeout;
       let r;
       try {
-        r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn, matar });
+        r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn, matar });
       } finally {
         globalThis.setTimeout = real;
       }
@@ -1980,7 +2112,7 @@ describe('baixarLauncher', () => {
       // Um arquivo com o nome da pasta impede o mkdir.
       fs.writeFileSync(pastaLauncher(userData), 'atrapalha');
       const rede = fetchFalso(() => resposta());
-      const r = await baixarLauncher(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn });
+      const r = await baixar(userData, { fetch: rede.fetch, spawn: spawnDownload().spawn });
       expect(r).toEqual({ ok: false, falha: 'disco' });
       expect(rede.chamadas).toHaveLength(0);
       expect(fs.readFileSync(pastaLauncher(userData), 'utf8')).toBe('atrapalha');
@@ -1992,7 +2124,7 @@ describe('baixarLauncher', () => {
       // Uma pasta com o nome do zip impede o writeFile.
       fs.mkdirSync(caminhoZipLauncher(userData), { recursive: true });
       const proc = spawnDownload();
-      const r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      const r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
       expect(r).toEqual({ ok: false, falha: 'disco' });
       expect(proc.chamadas).toHaveLength(0);
       expect(conteudo(userData)).toEqual([]);
@@ -2009,7 +2141,7 @@ describe('baixarLauncher', () => {
         real(fn, ms === TEMPO_LIMITE_EXTRAIR_MS ? 5 : ms)) as typeof setTimeout;
       let r;
       try {
-        r = await baixarLauncher(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn, matar });
+        r = await baixar(userData, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn, matar });
       } finally {
         globalThis.setTimeout = real;
       }
@@ -2025,7 +2157,7 @@ describe('baixarLauncher', () => {
     const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'Submit authenticate '));
     try {
       const proc = spawnDownload();
-      const r = await baixarLauncher(raiz, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
+      const r = await baixar(raiz, { fetch: fetchFalso(() => resposta()).fetch, spawn: proc.spawn });
       expect(r).toEqual({ ok: true, exe: caminhoLauncher(raiz) });
       expect(proc.chamadas).toHaveLength(2);
     } finally {
@@ -2035,7 +2167,7 @@ describe('baixarLauncher', () => {
 
   it('aoProgresso que lança (tela fechada) não derruba o download', async () => {
     await comUserData(async (userData) => {
-      const r = await baixarLauncher(userData, {
+      const r = await baixar(userData, {
         fetch: fetchFalso(() => resposta()).fetch,
         spawn: spawnDownload().spawn,
         aoProgresso: () => {
@@ -2050,9 +2182,9 @@ describe('baixarLauncher', () => {
     await comUserData(async (userData) => {
       let soltar: (r: Response) => void = () => {};
       const lento = fetchFalso(() => new Promise<Response>((r) => (soltar = r)));
-      const primeiro = baixarLauncher(userData, { fetch: lento.fetch, spawn: spawnDownload().spawn });
+      const primeiro = baixar(userData, { fetch: lento.fetch, spawn: spawnDownload().spawn });
       const outra = fetchFalso(() => resposta());
-      expect(await baixarLauncher(userData, { fetch: outra.fetch, spawn: spawnDownload().spawn })).toEqual({
+      expect(await baixar(userData, { fetch: outra.fetch, spawn: spawnDownload().spawn })).toEqual({
         ok: false,
         falha: 'em-andamento',
       });
@@ -2063,13 +2195,13 @@ describe('baixarLauncher', () => {
       // Solta depois de uma falha também (com spawn falso: nem uma regressão abre o tar de verdade).
       const depoisDo500 = spawnDownload();
       expect(
-        await baixarLauncher(userData, { fetch: fetchFalso(() => resposta([], { status: 500 })).fetch, spawn: depoisDo500.spawn }),
+        await baixar(userData, { fetch: fetchFalso(() => resposta([], { status: 500 })).fetch, spawn: depoisDo500.spawn }),
       ).toEqual({
         ok: false,
         falha: 'http',
       });
       expect(depoisDo500.chamadas).toHaveLength(0);
-      expect((await baixarLauncher(userData, { fetch: outra.fetch, spawn: spawnDownload().spawn })).ok).toBe(true);
+      expect((await baixar(userData, { fetch: outra.fetch, spawn: spawnDownload().spawn })).ok).toBe(true);
     });
   });
 });

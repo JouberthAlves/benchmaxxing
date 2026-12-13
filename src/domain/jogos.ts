@@ -32,6 +32,9 @@ export const PRESETS_JOGO: readonly string[] = [
   'Ray tracing: ultra',
 ];
 
+/** v0.13.0: "+ Outro jogo" para de adicionar com 50 jogos acompanhados (o perfil:salvar aceita até 50 + os conhecidos). */
+export const MAX_JOGOS = 50;
+
 /** Nome de jogo livre ("+ Outro jogo"): até 60 caracteres. Trecho: até 80. */
 export const MAX_NOME_JOGO = 60;
 export const MAX_TRECHO = 80;

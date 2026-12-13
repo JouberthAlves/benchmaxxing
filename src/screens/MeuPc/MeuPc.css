@@ -65,6 +65,18 @@
   }
 }
 
+/* v0.13.0: em tela estreita o rótulo (CPU, GPU...) vai pra cima e a peça ganha a largura: a 375 px a
+   coluna de 9rem deixava o nome com uma palavra por linha. */
+@media (max-width: 760px) {
+  .meupc-linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .meupc-rotulo {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Busca na base */
 .busca {
   display: flex;

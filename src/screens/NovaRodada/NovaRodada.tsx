@@ -23,7 +23,13 @@ import { lerNumero } from '../../domain/formato';
 import { avisoTesteAntigo, dataLocal } from '../../domain/importar/avisoFurmark';
 import { mudancasDaTela, rascunhoInicial, type MudancasRascunho } from '../../domain/mudancas';
 import { bateriaDe } from '../../domain/perfil';
-import { execucoesDoBlender, medicaoCompleta, montarRodada, type EstadoBlender } from '../../domain/rodada';
+import {
+  execucoesDoBlender,
+  medicaoCompleta,
+  montarRodada,
+  nomePadraoRodada,
+  type EstadoBlender,
+} from '../../domain/rodada';
 import type { Condicoes, IdBateria, IdBench, JogoAcompanhado, Rodada, TrechoBateria } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
 import { usePerfil } from '../../perfil';
@@ -323,7 +329,7 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
   const idCenario = useId();
   const { rodadas, exemplo } = useRodadasDaTela();
   // As salvas (não as de exemplo): a procura não volta a oferecer os arquivos da última rodada salva.
-  const { salvarRodada, rodadas: rodadasSalvas } = useDados();
+  const { salvarRodada, rodadas: rodadasSalvas, setVerExemplo } = useDados();
   // v0.12.1: true depois do "Recomeçar rodada" (ou do salvar): esta tela não grava mais no rascunho.
   const descartado = useRef(false);
   const [cenarioExemplo, setCenario] = useRascunho<Cenario>(descartado, 'nova.cenario', 'seguinte');
@@ -443,6 +449,18 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
   const dicaTrava = tela.trava.pode ? null : tela.trava.dica;
   const idDicaPasso1 = `${idCenario}-dica-passo1`;
   const idDicaSalvar = `${idCenario}-dica-salvar`;
+  // v0.13.0: com os dados de exemplo, o passo 4 diz que a rodada não é salva e como salvar a sua.
+  const idDicaExemplo = `${idCenario}-dica-exemplo`;
+  // v0.13.0: o "Rodada N" do nome vazio não repete um nome salvo (depois de excluir uma rodada).
+  const nomeVazio = nomePadraoRodada(rodadas.length, rodadas.map((r) => r.nome));
+  const salvarRef = useRef<HTMLButtonElement>(null);
+  // O "Desligar os dados de exemplo" some com o clique: o foco vai pro "Salvar rodada" que aparece.
+  const focarSalvar = useRef(false);
+  useEffect(() => {
+    if (exemplo || !focarSalvar.current) return;
+    focarSalvar.current = false;
+    salvarRef.current?.focus();
+  }, [exemplo]);
 
   // Arquivo solto fora da área de soltar: o navegador abriria o arquivo e sairia do app.
   useEffect(() => {
@@ -999,6 +1017,7 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
       agora: new Date(),
       nome,
       quantasSalvas: rodadas.length,
+      nomesSalvos: rodadas.map((r) => r.nome),
       bateria: estados,
       versoes,
       jogos: jogos.map((jogo) => ({ jogo, estado: estadoDoJogo(jogo, estadosJogos) })),
@@ -1540,8 +1559,8 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
                 rotulo="Nome da rodada"
                 valor={nome}
                 aoMudar={setNome}
-                placeholder={exemplo ? 'Ex.: Rodada 4 · BIOS atualizada' : `Ex.: Rodada ${rodadas.length + 1} · BIOS atualizada`}
-                dica={exemplo ? 'Até 60 caracteres.' : `Até 60 caracteres. Vazio: "Rodada ${rodadas.length + 1}".`}
+                placeholder={exemplo ? 'Ex.: Rodada 4 · BIOS atualizada' : `Ex.: ${nomeVazio} · BIOS atualizada`}
+                dica={exemplo ? 'Até 60 caracteres.' : `Até 60 caracteres. Vazio: "${nomeVazio}".`}
               />
               <table className="tabela concluir-resumo">
                 <caption className="sr-only">O que foi feito na bateria</caption>
@@ -1604,11 +1623,29 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
                 </Button>
                 {exemplo ? (
                   // Com dados de exemplo nada é salvo: o botão só leva à nota (v0.9.0: calculada de verdade).
-                  <Button type="button" onClick={() => irPara('nota')}>
-                    Ver a nota
-                  </Button>
+                  // v0.13.0: a dica diz isso e o desligar fica aqui mesmo (antes era um beco sem saída).
+                  <>
+                    <Button type="button" onClick={() => irPara('nota')} aria-describedby={idDicaExemplo}>
+                      Ver a nota
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        focarSalvar.current = true;
+                        setVerExemplo(false);
+                      }}
+                    >
+                      Desligar os dados de exemplo
+                    </Button>
+                    <p className="mudo botoes-dica" id={idDicaExemplo}>
+                      Com os dados de exemplo ligados, esta rodada não é salva e a Nota mostra a rodada de exemplo. Pra
+                      salvar a sua, desligue os dados de exemplo: o que você fez aqui continua.
+                    </p>
+                  </>
                 ) : (
                   <Button
+                    ref={salvarRef}
                     type="button"
                     onClick={() => void salvar()}
                     disabled={salvando}
@@ -1630,6 +1667,7 @@ function TelaNovaRodada({ recomecada, aoRecomecar }: PropsTela) {
                 ) : null}
               </div>
             </div>,
+            true,
           )}
         </li>
       </ol>

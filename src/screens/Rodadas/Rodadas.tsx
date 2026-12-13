@@ -21,7 +21,9 @@ import { bateriaDe, NOME_BATERIA } from '../../domain/perfil';
 import { idsDaBateria, testeFeito } from '../../domain/rodada';
 import type { Condicoes, IdBench, IdBenchBlender, Rodada } from '../../domain/tipos';
 import { useIrPara } from '../../navegacao';
+import { usePlataforma } from '../../platform/plataforma';
 import { BATERIA } from '../NovaRodada/bateria';
+import { rotuloAbrirPasta, rotuloVerNota, textoExcluirRodada } from './textos';
 import './Rodadas.css';
 
 function resumoCondicoes(c: Condicoes): string {
@@ -317,7 +319,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                   type="button"
                   variant="outline"
                   size="sm"
-                  aria-label={`Ver a nota da ${r.nome}`}
+                  aria-label={rotuloVerNota(r.nome)}
                   onClick={() => irPara('nota', { rodadaId: r.id })}
                 >
                   Ver nota
@@ -327,7 +329,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
                     type="button"
                     variant="outline"
                     size="sm"
-                    aria-label={`Abrir a pasta da ${r.nome}`}
+                    aria-label={rotuloAbrirPasta(r.nome)}
                     onClick={() => {
                       setMensagem('');
                       abrirPastaRodada(r.id).catch(() => setMensagem(`Não deu pra abrir a pasta da ${r.nome}.`));
@@ -351,7 +353,7 @@ function RodadasReais({ rodadaEmFoco, focarDepoisDeExcluir }: Props & { focarDep
   );
 }
 
-/** "Excluir" com confirmação no Dialog: apaga a rodada e a pasta com os originais. */
+/** "Excluir" com confirmação no Dialog: apaga a rodada (e, no desktop, a pasta com os originais). */
 function ExcluirRodada({
   rodada,
   aoExcluir,
@@ -363,6 +365,8 @@ function ExcluirRodada({
   focarDepois: () => void;
 }) {
   const { excluirRodada } = useDados();
+  // v0.13.0: o navegador não guarda os arquivos: o texto da pasta é só do desktop.
+  const desktop = usePlataforma().tipo === 'desktop';
   const [aberto, setAberto] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [erro, setErro] = useState('');
@@ -405,9 +409,7 @@ function ExcluirRodada({
       >
         <DialogHeader>
           <DialogTitle>Excluir a {rodada.nome}?</DialogTitle>
-          <DialogDescription>
-            A pasta com os arquivos originais também é apagada. Não dá pra desfazer.
-          </DialogDescription>
+          <DialogDescription>{textoExcluirRodada(desktop)}</DialogDescription>
         </DialogHeader>
         {erro ? (
           <p className="campo-erro" role="alert">

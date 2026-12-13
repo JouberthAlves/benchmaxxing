@@ -86,14 +86,25 @@
   font-size: 0.75rem;
 }
 
+/* v0.13.0: a 375 px as escolhas passavam da tela: o painel ocupa a linha inteira (flex-basis) e o texto
+   de cada botão quebra dentro dele. */
 .rodada-comparar {
   display: flex;
   flex-direction: column;
+  flex-basis: 100%;
   gap: 8px;
+  min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--raio-painel);
   background: var(--bg);
+}
+
+.rodada-comparar .botoes > button {
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
 }
 
 /* v0.7.0: testes e jogos de cada rodada salva. */

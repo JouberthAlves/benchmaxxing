@@ -295,6 +295,23 @@ html[data-relatorio] body {
   white-space: nowrap;
 }
 
+/*
+ * v0.13.0: o texto livre da pessoa (nome da rodada, plano de energia, detalhes de uma mudança, nome de
+ * peça) sem espaço quebra a linha em vez de passar da folha A4. A nota e os números ficam inteiros.
+ */
+.rel-geral-texto,
+.rel-bloco p,
+.rel-condicoes dd,
+.rel-modelo,
+.rel-historico td:not(.rel-num) {
+  overflow-wrap: anywhere;
+}
+
+/* Com um valor longo, o rótulo ("Plano de energia:") continua numa linha só. */
+.rel-condicoes dt {
+  flex-shrink: 0;
+}
+
 .rel-atual td {
   background: var(--eu-bg);
 }

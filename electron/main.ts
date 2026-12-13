@@ -9,6 +9,9 @@
  * v0.11.0: o link das fontes do FPS estimado (só a lista fixa de domínios).
  * v0.12.0: a bateria Blender pelo app (status, download só depois do "sim", dispositivos e bateria, em
  * blender.ts), uma execução por vez, com o progresso por evento e a árvore do launcher morta ao fechar.
+ * v0.13.0: as decisões da seção 7 (remetente, página, janelas novas, navegação) foram pra guardas.ts,
+ * com teste; o zoom pelo teclado e pela roda (WCAG 1.4.4); o diálogo da pasta do log só abre numa pasta
+ * conhecida; os limites do perfil e da rodada ao salvar.
  */
 import {
   app,
@@ -24,10 +27,10 @@ import {
 import { writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import type { DatabaseSync } from 'node:sqlite';
-import { migrarPerfil } from '../src/domain/perfil';
-import { conferirRodada } from '../src/domain/rodada';
+import { migrarPerfil, perfilNosLimites } from '../src/domain/perfil';
+import { conferirRodada, rodadaNosLimites } from '../src/domain/rodada';
 import { ERRO_FURMARK } from '../src/platform/ponte';
 import type { Perfil } from '../src/domain/tipos';
 import { ehFonteDeFps } from '../src/domain/fontesFps';
@@ -65,6 +68,18 @@ import {
   type DestinoRelatorio,
   type ExtensaoRelatorio,
 } from './exportar';
+import {
+  abrirNoNavegador,
+  acaoDeZoom,
+  origemDoPedido,
+  pastaInicialDoDialogo,
+  podeChamar,
+  podeNavegar,
+  PREFIXO_CANAL,
+  proximoZoom,
+  semBuscaNemAncora,
+  type AcaoZoom,
+} from './guardas';
 import { criarLog } from './log';
 import { lerPecasDoPc } from './pecas';
 import { conferirArquivos, descreverErroFs, excluirRodada, listarRodadas, pastaDaRodada, salvarRodada } from './rodadas';
@@ -151,47 +166,9 @@ function caminhoDoIndex(): string {
   return path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`);
 }
 
-function semBuscaNemAncora(url: string): string {
-  try {
-    const u = new URL(url);
-    u.search = '';
-    u.hash = '';
-    return u.href;
-  } catch {
-    return '';
-  }
-}
-
-function ehAPropriaPagina(url: string): boolean {
-  const alvo = semBuscaNemAncora(url);
-  if (alvo === '') return false;
-  const pagina = enderecoDaPagina();
-  if (alvo === pagina) return true;
-  // file:// no Windows: compara os caminhos (a codificação e a caixa da letra do disco podem variar).
-  if (!alvo.startsWith('file:') || !pagina.startsWith('file:')) return false;
-  try {
-    const normalizar = (u: string) => path.resolve(fileURLToPath(u)).toLowerCase();
-    return normalizar(alvo) === normalizar(pagina);
-  } catch {
-    return false;
-  }
-}
-
-/** O pedido de IPC veio da janela principal, do quadro principal, na página do app? */
-function veioDaJanelaPrincipal(evento: IpcMainInvokeEvent): boolean {
-  if (!janela || janela.isDestroyed()) return false;
-  if (evento.sender !== janela.webContents) return false;
-  const quadro = evento.senderFrame;
-  // Quadro de cima (sem pai), não um iframe, e na página do app.
-  return quadro !== null && quadro.parent === null && ehAPropriaPagina(quadro.url);
-}
-
-/** v0.10.0: o pedido veio da janela oculta do relatório, do quadro principal, na página do app? */
-function veioDaJanelaRelatorio(evento: IpcMainInvokeEvent): boolean {
-  if (!janelaRelatorio || janelaRelatorio.isDestroyed()) return false;
-  if (evento.sender !== janelaRelatorio.webContents) return false;
-  const quadro = evento.senderFrame;
-  return quadro !== null && quadro.parent === null && ehAPropriaPagina(quadro.url);
+/** De qual janela do app veio o pedido de IPC (v0.13.0: a decisão é a `origemDoPedido`, testada). */
+function origem(evento: IpcMainInvokeEvent) {
+  return origemDoPedido(evento, janela, janelaRelatorio, enderecoDaPagina());
 }
 
 function abrirOBanco(): void {
@@ -236,13 +213,14 @@ function fecharOBanco(): void {
 }
 
 /**
- * Recusa o pedido que não veio da janela principal (registra só o nome do canal). `relatorio`: a
- * janela oculta do relatório também pode (só nos canais de leitura que o modo relatório usa).
+ * Recusa o pedido de quem não pode chamar o canal (registra só o nome do canal). v0.13.0: quem pode o
+ * quê fica na `podeChamar` (guardas.ts): a janela principal, todos menos o "pronto"; a janela oculta do
+ * relatório, só `rodadas:listar`, `perfil:ler` e `exportar:pronto`; iframe, outra página ou outra
+ * janela, nenhum.
  */
-function conferirRemetente(evento: IpcMainInvokeEvent, canal: string, relatorio = false): void {
-  if (veioDaJanelaPrincipal(evento)) return;
-  if (relatorio && veioDaJanelaRelatorio(evento)) return;
-  registrar(`ipc: ${canal} recusado (fora da janela principal)`);
+function conferirRemetente(evento: IpcMainInvokeEvent, canal: string): void {
+  if (podeChamar(origem(evento), PREFIXO_CANAL + canal)) return;
+  registrar(`ipc: ${canal} recusado (remetente sem permissão)`);
   throw new Error('Pedido recusado.');
 }
 
@@ -263,7 +241,7 @@ function conferirId(id: unknown): string {
 function registrarIpcRodadas(): void {
   ipcMain.handle(CANAIS.listarRodadas, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê as rodadas também.
-    conferirRemetente(evento, 'rodadas:listar', true);
+    conferirRemetente(evento, 'rodadas:listar');
     if (!banco) return [];
     try {
       return listarRodadas(banco);
@@ -277,7 +255,8 @@ function registrarIpcRodadas(): void {
   ipcMain.handle(CANAIS.salvarRodada, (evento, dado: unknown, arquivosDados: unknown) => {
     conferirRemetente(evento, 'rodadas:salvar');
     const rodada = conferirRodada(dado);
-    if (!rodada) {
+    // v0.13.0: os mesmos limites dos campos (números negativos ou absurdos são recusados aqui também).
+    if (!rodada || !rodadaNosLimites(rodada)) {
       registrar('ipc: rodadas:salvar recusado (rodada inválida)');
       throw new Error('Rodada inválida.');
     }
@@ -454,13 +433,15 @@ function registrarIpcTutoriais(): void {
 
   ipcMain.handle(CANAIS.escolherPasta, async (evento, atual: unknown) => {
     conferirRemetente(evento, 'dialog:escolherPasta');
-    const padrao = pastaLogPadrao();
-    const inicio =
-      formaDeCaminho(atual) && ehPastaDeVerdade(atual)
-        ? atual
-        : ehPastaDeVerdade(padrao)
-          ? padrao
-          : app.getPath('documents');
+    // v0.13.0: o caminho que veio do renderer só vale se for uma pasta conhecida (escolhida aqui ou a
+    // salva no perfil); o disco nem é consultado com outro.
+    const inicio = pastaInicialDoDialogo(atual, {
+      formaOk: formaDeCaminho,
+      conhecida: pastaLogConhecida,
+      existe: ehPastaDeVerdade,
+      padrao: pastaLogPadrao(),
+      documentos: app.getPath('documents'),
+    });
     const opcoes: OpenDialogOptions = {
       title: 'Pasta do log do HWiNFO',
       defaultPath: inicio,
@@ -639,6 +620,9 @@ async function gerarPdf(pedido: PedidoRelatorioPdf): Promise<Buffer> {
   });
   janelaRelatorio = oculta;
   const conteudo = oculta.webContents;
+  // v0.13.0: o zoom (Ctrl + =/-) pode valer pra toda a mesma origem (no dev, o localhost): o relatório
+  // sai sempre em 100% e a janela principal volta ao zoom dela no fim.
+  const zoomPrincipal = janela && !janela.isDestroyed() ? janela.webContents.getZoomFactor() : null;
   conteudo.setWindowOpenHandler(() => ({ action: 'deny' }));
   conteudo.on('will-navigate', (evento) => evento.preventDefault());
   let tempo: NodeJS.Timeout | undefined;
@@ -656,6 +640,7 @@ async function gerarPdf(pedido: PedidoRelatorioPdf): Promise<Buffer> {
     const carregou = oculta.loadURL(enderecoDoRelatorio(pagina, pedido));
     carregou.catch(() => undefined);
     await Promise.race([carregou, esgotou]);
+    if (conteudo.getZoomFactor() !== 1) conteudo.setZoomFactor(1);
     if (!(await Promise.race([pronto, esgotou]))) throw new Error('o relatório não ficou pronto');
     const margem = MARGEM_PDF_POL;
     const pdf = conteudo.printToPDF({
@@ -670,6 +655,9 @@ async function gerarPdf(pedido: PedidoRelatorioPdf): Promise<Buffer> {
     avisarPronto = null;
     janelaRelatorio = null;
     if (!oculta.isDestroyed()) oculta.destroy();
+    if (zoomPrincipal !== null && janela && !janela.isDestroyed() && janela.webContents.getZoomFactor() !== zoomPrincipal) {
+      janela.webContents.setZoomFactor(zoomPrincipal);
+    }
   }
 }
 
@@ -735,10 +723,7 @@ function registrarIpcExportar(): void {
 
   // Só a janela oculta do relatório manda "pronto" (a principal não tem o que avisar aqui).
   ipcMain.handle(CANAIS.relatorioPronto, (evento, ok: unknown) => {
-    if (!veioDaJanelaRelatorio(evento)) {
-      registrar('ipc: exportar:pronto recusado (fora da janela do relatório)');
-      throw new Error('Pedido recusado.');
-    }
+    conferirRemetente(evento, 'exportar:pronto');
     avisarPronto?.(ok === true);
   });
 }
@@ -751,7 +736,7 @@ function registrarIpc(): void {
   registrarIpcExportar();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê o perfil também (peças e iniciais).
-    conferirRemetente(evento, 'perfil:ler', true);
+    conferirRemetente(evento, 'perfil:ler');
     if (perfilEmMemoria || !banco) return perfilEmMemoria;
     try {
       perfilEmMemoria = lerPerfil(banco);
@@ -762,15 +747,13 @@ function registrarIpc(): void {
   });
 
   ipcMain.handle(CANAIS.salvarPerfil, (evento, dado: unknown) => {
-    if (!veioDaJanelaPrincipal(evento)) {
-      registrar('ipc: perfil:salvar recusado (fora da janela principal)');
-      throw new Error('Pedido recusado.');
-    }
+    conferirRemetente(evento, 'perfil:salvar');
     const conferido = migrarPerfil(dado);
     // Só os campos do Perfil seguem (o migrarPerfil mantém os desconhecidos), e com teto de tamanho.
     // v0.8.0: a pasta do log só muda pelo diálogo do sistema.
     const perfil = conferido ? comPastaLogDoDialogo(limparPerfil(conferido)) : null;
-    if (!perfil || JSON.stringify(perfil).length > LIMITE_PERFIL_BYTES) {
+    // v0.13.0: os mesmos limites dos campos (nomes longos, números fora da faixa, jogos demais).
+    if (!perfil || !perfilNosLimites(perfil) || JSON.stringify(perfil).length > LIMITE_PERFIL_BYTES) {
       registrar('ipc: perfil:salvar recusado (perfil inválido)');
       throw new Error('Perfil inválido.');
     }
@@ -815,13 +798,15 @@ function criarJanela(): void {
   });
 
   const conteudo = janela.webContents;
-  // Link que abriria janela nova: nunca abre no app; https vai pro navegador do sistema.
+  // Link que abriria janela nova: nunca abre no app. v0.13.0: vai pro navegador do sistema só um
+  // endereço das listas fixas (sites oficiais e fontes do FPS), não qualquer https.
   conteudo.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https:')) void shell.openExternal(url);
+    if (abrirNoNavegador(url)) void shell.openExternal(url);
+    else registrar('janela: janela nova recusada (fora das listas)');
     return { action: 'deny' };
   });
   conteudo.on('will-navigate', (evento, url) => {
-    if (!ehAPropriaPagina(url)) evento.preventDefault();
+    if (!podeNavegar(url, enderecoDaPagina())) evento.preventDefault();
   });
   conteudo.on('did-fail-load', (_evento, codigo, descricao, _url, quadroPrincipal) => {
     // -3 (ERR_ABORTED) é carga trocada por outra (recarregar no meio), não falha.
@@ -833,9 +818,16 @@ function criarJanela(): void {
   conteudo.on('render-process-gone', (_evento, detalhes) => {
     registrar(`janela: processo da página encerrou (${detalhes.reason}, código ${detalhes.exitCode})`);
   });
+  // v0.13.0: zoom (WCAG 1.4.4). Sem menu, os atalhos de zoom somem, e o Ctrl+roda só vira o evento
+  // 'zoom-changed' (o Electron não amplia sozinho): os dois passam pela `proximoZoom` (50% a 300%).
+  const ajustarZoom = (acao: AcaoZoom): void => {
+    conteudo.setZoomFactor(proximoZoom(conteudo.getZoomFactor(), acao));
+  };
+  conteudo.on('zoom-changed', (_evento, direcao) => ajustarZoom(direcao === 'in' ? 'mais' : 'menos'));
   // Sem menu, os atalhos padrão somem. F11 liga e desliga a tela cheia; Esc sai dela só quando ela
-  // está ligada (fora dela, o Esc segue pra página, que fecha os diálogos com ele). Sem Ctrl+R: o
-  // recarregar perderia o rascunho da rodada. Em desenvolvimento, F12 ou Ctrl+Shift+I abrem as DevTools.
+  // está ligada (fora dela, o Esc segue pra página, que fecha os diálogos com ele). Ctrl + =/+, - e 0
+  // ampliam, reduzem e voltam o zoom. Sem Ctrl+R: o recarregar perderia o rascunho da rodada. Em
+  // desenvolvimento, F12 ou Ctrl+Shift+I abrem as DevTools.
   conteudo.on('before-input-event', (evento, tecla) => {
     if (tecla.type !== 'keyDown' || !janela) return;
     const semModificador = !tecla.control && !tecla.alt && !tecla.shift && !tecla.meta;
@@ -849,12 +841,25 @@ function criarJanela(): void {
       janela.setFullScreen(false);
       return;
     }
+    const zoom = acaoDeZoom(tecla);
+    if (zoom) {
+      evento.preventDefault();
+      ajustarZoom(zoom);
+      return;
+    }
     const atalhoDevTools = tecla.key === 'F12' || (tecla.control && tecla.shift && tecla.key.toLowerCase() === 'i');
     if (devTools && atalhoDevTools) conteudo.toggleDevTools();
   });
 
   // loadURL com o mesmo href de enderecoDaPagina(), não loadFile: o loadFile deixa um `%` do caminho
   // cru, o endereço do quadro deixa de bater e todo pedido de IPC seria recusado.
+  // v0.13.0, nota da CSP (vite.config.ts, só no build): a política é fechada (script-src 'self' sem
+  // inline nem eval, object-src e base-uri 'none', connect-src 'self', nenhum host remoto), mas numa
+  // página file:// o 'self' do Chromium vale pra qualquer arquivo local, não só a pasta do app. Hoje não
+  // há onde injetar HTML (nenhum innerHTML nem dangerouslySetInnerHTML em src/), então é só defesa em
+  // profundidade. O passo seguinte é servir a página por um protocolo próprio (protocol.handle('app'),
+  // só a pasta .vite/renderer) e desligar o fuse GrantFileProtocolExtraPrivileges; fica fora da
+  // v0.13.0 porque mexe no build, nos fuses e no endereço do relatório de uma vez.
   const endereco = MAIN_WINDOW_VITE_DEV_SERVER_URL ? MAIN_WINDOW_VITE_DEV_SERVER_URL : pathToFileURL(caminhoDoIndex()).href;
   janela.loadURL(endereco).catch((erro: unknown) => {
     if ((erro as { errno?: number } | null)?.errno === ERR_ABORTED) return;

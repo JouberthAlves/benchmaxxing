@@ -14,8 +14,12 @@
  * o `blender list` e o `scenes … list` (o "pronto pra rodar" de verdade); os downloads mandam os bytes
  * lidos da barra do stderr; cada cena avisa quando aquece e quando começa a renderizar; e o erro de placa
  * que o Blender não acha ganhou a falha própria.
+ * v0.13.0: o launcher tem o SHA-256 fixo (`SHA256_LAUNCHER`): o recém-extraído só roda se bater (senão é
+ * apagado), e o que já está na pasta é conferido uma vez por abertura do app antes de rodar; o download
+ * só vale se o endereço final (depois dos redirecionamentos) for https em download.blender.org.
  */
 import { spawn as spawnNode, type ChildProcess } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
@@ -557,13 +561,51 @@ export async function prepararBlender(
 /* Download do launcher (decisão 2 da seção 13b)                       */
 /* ------------------------------------------------------------------ */
 
-/**
- * O zip oficial do launcher 3.3.0 pra Windows (endereço e tamanho a conferir no PC de casa). A
- * integridade fica com o próprio launcher: ele confere o próprio SHA-256 com o servidor e se recusa a
- * rodar se não bater.
- */
+/** O zip oficial do launcher 3.3.0 pra Windows. */
 export const URL_LAUNCHER =
   'https://download.blender.org/release/BlenderBenchmark2.0/launcher/benchmark-launcher-cli-3.3.0-windows.zip';
+
+/** v0.13.0: o único host aceito no endereço final do download (depois dos redirecionamentos), por https. */
+export const HOST_LAUNCHER = 'download.blender.org';
+
+/**
+ * v0.13.0: o SHA-256 do `benchmark-launcher-cli.exe` 3.3.0 pra Windows (20.523.560 bytes, assinado pela
+ * Blender Foundation), calculado lendo a cópia que o app baixou, sem rodar. A conferência do próprio
+ * launcher com o servidor não basta: um exe trocado simplesmente pula a dele. Launcher novo = app novo.
+ */
+export const SHA256_LAUNCHER = '9d01636a9f9cf2386289bc4ab0cf1be9cd88b65097f0664066d519a197aee236';
+
+/** v0.13.0: o endereço final da resposta é o do launcher (https, `HOST_LAUNCHER`, sem credencial nem porta)? */
+export function ehEnderecoDoLauncher(url: unknown): boolean {
+  if (typeof url !== 'string') return false;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  return (
+    u.protocol === 'https:' &&
+    u.hostname.toLowerCase() === HOST_LAUNCHER &&
+    u.username === '' &&
+    u.password === '' &&
+    u.port === ''
+  );
+}
+
+/** v0.13.0: o exe é o oficial (`oficial`), outro (`diferente`) ou não deu pra ler (`ilegivel`: preso, sumiu). */
+export type ConferenciaLauncher = 'oficial' | 'diferente' | 'ilegivel';
+
+/** v0.13.0: o SHA-256 do arquivo (lido aos pedaços; nada roda) comparado com o `esperado`. */
+export async function conferirLauncher(exe: string, esperado: string = SHA256_LAUNCHER): Promise<ConferenciaLauncher> {
+  const hash = createHash('sha256');
+  try {
+    for await (const pedaco of fs.createReadStream(exe)) hash.update(pedaco as Buffer);
+  } catch {
+    return 'ilegivel';
+  }
+  return hash.digest('hex') === esperado.toLowerCase() ? 'oficial' : 'diferente';
+}
 
 /** O nome do zip enquanto ele está na pasta do app (apagado depois de extrair). */
 export const NOME_ZIP_LAUNCHER = 'launcher.zip';
@@ -622,7 +664,10 @@ export type FalhaLauncher =
   | 'sem-exe'
   | 'versao-diferente'
   | 'launcher-desatualizado'
-  | 'launcher-nao-abriu';
+  | 'launcher-nao-abriu'
+  // v0.13.0
+  | 'origem'
+  | 'integridade';
 
 const TEXTOS_FALHA_LAUNCHER: Readonly<Record<FalhaLauncher, string>> = {
   'em-andamento': 'O launcher do Blender já está sendo baixado. Espere terminar.',
@@ -637,6 +682,9 @@ const TEXTOS_FALHA_LAUNCHER: Readonly<Record<FalhaLauncher, string>> = {
   'versao-diferente': `O launcher baixado não é a versão ${VERSAO_LAUNCHER_TESTADA}, a que o app conhece. Atualize o Benchmaxxing.`,
   'launcher-desatualizado': TEXTOS_FALHA['launcher-desatualizado'],
   'launcher-nao-abriu': 'O launcher baixado não abriu. Confira se o antivírus não o bloqueou e tente de novo.',
+  origem: 'O download não veio do site da Blender e foi parado. Tente de novo; se repetir, atualize o Benchmaxxing.',
+  integridade:
+    'O arquivo baixado não é o launcher oficial do Blender e foi apagado. Tente de novo; se repetir, atualize o Benchmaxxing.',
 };
 
 /** Frase curta em português dizendo o que deu errado no download do launcher e o que fazer. */
@@ -666,6 +714,8 @@ export interface OpcoesBaixarLauncher {
   raizDoSistema?: string;
   /** Confere se o exe saiu do zip (padrão: o disco). */
   existe?: (caminho: string) => boolean;
+  /** v0.13.0: confere o exe extraído antes de rodar (padrão: `conferirLauncher`, pelo `SHA256_LAUNCHER`). */
+  conferir?: (exe: string) => Promise<ConferenciaLauncher>;
 }
 
 export type ResultadoBaixarLauncher = { ok: true; exe: string } | { ok: false; falha: FalhaLauncher };
@@ -710,6 +760,9 @@ export async function baixarLauncher(userData: string, o: OpcoesBaixarLauncher =
     if (extracao.motivo === 'cancelado' || extracao.motivo === 'tempo') return await falhar(extracao.motivo);
     if (extracao.motivo !== 'ok') return await falhar('extrair');
     if (!(o.existe ?? ehArquivo)(exe)) return await falhar('sem-exe');
+    // v0.13.0: o exe só roda (nem o `--version`) se o SHA-256 bater; senão o `falhar` apaga o que o zip trouxe.
+    const conferencia = await (o.conferir ?? conferirLauncher)(exe);
+    if (conferencia !== 'oficial') return await falhar(conferencia === 'diferente' ? 'integridade' : 'launcher-nao-abriu');
 
     const versao = await executarLauncher(exe, argsVersao(), { ...processo, timeoutMs: TEMPO_LIMITE_VERSAO_MS });
     const falhaVersao = falhaDaVersao(versao);
@@ -743,6 +796,8 @@ function tamanhoAnunciado(resposta: Response): number | null {
 /**
  * Baixa o `URL_LAUNCHER` pra memória (no máximo `LIMITE_ZIP_LAUNCHER`) e grava no `destino`. Tempo
  * limite e cancelamento cortam o download mesmo que o `fetch` não respeite o sinal. Null = deu certo.
+ * v0.13.0: o endereço final (o `fetch` segue redirecionamento pra qualquer http ou https) tem de ser o
+ * `HOST_LAUNCHER` por https; senão nada é lido nem gravado.
  */
 async function baixarZip(destino: string, o: OpcoesBaixarLauncher): Promise<FalhaLauncher | null> {
   const buscar = o.fetch ?? fetch;
@@ -777,6 +832,10 @@ async function baixarZip(destino: string, o: OpcoesBaixarLauncher): Promise<Falh
       return motivo ?? 'sem-internet';
     }
     if (resposta === 'parou') return motivo ?? 'cancelado';
+    if (!ehEnderecoDoLauncher(resposta.url)) {
+      resposta.body?.cancel().catch(() => {});
+      return 'origem';
+    }
     if (!resposta.ok || !resposta.body) {
       resposta.body?.cancel().catch(() => {});
       return 'http';
@@ -1133,6 +1192,8 @@ export interface OpcoesCanaisBlender {
   espacoLivre?: (pasta: string) => Promise<number | null>;
   /** Teto de cada cena (padrão: `TEMPO_LIMITE_CENA_MS`). */
   timeoutCenaMs?: number;
+  /** v0.13.0: confere o exe do launcher antes de rodar (padrão: `conferirLauncher`, pelo `SHA256_LAUNCHER`). */
+  conferirLauncher?: (exe: string) => Promise<ConferenciaLauncher>;
 }
 
 /** O que os canais `benchmaxxing:blender:*` do processo principal chamam. */
@@ -1174,6 +1235,7 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
   const existe = o.existe ?? ehArquivo;
   const espacoLivre = o.espacoLivre ?? ((pasta: string) => espacoLivreNoDisco(pasta));
   const matarAgora = o.matarAgora ?? ((pid: number) => matarArvoreAgora(pid));
+  const conferir = o.conferirLauncher ?? ((exe: string) => conferirLauncher(exe));
 
   /** A execução do launcher em andamento (uma por vez). */
   let atual: ExecucaoEmAndamento | null = null;
@@ -1183,6 +1245,8 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
   let versaoConferida: { exe: string; versao: string } | null = null;
   /** A lista do último `devices` que deu certo: a bateria só roda numa placa dela. */
   let listados: readonly DispositivoListado[] = [];
+  /** v0.13.0: o exe cujo SHA-256 já bateu nesta abertura do app (o arquivo tem 20 MB: confere uma vez). */
+  let launcherOficial: string | null = null;
   /** Dois pedidos de status ao mesmo tempo (a tela montando duas vezes) esperam o mesmo. */
   let statusEmAndamento: Promise<StatusBlender> | null = null;
   /** Dois pedidos da lista ao mesmo tempo, pra mesma placa, esperam o mesmo `devices`. */
@@ -1231,6 +1295,36 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
 
   function opcoesDoProcesso(e: ExecucaoEmAndamento) {
     return { sinal: e.controle.signal, spawn: o.spawn, matar: o.matar, folgaMs: o.folgaMs, aoAbrir: guardarPid };
+  }
+
+  /**
+   * v0.13.0: o launcher na pasta, só se o SHA-256 bater (conferido uma vez por abertura do app). Um exe
+   * diferente (baixado antes da v0.13.0 de outro lugar, ou trocado) não roda e é apagado, mas só por quem
+   * tem a trava (`dono`) ou com ela livre: nunca no meio de um download. Ilegível (preso pelo antivírus):
+   * não roda agora e fica onde está. Null = sem launcher pra rodar.
+   */
+  async function acharLauncherOficial(dono: ExecucaoEmAndamento | null): Promise<string | null> {
+    const exe = acharLauncher(o.userData, existe);
+    if (!exe) {
+      launcherOficial = null;
+      return null;
+    }
+    if (launcherOficial === exe) return exe;
+    const conferencia = await conferir(exe);
+    if (conferencia === 'oficial') {
+      launcherOficial = exe;
+      return exe;
+    }
+    versaoConferida = null;
+    if (conferencia === 'ilegivel') {
+      registrar('blender: não deu pra conferir o launcher na pasta');
+      return null;
+    }
+    if (atual === dono) {
+      await apagarSemErro(exe);
+      registrar('blender: o launcher na pasta não é o oficial (SHA-256); apagado');
+    }
+    return null;
   }
 
   /** O `--version` do launcher (a trava já é do status): a versão lida, guardada quando veio certa. */
@@ -1284,7 +1378,10 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
   }
 
   async function lerStatus(): Promise<StatusBlender> {
-    const exe = acharLauncher(o.userData, existe);
+    // v0.13.0: com outra execução em andamento (um download extraindo, por exemplo), o exe não é lido
+    // agora: vale o que já foi conferido, e o resto espera o próximo status.
+    const achado = acharLauncher(o.userData, existe);
+    const exe = atual && achado !== launcherOficial ? achado : await acharLauncherOficial(null);
     if (!exe) versaoConferida = null;
     let espacoLivreBytes: number | null;
     try {
@@ -1324,7 +1421,7 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
       }
     };
     try {
-      let exe = acharLauncher(o.userData, existe);
+      let exe = await acharLauncherOficial(e);
       if (!exe) {
         avisar({ etapa: 'launcher' });
         const r = await baixarLauncher(o.userData, {
@@ -1332,6 +1429,7 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
           fetch: o.fetch,
           raizDoSistema: o.raizDoSistema,
           existe,
+          conferir,
           aoProgresso: (p) => avisar({ etapa: 'launcher', bytes: p.baixados, ...(p.total === null ? {} : { total: p.total }) }),
         });
         if (!r.ok) {
@@ -1339,7 +1437,8 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
           return r.falha === 'cancelado' ? { ok: false, cancelado: true } : { ok: false, erro: textoDaFalhaLauncher(r.falha) };
         }
         exe = r.exe;
-        // O `baixarLauncher` já conferiu o `--version`: o status não abre o launcher de novo por isso.
+        // O `baixarLauncher` já conferiu o SHA-256 e o `--version`: o status não confere de novo.
+        launcherOficial = exe;
         versaoConferida = { exe, versao: VERSAO_LAUNCHER_TESTADA };
         registrar('blender: launcher baixado');
       }
@@ -1368,7 +1467,7 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
     const e = await pegarTrava('dispositivos');
     if (!e) return { ok: false, erro: ERRO_BLENDER_OCUPADO };
     try {
-      const exe = acharLauncher(o.userData, existe);
+      const exe = await acharLauncherOficial(e);
       if (!exe) return { ok: false, erro: ERRO_SEM_LAUNCHER };
       const saida = await executarLauncher(exe, argsDispositivos(), {
         ...opcoesDoProcesso(e),
@@ -1412,7 +1511,7 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
     const e = await pegarTrava('rodar');
     if (!e) return fimSemRodar(ERRO_BLENDER_OCUPADO);
     try {
-      const exe = acharLauncher(o.userData, existe);
+      const exe = await acharLauncherOficial(e);
       if (!exe) return fimSemRodar(ERRO_SEM_LAUNCHER, 'arquivos-faltando');
       const gpu = plano.gpu;
       // A placa tem de ser uma da última lista do `devices` (o nome exato que o launcher imprimiu).

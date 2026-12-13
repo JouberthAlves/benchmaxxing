@@ -11,7 +11,16 @@ import { lerNumero } from './formato';
 import { arredondar } from './importar/comum';
 import { ehResolucao } from './jogos';
 import { ehMudancas, limparMudancas, normalizarMudancas } from './mudancas';
-import { bateriaDe, ehListaDensa, ehNumero, ehObjeto, ehSpecsPerfil, ehTipoBateria, limparSpecsPerfil } from './perfil';
+import {
+  bateriaDe,
+  ehListaDensa,
+  ehNumero,
+  ehObjeto,
+  ehSpecsPerfil,
+  ehTipoBateria,
+  limparSpecsPerfil,
+  specsNosLimites,
+} from './perfil';
 import type {
   Condicoes,
   IdBateria,
@@ -145,10 +154,15 @@ export interface EntradaRodada {
   /** `crypto.randomUUID()` (vem de fora pra função continuar pura). */
   id: string;
   agora: Date;
-  /** Nome digitado; vazio vira "Rodada N". */
+  /** Nome digitado; vazio vira "Rodada N" (ver `nomePadraoRodada`). */
   nome: string;
   /** Quantas rodadas já estão salvas (N = isso + 1). */
   quantasSalvas: number;
+  /**
+   * v0.13.0: os nomes das rodadas salvas, pro "Rodada N" do nome vazio não repetir um que já existe
+   * depois de excluir uma rodada (ver `nomePadraoRodada`).
+   */
+  nomesSalvos?: readonly string[];
   /**
    * O estado de cada teste de arquivo ou digitado. v0.12.0: na bateria Blender só o HWiNFO e o
    * CrystalDiskMark contam daqui (o Blender vem de `blender`); na Clássica, `blender` não conta.
@@ -403,7 +417,7 @@ export function montarRodada(e: EntradaRodada): Rodada {
     });
   }
 
-  const nome = e.nome.trim().slice(0, MAX_NOME_RODADA) || `Rodada ${e.quantasSalvas + 1}`;
+  const nome = e.nome.trim().slice(0, MAX_NOME_RODADA) || nomePadraoRodada(e.quantasSalvas, e.nomesSalvos);
   const condicoes: Condicoes = { ...e.condicoes };
   if (Object.keys(versoesProgramas).length > 0) condicoes.versoesProgramas = versoesProgramas;
   else delete condicoes.versoesProgramas;
@@ -420,6 +434,20 @@ export function montarRodada(e: EntradaRodada): Rodada {
     ...(e.pecas ? { pecas: limparSpecsPerfil(e.pecas) } : {}),
     ...(e.tipoBateria ? { bateria: e.tipoBateria } : {}),
   };
+}
+
+/**
+ * v0.13.0: o nome da rodada salva sem nome: "Rodada N" que ainda não existe. N = 1 + o maior entre
+ * quantas estão salvas e o maior "Rodada K" (também "Rodada K · …") já salvo. Sem exclusão, a conta é a
+ * mesma de antes (quantas + 1); depois de excluir a "Rodada 1", a nova não repete a "Rodada 2".
+ */
+export function nomePadraoRodada(quantasSalvas: number, nomesSalvos: readonly string[] = []): string {
+  let n = quantasSalvas;
+  for (const nome of nomesSalvos) {
+    const k = /^rodada (\d{1,6})(?!\d)/i.exec(nome.trim())?.[1];
+    if (k) n = Math.max(n, Number(k));
+  }
+  return `Rodada ${n + 1}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -672,6 +700,29 @@ export function limparRodada(r: Rodada): Rodada {
     ...(r.pecas === undefined ? {} : { pecas: limparSpecsPerfil(r.pecas) }),
     ...(r.bateria === undefined ? {} : { bateria: r.bateria }),
   };
+}
+
+/** v0.13.0: o maior número que um campo digitado aceita (7 dígitos, o `MAX_DIGITOS` dos campos). */
+export const MAX_NUMERO_DIGITADO = 9_999_999;
+
+function entre0eMax(n: number): boolean {
+  return n >= 0 && n <= MAX_NUMERO_DIGITADO;
+}
+
+/**
+ * v0.13.0: os limites que os campos já impõem, conferidos de novo ao salvar (o processo principal chama
+ * no `rodadas:salvar`, depois do `conferirRodada`): pontuações e FPS de 0 a 9.999.999, as leituras do
+ * HWiNFO (sensores, que podem ser negativos) até 9.999.999 em módulo, a temperatura ambiente de 0 a
+ * 9.999.999 e as peças nos limites do perfil (`specsNosLimites`). Só no caminho de salvar: a leitura do
+ * banco continua só com o `ehRodada`.
+ */
+export function rodadaNosLimites(r: Rodada): boolean {
+  const resultadosOk = r.resultados.every((x) =>
+    Object.values(x.valores).every((n) => (x.bench === 'hwinfo' ? Math.abs(n) <= MAX_NUMERO_DIGITADO : entre0eMax(n))),
+  );
+  const jogosOk = (r.jogos ?? []).every((m) => [m.fpsMedio, m.low1, m.low01, m.minimo].every(entre0eMax));
+  const ambienteOk = r.condicoes.ambienteC === undefined || entre0eMax(r.condicoes.ambienteC);
+  return resultadosOk && jogosOk && ambienteOk && (r.pecas === undefined || specsNosLimites(r.pecas));
 }
 
 /** Confere, limpa e aplica o teto de tamanho. null = rodada recusada. */

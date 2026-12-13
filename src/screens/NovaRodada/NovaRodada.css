@@ -89,6 +89,22 @@
   overflow-wrap: anywhere;
 }
 
+/* v0.13.0: com toque ou em tela estreita, cada item tem 44 px de altura (o rótulo também marca a caixa). */
+@media (pointer: coarse), (max-width: 760px) {
+  .checklist-item {
+    align-items: center;
+  }
+
+  .checklist-item [data-slot='checkbox'] {
+    margin-top: 0;
+  }
+
+  /* Bloco (o texto pode ter um trecho em <span>): o respiro em cima e embaixo leva a linha a 44 px. */
+  .checklist-texto {
+    padding: 12px 0;
+  }
+}
+
 .passo-alerta {
   color: var(--aviso);
   font-weight: 600;
@@ -465,13 +481,29 @@
   min-width: 4px;
   border-radius: 3px;
   overflow: hidden;
+  color: var(--peca-outra-tinta);
+}
+
+/* v0.13.0: o nome e as alças de cada faixa na tinta da cor da peça (tokens.css, ≥ 4,5:1 sobre ela). O
+   --bg ficava abaixo de 4,5:1 no vermelho da GPU (temas escuros) e nas cores de papel (Claro e Mangá).
+   A faixa só diz a cor no style (trechos.ts, ConferirTrechos.tsx): o seletor lê o token de lá. */
+.linha-tempo-faixa[style*='--peca-cpu'] {
+  color: var(--peca-cpu-tinta);
+}
+
+.linha-tempo-faixa[style*='--peca-gpu'] {
+  color: var(--peca-gpu-tinta);
+}
+
+.linha-tempo-faixa[style*='--peca-ssd'] {
+  color: var(--peca-ssd-tinta);
 }
 
 .linha-tempo-nome {
   display: block;
   padding: 0 8px;
   overflow: hidden;
-  color: var(--bg);
+  color: inherit;
   font: 600 0.6875rem/24px var(--fonte-rotulo);
   letter-spacing: var(--rotulo-espaco);
   text-align: center;
@@ -496,13 +528,8 @@
   left: 3px;
   width: 2px;
   border-radius: 1px;
-  background: var(--bg);
-  opacity: 0.55;
-  transition: opacity 120ms var(--curva);
-}
-
-.linha-tempo-borda:hover::after {
-  opacity: 1;
+  /* v0.13.0: a alça na tinta da faixa, sem a transparência (o contraste de componente é 3:1). */
+  background: currentColor;
 }
 
 .linha-tempo-borda--inicio {

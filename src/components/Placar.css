@@ -81,10 +81,13 @@
   white-space: nowrap;
 }
 
+/* v0.13.0: no mínimo 24 px de altura (WCAG 2.5.8; a linha do placar é densa) e 44 px com toque ou em
+   tela estreita (bloco no fim). */
 .placar-botao {
   position: relative;
   display: block;
   width: 100%;
+  min-height: 24px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -264,4 +267,10 @@
 .detalhe-nota .num {
   color: var(--fg);
   font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .placar-botao {
+    min-height: 44px;
+  }
 }

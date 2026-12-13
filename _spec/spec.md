@@ -1,4 +1,4 @@
-# Benchmaxxing: spec (atual: 0.12.1)
+# Benchmaxxing: spec (atual: 0.13.0)
 
 Escrito pelo orquestrador em 2026-11-19. Quem coda lê só este arquivo (e `docs/` se quiser ver as
 referências). Decisões do usuário: nota do vault `20 Projetos/Benchmaxxing.md`.
@@ -2025,3 +2025,67 @@ volta pro passo 1. Se algum teste estiver rodando, ele para. As rodadas salvas n
 (foco) e "Recomeçar". Recomeçar: cancela o que roda (download ou bateria do Blender, FurMark pelo app), limpa
 `nova.*` como o salvar faz (`limparGuardados`, `esquecerFimRodada`, o fim do download) e remonta a tela no passo 1.
 Função pura que diz se o rascunho tem algo, com teste.
+
+# v0.14.0: avisos da rodada e dicas com IA, opcional (spec concreta, 2026-12-13)
+Base: a nota do vault [[Benchmaxxing - spec 0.14.0 (aberta)]] (decidido lá: os avisos saem de regras em código e
+valem sem chave; limiares fixos; classes A, B e C; a IA só explica, prioriza e diz o próximo passo) e o acréscimo de
+2026-12-08 (o que fazer pra melhorar, gargalo, peça que encaixaria melhor, escolhida entre candidatos da base). O
+usuário pediu pra fazer a 0.14 inteira à noite e parar nela pra testar: as decisões abaixo marcadas "(agente)" são
+minhas, a confirmar no teste.
+
+## Parte 1: avisos por regra (sem chave, nos dois apps)
+- `src/domain/avisos/`: uma tabela só de limiares (`LIMIARES`, versionada) e uma função pura por sinal; cada aviso tem
+  `id`, `classe` ('A' validade | 'B' condição conhecida do PC | 'C' risco ao hardware), `gravidade` ('media' |
+  'grave'), `peca`, `valor` (o número que o motivou) e o texto pronto em português: o que viu → por que importa → o que
+  fazer (começando pelo mais barato e reversível; abrir a peça só com aviso de garantia).
+- Sinais com os dados que o app já tem (só os que tiverem dado; sem sensor = sem aviso, nunca erro):
+  1. Hotspot da GPU − temperatura da GPU sob carga (log do HWiNFO): ≤ 15 normal; 16–20 nada (só no detalhe); 21–29
+     atenção média; ≥ 30 grave, investigar (B). Subiu ≥ 5 °C em relação à rodada anterior do mesmo PC: média (B).
+     Hotspot ≥ 100 °C: média (B); ≥ 105 °C: grave (C). O texto diz que "investigar" não é defeito e lembra da
+     garantia antes de qualquer abertura. Caso de teste: a RX 9060 XT do usuário em 16/11 (54 × 92 °C = 38) = grave.
+  2. Processador perto do limite (TjMax da base): pico a ≤ 5 °C do limite = grave (C); a ≤ 10 °C = média (B).
+  3. Condições diferentes da rodada base sem a pessoa ter marcado no "o que você mudou?": plano de energia, driver,
+     perfil da BIOS (A, "comparação injusta").
+  4. Temperatura do ambiente não informada, numa rodada comparada com outra: média (B, °C só aproximado).
+  5. Diferença menor que o ruído: melhora ou piora < 2% sobre a rodada anterior num teste = aviso informativo na
+     comparação ("dentro da variação"), não alarma (agente).
+  6. RAM em um pente só, ou abaixo da velocidade padrão do tipo (DDR4 < 2666, DDR5 < 4800), pelas peças do perfil:
+     média (B) (agente).
+  7. Rodada sem o log do HWiNFO: um aviso só, dizendo que sem ele não há avisos de temperatura (A, informativo).
+- Classes: A não se dispensa; tem "Usar mesmo assim", que grava `ressalvas` na rodada e a Nota mostra "rodada com
+  ressalva". B: "Já sei, não avisar de novo neste PC" grava no perfil (`avisosDispensados`: id, valor no momento,
+  data); volta se piorar além da margem (hotspot +5 °C) e zera quando um "o que mudou" da rodada marca aquela peça.
+  C: sem dispensa; "Entendi" só recolhe na tela, aparece em toda rodada em que o sinal existir.
+- Onde aparece: na Nota, um painel "Avisos desta rodada" acima de "Nota por peça" (do mais grave pro menos, no máximo
+  5 visíveis, o resto em "ver mais"); em Rodadas, um selo com a contagem; com dados de exemplo, os avisos do exemplo
+  com o selo EXEMPLO. Dispensados ficam num "dispensados (N)" recolhido (agente).
+
+## Parte 2: dicas com IA (opcional, só no app de desktop, com a chave da pessoa)
+- Configurações, bloco "Dicas com IA (opcional)": colar a chave da API da Anthropic; ela vai pro processo principal e é
+  guardada cifrada (`safeStorage` do Electron) na pasta do app, nunca volta pra tela (só "chave salva, termina em
+  ••••abcd"), com "Testar chave" e "Remover chave". Texto: usa a sua conta da Anthropic e cobra nela (uns centavos por
+  dica); o que vai: os números da rodada, as condições, o que mudou, as peças (nomes do modelo), os avisos e a base do
+  app, nunca nome de usuário, pasta ou número de série. No navegador o bloco diz que é só no app de desktop.
+- Na Nota, no painel de avisos: "Pedir dicas com IA" (com chave salva). O processo principal monta o pedido com o SDK
+  oficial `@anthropic-ai/sdk` (já instalado), modelo `claude-opus-5-5`, pensamento adaptativo, `effort: "medium"`,
+  saída estruturada (`output_config.format`, JSON schema) e o recurso de fallback do servidor
+  (`server-side-fallback-2026-07-01`, `fallbacks: "default"`): sistema fixo (cacheável) com as regras de conselho útil
+  da nota do vault (no máximo 3 itens, do mais importante; o que viu → por que importa → o que fazer; confiança honesta
+  e o que medir quando falta dado; sem alarmismo; garantia antes de abrir; não atribuir efeito à peça errada; só números
+  e peças dos dados enviados; português simples) e, na mensagem, o contexto em JSON: rodada, rodada anterior e a
+  diferença, condições, "o que mudou", peças, nota por peça com a média do modelo, os avisos detectados e os
+  dispensados, e os candidatos de upgrade que o app calcula da base (processador do mesmo soquete com nota maior; placa
+  de vídeo que cabe na fonte; disco NVMe se o atual for SATA; RAM em dois pentes), com id.
+- Resposta: `itens` (até 3: titulo, viu, porque, fazer, confianca 'alta' | 'media' | 'baixa'), `gargalo` (peça e
+  explicação, ou null) e `upgrade` (o id de um candidato e o motivo, ou null). O app confere: no máximo 3 itens, textos
+  com teto, upgrade só com id da lista; o que não passa vira erro com mensagem. Guarda o resultado na rodada
+  (`dicasIa`: modelo, data, resposta) pra não cobrar de novo; "Pedir de novo" refaz.
+- Erros com mensagem clara: chave inválida (401), sem crédito ou limite (429), sem internet, recusa do modelo
+  (`stop_reason: "refusal"`), resposta fora do formato. Uma dica por vez; cancelar ao sair da tela.
+- Segurança: canal com conferência do remetente, a chave nunca vai pro renderer nem pro log, o texto da resposta é
+  mostrado como texto (nunca HTML).
+
+## Testes
+Regras com os dados reais de 16/11 e casos de borda (sem sensor, uma rodada só, dispensado que piora); o montador do
+contexto (nada de caminho ou nome de usuário); o validador da resposta; o canal da IA com um cliente falso (sucesso,
+401, 429, recusa, JSON quebrado); perfil e rodada antigos sem os campos novos continuam válidos.

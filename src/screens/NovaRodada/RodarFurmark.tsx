@@ -40,6 +40,9 @@ export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
   const [fase, setFase] = useState<Fase>('parado');
   const [erro, setErro] = useState('');
   const montado = useRef(true);
+  // v0.13.0: pra onde o foco volta quando a confirmação fecha (ver o onCloseAutoFocus).
+  const rodarRef = useRef<HTMLButtonElement>(null);
+  const cancelarRodandoRef = useRef<HTMLButtonElement>(null);
   // Execução em curso (do clique em "Rodar" até o main responder): trava o segundo clique e diz se
   // precisa cancelar ao sair da tela.
   const emCurso = useRef(false);
@@ -120,6 +123,7 @@ export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
           </span>
           {fase === 'rodando' && cancelarFurmark ? (
             <Button
+              ref={cancelarRodandoRef}
               type="button"
               variant="outline"
               onClick={() => void cancelarFurmark().catch(() => undefined)}
@@ -129,7 +133,7 @@ export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
           ) : null}
         </>
       ) : (
-        <Button type="button" variant="outline" onClick={() => setFase('confirmando')}>
+        <Button ref={rodarRef} type="button" variant="outline" onClick={() => setFase('confirmando')}>
           Rodar pelo app
         </Button>
       )}
@@ -139,7 +143,14 @@ export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
         </p>
       ) : null}
       <Dialog open={fase === 'confirmando'} onOpenChange={(aberto) => !aberto && setFase((f) => (f === 'confirmando' ? 'parado' : f))}>
-        <DialogContent>
+        <DialogContent
+          onCloseAutoFocus={(e) => {
+            // v0.13.0: sem DialogTrigger, o Radix mandaria o foco pro <body>. Vai pro botão que estiver na
+            // tela ao fechar: o Cancelar da medição (depois de "Rodar") ou o "Rodar pelo app" (Esc, Cancelar).
+            e.preventDefault();
+            (cancelarRodandoRef.current ?? rodarRef.current)?.focus();
+          }}
+        >
           <DialogHeader>
             <DialogTitle>Rodar o FurMark 2 pelo app?</DialogTitle>
             <DialogDescription>

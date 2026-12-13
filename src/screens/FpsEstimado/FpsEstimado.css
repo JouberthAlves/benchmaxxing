@@ -70,7 +70,10 @@
 }
 
 /* Estreita demais, a tabela rola dentro da caixa dela (a página nunca rola pro lado). */
+/* v0.13.0: position relative faz da caixa o bloco de contenção dos textos só pra leitor de tela (.sr-only,
+   absolutos) da tabela: sem ela eles escapavam da rolagem e a página rolava pro lado a 375 px. */
 .fps-tabela-caixa {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -127,7 +130,8 @@
   justify-content: flex-end;
   gap: 7px;
   width: 100%;
-  min-height: 36px;
+  /* v0.13.0: 44 px de altura (alvo de toque); antes 36. */
+  min-height: 44px;
   padding: 4px 6px;
   border: 0;
   border-radius: var(--raio-controle);

@@ -2,7 +2,7 @@ import { useId, type ClipboardEvent, type KeyboardEvent, type ReactNode } from '
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { contarDigitos, limparNumero, MAX_DIGITOS, MAX_TEXTO } from './numeroDigitado';
+import { limparNumero, MAX_TEXTO, teclaNumeroBloqueada, textoColado } from './numeroDigitado';
 
 interface Base {
   rotulo: ReactNode;
@@ -59,32 +59,28 @@ interface CampoNumeroProps extends Base {
   unidade?: string;
 }
 
-/** Número: só dígitos e vírgula (bloqueia letra ao digitar, ao colar e no onChange), até 7 dígitos. */
+/**
+ * Número: só dígitos e vírgula (bloqueia letra ao digitar, ao colar e no onChange), até 7 dígitos.
+ * v0.13.0: o ponto sozinho é a vírgula decimal ("559.6", como os programas da bateria mostram).
+ */
 export function CampoNumero({ valor, aoMudar, unidade, ...base }: CampoNumeroProps) {
   const id = useId();
 
   function aoTeclar(e: KeyboardEvent<HTMLInputElement>) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
     const alvo = e.currentTarget;
-    const temSelecao = alvo.selectionStart !== alvo.selectionEnd;
-    if (e.key === ',') {
-      if (valor.includes(',') && !temSelecao) e.preventDefault();
-      return;
-    }
-    if (e.key < '0' || e.key > '9') {
-      e.preventDefault();
-      return;
-    }
-    if (!temSelecao && contarDigitos(valor) >= MAX_DIGITOS) e.preventDefault();
+    const inicio = alvo.selectionStart ?? valor.length;
+    const fim = alvo.selectionEnd ?? valor.length;
+    // v0.13.0: confere o valor sem a seleção (o que a tecla substitui); ver teclaNumeroBloqueada.
+    if (teclaNumeroBloqueada(e.key, valor.slice(0, inicio) + valor.slice(fim))) e.preventDefault();
   }
 
   function aoColar(e: ClipboardEvent<HTMLInputElement>) {
     e.preventDefault();
     const alvo = e.currentTarget;
-    const colado = e.clipboardData.getData('text').trim();
-    // Só aceita a colagem se o texto inteiro já for um número válido (dígitos e no máximo uma
-    // vírgula); senão "12a,3,4" viraria um número inventado.
-    if (!/^\d*,?\d*$/.test(colado)) return;
+    // v0.13.0: também "559.6" e "1.234,5" (ver textoColado); o resto (letra, "12a,3,4") é ignorado.
+    const colado = textoColado(e.clipboardData.getData('text'));
+    if (colado === null) return;
     const inicio = alvo.selectionStart ?? valor.length;
     const fim = alvo.selectionEnd ?? valor.length;
     aoMudar(limparNumero(valor.slice(0, inicio) + colado + valor.slice(fim)));

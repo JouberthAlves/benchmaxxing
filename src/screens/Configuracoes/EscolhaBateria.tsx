@@ -1,4 +1,4 @@
-import { Fragment, useId, useMemo, useState } from 'react';
+import { Fragment, useId, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -47,6 +47,8 @@ export function EscolhaBateria() {
   // A troca esperando o "sim" (só com rodadas salvas).
   const [pedida, setPedida] = useState<TipoBateria | null>(null);
   const [aviso, setAviso] = useState('');
+  // v0.13.0: o grupo de rádios, pra devolver o foco ao marcado quando a confirmação fecha.
+  const grupo = useRef<HTMLDivElement>(null);
   const confirmacao = pedida ? confirmacaoDaTroca(pedida) : null;
 
   function trocar(nova: TipoBateria) {
@@ -67,7 +69,13 @@ export function EscolhaBateria() {
         Escolha uma. Rodadas de baterias diferentes não se comparam: a nota, o placar e o Comparar ficam separados por
         bateria.
       </p>
-      <RadioGroup className="bateria-escolha-grade" aria-label="Bateria de testes" value={atual} onValueChange={escolher}>
+      <RadioGroup
+        ref={grupo}
+        className="bateria-escolha-grade"
+        aria-label="Bateria de testes"
+        value={atual}
+        onValueChange={escolher}
+      >
         {cartoes.map((c) => {
           const desabilitado = c.id === 'blender' && motivo !== null;
           const idItem = `${id}-${c.id}`;
@@ -125,7 +133,14 @@ export function EscolhaBateria() {
         }}
       >
         {confirmacao && pedida ? (
-          <DialogContent>
+          <DialogContent
+            onCloseAutoFocus={(e) => {
+              // v0.13.0: sem DialogTrigger, o Radix deixaria o foco cair no <body>. Volta pro rádio
+              // marcado (lido na hora de fechar: depois de "Trocar", já é o novo).
+              e.preventDefault();
+              grupo.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
+            }}
+          >
             <DialogHeader>
               <DialogTitle>{confirmacao.titulo}</DialogTitle>
               <DialogDescription>{confirmacao.texto}</DialogDescription>

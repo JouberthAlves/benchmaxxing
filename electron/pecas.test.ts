@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { perfilExemplo } from '../src/data/exemplo';
+import { perfilNosLimites } from '../src/domain/perfil';
 import { caminhoDoPowershell, deviceIdDoPnp, SCRIPT_PECAS, specsDoWindows } from './pecas';
 
 /**
@@ -27,6 +29,14 @@ describe('specsDoWindows', () => {
         { nome: 'KODAK X120 PRO 512GB', tipo: 'SATA SSD', gb: 512 },
       ],
     });
+  });
+
+  it('v0.13.0: o perfil:salvar aceita o que a leitura grava (clock 667 de SMBIOS antigo e 24 pentes)', () => {
+    const velho = amostra();
+    velho.ram = Array.from({ length: 24 }, () => ({ Capacity: 4294967296, ConfiguredClockSpeed: 667, SMBIOSMemoryType: 24 }));
+    const specs = specsDoWindows(velho)?.specs;
+    expect(specs?.ram).toMatchObject({ mhz: 667, modulos: 24 });
+    expect(specs && perfilNosLimites({ ...perfilExemplo, specs })).toBe(true);
   });
 
   it('DDR5 pelo SMBIOSMemoryType 34; tipo desconhecido vira DDR4 com aviso pro log', () => {

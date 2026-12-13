@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { CampoNumero, CampoSelect } from '../../components/Campo';
 import { Selo } from '../../components/Selo';
 import { Logo } from '../../components/tema/Logo';
-import { EscolhaJogos } from '../../components/jogos/EscolhaJogos';
+import { EscolhaJogos, type EscolhaJogosAlca } from '../../components/jogos/EscolhaJogos';
 import { CERTIFICACOES, specsExemplo } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
 import { limparIniciais } from '../../domain/iniciais';
@@ -35,6 +35,7 @@ import { usePlataforma } from '../../platform/plataforma';
 import { useTema } from '../../tema';
 import { BuscaPeca, type TipoBusca } from '../MeuPc/BuscaPeca';
 import { EditarPlaca, EditarRam } from '../MeuPc/EditarPecas';
+import { anuncioDaPeca } from '../MeuPc/fonteDigitada';
 import '../MeuPc/MeuPc.css';
 import './BoasVindas.css';
 
@@ -232,7 +233,7 @@ export function BoasVindas({ perfil, preenchida, aoConcluir, aoSair, aoSairDoTes
                 aoMudar={(jogos) => setR((v) => ({ ...v, jogos }))}
                 aoVoltar={() => setPasso(2)}
                 aoPular={() => concluir(preenchida ? perfil.jogos : [])}
-                aoConcluir={() => concluir(r.jogos)}
+                aoConcluir={concluir}
               />
             )}
           </div>
@@ -365,6 +366,10 @@ function Passo2({
   aoContinuar: () => void;
 }) {
   const [aberta, setAberta] = useState<string | null>(null);
+  // v0.13.0: o "Trocar"/"Escolher" de cada linha (fica montado): o foco volta pra ele quando o editor
+  // fecha ou um disco sai, e a mudança é anunciada numa linha de status sempre montada.
+  const trocarRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [anuncio, setAnuncio] = useState('');
 
   const linhas: Linha[] = [
     { chave: 'cpu', edicao: 'cpu', rotulo: 'CPU', nome: r.cpu?.nome ?? null, detalhe: r.cpu ? detalhePeca(r.cpu) : '' },
@@ -407,9 +412,16 @@ function Passo2({
     setR((v) => ({ ...mudar(v), specsDeExemplo: false }));
   }
 
-  function escolher(chave: string, p: PecaDaBase) {
-    mudarPecas((v) => comPecaDaBase(v, chave, p));
+  /** v0.13.0: fecha o editor com o foco no botão da linha (não no body) e anuncia a mudança. */
+  function fecharEFocar(chave: string, texto: string) {
+    trocarRefs.current.get(chave)?.focus();
     setAberta(null);
+    setAnuncio(texto);
+  }
+
+  function escolher(chave: string, rotulo: string, p: PecaDaBase) {
+    mudarPecas((v) => comPecaDaBase(v, chave, p));
+    fecharEFocar(chave, anuncioDaPeca(rotulo, p.nome));
   }
 
   const textoFonte = typeof watts === 'number' ? nomeFonte({ watts, certificacao: r.certificacao }) : 'Não sei';
@@ -436,6 +448,10 @@ function Passo2({
           </Button>
         </div>
       ) : null}
+
+      <p className="sr-only" role="status">
+        {anuncio}
+      </p>
 
       <div className="bv-cartao">
         {r.specsDeExemplo ? (
@@ -473,7 +489,8 @@ function Passo2({
                         onClick={() => {
                           const i = Number(l.chave.replace('disco-', ''));
                           mudarPecas((v) => ({ ...v, armazenamento: v.armazenamento.filter((_, j) => j !== i) }));
-                          setAberta(null);
+                          // As linhas são pela posição: só a última sai, então a de cima (ou a primeira) fica.
+                          fecharEFocar(chaveDisco(Math.max(0, i - 1)), `${l.rotulo} tirado.`);
                         }}
                       >
                         Tirar
@@ -486,6 +503,10 @@ function Passo2({
                       aria-expanded={aberta === l.chave}
                       aria-controls={aberta === l.chave ? idBusca : undefined}
                       aria-label={`${l.nome ? 'Trocar' : 'Escolher'}: ${l.rotulo}`}
+                      ref={(el) => {
+                        if (el) trocarRefs.current.set(l.chave, el);
+                        else trocarRefs.current.delete(l.chave);
+                      }}
                       onClick={() => setAberta(aberta === l.chave ? null : l.chave)}
                     >
                       {l.nome ? 'Trocar' : 'Escolher'}
@@ -498,7 +519,7 @@ function Passo2({
                     atual={r.ram}
                     aoEscolher={(ram) => {
                       mudarPecas((v) => ({ ...v, ram }));
-                      setAberta(null);
+                      fecharEFocar(l.chave, anuncioDaPeca(l.rotulo, nomeRam(ram)));
                     }}
                   />
                 ) : aberta === l.chave && l.edicao === 'placa' ? (
@@ -507,7 +528,7 @@ function Passo2({
                     atual={r.placa}
                     aoEscolher={(placa) => {
                       mudarPecas((v) => ({ ...v, placa }));
-                      setAberta(null);
+                      fecharEFocar(l.chave, anuncioDaPeca(l.rotulo, placa.nome));
                     }}
                   />
                 ) : aberta === l.chave && l.edicao !== 'ram' && l.edicao !== 'placa' ? (
@@ -517,7 +538,7 @@ function Passo2({
                     rotuloTipo={l.rotulo.replace(/ \d+$/, '')}
                     atual={atualDaLinha(r, l.chave)}
                     foraDaBase={l.nome !== null && !atualDaLinha(r, l.chave)?.baseId}
-                    aoEscolher={(p) => escolher(l.chave, p)}
+                    aoEscolher={(p) => escolher(l.chave, l.rotulo, p)}
                   />
                 ) : null}
               </li>
@@ -606,8 +627,10 @@ function Passo3({
   aoMudar: (jogos: JogoAcompanhado[]) => void;
   aoVoltar: () => void;
   aoPular: () => void;
-  aoConcluir: () => void;
+  aoConcluir: (jogos: JogoAcompanhado[]) => void;
 }) {
+  // v0.13.0: o "Concluir" leva também o nome digitado em "+ Outro jogo" e não adicionado.
+  const escolhaRef = useRef<EscolhaJogosAlca>(null);
   return (
     <div className="bv-p3">
       <h1 className="bv-titulo" ref={tituloRef} tabIndex={-1}>
@@ -617,7 +640,7 @@ function Passo3({
         Em cada rodada você anota o FPS médio, o 1% low, o 0,1% low e o mínimo de cada um. Os jogos ficam fora da nota.
       </p>
       <div className="bv-cartao">
-        <EscolhaJogos jogos={jogos} aoMudar={aoMudar} />
+        <EscolhaJogos ref={escolhaRef} jogos={jogos} aoMudar={aoMudar} />
       </div>
       <div className="bv-botoes">
         <Button type="button" variant="ghost" onClick={aoVoltar}>
@@ -627,7 +650,13 @@ function Passo3({
           <Button type="button" variant="ghost" onClick={aoPular}>
             Pular
           </Button>
-          <Button type="button" onClick={aoConcluir}>
+          <Button
+            type="button"
+            onClick={() => {
+              const lista = escolhaRef.current ? escolhaRef.current.jogosParaSalvar() : jogos;
+              if (lista) aoConcluir(lista);
+            }}
+          >
             Concluir
           </Button>
         </span>

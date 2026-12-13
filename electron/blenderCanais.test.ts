@@ -43,6 +43,7 @@ import {
   textoDaFalhaLauncher,
   URL_LAUNCHER,
   VERSAO_LAUNCHER_TESTADA,
+  type ConferenciaLauncher,
   type EventoDoCanal,
   type ExecucaoCena,
   type FalhaBlender,
@@ -213,6 +214,7 @@ function canaisDeTeste(mudar: Partial<OpcoesCanaisBlender> = {}, responder?: (ar
   const matarAgora = vi.fn();
   const log: string[] = [];
   const canais = criarCanaisBlender({
+    conferirLauncher: OFICIAL,
     userData: USER_DATA,
     registrar: (evento) => log.push(evento),
     spawn: proc.spawn,
@@ -243,14 +245,23 @@ function resposta(pedacos: readonly Uint8Array[] = ZIP_FALSO, init: ResponseInit
   return new Response(corpo(pedacos), { status: 200, headers: { 'content-length': String(tamanho) }, ...init });
 }
 
+/** O `fetch` falso; a `Response` montada aqui ganha o endereço pedido (v0.13.0: o endereço final é conferido). */
 function fetchFalso(responder: () => Response) {
   const chamadas: string[] = [];
   const f = ((url: string | URL | Request) => {
     chamadas.push(String(url));
-    return Promise.resolve().then(responder);
+    return Promise.resolve()
+      .then(responder)
+      .then((r) => {
+        if (r.url === '') Object.defineProperty(r, 'url', { value: String(url) });
+        return r;
+      });
   }) as typeof fetch;
   return { fetch: f, chamadas };
 }
+
+/** v0.13.0: o exe falso passa na conferência do SHA-256 (a conferência de verdade tem teste próprio). */
+const OFICIAL = async (): Promise<ConferenciaLauncher> => 'oficial';
 
 /** Um userData temporário (com espaço e acento, como um de verdade), apagado no fim. */
 async function comUserData(teste: (userData: string) => Promise<void>): Promise<void> {
@@ -703,6 +714,7 @@ describe('criarCanaisBlender: download (v0.12.0)', () => {
       const rede = fetchFalso(() => resposta());
       const proc = spawnFalso();
       const canais = criarCanaisBlender({
+        conferirLauncher: OFICIAL,
         userData,
         spawn: proc.spawn,
         fetch: rede.fetch,
@@ -745,6 +757,7 @@ describe('criarCanaisBlender: download (v0.12.0)', () => {
     await comUserData(async (userData) => {
       const proc = spawnFalso();
       const canais = criarCanaisBlender({
+        conferirLauncher: OFICIAL,
         userData,
         spawn: proc.spawn,
         fetch: fetchFalso(() => resposta([], { status: 404 })).fetch,
@@ -1094,7 +1107,7 @@ describe('criarCanaisBlender: o app fechando (v0.12.0)', () => {
 
   it('sem `matarAgora` pedido, o padrão é o matarArvoreAgora do benchs', async () => {
     const proc = spawnFalso((args) => (args[0] === 'devices' ? null : launcherFalso(args)));
-    const canais = criarCanaisBlender({ userData: USER_DATA, spawn: proc.spawn, matar: matarFalso(), existe: () => true });
+    const canais = criarCanaisBlender({ conferirLauncher: OFICIAL, userData: USER_DATA, spawn: proc.spawn, matar: matarFalso(), existe: () => true });
     const fim = canais.dispositivos(PLACA);
     await vi.waitFor(() => expect(proc.chamadas).toHaveLength(1));
     canais.encerrar();
@@ -1291,6 +1304,7 @@ describe('criarCanaisBlender: o fluxo inteiro (v0.12.0)', () => {
       const proc = spawnFalso();
       const log: string[] = [];
       const canais = criarCanaisBlender({
+        conferirLauncher: OFICIAL,
         userData,
         registrar: (evento) => log.push(evento),
         spawn: proc.spawn,
@@ -1325,6 +1339,109 @@ describe('criarCanaisBlender: o fluxo inteiro (v0.12.0)', () => {
         expect(linha).not.toContain(userData);
         expect(linha).not.toMatch(/Radeon|Ryzen|RX 9060/);
       }
+    });
+  });
+});
+
+describe('criarCanaisBlender: o SHA-256 do launcher na pasta (v0.13.0)', () => {
+  /** Um launcher "na pasta" de verdade (num userData temporário), com bytes inventados. */
+  function comExe(userData: string, bytes = 'exe antigo'): string {
+    const exe = caminhoLauncher(userData);
+    fs.mkdirSync(path.dirname(exe), { recursive: true });
+    fs.writeFileSync(exe, bytes);
+    return exe;
+  }
+
+  function canaisComConferencia(userData: string, respostas: ConferenciaLauncher[], mudar: Partial<OpcoesCanaisBlender> = {}) {
+    const proc = spawnFalso();
+    const log: string[] = [];
+    const vistos: string[] = [];
+    const canais = criarCanaisBlender({
+      userData,
+      registrar: (evento) => log.push(evento),
+      spawn: proc.spawn,
+      matar: matarFalso(),
+      matarAgora: vi.fn(),
+      espacoLivre: async () => 1,
+      conferirLauncher: async (exe) => {
+        vistos.push(exe);
+        return respostas.shift() ?? 'oficial';
+      },
+      ...mudar,
+    });
+    return { canais, proc, log, vistos };
+  }
+
+  it('oficial: confere uma vez por abertura do app e roda normalmente', async () => {
+    await comUserData(async (userData) => {
+      const exe = comExe(userData);
+      const { canais, proc, vistos } = canaisComConferencia(userData, ['oficial']);
+      expect((await canais.status()).launcher).toBe(true);
+      expect((await canais.status()).launcher).toBe(true);
+      expect(await canais.dispositivos(PLACA)).toMatchObject({ ok: true });
+      expect(vistos).toEqual([exe]);
+      expect(proc.chamadas[0]?.args).toEqual(['--version']);
+    });
+  });
+
+  it('diferente (baixado antes da v0.13.0 de outro lugar, ou trocado): não roda, é apagado, e o status diz que falta', async () => {
+    await comUserData(async (userData) => {
+      const exe = comExe(userData);
+      const { canais, proc, log } = canaisComConferencia(userData, ['diferente']);
+      expect(await canais.status()).toEqual({
+        launcher: false,
+        versaoLauncher: null,
+        prontoParaRodar: null,
+        falta: null,
+        espacoLivreBytes: 1,
+      });
+      expect(proc.chamadas).toHaveLength(0);
+      expect(fs.existsSync(exe)).toBe(false);
+      expect(log).toContain('blender: o launcher na pasta não é o oficial (SHA-256); apagado');
+      // O log não leva o caminho.
+      for (const linha of log) expect(linha).not.toContain(userData);
+    });
+  });
+
+  it('diferente na hora de listar ou rodar: sem launcher, sem abrir nada', async () => {
+    await comUserData(async (userData) => {
+      comExe(userData);
+      const { canais, proc } = canaisComConferencia(userData, ['diferente']);
+      expect(await canais.dispositivos(PLACA)).toEqual({ ok: false, erro: ERRO_SEM_LAUNCHER });
+      comExe(userData);
+      const outra = canaisComConferencia(userData, ['diferente']);
+      expect((await outra.canais.rodar(SO_CPU, nada)).erroGeral).toBe(ERRO_SEM_LAUNCHER);
+      expect(proc.chamadas).toHaveLength(0);
+      expect(outra.proc.chamadas).toHaveLength(0);
+    });
+  });
+
+  it('ilegível (preso pelo antivírus): não roda agora, fica na pasta e é conferido de novo no próximo status', async () => {
+    await comUserData(async (userData) => {
+      const exe = comExe(userData);
+      const { canais, proc, vistos } = canaisComConferencia(userData, ['ilegivel', 'oficial']);
+      expect((await canais.status()).launcher).toBe(false);
+      expect(proc.chamadas).toHaveLength(0);
+      expect(fs.existsSync(exe)).toBe(true);
+      expect((await canais.status()).launcher).toBe(true);
+      expect(vistos).toEqual([exe, exe]);
+    });
+  });
+
+  it('baixar com um launcher diferente na pasta: apaga e baixa o oficial de novo', async () => {
+    await comUserData(async (userData) => {
+      comExe(userData);
+      const rede = fetchFalso(() => resposta());
+      const { canais, proc, vistos } = canaisComConferencia(userData, ['diferente', 'oficial'], {
+        fetch: rede.fetch,
+        raizDoSistema: 'D:\\Win',
+      });
+      expect(await canais.baixar(nada)).toEqual({ ok: true });
+      expect(rede.chamadas).toEqual([URL_LAUNCHER]);
+      // A primeira conferência é a do exe antigo; a segunda, a do recém-extraído (antes do --version).
+      expect(vistos).toHaveLength(2);
+      expect(proc.chamadas.slice(0, 2).map((c) => c.args)).toEqual([['-xf', NOME_ZIP_LAUNCHER], ['--version']]);
+      expect(fs.readFileSync(caminhoLauncher(userData), 'utf8')).toBe('exe falso');
     });
   });
 });

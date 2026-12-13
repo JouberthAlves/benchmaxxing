@@ -1,10 +1,11 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { lerNumero } from '../../domain/formato';
 import type { EstadoTeste } from '../../domain/rodada';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { IconeChevronBaixo } from '@/components/ui/icones';
 import { CampoNumero, CampoTexto } from '../../components/Campo';
+import { erroDoNumero } from '../../components/numeroDigitado';
 import { COMO_PEGAR } from '../../tutoriais/passos';
 import { ComoPegarCorpo } from '../../tutoriais/Tutorial';
 import type { CampoBench, ItemBateria } from './bateria';
@@ -408,6 +409,12 @@ export function FormularioBench({
     return v;
   });
   const [tentou, setTentou] = useState(false);
+  // v0.13.0: a cada envio recusado, o foco vai pro primeiro campo com erro.
+  const formRef = useRef<HTMLFormElement>(null);
+  const [envios, setEnvios] = useState(0);
+  useEffect(() => {
+    if (envios > 0) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [envios]);
   const numeros: Record<string, number | null> = {};
   for (const c of campos) numeros[c.chave] = lerNumero(valores[c.chave] ?? '');
   const exigido = (c: CampoBench) => exigidos === undefined || exigidos.includes(c.chave);
@@ -421,6 +428,7 @@ export function FormularioBench({
     e.preventDefault();
     setTentou(true);
     if (faltando.length === 0 && !problema) aoSalvar(valores);
+    else setEnvios((n) => n + 1);
   }
 
   function mudar(chave: string, valor: string) {
@@ -428,7 +436,7 @@ export function FormularioBench({
   }
 
   return (
-    <form id={id} className="bench-form" onSubmit={enviar} noValidate aria-label={`Resultado do ${nome}`}>
+    <form ref={formRef} id={id} className="bench-form" onSubmit={enviar} noValidate aria-label={`Resultado do ${nome}`}>
       <div className="bench-form-campos">
         {campos.map((c) => (
           <CampoNumero
@@ -446,7 +454,8 @@ export function FormularioBench({
             unidade={c.unidade}
             valor={valores[c.chave] ?? ''}
             aoMudar={(v) => mudar(c.chave, v)}
-            erro={tentou && exigido(c) && !valores[c.chave] ? 'Preencha este campo.' : undefined}
+            // v0.13.0: a mesma regra do "Faltam N campos" (a "," sozinha também marca o campo).
+            erro={tentou ? erroDoNumero(valores[c.chave] ?? '', exigido(c)) : undefined}
           />
         ))}
       </div>
@@ -457,7 +466,7 @@ export function FormularioBench({
       ) : null}
       {tentou && faltando.length > 0 ? (
         <p className="campo-erro" role="alert">
-          Faltam {faltando.length} {faltando.length === 1 ? 'campo' : 'campos'} para salvar.
+          {faltando.length === 1 ? 'Falta 1 campo' : `Faltam ${faltando.length} campos`} para salvar.
         </p>
       ) : null}
       <div className="botoes">

@@ -6,12 +6,16 @@ import {
   ehPreparacao,
   ehTipoBateria,
   IDS_PREPARACAO,
+  LIMITES_PERFIL,
   migrarPerfil,
   NOME_BATERIA,
   perfilDaBoasVindas,
+  perfilNosLimites,
   preparacaoAbreSozinha,
   TIPOS_BATERIA,
 } from './perfil';
+import { perfilExemplo } from '../data/exemplo';
+import { LIMITES_RAM, WATTS_MAX, WATTS_MIN } from './pecas';
 import { IDS_TEMAS, temaDoPerfil } from './temas';
 import type { Perfil } from './tipos';
 
@@ -224,5 +228,74 @@ describe('bateria (v0.12.0)', () => {
     expect(bateriaDe({ bateria: 'classica' })).toBe('classica');
     expect(bateriaDe({ bateria: 'nada' })).toBe('classica');
     expect(bateriaDe({ bateria: null })).toBe('classica');
+  });
+});
+
+describe('perfilNosLimites (v0.13.0: o perfil:salvar recusa o que os campos não deixam digitar)', () => {
+  const nos = (mudar: (p: Perfil) => void): boolean => {
+    const p = structuredClone(perfilExemplo);
+    mudar(p);
+    return perfilNosLimites(p);
+  };
+
+  it('aceita o perfil de exemplo, a leitura do PC sem a velocidade da RAM e a fonte "Não sei"', () => {
+    expect(perfilNosLimites(perfilExemplo)).toBe(true);
+    expect(nos((p) => (p.specs.ram.mhz = 0))).toBe(true);
+    expect(nos((p) => (p.specs.fonte = null))).toBe(true);
+    expect(nos((p) => (p.specs.placa = null))).toBe(true);
+    expect(nos((p) => (p.specs.cpu.nome = 'x'.repeat(200)))).toBe(true);
+  });
+
+  it('usa os mesmos limites dos campos (pecas.ts)', () => {
+    expect(LIMITES_PERFIL.wattsMin).toBe(WATTS_MIN);
+    expect(LIMITES_PERFIL.wattsMax).toBe(WATTS_MAX);
+    expect(LIMITES_PERFIL.ramGb).toEqual(LIMITES_RAM.gb);
+    expect(LIMITES_PERFIL.ramMhzMax).toBe(LIMITES_RAM.mts.max);
+  });
+
+  it('v0.13.0: aceita o que a leitura do Windows grava, mesmo fora do campo (clock de SMBIOS antigo, muitos pentes)', () => {
+    expect(nos((p) => (p.specs.ram = { ...p.specs.ram, mhz: 667, modulos: 24 }))).toBe(true);
+    expect(nos((p) => (p.specs.ram.mhz = 533))).toBe(true);
+    expect(nos((p) => (p.specs.ram.modulos = 64))).toBe(true);
+  });
+
+  it('recusa nomes enormes', () => {
+    expect(nos((p) => (p.specs.cpu.nome = 'x'.repeat(600)))).toBe(false);
+    expect(nos((p) => (p.specs.gpu.nome = 'x'.repeat(100_000)))).toBe(false);
+    expect(nos((p) => (p.specs.cpu.detalhes = { núcleos: 'x'.repeat(201) }))).toBe(false);
+    expect(nos((p) => (p.specs.cpu.detalhes = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`k${i}`, 'v']))))).toBe(false);
+    expect(nos((p) => (p.specs.armazenamento[0]!.nome = 'x'.repeat(201)))).toBe(false);
+  });
+
+  it('recusa a peça no lugar errado', () => {
+    expect(nos((p) => (p.specs.cpu = { ...p.specs.gpu }))).toBe(false);
+  });
+
+  it('recusa RAM, fonte e disco negativos ou absurdos', () => {
+    expect(nos((p) => (p.specs.ram.gb = -8))).toBe(false);
+    expect(nos((p) => (p.specs.ram.gb = 1e300))).toBe(false);
+    expect(nos((p) => (p.specs.ram.gb = 16.5))).toBe(false);
+    expect(nos((p) => (p.specs.ram.modulos = 0))).toBe(false);
+    expect(nos((p) => (p.specs.ram.modulos = 65))).toBe(false);
+    expect(nos((p) => (p.specs.ram.mhz = -1))).toBe(false);
+    expect(nos((p) => (p.specs.ram.mhz = 3200.5))).toBe(false);
+    expect(nos((p) => (p.specs.ram.mhz = 99_999))).toBe(false);
+    expect(nos((p) => (p.specs.fonte = { watts: 50, certificacao: '80 Plus' }))).toBe(false);
+    expect(nos((p) => (p.specs.fonte = { watts: 9_999_999, certificacao: '80 Plus' }))).toBe(false);
+    expect(nos((p) => (p.specs.armazenamento[0]!.gb = -1))).toBe(false);
+    expect(nos((p) => (p.specs.armazenamento[0]!.gb = 1e300))).toBe(false);
+  });
+
+  it('recusa jogos demais ou com texto comprido', () => {
+    const jogo = perfilExemplo.jogos[0] ?? { id: 'j', nome: 'Jogo', resolucao: '1080p' as const, preset: 'Alto', trecho: 't' };
+    expect(nos((p) => (p.jogos = Array.from({ length: 50 }, (_, i) => ({ ...jogo, id: `j${i}` }))))).toBe(true);
+    // v0.13.0: 50 pelo "+ Outro jogo" e depois os 7 chips dos conhecidos.
+    expect(nos((p) => (p.jogos = Array.from({ length: 57 }, (_, i) => ({ ...jogo, id: `j${i}` }))))).toBe(true);
+    expect(nos((p) => (p.jogos = Array.from({ length: 58 }, (_, i) => ({ ...jogo, id: `j${i}` }))))).toBe(false);
+    expect(nos((p) => (p.jogos = Array.from({ length: 500 }, (_, i) => ({ ...jogo, id: `j${i}` }))))).toBe(false);
+    expect(nos((p) => (p.jogos = [{ ...jogo, nome: 'x'.repeat(61) }]))).toBe(false);
+    expect(nos((p) => (p.jogos = [{ ...jogo, trecho: 'x'.repeat(81) }]))).toBe(false);
+    expect(nos((p) => (p.jogos = [{ ...jogo, id: 'x'.repeat(81) }]))).toBe(false);
+    expect(nos((p) => (p.jogos = [{ ...jogo, preset: 'x'.repeat(61) }]))).toBe(false);
   });
 });

@@ -322,7 +322,8 @@
 /* Cerejeira                                                         */
 /* ---------------------------------------------------------------- */
 
-/* O galho no canto de cima da área da tela: forte no Ranking e na Nota, apagado nas outras abas. */
+/* O galho no canto de cima da área da tela: forte na Nota, apagado nas outras abas. v0.13.0: o Ranking
+   voltou pro apagado (o cabeçalho dele, "Bateria do placar" e o subtítulo, caía nas flores a 1,46:1). */
 .tema-galho {
   top: -30px;
   right: -40px;
@@ -331,7 +332,6 @@
   opacity: 0.15;
 }
 
-.area-tela[data-aba='ranking'] .tema-galho,
 .area-tela[data-aba='nota'] .tema-galho {
   opacity: 0.55;
 }
@@ -408,11 +408,17 @@
   outline-offset: -3px;
 }
 
-/* O vermelho de capa como texto sobre a sua linha (--eu-bg): o tom mais escuro, pra dar 4,5:1. */
+/* O vermelho de capa como texto sobre a sua linha (--eu-bg): o tom mais escuro, pra dar 4,5:1.
+   v0.13.0: também a build aberta no placar (sobre a faixa --prop), o selo "bateria Blender" (sobre as
+   linhas de velocidade do card) e a etiqueta da bateria na rodada recém-salva (--eu-bg): o --brand-hi
+   do Mangá só passa no branco puro. */
 [data-tema='manga'] .placar-linha--seu .placar-pos,
 [data-tema='manga'] .placar-linha--seu .placar-pts,
 [data-tema='manga'] .chip[aria-pressed='true'],
-[data-tema='manga'] .rodada-nova {
+[data-tema='manga'] .rodada-nova,
+[data-tema='manga'] .placar-botao[aria-expanded='true'],
+[data-tema='manga'] .selo-bateria,
+[data-tema='manga'] .etiqueta--bateria {
   color: var(--manga-vermelho-texto);
 }
 
@@ -879,7 +885,8 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: calc(100% - 14px);
+  /* v0.13.0: as mãos na borda de baixo do botão (a 14 px elas cobriam o fim do texto "Nova rodada"). */
+  top: calc(100% - 4px);
   width: 76px;
   height: 186px;
   translate: -50% 0;
@@ -944,4 +951,22 @@
 
 [data-tema='manga'] .abas-coluna .logo-tema--barra .logo-tema-maxx::before {
   content: none;
+}
+
+/* v0.13.0: na barra de cima das telas estreitas, a plaquinha fica mais baixa (ícone menor, margem curta). */
+@media (max-width: 760px) {
+  [data-tema='manga'] .abas-coluna .logo {
+    margin: 4px 6px;
+    padding: 6px 8px;
+  }
+
+  [data-tema='manga'] .abas-coluna .logo-tema--barra {
+    --logo-img: 28px;
+  }
+
+  /* v0.13.0: o fio de 4 px da Garagem vira o sublinhado da faixa de abas (senão sobrava um ponto 4×3). */
+  [data-tema='garagem'] .aba[aria-selected='true']::before {
+    width: auto;
+    height: 4px;
+  }
 }

@@ -9,10 +9,13 @@
  * FPS. Cada aba diz a arte e o tamanho em variáveis; o ::before de cada tema põe a arte no lugar:
  * - Garagem: o carrinho em cima da borda do card, à direita (o card desce pra caber);
  * - Cerejeira: a árvore de pé em cima da borda do card, à direita;
- * - Natureza: a vinha abraçando um canto ou uma borda do card, sem mudar o layout.
+ * - Natureza: a vinha abraçando um canto ou uma borda do card, sem mudar o layout. v0.13.0: nas abas em que
+ *   ela caía em cima de texto, de célula ou de campo (Nota, Nova rodada, Comparar, FPS, Meu PC e Configurações),
+ *   ela sobe pro espaço em cima do card, como a Garagem e a Cerejeira, e só encosta na borda dele.
  * Na tela cheia do Blender a arte fica à direita do nome da cena; no Mangá, a garota deitada em cima do
  * card "Enquanto roda", jogando e balançando as pernas (animada).
- * Em telas estreitas as artes somem: não sobra lugar sem cobrir texto.
+ * Em telas estreitas as artes somem: não sobra lugar sem cobrir texto. v0.13.0: todas, inclusive as do
+ * Mangá e as do fundo (o galho, o blueprint e o friso), com o espaço que elas pediam.
  */
 
 /* As âncoras de cada aba (o card que recebe a arte). */
@@ -155,54 +158,66 @@
   --deco-pos: left top;
 }
 
-/* Nota: uma cortina de folhas pendurada no meio da borda de cima (entre a nota e o seletor da rodada). */
+/* Nota: uma cortina de folhas no meio da borda de cima. v0.13.0: no espaço em cima do card, só encostando
+   na borda (antes pendurava pra dentro, em cima do rótulo "Rodada" e da borda do seletor), e menor, pra
+   faixa reservada não crescer demais. */
 [data-tema='natureza'] .area-tela[data-aba='nota'] {
   --deco: url('../assets/temas/vinha-cortina.webp');
-  --deco-l: 110px;
-  --deco-a: 128px;
-  --deco-top: -10px;
+  --deco-l: 84px;
+  --deco-a: 98px;
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 6px);
   --deco-esquerda: 44%;
-  --deco-pos: center top;
+  --deco-pos: center bottom;
 }
 
 /* Nova rodada: a vinha com o botão de flor crescendo deitada pela borda de cima, no meio (a arte é de
-   pé: girada 90°, a caixa gira em volta do centro, por isso o topo e a esquerda compensam). */
+   pé: girada 90°, a caixa gira em volta do centro, por isso o topo e a esquerda compensam). v0.13.0: em
+   cima da borda (a caixa girada vai de 38 a 112 px do topo; o fim fica 6 px dentro do card), com o
+   espaço dela em cima do card. */
 [data-tema='natureza'] .area-tela[data-aba='nova-rodada'] {
   --deco: url('../assets/temas/vinha-subindo.webp');
   --deco-l: 74px;
   --deco-a: 150px;
-  --deco-top: -62px;
+  --deco-espaco: 66px;
+  --deco-top: -106px;
   --deco-esquerda: calc(42% + 38px);
   --deco-pos: center;
   --deco-giro: rotate(-90deg);
 }
 
-/* Comparar: duas vinhas trançadas no espaço vazio acima do card da direita, encostando no canto. */
+/* Comparar: duas vinhas trançadas no espaço vazio acima do card da direita, encostando no canto.
+   v0.13.0: só encosta na borda (antes descia em cima do seletor "Rodada 2 (depois)" e da dica). */
 [data-tema='natureza'] .area-tela[data-aba='comparar'] {
   --deco: url('../assets/temas/vinha-tranca.webp');
-  --deco-l: 130px;
-  --deco-a: 130px;
-  --deco-top: -112px;
+  --deco-l: 110px;
+  --deco-a: 110px;
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 4px);
   --deco-direita: -6px;
   --deco-pos: right bottom;
 }
 
-/* FPS estimado: a hera dobrando o canto de baixo à direita da tabela. */
+/* FPS estimado: a hera subindo do canto de cima à direita da tabela. v0.13.0: antes ela dobrava o canto
+   de baixo, por cima das últimas células (o "—" de não medido ficava embaixo das folhas). */
 [data-tema='natureza'] .area-tela[data-aba='fps'] {
   --deco: url('../assets/temas/vinha-hera.webp');
-  --deco-l: 170px;
-  --deco-a: 170px;
-  --deco-baixo: -14px;
-  --deco-direita: -14px;
+  --deco-l: 100px;
+  --deco-a: 100px;
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 6px);
+  --deco-direita: -6px;
   --deco-pos: right bottom;
 }
 
-/* Meu PC: a vinha enrolada na borda de cima, como num arame, no meio (os botões ficam à direita, em cima). */
+/* Meu PC: a vinha enrolada na borda de cima, como num arame, no meio (os botões ficam à direita, em cima).
+   v0.13.0: em cima da borda, com o espaço dela (antes descia 40 px no card, em cima do texto). */
 [data-tema='natureza'] .area-tela[data-aba='meu-pc'] {
   --deco: url('../assets/temas/vinha-espiral.webp');
   --deco-l: 190px;
   --deco-a: 76px;
-  --deco-top: -36px;
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 6px);
   --deco-esquerda: 36%;
   --deco-pos: center;
 }
@@ -217,14 +232,16 @@
   --deco-pos: center;
 }
 
-/* Configurações: a vinha com a samambaia no canto de cima à direita. */
+/* Configurações: a vinha com a samambaia no canto de cima à direita. v0.13.0: em cima da borda, com o
+   espaço dela (antes cobria o canto do card, com texto). */
 [data-tema='natureza'] .area-tela[data-aba='configuracoes'] {
   --deco: url('../assets/temas/vinha-samambaia.webp');
-  --deco-l: 170px;
-  --deco-a: 170px;
-  --deco-top: -14px;
-  --deco-direita: -14px;
-  --deco-pos: right top;
+  --deco-l: 110px;
+  --deco-a: 110px;
+  --deco-espaco: calc(var(--deco-a) - 8px);
+  --deco-top: calc(-1 * var(--deco-a) + 6px);
+  --deco-direita: -6px;
+  --deco-pos: right bottom;
 }
 
 /* ---------------------------------------------------------------- */
@@ -301,7 +318,7 @@
 
 /* Telas estreitas: sem as artes (nem o espaço que elas pedem). */
 @media (max-width: 760px) {
-  :is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .area-tela {
+  [data-tema] .area-tela[data-aba] {
     --deco-espaco: 0px;
   }
 
@@ -316,5 +333,59 @@
   [data-tema='manga'] .blender-cartoes > .blender-cartao:last-child::before,
   :is([data-tema='garagem'], [data-tema='cerejeira'], [data-tema='natureza']) .blender-centro::after {
     display: none;
+  }
+
+  /* v0.13.0: as artes do fundo (o galho da Cerejeira, o blueprint e o friso da Garagem, a samambaia da
+     Natureza) ficavam atrás do texto a 1,2–1,4:1 (as curvas de nível, apagadas, ficam). */
+  .tema-fundo :is(.tema-arte, .tema-friso) {
+    display: none;
+  }
+
+  /* Mangá: a garota, o balão "6º lugar!" (que saía da tela) e o ドン cobriam o texto do card. */
+  [data-tema='manga'] .manga-pontuacao :is(.manga-mascote, .manga-balao, .manga-sfx),
+  [data-tema='manga']
+    :is(
+      .area-tela:is([data-aba='nota'], [data-aba='nova-rodada'], [data-aba='meu-pc']) .tela > :is(section.painel:first-of-type, .passos),
+      .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+      .area-tela[data-aba='fps'] .fps-tabela-painel,
+      .area-tela[data-aba='configuracoes'] .tela > section.painel:first-of-type
+    )::before,
+  [data-tema='manga'] .area-tela[data-aba='rodadas'] .tela-cab > button::after {
+    display: none;
+  }
+
+  /* ... e o espaço que ela pedia em cima dos cards (e à direita do título da tabela do FPS). */
+  [data-tema='manga'] .area-tela[data-aba='ranking'] .ranking-grade:has(.manga-pontuacao),
+  [data-tema='manga']
+    :is(
+      .area-tela:is([data-aba='nota'], [data-aba='nova-rodada'], [data-aba='meu-pc']) .tela > :is(section.painel:first-of-type, .passos),
+      .area-tela[data-aba='comparar'] .tela > .tela-cab + :is(.grade-2, section.painel),
+      .area-tela[data-aba='configuracoes'] .tela > section.painel:first-of-type,
+      .area-tela[data-aba='fps'] .fps-corpo
+    ) {
+    margin-top: 0;
+  }
+
+  [data-tema='manga'] .area-tela[data-aba='rodadas'] .tela-cab {
+    margin-bottom: 0;
+  }
+
+  [data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel {
+    min-height: 0;
+  }
+
+  [data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel :is(.painel-cab, .fps-legenda) {
+    padding-right: 0;
+  }
+
+  [data-tema='manga'] .area-tela[data-aba='fps'] .fps-tabela-painel .fps-legenda {
+    margin-bottom: 0;
+  }
+
+  /* O rótulo em katakana do título vai pra linha de baixo (ao lado, ele empurrava a página pro lado). */
+  [data-tema='manga'] .area-tela .tela-titulo::after {
+    display: block;
+    width: fit-content;
+    margin: 4px 0 0;
   }
 }

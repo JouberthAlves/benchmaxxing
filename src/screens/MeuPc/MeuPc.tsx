@@ -27,6 +27,7 @@ import { usePerfil } from '../../perfil';
 import { usePlataforma } from '../../platform/plataforma';
 import { BuscaPeca, type TipoBusca } from './BuscaPeca';
 import { CampoChipset, EditarPlaca, EditarRam } from './EditarPecas';
+import { anuncioDaPeca, fonteAoConfirmar } from './fonteDigitada';
 import '../../components/jogos/jogos.css';
 import './MeuPc.css';
 
@@ -144,8 +145,13 @@ export function MeuPc() {
   const referencias = misturada ? {} : referenciasDoPerfil(ultima, notaUltima, specs);
   const [aberta, setAberta] = useState<string | null>(null);
   const acompanharRef = useRef<HTMLButtonElement>(null);
+  // v0.13.0: o "Trocar peça" de cada linha (fica montado): o foco volta pra ele quando o editor fecha,
+  // e a troca é anunciada numa linha de status que também fica sempre montada.
+  const trocarRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [anuncio, setAnuncio] = useState('');
   // O campo guarda o texto digitado (pode estar vazio ou errado no meio da edição); o perfil só
-  // recebe watts válidos (100 a 2000) ou null ("Não sei"). "0" nunca é gravado.
+  // recebe watts válidos (100 a 2000) ou null ("Não sei"). "0" nunca é gravado. v0.13.0: grava ao
+  // sair do campo ou no Enter (ver fonteAoConfirmar), não a cada tecla.
   const [watts, setWatts] = useState(specs.fonte ? String(specs.fonte.watts) : '');
   // A certificação fica guardada aqui enquanto a fonte for "Não sei" (sem watts não há fonte no perfil).
   const [certificacao, setCertificacao] = useState(specs.fonte?.certificacao ?? '80 Plus');
@@ -181,16 +187,21 @@ export function MeuPc() {
     atualizarPerfil((p) => ({ ...p, specs: mudar(p.specs), specsDeExemplo: false }));
   }
 
-  function trocar(chave: string, peca: PecaDaBase) {
-    mudarSpecs((s) => comPecaDaBase(s, chave, peca));
+  /** v0.13.0: fecha o editor com o foco no "Trocar peça" da linha (não no body) e anuncia a troca. */
+  function fecharEFocar(chave: string, texto: string) {
+    trocarRefs.current.get(chave)?.focus();
     setAberta(null);
+    setAnuncio(texto);
   }
 
-  function mudarWatts(texto: string) {
-    setWatts(texto);
-    const n = lerWatts(texto);
-    if (n === 'invalido') return;
-    mudarSpecs((s) => ({ ...s, fonte: n === null ? null : { watts: n, certificacao } }));
+  function trocar(chave: string, rotulo: string, peca: PecaDaBase) {
+    mudarSpecs((s) => comPecaDaBase(s, chave, peca));
+    fecharEFocar(chave, anuncioDaPeca(rotulo, peca.nome));
+  }
+
+  function confirmarWatts() {
+    const fonte = fonteAoConfirmar(watts, specs.fonte, certificacao);
+    if (fonte !== undefined) mudarSpecs((s) => ({ ...s, fonte }));
   }
 
   function mudarCertificacao(c: string) {
@@ -227,12 +238,14 @@ export function MeuPc() {
       <p className="meupc-leitura" role="status">
         {avisoLeitura}
       </p>
+      <p className="sr-only" role="status">
+        {anuncio}
+      </p>
 
       <Painel titulo="Peças" exemplo={Boolean(perfil.specsDeExemplo)}>
         <ul className="meupc-lista">
           {itens.map((item) => {
             const idBusca = `busca-${item.chave}`;
-            const fechar = () => setAberta(null);
             return (
               <li key={item.chave} className="meupc-item">
                 <div className="meupc-linha">
@@ -261,6 +274,10 @@ export function MeuPc() {
                     aria-expanded={aberta === item.chave}
                     aria-controls={aberta === item.chave ? idBusca : undefined}
                     aria-label={`Trocar peça: ${item.rotulo}`}
+                    ref={(el) => {
+                      if (el) trocarRefs.current.set(item.chave, el);
+                      else trocarRefs.current.delete(item.chave);
+                    }}
                     onClick={() => setAberta(aberta === item.chave ? null : item.chave)}
                   >
                     Trocar peça
@@ -270,7 +287,13 @@ export function MeuPc() {
                   <CampoChipset
                     className="meupc-chipset"
                     valor=""
-                    aoMudar={(c) => mudarSpecs((s) => ({ ...s, placa: placaDigitada(s.placa?.nome ?? '', c) }))}
+                    aoMudar={(c) => {
+                      mudarSpecs((s) => ({ ...s, placa: placaDigitada(s.placa?.nome ?? '', c) }));
+                      setAnuncio(`Chipset ${c}.`);
+                      // O Select some com a escolha: o foco vai pro "Trocar peça" da placa. Espera um
+                      // quadro, senão a lista do Select (ainda aberta) puxa o foco de volta.
+                      requestAnimationFrame(() => trocarRefs.current.get(item.chave)?.focus());
+                    }}
                     dica="A nota da placa-mãe vem do chipset."
                   />
                 ) : null}
@@ -281,7 +304,7 @@ export function MeuPc() {
                       atual={specs.ram}
                       aoEscolher={(ram) => {
                         mudarSpecs((s) => ({ ...s, ram }));
-                        fechar();
+                        fecharEFocar(item.chave, anuncioDaPeca(item.rotulo, nomeRam(ram)));
                       }}
                     />
                   ) : item.edicao === 'placa' ? (
@@ -290,7 +313,7 @@ export function MeuPc() {
                       atual={specs.placa}
                       aoEscolher={(placa) => {
                         mudarSpecs((s) => ({ ...s, placa }));
-                        fechar();
+                        fecharEFocar(item.chave, anuncioDaPeca(item.rotulo, placa.nome));
                       }}
                     />
                   ) : (
@@ -301,7 +324,7 @@ export function MeuPc() {
                       atual={item.atual ?? null}
                       foraDaBase={item.fora}
                       referencia={item.referencia}
-                      aoEscolher={(p) => trocar(item.chave, p)}
+                      aoEscolher={(p) => trocar(item.chave, item.rotulo, p)}
                     />
                   )
                 ) : null}
@@ -317,12 +340,18 @@ export function MeuPc() {
                 <span className="meupc-detalhe">Edite os watts e a certificação se não bater com a sua.</span>
               </span>
             </div>
-            <div className="meupc-fonte-campos">
+            <div
+              className="meupc-fonte-campos"
+              onBlur={confirmarWatts}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') confirmarWatts();
+              }}
+            >
               <CampoNumero
                 rotulo="Watts"
                 unidade="W"
                 valor={watts}
-                aoMudar={mudarWatts}
+                aoMudar={setWatts}
                 dica="Deixe vazio se não souber."
                 erro={lidos === 'invalido' ? ERRO_WATTS : undefined}
                 erroAlerta

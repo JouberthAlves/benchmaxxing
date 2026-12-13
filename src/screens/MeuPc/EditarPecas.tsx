@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoNumero, CampoSelect, CampoTexto } from '../../components/Campo';
 import { CHIPSETS, chipsetDaPlaca } from '../../domain/nota';
@@ -53,6 +53,12 @@ export function EditarRam({
 }) {
   const [textos, setTextos] = useState<TextosRam>(() => textosDaRam(atual));
   const [erros, setErros] = useState<ErrosRam>({});
+  const [envios, setEnvios] = useState(0);
+
+  // v0.13.0: depois de "Usar esta memória" com erro, o foco vai pro primeiro campo com erro.
+  useEffect(() => {
+    if (envios > 0) document.getElementById(id)?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [envios, id]);
 
   function mudar(campo: keyof TextosRam, valor: string) {
     setTextos((t) => ({ ...t, [campo]: valor }));
@@ -63,6 +69,7 @@ export function EditarRam({
     const lida = lerRam(textos);
     if ('erros' in lida) {
       setErros(lida.erros);
+      setEnvios((n) => n + 1);
       return;
     }
     aoEscolher(lida.ram);

@@ -33,6 +33,10 @@ const OBRIGATORIOS = [
   '--peca-ram',
   '--peca-temp',
   '--peca-outra',
+  '--peca-cpu-tinta',
+  '--peca-gpu-tinta',
+  '--peca-ssd-tinta',
+  '--peca-outra-tinta',
   '--ok',
   '--aviso',
   '--erro',
@@ -127,6 +131,93 @@ describe('tokens dos temas (v0.10.0)', () => {
     }
   });
 
+  /*
+   * v0.13.0: os pares que o app usa de verdade e que o teste não via (auditoria da 0.13: o trilho da chave
+   * no Padrão, a etiqueta "completa" no Claro, os nomes da linha do tempo do log, o vermelho do Mangá).
+   */
+  it.each(IDS_TEMAS)('%s: a chave "Dados de exemplo" na coluna das abas: trilho ≥ 3:1 sobre --chrome e o polegar ≥ 3:1 sobre o trilho (v0.13.0)', (tema) => {
+    // No Mangá a coluna troca os tokens (temas.css): trilho --manga-coluna-controle, polegar --manga-coluna-fg.
+    const trilho = tema === 'manga' ? token(tema, '--manga-coluna-controle') : token(tema, '--line-controle');
+    const polegar = tema === 'manga' ? token(tema, '--manga-coluna-fg') : token(tema, '--fg');
+    const c = contraste(trilho, token(tema, '--chrome'));
+    expect(c, `trilho sobre --chrome: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(3);
+    expect(contraste(polegar, trilho), 'polegar sobre o trilho').toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(IDS_TEMAS)('%s: texto da coluna das abas ≥ 4,5:1 sobre --chrome e sobre a aba ativa (v0.13.0)', (tema) => {
+    if (tema === 'manga') {
+      // Nanquim com texto claro (temas.css); a aba ativa é papel (--panel) com texto --chrome.
+      for (const texto of ['--manga-coluna-fg', '--manga-coluna-mudo']) {
+        expect(contraste(token(tema, texto), token(tema, '--chrome')), texto).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(contraste(token(tema, '--manga-coluna-fg'), token(tema, '--manga-coluna-sel'))).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(token(tema, '--chrome'), token(tema, '--panel'))).toBeGreaterThanOrEqual(4.5);
+      return;
+    }
+    for (const texto of ['--fg', '--muted']) {
+      const c = contraste(token(tema, texto), token(tema, '--chrome'));
+      expect(c, `${texto} sobre --chrome: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(IDS_TEMAS)('%s: etiquetas (--ok, --aviso, --muted) ≥ 4,5:1 sobre --eu-bg (rodada recém-salva, v0.13.0)', (tema) => {
+    for (const texto of ['--ok', '--aviso', '--muted', '--fg']) {
+      const c = contraste(token(tema, texto), token(tema, '--eu-bg'));
+      expect(c, `${texto} sobre --eu-bg: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(IDS_TEMAS)('%s: texto sobre a faixa proporcional do placar (--prop) e sobre --sel ≥ 4,5:1 (v0.13.0)', (tema) => {
+    for (const fundo of ['--prop', '--sel']) {
+      for (const texto of ['--fg', '--muted']) {
+        const c = contraste(token(tema, texto), token(tema, fundo));
+        expect(c, `${texto} sobre ${fundo}: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it.each(IDS_TEMAS)('%s: o texto de destaque (--brand-hi; no Mangá o vermelho escuro) ≥ 4,5:1 sobre --panel, --prop e --eu-bg (v0.13.0)', (tema) => {
+    // A build aberta no placar (--prop), o selo "bateria Blender" (card), a etiqueta da bateria (rodada recém-salva).
+    const destaque = tema === 'manga' ? token(tema, '--manga-vermelho-texto') : token(tema, '--brand-hi');
+    for (const fundo of ['--panel', '--prop', '--eu-bg', '--bg']) {
+      const c = contraste(destaque, token(tema, fundo));
+      expect(c, `destaque sobre ${fundo}: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(IDS_TEMAS)('%s: o nome do trecho na linha do tempo do log ≥ 4,5:1 sobre a faixa na cor da peça (v0.13.0)', (tema) => {
+    for (const peca of ['cpu', 'gpu', 'ssd', 'outra']) {
+      const c = contraste(token(tema, `--peca-${peca}-tinta`), token(tema, `--peca-${peca}`));
+      expect(c, `--peca-${peca}-tinta sobre --peca-${peca}: ${c.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('a linha do tempo do log pinta o nome de cada faixa com a tinta da peça dela (NovaRodada.css, trechos.ts)', () => {
+    const css = readFileSync(path.resolve(import.meta.dirname, '../screens/NovaRodada/NovaRodada.css'), 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      '',
+    );
+    const trechos = readFileSync(path.resolve(import.meta.dirname, '../screens/NovaRodada/trechos.ts'), 'utf8');
+    const pecas = new Set([...trechos.matchAll(/cor: 'var\(--peca-([a-z]+)\)'/g)].map((m) => m[1]));
+    expect(pecas.size).toBeGreaterThanOrEqual(3);
+    // A faixa sem regra própria (Parado) fica na tinta do "outra"; o nome e as alças herdam a cor da faixa.
+    expect(css).toMatch(/\.linha-tempo-faixa \{[^}]*color: var\(--peca-outra-tinta\)/);
+    expect(css).toMatch(/\.linha-tempo-nome \{[^}]*color: inherit/);
+    for (const peca of pecas) {
+      if (peca === 'outra') continue;
+      expect(css, peca).toMatch(new RegExp(`\\.linha-tempo-faixa\\[style\\*='--peca-${peca}'\\] \\{\\s*color: var\\(--peca-${peca}-tinta\\)`));
+    }
+  });
+
+  it('Mangá: os textos em --brand-hi fora do branco puro trocam pelo vermelho escuro (temas.css, v0.13.0)', () => {
+    const css = readFileSync(path.resolve(import.meta.dirname, 'temas.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const regra = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((m) => /color:\s*var\(--manga-vermelho-texto\)/.test(m[2] ?? ''));
+    const seletores = (regra?.[1] ?? '').split(',').map((x) => x.trim().replace(/\s+/g, ' '));
+    for (const texto of ['.placar-botao[aria-expanded=\'true\']', '.selo-bateria', '.etiqueta--bateria', '.rodada-nova']) {
+      expect(seletores, texto).toContain(`[data-tema='manga'] ${texto}`);
+    }
+  });
+
   it.each(IDS_TEMAS)('%s: a marca (foco, botão) ≥ 3:1 sobre o painel e a seleção; o texto do botão ≥ 4,5:1', (tema) => {
     expect(contraste(token(tema, '--brand'), token(tema, '--panel'))).toBeGreaterThanOrEqual(3);
     // O anel de foco dentro do segmento marcado fica sobre --sel.
@@ -206,5 +297,27 @@ describe('tokens dos temas (v0.10.0)', () => {
     for (const [tema, valores] of Object.entries(TABELA)) {
       expect(nomes.map((n) => token(tema, n)), tema).toEqual(valores);
     }
+  });
+});
+
+describe('v0.13.0: a faixa de abas das telas estreitas (≤ 760 px)', () => {
+  const bloco = CSS.split('@media (max-width: 760px) {')[1] ?? '';
+  const abas = /\n {2}\.abas \{([^}]*)\}/.exec(bloco)?.[1] ?? '';
+
+  it('fica na ordem do HTML (o Tab anda como a tela mostra: logo, abas, chave)', () => {
+    expect(abas).toContain('flex: 1 0 100%');
+    expect(abas).not.toMatch(/\border:/);
+  });
+
+  it('o anel de foco das abas (2 px + 2 px de afastamento) cabe em cima e embaixo da faixa que rola', () => {
+    const [cima, , baixo] = (/padding: (\d+)px (\d+)px (\d+)px;/.exec(abas) ?? []).slice(1).map(Number);
+    expect(cima).toBeGreaterThanOrEqual(4);
+    expect(baixo).toBeGreaterThanOrEqual(4);
+  });
+
+  it('Garagem: o fio de 4 px da aba ativa vira sublinhado (não um ponto 4×3)', () => {
+    const temas = readFileSync(path.resolve(import.meta.dirname, 'temas.css'), 'utf8');
+    const estreito = temas.split('@media (max-width: 760px) {').slice(1).join('');
+    expect(estreito).toMatch(/\[data-tema='garagem'\] \.aba\[aria-selected='true'\]::before \{\s*width: auto;/);
   });
 });

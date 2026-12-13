@@ -1,6 +1,7 @@
-import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoNumero } from '../../components/Campo';
+import { invalidosTudoOuNada } from '../../components/numeroDigitado';
 import { BASE_BLENDER } from '../../domain/blender/baseBlenderDados';
 import { CENAS_BLENDER, VERSAO_BLENDER, type AlvoBlender, type CenaBlender } from '../../domain/blender/tipos';
 import type { EstadoBlender } from '../../domain/rodada';
@@ -546,6 +547,18 @@ function FormularioBlender({
   const [valores, setValores] = useState<DigitadoBlender>(iniciais);
   const [tentou, setTentou] = useState(false);
   const problema = problemaDoDigitado(valores);
+  // v0.13.0: os campos que a mensagem aponta ganham aria-invalid, e a cada envio recusado o foco vai
+  // pro primeiro deles.
+  const marcados = new Set(
+    invalidosTudoOuNada(ALVOS.map((alvo) => CENAS_BLENDER.map((cena) => valores[alvo]?.[cena] ?? ''))).map(
+      ([g, i]) => `${ALVOS[g]}.${CENAS_BLENDER[i]}`,
+    ),
+  );
+  const formRef = useRef<HTMLFormElement>(null);
+  const [envios, setEnvios] = useState(0);
+  useEffect(() => {
+    if (envios > 0) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [envios]);
 
   function mudar(alvo: AlvoBlender, cena: CenaBlender, valor: string) {
     setValores((v) => ({ ...v, [alvo]: { ...v[alvo], [cena]: valor } }));
@@ -555,10 +568,18 @@ function FormularioBlender({
     e.preventDefault();
     setTentou(true);
     if (!problema) aoSalvar(digitadoLimpo(valores));
+    else setEnvios((n) => n + 1);
   }
 
   return (
-    <form id={id} className="bench-form blender-form" onSubmit={enviar} noValidate aria-label="Resultado do Blender">
+    <form
+      ref={formRef}
+      id={id}
+      className="bench-form blender-form"
+      onSubmit={enviar}
+      noValidate
+      aria-label="Resultado do Blender"
+    >
       {ALVOS.map((alvo) => (
         <fieldset key={alvo} className="blender-form-grupo">
           <legend className="blender-form-titulo">{NOME_ALVO[alvo]}</legend>
@@ -575,6 +596,7 @@ function FormularioBlender({
                 unidade="amostras/min"
                 valor={valores[alvo]?.[cena] ?? ''}
                 aoMudar={(v) => mudar(alvo, cena, v)}
+                invalido={tentou && marcados.has(`${alvo}.${cena}`)}
               />
             ))}
           </div>

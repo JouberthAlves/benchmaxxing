@@ -40,7 +40,8 @@ interface Props {
  * O painel ao lado da tabela (v0.11.0, opção B): o número escolhido e de onde ele veio. Publicado: a
  * mediana e a lista de fontes, com o link de cada artigo. Estimativa: a força da placa, o peso do
  * jogo (as bancadas), a conta, a segunda estimativa, o teto e a validação. Sem número: o motivo e o
- * que fazer. É uma região viva (aria-live): o leitor de tela lê o painel novo a cada escolha.
+ * que fazer. v0.13.0: o painel não é mais região viva (lia o painel inteiro, até 1.200 caracteres, a
+ * cada escolha); uma linha de status anuncia só o número escolhido, e o resto fica pra navegar.
  */
 export function DetalheFps({ id, linha, celula, exemplo, pecas, placa, cyberpunk }: Props) {
   const idTitulo = useId();
@@ -52,7 +53,10 @@ export function DetalheFps({ id, linha, celula, exemplo, pecas, placa, cyberpunk
   const conferencia = conferenciaDaCelula(linha, celula);
 
   return (
-    <aside id={id} className="painel fps-detalhe" data-tipo={r.tipo} aria-labelledby={idTitulo} aria-live="polite">
+    <aside id={id} className="painel fps-detalhe" data-tipo={r.tipo} aria-labelledby={idTitulo}>
+      <p className="sr-only" role="status">
+        {celula.rotulo}. Detalhes no painel ao lado.
+      </p>
       <header className="fps-detalhe-cab">
         <h2 className="fps-detalhe-titulo" id={idTitulo}>
           {linha.nome} · {linha.preset} · {celula.resolucao}
