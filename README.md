@@ -74,6 +74,7 @@ Plataformas novas: **AM5** do lado da AMD (Ryzen 7000, 8000 e 9000) e **LGA1851*
 | 1.3.0 | **Builds AM5 e Intel no Ranking.** Builds montadas com Ryzen AM5 e com Core Ultra LGA1851, com DDR5, ao lado das de hoje (13 AM4 com DDR4, 2 AM5 no topo e a Threadripper). | Planejada |
 | 1.4.0 | **MCP local, só de leitura:** resumo do PC, rodadas, comparar e peças compatíveis da base, com o botão "Ligar ao Claude". Quem tem Claude não precisa de chave de API. | Aprovada, ordem a confirmar |
 | 1.5.0 | **MCP que conduz a bateria:** roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados. | Aprovada, ordem a confirmar |
+| 2.0.0 | **Migração para Tauri + Rust.** O processo principal (hoje em Node, na pasta `electron/`) passa para Rust, e a interface React continua a mesma. O app fica bem menor (usa o WebView2 do Windows em vez de levar um Chromium junto). Quem já tem a 1.x precisa ter o banco e as rodadas migrados sem perder nada. | Aprovada, sem data |
 
 Também depois da 1.0.0, ainda sem versão: CapFrameX e PresentMon nos jogos acompanhados, e o letreiro do logo desenhado letra por letra.
 
