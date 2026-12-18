@@ -1,0 +1,3146 @@
+{
+ "dataAcesso": "2026-12-18",
+ "verificacoes": [
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 711,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 711."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 724,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 724."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 780,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 780. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/32",
+   "valorColetado": 14769,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 14769. Página /bench/32 = threads nativos (32). Posição real na lista: 13 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/32",
+   "valorColetado": 14678,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 14678. Página /bench/32 = threads nativos (32). Posição real na lista: 13 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 15045,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 15045. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 754,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 754."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 754,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 754."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 789,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 789. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/32",
+   "valorColetado": 15152,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 15152. Página /bench/32 = threads nativos (32). Posição real na lista: 11 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/32",
+   "valorColetado": 15152,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 15152. Página /bench/32 = threads nativos (32). Posição real na lista: 10 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7950X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 15822,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 15822. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 11120,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 11120. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 11120,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 11120. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 750,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 750."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 734,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 734."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 791,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 791. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 11522,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 11522. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 11405,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 11405. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 11923,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 11923. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900X",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+   "valorColetado": 12005.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número. Página sem versão do CPU-Z (fica como faixa, correto). Ressalva: a frase 'the 7900 dropped down to 10668.6 from 12005.7' não nomeia o 7900X; atribuir 12005.7 ao 7900X é inferência (provável). A mesma página tem erro de digitação ('3131.1 of the 7700X')."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 10308,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 10308. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 10308,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 10308. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 7900",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+   "valorColetado": 10668.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número. Página sem versão do CPU-Z (fica como faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 666,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 666."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 665,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 665."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 728,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 728. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 7186,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7186. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 7241,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7241. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 7130,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 7130. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 720,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 720. Versão do CPU-Z não informada na página (fica como faixa, correto). Para o 7700X3D esta é a única fonte: o modelo não aparece em nenhum dos dois validadores."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 6996,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 6996. Versão do CPU-Z não informada na página (fica como faixa, correto). Para o 7700X3D esta é a única fonte: o modelo não aparece em nenhum dos dois validadores."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 738,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 738."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 744,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 744."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 778,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 778. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 7652,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7652. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 7761,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7761. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 8407,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 8407. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700X",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+   "valorColetado": 8018,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número. Página sem versão do CPU-Z (fica como faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 724,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 724."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 709,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 709."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 7410,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7410. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 7416,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7416. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 7700",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+   "valorColetado": 7659,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número. Página sem versão do CPU-Z (fica como faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 761,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 761. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5182,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5182. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5182,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5182. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 6220,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 6220. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 728,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 728."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 717,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 717."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 770,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 770. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5743,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5743. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5841,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5841. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 6278,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 6278. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 690,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 690."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 688,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 688."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5530,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5530. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5426,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5426. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7600",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+   "valorColetado": 5727,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número. Página sem versão do CPU-Z (fica como faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 4994,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 4994. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5126,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5126. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 649,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 649."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500F",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 646,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 646."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5509,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5509. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7500F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5500,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5500. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7400F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7400F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5371,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5371. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7400F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5371,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5371. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7400",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 7400",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/12 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 684,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 684. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 697,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 697. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_st",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+   "valorColetado": 690.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número e 'CPUz's built-in benchmark on 17.01.64 version'. Bancada: MSI B650 GAMING PLUS WIFI, G.Skill DDR5-6400 2x16GB (acima dos DDR5-5200 da AMD para 8000G), PBO e BIOS não informados. Valor confere, mas pela regra usada nos Intel (memória acima da especificação = não contar) esta fonte deveria ser 'não contar' ou 'faixa'; hoje entra como principal e puxa a mediana para cima."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 681,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 681. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 6789,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6789. Página /bench/16 = threads nativos (16). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 7275,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 7275. Página /bench/16 = threads nativos (16). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+   "valorColetado": 7274,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número e 'CPUz's built-in benchmark on 17.01.64 version'. Bancada: MSI B650 GAMING PLUS WIFI, G.Skill DDR5-6400 2x16GB (acima dos DDR5-5200 da AMD para 8000G), PBO e BIOS não informados. Valor confere, mas pela regra usada nos Intel (memória acima da especificação = não contar) esta fonte deveria ser 'não contar' ou 'faixa'; hoje entra como principal e puxa a mediana para cima."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700G",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 7131,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 7131. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 681,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 681."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700F",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 677,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 677."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 6940,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6940. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 8700F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 6940,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6940. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 658,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 658. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 667,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 667. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_st",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+   "valorColetado": 666.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número e 'CPUz's built-in benchmark on 17.01.64 version'. Bancada: MSI B650 GAMING PLUS WIFI, G.Skill DDR5-6400 2x16GB (acima dos DDR5-5200 da AMD para 8000G), PBO e BIOS não informados. Valor confere, mas pela regra usada nos Intel (memória acima da especificação = não contar) esta fonte deveria ser 'não contar' ou 'faixa'; hoje entra como principal e puxa a mediana para cima."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5219,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5219. Página /bench/12 = threads nativos (12). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5294,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5294. Página /bench/12 = threads nativos (12). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8600G",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+   "valorColetado": 5550,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto confirma o número e 'CPUz's built-in benchmark on 17.01.64 version'. Bancada: MSI B650 GAMING PLUS WIFI, G.Skill DDR5-6400 2x16GB (acima dos DDR5-5200 da AMD para 8000G), PBO e BIOS não informados. Valor confere, mas pela regra usada nos Intel (memória acima da especificação = não contar) esta fonte deveria ser 'não contar' ou 'faixa'; hoje entra como principal e puxa a mediana para cima."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8500G",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 659,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 659. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8500G",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 659,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 659. Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8500G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 4256,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 4256. Página /bench/12 = threads nativos (12). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8500G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 4256,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 4256. Página /bench/12 = threads nativos (12). Nome na lista vem truncado ('... w/') no x86.fr."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8400F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 643,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 643."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8400F",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 643,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 643."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8400F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5157,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5157. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 8400F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5157,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5157. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/8",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/8 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 863,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 863."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 874,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 874."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 885,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 885. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/32",
+   "valorColetado": 17019,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 17019. Página /bench/32 = threads nativos (32). Posição real na lista: 3 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/32",
+   "valorColetado": 17171,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 17171. Página /bench/32 = threads nativos (32). Posição real na lista: 4 (o coletor anotou outra no idNaFonte; valor bate)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9950X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 16892,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 16892. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 847,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 847."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 847,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 847."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 12806,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 12806. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 12916,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 12916. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 853,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 853."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 853,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 853."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 881,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 881. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 12581,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 12581. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 12663,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 12663. Página /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 9 9900X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 13702,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 13702. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 840,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 840."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 839,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 839."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 893,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 893. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 8784,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8784. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 8878,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8878. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 9108,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 9108. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 792,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 792."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 793,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 793."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_st",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+   "valorColetado": 819.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto: 'scored an 819.1 for its single-threaded performance and 8630.6 for multi-threaded'. Versão 17.01.64 na tabela de procedimentos. ASUS ROG Crosshair X870E Hero, DDR5-6000 CL28 EXPO (acima dos 5600 da AMD), PBO e BIOS não informados. Mesma ressalva de memória acima da especificação (EXPO 6000), mais branda que a do 8000G."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 888,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 888. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 8592,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8592. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 8612,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8612. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+   "valorColetado": 8630.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Texto: 'scored an 819.1 for its single-threaded performance and 8630.6 for multi-threaded'. Versão 17.01.64 na tabela de procedimentos. ASUS ROG Crosshair X870E Hero, DDR5-6000 CL28 EXPO (acima dos 5600 da AMD), PBO e BIOS não informados. Mesma ressalva de memória acima da especificação (EXPO 6000), mais branda que a do 8000G."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9800X3D",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 8759,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 8759. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 841,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 841."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 844,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 844."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 890,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 890. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": 8137,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8137. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/16",
+   "valorColetado": 8079,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 8079. Página /bench/16 = threads nativos (16)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 8750,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 8750. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/16",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/16 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 818,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 818."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_st",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 820,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 820."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_st",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 878,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 878. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 6275,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6275. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 6355,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6355. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600X",
+   "campo": "cpuz_mt",
+   "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+   "valorColetado": 6611,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Gráfico 'CPU-z (Higher is Better)' mostra 6611. Versão do CPU-Z não informada (faixa, correto)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 6237,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6237. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9600",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 6237,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 6237. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9500F",
+   "campo": "cpuz_st",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Sem valor coletado; conferido que o modelo não aparece em /bench/1 de valid.x86.fr nem de valid.cpuid.com (edição December 2026). Ausência confirmada."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9500F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.x86.fr/bench/12",
+   "valorColetado": 5953,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5953. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "am5-cpuz",
+   "modelo": "AMD Ryzen 5 9500F",
+   "campo": "cpuz_mt",
+   "url": "https://valid.cpuid.com/bench/12",
+   "valorColetado": 5953,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página aberta em 2026-12-18: 'x64 - 2017.1', December 2026; linha do modelo com 5953. Página /bench/12 = threads nativos (12)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 270K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 893,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 893."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 890,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 890."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265KF",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 862,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 862."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 862,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 862."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 800,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 800."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "valorColetado": 755,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 755."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 270K Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 18811,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 18811. /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 18375,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 18375. /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "valorColetado": 15361,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15361. /bench/24 = threads nativos (24). Confirmado também: o 285 não aparece em /bench/1 de nenhum dos dois sites."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265KF",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "valorColetado": 15318,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15318. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "valorColetado": 15305,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15305. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "valorColetado": 14088,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 14088. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "valorColetado": 13134,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 13134. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/10",
+   "valorColetado": 7194,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 7194. /bench/10 = threads nativos (10)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/10",
+   "valorColetado": 6428,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 6428. /bench/10 = threads nativos (10)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 250K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 844,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 844. Confirmado também: o 250K Plus não aparece em /bench/1 do x86.fr (só na V3), então a V3 como principal aqui segue a regra declarada."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "valorColetado": 7052,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "CONTA pela regra. Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 7052. /bench/10 = threads nativos (10)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 894,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 894."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 270K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 894,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 894."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 864,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 864."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265KF",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 862,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 862."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 800,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 800."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "valorColetado": 755,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 755."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 270K Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 18980,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 18980. /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 18560,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 18560. /bench/24 = threads nativos (24)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "valorColetado": 15361,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15361. /bench/24 = threads nativos (24). Confirmado também: o 285 não aparece em /bench/1 de nenhum dos dois sites."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "valorColetado": 15333,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15333. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265KF",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "valorColetado": 15195,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 15195. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "valorColetado": 14552,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 14552. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "valorColetado": 13134,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 13134. /bench/20 = threads nativos (20)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "valorColetado": 7194,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 7194. /bench/10 = threads nativos (10)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "valorColetado": 6428,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Não conta (nota com não contar). Página aberta em 2026-12-18 ('x64 - 2017.1', December 2026): linha com 6428. /bench/10 = threads nativos (10)."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265T",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/03pfqi/1",
+   "valorColetado": 765,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265T",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/03pfqi/1",
+   "valorColetado": 14726,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 250KF Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/cm3afl/1",
+   "valorColetado": 968,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 250KF Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/cm3afl/1",
+   "valorColetado": 14400,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 235",
+   "campo": "cpuzSingle",
+   "url": "http://valid.x86.fr/bench/58xrmd",
+   "valorColetado": 780,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 235",
+   "campo": "cpuzMulti",
+   "url": "http://valid.x86.fr/bench/58xrmd",
+   "valorColetado": 10078,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "http://valid.x86.fr/bench/xuz015",
+   "valorColetado": 824,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "http://valid.x86.fr/bench/xuz015",
+   "valorColetado": 11371,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/an99oxkv/",
+   "valorColetado": 863.7,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/an99oxkv/",
+   "valorColetado": 15794,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://pcunboxing.com/en/?p=3678",
+   "valorColetado": 907.2,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://pcunboxing.com/en/?p=3678",
+   "valorColetado": 18581.6,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://pcunboxing.com/en/z890-aorus-master/",
+   "valorColetado": 912.3,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://pcunboxing.com/en/z890-aorus-master/",
+   "valorColetado": 18885.6,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://diy.zol.com.cn/947/9479399.html",
+   "valorColetado": 788.3,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://diy.zol.com.cn/947/9479399.html",
+   "valorColetado": 7401.5,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/aoqroqer/",
+   "valorColetado": 790,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/aoqroqer/",
+   "valorColetado": 7263,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://finance.sina.com.cn/tech/digi/2025-03-05/doc-inenqhuv2051431.shtml",
+   "valorColetado": 769.6,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://finance.sina.com.cn/tech/digi/2025-03-05/doc-inenqhuv2051431.shtml",
+   "valorColetado": 6670.8,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://zhongce.sina.com.cn/article/view/188994/",
+   "valorColetado": 783,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://zhongce.sina.com.cn/article/view/188994/",
+   "valorColetado": 7380,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://diy.pconline.com.cn/1896/18967532.html",
+   "valorColetado": 801.2,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://cj.sina.com.cn/articles/view/1181736400/466fddd000101arqe",
+   "valorColetado": 765.2,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "intel-ultra-novas",
+   "modelo": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://cj.sina.com.cn/articles/view/1181736400/466fddd000101arqe",
+   "valorColetado": 7234,
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Fonte marcada 'não contar' (envio individual ou review com versão não confirmada ou memória acima da especificação); não entra na base, não reaberta."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": 120,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 120."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9850X3D",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": 120,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 120."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": 89,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 89."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Clocks 4 GHz / até 4.5 GHz confirmados; lançamento 07/16/2026. As fotos da página dizem 7800X3D, mas a tabela é do 7700X3D."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 7700X3D",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": 6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 6."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": 89,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 89."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento 11/12/2025 confirmado."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500X3D",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento 12/4/2025 confirmado."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": "AMD Radeon™ 780M",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 780M'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8705G",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8705g.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": "AMD Radeon™ 780M",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 780M'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": 32,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 32."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": 170,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 170."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Clocks 4.3/5.5 GHz e lançamento 6/30/2026 confirmados."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 PRO 9965X3D",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/9000-series/amd-ryzen-9-pro-9965x3d.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Página: form factor 'Desktops', Market Segment 'Mainstream Desktop', soquete AM5, lançamento 3/2/2026; título 'the World's First Desktop Processors for Copilot+ PCs'. A série Ryzen AI 400 desta ficha é mesmo AM5 de desktop."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": "AMD Radeon™ 860M graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 860M graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 7 450G",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/ai-400-series/amd-ryzen-ai-7-450g.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": 32,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 32."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": 120,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 120."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": 89,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 89."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 7950X3D",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": 32,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 32."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": 200,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 200."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento 4/22/26 confirmado."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 9 9950X3D2 Dual Edition",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": 6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 6."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": 35,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 35."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento só como Q4 2024 (lancamento null está certo)."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": "AMD Radeon™ 740M",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 740M'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 8500GE",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500ge.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": 6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 6."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento 9/10/2026 confirmado."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": "AMD Radeon™ Graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ Graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 5 7500",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html",
+   "valorColetado": 2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 2."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": 16,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 16."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Página diz 'Discrete Graphics Card Required' (igpu null está certo); lançamento 9/16/25."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: None. Página diz 'Discrete Graphics Card Required' (igpu null está certo); lançamento 9/16/25."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 9700F",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+   "valorColetado": null,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: None."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": 35,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 35."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Arquitetura '1x Zen 4 , 3x Zen 5c' e lançamento 12/11/2026 estão mesmo assim na página da AMD (estranho, mas é o que a AMD publica)."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": "AMD Radeon™ 740M",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 740M'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 PRO 8295GE",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-3-pro-8295ge.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": 8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 8."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. Lançamento Q1 2024."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": "AMD Radeon™ 740M",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 740M'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 3 8300G",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "nucleos",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": 6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 6."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "threads",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": 12,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 12."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "tdpW",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": 65,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 65."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "tjmaxC",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": 95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 95."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "soquete",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": "AM5",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AM5'. URL desta é /ryzen-pro/400-series/ (sem 'ai-'), diferente das irmãs, mas a página abre e é a certa: 'Desktops , Boxed Processor', 'Mainstream Desktop', 3/2/2026."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "igpu",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": "AMD Radeon™ 840M graphics",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 'AMD Radeon™ 840M graphics'."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen AI 5 PRO 440G",
+   "campo": "igpuCUs",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen-pro/400-series/amd-ryzen-ai-5-pro-440g.html",
+   "valorColetado": 4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Página da AMD: 4."
+  },
+  {
+   "arquivo": "am5-fichas",
+   "modelo": "AMD Ryzen 7 8695G",
+   "campo": "lancamento",
+   "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html",
+   "valorColetado": "2026-12-11",
+   "veredito": "nao-aberto",
+   "valorCorrigido": null,
+   "nota": "Campo fora da amostra pedida. A cópia da página servida pela ferramenta (de 2026-12-09) não mostra data de lançamento; não deu para confirmar 2026-12-11 (pode ter sido acrescentada depois; a PRO 8295GE, do mesmo refresh, mostra 12/11/2026)."
+  }
+ ],
+ "resumo": "314 verificações: confirmado 288, nao-aberto 26. Validador: todos os valores AM5 e Intel (single em /bench/1, multi em /bench/<threads nativos>) batem com as páginas de valid.x86.fr e valid.cpuid.com abertas em 2026-12-18, edição 'December 2026', 'x64 - 2017.1'. As 17 fontes Intel que contam pela regra novaFonteConta foram todas confirmadas. Ausências conferidas (7700X3D, 7400, 8300G, 9700F; 285 sem single; 250K Plus só na V3). Problemas que importam: (1) as páginas /bench/N agrupam pelo número de threads usado na rodada, não pelo processador: /bench/16 lista 9950X, 7950X3D, 14900KF e 12900K; /bench/24 lista 14900K; /bench/20 lista 14700K. Os coletores usaram a página certa (threads nativos) em todos os casos, mas a regra precisa ficar escrita. (2) LanOC 8000G (8700G 690.5/7274, 8600G 666.3/5550) entra como 'principal' com DDR5-6400, acima da especificação da AMD (5200); pela regra aplicada aos Intel (memória acima da especificação = não contar) deveria sair da mediana; o 9800X3D da LanOC usa EXPO 6000 (acima de 5600), ressalva menor. (3) Posições anotadas em /bench/32 (9950X, 7950X, 7950X3D) não batem com a ordem real; os valores batem. (4) LanOC 7000 não-X: '12005.7' atribuído ao 7900X é inferência do texto (só faixa). Fichas AMD: 15 modelos x 7 campos, todos confirmados; Ryzen AI 400 é mesmo AM5 de desktop pela própria AMD ('Desktops', 'Mainstream Desktop', AM5). Data do 8695G não confirmada (cópia antiga da página)."
+}

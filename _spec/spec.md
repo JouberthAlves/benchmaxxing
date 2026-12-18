@@ -2242,3 +2242,81 @@ sabe o chipset Intel). A origem da nota do vídeo integrado Intel pela base diz 
 pentes" (os envios Intel não são agrupados por pentes).
 HWiNFO em português: os nomes das colunas de potência e estrangulamento da Intel não foram conferidos numa amostra.
 Base Blender dos Intel: rodar `npm run base:blender` com o snapshot.
+
+# v1.1.0: peças AM5 e LGA1851 na base, nota das placas Intel e SSDs PCIe 5.0 (spec, 2026-12-18)
+Base: o Roteiro do `README.md` (linha 1.1.0, commit `8d3b3bc`) e as ideias aprovadas em 2026-12-17 (nota da placa
+Intel antiga, mais SSDs PCIe 5.0). Feita na nuvem, sem computer use: nada foi aberto num PC de verdade. Decisões
+marcadas "(agente)" são do orquestrador, a confirmar pelo usuário antes do código.
+
+## Pesquisa (2026-12-18, `docs/pesquisa-base/v1.1/`)
+- Coleta por 6 agentes (Opus 5.5 `high`) e conferência por 2 verificadores céticos (`xhigh`), só WebSearch/WebFetch.
+  Nenhum site bloqueou; a ferramenta não abre imagens, então só entrou número escrito em texto ou HTML.
+- `am5-fichas.json`: 95 processadores AM5 de desktop, ficha só da amd.com (núcleos, threads, TDP, TjMax, vídeo
+  integrado, lançamento, URL). Inclui Ryzen 7000/8000/9000, PRO, GE, os refresh 8x05 e 8x95 e os Ryzen AI 400 de
+  desktop (a página da AMD diz "Desktops", AM5). 15 fichas conferidas pelo verificador, todas batem.
+- `am5-cpuz.json`: CPU-Z Bench 17.01.64 de 32 Ryzen AM5 (21 com single e multi, 7 só multi, 4 sem nada). Fonte:
+  ranking do CPU-Z Validator ("December 2026", valid.x86.fr principal e valid.cpuid.com como conferência = uma fonte)
+  e LanOC (3 modelos). O multi vem da página `/bench/<threads nativos>` do processador: a página agrupa pelo número de
+  threads usados na rodada, não pelo modelo (o verificador achou 9950X na de 16 threads).
+- `intel-ultra-novas.json`: 61 fontes novas de CPU-Z dos LGA1851, 17 que contam pela regra (todas do validador).
+- `igpus-v11.json`: FurMark 2 GL 1080p (GPU Magick) de 60 vídeos integrados. Valores: 780M (8700G) 1557, 760M (8600G)
+  1248 (o envio 3449083 foi derrubado: sem clock na página e acima dos que estavam em overclock), 740M (8500G) 1168,
+  2 CUs Raphael 566,5 e Granite Ridge 569 (medianas do device, grupo 2 pentes).
+- `chipsets-intel.json`: 36 chipsets Intel com a ficha da Intel (PCIe do chipset e do processador, overclock,
+  memória, DMI, USB).
+- `discos-gen5.json`: 19 SSDs PCIe 5.0 de 1 e 2 TB (ssd-tester, ComputerBase, KitGuru, LanOC, GameGPU, Wccftech só
+  no sequencial). 4 com 3 fontes nas 4 métricas.
+- Conferência: 482 números reabertos, 481 confirmados, 1 derrubado (`verificacao-cpus.json`,
+  `verificacao-igpus-discos.json`).
+
+## Regras da base nesta versão
+- **AM5 entra inteira (agente):** os 95 modelos com ficha, com ou sem CPU-Z, como os Intel da 1.0.0. Sem CPU-Z, a
+  peça fica na base com a ficha e a nota do processador segue a regra de hoje para peça sem número.
+- **Âncoras não mudam:** o 9950X3D e o 9950X3D2 continuam como estão (ids `topo-amd-…`), e a pesquisa nova não mexe
+  neles. Nenhuma nota de PC AMD de hoje muda.
+- **Validador como fonte nos Intel (agente, pede o sim do usuário):** o ranking do CPU-Z Validator passa a contar
+  como uma fonte (selo "fonte única") também nos Intel, como já conta nos AMD desde a 0.9.0. Preenche 11 dos 18
+  LGA1851 sem número.
+- **Memória acima da especificação não conta, nos AMD também (agente):** a mesma regra dos Intel da 1.0.0. Tira da
+  mediana a LanOC dos 8700G e 8600G (DDR5-6400, a AMD especifica 5200) e do 9800X3D (EXPO 6000, a AMD especifica
+  5600). Esses três ficam com o validador, fonte única.
+- **Vídeo integrado de 2 CUs (agente):** modelo com 5 ou mais envios no grupo "2 pentes" usa a própria mediana; os
+  outros usam a mediana do device (Raphael ou Granite Ridge), mesmo chip e mesmo clock, com selo "estimativa".
+  Phoenix e Phoenix 2 (8000G) só com envio do próprio modelo.
+- **SSDs:** entram os 19, com o selo pela regra de fontes de sempre. A classe média PCIe 5.0 (`classe-nvme-gen5`) não
+  muda nesta versão (agente).
+- `VERSAO_BASE` = `2026-12-18`. O gerador (`scripts/gerar-base.mjs`) lê os arquivos novos de
+  `docs/pesquisa-base/v1.1/` e os vereditos dos verificadores; continua determinístico.
+
+## Nota da placa-mãe nos PCs Intel (pede o sim do usuário)
+O fator segue a mesma régua da tabela AMD: PCIe na placa de vídeo e no M.2 ligado ao processador, overclock do
+processador, linhas do chipset. Fatores propostos (agente), com o par AMD de referência:
+
+| Plataforma | Chipset e fator | Por quê |
+|---|---|---|
+| LGA1851 | Z890 0,97 · B860 0,92 · H810 0,74 | Z890 = X870 (PCIe 5.0 na placa e no M.2, overclock, Thunderbolt 4 no processador); B860 sem overclock do processador; H810 sem M.2 no processador (A620 0,70) |
+| LGA1700 | Z790 0,92 · Z690 0,90 · H770 0,86 · H670 0,85 · B760 0,84 · B660 0,82 · H610 0,66 | placa de vídeo PCIe 5.0, M.2 do processador em PCIe 4.0 (abaixo das AM5 com M.2 5.0); H610 sem M.2 no processador e chipset PCIe 3.0 |
+| LGA1200 | Z590 0,85 · H570 0,80 · B560 0,78 · Z490 0,66 · H470 0,55 · B460 0,52 · H510 0,50 · H410 0,45 | com 11ª geração, PCIe 4.0 na placa e no M.2 (B550 0,82, X570 0,88), chipset PCIe 3.0; Z490 e os 400 são PCIe 3.0 (B450 0,65) |
+| LGA1151 | Z390 0,64 · Z370 0,62 · Z270 0,60 · Z170 0,58 · H370 0,54 · H270 0,52 · B365 0,50 · B360 0,50 · H170 0,50 · B250 0,48 · B150 0,46 · H310 0,42 · H110 0,40 | PCIe 3.0, M.2 só pelo chipset; Z com overclock (B350 0,55, X370 0,65); H310 e H110 com chipset PCIe 2.0 (abaixo do A320 0,45) |
+
+- Workstation e corporativos (W880, W680, W580, W480, Q370): sem nota (agente).
+- A frase de cada chipset diz o PCIe e o overclock, como as AMD. Nos 500 da LGA1200, a frase avisa que com
+  processador de 10ª geração a placa fica em PCIe 3.0 (o fator é do chipset, como nas AMD).
+- Código: `Chipset` e `CHIPSETS` ganham os Intel com a plataforma (`'AMD' | 'Intel'`); os regex de chipset aceitam
+  os nomes Intel (`Z790-P`, `B760M`, `H610M`, `Z890I`); `notaPlaca` dá nota num PC Intel com chipset Intel e
+  sem-dado com um chipset da outra marca; o Select do Meu PC mostra só os chipsets da marca do processador; a tabela
+  de chipsets da aba Nota ganha os Intel. Sai o texto "A nota da placa-mãe ainda não cobre chipsets Intel" e entra
+  um para chipset de workstation ou da outra marca.
+
+## Fora desta versão
+- Detecção das peças AM5 e Intel pelo Windows: 1.2.0. Builds AM5 e Intel no Ranking: 1.3.0.
+- Notas Blender dos processadores novos: só vêm de um snapshot novo do Open Data, que o usuário baixa à mão
+  (`docs/pesquisa-blender/LEIAME.md`).
+
+## Testes e conferência
+- Testes novos: a base tem os 95 AM5 com ficha e as iGPUs; as fontes que não contam ficam fora; os fatores e as
+  frases dos chipsets Intel; nomes de placa Intel no regex; PC Intel com placa Z790 ganha nota; chipset AMD num PC
+  Intel fica sem nota; o gerador continua determinístico.
+- `npm run typecheck`, `lint`, `test` e `build` na nuvem (Linux). 23 testes do `electron/` só passam no Windows (caminhos
+  com `\`); falham igual no `main` e ficam de fora da conta aqui.
+- Sem computer use: o usuário confere no PC dele (lista no PR).

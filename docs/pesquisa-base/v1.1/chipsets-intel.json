@@ -1,0 +1,2552 @@
+{
+ "dataAcesso": "2026-12-18",
+ "nota": "Dados oficiais da Intel (fichas de chipset em intel.com/products/sku, fichas de processador, briefs de chipset e o artigo de suporte 000058578). Sem fatores: quem decide os fatores é outra etapa. Campo não lido fica null. 'ocProcessadorBase' diz de onde veio o ocProcessador; quando a ficha não tem o campo 'Supports Overclocking', o false é leitura da ausência de 'IA'. 'apenasNota': true marca W880, W680, W580, W480 e Q370 (estação de trabalho/corporativo).",
+ "chipsets": [
+  {
+   "chipset": "Z890",
+   "soquete": "LGA1851",
+   "processadores": "Core Ultra 200S (Intel® Core™ Ultra Processors (Series 2), incl. 270K Plus/250K Plus de Q1'26)",
+   "pcieChipset": {
+    "versao": "4.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 5.0 + 4x PCIe 4.0",
+    "total": "24 linhas (20x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'; brief 800: IA and BCLK overclocking Yes",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16+1x4 or 2x8+1x4 or 1x8+3x4, PCIe 4.0: 1x4",
+   "usb": "14 portas: 10 USB 3.2 (até 5 Gen 2x2 20Gb/s; até 10 Gen 2x1 10Gb/s; até 10 Gen 1x1 5Gb/s); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 5,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Sem campo de Thunderbolt na ficha do chipset; as fichas dos Core Ultra 200S (285K, 225) trazem 'Intel® Thunderbolt™ 4: Yes' (integrado no processador). Número de portas não lido.",
+   "lancamento": "Q4'24",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/237777/intel-z890-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/237777/intel-z890-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://cdrdv2-public.intel.com/874110/intel-core-ultra-200s-series-processors-800-series-chipset-brief-public.pdf",
+     "campos": [
+      "canaisMemoria",
+      "dimmsPorCanal",
+      "ocProcessador",
+      "ocMemoria",
+      "divisaoLinhas"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    }
+   ],
+   "notas": "Ficha da CPU (285K/225): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+2x4, 2x8+2x4, 1x8+4x4', 24 linhas, DDR5 até 6400 MT/s. A divisão 5.0/4.0 vem da ficha do chipset. Ficha: 'Chipset Base Power 6 W', HSIO 34 (brief)."
+  },
+  {
+   "chipset": "B860",
+   "soquete": "LGA1851",
+   "processadores": "Core Ultra 200S (Series 2)",
+   "pcieChipset": {
+    "versao": "4.0",
+    "linhas": 14,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0",
+    "m2": "4x PCIe 5.0",
+    "total": "20 linhas usadas (16x + 4x PCIe 5.0); a ficha e o brief não listam as 4 linhas PCIe 4.0 do processador neste chipset"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'; brief 800: IA and BCLK overclocking No",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16+1x4",
+   "usb": "12 portas: 6 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 6 Gen 1x1); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 2,
+   "sata": 4,
+   "dmi": "DMI 4.0 x4",
+   "thunderbolt": "Sem campo de Thunderbolt na ficha do chipset; as fichas dos Core Ultra 200S (285K, 225) trazem 'Intel® Thunderbolt™ 4: Yes' (integrado no processador). Número de portas não lido.",
+   "lancamento": "Q1'25",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241152/intel-b860-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://cdrdv2-public.intel.com/874110/intel-core-ultra-200s-series-processors-800-series-chipset-brief-public.pdf",
+     "campos": [
+      "canaisMemoria",
+      "dimmsPorCanal",
+      "ocProcessador",
+      "ocMemoria",
+      "divisaoLinhas"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    }
+   ],
+   "notas": "Compatíveis: página 'compatible' da B860 não aberta; processadores pela família 800 Series/Arrow Lake da ficha e pelo brief 800. HSIO 24 (brief)."
+  },
+  {
+   "chipset": "H810",
+   "soquete": "LGA1851",
+   "processadores": "Core Ultra 200S (Series 2), incl. 270K Plus/250K Plus",
+   "pcieChipset": {
+    "versao": "4.0",
+    "linhas": 8,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 só pelo chipset, PCIe 4.0)",
+    "total": "16 linhas PCIe 5.0 usadas"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "brief 800: IA and BCLK overclocking No; ficha sem campo 'Supports Overclocking'",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "PCIe 5.0: 1x16",
+   "usb": "10 portas: 4 USB 3.2 (0 Gen 2x2; até 2 Gen 2x1 10Gb/s; até 4 Gen 1x1 5Gb/s); 10 USB 2.0",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 4.0 x4",
+   "thunderbolt": "Sem campo de Thunderbolt na ficha do chipset; as fichas dos Core Ultra 200S (285K, 225) trazem 'Intel® Thunderbolt™ 4: Yes' (integrado no processador). Número de portas não lido.",
+   "lancamento": "Q1'25",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241150/intel-h810-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/products/sku/241150/intel-h810-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://cdrdv2-public.intel.com/874110/intel-core-ultra-200s-series-processors-800-series-chipset-brief-public.pdf",
+     "campos": [
+      "canaisMemoria",
+      "dimmsPorCanal",
+      "ocProcessador",
+      "ocMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    }
+   ],
+   "notas": "1 DIMM por canal (2 pentes no total). Sem RAID ('RAID Configuration: N/A'). HSIO 16 (brief)."
+  },
+  {
+   "chipset": "W880",
+   "soquete": "LGA1851",
+   "processadores": "Core Ultra 200S (Series 2); vPro Enterprise",
+   "pcieChipset": {
+    "versao": "4.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 5.0 + 4x PCIe 4.0",
+    "total": "24 linhas (20x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16+1x4 or 2x8+1x4 or 1x8+3x4, PCIe 4.0: 1x4",
+   "usb": "14 portas: 10 USB 3.2 (até 5 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 5,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Sem campo de Thunderbolt na ficha do chipset; as fichas dos Core Ultra 200S (285K, 225) trazem 'Intel® Thunderbolt™ 4: Yes' (integrado no processador). Número de portas não lido.",
+   "lancamento": "Q1'25",
+   "apenasNota": true,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241151/intel-w880-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria",
+      "thunderbolt"
+     ]
+    }
+   ],
+   "notas": "Ficha diz 'Vertical Segment: Desktop', mas é chipset de estação de trabalho (ECC 'Yes', vPro Enterprise, SIPP). Mesma E/S da Z890, sem overclock do processador."
+  },
+  {
+   "chipset": "Z790",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 28,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": "até 20",
+    "pcie30": "até 8"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16 or 2x8, PCIe 4.0: 1x4",
+   "usb": "14 portas: 10 USB 3.2 (até 5 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 5,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q4'22",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/229721/intel-z790-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/products/docs/chipsets/desktop-chipsets/z790-chipset-brief.html",
+     "campos": [
+      "pcieChipset.pcie40",
+      "pcieChipset.pcie30",
+      "dmi",
+      "usb20Gbps",
+      "sata"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido)."
+  },
+  {
+   "chipset": "H770",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": "até 16",
+    "pcie30": "até 8"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16+1x4 or 2x8+1x4 (a ficha não escreve a versão; geração da CPU LGA1700: 16x 5.0 + 4x 4.0)",
+   "usb": "14 portas: 8 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 8 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 2,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'23",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/229720/intel-h770-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/229720/intel-h770-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/products/docs/chipsets/desktop-chipsets/z790-chipset-brief.html",
+     "campos": [
+      "pcieChipset.pcie40",
+      "pcieChipset.pcie30",
+      "dmi",
+      "usb20Gbps"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido)."
+  },
+  {
+   "chipset": "B760",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 14,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": "até 10",
+    "pcie30": "até 4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16, PCIe 4.0: 1x4",
+   "usb": "12 portas: 6 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 6 Gen 1x1); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 2,
+   "sata": 4,
+   "dmi": "DMI 4.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'23",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/229719/intel-b760-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/products/docs/chipsets/desktop-chipsets/z790-chipset-brief.html",
+     "campos": [
+      "pcieChipset.pcie40",
+      "pcieChipset.pcie30",
+      "dmi",
+      "usb20Gbps"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido). A página antiga ark.intel.com/…/229719 veio sem valores; usada a página products/sku/…/specifications.html."
+  },
+  {
+   "chipset": "Z690",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 28,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": "até 12",
+    "pcie30": "até 16"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16 or 2x8, PCIe 4.0: 1x4",
+   "usb": "14 portas: 10 USB 3.2 (até 4 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 4,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q4'21",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218833/intel-z690-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218833/intel-z690-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.es/content/www/es/es/products/docs/chipsets/desktop-chipsets/z690-chipset-brief.html",
+     "campos": [
+      "pcieChipset.pcie40",
+      "pcieChipset.pcie30"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido)."
+  },
+  {
+   "chipset": "H670",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": null,
+    "pcie30": null
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16 or 2x8, PCIe 4.0: 1x4",
+   "usb": "14 portas: 8 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 8 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 2,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'22",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218831/intel-h670-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido). Divisão 4.0/3.0 das 24 linhas do chipset não achada em fonte da Intel (brief da H670 não encontrado). A página antiga ark.intel.com/…/218831 veio sem valores."
+  },
+  {
+   "chipset": "B660",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 14,
+    "configuracoes": "x1, x2, x4",
+    "pcie40": "até 6",
+    "pcie30": "até 8"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16, PCIe 4.0: 1x4",
+   "usb": "12 portas: 6 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 6 Gen 1x1); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 2,
+   "sata": 4,
+   "dmi": "DMI 4.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'22",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218832/intel-b660-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.cn/content/www/cn/zh/products/docs/chipsets/desktop-chipsets/b660-chipset-brief.html",
+     "campos": [
+      "pcieChipset.pcie40",
+      "pcieChipset.pcie30"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido). Atenção: um resultado de busca rotulou o SKU 218832 como Q670; a página aberta tem título 'Intel® B660 Chipset'."
+  },
+  {
+   "chipset": "H610",
+   "soquete": "LGA1700",
+   "processadores": "12ª, 13ª e 14ª geração Core, Intel Processor 300, Pentium Gold G7400, Celeron G6900; também Core (Series 2) 'P/E' de 2025-2026 (lista da Intel)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 8,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 só pelo chipset, PCIe 3.0)",
+    "total": "16 linhas PCIe 5.0 usadas"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "PCIe 5.0: 1x16",
+   "usb": "10 portas: 4 USB 3.2 (0 Gen 2x2; até 2 Gen 2x1 10Gb/s; até 4 Gen 1x1); 10 USB 2.0",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 4.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'22",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218829/intel-z690-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218829/intel-h610-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/219435/intel-pentium-gold-g7400-processor-6m-cache-3-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador.total"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs LGA1700 (12900K, 14900K, i3-12100, Pentium G7400): 'PCI Express Revision: 5.0 and 4.0', 'Up to 1x16+4, 2x8+4', 20 linhas, 2 canais. Sem campo de Thunderbolt nas fichas de chipset e CPU (Thunderbolt só por controlador separado; não lido). A URL da ficha tem 'intel-z690-chipset' no caminho, mas a página (SKU 218829) é a da H610."
+  },
+  {
+   "chipset": "W680",
+   "soquete": "LGA1700",
+   "processadores": "12ª–14ª geração Core (estação de trabalho)",
+   "pcieChipset": {
+    "versao": "4.0 e 3.0",
+    "linhas": 28,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 5.0 (ou 2x8)",
+    "m2": "4x PCIe 4.0",
+    "total": "20 linhas (16x PCIe 5.0 + 4x PCIe 4.0)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "PCIe 5.0: 1x16 or 2x8, PCIe 4.0: 1x4",
+   "usb": "14 portas: 10 USB 3.2 (até 4 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 4,
+   "sata": 8,
+   "dmi": "DMI 4.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'22",
+   "apenasNota": true,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/218834/intel-w680-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    }
+   ],
+   "notas": "Só como nota. Ficha: 'Vertical Segment: Desktop', 'ECC Memory Supported: Yes'. Processadores compatíveis não abertos (página compatible não lida)."
+  },
+  {
+   "chipset": "Z590",
+   "soquete": "LGA1200",
+   "processadores": "10ª e 11ª geração Core, Pentium Gold (artigo de suporte Intel 000058578)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "11ª: 16x PCIe 4.0 (ou 2x8); 10ª: 16x PCIe 3.0",
+    "m2": "11ª: 4x PCIe 4.0; 10ª: nenhuma linha extra (só dividindo as 16)",
+    "total": "11ª: 20x PCIe 4.0; 10ª: 16x PCIe 3.0"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16+1x4, 2x8+1x4 or 1x8+3x4",
+   "usb": "14 portas: 10 USB 3.2 (até 3 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 3,
+   "sata": 6,
+   "dmi": "DMI 3.0 x8",
+   "thunderbolt": "Não integrado. Brief da 11ª geração: 'Discrete Intel® Thunderbolt™ 4 (USB4 compliant)', 'only validated and supported from Intel® 500 Series Chipset PCIe lanes'",
+   "lancamento": "01'21",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196612/intel-z590-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com.au/content/dam/www/central-libraries/us/en/documents/11th-gen-product-brief-3-2-21.pdf",
+     "campos": [
+      "pcieProcessador",
+      "thunderbolt",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha das CPUs de 11ª geração (11900K, i5-11400): 'PCI Express Revision: 4.0', 'Up to 1x16+1x4, 2x8+1x4, 1x8+3x4', 20 linhas, DDR4-3200. 10ª geração (10900K, i3-10100): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas. Brief da 11ª geração: 'up to 20 CPU PCIe 4.0 lanes', 'CPU PCIe lanes are only validated for discrete graphics (x16) and PCIe storage', diagrama 'x8 DMI 3.0'. Lançamento escrito '01'21' na ficha (1º trimestre de 2021). O DMI x8 vale com a 11ª geração (brief); com a 10ª, não lido."
+  },
+  {
+   "chipset": "H570",
+   "soquete": "LGA1200",
+   "processadores": "10ª e 11ª geração Core, Pentium Gold (artigo de suporte Intel 000058578)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "11ª: 16x PCIe 4.0; 10ª: 16x PCIe 3.0",
+    "m2": "11ª: 4x PCIe 4.0; 10ª: nenhuma",
+    "total": "11ª: 20x PCIe 4.0; 10ª: 16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16+1x4",
+   "usb": "14 portas: 8 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 8 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 2,
+   "sata": 6,
+   "dmi": "DMI 3.0 x8",
+   "thunderbolt": "Não integrado. Brief da 11ª geração: 'Discrete Intel® Thunderbolt™ 4 (USB4 compliant)', 'only validated and supported from Intel® 500 Series Chipset PCIe lanes'",
+   "lancamento": "01'21",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196613/intel-h570-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com.au/content/dam/www/central-libraries/us/en/documents/11th-gen-product-brief-3-2-21.pdf",
+     "campos": [
+      "pcieProcessador",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha das CPUs de 11ª geração (11900K, i5-11400): 'PCI Express Revision: 4.0', 'Up to 1x16+1x4, 2x8+1x4, 1x8+3x4', 20 linhas, DDR4-3200. 10ª geração (10900K, i3-10100): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas. Brief da 11ª geração: 'up to 20 CPU PCIe 4.0 lanes', 'CPU PCIe lanes are only validated for discrete graphics (x16) and PCIe storage', diagrama 'x8 DMI 3.0'. Lançamento escrito '01'21' na ficha (1º trimestre de 2021). A página antiga ark.intel.com/…/196613 veio sem valores."
+  },
+  {
+   "chipset": "B560",
+   "soquete": "LGA1200",
+   "processadores": "10ª e 11ª geração Core, Pentium Gold (artigo de suporte Intel 000058578)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 12,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "11ª: 16x PCIe 4.0; 10ª: 16x PCIe 3.0",
+    "m2": "11ª: 4x PCIe 4.0; 10ª: nenhuma",
+    "total": "11ª: 20x PCIe 4.0; 10ª: 16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16+1x4",
+   "usb": "12 portas: 6 USB 3.2 (até 2 Gen 2x2 20Gb/s; até 4 Gen 2x1; até 6 Gen 1x1); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 2,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não integrado. Brief da 11ª geração: 'Discrete Intel® Thunderbolt™ 4 (USB4 compliant)', 'only validated and supported from Intel® 500 Series Chipset PCIe lanes'",
+   "lancamento": "01'21",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196645/intel-b560-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com.au/content/dam/www/central-libraries/us/en/documents/11th-gen-product-brief-3-2-21.pdf",
+     "campos": [
+      "pcieProcessador",
+      "thunderbolt"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha das CPUs de 11ª geração (11900K, i5-11400): 'PCI Express Revision: 4.0', 'Up to 1x16+1x4, 2x8+1x4, 1x8+3x4', 20 linhas, DDR4-3200. 10ª geração (10900K, i3-10100): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas. Brief da 11ª geração: 'up to 20 CPU PCIe 4.0 lanes', 'CPU PCIe lanes are only validated for discrete graphics (x16) and PCIe storage', diagrama 'x8 DMI 3.0'. Lançamento escrito '01'21' na ficha (1º trimestre de 2021). Ficha da B560: DMI x4 (o brief da 11ª mostra x8 no diagrama genérico do 500)."
+  },
+  {
+   "chipset": "H510",
+   "soquete": "LGA1200",
+   "processadores": "10ª e 11ª geração Core (11ª: i9/i7/i5; 10ª: i5/i3 na lista 'compatible'), Pentium Gold",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 6,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16 linhas do processador ('1x16'); versão PCIe com 11ª geração não informada pela Intel para este chipset",
+    "m2": "nenhuma linha x4 do processador listada",
+    "total": "16 linhas usadas"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "1x16",
+   "usb": "10 portas: 4 USB 3.2 (0 Gen 2x2; 0 Gen 2x1; até 4 Gen 1x1 5Gb/s); 10 USB 2.0",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "01'21",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196646/intel-h510-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196646/intel-h510-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha das CPUs de 11ª geração (11900K, i5-11400): 'PCI Express Revision: 4.0', 'Up to 1x16+1x4, 2x8+1x4, 1x8+3x4', 20 linhas, DDR4-3200. 10ª geração (10900K, i3-10100): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas. Brief da 11ª geração: 'up to 20 CPU PCIe 4.0 lanes', 'CPU PCIe lanes are only validated for discrete graphics (x16) and PCIe storage', diagrama 'x8 DMI 3.0'. Lançamento escrito '01'21' na ficha (1º trimestre de 2021). Se a H510 libera PCIe 4.0 da CPU de 11ª geração não aparece na ficha nem no artigo 000058578 (o artigo manda ver a lista do fabricante da placa); campo deixado sem versão."
+  },
+  {
+   "chipset": "Z490",
+   "soquete": "LGA1200",
+   "processadores": "10ª geração Core e Pentium Gold; 11ª geração i9/i7/i5 também listada (artigo 000058578 e página 'compatible')",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (10ª; ou 2x8)",
+    "m2": "nenhuma linha extra (só 1x8+2x4 dividindo as 16)",
+    "total": "16x PCIe 3.0 (10ª)"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.2 (até 6 Gen 2x1 10Gb/s; até 10 Gen 1x1); 14 USB 2.0; sem 20Gb/s",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'20",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201834/intel-z490-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201834/intel-z490-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha da CPU de 10ª geração (10900K, i3-10100): PCIe 3.0, 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais. Com CPU de 11ª geração nesta placa, a versão PCIe da CPU não é informada pela Intel para este chipset."
+  },
+  {
+   "chipset": "H470",
+   "soquete": "LGA1200",
+   "processadores": "10ª geração Core e Pentium Gold; 11ª geração i9/i7/i5 também listada (artigo 000058578 e página 'compatible')",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (10ª)",
+    "m2": "nenhuma linha x4 do processador listada",
+    "total": "16x PCIe 3.0 (10ª)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking'",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "14 portas: 8 USB 3.2 (até 4 Gen 2x1 10Gb/s; até 8 Gen 1x1); 14 USB 2.0; sem 20Gb/s",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'20",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201835/intel-h470-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201835/intel-h470-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha da CPU de 10ª geração (10900K, i3-10100): PCIe 3.0, 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais. Com CPU de 11ª geração nesta placa, a versão PCIe da CPU não é informada pela Intel para este chipset."
+  },
+  {
+   "chipset": "B460",
+   "soquete": "LGA1200",
+   "processadores": "10ª geração Core e Pentium Gold (sem 11ª: artigo 000058578 e página 'compatible')",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 16,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "12 portas: 8 USB 3.2 (0 Gen 2x1; até 8 Gen 1x1 5Gb/s); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'20",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201841/intel-b460-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201841/intel-b460-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha da CPU de 10ª geração (10900K, i3-10100): PCIe 3.0, 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais. Com CPU de 11ª geração nesta placa, a versão PCIe da CPU não é informada pela Intel para este chipset."
+  },
+  {
+   "chipset": "H410",
+   "soquete": "LGA1200",
+   "processadores": "10ª geração Core e Pentium Gold (sem 11ª: artigo 000058578)",
+   "pcieChipset": {
+    "versao": "2.0",
+    "linhas": 6,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "1x16",
+   "usb": "10 portas: 4 USB 3.2 5Gb/s; 10 USB 2.0 (ficha escreve '4 USB 3.2 Ports - Up to 0 USB 3.2 Gen 1x1 (5Gb/s) Ports - Up to 4 USB 3.2 Gen 1x1 (5Gb/s) Ports')",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'20",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201842/intel-h410-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://intel.com/content/www/us/en/support/articles/000058578.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Ficha da CPU de 10ª geração (10900K, i3-10100): PCIe 3.0, 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais. Com CPU de 11ª geração nesta placa, a versão PCIe da CPU não é informada pela Intel para este chipset. PCIe do chipset é 2.0."
+  },
+  {
+   "chipset": "W580",
+   "soquete": "LGA1200",
+   "processadores": "11ª geração (estação de trabalho); compatíveis não abertos",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": null
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "11ª: 16x PCIe 4.0",
+    "m2": "11ª: 4x PCIe 4.0",
+    "total": "20x PCIe 4.0 (11ª)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16+1x4 or 2x8+1x4 or 1x8+3x4",
+   "usb": "14 portas: 10 USB 3.2 (até 3 Gen 2x2 20Gb/s; até 10 Gen 2x1; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 3,
+   "sata": 8,
+   "dmi": "DMI 3.0 x8",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "02'21",
+   "apenasNota": true,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/196326/intel-w580-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Só como nota. 'Vertical Segment: Desktop', ECC 'Yes'."
+  },
+  {
+   "chipset": "W480",
+   "soquete": "LGA1200",
+   "processadores": "10ª geração (estação de trabalho); compatíveis não abertos",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": null
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (10ª)",
+    "m2": "nenhuma linha extra",
+    "total": "16x PCIe 3.0 (10ª)"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.2 (até 8 Gen 2x1 10Gb/s; até 10 Gen 1x1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 8,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'20",
+   "apenasNota": true,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/201910/intel-w480-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199332/intel-core-i910900k-processor-20m-cache-up-to-5-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador"
+     ]
+    }
+   ],
+   "notas": "Só como nota. 'Vertical Segment: Desktop', ECC 'Yes'."
+  },
+  {
+   "chipset": "Z390",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (ou 2x8)",
+    "m2": "nenhuma linha extra; só 1x8+2x4 dividindo as 16",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.1 (até 6 Gen 2 10Gb/s; até 10 Gen 1 5Gb/s); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q4'18",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133293/intel-z390-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133293/intel-z390-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo). Optane 'Yes'."
+  },
+  {
+   "chipset": "Z370",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (ou 2x8)",
+    "m2": "nenhuma linha extra; só 1x8+2x4 dividindo as 16",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.1 (0 Gen 2; até 10 Gen 1 5Gb/s); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q4'17",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/125903/intel-z370-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo). Processadores da Z370 lidos por analogia com a família 300; página 'compatible' da Z370 não aberta."
+  },
+  {
+   "chipset": "H370",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "14 portas: 8 USB 3.1 (até 4 Gen 2 10Gb/s; até 8 Gen 1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'18",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133284/intel-h370-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo)."
+  },
+  {
+   "chipset": "B365",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "14 portas: 8 USB 3.1 (0 Gen 2; até 8 Gen 1 5Gb/s); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q4'18",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/189763/intel-b365-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo)."
+  },
+  {
+   "chipset": "B360",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 12,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "12 portas: 6 USB 3.1 (até 4 Gen 2 10Gb/s; até 6 Gen 1); 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'18",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133332/intel-b360-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo)."
+  },
+  {
+   "chipset": "H310",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "2.0",
+    "linhas": 6,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "1x16",
+   "usb": "10 portas: 4 USB 3.1 (0 Gen 2; até 4 Gen 1 5Gb/s); 10 USB 2.0",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 2.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'18",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133348/intel-h310-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133348/intel-h310-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo). DMI 2.0 e PCIe 2.0 no chipset."
+  },
+  {
+   "chipset": "Q370",
+   "soquete": "LGA1151",
+   "processadores": "8ª e 9ª geração Core, Pentium Gold, Celeron G (LGA1151 v2)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (ou 2x8)",
+    "m2": "nenhuma linha extra; só 1x8+2x4 dividindo as 16",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha antiga (ark.intel.com/products/133282): 'Supports Overclocking: No'",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.1 (até 6 Gen 2 10Gb/s; até 10 Gen 1); 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q2'18",
+   "apenasNota": true,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/133282/intel-q370-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://ark.intel.com/products/133282",
+     "campos": [
+      "ocProcessador"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/126684/intel-core-i78700k-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (9900K, 8700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais, DDR4-2666. As placas 300 não aceitam 6ª/7ª geração (ver ajustes.json do repo). Só como nota (chipset corporativo). A página antiga dá 'Bus Speed: 8 GT/s'."
+  },
+  {
+   "chipset": "Z270",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 24,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (ou 2x8)",
+    "m2": "nenhuma linha extra; só 1x8+2x4 dividindo as 16",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.0; 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'17",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/98089/intel-z270-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L. Processadores da Z270 lidos por analogia com a família 100/200; página 'compatible' da Z270 não aberta."
+  },
+  {
+   "chipset": "H270",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "14 portas: 8 USB 3.0; 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'17",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/98090/intel-h270-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/98090/intel-h270-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L."
+  },
+  {
+   "chipset": "B250",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 12,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "12 portas: 6 USB 3.0; 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q1'17",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/98086/intel-b250-chipset.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L."
+  },
+  {
+   "chipset": "Z170",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 20,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0 (ou 2x8)",
+    "m2": "nenhuma linha extra; só 1x8+2x4 dividindo as 16",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": true,
+   "ocProcessadorBase": "ficha: 'Supports Overclocking: IA, BCLK, Memory'",
+   "ocMemoria": true,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16 or 2x8 or 1x8+2x4",
+   "usb": "14 portas: 10 USB 3.0; 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q3'15",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90591/intel-z170-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90591/intel-z170-chipset/compatible.html",
+     "campos": [
+      "processadores"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L. A 7ª geração aparece na lista 'compatible' da Intel."
+  },
+  {
+   "chipset": "H170",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 16,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "14 portas: 8 USB 3.0; 14 USB 2.0",
+   "usbPortas": 14,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 2.0 x4 (como está na ficha; ver notas)",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q3'15",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90595/intel-h170-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90595/intel-h170-chipset.html",
+     "campos": [
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L. A ficha da Intel escreve 'Direct Media Interface (DMI) Revision: 2.0' para a H170 (conferido na página specifications e na página do produto). As outras 100/200 aparecem com 3.0; pode ser erro da ficha, não conferido em datasheet."
+  },
+  {
+   "chipset": "B150",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "3.0",
+    "linhas": 8,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 2,
+   "divisaoLinhas": "1x16",
+   "usb": "12 portas: 6 USB 3.0; 12 USB 2.0",
+   "usbPortas": 12,
+   "usb20Gbps": 0,
+   "sata": 6,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q3'15",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90592/intel-b150-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L."
+  },
+  {
+   "chipset": "H110",
+   "soquete": "LGA1151",
+   "processadores": "6ª e 7ª geração Core, Pentium G, Celeron G (LGA1151 v1)",
+   "pcieChipset": {
+    "versao": "2.0",
+    "linhas": 6,
+    "configuracoes": "x1, x2, x4"
+   },
+   "pcieProcessador": {
+    "placaDeVideo": "16x PCIe 3.0",
+    "m2": "nenhuma linha x4 do processador listada (M.2 pelo chipset)",
+    "total": "16x PCIe 3.0"
+   },
+   "ocProcessador": false,
+   "ocProcessadorBase": "ficha só tem 'Supports Memory Overclocking: No'; sem campo 'Supports Overclocking' (falta de IA lida como não)",
+   "ocMemoria": false,
+   "canaisMemoria": 2,
+   "dimmsPorCanal": 1,
+   "divisaoLinhas": "1x16",
+   "usb": "10 portas: 4 USB 3.0; 10 USB 2.0",
+   "usbPortas": 10,
+   "usb20Gbps": 0,
+   "sata": 4,
+   "dmi": "DMI 3.0 x4",
+   "thunderbolt": "Não listado na ficha do chipset nem na da CPU",
+   "lancamento": "Q3'15",
+   "apenasNota": false,
+   "fontes": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/90590/intel-h110-chipset/specifications.html",
+     "campos": [
+      "lancamento",
+      "ocProcessador",
+      "ocMemoria",
+      "dimmsPorCanal",
+      "pcieChipset",
+      "divisaoLinhas",
+      "usb",
+      "sata",
+      "dmi"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    },
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/sku/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz/specifications.html",
+     "campos": [
+      "pcieProcessador",
+      "canaisMemoria"
+     ]
+    }
+   ],
+   "notas": "Fichas das CPUs (7700K, 6700K): 'PCI Express Revision: 3.0', 'Up to 1x16, 2x8, 1x8+2x4', 16 linhas, 2 canais; DDR4 e DDR3L. PCIe 2.0 no chipset."
+  }
+ ],
+ "naoAbertos": [
+  {
+   "pagina": "https://ark.intel.com/content/www/us/en/ark/products/229719/intel-b760-chipset.html",
+   "motivo": "página antiga do ARK veio sem valores; usada a página products/sku/229719/…/specifications.html"
+  },
+  {
+   "pagina": "https://ark.intel.com/content/www/us/en/ark/products/218831/intel-h670-chipset.html",
+   "motivo": "página antiga do ARK veio sem valores; usada a página products/sku/218831/…/specifications.html"
+  },
+  {
+   "pagina": "https://ark.intel.com/content/www/us/en/ark/products/196613/intel-h570-chipset.html",
+   "motivo": "página antiga do ARK veio sem valores; usada a página products/sku/196613/…/specifications.html"
+  },
+  {
+   "pagina": "brief da H670 / H610 na Intel",
+   "motivo": "não encontrado em busca; divisão PCIe 4.0/3.0 do chipset H670 ficou null"
+  },
+  {
+   "pagina": "páginas 'compatible' de B860, W880, Z790, B760, H670, B660, W680, Z590, H570, B560, H410, Z370, H370, B365, B360, Q370, Z270, B250, H170, B150, H110, W580, W480",
+   "motivo": "não abertas; processadores tirados da família do chipset, do artigo 000058578 e das páginas 'compatible' irmãs que foram abertas"
+  }
+ ],
+ "resumo": "36 chipsets com ficha oficial da Intel lida (31 de consumo + W880, W680, W580, W480 e Q370 como nota). Todos têm PCIe do chipset, DMI, USB, SATA, DIMMs por canal, overclock de memória e divisão das linhas da CPU. Linhas da CPU por plataforma (fichas de CPU): LGA1851 24 (20x PCIe 5.0 + 4x 4.0, só Z890/W880 usam as 4.0; B860 usa 16+4 em 5.0; H810 só 16x 5.0); LGA1700 20 (16x 5.0 + 4x 4.0; H610 só 1x16 5.0); LGA1200 11ª geração 20x 4.0, 10ª 16x 3.0 (H510 só 1x16, sem versão com 11ª; Z490/H470 com 11ª sem versão); LGA1151 16x 3.0. Thunderbolt integrado só nos Core Ultra 200S (ficha da CPU: Thunderbolt 4 'Yes'). Lacunas: divisão 4.0/3.0 das linhas do chipset H670; versão PCIe da CPU na H510 e na Z490/H470 com 11ª geração; DMI 2.0 da H170 parece erro da ficha."
+}
