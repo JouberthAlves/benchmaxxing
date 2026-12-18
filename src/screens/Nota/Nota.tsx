@@ -21,7 +21,7 @@ import { textoFonteBlender } from '../../domain/blender/baseBlender';
 import { VERSAO_BLENDER } from '../../domain/blender/tipos';
 import { fmt } from '../../domain/formato';
 import {
-  CHIPSETS,
+  chipsetsDaMarca,
   fator80Plus,
   fatorCanais,
   fatorCapacidade,
@@ -33,6 +33,7 @@ import {
   ROTULO_NOTA,
   textoNotaGeral,
   TITULO_ENTRE_IGUAIS,
+  type MarcaChipset,
   type NotaDaRodada,
 } from '../../domain/nota';
 import { diferencaHotspot, LIMIARES, temRessalva } from '../../domain/avisos';
@@ -51,6 +52,8 @@ interface Props {
 
 const fmtFator = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtAte2 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+/** v1.1.0: a tabela de chipsets da aba Nota, agrupada por marca (AMD, depois Intel). */
+const MARCAS_CHIPSET: readonly MarcaChipset[] = ['AMD', 'Intel'];
 
 /** A frase termina em ponto (a do "Poucos resultados…" já vem com ele). */
 function comPonto(texto: string): string {
@@ -476,12 +479,12 @@ function ComoECalculada({ bateria = 'classica' }: { bateria?: TipoBateria }) {
 
       <h3 className="nota-subtitulo">Placa-mãe</h3>
       <p className="nota-formula">
-        Nota = 10.000 × o fator do chipset (PCIe e M.2 de cada um). A tabela ainda não tem os chipsets Intel: num PC
-        Intel a placa-mãe fica sem nota.
+        Nota = 10.000 × o fator do chipset (PCIe e M.2 de cada um). O chipset tem de ser da marca do processador; os de
+        estação de trabalho e corporativos da Intel (W e Q) ficam sem nota.
       </p>
       <div className="tabela-caixa">
         <table className="tabela nota-tabela nota-chipsets">
-          <caption className="sr-only">Fator de cada chipset</caption>
+          <caption className="sr-only">Fator de cada chipset, AMD e Intel</caption>
           <thead>
             <tr>
               <th scope="col">Chipset</th>
@@ -490,14 +493,21 @@ function ComoECalculada({ bateria = 'classica' }: { bateria?: TipoBateria }) {
               </th>
             </tr>
           </thead>
-          <tbody>
-            {CHIPSETS.map((c) => (
-              <tr key={c.chipset}>
-                <th scope="row">{c.chipset}</th>
-                <td className="direita">{fmtFator.format(c.fator)}</td>
+          {MARCAS_CHIPSET.map((marca) => (
+            <tbody key={marca}>
+              <tr>
+                <th scope="colgroup" colSpan={2}>
+                  {marca}
+                </th>
               </tr>
-            ))}
-          </tbody>
+              {chipsetsDaMarca(marca).map((c) => (
+                <tr key={c.chipset}>
+                  <th scope="row">{c.chipset}</th>
+                  <td className="direita">{fmtFator.format(c.fator)}</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
         </table>
       </div>
 

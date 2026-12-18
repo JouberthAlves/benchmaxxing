@@ -14,6 +14,23 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-12-18
+
+A base de peças ganha a AM5 inteira, os números que faltavam nos Core Ultra 200S e os SSDs PCIe 5.0, e a placa-mãe dos PCs Intel passa a ter nota.
+
+### Adicionado
+- **Processadores AM5 na base:** os 93 Ryzen AM5 de desktop que faltavam (7000, 8000, 9000, PRO, GE, os refresh 8x05 e 8x95 e os Ryzen AI 400 de desktop), com a ficha da AMD (núcleos, threads, TDP e TjMax). 21 têm single e multi do CPU-Z Bench 17.01.64 e 7 só o multi, todos do ranking do CPU-Z Validator (fonte única); os outros entram só com a ficha, e a nota sai do CPU-Z que você roda. O 9950X3D e o 9950X3D2 continuam como estavam (são as âncoras): nenhuma nota de PC AMD que já estava na base muda. A base passa de 430 para 523 processadores.
+- **Vídeo integrado dos AM5:** 41 com FurMark 2 (36 Radeon de 2 CUs e 5 Radeon 780M, 760M e 740M). Os de 2 CUs com poucos envios usam a mediana do mesmo chip (566,5 nos Ryzen 7000 e 569 nos 9000), marcada como estimativa. O Core Ultra 9 285K também ganha FurMark. São 135 vídeos integrados com FurMark (eram 93).
+- **Core Ultra 200S com o CPU-Z Validator:** o ranking do validador passa a contar como uma fonte também nos Intel, como já contava nos AMD. 12 dos 24 processadores LGA1851 têm CPU-Z (eram 6), 8 deles com single e multi.
+- **19 SSDs PCIe 5.0 de 1 e 2 TB** (Samsung 9100 PRO 2 TB, WD_BLACK SN8100, Crucial T705, T710, T700 e P510, Kingston FURY Renegade G5, Corsair MP700, Seagate FireCuda 540 e outros). A base passa de 71 para 90 discos, 23 deles PCIe 5.0.
+- **Nota da placa-mãe nos PCs Intel:** 31 chipsets com fator, da LGA1851 (Z890 0,97, B860 0,92, H810 0,74) à LGA1151 (Z390 0,64 a H110 0,40), pela mesma régua das AMD (PCIe na placa de vídeo e no M.2 ligado ao processador, overclock, linhas do chipset), cada um com a frase do que a Intel diz na ficha. Nos 500 da LGA1200, a frase avisa que com processador de 10ª geração a placa fica em PCIe 3.0. O app reconhece os nomes das placas Intel ("PRIME Z790-P", "B760M-A", "Z890I").
+
+### Mudado
+- O chipset da placa tem de ser da marca do processador: um chipset AMD num PC Intel, ou o contrário, deixa a placa sem nota, com um texto que diz isso. Os chipsets Intel de estação de trabalho e corporativos (W880, W680, W580, W480, Q370 e os outros W e Q) ficam sem nota.
+- O Select de chipset do Meu PC e da boas-vindas aparece também nos PCs Intel e mostra só os chipsets da marca do processador. A tabela de chipsets da aba Nota mostra os AMD e os Intel.
+- Memória acima da especificação não conta também nos AMD: a LanOC do 8700G, do 8600G e do 9800X3D sai da média (fica o validador).
+- Na bateria Blender, o vídeo integrado dos AM5 aparece como "só placa dedicada" (não é Vega).
+
 ## [1.0.0] - 2026-12-13
 
 Sai o "beta": a base de peças ganha os processadores Intel, o formato dos dados congela e o app passa a ter um site de download público.

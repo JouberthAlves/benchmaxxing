@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-13",
+ "versao": "2026-12-18",
  "ancoras": {
   "cpuzSingle": {
    "id": "topo-amd-ryzen-9-9950x3d",
@@ -245,6 +245,72 @@
    }
   },
   {
+   "id": "amd-ryzen-3-8295ge",
+   "nome": "Ryzen 3 8295GE",
+   "apelidos": [
+    "AMD Ryzen 3 8295GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-8300g",
+   "nome": "Ryzen 3 8300G",
+   "apelidos": [
+    "AMD Ryzen 3 8300G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-8300ge",
+   "nome": "Ryzen 3 8300GE",
+   "apelidos": [
+    "AMD Ryzen 3 8300GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "igpuId": "radeon-740m-ryzen-3-8300ge",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-8305g",
+   "nome": "Ryzen 3 8305G",
+   "apelidos": [
+    "AMD Ryzen 3 8305G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-8305ge",
+   "nome": "Ryzen 3 8305GE",
+   "apelidos": [
+    "AMD Ryzen 3 8305GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
    "id": "amd-ryzen-3-pro-2200g",
    "nome": "Ryzen 3 PRO 2200G",
    "apelidos": [
@@ -283,6 +349,71 @@
      "fontes": 1
     }
    }
+  },
+  {
+   "id": "amd-ryzen-3-pro-8295ge",
+   "nome": "Ryzen 3 PRO 8295GE",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 8295GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-pro-8300g",
+   "nome": "Ryzen 3 PRO 8300G",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 8300G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-pro-8300ge",
+   "nome": "Ryzen 3 PRO 8300GE",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 8300GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-pro-8305g",
+   "nome": "Ryzen 3 PRO 8305G",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 8305G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-3-pro-8305ge",
+   "nome": "Ryzen 3 PRO 8305GE",
+   "apelidos": [
+    "AMD Ryzen 3 PRO 8305GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 4,
+   "threads": 8,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
   },
   {
    "id": "amd-ryzen-5-1400",
@@ -961,6 +1092,410 @@
    }
   },
   {
+   "id": "amd-ryzen-5-7400",
+   "nome": "Ryzen 5 7400",
+   "apelidos": [
+    "AMD Ryzen 5 7400"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-7400",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-7400f",
+   "nome": "Ryzen 5 7400F",
+   "apelidos": [
+    "AMD Ryzen 5 7400F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5371,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-7500",
+   "nome": "Ryzen 5 7500",
+   "apelidos": [
+    "AMD Ryzen 5 7500"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-7500",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-7500f",
+   "nome": "Ryzen 5 7500F",
+   "apelidos": [
+    "AMD Ryzen 5 7500F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 649,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5509,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-7500x3d",
+   "nome": "Ryzen 5 7500X3D",
+   "apelidos": [
+    "AMD Ryzen 5 7500X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 89,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-7500x3d",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 4994,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-7600",
+   "nome": "Ryzen 5 7600",
+   "apelidos": [
+    "AMD Ryzen 5 7600"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-7600",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 690,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5530,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-7600x",
+   "nome": "Ryzen 5 7600X",
+   "apelidos": [
+    "AMD Ryzen 5 7600X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "igpuId": "radeon-graphics-ryzen-5-7600x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 728,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5743,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-7600x3d",
+   "nome": "Ryzen 5 7600X3D",
+   "apelidos": [
+    "AMD Ryzen 5 7600X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 89,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-7600x3d",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5182,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-8395f",
+   "nome": "Ryzen 5 8395F",
+   "apelidos": [
+    "AMD Ryzen 5 8395F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8400f",
+   "nome": "Ryzen 5 8400F",
+   "apelidos": [
+    "AMD Ryzen 5 8400F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 643,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5157,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-8495g",
+   "nome": "Ryzen 5 8495G",
+   "apelidos": [
+    "AMD Ryzen 5 8495G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8495ge",
+   "nome": "Ryzen 5 8495GE",
+   "apelidos": [
+    "AMD Ryzen 5 8495GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8500g",
+   "nome": "Ryzen 5 8500G",
+   "apelidos": [
+    "AMD Ryzen 5 8500G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-740m-ryzen-5-8500g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 659,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 4256,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-8500ge",
+   "nome": "Ryzen 5 8500GE",
+   "apelidos": [
+    "AMD Ryzen 5 8500GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "igpuId": "radeon-740m-ryzen-5-8500ge",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8505g",
+   "nome": "Ryzen 5 8505G",
+   "apelidos": [
+    "AMD Ryzen 5 8505G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8505ge",
+   "nome": "Ryzen 5 8505GE",
+   "apelidos": [
+    "AMD Ryzen 5 8505GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8595g",
+   "nome": "Ryzen 5 8595G",
+   "apelidos": [
+    "AMD Ryzen 5 8595G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-8600g",
+   "nome": "Ryzen 5 8600G",
+   "apelidos": [
+    "AMD Ryzen 5 8600G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-760m-ryzen-5-8600g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 658,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 5219,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-8605g",
+   "nome": "Ryzen 5 8605G",
+   "apelidos": [
+    "AMD Ryzen 5 8605G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-9500f",
+   "nome": "Ryzen 5 9500F",
+   "apelidos": [
+    "AMD Ryzen 5 9500F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 5953,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-9600",
+   "nome": "Ryzen 5 9600",
+   "apelidos": [
+    "AMD Ryzen 5 9600"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-9600",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 6237,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-5-9600x",
+   "nome": "Ryzen 5 9600X",
+   "apelidos": [
+    "AMD Ryzen 5 9600X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-9600x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 818,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 6275,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
    "id": "amd-ryzen-5-pro-2400g",
    "nome": "Ryzen 5 PRO 2400G",
    "apelidos": [
@@ -1198,6 +1733,191 @@
      "fontes": 1
     }
    }
+  },
+  {
+   "id": "amd-ryzen-5-pro-7645",
+   "nome": "Ryzen 5 PRO 7645",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 7645"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-pro-7645",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8495g",
+   "nome": "Ryzen 5 PRO 8495G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8495G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8495ge",
+   "nome": "Ryzen 5 PRO 8495GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8495GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8500g",
+   "nome": "Ryzen 5 PRO 8500G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8500G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8500ge",
+   "nome": "Ryzen 5 PRO 8500GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8500GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8505g",
+   "nome": "Ryzen 5 PRO 8505G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8505G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8505ge",
+   "nome": "Ryzen 5 PRO 8505GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8505GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8595g",
+   "nome": "Ryzen 5 PRO 8595G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8595G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8600g",
+   "nome": "Ryzen 5 PRO 8600G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8600G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8600ge",
+   "nome": "Ryzen 5 PRO 8600GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8600GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8605g",
+   "nome": "Ryzen 5 PRO 8605G",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8605G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-8605ge",
+   "nome": "Ryzen 5 PRO 8605GE",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 8605GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-9645",
+   "nome": "Ryzen 5 PRO 9645",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 9645"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-5-pro-9645",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-5-pro-9655",
+   "nome": "Ryzen 5 PRO 9655",
+   "apelidos": [
+    "AMD Ryzen 5 PRO 9655"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-5-pro-9655",
+   "metricas": {}
   },
   {
    "id": "amd-ryzen-7-1700",
@@ -1600,6 +2320,271 @@
    }
   },
   {
+   "id": "amd-ryzen-7-7700",
+   "nome": "Ryzen 7 7700",
+   "apelidos": [
+    "AMD Ryzen 7 7700"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-7-7700",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 724,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 7410,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-7700x",
+   "nome": "Ryzen 7 7700X",
+   "apelidos": [
+    "AMD Ryzen 7 7700X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 105,
+   "igpuId": "radeon-graphics-ryzen-7-7700x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 738,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 7652,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-7700x3d",
+   "nome": "Ryzen 7 7700X3D",
+   "apelidos": [
+    "AMD Ryzen 7 7700X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 89,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-7-7700x3d",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-7800x3d",
+   "nome": "Ryzen 7 7800X3D",
+   "apelidos": [
+    "AMD Ryzen 7 7800X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 89,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-7-7800x3d",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 666,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 7186,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-8695f",
+   "nome": "Ryzen 7 8695F",
+   "apelidos": [
+    "AMD Ryzen 7 8695F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-8695g",
+   "nome": "Ryzen 7 8695G",
+   "apelidos": [
+    "AMD Ryzen 7 8695G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-8700f",
+   "nome": "Ryzen 7 8700F",
+   "apelidos": [
+    "AMD Ryzen 7 8700F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 681,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 6940,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-8700g",
+   "nome": "Ryzen 7 8700G",
+   "apelidos": [
+    "AMD Ryzen 7 8700G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-780m-ryzen-7-8700g",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 684,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 6789,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-8705g",
+   "nome": "Ryzen 7 8705G",
+   "apelidos": [
+    "AMD Ryzen 7 8705G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-9700f",
+   "nome": "Ryzen 7 9700F",
+   "apelidos": [
+    "AMD Ryzen 7 9700F"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-9700x",
+   "nome": "Ryzen 7 9700X",
+   "apelidos": [
+    "AMD Ryzen 7 9700X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-7-9700x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 841,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 8137,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-9800x3d",
+   "nome": "Ryzen 7 9800X3D",
+   "apelidos": [
+    "AMD Ryzen 7 9800X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-7-9800x3d",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 792,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 8592,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-7-9850x3d",
+   "nome": "Ryzen 7 9850X3D",
+   "apelidos": [
+    "AMD Ryzen 7 9850X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-7-9850x3d",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 840,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 8784,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
    "id": "amd-ryzen-7-pro-1700",
    "nome": "Ryzen 7 PRO 1700",
    "apelidos": [
@@ -1713,6 +2698,126 @@
      "fontes": 1
     }
    }
+  },
+  {
+   "id": "amd-ryzen-7-pro-7745",
+   "nome": "Ryzen 7 PRO 7745",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 7745"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-7-pro-7745",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8695g",
+   "nome": "Ryzen 7 PRO 8695G",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8695G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8695ge",
+   "nome": "Ryzen 7 PRO 8695GE",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8695GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8700g",
+   "nome": "Ryzen 7 PRO 8700G",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8700G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8700ge",
+   "nome": "Ryzen 7 PRO 8700GE",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8700GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8705g",
+   "nome": "Ryzen 7 PRO 8705G",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8705G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-8705ge",
+   "nome": "Ryzen 7 PRO 8705GE",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 8705GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-9745",
+   "nome": "Ryzen 7 PRO 9745",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 9745"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-7-pro-9745",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-7-pro-9755",
+   "nome": "Ryzen 7 PRO 9755",
+   "apelidos": [
+    "AMD Ryzen 7 PRO 9755"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-7-pro-9755",
+   "metricas": {}
   },
   {
    "id": "amd-ryzen-9-3900",
@@ -1898,6 +3003,422 @@
      "fontes": 2
     }
    }
+  },
+  {
+   "id": "amd-ryzen-9-7900",
+   "nome": "Ryzen 9 7900",
+   "apelidos": [
+    "AMD Ryzen 9 7900"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-9-7900",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 10308,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-7900x",
+   "nome": "Ryzen 9 7900X",
+   "apelidos": [
+    "AMD Ryzen 9 7900X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "igpuId": "radeon-graphics-ryzen-9-7900x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 750,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 11522,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-7900x3d",
+   "nome": "Ryzen 9 7900X3D",
+   "apelidos": [
+    "AMD Ryzen 9 7900X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 89,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-9-7900x3d",
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 11120,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-7950x",
+   "nome": "Ryzen 9 7950X",
+   "apelidos": [
+    "AMD Ryzen 9 7950X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "igpuId": "radeon-graphics-ryzen-9-7950x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 754,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 15152,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-7950x3d",
+   "nome": "Ryzen 9 7950X3D",
+   "apelidos": [
+    "AMD Ryzen 9 7950X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 89,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-9-7950x3d",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 711,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 14769,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-9900x",
+   "nome": "Ryzen 9 9900X",
+   "apelidos": [
+    "AMD Ryzen 9 9900X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-9-9900x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 853,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 12581,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-9900x3d",
+   "nome": "Ryzen 9 9900X3D",
+   "apelidos": [
+    "AMD Ryzen 9 9900X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-9-9900x3d",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 847,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 12806,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-9950x",
+   "nome": "Ryzen 9 9950X",
+   "apelidos": [
+    "AMD Ryzen 9 9950X"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "igpuId": "radeon-graphics-ryzen-9-9950x",
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 863,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 17019,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
+  },
+  {
+   "id": "amd-ryzen-9-pro-7945",
+   "nome": "Ryzen 9 PRO 7945",
+   "apelidos": [
+    "AMD Ryzen 9 PRO 7945"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-9-pro-7945",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-9-pro-9945",
+   "nome": "Ryzen 9 PRO 9945",
+   "apelidos": [
+    "AMD Ryzen 9 PRO 9945"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "igpuId": "radeon-graphics-ryzen-9-pro-9945",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-9-pro-9955",
+   "nome": "Ryzen 9 PRO 9955",
+   "apelidos": [
+    "AMD Ryzen 9 PRO 9955"
+   ],
+   "soquete": "AM5",
+   "nucleos": 12,
+   "threads": 24,
+   "tjmaxC": 95,
+   "tdpW": 120,
+   "igpuId": "radeon-graphics-ryzen-9-pro-9955",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-9-pro-9965",
+   "nome": "Ryzen 9 PRO 9965",
+   "apelidos": [
+    "AMD Ryzen 9 PRO 9965"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "igpuId": "radeon-graphics-ryzen-9-pro-9965",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-9-pro-9965x3d",
+   "nome": "Ryzen 9 PRO 9965X3D",
+   "apelidos": [
+    "AMD Ryzen 9 PRO 9965X3D"
+   ],
+   "soquete": "AM5",
+   "nucleos": 16,
+   "threads": 32,
+   "tjmaxC": 95,
+   "tdpW": 170,
+   "igpuId": "radeon-graphics-ryzen-9-pro-9965x3d",
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-435g",
+   "nome": "Ryzen AI 5 435G",
+   "apelidos": [
+    "AMD Ryzen AI 5 435G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-435ge",
+   "nome": "Ryzen AI 5 435GE",
+   "apelidos": [
+    "AMD Ryzen AI 5 435GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-440g",
+   "nome": "Ryzen AI 5 440G",
+   "apelidos": [
+    "AMD Ryzen AI 5 440G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-440ge",
+   "nome": "Ryzen AI 5 440GE",
+   "apelidos": [
+    "AMD Ryzen AI 5 440GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-pro-435g",
+   "nome": "Ryzen AI 5 PRO 435G",
+   "apelidos": [
+    "AMD Ryzen AI 5 PRO 435G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-pro-435ge",
+   "nome": "Ryzen AI 5 PRO 435GE",
+   "apelidos": [
+    "AMD Ryzen AI 5 PRO 435GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-pro-440g",
+   "nome": "Ryzen AI 5 PRO 440G",
+   "apelidos": [
+    "AMD Ryzen AI 5 PRO 440G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-5-pro-440ge",
+   "nome": "Ryzen AI 5 PRO 440GE",
+   "apelidos": [
+    "AMD Ryzen AI 5 PRO 440GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 6,
+   "threads": 12,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-7-450g",
+   "nome": "Ryzen AI 7 450G",
+   "apelidos": [
+    "AMD Ryzen AI 7 450G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-7-450ge",
+   "nome": "Ryzen AI 7 450GE",
+   "apelidos": [
+    "AMD Ryzen AI 7 450GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-7-pro-450g",
+   "nome": "Ryzen AI 7 PRO 450G",
+   "apelidos": [
+    "AMD Ryzen AI 7 PRO 450G"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 65,
+   "metricas": {}
+  },
+  {
+   "id": "amd-ryzen-ai-7-pro-450ge",
+   "nome": "Ryzen AI 7 PRO 450GE",
+   "apelidos": [
+    "AMD Ryzen AI 7 PRO 450GE"
+   ],
+   "soquete": "AM5",
+   "nucleos": 8,
+   "threads": 16,
+   "tjmaxC": 95,
+   "tdpW": 35,
+   "metricas": {}
   },
   {
    "id": "amd-ryzen-threadripper-7980x",
@@ -6775,7 +8296,13 @@
    "tjmaxC": 105,
    "tdpW": 65,
    "igpuId": "intel-graphics-core-ultra-5-225",
-   "metricas": {}
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 7052,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-5-225f",
@@ -6791,14 +8318,14 @@
    "tdpW": 65,
    "metricas": {
     "cpuzSingle": {
-     "valor": 753.9,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 754.45,
+     "selo": "estimativa",
+     "fontes": 2
     },
     "cpuzMulti": {
-     "valor": 7238.5,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 7216.25,
+     "selo": "estimativa",
+     "fontes": 2
     }
    }
   },
@@ -6829,7 +8356,13 @@
    "threads": 10,
    "tjmaxC": 105,
    "tdpW": 65,
-   "metricas": {}
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 6428,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-5-235",
@@ -6975,9 +8508,9 @@
    "igpuId": "intel-graphics-core-ultra-5-250k-plus",
    "metricas": {
     "cpuzSingle": {
-     "valor": 845.05,
+     "valor": 844,
      "selo": "firme",
-     "fontes": 4
+     "fontes": 5
     },
     "cpuzMulti": {
      "valor": 13728.7,
@@ -7028,7 +8561,13 @@
    "tjmaxC": 105,
    "tdpW": 65,
    "igpuId": "intel-graphics-core-ultra-7-265",
-   "metricas": {}
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 13134,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-7-265f",
@@ -7042,7 +8581,18 @@
    "threads": 20,
    "tjmaxC": 105,
    "tdpW": 65,
-   "metricas": {}
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 800,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 14088,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-7-265k",
@@ -7057,7 +8607,18 @@
    "tjmaxC": 105,
    "tdpW": 125,
    "igpuId": "intel-graphics-core-ultra-7-265k",
-   "metricas": {}
+   "metricas": {
+    "cpuzSingle": {
+     "valor": 862,
+     "selo": "fonte-unica",
+     "fontes": 1
+    },
+    "cpuzMulti": {
+     "valor": 15305,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-7-265kf",
@@ -7073,14 +8634,14 @@
    "tdpW": 125,
    "metricas": {
     "cpuzSingle": {
-     "valor": 880.7,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 871.35,
+     "selo": "estimativa",
+     "fontes": 2
     },
     "cpuzMulti": {
-     "valor": 15575,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 15446.5,
+     "selo": "estimativa",
+     "fontes": 2
     }
    }
   },
@@ -7114,14 +8675,14 @@
    "igpuId": "intel-graphics-core-ultra-7-270k-plus",
    "metricas": {
     "cpuzSingle": {
-     "valor": 907.3,
+     "valor": 900.15,
      "selo": "firme",
-     "fontes": 3
+     "fontes": 4
     },
     "cpuzMulti": {
-     "valor": 19173.85,
-     "selo": "estimativa",
-     "fontes": 2
+     "valor": 19095.8,
+     "selo": "firme",
+     "fontes": 3
     }
    }
   },
@@ -7138,7 +8699,13 @@
    "tjmaxC": 105,
    "tdpW": 65,
    "igpuId": "intel-graphics-core-ultra-9-285",
-   "metricas": {}
+   "metricas": {
+    "cpuzMulti": {
+     "valor": 15361,
+     "selo": "fonte-unica",
+     "fontes": 1
+    }
+   }
   },
   {
    "id": "intel-core-ultra-9-285k",
@@ -7155,14 +8722,14 @@
    "igpuId": "intel-graphics-core-ultra-9-285k",
    "metricas": {
     "cpuzSingle": {
-     "valor": 898,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 894,
+     "selo": "estimativa",
+     "fontes": 2
     },
     "cpuzMulti": {
-     "valor": 18855,
-     "selo": "fonte-unica",
-     "fontes": 1
+     "valor": 18615,
+     "selo": "estimativa",
+     "fontes": 2
     }
    }
   },
@@ -11358,7 +12925,14 @@
     "Intel(R) Core(TM) Ultra 9 285K"
    ],
    "cpu": "Core Ultra 9 285K",
-   "metricas": {}
+   "metricas": {
+    "furmark": {
+     "valor": 1523,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
   },
   {
    "id": "intel-graphics-core-ultra-9-285t",
@@ -14224,6 +15798,100 @@
    }
   },
   {
+   "id": "radeon-740m-ryzen-3-8300ge",
+   "nome": "Radeon 740M (Ryzen 3 8300GE)",
+   "apelidos": [
+    "AMD Radeon 740M Graphics",
+    "AMD Ryzen 3 8300GE w/ Radeon 740M Graphics"
+   ],
+   "cpu": "Ryzen 3 8300GE",
+   "umPente": 718,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 973,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "radeon-740m-ryzen-5-8500g",
+   "nome": "Radeon 740M (Ryzen 5 8500G)",
+   "apelidos": [
+    "AMD Radeon 740M Graphics",
+    "AMD Ryzen 5 8500G w/ Radeon 740M Graphics"
+   ],
+   "cpu": "Ryzen 5 8500G",
+   "umPente": 650,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 1168,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 19
+    }
+   }
+  },
+  {
+   "id": "radeon-740m-ryzen-5-8500ge",
+   "nome": "Radeon 740M (Ryzen 5 8500GE)",
+   "apelidos": [
+    "AMD Radeon 740M Graphics",
+    "AMD Ryzen 5 8500GE w/ Radeon 740M Graphics"
+   ],
+   "cpu": "Ryzen 5 8500GE",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 1094.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "radeon-760m-ryzen-5-8600g",
+   "nome": "Radeon 760M (Ryzen 5 8600G)",
+   "apelidos": [
+    "AMD Radeon 760M Graphics",
+    "AMD Ryzen 5 8600G w/ Radeon 760M Graphics"
+   ],
+   "cpu": "Ryzen 5 8600G",
+   "umPente": 737,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 1248,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "radeon-780m-ryzen-7-8700g",
+   "nome": "Radeon 780M (Ryzen 7 8700G)",
+   "apelidos": [
+    "AMD Radeon 780M Graphics",
+    "AMD Ryzen 7 8700G w/ Radeon 780M Graphics"
+   ],
+   "cpu": "Ryzen 7 8700G",
+   "umPente": 833,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 1557,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 11
+    }
+   }
+  },
+  {
    "id": "radeon-graphics-ryzen-3-4300g",
    "nome": "Radeon Graphics (Ryzen 3 4300G)",
    "apelidos": [
@@ -14276,6 +15944,156 @@
    }
   },
   {
+   "id": "radeon-graphics-ryzen-5-7400",
+   "nome": "Radeon Graphics (Ryzen 5 7400)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7400 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7400",
+   "umPente": 473,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-7500",
+   "nome": "Radeon Graphics (Ryzen 5 7500)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7500 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7500",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-7500x3d",
+   "nome": "Radeon Graphics (Ryzen 5 7500X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7500X3D 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7500X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-7600",
+   "nome": "Radeon Graphics (Ryzen 5 7600)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7600 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7600",
+   "umPente": 493,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-7600x",
+   "nome": "Radeon Graphics (Ryzen 5 7600X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7600X 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7600X",
+   "umPente": 472,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 563.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 8
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-7600x3d",
+   "nome": "Radeon Graphics (Ryzen 5 7600X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 7600X3D 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 7600X3D",
+   "umPente": 494,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-9600",
+   "nome": "Radeon Graphics (Ryzen 5 9600)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 9600 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 9600",
+   "umPente": 516,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-9600x",
+   "nome": "Radeon Graphics (Ryzen 5 9600X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 9600X 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 9600X",
+   "umPente": 499,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
    "id": "radeon-graphics-ryzen-5-pro-4650g",
    "nome": "Radeon Graphics (Ryzen 5 PRO 4650G)",
    "apelidos": [
@@ -14311,6 +16129,190 @@
    }
   },
   {
+   "id": "radeon-graphics-ryzen-5-pro-7645",
+   "nome": "Radeon Graphics (Ryzen 5 PRO 7645)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 7645 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 PRO 7645",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-pro-9645",
+   "nome": "Radeon Graphics (Ryzen 5 PRO 9645)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 9645 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 PRO 9645",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-5-pro-9655",
+   "nome": "Radeon Graphics (Ryzen 5 PRO 9655)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 5 PRO 9655 6-Core Processor"
+   ],
+   "cpu": "Ryzen 5 PRO 9655",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-7700",
+   "nome": "Radeon Graphics (Ryzen 7 7700)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 7700 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 7700",
+   "umPente": 420,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 542,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-7700x",
+   "nome": "Radeon Graphics (Ryzen 7 7700X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 7700X 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 7700X",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-7700x3d",
+   "nome": "Radeon Graphics (Ryzen 7 7700X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 7700X3D 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 7700X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-7800x3d",
+   "nome": "Radeon Graphics (Ryzen 7 7800X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 7800X3D 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 7800X3D",
+   "umPente": 361,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 567,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 21
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-9700x",
+   "nome": "Radeon Graphics (Ryzen 7 9700X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 9700X 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 9700X",
+   "umPente": 486,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 568,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 5
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-9800x3d",
+   "nome": "Radeon Graphics (Ryzen 7 9800X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 9800X3D 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 9800X3D",
+   "umPente": 485,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 568.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 12
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-9850x3d",
+   "nome": "Radeon Graphics (Ryzen 7 9850X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 9850X3D 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 9850X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
    "id": "radeon-graphics-ryzen-7-pro-4750g",
    "nome": "Radeon Graphics (Ryzen 7 PRO 4750G)",
    "apelidos": [
@@ -14324,6 +16326,333 @@
      "selo": "estimativa",
      "fontes": 1,
      "amostra": 4
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-pro-7745",
+   "nome": "Radeon Graphics (Ryzen 7 PRO 7745)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 PRO 7745 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 PRO 7745",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-pro-9745",
+   "nome": "Radeon Graphics (Ryzen 7 PRO 9745)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 PRO 9745 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 PRO 9745",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-7-pro-9755",
+   "nome": "Radeon Graphics (Ryzen 7 PRO 9755)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 7 PRO 9755 8-Core Processor"
+   ],
+   "cpu": "Ryzen 7 PRO 9755",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-7900",
+   "nome": "Radeon Graphics (Ryzen 9 7900)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 7900 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 7900",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-7900x",
+   "nome": "Radeon Graphics (Ryzen 9 7900X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 7900X 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 7900X",
+   "umPente": 459,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-7900x3d",
+   "nome": "Radeon Graphics (Ryzen 9 7900X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 7900X3D 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 7900X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-7950x",
+   "nome": "Radeon Graphics (Ryzen 9 7950X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 7950X 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 7950X",
+   "umPente": 419,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-7950x3d",
+   "nome": "Radeon Graphics (Ryzen 9 7950X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 7950X3D 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 7950X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-9900x",
+   "nome": "Radeon Graphics (Ryzen 9 9900X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 9900X 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 9900X",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-9900x3d",
+   "nome": "Radeon Graphics (Ryzen 9 9900X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 9900X3D 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 9900X3D",
+   "umPente": 507,
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-9950x",
+   "nome": "Radeon Graphics (Ryzen 9 9950X)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 9950X 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 9950X",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-9950x3d",
+   "nome": "Radeon Graphics (Ryzen 9 9950X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 9950X3D 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 9950X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-9950x3d2",
+   "nome": "Radeon Graphics (Ryzen 9 9950X3D2)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 9950X3D2 Dual Edition 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 9950X3D2",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-pro-7945",
+   "nome": "Radeon Graphics (Ryzen 9 PRO 7945)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 PRO 7945 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 PRO 7945",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 566.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 46
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-pro-9945",
+   "nome": "Radeon Graphics (Ryzen 9 PRO 9945)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 PRO 9945 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 PRO 9945",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-pro-9955",
+   "nome": "Radeon Graphics (Ryzen 9 PRO 9955)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 PRO 9955 12-Core Processor"
+   ],
+   "cpu": "Ryzen 9 PRO 9955",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-pro-9965",
+   "nome": "Radeon Graphics (Ryzen 9 PRO 9965)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 PRO 9965 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 PRO 9965",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
+    }
+   }
+  },
+  {
+   "id": "radeon-graphics-ryzen-9-pro-9965x3d",
+   "nome": "Radeon Graphics (Ryzen 9 PRO 9965X3D)",
+   "apelidos": [
+    "AMD Radeon(TM) Graphics",
+    "AMD Ryzen 9 PRO 9965X3D 16-Core Processor"
+   ],
+   "cpu": "Ryzen 9 PRO 9965X3D",
+   "rdna": true,
+   "metricas": {
+    "furmark": {
+     "valor": 569,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 29
     }
    }
   },
@@ -15044,6 +17373,114 @@
    }
   },
   {
+   "id": "corsair-mp700-2tb",
+   "nome": "Corsair MP700 2 TB",
+   "apelidos": [
+    "CSSD-F2000GBMP700"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 10078.8,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 10192.6,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 78,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 285,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "corsair-mp700-elite-2tb",
+   "nome": "Corsair MP700 Elite 2 TB",
+   "apelidos": [
+    "CSSD-F2000GBMP700ENH"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 10392.3,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 8755.56,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 86.91,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 326.51,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "corsair-mp700-pro-2tb",
+   "nome": "Corsair MP700 PRO 2 TB",
+   "apelidos": [
+    "CSSD-F2000GBMP700PNH"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 12397.3,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 11828.15,
+     "selo": "estimativa",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 78.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 311.5,
+     "selo": "estimativa",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
    "id": "crucial-bx500-1tb",
    "nome": "Crucial BX500 1 TB",
    "apelidos": [
@@ -15400,6 +17837,79 @@
    }
   },
   {
+   "id": "crucial-p510-1tb",
+   "nome": "Crucial P510 1 TB",
+   "apelidos": [
+    "CT1000P510SSD8"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 11103,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 9503,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 74.75,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 234.7,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "crucial-p510-2tb",
+   "nome": "Crucial P510 2 TB",
+   "apelidos": [
+    "CT2000P510SSD8",
+    "CT2000P510SSD5"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 10002.2,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 9133,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 73.03,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 226.77,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
    "id": "crucial-t500-1tb",
    "nome": "Crucial T500 1 TB",
    "apelidos": [
@@ -15504,6 +18014,42 @@
    }
   },
   {
+   "id": "crucial-t700-2tb",
+   "nome": "Crucial T700 2 TB",
+   "apelidos": [
+    "CT2000T700SSD3"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 12408.1,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 11857.7,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 86.29,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 322.44,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
    "id": "crucial-t705-1tb",
    "nome": "Crucial T705 1 TB",
    "apelidos": [
@@ -15537,6 +18083,150 @@
      "selo": "firme",
      "fontes": 3,
      "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-t705-2tb",
+   "nome": "Crucial T705 2 TB",
+   "apelidos": [
+    "CT2000T705SSD3"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14491.83,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "escritaSeq": {
+     "valor": 12734.4,
+     "selo": "firme",
+     "fontes": 4,
+     "amostra": 4
+    },
+    "leitura4k": {
+     "valor": 79.5,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 309.5,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "crucial-t710-2tb",
+   "nome": "Crucial T710 2 TB",
+   "apelidos": [
+    "CT2000T710SSD8"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14478,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 13442.3,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 80.71,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 245.08,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "gigabyte-aorus-gen5-14000-1tb",
+   "nome": "Gigabyte AORUS Gen5 14000 1 TB",
+   "apelidos": [
+    "AG514K1TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 13626.3,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 10636.5,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 72.37,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 237.39,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "gigabyte-aorus-gen5-14000-2tb",
+   "nome": "Gigabyte AORUS Gen5 14000 2 TB",
+   "apelidos": [
+    "AG514K2TB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14505.3,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 12798.1,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 71.51,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 222.63,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
     }
    }
   },
@@ -15713,6 +18403,42 @@
      "selo": "fonte-unica",
      "fontes": 1,
      "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "kingston-fury-renegade-g5-2tb",
+   "nome": "Kingston FURY Renegade G5 2 TB",
+   "apelidos": [
+    "SFYR2S/2T0"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14730,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 14132.6,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 85,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 284,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
     }
    }
   },
@@ -15977,6 +18703,42 @@
    }
   },
   {
+   "id": "lexar-nm1090-pro-2tb",
+   "nome": "Lexar Professional NM1090 PRO 2 TB",
+   "apelidos": [
+    "LNM109P002T-RNNNG"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14194.1,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 13252.6,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 75.37,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 231.33,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
    "id": "lexar-nm790-1tb",
    "nome": "Lexar NM790 1 TB",
    "apelidos": [
@@ -16007,6 +18769,42 @@
     },
     "escrita4k": {
      "valor": 180.1,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "msi-spatium-m580-frozr-2tb",
+   "nome": "MSI SPATIUM M580 FROZR 2 TB",
+   "apelidos": [
+    "S78-440Q780-P83"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14086.4,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 12906.2,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 54.36,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 237.13,
      "selo": "fonte-unica",
      "fontes": 2,
      "amostra": 2
@@ -16228,6 +19026,42 @@
      "selo": "firme",
      "fontes": 3,
      "amostra": 3
+    }
+   }
+  },
+  {
+   "id": "samsung-9100-pro-2tb",
+   "nome": "Samsung 9100 PRO 2 TB",
+   "apelidos": [
+    "MZ-VAP2T0BW"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14775.3,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 13494.41,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 80.13,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 236.67,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
     }
    }
   },
@@ -16706,6 +19540,78 @@
    }
   },
   {
+   "id": "seagate-firecuda-540-1tb",
+   "nome": "Seagate FireCuda 540 1 TB",
+   "apelidos": [
+    "ZP1000GM3A004"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 9620.97,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 8818.29,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 84.24,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 336.17,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "seagate-firecuda-540-2tb",
+   "nome": "Seagate FireCuda 540 2 TB",
+   "apelidos": [
+    "ZP2000GM3A004"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 10089.1,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 10198.5,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 83.29,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escrita4k": {
+     "valor": 317.09,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    }
+   }
+  },
+  {
    "id": "seagate-mobile-hdd-1tb-st1000lm035",
    "nome": "Seagate Mobile HDD 1 TB ST1000LM035",
    "apelidos": [
@@ -16738,6 +19644,115 @@
      "selo": "estimativa",
      "fontes": 2,
      "amostra": 2
+    }
+   }
+  },
+  {
+   "id": "teamgroup-t-force-z540-2tb",
+   "nome": "TeamGroup T-Force Z540 2 TB",
+   "apelidos": [
+    "TM8FF1002T0C129"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 12361.6,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "escritaSeq": {
+     "valor": 12072,
+     "selo": "fonte-unica",
+     "fontes": 2,
+     "amostra": 2
+    },
+    "leitura4k": {
+     "valor": 74.77,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 244.72,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-black-sn8100-1tb",
+   "nome": "WD_BLACK SN8100 1 TB",
+   "apelidos": [
+    "WDS100T1X0M-00CMT0",
+    "WD_BLACK SN8100 1000GB"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 1000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14773.9,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escritaSeq": {
+     "valor": 11930.8,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "leitura4k": {
+     "valor": 99.3,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    },
+    "escrita4k": {
+     "valor": 234.04,
+     "selo": "fonte-unica",
+     "fontes": 1,
+     "amostra": 1
+    }
+   }
+  },
+  {
+   "id": "wd-black-sn8100-2tb",
+   "nome": "WD_BLACK SN8100 2 TB",
+   "apelidos": [
+    "WDS200T1X0M-00CMT0"
+   ],
+   "tipo": "NVMe",
+   "classe": "nvme_gen5",
+   "gb": 2000,
+   "metricas": {
+    "leituraSeq": {
+     "valor": 14932.4,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escritaSeq": {
+     "valor": 14085.7,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "leitura4k": {
+     "valor": 106.8,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
+    },
+    "escrita4k": {
+     "valor": 315.5,
+     "selo": "firme",
+     "fontes": 3,
+     "amostra": 3
     }
    }
   },

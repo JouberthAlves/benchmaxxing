@@ -8,7 +8,7 @@ import { mediasDoPerfil, referenciasDoPerfil, ultimaRodada } from '../../data/de
 import { CERTIFICACOES } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
 import { descricaoJogo } from '../../domain/jogos';
-import { chipsetDaPlaca, processadorIntel, TEXTO_PLACA_INTEL, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
+import { marcaDoProcessador, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
@@ -21,6 +21,7 @@ import {
   placaDigitada,
   placaRelida,
   semBaseId,
+  textoDaPlaca,
 } from '../../domain/pecas';
 import type { LinhaMedia, SpecsPerfil } from '../../domain/tipos';
 import { usePerfil } from '../../perfil';
@@ -57,9 +58,8 @@ function itensDe(
   medias: ReturnType<typeof mediasDoPerfil>,
   referencias: ReturnType<typeof referenciasDoPerfil>,
 ): ItemPc[] {
-  // v1.0.0: a lista de chipsets é só AMD; num PC Intel a placa fica sem nota e sem o Select.
-  const intel = processadorIntel(s.cpu);
-  const chipset = intel ? null : chipsetDaPlaca(s.placa);
+  // v1.1.0: a placa vale pelo chipset nos PCs AMD e Intel; o Select mostra só os da marca do processador.
+  const placa = textoDaPlaca(s.placa, marcaDoProcessador(s.cpu), 'Chipset não encontrado: escolha abaixo.');
   return [
     {
       chave: 'cpu',
@@ -89,9 +89,9 @@ function itensDe(
       edicao: 'placa',
       rotulo: 'Placa-mãe',
       nome: s.placa?.nome ?? 'Não sei',
-      detalhe: intel ? TEXTO_PLACA_INTEL : chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: escolha abaixo.',
+      detalhe: placa.texto,
       fora: false,
-      semChipset: !intel && !chipset,
+      semChipset: placa.escolher,
     },
     {
       chave: 'ram',
@@ -288,6 +288,7 @@ export function MeuPc() {
                 {item.semChipset ? (
                   <CampoChipset
                     className="meupc-chipset"
+                    marca={marcaDoProcessador(specs.cpu)}
                     valor=""
                     aoMudar={(c) => {
                       mudarSpecs((s) => ({ ...s, placa: placaDigitada(s.placa?.nome ?? '', c) }));
@@ -313,7 +314,7 @@ export function MeuPc() {
                     <EditarPlaca
                       id={idBusca}
                       atual={specs.placa}
-                      intel={processadorIntel(specs.cpu)}
+                      marca={marcaDoProcessador(specs.cpu)}
                       aoEscolher={(placa) => {
                         mudarSpecs((s) => ({ ...s, placa }));
                         fecharEFocar(item.chave, anuncioDaPeca(item.rotulo, placa.nome));

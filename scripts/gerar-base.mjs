@@ -1,5 +1,6 @@
 // Gera src/data/base/base.json (v0.9.0) a partir da pesquisa em docs/pesquisa-base/ (v1.0.0: e da
-// pesquisa Intel em docs/pesquisa-base/intel/, com os arquivos dos verificadores).
+// pesquisa Intel em docs/pesquisa-base/intel/, com os arquivos dos verificadores; v1.1.0: e da pesquisa
+// de docs/pesquisa-base/v1.1/, com os AM5, as fontes novas dos LGA1851, as iGPUs AM5 e os SSDs PCIe 5.0).
 // Rodar com `npm run base` (ou `node scripts/gerar-base.mjs [pasta da pesquisa] [arquivo de saída]`).
 // Node puro, sem dependência. Só lê a pesquisa; o base.json gerado vai pro git (o CI não roda isto).
 //
@@ -9,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const VERSAO_BASE = '2026-12-13';
+export const VERSAO_BASE = '2026-12-18';
 
 const ARQUIVOS = ['cpus', 'threadripper', 'gpus-nvidia', 'gpus-amd', 'igpus', 'discos-nvme', 'discos-sata'];
 
@@ -385,6 +386,21 @@ export function lerPesquisaIntel(pasta) {
       verificados[typeof v.geracao === 'string' ? v.geracao : nome.replace(/\.json$/, '')] = v;
     }
   }
+  // v1.1.0: as fontes novas de docs/pesquisa-base/v1.1/ (intel-ultra-novas.json) entram junto com as do
+  // verificado do mesmo lote, sem sobrescrever o arquivo verificado (as listas se somam).
+  const arquivoNovas = path.join(pasta, PASTA_V11, 'intel-ultra-novas.json');
+  if (fs.existsSync(arquivoNovas)) {
+    const extra = JSON.parse(fs.readFileSync(arquivoNovas, 'utf8'));
+    const geracao = typeof extra.geracao === 'string' ? extra.geracao : 'intel-ultra';
+    const atual = verificados[geracao] ?? {};
+    verificados[geracao] = {
+      ...atual,
+      novasFontes: [
+        ...(atual.novasFontes ?? []),
+        ...(Array.isArray(extra.novasFontes) ? extra.novasFontes : []).map((n) => ({ ...n, v11: true })),
+      ],
+    };
+  }
   const arquivoAjustes = path.join(dir, 'ajustes.json');
   const ajustes = fs.existsSync(arquivoAjustes) ? JSON.parse(fs.readFileSync(arquivoAjustes, 'utf8')) : {};
   return { lotes: Array.isArray(completo.lotes) ? completo.lotes : [], verificados, ajustes };
@@ -414,9 +430,27 @@ function pontosIntel(cpu, campo, verificado, excluidas) {
       .map((o) => String(o.nota ?? ''))
       .join(' ');
     if (!novaFonteConta(n, doPar)) continue;
-    pontos.push({ valor: n.valor, veiculo: veiculoDaFonte(n.fonte, n.url) });
+    const veiculo = veiculoDaFonte(n.fonte, n.url);
+    // v1.1.0: a fonte nova do validador entra uma vez por métrica e só se o CPU ainda não tem ponto do
+    // validador (as fontes de antes continuam valendo como estavam).
+    if (n.v11 === true && veiculo === 'cpu-z-validator' && pontos.some((p) => p.veiculo === veiculo)) continue;
+    pontos.push({ valor: n.valor, veiculo });
   }
   return pontos;
+}
+
+/**
+ * v1.1.0 (AM5): o CPU-Z Validator (valid.x86.fr e valid.cpuid.com) é um veículo e entra com um ponto só
+ * por métrica: o primeiro da lista (o x86.fr, que vem antes). Os outros pontos ficam como estão.
+ */
+export function umPontoDoValidador(pontos) {
+  let visto = false;
+  return pontos.filter((p) => {
+    if (p.veiculo !== 'cpu-z-validator') return true;
+    if (visto) return false;
+    visto = true;
+    return true;
+  });
 }
 
 /**
@@ -487,6 +521,230 @@ export function intelDe(pesquisa) {
   return { cpus, igpus };
 }
 
+/* ------------------------------------------------------------------ */
+/* v1.1.0: AM5, fontes novas dos LGA1851, iGPUs AM5 e SSDs PCIe 5.0    */
+/* ------------------------------------------------------------------ */
+
+/** A pesquisa da 1.1.0 (`docs/pesquisa-base/v1.1/`). */
+const PASTA_V11 = 'v1.1';
+
+/** v1.1.0: modelo com pelo menos isto de envios no grupo "2 pentes" usa a própria mediana (iGPU de 2 CUs). */
+export const MIN_ENVIOS_PROPRIOS_2CU = 5;
+
+/**
+ * Lê a pesquisa da 1.1.0, ou null quando a pasta não existe (a mini pesquisa dos testes, o CI). A
+ * pesquisa Intel nova (`intel-ultra-novas.json`) entra pelo `lerPesquisaIntel`.
+ */
+export function lerPesquisaV11(pasta) {
+  const dir = path.join(pasta, PASTA_V11);
+  if (!fs.existsSync(path.join(dir, 'am5-fichas.json'))) return null;
+  const lerSe = (nome, padrao) => {
+    const arquivo = path.join(dir, `${nome}.json`);
+    return fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, 'utf8')) : padrao;
+  };
+  const fichas = lerSe('am5-fichas', {});
+  return {
+    fichas: Array.isArray(fichas.cpus) ? fichas.cpus : [],
+    cpuz: lerSe('am5-cpuz', []),
+    igpus: lerSe('igpus-v11', []),
+    discos: lerSe('discos-gen5', []),
+    ajustes: lerSe('ajustes', {}),
+  };
+}
+
+/** v1.1.0: o veículo de uma fonte do CPU-Z dos AM5 pela URL (o validador é um só: x86.fr e cpuid.com). */
+export function veiculoDaUrl(url) {
+  const host = /^https?:\/\/([^/]+)/i.exec(String(url ?? ''))?.[1]?.toLowerCase() ?? '';
+  if (/(^|\.)valid\.x86\.fr$|(^|\.)valid\.cpuid\.com$/.test(host)) return 'cpu-z-validator';
+  if (/(^|\.)lanoc\.org$/.test(host)) return 'lanoc';
+  return host.replace(/^www\./, '');
+}
+
+/**
+ * v1.1.0: os pontos que contam de uma métrica do CPU-Z de um AM5: só as fontes com papel "principal",
+ * versão 17.01.64 confirmada, valor positivo e fora das excluídas nos ajustes; o validador entra uma vez.
+ * O "valor" pré-calculado pela pesquisa não é usado.
+ */
+export function pontosAm5(modeloId, metrica, excluidas, usadas = new Set()) {
+  const pontos = [];
+  for (const f of metrica.fontes ?? []) {
+    if (f.papel !== 'principal') continue;
+    const chave = `${modeloId}|${metrica.id}|${f.url}`;
+    if (excluidas.has(chave)) {
+      usadas.add(chave);
+      continue;
+    }
+    if (numeroOuNull(f.valor) === null || f.valor <= 0) continue;
+    if (f.versaoConfirmada !== true) throw new Error(`${modeloId} ${metrica.id}: fonte principal sem a versão confirmada (${f.url}).`);
+    pontos.push({ valor: f.valor, veiculo: veiculoDaUrl(f.url), papel: f.papel });
+  }
+  return umPontoDoValidador(pontos);
+}
+
+/** Nome comparável (minúsculas, sem "AMD", "Processor", "(TM)", "16-Core" e espaços duplos). */
+function chaveDeNome(texto) {
+  return String(texto ?? '')
+    .toLowerCase()
+    .replace(/\(r\)|\(tm\)|[®™]/g, ' ')
+    .replace(/\b(amd|processor)\b/g, ' ')
+    .replace(/\b\d+-core\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * v1.1.0: os processadores AM5 (todos os de `am5-fichas.json` que a base ainda não tem: o 9950X3D e o
+ * 9950X3D2 são as âncoras e ficam como estão), com o CPU-Z de `am5-cpuz.json` recalculado das fontes.
+ */
+export function am5De(v11, existentes) {
+  const excluidas = new Set(
+    (v11.ajustes.fontesExcluidas ?? []).map((e) => `${e.modelo}|${e.metrica}|${e.url}`),
+  );
+  const usadas = new Set();
+  const jaNaBase = new Set();
+  for (const c of existentes) for (const n of [c.nome, ...c.apelidos]) jaNaBase.add(chaveDeNome(n));
+  const idsExistentes = new Set(existentes.map((c) => c.id));
+  const cpuzPorId = new Map(v11.cpuz.map((x) => [x.id, x]));
+  const cpus = [];
+  const pulados = [];
+  for (const f of v11.fichas) {
+    const nome = nomeLimpo(f.nome);
+    if (jaNaBase.has(chaveDeNome(f.nome)) || jaNaBase.has(chaveDeNome(nome))) {
+      pulados.push(nome);
+      continue;
+    }
+    const id = `amd-${slug(nome)}`;
+    if (idsExistentes.has(id)) throw new Error(`AM5 ${nome}: o id ${id} já existe na base.`);
+    idsExistentes.add(id);
+    const metricas = {};
+    const pesquisa = cpuzPorId.get(id);
+    for (const m of pesquisa?.metricas ?? []) {
+      const chave = METRICAS_CPU[m.id];
+      if (!chave) continue;
+      const metrica = metricaIntel(pontosAm5(id, m, excluidas, usadas));
+      if (metrica) metricas[chave] = metrica;
+    }
+    cpus.push({
+      id,
+      nome,
+      apelidos: unicos([f.nome.replace(/[®™]/g, '')]),
+      soquete: typeof f.soquete === 'string' ? f.soquete : 'AM5',
+      nucleos: numeroOuNull(f.nucleos) ?? 0,
+      threads: numeroOuNull(f.threads) ?? 0,
+      tjmaxC: numeroOuNull(f.tjmaxC) ?? undefined,
+      tdpW: numeroOuNull(f.tdpW) ?? undefined,
+      metricas: Object.fromEntries(Object.values(METRICAS_CPU).filter((k) => k in metricas).map((k) => [k, metricas[k]])),
+    });
+  }
+  // Toda pesquisa de CPU-Z tem a sua ficha, e toda exclusão achou a fonte.
+  const idsFichas = new Set(cpus.map((c) => c.id));
+  for (const x of v11.cpuz) if (!idsFichas.has(x.id)) throw new Error(`am5-cpuz.json: ${x.id} sem ficha (ou é âncora).`);
+  for (const chave of excluidas) if (!usadas.has(chave)) throw new Error(`ajustes.json: a fonte excluída ${chave} não existe.`);
+  return { cpus, pulados };
+}
+
+/** "123:1308:2026-11-30:…" → Map(envio → pontos). */
+function enviosDe(furmark) {
+  const mapa = new Map();
+  for (const t of Array.isArray(furmark?.envios) ? furmark.envios : []) {
+    const [id, pontos] = String(t).split(':');
+    const n = Number(pontos);
+    if (id && Number.isFinite(n) && n > 0) mapa.set(Number(id), n);
+  }
+  return mapa;
+}
+
+/** As pontuações de um grupo de envios (ids), menos os excluídos; null se algum id não tem pontuação. */
+function pontosDoGrupo(ids, envios, excluidos, item, usados) {
+  const valores = [];
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const chave = `${item}|${id}`;
+    if (excluidos.has(chave)) {
+      usados.add(chave);
+      continue;
+    }
+    const v = envios.get(Number(id));
+    if (v === undefined) throw new Error(`igpus-v11.json: ${item}, envio ${id} sem pontuação na lista.`);
+    valores.push(v);
+  }
+  return valores;
+}
+
+/**
+ * v1.1.0: as iGPUs AM5 de `igpus-v11.json`, como as AMD de hoje (uma por processador, com o grupo
+ * "2 pentes"). 2 CUs (Raphael e Granite Ridge): o modelo com 5+ envios usa a própria mediana; os outros,
+ * a mediana do device. Phoenix e Phoenix 2: só com envio do próprio modelo. Sem métrica: não entra.
+ * `cpus`: os processadores da base (o `cpu` da iGPU é o nome do processador da base).
+ */
+export function igpusAm5De(v11, cpus) {
+  const excluidos = new Set((v11.ajustes.enviosExcluidos ?? []).map((e) => `${e.item}|${e.envio}`));
+  const usados = new Set();
+  const porNome = new Map();
+  for (const c of cpus) for (const n of [c.nome, ...c.apelidos]) porNome.set(chaveDeNome(n), c);
+  const lista = [];
+  for (const x of v11.igpus) {
+    const e = x.extras ?? {};
+    if (e.soquete !== 'AM5') continue;
+    const cpuLido = cpuDaIgpu(e.cpu);
+    const cpu = porNome.get(chaveDeNome(cpuLido));
+    if (!cpu) throw new Error(`igpus-v11.json: ${x.id} sem processador na base (${cpuLido}).`);
+    const m = (x.metricas ?? []).find((y) => y.id === 'furmark2_gl_1080p') ?? {};
+    const envios = enviosDe(e.furmark);
+    const doisPentes = pontosDoGrupo(m.grupos?.doisPentes?.ids, envios, excluidos, x.id, usados);
+    const umPente = pontosDoGrupo(m.grupos?.umPente?.ids, envios, excluidos, x.id, usados);
+    // Sem exclusão, o recalculado tem de bater com o da pesquisa.
+    const daPesquisa = numeroOuNull(m.valor) ?? numeroOuNull(m.medianaProvisoria);
+    const semExclusao = ![...excluidos].some((k) => k.startsWith(`${x.id}|`));
+    if (semExclusao && doisPentes.length > 0 && daPesquisa !== null && medianaDe(doisPentes) !== daPesquisa) {
+      throw new Error(`igpus-v11.json: ${x.id}, mediana recalculada ${medianaDe(doisPentes)} ≠ ${daPesquisa}.`);
+    }
+    let furmark = null;
+    if (e.computeUnits === 2 && doisPentes.length < MIN_ENVIOS_PROPRIOS_2CU) {
+      const device = numeroOuNull(m.medianaGrupo?.valor);
+      const n = numeroOuNull(m.medianaGrupo?.n);
+      if (device !== null) furmark = semVazios({ valor: device, selo: 'estimativa', fontes: 1, amostra: n ?? undefined });
+    } else if (doisPentes.length > 0) {
+      furmark = { valor: medianaDe(doisPentes), selo: 'estimativa', fontes: 1, amostra: doisPentes.length };
+    }
+    if (!furmark) continue;
+    const gpu = String(x.modelo ?? '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+    lista.push(
+      semVazios({
+        id: x.id,
+        nome: `${gpu} (${cpu.nome})`,
+        apelidos: unicos([...nomesNoWindows(e.nomeNoWindows), typeof e.cpu === 'string' ? e.cpu : '']),
+        cpu: cpu.nome,
+        umPente: umPente.length > 0 ? medianaDe(umPente) : undefined,
+        // Os vídeos integrados AM5 (Raphael, Granite Ridge, Phoenix) são RDNA, não Vega (a bateria Blender
+        // diz "só placa dedicada" em vez de "Vega").
+        rdna: true,
+        metricas: { furmark },
+      }),
+    );
+  }
+  for (const chave of excluidos) if (!usados.has(chave)) throw new Error(`ajustes.json: o envio excluído ${chave} não existe.`);
+  return lista;
+}
+
+/**
+ * v1.1.0: FurMark das iGPUs LGA1851 de `igpus-v11.json`, só para a iGPU Intel que ainda não tem a
+ * métrica (as que já têm ficam como estão). Mediana dos envios, estimativa, amostra = envios.
+ */
+export function completarIgpusIntel(v11, igpus) {
+  const excluidos = new Set((v11.ajustes.enviosExcluidos ?? []).map((e) => `${e.item}|${e.envio}`));
+  const novas = new Map();
+  for (const x of v11.igpus) {
+    if (x.extras?.soquete !== 'LGA1851') continue;
+    const pontos = [...enviosDe(x.extras.furmark)].filter(([id]) => !excluidos.has(`${x.id}|${id}`)).map(([, v]) => v);
+    if (pontos.length > 0) novas.set(x.id, { valor: medianaDe(pontos), selo: 'estimativa', fontes: 1, amostra: pontos.length });
+  }
+  return igpus.map((i) => {
+    const nova = novas.get(i.id);
+    if (!nova || i.metricas.furmark) return i;
+    return { ...i, metricas: { ...i.metricas, furmark: nova } };
+  });
+}
+
 const CLASSES_SATA = { 'classe-sata-ssd': 'sata', 'classe-hd-7200': 'hd_7200', 'classe-hd-5400': 'hd_5400' };
 const NOME_CLASSE = {
   nvme_gen3: 'Classe NVMe Gen3',
@@ -503,7 +761,18 @@ function tipoDaClasse(classe) {
   return 'HD';
 }
 
-function discosDe(pesquisa, complementos) {
+/**
+ * v1.1.0: os códigos de modelo escritos no texto da pesquisa ("MZ-VAP2T0BW (ssd-tester)",
+ * "CT2000P510SSD8 na ficha; … CT2000P510SSD5") → ["MZ-VAP2T0BW"], ["CT2000P510SSD8", "CT2000P510SSD5"].
+ */
+export function codigosDoDisco(texto) {
+  if (typeof texto !== 'string') return [];
+  return [...texto.matchAll(/(?<![\w/-])[A-Z0-9][A-Z0-9/-]{5,}(?![\w/-])/g)]
+    .map((m) => m[0])
+    .filter((t) => /\d/.test(t) && /[A-Z]/.test(t));
+}
+
+function discosDe(pesquisa, complementos, nvmeExtra = []) {
   const apelidosDisco = complementos.apelidosDisco ?? {};
   const sata = pesquisa['discos-sata'];
   // Classe de cada disco SATA: pelos membros das linhas "Classe …"; senão pela interface.
@@ -514,7 +783,7 @@ function discosDe(pesquisa, complementos) {
     for (const membro of x.extras?.membros ?? []) classeDoMembro[membro] = classe;
   }
   const lista = [];
-  for (const x of [...pesquisa['discos-nvme'], ...sata]) {
+  for (const x of [...pesquisa['discos-nvme'], ...nvmeExtra, ...sata]) {
     const e = x.extras ?? {};
     const ehClasse = String(e.tipo ?? '').toLowerCase() === 'classe';
     let classe;
@@ -535,6 +804,9 @@ function discosDe(pesquisa, complementos) {
           : unicos([
               typeof e.sku === 'string' ? e.sku : '',
               ...(Array.isArray(apelidosDisco[x.id]) ? apelidosDisco[x.id] : []),
+              // v1.1.0 (discos-gen5.json): o código do modelo vem no texto, e o nome no Windows quando lido.
+              ...codigosDoDisco(e.codigoModelo),
+              typeof e.modeloWindows === 'string' ? e.modeloWindows : '',
             ]),
         tipo: tipoDaClasse(classe),
         classe,
@@ -574,10 +846,11 @@ export function gerarBase(pasta) {
   const pesquisa = Object.fromEntries(ARQUIVOS.map((nome) => [nome, ler(pasta, nome)]));
   const complementos = ler(pasta, 'complementos');
 
+  const v11 = lerPesquisaV11(pasta);
   const cpus = cpusDe(pesquisa, complementos);
   const gpus = gpusDe(pesquisa, complementos, lerEnvios(pasta));
   const igpus = igpusDe(pesquisa);
-  const discos = discosDe(pesquisa, complementos);
+  const discos = discosDe(pesquisa, complementos, v11 ? v11.discos : []);
 
   // Conferência pedida pelo spec: nenhum single com unidade de multi entrou.
   for (const x of pesquisa.threadripper) {
@@ -626,14 +899,36 @@ export function gerarBase(pasta) {
   const intel = lerPesquisaIntel(pasta);
   const daIntel = intel ? intelDe(intel) : { cpus: [], igpus: [] };
 
-  return {
+  // v1.1.0: os AM5 (todos, com ou sem CPU-Z, menos as âncoras, que ficam como estão) e as iGPUs deles; o
+  // FurMark das iGPUs LGA1851 que ainda não tinham. As âncoras acima já saíram (não mudam).
+  let am5 = [];
+  let igpusAm5 = [];
+  let igpusIntel = daIntel.igpus;
+  if (v11) {
+    am5 = am5De(v11, cpusComMetrica).cpus;
+    igpusAm5 = igpusAm5De(v11, [...cpusComMetrica, ...am5]);
+    am5 = am5.map((c) => {
+      const igpu = igpusAm5.find((i) => i.cpu === c.nome);
+      if (!igpu) return semVazios(c);
+      const { metricas, ...resto } = c;
+      return semVazios({ ...resto, igpuId: igpu.id, metricas });
+    });
+    igpusIntel = completarIgpusIntel(v11, daIntel.igpus);
+  }
+
+  const base = {
     versao: VERSAO_BASE,
     ancoras,
-    cpus: [...cpusComMetrica, ...daIntel.cpus].sort(porId),
+    cpus: [...cpusComMetrica, ...daIntel.cpus, ...am5].sort(porId),
     gpus: gpus.filter(temMetrica).sort(porId),
-    igpus: [...igpusComMetrica, ...daIntel.igpus].sort(porId),
+    igpus: [...igpusComMetrica, ...igpusIntel, ...igpusAm5].sort(porId),
     discos: discos.filter((d) => d.classeMedia || temMetrica(d)).sort(porId),
   };
+  // Ids únicos na base inteira (o app procura peça pelo id).
+  const ids = [base.cpus, base.gpus, base.igpus, base.discos].flatMap((l) => l.map((p) => p.id));
+  const repetido = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (repetido) throw new Error(`Id repetido na base: ${repetido}.`);
+  return base;
 }
 
 /** O texto do arquivo (JSON com 1 espaço de recuo e quebra de linha no fim). */

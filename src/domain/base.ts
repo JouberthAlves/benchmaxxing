@@ -39,8 +39,9 @@ interface PecaBaseComum<M extends IdMetrica> {
 }
 
 /**
- * v1.0.0: um processador da base. Os Ryzen só entram com CPU-Z; os Intel entram todos (as métricas podem
- * faltar: sem `cpuzSingle`/`cpuzMulti`, a nota usa só o que a rodada mediu e a linha "vs média" some).
+ * v1.0.0: um processador da base. Os Ryzen AM4 só entram com CPU-Z; os Intel e (v1.1.0) os AM5 entram
+ * todos (as métricas podem faltar: sem `cpuzSingle`/`cpuzMulti`, a nota usa só o que a rodada mediu e a
+ * linha "vs média" some).
  */
 export interface PecaBaseCpu extends PecaBaseComum<IdMetricaCpu> {
   /** "AM4", "AM5", "LGA1700", "LGA1151 v2"…; vazio quando a ficha não diz; "FCBGA…" = soldado na placa. */
@@ -51,7 +52,10 @@ export interface PecaBaseCpu extends PecaBaseComum<IdMetricaCpu> {
   tjmaxC?: number;
   /** TDP oficial, em W. */
   tdpW?: number;
-  /** A iGPU da base deste CPU: nos Ryzen, quando ela tem medição; nos Intel (v1.0.0), sempre que o CPU tem iGPU. */
+  /**
+   * A iGPU da base deste CPU: nos Ryzen, quando ela tem medição (v1.1.0: os 2 AM5 de topo ficam sem, como
+   * estavam; a iGPU deles vem pelo nome); nos Intel (v1.0.0), sempre que o CPU tem iGPU.
+   */
   igpuId?: string;
   threadripper?: true;
 }
@@ -77,6 +81,8 @@ export interface PecaBaseIgpu extends PecaBaseComum<IdMetricaGpu> {
   cpu: string;
   /** Mediana do grupo de 1 pente (a métrica `furmark` é a do grupo de 2 pentes). */
   umPente?: number;
+  /** v1.1.0: vídeo integrado RDNA (os AM5: Raphael, Granite Ridge, Phoenix), não Vega. */
+  rdna?: true;
 }
 
 export type TipoDiscoBase = 'NVMe' | 'SATA SSD' | 'HD';
@@ -194,7 +200,9 @@ function ehGpu(v: unknown): v is PecaBaseGpu {
 }
 
 function ehIgpu(v: unknown): v is PecaBaseIgpu {
-  return ehComum(v, METRICAS_GPU) && ehTexto(v.cpu) && ehOpcional(v.umPente, ehPositivo);
+  return (
+    ehComum(v, METRICAS_GPU) && ehTexto(v.cpu) && ehOpcional(v.umPente, ehPositivo) && (v.rdna === undefined || v.rdna === true)
+  );
 }
 
 function ehDisco(v: unknown): v is PecaBaseDisco {

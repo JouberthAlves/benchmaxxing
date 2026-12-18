@@ -2320,3 +2320,45 @@ processador, linhas do chipset. Fatores propostos (agente), com o par AMD de ref
 - `npm run typecheck`, `lint`, `test` e `build` na nuvem (Linux). 23 testes do `electron/` só passam no Windows (caminhos
   com `\`); falham igual no `main` e ficam de fora da conta aqui.
 - Sem computer use: o usuário confere no PC dele (lista no PR).
+
+## Código (2026-12-18)
+Feito na nuvem (Linux), sem computer use. Números finais da base (`VERSAO_BASE` = `2026-12-18`, `base.json` com
+379 kB): 523 processadores (eram 430), 322 vídeos integrados (eram 281), 90 discos (eram 71); as âncoras não mudaram.
+- **Gerador (`scripts/gerar-base.mjs`):** lê `docs/pesquisa-base/v1.1/` (`lerPesquisaV11`) e o arquivo de ajustes
+  novo, `docs/pesquisa-base/v1.1/ajustes.json` (`fontesExcluidas`: as 6 fontes da LanOC do 8700G, 8600G e 9800X3D;
+  `enviosExcluidos`: o envio 3449083 do 8600G). O gerador falha se uma exclusão não acha a fonte ou o envio, se uma
+  mediana de iGPU recalculada (sem exclusão) não bate com a da pesquisa, se um id se repete ou se uma pesquisa de
+  CPU-Z AM5 não tem ficha. Continua determinístico (teste).
+- **AM5 (`am5De`):** os 95 da ficha menos os 2 que a base já tinha (9950X3D e 9950X3D2, as âncoras, iguais): 93
+  novos, ids `amd-ryzen-…`, apelido = nome oficial da AMD. 21 com single e multi, 7 só com multi, 65 sem CPU-Z. A
+  métrica é recalculada das fontes: só papel "principal", versão confirmada, fora das excluídas; o validador
+  (x86.fr e cpuid.com) é um veículo e entra uma vez; selo por `metricaIntel`. Todos ficaram com fonte única.
+- **LGA1851:** as `novasFontes` de `intel-ultra-novas.json` somam às do verificado do lote (17 contam). A fonte nova
+  do validador entra uma vez por métrica e só onde o CPU ainda não tinha ponto do validador, então os Intel de
+  antes da 1.1.0 (amostra 3 do validador nos de 6ª/7ª geração) não mudam. 12 dos 24 LGA1851 com CPU-Z (eram 6), 8
+  com single e multi (eram 6); 72 Intel com CPU-Z no total (eram 66). Os que ganharam número pela primeira vez: 265K
+  e 265F (os dois), 285, 265, 230F e 225 (só multi). A spec dizia "11 dos 18": o número certo é 6 processadores (8
+  métricas).
+- **Vídeo integrado (`igpusAm5De`, `completarIgpusIntel`):** 41 AM5 com FurMark (36 de 2 CUs, 5 Phoenix: 8700G
+  1557, 8600G 1248 com 5 envios, 8500G 1168, 8500GE 1094,5, 8300GE 973). 2 CUs: 9800X3D, 7800X3D, 7600X, 9700X e
+  7700 com a própria mediana; os outros 31 com a do device (566,5 Raphael, amostra 46; 569 Granite Ridge, amostra
+  29). Phoenix sem envio próprio (PRO 8600G, 8300G, PRO 8500GE, PRO 8300G) fica sem iGPU, como as AMD de hoje. As
+  iGPUs AM5 ligam ao processador pelo `igpuId`; as dos 2 de topo entram, mas o item de topo fica sem `igpuId` (como
+  estava) e a iGPU vem pelo nome (`acharIgpu`). Campo novo `rdna: true` nas iGPUs AM5: na bateria Blender elas ficam
+  "só placa dedicada" em vez de "Vega" (`textoIgpuDaBase` e `gerar-base-blender.mjs`; o `blender.json` não muda).
+  Intel: só o 285K ganhou FurMark (1523, amostra 1); 135 iGPUs com FurMark (eram 93).
+- **SSDs:** os 19 de `discos-gen5.json` entram pelo caminho dos NVMe (`metricaDaPesquisa`), com o código do modelo
+  tirado do texto (`codigosDoDisco`) e o nome no Windows quando a pesquisa tem. 23 discos PCIe 5.0 (eram 4); a
+  `classe-nvme-gen5` não mudou.
+- **Placa-mãe (`src/domain/nota.ts`):** `Chipset` = `ChipsetAmd | ChipsetIntel`; `CHIPSETS` ganha `marca` e os 31
+  Intel na ordem da spec, com frases só com fato de `chipsets-intel.json` (linhas e PCIe do chipset, PCIe da placa
+  de vídeo e do M.2 ligado ao processador, overclock). Regex com os nomes Intel e as letras de formato coladas (M,
+  I, E, P, X, A, D, N, CM). `notaPlaca(placa, { processador })`: chipset da outra marca = sem-dado
+  (`TEXTO_CHIPSET_OUTRA_MARCA`); W/Q = sem-dado (`TEXTO_CHIPSET_SEM_NOTA`, `chipsetSemNotaDaPlaca`); sem marca
+  conhecida do processador, vale a tabela inteira. `marcaDoProcessador` (Intel, AMD ou null). Saiu o
+  `TEXTO_PLACA_INTEL` de todos os lugares. Meu PC e boas-vindas: Select só com os chipsets da marca do processador
+  (sem processador: AMD), também nos PCs Intel (`textoDaPlaca` em `pecas.ts`); a aba Nota mostra a tabela agrupada
+  por marca. Builds e builds Blender não mudam.
+- Versão 1.1.0 no `package.json`, no `package-lock.json`, no `CHANGELOG.md` e no Roteiro do `README.md`.
+- Testes novos em `src/domain/v110.test.ts`; contagens atualizadas em `intel.test.ts`, `base.test.ts` e nos testes
+  da base Blender.
