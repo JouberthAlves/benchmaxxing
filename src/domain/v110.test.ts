@@ -21,15 +21,21 @@ import {
 import { acharCpu, acharIgpu, BASE, classeDoDisco, cpuPorId, discoPorId, igpuPorId, type PecaBaseCpu } from './base';
 import { BUILDS, DEFS_BUILDS } from './builds';
 import {
+  avisoNotaIncompleta,
   CHIPSETS,
   chipsetDaPlaca,
+  chipsetParaOSelect,
   chipsetSemNotaDaPlaca,
   chipsetsDaMarca,
+  gruposDoSelectDeChipset,
   linhaDoChipset,
   notaPlaca,
   notasDoPc,
+  TEXTO_CHIPSET_FORA_DA_TABELA,
   TEXTO_CHIPSET_OUTRA_MARCA,
   TEXTO_CHIPSET_SEM_NOTA,
+  TEXTO_SEM_CHIPSET,
+  textoDoChipsetSemNota,
 } from './nota';
 import { textoDaPlaca } from './pecas';
 import { specsExemplo } from '../data/exemplo';
@@ -504,7 +510,7 @@ describe('v1.1.0: chipsets Intel', () => {
   });
 
   it('sem falso positivo: o número dentro de outro código não é chipset; W/Q ficam fora da tabela', () => {
-    for (const nome of ['ABH510', 'H5100', 'XB4600', 'TH510M', 'HP 8767', 'MSI MS-7D25', 'Dell 0K240Y', 'Lenovo 3102', 'Z3901', 'B760MX4']) {
+    for (const nome of ['ABH510', 'H5100', 'XB4600', 'TH510M', 'HP 8767', 'MSI MS-7D25', 'Dell 0K240Y', 'Lenovo 3102', 'Z3901']) {
       expect(chipsetDaPlaca(placa(nome)), nome).toBeNull();
     }
     expect(chipsetDaPlaca(placa('ASUS Pro WS W680-ACE'))).toBeNull();
@@ -570,5 +576,108 @@ describe('v1.1.0: chipsets Intel', () => {
   it('as builds continuam válidas (chipsets AMD da tabela, placa com nota)', () => {
     expect(BUILDS).toHaveLength(DEFS_BUILDS.length);
     for (const b of DEFS_BUILDS) expect(linhaDoChipset(b.placa.chipset)?.marca, b.id).toBe('AMD');
+  });
+});
+
+describe('v1.1.0, revisão: placa-mãe', () => {
+  it('formatos MX, MT, TM e D4 colados no chipset (Biostar, ASRock, ASRock Rack)', () => {
+    const casos: [string, string][] = [
+      ['BIOSTAR B760MX2-E D4', 'B760'],
+      ['B760MX4', 'B760'],
+      ['BIOSTAR B760MT-E', 'B760'],
+      ['ASRock H610TM-ITX', 'H610'],
+      ['ASRock Rack X570D4U-2L2T', 'X570'],
+      ['BIOSTAR B550MX/E PRO', 'B550'],
+    ];
+    for (const [nome, chipset] of casos) expect(chipsetDaPlaca(placa(nome)), nome).toBe(chipset);
+    expect(chipsetDaPlaca(placa('ASRock Rack W680D4U-1L'))).toBeNull();
+    expect(chipsetSemNotaDaPlaca(placa('ASRock Rack W680D4U-1L'))).toBe('W680');
+    expect(notaPlaca(placa('ASRock Rack W680D4U-1L'), { processador: 'Intel' })).toMatchObject({
+      selo: 'sem-dado',
+      explicacao: TEXTO_CHIPSET_SEM_NOTA,
+    });
+  });
+
+  it('sem falso positivo nos nomes comuns e nos códigos', () => {
+    const casos: [string, string | null][] = [
+      ['ROG STRIX B550-F', 'B550'],
+      ['PRIME Z790-P WIFI', 'Z790'],
+      ['TUF GAMING B650-PLUS', 'B650'],
+      ['H310CM-HDV', 'H310'],
+      ['MS-7C96', null],
+      ['ABH510', null],
+      ['Z3901', null],
+    ];
+    for (const [nome, chipset] of casos) {
+      expect(chipsetDaPlaca(placa(nome)), nome).toBe(chipset);
+      expect(chipsetSemNotaDaPlaca(placa(nome)), nome).toBeNull();
+    }
+  });
+
+  it('chipsets Intel conhecidos fora da tabela ficam sem nota, com texto que diz que não têm nota', () => {
+    const estacao: [string, string][] = [
+      ['ASUS WS C246 PRO', 'C246'],
+      ['Supermicro C232', 'C232'],
+      ['ASRock C246M WS', 'C246'],
+    ];
+    const fora: [string, string][] = [
+      ['ASUS PRIME X299-A II', 'X299'],
+      ['ASUS X99-A', 'X99'],
+      ['ASUS Z97-A', 'Z97'],
+      ['MSI H97 GAMING 3', 'H97'],
+      ['Gigabyte GA-H81M-S2H', 'H81'],
+      ['ASUS B85M-G', 'B85'],
+      ['Gigabyte Z87X-UD3H', 'Z87'],
+      ['ASRock H87 Pro4', 'H87'],
+      ['Intel DQ87PG Q87', 'Q87'],
+    ];
+    for (const [nome, chipset] of [...estacao, ...fora]) {
+      expect(chipsetDaPlaca(placa(nome)), nome).toBeNull();
+      expect(chipsetSemNotaDaPlaca(placa(nome)), nome).toBe(chipset);
+      const n = notaPlaca(placa(nome), { processador: 'Intel' });
+      expect(n.selo, nome).toBe('sem-dado');
+      expect(n.explicacao, nome).not.toBe(TEXTO_SEM_CHIPSET);
+    }
+    for (const [nome] of estacao) expect(notaPlaca(placa(nome), { processador: 'Intel' }).explicacao, nome).toBe(TEXTO_CHIPSET_SEM_NOTA);
+    expect(textoDoChipsetSemNota('X299')).toBe(TEXTO_CHIPSET_FORA_DA_TABELA);
+    expect(textoDoChipsetSemNota('Z97')).toBe(TEXTO_CHIPSET_FORA_DA_TABELA);
+    expect(textoDoChipsetSemNota('Q87')).toBe(TEXTO_CHIPSET_SEM_NOTA);
+    expect(TEXTO_CHIPSET_FORA_DA_TABELA).toContain('não tem nota');
+    expect(notaPlaca(placa('ASUS Z97-A'), { processador: 'Intel' }).explicacao).toBe(TEXTO_CHIPSET_FORA_DA_TABELA);
+    expect(textoDaPlaca(placa('ASUS PRIME X299-A II'), 'Intel', 'falta')).toEqual({
+      texto: `Chipset X299. ${TEXTO_CHIPSET_FORA_DA_TABELA}`,
+      escolher: false,
+    });
+    const pc = { ...specsExemplo, cpu: { tipo: 'cpu' as const, nome: 'Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz', detalhes: {} }, placa: placa('ASUS Z97-A') };
+    expect(avisoNotaIncompleta(notasDoPc(pc, {}, { build: true }))).toContain('esse chipset não tem nota');
+  });
+
+  it('chipset salvo da outra marca perde para o do nome quando o nome é da marca do processador', () => {
+    expect(chipsetDaPlaca(placa('PRIME B460M-A', 'B550'), 'Intel')).toBe('B460');
+    expect(chipsetDaPlaca(placa('MSI B550M-A PRO', 'Z790'), 'AMD')).toBe('B550');
+    // Sem marca, ou com o salvo da marca certa, ou com o nome que não diz: vale o salvo.
+    expect(chipsetDaPlaca(placa('PRIME B460M-A', 'B550'))).toBe('B550');
+    expect(chipsetDaPlaca(placa('PRIME B460M-A', 'B560'), 'Intel')).toBe('B560');
+    expect(chipsetDaPlaca(placa('Dell 0K240Y', 'B550'), 'Intel')).toBe('B550');
+    expect(chipsetDaPlaca(placa('ASUS ROG STRIX B550-F', 'X570'), 'Intel')).toBe('X570');
+    expect(notaPlaca(placa('PRIME B460M-A', 'B550'), { processador: 'Intel' })).toMatchObject({ selo: 'medida', nota: 5200 });
+    expect(textoDaPlaca(placa('PRIME B460M-A', 'B550'), 'Intel', 'falta')).toEqual({ texto: 'Chipset B460', escolher: false });
+  });
+
+  it('o Select de chipset: só a marca do processador; sem marca, as duas (AMD primeiro) e o salvo fica', () => {
+    expect(gruposDoSelectDeChipset('Intel').map((g) => g.marca)).toEqual(['Intel']);
+    expect(gruposDoSelectDeChipset('AMD').map((g) => g.marca)).toEqual(['AMD']);
+    const duas = gruposDoSelectDeChipset(null);
+    expect(duas.map((g) => g.marca)).toEqual(['AMD', 'Intel']);
+    expect(duas[0]?.chipsets).toEqual(chipsetsDaMarca('AMD'));
+    expect(duas[1]?.chipsets).toEqual(chipsetsDaMarca('Intel'));
+    expect(duas.flatMap((g) => g.chipsets)).toHaveLength(CHIPSETS.length);
+    // O chipset salvo: sem marca, nunca descartado; com marca, só o da marca.
+    expect(chipsetParaOSelect('Z790', null)).toBe('Z790');
+    expect(chipsetParaOSelect('B550', null)).toBe('B550');
+    expect(chipsetParaOSelect('Z790', 'Intel')).toBe('Z790');
+    expect(chipsetParaOSelect('Z790', 'AMD')).toBeNull();
+    expect(chipsetParaOSelect('W680', null)).toBeNull();
+    expect(chipsetParaOSelect(null, null)).toBeNull();
   });
 });

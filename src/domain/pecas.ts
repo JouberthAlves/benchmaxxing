@@ -16,7 +16,7 @@ import {
   type PecaDaBase,
 } from './base';
 import { fmt, lerNumero } from './formato';
-import { chipsetDaPlaca, chipsetSemNotaDaPlaca, linhaDoChipset, TEXTO_CHIPSET_SEM_NOTA, vramDaPeca, type MarcaChipset } from './nota';
+import { chipsetDaPlaca, chipsetSemNotaDaPlaca, linhaDoChipset, textoDoChipsetSemNota, vramDaPeca, type MarcaChipset } from './nota';
 import type { Armazenamento, Peca, Specs, SpecsPerfil, TipoDdr } from './tipos';
 
 export { SUFIXOS_DE_LINHA };
@@ -156,8 +156,9 @@ export function placaRelida(lida: Peca | null, atual: Peca | null): Peca | null 
 }
 
 /**
- * v1.1.0: a linha da placa-mãe no Meu PC e na boas-vindas: "Chipset B760"; o chipset W/Q (sem nota); o
- * chipset da outra marca (não combina com o processador); ou `semChipset` quando o nome não diz.
+ * v1.1.0: a linha da placa-mãe no Meu PC e na boas-vindas: "Chipset B760"; o chipset sem nota (W, Q, C,
+ * X299, Z97…); o chipset da outra marca (não combina com o processador); ou `semChipset` quando o nome
+ * não diz.
  * `escolher`: o Select de chipset aparece (o chipset falta ou é da outra marca).
  */
 export function textoDaPlaca(
@@ -165,7 +166,7 @@ export function textoDaPlaca(
   marca: MarcaChipset | null,
   semChipset: string,
 ): { texto: string; escolher: boolean } {
-  const linha = linhaDoChipset(chipsetDaPlaca(placa));
+  const linha = linhaDoChipset(chipsetDaPlaca(placa, marca));
   if (linha && marca && linha.marca !== marca) {
     return {
       texto: `Chipset ${linha.chipset}, de placa ${linha.marca}: não combina com o processador ${marca}. Escolha o chipset certo.`,
@@ -174,7 +175,7 @@ export function textoDaPlaca(
   }
   if (linha) return { texto: `Chipset ${linha.chipset}`, escolher: false };
   const semNota = chipsetSemNotaDaPlaca(placa);
-  if (semNota) return { texto: `Chipset ${semNota}. ${TEXTO_CHIPSET_SEM_NOTA}`, escolher: false };
+  if (semNota) return { texto: `Chipset ${semNota}. ${textoDoChipsetSemNota(semNota)}`, escolher: false };
   return { texto: semChipset, escolher: true };
 }
 

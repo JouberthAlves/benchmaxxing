@@ -409,10 +409,15 @@ describe('v1.1.0: placa-mãe num PC Intel', () => {
   });
 
   it('chipset AMD num PC Intel (e Intel num PC AMD) fica sem nota, com o texto da outra marca', () => {
-    for (const p of [placa('MSI B550M-A PRO'), placa('PRIME B460M-A', 'B550')]) {
+    for (const p of [placa('MSI B550M-A PRO'), placa('Dell 0K240Y', 'B550')]) {
       const n = notaDaPlaca('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz', p);
       expect(n).toMatchObject({ selo: 'sem-dado', explicacao: TEXTO_CHIPSET_OUTRA_MARCA, nota: 0 });
     }
+    // O nome diz um chipset da marca do processador: ele vale no lugar do salvo da outra marca.
+    expect(notaDaPlaca('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz', placa('PRIME B460M-A', 'B550'))).toMatchObject({
+      selo: 'medida',
+      nota: 5200,
+    });
     expect(notaDaPlaca('AMD Ryzen 7 5700X 8-Core Processor', placa('ASUS PRIME Z790-P'))).toMatchObject({
       selo: 'sem-dado',
       explicacao: TEXTO_CHIPSET_OUTRA_MARCA,

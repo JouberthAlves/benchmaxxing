@@ -132,6 +132,21 @@ describe('montarRelatorio', () => {
     expect(rel.pc.some((p) => p.includes(' W '))).toBe(false);
   });
 
+  it('v1.1.0: chipset da outra marca diz que não combina com o processador (como o Meu PC)', () => {
+    const intelComB550: SpecsPerfil = {
+      ...specsExemplo,
+      cpu: { tipo: 'cpu', nome: 'Intel(R) Core(TM) i7-14700K', detalhes: {} },
+      placa: { tipo: 'placa', nome: 'MSI B550M-A PRO', detalhes: {} },
+    };
+    const rel = relatorioDe('r2', rodadasExemplo.map((r) => ({ ...r, pecas: intelComB550 })));
+    const placa = rel.pecas.find((p) => p.tipo === 'placa');
+    expect(placa?.nota).toBeNull();
+    expect(placa?.medido).toBe('chipset B550, de placa AMD: não combina com o processador Intel');
+    // Com a marca certa, o texto de sempre.
+    const daMarca = relatorioDe('r2').pecas.find((p) => p.tipo === 'placa');
+    expect(daMarca?.medido).toMatch(/^chipset [A-Z0-9]+$/);
+  });
+
   it('detalhe que termina em ponto não vira "..": nem no resumo nem antes do "; "', () => {
     const [r1, r2] = rodadasExemplo as [Rodada, Rodada];
     const comPonto: Rodada = {

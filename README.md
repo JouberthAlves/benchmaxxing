@@ -69,7 +69,7 @@ Plataformas novas: **AM5** do lado da AMD (Ryzen 7000, 8000 e 9000) e **LGA1851*
 
 | Versão | O que entra | Situação |
 |---|---|---|
-| 1.1.0 | **Peças AM5 e Intel atuais na base.** Processadores AM5 (hoje a base só tem o 9950X3D e o 9950X3D2) e LGA1851 (hoje só 6 dos 24 têm CPU-Z), com os vídeos integrados. Os chipsets Intel ganham nota na placa-mãe: os da LGA1851 (Z890, B860 e H810) e os das plataformas mais antigas que a base já tem (LGA1700, LGA1200, LGA1151); os chipsets AM5 já têm. Mais SSDs PCIe 5.0 na base (hoje são 5), o tipo de M.2 das placas AM5 e LGA1851. | Feita, aguardando release |
+| 1.1.0 | **Peças AM5 e Intel atuais na base.** Processadores AM5 (hoje a base só tem o 9950X3D e o 9950X3D2) e LGA1851 (hoje só 6 dos 24 têm CPU-Z), com os vídeos integrados. Os chipsets Intel ganham nota na placa-mãe: os da LGA1851 (Z890, B860 e H810) e os das plataformas mais antigas que a base já tem (LGA1700, LGA1200, LGA1151); os chipsets AM5 já têm. Mais SSDs PCIe 5.0 na base (antes eram 4, agora são 23), que é o tipo de M.2 das placas AM5 e LGA1851. | Feita, aguardando release |
 | 1.2.0 | **Detecção de PCs AM5 e Intel.** O app lê do PC o processador, a placa com o chipset e a memória DDR5 com a velocidade, e casa cada peça com a base em vez de pedir uma parecida. | Planejada |
 | 1.3.0 | **Builds AM5 e Intel no Ranking.** Builds montadas com Ryzen AM5 e com Core Ultra LGA1851, com DDR5, ao lado das de hoje (13 AM4 com DDR4, 2 AM5 no topo e a Threadripper). | Planejada |
 | 1.4.0 | **MCP local, só de leitura:** resumo do PC, rodadas, comparar e peças compatíveis da base, com o botão "Ligar ao Claude". Quem tem Claude não precisa de chave de API. | Aprovada, ordem a confirmar |

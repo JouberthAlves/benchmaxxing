@@ -39,8 +39,9 @@ const ONZE_GERACAO = /-11\d{3}/;
 
 /**
  * v1.0.0: no LGA1200 a 10ª geração (Comet Lake) vai em placa H410/B460, onde a 11ª (Rocket Lake) não liga;
- * a base não sabe o chipset Intel, então o motivo do candidato de 11ª avisa. O contrário (10ª numa placa
- * 500) vale.
+ * o motivo do candidato de 11ª avisa. A v1.1.0 conhece os chipsets Intel na nota da placa-mãe, mas o
+ * candidato não olha a placa do PC (ela pode estar sem chipset), então o aviso continua para todo
+ * candidato de 11ª de quem tem 10ª. O contrário (10ª numa placa 500) vale.
  */
 export const AVISO_ONZE_EM_PLACA_400 = 'A 11ª geração não liga em placa H410/B460; Z490/H470 precisam de BIOS atualizada.';
 

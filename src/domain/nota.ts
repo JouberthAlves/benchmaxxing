@@ -77,9 +77,12 @@ export const TEXTO_SEM_CHIPSET = 'Escolha o chipset da placa no Meu PC';
 /** v1.1.0: o chipset da placa é da outra marca (AMD num PC Intel, Intel num PC AMD). */
 export const TEXTO_CHIPSET_OUTRA_MARCA =
   'O chipset da placa não é da marca do processador (AMD vai com AMD, Intel com Intel): escolha o chipset certo no Meu PC.';
-/** v1.1.0: chipset Intel de estação de trabalho ou corporativo (W880, W680, Q370…): fica sem nota. */
+/** v1.1.0: chipset Intel de estação de trabalho ou corporativo (W880, W680, Q370, C246…): fica sem nota. */
 export const TEXTO_CHIPSET_SEM_NOTA =
-  'Chipset de estação de trabalho ou corporativo (W ou Q): a nota da placa-mãe não cobre esses chipsets.';
+  'Chipset de estação de trabalho ou corporativo (W, Q ou C): a nota da placa-mãe não cobre esses chipsets.';
+/** v1.1.0: chipset Intel conhecido fora da tabela (X299, X99, LGA1150 e anteriores: Z97, H81, B85…): sem nota. */
+export const TEXTO_CHIPSET_FORA_DA_TABELA =
+  'Esse chipset não tem nota: a nota da placa-mãe cobre os chipsets Intel da LGA1151 em diante, sem o X299 e o X99.';
 export const TEXTO_SEM_FONTE = 'Informe a fonte no Meu PC';
 export const AVISO_PECAS_ANTIGAS = 'Peças do perfil atual (esta rodada é de antes da 0.9.0)';
 /** v0.9.1: o `title` da linha "entre iguais" da GPU. */
@@ -1001,6 +1004,26 @@ export function chipsetsDaMarca(marca: MarcaChipset): readonly LinhaChipset[] {
   return CHIPSETS.filter((c) => c.marca === marca);
 }
 
+/**
+ * v1.1.0: os grupos do Select de chipset (Meu PC e boas-vindas): só os da marca do processador; sem marca
+ * conhecida, as duas, AMD primeiro.
+ */
+export function gruposDoSelectDeChipset(
+  marca: MarcaChipset | null | undefined,
+): { marca: MarcaChipset; chipsets: readonly LinhaChipset[] }[] {
+  const marcas: readonly MarcaChipset[] = marca ? [marca] : ['AMD', 'Intel'];
+  return marcas.map((m) => ({ marca: m, chipsets: chipsetsDaMarca(m) }));
+}
+
+/**
+ * v1.1.0: o chipset que o Select da placa aceita: um da tabela e da marca do processador; sem marca
+ * conhecida, qualquer um da tabela (o salvo nunca é descartado). Fora disso, null.
+ */
+export function chipsetParaOSelect(chipset: string | null | undefined, marca: MarcaChipset | null | undefined): Chipset | null {
+  const linha = linhaDoChipset(chipset);
+  return linha && (!marca || linha.marca === marca) ? linha.chipset : null;
+}
+
 /** A linha da tabela do chipset, ou undefined. */
 export function linhaDoChipset(chipset: Chipset | string | null | undefined): LinhaChipset | undefined {
   return chipset ? CHIPSETS.find((c) => c.chipset === chipset) : undefined;
@@ -1019,43 +1042,82 @@ export function chipsetDoTexto(texto: string): Chipset | null {
 }
 
 /**
+ * As letras de formato coladas no chipset: "M" (micro-ATX), "I" (ITX), "CM", "MX2"/"MX4", "MT" e "TM"
+ * (Biostar e ASRock: "B760MX2-E D4", "B760MT-E", "H610TM-ITX") e "D4…" das placas de servidor da ASRock
+ * Rack ("W680D4U-1L", "X570D4U-2L2T").
+ */
+const FORMATO_AMD = 'MX\\d?|MT|TM|D4[A-Z0-9]*|[MISE]';
+const FORMATO_INTEL = 'CM|MX\\d?|MT|TM|D4[A-Z0-9]*|[MIEPXADN]';
+
+/**
  * O chipset seguido do formato da placa: "B550M-A PRO", "X570S", "B450I", "WRX90E-SAGE". v1.1.0, Intel:
- * "B760M-A", "Z890I", "B860M AORUS", "Z370P D3", "Z170X-Gaming", "Z170A", "H370N", "H310CM-DS2".
+ * "B760M-A", "Z890I", "B860M AORUS", "Z370P D3", "Z170X-Gaming", "Z170A", "H370N", "H310CM-DS2",
+ * "B760MX2-E D4", "B760MT-E", "H610TM-ITX".
  */
 const REGEX_CHIPSET_COM_FORMATO = new RegExp(
-  `\\b(?:(${NOMES_AMD})[MISE]|(${NOMES_INTEL})(?:CM|[MIEPXADN]))(?=[-\\s/]|$)`,
+  `\\b(?:(${NOMES_AMD})(?:${FORMATO_AMD})|(${NOMES_INTEL})(?:${FORMATO_INTEL}))(?=[-\\s/]|$)`,
   'i',
 );
 
-/**
- * Chipset da placa: o escolhido no Meu PC (`detalhes.chipset`) ou o tirado do nome lido. Placas
- * "B550M" (micro-ATX), "B450I" (ITX), "X570S" também valem: a letra colada é o formato da placa.
- */
-export function chipsetDaPlaca(placa: Peca | null): Chipset | null {
-  if (!placa) return null;
-  const doDetalhe = placa.detalhes.chipset ? chipsetDoTexto(placa.detalhes.chipset) : null;
-  if (doDetalhe) return doDetalhe;
-  const exato = chipsetDoTexto(placa.nome);
+/** O chipset do nome da placa (exato, "B550", ou com o formato colado, "B550M-A"), ou null. */
+function chipsetDoNome(nome: string): Chipset | null {
+  const exato = chipsetDoTexto(nome);
   if (exato) return exato;
-  const m = REGEX_CHIPSET_COM_FORMATO.exec(placa.nome);
+  const m = REGEX_CHIPSET_COM_FORMATO.exec(nome);
   const achado = m?.[1] ?? m?.[2];
   return achado ? (achado.toUpperCase() as Chipset) : null;
 }
 
-/** v1.1.0: chipset Intel de estação de trabalho ou corporativo ("W680", "PRO WS W680-ACE", "Q370M"). */
-const REGEX_CHIPSET_SEM_NOTA = /\b([QW][1-9]\d0)(?:CM|[MIEPXADN])?(?=[-\s/,.]|$)/i;
+/**
+ * Chipset da placa: o escolhido no Meu PC (`detalhes.chipset`) ou o tirado do nome lido. Placas
+ * "B550M" (micro-ATX), "B450I" (ITX), "X570S" também valem: a letra colada é o formato da placa.
+ * v1.1.0: com a marca do processador, um chipset salvo da outra marca perde para o do nome quando o
+ * nome traz um chipset da marca do processador ("PRIME B460M-A" com B550 salvo, num PC Intel → B460).
+ */
+export function chipsetDaPlaca(placa: Peca | null, marca: MarcaChipset | null = null): Chipset | null {
+  if (!placa) return null;
+  const doDetalhe = placa.detalhes.chipset ? chipsetDoTexto(placa.detalhes.chipset) : null;
+  const doNome = chipsetDoNome(placa.nome);
+  if (doDetalhe) {
+    const outraMarca = marca !== null && linhaDoChipset(doDetalhe)?.marca !== marca;
+    if (outraMarca && doNome && linhaDoChipset(doNome)?.marca === marca) return doNome;
+    return doDetalhe;
+  }
+  return doNome;
+}
+
+/** v1.1.0: chipset Intel de estação de trabalho ou corporativo ("W680", "PRO WS W680-ACE", "Q370M", "C246 WSI"). */
+const REGEX_CHIPSET_SEM_NOTA = new RegExp(
+  `\\b([QW][1-9]\\d0|C(?:20[246]|21[6]|22[246]|23[26]|24[26]|25[26]|26[26]|422|60[2468]|612|621A?|62[2478]|741))(?:${FORMATO_INTEL})?(?=[-\\s/,.]|$)`,
+  'i',
+);
 
 /**
- * v1.1.0: o chipset W/Q da placa (W880, W680, W580, W480, Q370 e os outros W e Q da Intel), que fica sem
- * nota; null quando a placa tem um chipset da tabela ou não diz.
+ * v1.1.0: chipsets Intel conhecidos fora da tabela: X299, X99, X79, X58 (estação de alto desempenho) e os
+ * da LGA1150 e anteriores (Z97, H97, Z87, H87, H81, B85, Q87, Q85, Z77, H77, B75, Z68, P67, H61…).
+ */
+const REGEX_CHIPSET_FORA_DA_TABELA = new RegExp(
+  `\\b(X299|X99|X79|X58|Z97|H97|Z87|H87|H81|B85|Q87|Q85|Z77|Z75|H77|B75|Q77|Q75|Z68|P67|H67|H61|B65|Q67|Q65|H55|H57|P55|Q57)(?:${FORMATO_INTEL})?(?=[-\\s/,.]|$)`,
+  'i',
+);
+
+/**
+ * v1.1.0: o chipset Intel sem nota da placa: os W, Q e C de estação de trabalho e corporativos (W880, W680,
+ * W580, W480, Q370, C246, C232…) e os conhecidos fora da tabela (X299, X99, Z97, H81, B85…); null quando
+ * a placa tem um chipset da tabela ou não diz.
  */
 export function chipsetSemNotaDaPlaca(placa: Peca | null): string | null {
   if (!placa || chipsetDaPlaca(placa)) return null;
   for (const texto of [placa.detalhes.chipset ?? '', placa.nome]) {
-    const m = REGEX_CHIPSET_SEM_NOTA.exec(texto);
+    const m = REGEX_CHIPSET_SEM_NOTA.exec(texto) ?? REGEX_CHIPSET_FORA_DA_TABELA.exec(texto);
     if (m?.[1]) return m[1].toUpperCase();
   }
   return null;
+}
+
+/** v1.1.0: o texto do chipset sem nota: estação de trabalho e corporativo (W, Q, C) ou fora da tabela. */
+export function textoDoChipsetSemNota(chipset: string): string {
+  return /^[WQC]\d/i.test(chipset) ? TEXTO_CHIPSET_SEM_NOTA : TEXTO_CHIPSET_FORA_DA_TABELA;
 }
 
 /**
@@ -1086,10 +1148,12 @@ export function marcaDoProcessador(cpu: Pick<Peca, 'nome' | 'baseId'> | null, ba
  * contrário); chipset W/Q da Intel também (sem nota).
  */
 export function notaPlaca(placa: Peca | null, opcoes: { processador?: MarcaChipset | null } = {}): NotaPeca {
-  const linha = linhaDoChipset(chipsetDaPlaca(placa));
+  const linha = linhaDoChipset(chipsetDaPlaca(placa, opcoes.processador ?? null));
   if (!linha) {
     const semNota = chipsetSemNotaDaPlaca(placa);
-    if (semNota) return { ...semDado('placa', TEXTO_CHIPSET_SEM_NOTA, placa?.nome), detalhes: [{ rotulo: 'Chipset', valor: semNota }] };
+    if (semNota) {
+      return { ...semDado('placa', textoDoChipsetSemNota(semNota), placa?.nome), detalhes: [{ rotulo: 'Chipset', valor: semNota }] };
+    }
     return semDado('placa', TEXTO_SEM_CHIPSET, placa?.nome);
   }
   if (opcoes.processador && linha.marca !== opcoes.processador) {
@@ -1115,6 +1179,7 @@ export function notaPlaca(placa: Peca | null, opcoes: { processador?: MarcaChips
 /** v1.1.0: o que falta na placa-mãe (para "Nota incompleta: faltou …"). */
 export function faltaDaPlaca(n: NotaPeca): string {
   if (n.explicacao === TEXTO_CHIPSET_SEM_NOTA) return 'a nota da placa-mãe (chipset de estação de trabalho ou corporativo)';
+  if (n.explicacao === TEXTO_CHIPSET_FORA_DA_TABELA) return 'a nota da placa-mãe (esse chipset não tem nota)';
   if (n.explicacao === TEXTO_CHIPSET_OUTRA_MARCA) return 'o chipset certo da placa';
   return 'o chipset da placa';
 }

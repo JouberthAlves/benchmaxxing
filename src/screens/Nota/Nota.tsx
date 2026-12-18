@@ -496,7 +496,7 @@ function ComoECalculada({ bateria = 'classica' }: { bateria?: TipoBateria }) {
           {MARCAS_CHIPSET.map((marca) => (
             <tbody key={marca}>
               <tr>
-                <th scope="colgroup" colSpan={2}>
+                <th scope="rowgroup" colSpan={2}>
                   {marca}
                 </th>
               </tr>
