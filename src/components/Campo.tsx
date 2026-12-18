@@ -1,7 +1,7 @@
 import { useId, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { limparNumero, MAX_TEXTO, teclaNumeroBloqueada, textoColado } from './numeroDigitado';
 
 interface Base {
@@ -159,6 +159,19 @@ export function CampoTexto({
 interface Opcao {
   valor: string;
   rotulo: string;
+  /** v1.1.0: o grupo da opção (ex.: "AMD", "Intel"); opções seguidas do mesmo grupo ficam sob um título. */
+  grupo?: string;
+}
+
+/** As opções em blocos seguidos do mesmo grupo (sem grupo, um bloco só, sem título). */
+function emGrupos(opcoes: readonly Opcao[]): { grupo: string | undefined; opcoes: Opcao[] }[] {
+  const blocos: { grupo: string | undefined; opcoes: Opcao[] }[] = [];
+  for (const o of opcoes) {
+    const ultimo = blocos.at(-1);
+    if (ultimo && ultimo.grupo === o.grupo) ultimo.opcoes.push(o);
+    else blocos.push({ grupo: o.grupo, opcoes: [o] });
+  }
+  return blocos;
 }
 
 interface CampoSelectProps extends Base {
@@ -186,11 +199,21 @@ export function CampoSelect({ valor, aoMudar, opcoes, placeholder, idControle, .
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent aria-labelledby={`${id}-rotulo`}>
-          {opcoes.map((o) => (
-            <SelectItem key={o.valor} value={o.valor}>
-              {o.rotulo}
-            </SelectItem>
-          ))}
+          {emGrupos(opcoes).map((b, i) => {
+            const itens = b.opcoes.map((o) => (
+              <SelectItem key={o.valor} value={o.valor}>
+                {o.rotulo}
+              </SelectItem>
+            ));
+            return b.grupo ? (
+              <SelectGroup key={`${b.grupo}-${i}`}>
+                <SelectLabel>{b.grupo}</SelectLabel>
+                {itens}
+              </SelectGroup>
+            ) : (
+              itens
+            );
+          })}
         </SelectContent>
       </Select>
     </Moldura>

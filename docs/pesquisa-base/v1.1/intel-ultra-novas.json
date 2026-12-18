@@ -1,0 +1,602 @@
+{
+ "geracao": "intel-ultra",
+ "novasFontes": [
+  {
+   "nome": "Core Ultra 7 270K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 893,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 7 270K Plus', 6ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 890,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 9 285K', 7ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 7 265KF",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 862,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 7 265KF', 12ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 862,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 7 265K', 13ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 800,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 7 265F', 32ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 755,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/1 (single). Linha 'Intel Core Ultra 5 225F', 39ª linha da lista (o site não imprime a posição; contada na ordem da página). Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador, como na base AMD (valid.x86.fr principal, V3 só conferência)."
+  },
+  {
+   "nome": "Core Ultra 7 270K Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 18811,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/24 (multi, 24 threads, o nativo do chip). Linha 'Intel Core Ultra 7 270K Plus', 1ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 18375,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/24 (multi, 24 threads, o nativo do chip). Linha 'Intel Core Ultra 9 285K', 2ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador."
+  },
+  {
+   "nome": "Core Ultra 9 285",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15361,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/24 (multi, 24 threads, o nativo do chip). Linha 'Intel Core Ultra 9 285', 5ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. O 285 aparece no multi mas não no ranking single (/bench/1)."
+  },
+  {
+   "nome": "Core Ultra 7 265KF",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15318,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/20 (multi, 20 threads, o nativo do chip). Linha 'Intel Core Ultra 7 265KF', 1ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Ressalva: a página /bench/20 também lista o i7-14700K/14700KF (28 threads), então o corte por threads do site não é exato."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15305,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/20 (multi, 20 threads, o nativo do chip). Linha 'Intel Core Ultra 7 265K', 2ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Ressalva: a página /bench/20 também lista o i7-14700K/14700KF (28 threads), então o corte por threads do site não é exato."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 14088,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/20 (multi, 20 threads, o nativo do chip). Linha 'Intel Core Ultra 7 265F', 3ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Ressalva: a página /bench/20 também lista o i7-14700K/14700KF (28 threads), então o corte por threads do site não é exato."
+  },
+  {
+   "nome": "Core Ultra 7 265",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 13134,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/20 (multi, 20 threads, o nativo do chip). Linha 'Intel Core Ultra 7 265', 4ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Ressalva: a página /bench/20 também lista o i7-14700K/14700KF (28 threads), então o corte por threads do site não é exato."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/10",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 7194,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/10 (multi, 10 threads, o nativo do chip). Linha 'Intel Core Ultra 5 225F', 1ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Página com só 2 linhas (225F e 230F)."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/10",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 6428,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking 'CPU-Z Benchmark (x64 - 2017.1)', 'Best CPU performance - 64-bit - December 2026', página /bench/10 (multi, 10 threads, o nativo do chip). Linha 'Intel Core Ultra 5 230F', 2ª linha da lista. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Fonte principal do validador. Página com só 2 linhas (225F e 230F)."
+  },
+  {
+   "nome": "Core Ultra 5 250K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 844,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', página /bench/1 (single), posição 22 (impressa), linha 'Intel Core Ultra 5 250K Plus'. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Usado como principal porque o valid.x86.fr/bench/1 não lista o 250K Plus (como na base AMD, a V3 vale quando o x86.fr não tem o modelo). Multi: /bench/18 vazio no x86.fr (erro PHP) e na V3 ('No benchmark data')."
+  },
+  {
+   "nome": "Core Ultra 5 225",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 7052,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', página /bench/10 (multi, 10 threads), posição 2 de 3, linha 'Intel Core Ultra 5 225'. Agregado de envios de usuários (o site não diz se é média, mediana ou melhor envio, nem quantos envios, nem filtra overclock). 'x64 - 2017.1' = bench 17.01.64. Usado como principal porque o valid.x86.fr/bench/10 não lista o 225. O 225 não aparece em nenhum ranking single."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 894,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 5. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 270K Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 894,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 6. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 864,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 12. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265KF",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 862,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 13. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 800,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 32. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://valid.cpuid.com/bench/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 755,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/1, posição 42. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 270K Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 18980,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/24, posição 1. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 18560,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/24, posição 2. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 9 285",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/24",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15361,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/24, posição 5. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15333,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/20, posição 1. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265KF",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 15195,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/20, posição 2. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 14552,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/20, posição 3. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/20",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 13134,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/20, posição 4. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 7194,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/10, posição 1. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://valid.cpuid.com/bench/10",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 6428,
+   "versaoBench": "17.01.64",
+   "nota": "Ranking V3 'x64 - 2017.1 · Best CPU performance, December 2026', /bench/10, posição 3. Não contar: conferência da V3 (valid.cpuid.com) do mesmo validador; o valor principal é o do valid.x86.fr, como na base AMD."
+  },
+  {
+   "nome": "Core Ultra 7 265T",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/03pfqi/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 765,
+   "versaoBench": "17.01.64",
+   "nota": "Linha '1 Thread 765'. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o multi de 14726 passa o do 265 no ranking (13134), indício de limites de potência fora do padrão de 35 W."
+  },
+  {
+   "nome": "Core Ultra 7 265T",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/03pfqi/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 14726,
+   "versaoBench": "17.01.64",
+   "nota": "Linha 'Multi Threads 14726', mesmo envio. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o multi de 14726 passa o do 265 no ranking (13134), indício de limites de potência fora do padrão de 35 W."
+  },
+  {
+   "nome": "Core Ultra 5 250KF Plus",
+   "campo": "cpuzSingle",
+   "url": "https://valid.x86.fr/bench/cm3afl/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 968,
+   "versaoBench": "17.01.64",
+   "nota": "Linha '1 Thread 968'. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o single de 968 é muito maior que o do 250K Plus de fábrica (~845), quase certamente overclock."
+  },
+  {
+   "nome": "Core Ultra 5 250KF Plus",
+   "campo": "cpuzMulti",
+   "url": "https://valid.x86.fr/bench/cm3afl/1",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 14400,
+   "versaoBench": "17.01.64",
+   "nota": "Linha 'Multi Threads 14400', mesmo envio. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o single de 968 é muito maior que o do 250K Plus de fábrica (~845), quase certamente overclock."
+  },
+  {
+   "nome": "Core Ultra 5 235",
+   "campo": "cpuzSingle",
+   "url": "http://valid.x86.fr/bench/58xrmd",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 780,
+   "versaoBench": "17.01.64",
+   "nota": "Linha '1 Thread 780'. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida."
+  },
+  {
+   "nome": "Core Ultra 5 235",
+   "campo": "cpuzMulti",
+   "url": "http://valid.x86.fr/bench/58xrmd",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 10078,
+   "versaoBench": "17.01.64",
+   "nota": "Linha 'Multi Threads 10078', mesmo envio. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzSingle",
+   "url": "http://valid.x86.fr/bench/xuz015",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 824,
+   "versaoBench": "17.01.64",
+   "nota": "Linha '1 Thread 824'. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o 265F já tem linha no ranking."
+  },
+  {
+   "nome": "Core Ultra 7 265F",
+   "campo": "cpuzMulti",
+   "url": "http://valid.x86.fr/bench/xuz015",
+   "fonte": "CPU-Z Validator",
+   "data": "2026-12-18",
+   "valor": 11371,
+   "versaoBench": "17.01.64",
+   "nota": "Linha 'Multi Threads 11371', mesmo envio. Envio individual de usuário no validador (página 'CPU-Z Benchmark for ... (1T)', 'x64 - 2017.1'), não o ranking agregado; sem data, placa, BIOS ou memória. Não contar: configuração desconhecida; o 265F já tem linha no ranking."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/an99oxkv/",
+   "fonte": "闲侃数码 (什么值得买)",
+   "data": "2024-11-26",
+   "valor": 863.7,
+   "versaoBench": "17.01.64",
+   "nota": "Texto: 'V17.01.64版本' single 863.7 / multi 15794 (19.01.64 AVX2: 1390.1 / 17254.7). Gigabyte Z890 AORUS MASTER, BIOS F10e, 'Intel Default Settings - Performance'. O post só cita kits 金百达 DDR5-7200 e DDR5-8400; os mesmos números aparecem no post de lordwish (https://post.smzdm.com/p/a7pmxp6o/, mesma placa) com DDR5-8400 XMP, e no jb51 (https://www.jb51.net/hardware/cpu/964958_all.html, cópia). É uma fonte só. Não contar: memória a 7200 ou 8400, acima da especificação (6400)."
+  },
+  {
+   "nome": "Core Ultra 7 265K",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/an99oxkv/",
+   "fonte": "闲侃数码 (什么值得买)",
+   "data": "2024-11-26",
+   "valor": 15794,
+   "versaoBench": "17.01.64",
+   "nota": "Mesma rodada: multi 15794 (15794.2 no post de lordwish). Não contar: memória a 7200 ou 8400, acima da especificação."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://pcunboxing.com/en/?p=3678",
+   "fonte": "PC Unboxing",
+   "data": "2024-10-24",
+   "valor": 907.2,
+   "versaoBench": "17.01.64",
+   "nota": "Texto: 'CPU-Z built-in test Version 17.01.64', single 907.2 (o autor diz que o single ficou anormalmente baixo). Gigabyte Z890 AORUS MASTER BIOS F9, Intel Default Settings (Performance). Kingston FURY Renegade DDR5-8000 XMP. Varejo ou amostra não informado (o veículo testou amostras de engenharia em outros 200S). Não contar: memória acima da especificação."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://pcunboxing.com/en/?p=3678",
+   "fonte": "PC Unboxing",
+   "data": "2024-10-24",
+   "valor": 18581.6,
+   "versaoBench": "17.01.64",
+   "nota": "Mesma rodada: multi 18581.6, 17.01.64, Intel Default, DDR5-8000. Não contar: memória acima da especificação."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzSingle",
+   "url": "https://pcunboxing.com/en/z890-aorus-master/",
+   "fonte": "PC Unboxing",
+   "data": "2024-11-10",
+   "valor": 912.3,
+   "versaoBench": "17.01.64",
+   "nota": "Texto: 'CPU-Z built-in test Version 17.01.64', single 912.3. PerfDrive em Unleash (não o Intel Default), XPG LANCER DDR5-8000 XMP. Não contar: perfil fora de fábrica e memória acima da especificação."
+  },
+  {
+   "nome": "Core Ultra 9 285K",
+   "campo": "cpuzMulti",
+   "url": "https://pcunboxing.com/en/z890-aorus-master/",
+   "fonte": "PC Unboxing",
+   "data": "2024-11-10",
+   "valor": 18885.6,
+   "versaoBench": "17.01.64",
+   "nota": "Mesma rodada: multi 18885.6, Unleash, DDR5-8000. Não contar."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://diy.zol.com.cn/947/9479399.html",
+   "fonte": "中关村在线 (ZOL)",
+   "data": "2025-02-11",
+   "valor": 788.3,
+   "versaoBench": "não informada",
+   "nota": "Texto: single 788.3 / multi 7401.5. Versão do bench, placa, BIOS e memória só em imagem (não lida). Mesmo texto e números no post de 数码柳叶刀 (https://post.smzdm.com/p/a749p2rl/). Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://diy.zol.com.cn/947/9479399.html",
+   "fonte": "中关村在线 (ZOL)",
+   "data": "2025-02-11",
+   "valor": 7401.5,
+   "versaoBench": "não informada",
+   "nota": "Mesmo texto: multi 7401.5. Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://post.smzdm.com/p/aoqroqer/",
+   "fonte": "硬件实验 (什么值得买)",
+   "data": "2025-02-18",
+   "valor": 790,
+   "versaoBench": "não informada",
+   "nota": "Texto: single 790 / multi 7263. Versão, placa, BIOS e memória não informadas no texto. Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://post.smzdm.com/p/aoqroqer/",
+   "fonte": "硬件实验 (什么值得买)",
+   "data": "2025-02-18",
+   "valor": 7263,
+   "versaoBench": "não informada",
+   "nota": "Mesmo texto: multi 7263. Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://finance.sina.com.cn/tech/digi/2025-03-05/doc-inenqhuv2051431.shtml",
+   "fonte": "IT之家 (via Sina; original https://www.ithome.com/0/835/441.htm)",
+   "data": "2025-03-05",
+   "valor": 769.6,
+   "versaoBench": "não informada",
+   "nota": "Texto: 'CPU-Z 单核分数为 769.6 分，多核分数为 6670.8 分'. Versão e plataforma só em imagem (img.ithome.com recusa por robots). Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://finance.sina.com.cn/tech/digi/2025-03-05/doc-inenqhuv2051431.shtml",
+   "fonte": "IT之家 (via Sina; original https://www.ithome.com/0/835/441.htm)",
+   "data": "2025-03-05",
+   "valor": 6670.8,
+   "versaoBench": "não informada",
+   "nota": "Mesmo texto: multi 6670.8. Não contar: versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://zhongce.sina.com.cn/article/view/188994/",
+   "fonte": "新浪众测",
+   "data": "2025-02-28",
+   "valor": 783,
+   "versaoBench": "não informada",
+   "nota": "Texto: single 783 / multi 7380. 铭瑄终结者 B860M, 金百达 DDR5 com XMP a 6800 (acima da especificação 6400). Versão não informada. Não contar."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzMulti",
+   "url": "https://zhongce.sina.com.cn/article/view/188994/",
+   "fonte": "新浪众测",
+   "data": "2025-02-28",
+   "valor": 7380,
+   "versaoBench": "não informada",
+   "nota": "Mesmo texto: multi 7380, XMP 6800. Não contar."
+  },
+  {
+   "nome": "Core Ultra 5 230F",
+   "campo": "cpuzSingle",
+   "url": "https://diy.pconline.com.cn/1896/18967532.html",
+   "fonte": "太平洋科技 (PConline)",
+   "data": "2025-03-10",
+   "valor": 801.2,
+   "versaoBench": "não informada",
+   "nota": "Texto: single 801.2 (multi sem número no texto). MSI MAG B860M MORTAR WIFI, 'solta os limites de potência' (解锁功耗后). Versão não informada. Não contar: limites fora de fábrica e versão não confirmada."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzSingle",
+   "url": "https://cj.sina.com.cn/articles/view/1181736400/466fddd000101arqe",
+   "fonte": "新浪财经头条 (autor do canal 1181736400)",
+   "data": "2025-12-26",
+   "valor": 765.2,
+   "versaoBench": "não informada",
+   "nota": "Texto: single 765.2 / multi 7234. MSI MPG Z890 EDGE TI, modo 'BenchMark' da BIOS, ZADAK SPARK DDR5 a 6800 com XMP (acima da especificação). Versão só na captura, que não abriu. Não contar."
+  },
+  {
+   "nome": "Core Ultra 5 225F",
+   "campo": "cpuzMulti",
+   "url": "https://cj.sina.com.cn/articles/view/1181736400/466fddd000101arqe",
+   "fonte": "新浪财经头条 (autor do canal 1181736400)",
+   "data": "2025-12-26",
+   "valor": 7234,
+   "versaoBench": "não informada",
+   "nota": "Mesmo texto: multi 7234. Não contar."
+  }
+ ],
+ "bloqueados": [
+  {
+   "url": "https://img.ithome.com/newsuploadfiles/2026/3/94f19d00-30ff-48ae-bbe2-79fb0fee7442.png",
+   "motivo": "robots_disallowed na ferramenta (img.ithome.com): capturas do IT之家 não lidas, não contornado."
+  },
+  {
+   "url": "https://www.chiphell.com/portal.php?mod=view&aid=34804&look=1&mobile=2",
+   "motivo": "robots.txt inacessível (ROBOTS_UNREACHABLE): análise do 270K Plus / 250K Plus não lida."
+  },
+  {
+   "url": "https://m.gamer.com.tw/forum/C.php?bsn=60030&snA=654427",
+   "motivo": "client_error (巴哈姆特, 285K/265K/245KF da PC Unboxing). Não contornado."
+  },
+  {
+   "url": "https://forum.gamer.com.tw/C.php?bsn=60030&snA=659885",
+   "motivo": "client_error (巴哈姆特, 245K/235/225 da PC Unboxing). Não contornado."
+  },
+  {
+   "url": "https://www.weibo.com/ttarticle/p/show?id=2309405214539313709144",
+   "motivo": "robots_disallowed (análise do Core Ultra 5 225 com Z890). Cópia no zhihu, que já estava bloqueado."
+  },
+  {
+   "url": "https://k.sinaimg.cn/n/sinakd20116/794/w399h395/20251226/5f7a-f759605a64722c3f4f7850ada4e37479.jpg/w700d1q75cms.jpg",
+   "motivo": "Imagem não abriu (erro do servidor na ferramenta). A ferramenta também não abriu images.autobuy.tw: nesta sessão nenhuma captura pôde ser lida."
+  }
+ ],
+ "resumo": "Validador (valid.x86.fr como principal, igual à base AMD; V3 valid.cpuid.com como principal só onde o x86.fr não tem o modelo; o resto da V3 vai como conferência com 'não contar'). Contam: single 270K Plus 893, 285K 890, 265KF 862, 265K 862, 265F 800, 225F 755, 250K Plus 844 (V3); multi 270K Plus 18811, 285K 18375, 285 15361, 265KF 15318, 265K 15305, 265F 14088, 265 13134, 225F 7194, 230F 6428, 225 7052 (V3). Edição 'December 2026', bench 'x64 - 2017.1'. Sem linha no validador: 285T, 260K, 250KF Plus, 245K, 245KF, 245, 245T, 235, 235A, 235T, 235TA, 225T (as páginas /bench/14 e /bench/18 estão vazias nos dois sites: erro PHP no x86.fr e 'No benchmark data' na V3). Envios individuais (265T, 250KF Plus, 235, 265F) registrados com 'não contar': configuração desconhecida, o do 250KF Plus é quase certamente overclock. Reviews: nenhuma nova com 17.01.64 confirmado e configuração de fábrica. Com versão confirmada no texto, mas memória acima da especificação: 265K 863.7/15794 (闲侃数码/lordwish, Intel Default, DDR5-7200/8400) e 285K 907.2/18581.6 e 912.3/18885.6 (PC Unboxing, DDR5-8000). Sem versão: 230F (ZOL 788.3/7401.5, 硬件实验 790/7263, IT之家 769.6/6670.8, 新浪众测 783/7380, PConline 801.2) e 225F (765.2/7234). Todas com 'não contar'. Limitação: o WebFetch não abriu nenhuma imagem nesta sessão (Guru3D, 快科技, PChome, ZOL e Yesky só têm CPU-Z em captura), então capturas com 17.01.64 não puderam ser lidas. Referência interna da CPUID: nenhuma captura nova legível. Duvidas para o dono: (1) aceitar o validador como fonte nos Intel; (2) a /bench/20 lista o 14700K (28 threads), então o corte por threads do site não é exato; (3) o 285 tem multi no ranking, mas não single."
+}

@@ -11,7 +11,9 @@ import {
   AVISO_TJMAX,
   calcularNotaGeral,
   compararComMedia,
+  faltaDaPlaca,
   itensIncompletos,
+  marcaDoProcessador,
   NOTA_MAXIMA,
   notaArmazenamento,
   notaDaFolgaTermica,
@@ -22,10 +24,8 @@ import {
   ORDEM_NOTA,
   PESOS,
   pecasNaBase,
-  processadorIntel,
   raiz,
   textoMedia,
-  TEXTO_PLACA_INTEL,
   TJMAX_PADRAO,
   type NotaDaRodada,
 } from '../nota';
@@ -392,7 +392,7 @@ export function notasDoPcBlender(
       semPlacaDeVideo: naBase.semPlacaDeVideo,
       build,
     }),
-    placa: notaPlaca(s.placa, { intel: processadorIntel(s.cpu, base) }),
+    placa: notaPlaca(s.placa, { processador: marcaDoProcessador(s.cpu, base) }),
     temperatura: build ? notaTemperaturaReferencia() : notaTemperaturaBlender({ pico: medidas.tempMaxCpu, cpu: naBase.cpu }),
   };
   return ORDEM_NOTA.map((t) => porTipo[t]);
@@ -412,7 +412,7 @@ function oQueFaltou(n: NotaPeca): string {
     case 'fonte':
       return n.selo === 'sem-dado' ? 'a fonte no Meu PC' : 'o consumo do HWiNFO';
     case 'placa':
-      return n.explicacao === TEXTO_PLACA_INTEL ? 'a nota da placa-mãe (chipsets Intel ainda sem nota)' : 'o chipset da placa';
+      return faltaDaPlaca(n);
     case 'ram':
       return 'a memória';
   }

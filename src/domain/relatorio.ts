@@ -28,7 +28,16 @@ import { VERSAO_BLENDER, type BaseBlender, type TipoDispositivoGpu } from './ble
 import type { BuildDaBase } from './builds';
 import { fmt, fmtPct } from './formato';
 import { textoMudancas } from './mudancas';
-import { medidasDaRodada, NOTA_MAXIMA, ORDEM_NOTA, ROTULO_NOTA, textoNotaGeral, type NotaDaRodada } from './nota';
+import {
+  linhaDoChipset,
+  medidasDaRodada,
+  NOTA_MAXIMA,
+  ORDEM_NOTA,
+  ROTULO_NOTA,
+  TEXTO_CHIPSET_OUTRA_MARCA,
+  textoNotaGeral,
+  type NotaDaRodada,
+} from './nota';
 import { bateriaDe, NOME_BATERIA } from './perfil';
 import { BENCH_DO_ALVO } from './rodada';
 import type { Rodada, SpecsPerfil, TipoBateria, TipoNota } from './tipos';
@@ -289,6 +298,15 @@ function medidoDe(tipo: TipoNota, rodada: Rodada, nota: NotaDaRodada): string {
     }
     case 'placa': {
       const chipset = n ? detalhe(n, 'Chipset') : undefined;
+      // v1.1.0: chipset da outra marca (o detalhe é "B550 (AMD)"): diz que não combina, como o Meu PC. A nota
+      // só fica assim com a marca do processador conhecida e diferente, então o processador é da outra marca.
+      if (n?.explicacao === TEXTO_CHIPSET_OUTRA_MARCA) {
+        const linha = linhaDoChipset(chipset?.split(' ')[0]);
+        if (linha) {
+          const doProcessador = linha.marca === 'AMD' ? 'Intel' : 'AMD';
+          return `chipset ${linha.chipset}, de placa ${linha.marca}: não combina com o processador ${doProcessador}`;
+        }
+      }
       return chipset ? `chipset ${chipset}` : 'chipset não informado';
     }
   }

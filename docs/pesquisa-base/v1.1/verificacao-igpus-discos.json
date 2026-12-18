@@ -1,0 +1,2567 @@
+{
+ "dataAcesso": "2026-12-18",
+ "verificacoes": [
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p (envio 3146829)",
+   "url": "https://www.gpumagick.com/scores/3146829",
+   "valorColetado": 573,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26100; CPU Ryzen 7 9700X; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p (envio 3386736)",
+   "url": "https://www.gpumagick.com/scores/3386736",
+   "valorColetado": 539,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 22631; CPU Ryzen 7 9700X; DEV 1002-13C0; clock 2200/2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p (envio 3388301)",
+   "url": "https://www.gpumagick.com/scores/3388301",
+   "valorColetado": 568,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9700X; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p (envio 3431398)",
+   "url": "https://www.gpumagick.com/scores/3431398",
+   "valorColetado": 563,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9700X; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p (envio 3492016)",
+   "url": "https://www.gpumagick.com/scores/3492016",
+   "valorColetado": 575,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9700X; DEV 1002-13C0; clock 2200/2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3275767)",
+   "url": "https://www.gpumagick.com/scores/3275767",
+   "valorColetado": 606,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 7 9800X3D; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.10.2.0 (maior valor do grupo, legítimo)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3226372)",
+   "url": "https://www.gpumagick.com/scores/3226372",
+   "valorColetado": 559,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9800X3D; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3403248)",
+   "url": "https://www.gpumagick.com/scores/3403248",
+   "valorColetado": 572,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9800X3D; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3543645)",
+   "url": "https://www.gpumagick.com/scores/3543645",
+   "valorColetado": 568,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9800X3D; DEV 1002-13C0; FurMark 2.11.0.4. Ressalva: a página não mostra clock do iGPU, então 'clock dentro do oficial' não pode ser conferido neste envio (o coletor afirma que leu em cada página)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3238153)",
+   "url": "https://www.gpumagick.com/scores/3238153",
+   "valorColetado": 569,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 9800X3D; DEV 1002-13C0; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3190612)",
+   "url": "https://www.gpumagick.com/scores/3190612",
+   "valorColetado": 606,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 10 19045; CPU Ryzen 7 7800X3D; DEV 1002-164E; clock 2200/2200 MHz; FurMark 2.10.2.0 (maior valor do grupo, legítimo)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/samsung_9100_pro_2tb.html",
+   "valorColetado": 14775.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester, linha/coluna certas; MZ-VAP2T0BW, 2048 GB, teste 27/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/samsung_9100_pro_2tb.html",
+   "valorColetado": 13499.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester, linha/coluna certas; MZ-VAP2T0BW, 2048 GB, teste 27/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/samsung_9100_pro_2tb.html",
+   "valorColetado": 80.13,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester, linha/coluna certas; MZ-VAP2T0BW, 2048 GB, teste 27/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/samsung_9100_pro_2tb.html",
+   "valorColetado": 236.67,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester, linha/coluna certas; MZ-VAP2T0BW, 2048 GB, teste 27/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/samsung-9100-pro-2tb-gen-5-ssd-review/all/1/",
+   "valorColetado": 14718.99,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru: \"14,718.99MB/s for reads\" (teste padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/samsung-9100-pro-2tb-gen-5-ssd-review/all/1/",
+   "valorColetado": 13494.41,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru: \"13,494.41MB/s for writes\" (teste padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_2tb.html",
+   "valorColetado": 14727.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS200T1X0M-00CMT0, 2048 GB, teste 12/08/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_2tb.html",
+   "valorColetado": 14063.9,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS200T1X0M-00CMT0, 2048 GB, teste 12/08/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_2tb.html",
+   "valorColetado": 101.41,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS200T1X0M-00CMT0, 2048 GB, teste 12/08/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_2tb.html",
+   "valorColetado": 249.04,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS200T1X0M-00CMT0, 2048 GB, teste 12/08/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/wd-black-sn8100-ssd-im-test.92480/",
+   "valorColetado": 14932.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4 Lesen SEQ1M Q8T1, entrada WD_Black SN8100 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/wd-black-sn8100-ssd-im-test.92480/",
+   "valorColetado": 14085.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4 Schreiben SEQ1M Q8T1, entrada WD_Black SN8100 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/wd-black-sn8100-ssd-im-test.92480/",
+   "valorColetado": 106.8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4 Lesen RND4K Q1T1, entrada WD_Black SN8100 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/sandisk-wd_black-sn8100-2tb-gen-5-ssd-review/all/1",
+   "valorColetado": 14937.44,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"14,937.44MB/s\", CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/sandisk-wd_black-sn8100-2tb-gen-5-ssd-review/all/1",
+   "valorColetado": 14103.28,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"14,103.28MB/s\", CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/sandisk-wd_black-sn8100-2tb-gen-5-ssd-review/all/1",
+   "valorColetado": 124.49,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"read score of 124.49MB/s\", CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/sandisk-wd_black-sn8100-2tb-gen-5-ssd-review/all/1",
+   "valorColetado": 339.64,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"write result of 339.64MB/s\", CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_1tb.html",
+   "valorColetado": 14773.9,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS100T1X0M-00CMT0, 1024 GB, teste 18/01/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_1tb.html",
+   "valorColetado": 11930.8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS100T1X0M-00CMT0, 1024 GB, teste 18/01/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_1tb.html",
+   "valorColetado": 99.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS100T1X0M-00CMT0, 1024 GB, teste 18/01/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/western_digital_wd_black_sn8100_1tb.html",
+   "valorColetado": 234.04,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; WDS100T1X0M-00CMT0, 1024 GB, teste 18/01/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/crucial_t705_2tb.html",
+   "valorColetado": 14477.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T705SSD3, 2048 GB, teste 10/12/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/crucial_t705_2tb.html",
+   "valorColetado": 12729.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T705SSD3, 2048 GB, teste 10/12/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/crucial_t705_2tb.html",
+   "valorColetado": 74.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T705SSD3, 2048 GB, teste 10/12/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/crucial_t705_2tb.html",
+   "valorColetado": 235.33,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T705SSD3, 2048 GB, teste 10/12/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/crucial-t705-2tb-ssd-review/all/1",
+   "valorColetado": 14506.47,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"14,506.47MB/s for reads\" (teste padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/crucial-t705-2tb-ssd-review/all/1",
+   "valorColetado": 12739.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"12,739.40MB/s for writes\", CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://lanoc.org/review/storage/crucial-t705-2tb?showall=1",
+   "valorColetado": 14121.78,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "LanOC, resultado CrystalDiskMark 8 do Crucial T705 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://lanoc.org/review/storage/crucial-t705-2tb?showall=1",
+   "valorColetado": 12274.42,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "LanOC, resultado CrystalDiskMark 8 do Crucial T705 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://lanoc.org/review/storage/crucial-t705-2tb?showall=1",
+   "valorColetado": 99.54,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "LanOC, resultado CrystalDiskMark 8 do Crucial T705 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://lanoc.org/review/storage/crucial-t705-2tb?showall=1",
+   "valorColetado": 348.95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "LanOC, resultado CrystalDiskMark 8 do Crucial T705 2TB"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3470615)",
+   "url": "https://www.gpumagick.com/scores/3470615",
+   "valorColetado": 514,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 7800X3D; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4 (menor valor do grupo 2 pentes)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3222029)",
+   "url": "https://www.gpumagick.com/scores/3222029",
+   "valorColetado": 521,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 28000; CPU Ryzen 7 7800X3D; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3469099)",
+   "url": "https://www.gpumagick.com/scores/3469099",
+   "valorColetado": 567,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 7800X3D; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4 (é o próprio valor da mediana)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/crucial_t710_2tb.html",
+   "valorColetado": 14389.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T710SSD8, 2048 GB, teste 01/09/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/crucial_t710_2tb.html",
+   "valorColetado": 13442.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T710SSD8, 2048 GB, teste 01/09/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/crucial_t710_2tb.html",
+   "valorColetado": 80.71,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T710SSD8, 2048 GB, teste 01/09/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/crucial_t710_2tb.html",
+   "valorColetado": 245.08,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T710SSD8, 2048 GB, teste 01/09/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 14478,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 13388,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 93.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 314.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 14331,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 13259,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 79.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 280.8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4, entrada com o mesmo nome e 2 TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/sandisk-optimus-gx-pro-8100-test.98389/",
+   "valorColetado": 315.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review SanDisk Optimus GX Pro 8100), gráfico CDM 8.0.4 Schreiben RND4K Q1T1, entrada WD_Black SN8100 2 TB (a review própria do SN8100 também dá 315,5)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 14922,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, gráfico CDM 7.0.0 x64 SEQ1M Q8T1 Read, 'Samsung 9100 PRO 2 TB Gen5'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 13398,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, gráfico CDM 7.0.0 x64 SEQ1M Q8T1 Write, 'Samsung 9100 PRO 2 TB Gen5'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 14670,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Read. Ressalva: no gráfico SEQ1M a entrada está rotulada 'Crucial P710 2 TB Gen 5' (os outros gráficos dizem T710); provável erro de rótulo do site, o valor bate"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 13877,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Write; mesmo rótulo 'P710' no gráfico SEQ1M (provável erro do site)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 13280,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Read, 'Team Group T-Force CARDEA Z540 2 TB Gen 5'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://wccftech.com/review/crucial-t710-gen5-2-tb-nvme-ssd-review-fastest-storage-again/",
+   "valorColetado": 9922,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Write, Z540 2 TB: 9922 como impresso (bem abaixo dos 12072 do ssd-tester e da ficha de ~12000; fica só em medianaProvisoria, o valor usa o ssd-tester)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/kingston_fury_renegade_g5_2tb.html",
+   "valorColetado": 14720.9,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; SFYR2S/2T0, 2048 GB, teste 05/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/kingston_fury_renegade_g5_2tb.html",
+   "valorColetado": 14132.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; SFYR2S/2T0, 2048 GB, teste 05/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/kingston_fury_renegade_g5_2tb.html",
+   "valorColetado": 81.89,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; SFYR2S/2T0, 2048 GB, teste 05/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/kingston_fury_renegade_g5_2tb.html",
+   "valorColetado": 253.72,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; SFYR2S/2T0, 2048 GB, teste 05/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/kingston-fury-renegade-g5-2tb-gen5-ssd/4/",
+   "valorColetado": 14765,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"14,765MB/s ... reads\" (perfil padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/kingston-fury-renegade-g5-2tb-gen5-ssd/4/",
+   "valorColetado": 14130,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"14,130MB/s ... writes\" (perfil padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/kingston-fury-renegade-g5-2tb-gen5-ssd/4/",
+   "valorColetado": 95.95,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"read result of 95.95MB/s in the CrystalDiskMark 8 4K QD1 T1\" (perfil padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/kingston-fury-renegade-g5-2tb-gen5-ssd/4/",
+   "valorColetado": 339.24,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"write score of 339.24MB/s\" (perfil padrão), CDM 8.0.5, 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://en.gamegpu.com/test-gpu/it/obzor-i-testirovanie-kingston-fury-renegade-g5-2-tb",
+   "valorColetado": 14730,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "GameGPU, texto do CrystalDiskMark 8 (sem build), 2 TB; valores inteiros como impressos"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://en.gamegpu.com/test-gpu/it/obzor-i-testirovanie-kingston-fury-renegade-g5-2-tb",
+   "valorColetado": 14163,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "GameGPU, texto do CrystalDiskMark 8 (sem build), 2 TB; valores inteiros como impressos"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://en.gamegpu.com/test-gpu/it/obzor-i-testirovanie-kingston-fury-renegade-g5-2-tb",
+   "valorColetado": 85,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "GameGPU, texto do CrystalDiskMark 8 (sem build), 2 TB; valores inteiros como impressos"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://en.gamegpu.com/test-gpu/it/obzor-i-testirovanie-kingston-fury-renegade-g5-2-tb",
+   "valorColetado": 284,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "GameGPU, texto do CrystalDiskMark 8 (sem build), 2 TB; valores inteiros como impressos"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p (envio 3519426)",
+   "url": "https://www.gpumagick.com/scores/3519426",
+   "valorColetado": 595,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 7 7800X3D; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (envio 3169979)",
+   "url": "https://www.gpumagick.com/scores/3169979",
+   "valorColetado": 502,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 7 7700; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (envio 3291324)",
+   "url": "https://www.gpumagick.com/scores/3291324",
+   "valorColetado": 542,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 7700; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0 (é o próprio valor da mediana)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (envio 3373616)",
+   "url": "https://www.gpumagick.com/scores/3373616",
+   "valorColetado": 572,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 7 7700; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (envio 3518843)",
+   "url": "https://www.gpumagick.com/scores/3518843",
+   "valorColetado": 576,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 7700; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (envio 3519121)",
+   "url": "https://www.gpumagick.com/scores/3519121",
+   "valorColetado": 529,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 7700; DEV 1002-164E; FurMark 2.11.0.4. Ressalva: a página não mostra clock do iGPU, então o filtro de clock não pode ser conferido neste envio"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-pro-2tb-review/all/1/",
+   "valorColetado": 12397,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"best test read result of 12,397MB/s\" (teste padrão segundo a página), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-pro-2tb-review/all/1/",
+   "valorColetado": 11821,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"writes at 11,821MB/s\", CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-elite-2tb-with-heatsink-gen-5-ssd-review/all/1/",
+   "valorColetado": 10391.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"10,391.10MB/s for reads\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-elite-2tb-with-heatsink-gen-5-ssd-review/all/1/",
+   "valorColetado": 8757.61,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"8,757.61MB/s for writes\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-elite-2tb-with-heatsink-gen-5-ssd-review/all/1/",
+   "valorColetado": 89.41,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"read score of 89.41MB/s\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/corsair-mp700-elite-2tb-with-heatsink-gen-5-ssd-review/all/1/",
+   "valorColetado": 346.43,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"write result of 346.43MB/s\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_2tb.html",
+   "valorColetado": 10093.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP2000GM3A004, 2048 GB, teste 19/12/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_2tb.html",
+   "valorColetado": 10201.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP2000GM3A004, 2048 GB, teste 19/12/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_2tb.html",
+   "valorColetado": 83.29,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP2000GM3A004, 2048 GB, teste 19/12/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_2tb.html",
+   "valorColetado": 317.09,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP2000GM3A004, 2048 GB, teste 19/12/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/seagate-firecuda-540-2tb-gen-5-ssd-review/all/1/",
+   "valorColetado": 10076,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"10,076MB/s for reads\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/seagate-firecuda-540-2tb-gen-5-ssd-review/all/1/",
+   "valorColetado": 10194,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "texto KitGuru \"10,194MB/s for writes\" (teste padrão), CDM \"v8.0\", 2TB"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_1tb.html",
+   "valorColetado": 9620.97,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP1000GM3A004, 1024 GB, teste 26/08/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_1tb.html",
+   "valorColetado": 8818.29,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP1000GM3A004, 1024 GB, teste 26/08/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_1tb.html",
+   "valorColetado": 84.24,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP1000GM3A004, 1024 GB, teste 26/08/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/seagate_firecuda_540_1tb.html",
+   "valorColetado": 336.17,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; ZP1000GM3A004, 1024 GB, teste 26/08/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_1tb.html",
+   "valorColetado": 13626.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K1TB, 1024 GB, teste 24/10/2024"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_1tb.html",
+   "valorColetado": 10636.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K1TB, 1024 GB, teste 24/10/2024"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_1tb.html",
+   "valorColetado": 72.37,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K1TB, 1024 GB, teste 24/10/2024"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_1tb.html",
+   "valorColetado": 237.39,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K1TB, 1024 GB, teste 24/10/2024"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_2tb.html",
+   "valorColetado": 14505.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K2TB, 2048 GB, teste 08/01/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_2tb.html",
+   "valorColetado": 12798.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K2TB, 2048 GB, teste 08/01/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_2tb.html",
+   "valorColetado": 71.51,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K2TB, 2048 GB, teste 08/01/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/gigabyte_aorus_gen5_14000_2tb.html",
+   "valorColetado": 222.63,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; AG514K2TB, 2048 GB, teste 08/01/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/msi_spatium_m580_2tb.html",
+   "valorColetado": 14086.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; produto 'MSI SPATIUM M580 FROZR 2TB', S78-440Q780-P83, 2048 GB, Phison E26, teste 13/10/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/msi_spatium_m580_2tb.html",
+   "valorColetado": 12906.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; produto 'MSI SPATIUM M580 FROZR 2TB', S78-440Q780-P83, 2048 GB, Phison E26, teste 13/10/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/msi_spatium_m580_2tb.html",
+   "valorColetado": 54.36,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; produto 'MSI SPATIUM M580 FROZR 2TB', S78-440Q780-P83, 2048 GB, Phison E26, teste 13/10/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/msi_spatium_m580_2tb.html",
+   "valorColetado": 237.13,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; produto 'MSI SPATIUM M580 FROZR 2TB', S78-440Q780-P83, 2048 GB, Phison E26, teste 13/10/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/teamgroup_t-force_z540_2tb.html",
+   "valorColetado": 12361.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; TM8FF1002T0C129, 2048 GB, teste 21/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/teamgroup_t-force_z540_2tb.html",
+   "valorColetado": 12072.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; TM8FF1002T0C129, 2048 GB, teste 21/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/teamgroup_t-force_z540_2tb.html",
+   "valorColetado": 74.77,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; TM8FF1002T0C129, 2048 GB, teste 21/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/teamgroup_t-force_z540_2tb.html",
+   "valorColetado": 244.72,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; TM8FF1002T0C129, 2048 GB, teste 21/03/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/lexar_professional_nm1090_pro_2tb.html",
+   "valorColetado": 14194.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; LNM109P002T-RNNNG, 2048 GB, teste 30/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/lexar_professional_nm1090_pro_2tb.html",
+   "valorColetado": 13252.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; LNM109P002T-RNNNG, 2048 GB, teste 30/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/lexar_professional_nm1090_pro_2tb.html",
+   "valorColetado": 75.37,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; LNM109P002T-RNNNG, 2048 GB, teste 30/06/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/lexar_professional_nm1090_pro_2tb.html",
+   "valorColetado": 231.33,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; LNM109P002T-RNNNG, 2048 GB, teste 30/06/2025"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p (envio 3199439)",
+   "url": "https://www.gpumagick.com/scores/3199439",
+   "valorColetado": 607,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 5 7600X; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0 (maior valor do grupo)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p (envio 3504830)",
+   "url": "https://www.gpumagick.com/scores/3504830",
+   "valorColetado": 566,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 5 7600X; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.8.0.0 (versão antiga, como o coletor anotou)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p (envio 3484549)",
+   "url": "https://www.gpumagick.com/scores/3484549",
+   "valorColetado": 533,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 5 7600X; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p (envio 3449263)",
+   "url": "https://www.gpumagick.com/scores/3449263",
+   "valorColetado": 567,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 5 7600X; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p (envio 3179577)",
+   "url": "https://www.gpumagick.com/scores/3179577",
+   "valorColetado": 535,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 5 7600X; DEV 1002-164E; clock 600-2200 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (envio 3439426)",
+   "url": "https://www.gpumagick.com/scores/3439426",
+   "valorColetado": 1896,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 8700G; DEV 1002-15BF; clock 800-2900 MHz (dentro do oficial); FurMark 2.11.0.4. Ressalva: 3D Renderer aparece como 'Radeon 7' (GPU0 'AMD Radeon 780M Graphics'), mesmo padrão de outros envios do 8700G; valor bem acima do resto (1896 contra 1424-1672), provável RAM muito rápida, não há como confirmar"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (envio 3461528)",
+   "url": "https://www.gpumagick.com/scores/3461528",
+   "valorColetado": 1557,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), 1920x1080, 60000 ms, mas API 'OpenGL 4.6.0 Compatibility Profile' (FurMark 2.6.0.0, versão antiga); Windows 11 26300; CPU Ryzen 7 8700G; DEV 1002-15BF; clock 800-2900 MHz; 3D Renderer 'Radeon 7'. É o próprio valor da mediana"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (envio 3534954)",
+   "url": "https://www.gpumagick.com/scores/3534954",
+   "valorColetado": 1424,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 8700G; DEV 1002-15BF; clock 800-2900 MHz; FurMark 2.8.0.0; 3D Renderer 'Radeon 7' (menor valor do grupo alto)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (envio 3532582)",
+   "url": "https://www.gpumagick.com/scores/3532582",
+   "valorColetado": 1672,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 7 8700G; DEV 1002-15BF; clock 800-2900 MHz; FurMark 2.10.2.0; 3D Renderer 'Radeon 7'"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (envio 3449660)",
+   "url": "https://www.gpumagick.com/scores/3449660",
+   "valorColetado": 1480,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 7 8700G; DEV 1002-15BF; clock 800-2900 MHz; FurMark 2.9.0.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3449083)",
+   "url": "https://www.gpumagick.com/scores/3449083",
+   "valorColetado": 1656,
+   "veredito": "derrubado",
+   "valorCorrigido": null,
+   "nota": "pontuação 1656, FurMark (GL) 2.11.0.4, OpenGL, 1920x1080, 60000 ms, Windows 11 26200, CPU Ryzen 5 8600G, DEV 1002-15BF: tudo bate, MAS a página não mostra o clock do iGPU, então o critério 'clock dentro do oficial (2800 MHz)' não pode ser conferido. O valor é implausível sem overclock: fica acima dos 5 envios que o próprio coletor excluiu por OC (1498-1501 a 2850-3100 MHz) e acima da mediana do 8700G (1557, 12 CUs contra 8). Deveria sair da mediana; sem ele a mediana do grupo alto vira 1248 (n=5)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3467104)",
+   "url": "https://www.gpumagick.com/scores/3467104",
+   "valorColetado": 1308,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 5 8600G; DEV 1002-15BF; clock 800-2800 MHz; FurMark 2.11.0.4; 3D Renderer 'Radeon 5'"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3479686)",
+   "url": "https://www.gpumagick.com/scores/3479686",
+   "valorColetado": 1229,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 10 19044; CPU Ryzen 5 8600G; DEV 1002-15BF; clock 800-2800 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/crucial_p510_1tb.html",
+   "valorColetado": 10973.9,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT1000P510SSD8, 1024 GB, teste 25/11/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/crucial_p510_1tb.html",
+   "valorColetado": 9572.63,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT1000P510SSD8, 1024 GB, teste 25/11/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/crucial_p510_1tb.html",
+   "valorColetado": 74.75,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT1000P510SSD8, 1024 GB, teste 25/11/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/crucial_p510_1tb.html",
+   "valorColetado": 234.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT1000P510SSD8, 1024 GB, teste 25/11/2025"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/crucial-p510-ssd-test.91125/",
+   "valorColetado": 11103,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4, entrada 'Crucial P510 1 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/crucial-p510-ssd-test.91125/",
+   "valorColetado": 9503,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4, entrada 'Crucial P510 1 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/crucial-p510-ssd-test.91125/",
+   "valorColetado": 80.8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4, entrada 'Crucial P510 1 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/crucial-p510-ssd-test.91125/",
+   "valorColetado": 309.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase, gráfico CDM 8.0.4, entrada 'Crucial P510 1 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://wccftech.com/review/crucial-p510-1-tb-2280-with-heatsink-nvme-ssd-review-dram-less-gen5-is-here/amp/",
+   "valorColetado": 11112,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Read, 'Crucial P510 1 TB Gen5'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://wccftech.com/review/crucial-p510-1-tb-2280-with-heatsink-nvme-ssd-review-dram-less-gen5-is-here/amp/",
+   "valorColetado": 9442,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Wccftech, CDM 7.0.0 x64 SEQ1M Q8T1 Write, 'Crucial P510 1 TB Gen5'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/crucial_p510_2tb.html",
+   "valorColetado": 10002.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000P510SSD8, 2048 GB nominal, teste 13/03/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/crucial_p510_2tb.html",
+   "valorColetado": 9133.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000P510SSD8, 2048 GB nominal, teste 13/03/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/crucial_p510_2tb.html",
+   "valorColetado": 73.03,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000P510SSD8, 2048 GB nominal, teste 13/03/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/crucial_p510_2tb.html",
+   "valorColetado": 226.77,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000P510SSD8, 2048 GB nominal, teste 13/03/2026"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/crucial_t700_2tb.html",
+   "valorColetado": 12408.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T700SSD3, 2048 GB, teste 22/11/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/crucial_t700_2tb.html",
+   "valorColetado": 11857.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T700SSD3, 2048 GB, teste 22/11/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/crucial_t700_2tb.html",
+   "valorColetado": 86.29,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T700SSD3, 2048 GB, teste 22/11/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/crucial_t700_2tb.html",
+   "valorColetado": 322.44,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CT2000T700SSD3, 2048 GB, teste 22/11/2023"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://ssd-tester.com/corsair_mp700_2tb.html",
+   "valorColetado": 10078.8,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CSSD-F2000GBMP700, 2048 GB, teste 30/05/2024 (RND4K impresso como 78.00/285.00)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://ssd-tester.com/corsair_mp700_2tb.html",
+   "valorColetado": 10192.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CSSD-F2000GBMP700, 2048 GB, teste 30/05/2024 (RND4K impresso como 78.00/285.00)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://ssd-tester.com/corsair_mp700_2tb.html",
+   "valorColetado": 78.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CSSD-F2000GBMP700, 2048 GB, teste 30/05/2024 (RND4K impresso como 78.00/285.00)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://ssd-tester.com/corsair_mp700_2tb.html",
+   "valorColetado": 285.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "tabela CDM do ssd-tester; CSSD-F2000GBMP700, 2048 GB, teste 30/05/2024 (RND4K impresso como 78.00/285.00)"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 14575.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T705 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 12745.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T705 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 79.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T705 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 309.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T705 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 12397.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Pro 2 TB – Corsair-Kühler'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 11835.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Pro 2 TB – Corsair-Kühler'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 78.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Pro 2 TB – Corsair-Kühler'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 311.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Pro 2 TB – Corsair-Kühler'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 10393.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Elite 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 8753.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Elite 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 84.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Elite 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 306.6,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 Elite 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 10089.1,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Seagate FireCuda 540 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 10198.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Seagate FireCuda 540 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 84.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Seagate FireCuda 540 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 316.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Seagate FireCuda 540 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 12417.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 11779.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 85.7,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 334.0,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Crucial T700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 10071.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 10222.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 77.9,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 313.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); entrada 'Corsair MP700 2 TB'"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 14507.2,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); valor bate, MAS a entrada se chama 'MSI Spatium M580 Pro 2 TB*' (com asterisco), não 'Frozr'; 'Frozr' só aparece na tabela de TBW (4 TB). Não achei produto 'M580 Pro' na MSI (só o M580 FROZR), então é provável que seja o mesmo SSD, mas a identidade não está provada. Impacto baixo: só entra na medianaProvisoria, o valor usa o ssd-tester"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 12947.5,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); valor bate, MAS a entrada se chama 'MSI Spatium M580 Pro 2 TB*' (com asterisco), não 'Frozr'; 'Frozr' só aparece na tabela de TBW (4 TB). Não achei produto 'M580 Pro' na MSI (só o M580 FROZR), então é provável que seja o mesmo SSD, mas a identidade não está provada. Impacto baixo: só entra na medianaProvisoria, o valor usa o ssd-tester"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 80.3,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); valor bate, MAS a entrada se chama 'MSI Spatium M580 Pro 2 TB*' (com asterisco), não 'Frozr'; 'Frozr' só aparece na tabela de TBW (4 TB). Não achei produto 'M580 Pro' na MSI (só o M580 FROZR), então é provável que seja o mesmo SSD, mas a identidade não está provada. Impacto baixo: só entra na medianaProvisoria, o valor usa o ssd-tester"
+  },
+  {
+   "arquivo": "discos-gen5",
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "url": "https://www.computerbase.de/artikel/storage/samsung-9100-pro-ssd-test.91540/",
+   "valorColetado": 311.4,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "ComputerBase (review do Samsung 9100 Pro), gráficos CDM 8.0.4. RND4K Q1T1 escrita lida no 3º bloco de resultados (título do gráfico fora do trecho lido; ordem e grandeza batem); valor bate, MAS a entrada se chama 'MSI Spatium M580 Pro 2 TB*' (com asterisco), não 'Frozr'; 'Frozr' só aparece na tabela de TBW (4 TB). Não achei produto 'M580 Pro' na MSI (só o M580 FROZR), então é provável que seja o mesmo SSD, mas a identidade não está provada. Impacto baixo: só entra na medianaProvisoria, o valor usa o ssd-tester"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3479691)",
+   "url": "https://www.gpumagick.com/scores/3479691",
+   "valorColetado": 1230,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 10 19044; CPU Ryzen 5 8600G; DEV 1002-15BF; clock 800-2800 MHz; FurMark 2.11.0.4. Mesma máquina provável de 3479686 e 3479766 (Win10 19044, SUB 1043-8877, mesmo dia, 40 min de diferença)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3479766)",
+   "url": "https://www.gpumagick.com/scores/3479766",
+   "valorColetado": 1248,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 10 19044; CPU Ryzen 5 8600G; DEV 1002-15BF; clock 800-2800 MHz; FurMark 2.11.0.4 (mesma máquina provável de 3479686/3479691)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (envio 3520930)",
+   "url": "https://www.gpumagick.com/scores/3520930",
+   "valorColetado": 1401,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 5 8600G; DEV 1002-15BF; clock 800-2800 MHz; FurMark 2.11.0.4; 3D Renderer 'Radeon 5'"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p (envio 2909435)",
+   "url": "https://www.gpumagick.com/scores/2909435",
+   "valorColetado": 1168,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 5 8500G; DEV 1002-15C8; clock 800-2800 MHz; FurMark 2.10.2.0 (é o próprio valor da mediana)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p (envio 2816329)",
+   "url": "https://www.gpumagick.com/scores/2816329",
+   "valorColetado": 1337,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL) 2.4.3.0 (versão antiga), API 'OpenGL 4.6.0 Compatibility Profile', 1920x1080, 60000 ms; Windows 11 26100; CPU Ryzen 5 8500G; DEV 1002-15C8; clock 800-2800 MHz (maior valor do grupo)"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p (envio 2982149)",
+   "url": "https://www.gpumagick.com/scores/2982149",
+   "valorColetado": 914,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26200; CPU Ryzen 5 8500G; DEV 1002-15C8; clock 800-2800 MHz; FurMark 2.10.2.0; 3D Renderer 'Ryzen 5' (GPU0 'AMD Radeon 740M Graphics'). Fica pouco acima do corte 860.5"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p (envio 3339795)",
+   "url": "https://www.gpumagick.com/scores/3339795",
+   "valorColetado": 919,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26340; CPU Ryzen 5 8500G; DEV 1002-15C8; clock 800-2800 MHz; FurMark 2.10.2.0"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p (envio 3502430)",
+   "url": "https://www.gpumagick.com/scores/3502430",
+   "valorColetado": 1246,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Ryzen 5 8500G; DEV 1002-15C8; clock 1695-2800 MHz; FurMark 2.11.0.4"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "intel-graphics-core-ultra-9-285k",
+   "metrica": "furmark2_gl_1080p (envio 3539327; item sem valor, só medianaProvisoria)",
+   "url": "https://www.gpumagick.com/scores/3539327",
+   "valorColetado": 1523,
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "pontuação igual; FurMark (GL), OpenGL, 1920x1080, 60000 ms; Windows 11 26300; CPU Intel Core Ultra 9 285K; 3D Renderer e GPU0 'Intel(R) Graphics', nenhuma placa dedicada listada; DEV 8086-7D67; clock 550-2000 MHz (dentro do oficial). Conferido por estar bem acima do 235 (983) e 270K Plus (1046.5): o envio é real, mas é um só"
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "deviceId 1002-13C0",
+   "metrica": "deviceId",
+   "url": "https://www.gpumagick.com/scores/3146829",
+   "valorColetado": "1002-13C0",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Todas as páginas abertas com esses processadores mostram 'DEV: 1002-13C0' (envios 3146829, 3386736, 3388301, 3431398, 3492016 (9700X), 3275767, 3226372, 3403248, 3543645, 3238153 (9800X3D)). Ligação ao nome do die (Granite Ridge (Ryzen 9000)) conferida só pelo processador de cada envio; a entrada no pci.ids não foi lida (página truncada). Para 8086-7D67, uma mensagem da lista dri-devel também mostra 7d67 num Core Ultra 7 265K."
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "deviceId 1002-164E",
+   "metrica": "deviceId",
+   "url": "https://www.gpumagick.com/scores/3190612",
+   "valorColetado": "1002-164E",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Todas as páginas abertas com esses processadores mostram 'DEV: 1002-164E' (envios 3190612, 3470615, 3222029, 3469099, 3519426 (7800X3D), 3169979, 3291324, 3373616, 3518843, 3519121 (7700), 3199439, 3504830, 3484549, 3449263, 3179577 (7600X)). Ligação ao nome do die (Raphael (Ryzen 7000)) conferida só pelo processador de cada envio; a entrada no pci.ids não foi lida (página truncada). Para 8086-7D67, uma mensagem da lista dri-devel também mostra 7d67 num Core Ultra 7 265K."
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "deviceId 1002-15BF",
+   "metrica": "deviceId",
+   "url": "https://www.gpumagick.com/scores/3439426",
+   "valorColetado": "1002-15BF",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Todas as páginas abertas com esses processadores mostram 'DEV: 1002-15BF' (envios 3439426, 3461528, 3534954, 3532582, 3449660 (8700G), 3449083, 3467104, 3479686, 3479691, 3479766, 3520930 (8600G)). Ligação ao nome do die (Phoenix (8700G e 8600G)) conferida só pelo processador de cada envio; a entrada no pci.ids não foi lida (página truncada). Para 8086-7D67, uma mensagem da lista dri-devel também mostra 7d67 num Core Ultra 7 265K."
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "deviceId 1002-15C8",
+   "metrica": "deviceId",
+   "url": "https://www.gpumagick.com/scores/2909435",
+   "valorColetado": "1002-15C8",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Todas as páginas abertas com esses processadores mostram 'DEV: 1002-15C8' (envios 2909435, 2816329, 2982149, 3339795, 3502430 (8500G)). Ligação ao nome do die (Phoenix 2 (8500G)) conferida só pelo processador de cada envio; a entrada no pci.ids não foi lida (página truncada). Para 8086-7D67, uma mensagem da lista dri-devel também mostra 7d67 num Core Ultra 7 265K."
+  },
+  {
+   "arquivo": "igpus-v11",
+   "item": "deviceId 8086-7D67",
+   "metrica": "deviceId",
+   "url": "https://www.gpumagick.com/scores/3539327",
+   "valorColetado": "8086-7D67",
+   "veredito": "confirmado",
+   "valorCorrigido": null,
+   "nota": "Todas as páginas abertas com esses processadores mostram 'DEV: 8086-7D67' (envios 3539327 (Core Ultra 9 285K)). Ligação ao nome do die (Intel Graphics do Core Ultra 200S (Arrow Lake-S)) conferida só pelo processador de cada envio; a entrada no pci.ids não foi lida (página truncada). Para 8086-7D67, uma mensagem da lista dri-devel também mostra 7d67 num Core Ultra 7 265K."
+  }
+ ],
+ "medianasRecalculadas": [
+  {
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14775.3,
+   "recalculada": 14775.3,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 13494.41,
+   "recalculada": 13494.41,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 80.13,
+   "recalculada": 80.13,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 80.13"
+  },
+  {
+   "item": "samsung-9100-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 236.67,
+   "recalculada": 236.67,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 236.67"
+  },
+  {
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14932.4,
+   "recalculada": 14932.4,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 14085.7,
+   "recalculada": 14085.7,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 106.8,
+   "recalculada": 106.8,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "wd-black-sn8100-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 315.5,
+   "recalculada": 315.5,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14773.9,
+   "recalculada": 14773.9,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 14773.9"
+  },
+  {
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 11930.8,
+   "recalculada": 11930.8,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 11930.8"
+  },
+  {
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 99.3,
+   "recalculada": 99.3,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 99.3"
+  },
+  {
+   "item": "wd-black-sn8100-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 234.04,
+   "recalculada": 234.04,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 234.04"
+  },
+  {
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14491.83,
+   "recalculada": 14491.835,
+   "nota": "mediana de 4 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 12734.4,
+   "recalculada": 12734.4,
+   "nota": "mediana de 4 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 79.5,
+   "recalculada": 79.5,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t705-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 309.5,
+   "recalculada": 309.5,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14478.0,
+   "recalculada": 14478,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 13442.3,
+   "recalculada": 13442.3,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 80.71,
+   "recalculada": 80.71,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 87.2, recalculada 87.205"
+  },
+  {
+   "item": "crucial-t710-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 245.08,
+   "recalculada": 245.08,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 279.59, recalculada 279.59"
+  },
+  {
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14730.0,
+   "recalculada": 14730,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 14132.6,
+   "recalculada": 14132.6,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 85.0,
+   "recalculada": 85,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "kingston-fury-renegade-g5-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 284.0,
+   "recalculada": 284,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 12397.3,
+   "recalculada": 12397.3,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 11828.15,
+   "recalculada": 11828.15,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 78.5,
+   "recalculada": 78.5,
+   "nota": "valor null; comparada a medianaProvisoria (n=1, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 311.5,
+   "recalculada": 311.5,
+   "nota": "valor null; comparada a medianaProvisoria (n=1, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 10392.3,
+   "recalculada": 10392.3,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 8755.56,
+   "recalculada": 8755.555,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 86.91,
+   "recalculada": 86.905,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "corsair-mp700-elite-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 326.51,
+   "recalculada": 326.515,
+   "nota": "valor null; comparada a medianaProvisoria (n=2, sem ssd-tester)"
+  },
+  {
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 10089.1,
+   "recalculada": 10089.1,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 10198.5,
+   "recalculada": 10198.5,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 83.29,
+   "recalculada": 83.29,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 84.0, recalculada 83.995"
+  },
+  {
+   "item": "seagate-firecuda-540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 317.09,
+   "recalculada": 317.09,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 316.64, recalculada 316.645"
+  },
+  {
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 9620.97,
+   "recalculada": 9620.97,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 9620.97"
+  },
+  {
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 8818.29,
+   "recalculada": 8818.29,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 8818.29"
+  },
+  {
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 84.24,
+   "recalculada": 84.24,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 84.24"
+  },
+  {
+   "item": "seagate-firecuda-540-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 336.17,
+   "recalculada": 336.17,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 336.17"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 13626.3,
+   "recalculada": 13626.3,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 13626.3"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 10636.5,
+   "recalculada": 10636.5,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 10636.5"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 72.37,
+   "recalculada": 72.37,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 72.37"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 237.39,
+   "recalculada": 237.39,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 237.39"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14505.3,
+   "recalculada": 14505.3,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 14505.3"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 12798.1,
+   "recalculada": 12798.1,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 12798.1"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 71.51,
+   "recalculada": 71.51,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 71.51"
+  },
+  {
+   "item": "gigabyte-aorus-gen5-14000-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 222.63,
+   "recalculada": 222.63,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 222.63"
+  },
+  {
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14086.4,
+   "recalculada": 14086.4,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 14296.8, recalculada 14296.8"
+  },
+  {
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 12906.2,
+   "recalculada": 12906.2,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 12926.85, recalculada 12926.85"
+  },
+  {
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 54.36,
+   "recalculada": 54.36,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 67.33, recalculada 67.33"
+  },
+  {
+   "item": "msi-spatium-m580-frozr-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 237.13,
+   "recalculada": 237.13,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 274.26, recalculada 274.265"
+  },
+  {
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 12361.6,
+   "recalculada": 12361.6,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 12820.8, recalculada 12820.8"
+  },
+  {
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 12072.0,
+   "recalculada": 12072.0,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 10997.0, recalculada 10997.0"
+  },
+  {
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 74.77,
+   "recalculada": 74.77,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 74.77"
+  },
+  {
+   "item": "teamgroup-t-force-z540-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 244.72,
+   "recalculada": 244.72,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 244.72"
+  },
+  {
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 14194.1,
+   "recalculada": 14194.1,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 14262.55, recalculada 14262.55"
+  },
+  {
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 13252.6,
+   "recalculada": 13252.6,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 13255.8, recalculada 13255.8"
+  },
+  {
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 75.37,
+   "recalculada": 75.37,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 77.53, recalculada 77.535"
+  },
+  {
+   "item": "lexar-nm1090-pro-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 231.33,
+   "recalculada": 231.33,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 256.06, recalculada 256.065"
+  },
+  {
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 11103.0,
+   "recalculada": 11103,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 9503.0,
+   "recalculada": 9503,
+   "nota": "mediana de 3 fontes principais conferidas"
+  },
+  {
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 74.75,
+   "recalculada": 74.75,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 77.78, recalculada 77.775"
+  },
+  {
+   "item": "crucial-p510-1tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 234.7,
+   "recalculada": 234.7,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 272.15, recalculada 272.15"
+  },
+  {
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 10002.2,
+   "recalculada": 10002.2,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 10002.2"
+  },
+  {
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 9133.0,
+   "recalculada": 9133.0,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 9133.0"
+  },
+  {
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 73.03,
+   "recalculada": 73.03,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 73.03"
+  },
+  {
+   "item": "crucial-p510-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 226.77,
+   "recalculada": 226.77,
+   "nota": "n=1 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada None, recalculada 226.77"
+  },
+  {
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 12408.1,
+   "recalculada": 12408.1,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 12412.55, recalculada 12412.55"
+  },
+  {
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 11857.7,
+   "recalculada": 11857.7,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 11818.45, recalculada 11818.45"
+  },
+  {
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 86.29,
+   "recalculada": 86.29,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 86.0, recalculada 85.995"
+  },
+  {
+   "item": "crucial-t700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 322.44,
+   "recalculada": 322.44,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 328.22, recalculada 328.22"
+  },
+  {
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_r",
+   "coletada": 10078.8,
+   "recalculada": 10078.8,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 10075.0, recalculada 10075.0"
+  },
+  {
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_seq_q8t1_w",
+   "coletada": 10192.6,
+   "recalculada": 10192.6,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 10207.45, recalculada 10207.45"
+  },
+  {
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_r",
+   "coletada": 78.0,
+   "recalculada": 78.0,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 77.95, recalculada 77.95"
+  },
+  {
+   "item": "corsair-mp700-2tb",
+   "metrica": "cdm_rnd4k_q1t1_w",
+   "coletada": 285.0,
+   "recalculada": 285.0,
+   "nota": "n=2 (<3): valor = ssd-tester, conferido; medianaProvisoria coletada 299.1, recalculada 299.1"
+  },
+  {
+   "item": "radeon-graphics-ryzen-7-9800x3d",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 568.5,
+   "recalculada": 568.5,
+   "nota": "mediana do grupo 2 pentes com os 12 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-graphics-ryzen-7-9700x",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 568,
+   "recalculada": 568,
+   "nota": "mediana do grupo 2 pentes com os 5 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-graphics-ryzen-7-7800x3d",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 567,
+   "recalculada": 567,
+   "nota": "mediana do grupo 2 pentes com os 21 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 542,
+   "recalculada": 542,
+   "nota": "mediana do grupo 2 pentes com os 5 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-graphics-ryzen-5-7600x",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 563.5,
+   "recalculada": 563.5,
+   "nota": "mediana do grupo 2 pentes com os 8 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 1557,
+   "recalculada": 1557,
+   "nota": "mediana do grupo 2 pentes com os 11 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 1278,
+   "recalculada": 1278.0,
+   "nota": "mediana do grupo 2 pentes com os 6 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-740m-ryzen-5-8500g",
+   "metrica": "furmark2_gl_1080p",
+   "coletada": 1168,
+   "recalculada": 1168,
+   "nota": "mediana do grupo 2 pentes com os 19 envios listados (os valores dos envios abertos batem)"
+  },
+  {
+   "item": "radeon-760m-ryzen-5-8600g",
+   "metrica": "furmark2_gl_1080p (sem o envio 3449083)",
+   "coletada": 1278,
+   "recalculada": 1248,
+   "nota": "cenário corrigido: tirando 3449083 (1656, clock não aparece na página, valor acima dos envios excluídos por OC). n=5, ~3 máquinas (3 envios da mesma máquina)"
+  },
+  {
+   "item": "radeon-780m-ryzen-7-8700g",
+   "metrica": "furmark2_gl_1080p (sensibilidade, sem 3439426)",
+   "coletada": 1557,
+   "recalculada": 1552.5,
+   "nota": "só sensibilidade: o envio 1896 é válido pelos critérios, mas está muito acima dos outros"
+  },
+  {
+   "item": "radeon-graphics-ryzen-7-7700",
+   "metrica": "furmark2_gl_1080p (sensibilidade, sem 3519121)",
+   "coletada": 542,
+   "recalculada": 557.0,
+   "nota": "só sensibilidade: 3519121 não mostra clock na página. Com n=5 a mediana é instável; 3169979 (502) também fica a 4 pontos do corte 498"
+  }
+ ],
+ "resumo": "Verificação cética de 18/12/2026 só com WebFetch/WebSearch. 195 checagens: confirmado 194, derrubado 1. iGPUs: os 8 itens com valor tiveram 5 ou 6 envios reabertos cada (todos os 5 do 9700X e do 7700; os 6 do 8600G), mais o único envio do Core Ultra 9 285K; pontuação, FurMark (GL)/OpenGL/1920x1080/60 s, CPU de desktop, Windows e device ID batem em todos. As 8 medianas recalculam igual. Problema principal: 8600G, envio 3449083 (1656) não mostra clock e está acima dos envios que o próprio coletor tirou por OC; sem ele a mediana vira 1248 (contra 1278). Dois envios sem clock visível (9800X3D 3543645, 7700 3519121) foram mantidos com ressalva. 8600G: 3 dos 6 envios do grupo alto parecem ser da mesma máquina. Device IDs 1002-13C0, 1002-164E, 1002-15BF, 1002-15C8 e 8086-7D67 confirmados nas páginas dos envios. Discos: todas as 148 fontes principais (todas as URLs que entram em valor ou medianaProvisoria) foram reabertas e todos os valores, linhas/colunas e capacidades batem; medianas e a regra n<3 -> ssd-tester recalculam igual (só diferenças de arredondamento na 2ª casa: T705 SEQ leitura e três medianaProvisoria do MP700 Elite). Ressalvas: ComputerBase chama o MSI de 'Spatium M580 Pro 2 TB*' e não 'Frozr' (só afeta medianaProvisoria); Wccftech rotula o T710 como 'P710' no gráfico SEQ1M; Wccftech dá 9922 MB/s de escrita para o Z540 2TB, muito abaixo do ssd-tester (12072); RND4K escrita do ComputerBase (review 9100 Pro) lida pela ordem dos blocos, sem o título do gráfico no trecho lido. Nenhum site bloqueou; a gpumagick deu limite de taxa do serviço de busca duas vezes e foi lida de novo depois."
+}

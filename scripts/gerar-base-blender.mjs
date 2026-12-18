@@ -361,7 +361,8 @@ export function montarBaseBlender(agregados, opcoes) {
   const semSuporteGpu = {};
   // Os vídeos integrados AMD (Vega) da base. v1.0.0: os da Intel (id "intel-…") ficam fora do mapa (a
   // nota diz "só placa dedicada", sem afirmar que o Blender não roda neles).
-  for (const i of igpus) if (!i.id.startsWith('intel-')) semSuporteGpu[i.id] = TEXTO_IGPU_SEM_SUPORTE;
+  // v1.1.0: os AMD RDNA (AM5, `rdna`) também ficam fora (não são Vega).
+  for (const i of igpus) if (!i.id.startsWith('intel-') && i.rdna !== true) semSuporteGpu[i.id] = TEXTO_IGPU_SEM_SUPORTE;
   for (const id of IDS_POLARIS) semSuporteGpu[id] = TEXTO_POLARIS_SEM_SUPORTE;
 
   const linhasCpu = cpus.map((c) => ({ ...linhaDe(c, 'cpu', casarCpu(c, agregados, apelidos), 'CPU'), threadripper: c.threadripper === true }));

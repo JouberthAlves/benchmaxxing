@@ -32,8 +32,10 @@ import {
   notasDoPc,
   notaTemperatura,
   pecasNaBase,
+  marcaDoProcessador,
   processadorIntel,
-  TEXTO_PLACA_INTEL,
+  TEXTO_CHIPSET_OUTRA_MARCA,
+  TEXTO_CHIPSET_SEM_NOTA,
   TEXTO_SEM_CHIPSET,
 } from './nota';
 import { buscarNaBase, detalheDaPecaBase, pecasSimilares } from './pecas';
@@ -58,13 +60,15 @@ function pcCom(nomeCpu: string, baseId?: string, nomeGpu?: string): SpecsPerfil 
 }
 
 describe('v1.0.0: os Intel no base.json versionado', () => {
-  it('337 processadores (os 339 da pesquisa menos os 2 sem ficha), 66 com single e multi; 258 iGPUs, 70 com FurMark', () => {
+  // v1.1.0: o validador do CPU-Z entra nos LGA1851 (68 com single e multi, 72 com algum) e o 285K ganha FurMark.
+  it('337 processadores (os 339 da pesquisa menos os 2 sem ficha), 68 com single e multi; 258 iGPUs, 71 com FurMark', () => {
     expect(intel).toHaveLength(337);
-    expect(intel.filter((c) => c.metricas.cpuzSingle && c.metricas.cpuzMulti)).toHaveLength(66);
-    expect(intel.filter((c) => Object.keys(c.metricas).length > 0)).toHaveLength(66);
+    expect(intel.filter((c) => c.metricas.cpuzSingle && c.metricas.cpuzMulti)).toHaveLength(68);
+    expect(intel.filter((c) => Object.keys(c.metricas).length > 0)).toHaveLength(72);
     expect(igpusIntel).toHaveLength(258);
-    expect(igpusIntel.filter((i) => i.metricas.furmark)).toHaveLength(70);
-    expect(BASE.cpus.filter((c) => !c.id.startsWith('intel-'))).toHaveLength(93);
+    expect(igpusIntel.filter((i) => i.metricas.furmark)).toHaveLength(71);
+    // v1.1.0: os 93 Ryzen de antes e os 93 AM5 novos.
+    expect(BASE.cpus.filter((c) => !c.id.startsWith('intel-'))).toHaveLength(186);
     expect(intel.some((c) => c.nome === 'Core i3-7120' || c.nome === 'Core i3-7320T')).toBe(false);
   });
 
@@ -128,10 +132,11 @@ describe('v1.0.0: os Intel no base.json versionado', () => {
     // O LanOC dos 14ª ("stock não confirmado") fica fora: só o Comptoir.
     expect(m('intel-core-i9-14900k').cpuzSingle).toEqual({ valor: 908, selo: 'fonte-unica', fontes: 1 });
     // A referência da CPUID conta uma vez; AUTOBUY e PChome com memória acima da especificação, não.
-    expect(m('intel-core-ultra-9-285k').cpuzSingle).toEqual({ valor: 898, selo: 'fonte-unica', fontes: 1 });
-    expect(m('intel-core-ultra-9-285k').cpuzMulti).toEqual({ valor: 18855, selo: 'fonte-unica', fontes: 1 });
-    // IT之家 + as duas capturas do fórum ZOL (pessoas diferentes) + a OFweek.
-    expect(m('intel-core-ultra-5-250k-plus').cpuzSingle).toMatchObject({ selo: 'firme', fontes: 4 });
+    // v1.1.0: mais o CPU-Z Validator (890 e 18375), uma fonte.
+    expect(m('intel-core-ultra-9-285k').cpuzSingle).toEqual({ valor: 894, selo: 'estimativa', fontes: 2 });
+    expect(m('intel-core-ultra-9-285k').cpuzMulti).toEqual({ valor: 18615, selo: 'estimativa', fontes: 2 });
+    // IT之家 + as duas capturas do fórum ZOL (pessoas diferentes) + a OFweek; v1.1.0: + o validador (V3).
+    expect(m('intel-core-ultra-5-250k-plus').cpuzSingle).toEqual({ valor: 844, selo: 'firme', fontes: 5 });
     expect(m('intel-core-ultra-5-250k-plus').cpuzMulti).toMatchObject({ valor: 13728.7, selo: 'firme', fontes: 3 });
     // O CPU-Z Validator é uma fonte (os envios são a amostra), como na base AMD; a CPUID é outra.
     expect(m('intel-core-i5-6400').cpuzSingle).toEqual({ valor: 348, selo: 'fonte-unica', fontes: 1, amostra: 3 });
@@ -260,9 +265,10 @@ describe('v1.0.0: iGPU Intel', () => {
     expect(notaGpu({ gpu: igpu, modelo: 'x' }).selo).toBe('estimativa');
   });
 
+  // v1.1.0: o 285K ganhou FurMark (1 envio); o 265K continua sem.
   it('iGPU sem FurMark na base: nota só com a medição, sem a linha da média e sem quebrar', () => {
-    const igpu = acharIgpu('Intel(R) Core(TM) Ultra 9 285K');
-    expect(igpu).toMatchObject({ id: 'intel-graphics-core-ultra-9-285k', metricas: {} });
+    const igpu = acharIgpu('Intel(R) Core(TM) Ultra 7 265K');
+    expect(igpu).toMatchObject({ id: 'intel-graphics-core-ultra-7-265k', metricas: {} });
     const medida = notaGpu({ pontos: 1300, gpu: igpu, modelo: 'Intel(R) Graphics', pentes: 1 });
     expect(medida.selo).toBe('medida');
     expect(medida.medias).toBeUndefined();
@@ -392,18 +398,53 @@ describe('v1.0.0: candidatos de upgrade pelo soquete', () => {
   });
 });
 
-describe('v1.0.0: placa-mãe num PC Intel', () => {
-  it('sem nota de placa, com o texto da pendência (não "Escolha o chipset"), mesmo com um chipset AMD escolhido', () => {
-    const placa = (nome: string, chipset?: string): Peca => ({ tipo: 'placa', nome, detalhes: chipset ? { chipset } : {} });
-    for (const p of [placa('PRIME B460M-A'), placa('Z790 AORUS ELITE'), placa('PRIME B460M-A', 'B550')]) {
-      const s = { ...pcCom('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz'), placa: p };
-      const n = notasDoPc(s, {}, { build: true }).find((x) => x.tipo === 'placa');
-      expect(n).toMatchObject({ selo: 'sem-dado', explicacao: TEXTO_PLACA_INTEL, nota: 0 });
-      expect(avisoNotaIncompleta(notasDoPc(s, {}, { build: true }))).toContain('chipsets Intel');
+describe('v1.1.0: placa-mãe num PC Intel', () => {
+  const placa = (nome: string, chipset?: string): Peca => ({ tipo: 'placa', nome, detalhes: chipset ? { chipset } : {} });
+  const notaDaPlaca = (cpu: string, p: Peca) => notasDoPc({ ...pcCom(cpu), placa: p }, {}, { build: true }).find((x) => x.tipo === 'placa');
+
+  it('chipset Intel da tabela dá nota (Z790 = 9.200, B460 = 5.200), pelo nome ou pelo escolhido', () => {
+    expect(notaDaPlaca('Intel(R) Core(TM) i5-13600K', placa('ASUS PRIME Z790-P WIFI'))).toMatchObject({ selo: 'medida', nota: 9200 });
+    expect(notaDaPlaca('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz', placa('PRIME B460M-A'))).toMatchObject({ nota: 5200 });
+    expect(notaDaPlaca('Intel(R) Core(TM) Ultra 9 285K', placa('Placa OEM', 'Z890'))).toMatchObject({ nota: 9700 });
+  });
+
+  it('chipset AMD num PC Intel (e Intel num PC AMD) fica sem nota, com o texto da outra marca', () => {
+    for (const p of [placa('MSI B550M-A PRO'), placa('Dell 0K240Y', 'B550')]) {
+      const n = notaDaPlaca('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz', p);
+      expect(n).toMatchObject({ selo: 'sem-dado', explicacao: TEXTO_CHIPSET_OUTRA_MARCA, nota: 0 });
     }
-    // AMD continua como antes.
-    expect(notaPlaca(placa('PRIME B460M-A')).explicacao).toBe(TEXTO_SEM_CHIPSET);
+    // O nome diz um chipset da marca do processador: ele vale no lugar do salvo da outra marca.
+    expect(notaDaPlaca('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz', placa('PRIME B460M-A', 'B550'))).toMatchObject({
+      selo: 'medida',
+      nota: 5200,
+    });
+    expect(notaDaPlaca('AMD Ryzen 7 5700X 8-Core Processor', placa('ASUS PRIME Z790-P'))).toMatchObject({
+      selo: 'sem-dado',
+      explicacao: TEXTO_CHIPSET_OUTRA_MARCA,
+    });
+    const s = { ...pcCom('Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz'), placa: placa('MSI B550M-A PRO') };
+    expect(avisoNotaIncompleta(notasDoPc(s, {}, { build: true }))).toContain('o chipset certo da placa');
+    // Sem a marca do processador, vale a tabela inteira (como antes da 1.1.0 para os AMD).
     expect(notaPlaca(placa('MSI B550M-A PRO')).nota).toBe(8200);
+    expect(notaPlaca(placa('ASUS PRIME Z790-P')).nota).toBe(9200);
+    expect(notaPlaca(placa('Placa genérica')).explicacao).toBe(TEXTO_SEM_CHIPSET);
+  });
+
+  it('W680 (e os outros W/Q) fica sem nota, com o texto de estação de trabalho', () => {
+    for (const nome of ['ASUS Pro WS W680-ACE', 'Fujitsu D3644-B Q370', 'Supermicro X13SAE W680', 'Placa W880']) {
+      const n = notaDaPlaca('Intel(R) Core(TM) i9-14900K', placa(nome));
+      expect(n, nome).toMatchObject({ selo: 'sem-dado', explicacao: TEXTO_CHIPSET_SEM_NOTA, nota: 0 });
+    }
+    const s = { ...pcCom('Intel(R) Core(TM) i9-14900K'), placa: placa('ASUS Pro WS W680-ACE') };
+    expect(avisoNotaIncompleta(notasDoPc(s, {}, { build: true }))).toContain('estação de trabalho');
+  });
+
+  it('a marca do processador: Intel, AMD, ou null quando o nome não diz', () => {
+    expect(marcaDoProcessador({ nome: 'Core i5-10400', baseId: 'intel-core-i5-10400' })).toBe('Intel');
+    expect(marcaDoProcessador({ nome: 'AMD Ryzen 7 9800X3D 8-Core Processor' })).toBe('AMD');
+    expect(marcaDoProcessador({ nome: 'AMD Ryzen 5 1600AF Six-Core Processor' })).toBe('AMD');
+    expect(marcaDoProcessador({ nome: 'Processador genérico' })).toBeNull();
+    expect(marcaDoProcessador(null)).toBeNull();
   });
 
   it('processadorIntel: pelo id da base ou, fora dela, pelo nome lido', () => {

@@ -85,10 +85,11 @@ function suportePeloNome(nome: string): SuporteGpu {
 
 /**
  * v1.0.0: o motivo padrão de um vídeo integrado da base sem nota de GPU no Blender: os da AMD são Vega
- * (o Blender 4.5 não renderiza neles); os da Intel (id "intel-…") ficam "só placa dedicada".
+ * (o Blender 4.5 não renderiza neles); os da Intel (id "intel-…") ficam "só placa dedicada". v1.1.0: os
+ * AMD RDNA (AM5, `rdna`) também ficam "só placa dedicada".
  */
-export function textoIgpuDaBase(igpu: Pick<PecaBaseIgpu, 'id'>): string {
-  return igpu.id.startsWith('intel-') ? TEXTO_IGPU_FORA_DA_BASE : TEXTO_IGPU_SEM_SUPORTE;
+export function textoIgpuDaBase(igpu: Pick<PecaBaseIgpu, 'id' | 'rdna'>): string {
+  return igpu.id.startsWith('intel-') || igpu.rdna === true ? TEXTO_IGPU_FORA_DA_BASE : TEXTO_IGPU_SEM_SUPORTE;
 }
 
 /**

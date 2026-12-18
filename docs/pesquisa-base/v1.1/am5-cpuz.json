@@ -1,0 +1,3241 @@
+[
+ {
+  "id": "amd-ryzen-9-7950x3d",
+  "modelo": "AMD Ryzen 9 7950X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 16,
+   "threads": 32
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 711,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 724.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 711,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X3D', posição 50, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 724,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X3D', posição 54, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 780,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7950X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 14769,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 14678. LanOC testou (17.01.64 declarada) mas só dá diferença em % no texto; gráfico em imagem não pôde ser lido.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/32",
+      "valor": 14769,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X3D', posição 5, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/32",
+      "valor": 14678,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X3D', posição 13, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 15045,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7950X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-7950x",
+  "modelo": "AMD Ryzen 9 7950X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 16,
+   "threads": 32
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 754,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 754.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 754,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X', posição 40, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 754,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X', posição 43, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 789,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7950X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 15152,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 15152.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/32",
+      "valor": 15152,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X', posição 4, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/32",
+      "valor": 15152,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7950X', posição 10, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 15822,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7950X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-7900x3d",
+  "modelo": "AMD Ryzen 9 7900X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 12,
+   "threads": 24
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Procurado em valid.x86.fr/bench/1 e valid.cpuid.com/bench/1 (lista do 1 thread mostra só as ~200 melhores CPUs; o 7900X3D não aparece). CPU-Monkey não mostra mais CPU-Z.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 11120,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 11120.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/24",
+      "valor": 11120,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X3D', posição 15, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/24",
+      "valor": 11120,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X3D', posição 15, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-7900x",
+  "modelo": "AMD Ryzen 9 7900X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 12,
+   "threads": 24
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 750,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 734.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 750,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X', posição 41, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 734,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X', posição 50, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 791,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7900X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 11522,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 11405.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/24",
+      "valor": 11522,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X', posição 13, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/24",
+      "valor": 11405,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900X', posição 14, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 11923,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 7900X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+      "valor": 12005.7,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"the 7900 dropped down to 10668.6 from 12005.7\" (12005.7 = 7900X)",
+      "versaoTeste": "CPU-Z bench (versão não informada nesta review)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada LanOC: G.Skill Trident Z5 Neo DDR5 2x16GB 6000. A página de procedimentos desta review diz só \"CPUz's built-in benchmark\", sem a versão; por isso não entra na mediana. Data '19.Jan' (o caminho das imagens indica 2023). Número está no texto.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-7900",
+  "modelo": "AMD Ryzen 9 7900",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 12,
+   "threads": 24
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Procurado em valid.x86.fr/bench/1 e valid.cpuid.com/bench/1: não aparece. LanOC (review dos 7000 sem X) descreve o single só em palavras.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 10308,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 10308.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/24",
+      "valor": 10308,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900', posição 18, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/24",
+      "valor": 10308,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 7900', posição 18, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+      "valor": 10668.6,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"the 7900 dropped down to 10668.6 from 12005.7\"",
+      "versaoTeste": "CPU-Z bench (versão não informada nesta review)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada LanOC: G.Skill Trident Z5 Neo DDR5 2x16GB 6000. A página de procedimentos desta review diz só \"CPUz's built-in benchmark\", sem a versão; por isso não entra na mediana. Data '19.Jan' (o caminho das imagens indica 2023). Número está no texto.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-7800x3d",
+  "modelo": "AMD Ryzen 7 7800X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 666,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 665.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 666,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7800X3D', posição 63, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 665,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7800X3D', posição 71, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 728,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7800X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 7186,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 7241. LanOC tem review com 17.01.64 declarada, mas sem número no texto (só gráfico em imagem).",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 7186,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7800X3D', posição 14, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 7241,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7800X3D', posição 15, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 7130,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7800X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-7700x3d",
+  "modelo": "AMD Ryzen 7 7700X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16,
+   "nota": "Lançado em jul/2026 (AMD Computex 2026)."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Lançado em 16/07/2026 (blog da AMD, Computex 2026). Só há o número da Wccftech (faixa, versão não confirmada).",
+    "fontes": [
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 720,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7700X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em valid.x86.fr/bench/16 nem valid.cpuid.com/bench/16 (lista de 157 resultados conferida). Só há o número da Wccftech (faixa).",
+    "fontes": [
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 6996,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7700X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-7700x",
+  "modelo": "AMD Ryzen 7 7700X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 738,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 744.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 738,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700X', posição 46, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 744,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700X', posição 45, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 778,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7700X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 7652,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 7761.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 7652,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700X', posição 11, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 7761,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700X', posição 11, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 8407,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 7700X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+      "valor": 8018,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"going from 8018 on the 7700X to 7659 on the 7700\"",
+      "versaoTeste": "CPU-Z bench (versão não informada nesta review)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada LanOC: G.Skill Trident Z5 Neo DDR5 2x16GB 6000. A página de procedimentos desta review diz só \"CPUz's built-in benchmark\", sem a versão; por isso não entra na mediana. Data '19.Jan' (o caminho das imagens indica 2023). Número está no texto.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-7700",
+  "modelo": "AMD Ryzen 7 7700",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 724,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 709.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 724,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700', posição 48, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 709,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700', posição 57, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 7410,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 7416.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 7410,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700', posição 13, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 7416,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 7700', posição 13, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+      "valor": 7659,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"going from 8018 on the 7700X to 7659 on the 7700\"",
+      "versaoTeste": "CPU-Z bench (versão não informada nesta review)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada LanOC: G.Skill Trident Z5 Neo DDR5 2x16GB 6000. A página de procedimentos desta review diz só \"CPUz's built-in benchmark\", sem a versão; por isso não entra na mediana. Data '19.Jan' (o caminho das imagens indica 2023). Número está no texto.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7600x3d",
+  "modelo": "AMD Ryzen 5 7600X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios). Só há o número da Wccftech (faixa).",
+    "fontes": [
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 761,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 7600X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5182,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5182.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5182,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X3D', posição 13, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5182,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X3D', posição 13, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 6220,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 7600X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7600x",
+  "modelo": "AMD Ryzen 5 7600X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 728,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 717.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 728,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X', posição 47, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 717,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X', posição 56, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 770,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 7600X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5743,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5841.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5743,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X', posição 8, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5841,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600X', posição 8, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 6278,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 7600X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7600",
+  "modelo": "AMD Ryzen 5 7600",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 690,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 688.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 690,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600', posição 54, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 688,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600', posição 60, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5530,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5426.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5530,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600', posição 9, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5426,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7600', posição 10, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/ryzen-7000-series-non-x-cpus?start=2",
+      "valor": 5727,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"Then for the 7600, it scored 5727\"",
+      "versaoTeste": "CPU-Z bench (versão não informada nesta review)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada LanOC: G.Skill Trident Z5 Neo DDR5 2x16GB 6000. A página de procedimentos desta review diz só \"CPUz's built-in benchmark\", sem a versão; por isso não entra na mediana. Data '19.Jan' (o caminho das imagens indica 2023). Número está no texto.",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7500x3d",
+  "modelo": "AMD Ryzen 5 7500X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12,
+   "nota": "Modelo novo (aparece no validador; Tom's Hardware noticiou listagem em loja do Reino Unido). Data de lançamento não confirmada nesta pesquisa."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios).",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 4994,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5126.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 4994,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500X3D', posição 16, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5126,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500X3D', posição 15, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7500f",
+  "modelo": "AMD Ryzen 5 7500F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 649,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 646.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 649,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500F', posição 72, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 646,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500F', posição 77, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5509,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5500.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5509,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500F', posição 10, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5500,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7500F', posição 9, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7400f",
+  "modelo": "AMD Ryzen 5 7400F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios).",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5371,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5371.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5371,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7400F', posição 11, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5371,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 7400F', posição 11, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-7400",
+  "modelo": "AMD Ryzen 5 7400",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12,
+   "nota": "Lançado em set/2025, venda inicial só na Coreia do Sul."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Lançado em set/2025 (Coreia do Sul; TechSpot e Tom's Hardware). Sem linha no validador.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em valid.x86.fr/bench/12 nem valid.cpuid.com/bench/12.",
+    "fontes": []
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-8700g",
+  "modelo": "AMD Ryzen 7 8700G",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 687.2,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 684,
+     "max": 690.5
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 697. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 684,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700G w/', posição 57, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 697,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700G w/', posição 58, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "valor": 690.5,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"The 690.5 for the 8700G is behind the 11900K\"",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: 2x16GB G.Skill Trident Z5 Neo RGB DDR5-6400 (acima dos 5200 da AMD; o texto diz que as outras AM5 foram testadas a 6000). PBO não informado. Versão na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto. Data de publicação não aparece (lançamento citado 'on the 31st', jan/2024).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 681,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 8700G'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 7031.5,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 6789,
+     "max": 7274
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 7275. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada. O banco clássico (6789) e a V3 (7275) diferem bastante neste modelo.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 6789,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700G w/', posição 22, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 7275,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700G w/', posição 14, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "valor": 7274,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"In the multi-thread test, the 8700G scored 7274\"",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: 2x16GB G.Skill Trident Z5 Neo RGB DDR5-6400 (acima dos 5200 da AMD; o texto diz que as outras AM5 foram testadas a 6000). PBO não informado. Versão na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto. Data de publicação não aparece (lançamento citado 'on the 31st', jan/2024).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 7131,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 8700G'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-8700f",
+  "modelo": "AMD Ryzen 7 8700F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 681,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 677.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 681,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700F', posição 58, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 677,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700F', posição 66, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 6940,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 6940.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 6940,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700F', posição 17, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 6940,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 8700F', posição 19, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-8600g",
+  "modelo": "AMD Ryzen 5 8600G",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 662.1,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 658,
+     "max": 666.3
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 667. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 658,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8600G w/', posição 67, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 667,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8600G w/', posição 68, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "valor": 666.3,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"The 8600G had a 666.3\"",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: 2x16GB G.Skill Trident Z5 Neo RGB DDR5-6400 (acima dos 5200 da AMD; o texto diz que as outras AM5 foram testadas a 6000). PBO não informado. Versão na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto. Data de publicação não aparece (lançamento citado 'on the 31st', jan/2024).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5384.5,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 5219,
+     "max": 5550
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 5294. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5219,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8600G w/', posição 12, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5294,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8600G w/', posição 12, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "valor": 5550,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto: \"The 8600G on the other hand with its 6 cores was lower with a 5550\"",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: 2x16GB G.Skill Trident Z5 Neo RGB DDR5-6400 (acima dos 5200 da AMD; o texto diz que as outras AM5 foram testadas a 6000). PBO não informado. Versão na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto. Data de publicação não aparece (lançamento citado 'on the 31st', jan/2024).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-8500g",
+  "modelo": "AMD Ryzen 5 8500G",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12,
+   "nota": "Núcleos híbridos: 2 Zen 4 + 4 Zen 4c."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 659,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 659.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 659,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8500G w/', posição 66, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 659,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8500G w/', posição 73, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 4256,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 4256.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 4256,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8500G w/', posição 40, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 4256,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8500G w/', posição 41, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-8400f",
+  "modelo": "AMD Ryzen 5 8400F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 643,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 643.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 643,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8400F', posição 76, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 643,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8400F', posição 80, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5157,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5157.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5157,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8400F', posição 14, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5157,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 8400F', posição 14, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-3-8300g",
+  "modelo": "AMD Ryzen 3 8300G",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 4,
+   "threads": 8,
+   "nota": "Núcleos híbridos: 1 Zen 4 + 3 Zen 4c."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios). LanOC 8000G não testou o 8300G.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em valid.x86.fr/bench/8 nem valid.cpuid.com/bench/8 (181 resultados).",
+    "fontes": []
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-9950x",
+  "modelo": "AMD Ryzen 9 9950X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 16,
+   "threads": 32
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 863,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 874.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 863,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9950X', posição 11, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 874,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9950X', posição 10, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 885,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 9950X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 17019,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 17171.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/32",
+      "valor": 17019,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9950X', posição 2, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/32",
+      "valor": 17171,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9950X', posição 4, /bench/32",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 32 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 16892,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 9950X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-9900x3d",
+  "modelo": "AMD Ryzen 9 9900X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 12,
+   "threads": 24
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 847,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 847.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 847,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X3D', posição 18, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 847,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X3D', posição 17, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 12806,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 12916. Também aparece em /bench/12 (9273), envio com metade dos núcleos; ignorado (não é a contagem nativa).",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/24",
+      "valor": 12806,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X3D', posição 9, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/24",
+      "valor": 12916,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X3D', posição 9, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-9-9900x",
+  "modelo": "AMD Ryzen 9 9900X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 12,
+   "threads": 24
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 853,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 853.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 853,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X', posição 17, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 853,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X', posição 16, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 881,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 9900X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 12581,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 12663. Também aparece em /bench/12 (8224), envio com metade dos núcleos; ignorado.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/24",
+      "valor": 12581,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X', posição 10, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/24",
+      "valor": 12663,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 9 9900X', posição 10, /bench/24",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 24 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 13702,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 9 9900X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-9850x3d",
+  "modelo": "AMD Ryzen 7 9850X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 840,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 839. LanOC (review do 9850X3D) não informa a versão e só dá diferença ('60 points ahead of the 9800X3D').",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 840,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9850X3D', posição 23, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 839,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9850X3D', posição 23, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 893,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9850X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 8784,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 8878.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 8784,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9850X3D', posição 5, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 8878,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9850X3D', posição 5, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 9108,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9850X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-9800x3d",
+  "modelo": "AMD Ryzen 7 9800X3D",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 805.5,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 792,
+     "max": 819.1
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 793. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 792,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9800X3D', posição 33, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 793,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9800X3D', posição 33, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+      "valor": 819.1,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto da seção CPUz: 819.1 single-thread",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: G.SKILL Trident Z5 Neo RGB 2x16GB DDR5-6000 CL28-36-36-96 (EXPO). A página não diz se o PBO estava ligado; testes de fábrica fora da seção de overclock. Versão citada na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto.",
+      "dataPublicacao": "2024-11-06",
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 888,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9800X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 8611.3,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "mediana_fontes_independentes",
+    "n": 2,
+    "faixa": {
+     "min": 8592,
+     "max": 8630.6
+    },
+    "nFontesIndependentes": 2,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "V3 (valid.cpuid.com): 8612. Mediana do validador (valor do valid.x86.fr) e da(s) review(s) com 17.01.64 confirmada.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 8592,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9800X3D', posição 6, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 8612,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9800X3D', posição 6, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+      "valor": 8630.6,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "texto da seção CPUz: 8630.6 multi-thread",
+      "versaoTeste": "CPU-Z bench 17.01.64",
+      "versaoConfirmada": true,
+      "condicoes": "Bancada LanOC: G.SKILL Trident Z5 Neo RGB 2x16GB DDR5-6000 CL28-36-36-96 (EXPO). A página não diz se o PBO estava ligado; testes de fábrica fora da seção de overclock. Versão citada na tabela de procedimentos: \"CPUz's built-in benchmark on 17.01.64 version\". Número está no texto.",
+      "dataPublicacao": "2024-11-06",
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 8759,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9800X3D'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-9700x",
+  "modelo": "AMD Ryzen 7 9700X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 841,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 844.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 841,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9700X', posição 21, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 844,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9700X', posição 21, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 890,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9700X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 8137,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 8079. LanOC (9600X/9700X, 17.01.64 declarada) só dá '+300 pontos sobre o 7700X' no texto.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/16",
+      "valor": 8137,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9700X', posição 9, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/16",
+      "valor": 8079,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 7 9700X', posição 9, /bench/16",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 16 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 8750,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 7 9700X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-7-9700f",
+  "modelo": "AMD Ryzen 7 9700F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 8,
+   "threads": 16,
+   "nota": "Lançado em set/2025."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Lançado em set/2025 (inicialmente no site chinês da AMD). Não aparece em /bench/1.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em valid.x86.fr/bench/16 nem valid.cpuid.com/bench/16.",
+    "fontes": []
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-9600x",
+  "modelo": "AMD Ryzen 5 9600X",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": 818,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 820.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/1",
+      "valor": 818,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600X', posição 27, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/1",
+      "valor": 820,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600X', posição 27, /bench/1",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', aba '1 Thread'. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 878,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 9600X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 6275,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 6355.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 6275,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600X', posição 5, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 6355,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600X', posição 5, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://wccftech.com/review/amd-ryzen-7-7700x3d-4-5-ghz-3d-v-cache-cpu-review-the-budget-x3d-champ-for-am5/3/",
+      "valor": 6611,
+      "papel": "faixa",
+      "origem": "pagina_aberta",
+      "idNaFonte": "gráfico 'CPU-z (Higher is Better)', linha 'AMD Ryzen 5 9600X'",
+      "versaoTeste": "CPU-Z (versão não informada)",
+      "versaoConfirmada": false,
+      "condicoes": "Bancada da Wccftech (um único laboratório; os mesmos números se repetem em várias reviews dela, ex.: review do 9800X3D página 5). Memória e PBO não informados no gráfico; valores ficam bem acima do validador. Não entra na mediana (versão não confirmada).",
+      "dataPublicacao": null,
+      "dataDado": null,
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-9600",
+  "modelo": "AMD Ryzen 5 9600",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios). CPU-Monkey não mostra CPU-Z.",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 6237,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 6237.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 6237,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600', posição 6, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 6237,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9600', posição 6, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ },
+ {
+  "id": "amd-ryzen-5-9500f",
+  "modelo": "AMD Ryzen 5 9500F",
+  "grupo": "am5",
+  "extras": {
+   "soquete": "AM5",
+   "memoria": "DDR5",
+   "nucleos": 6,
+   "threads": 12,
+   "nota": "Lançado em set/2025."
+  },
+  "metricas": [
+   {
+    "id": "cpuz_st",
+    "valor": null,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "sem_dado",
+    "n": null,
+    "faixa": null,
+    "nFontesIndependentes": 0,
+    "medianaProvisoria": null,
+    "amostraPequena": false,
+    "estimativa": false,
+    "observacao": "Sem valor: não aparece no ranking do validador (valid.x86.fr e valid.cpuid.com) nem em review aberta com 17.01.64 confirmada no texto. Não aparece em /bench/1 (nenhum dos dois domínios).",
+    "fontes": []
+   },
+   {
+    "id": "cpuz_mt",
+    "valor": 5953,
+    "unidade": "pontos CPU-Z 17.01.64",
+    "metodo": "agregado_nao_documentado",
+    "n": 1,
+    "faixa": null,
+    "nFontesIndependentes": 1,
+    "medianaProvisoria": null,
+    "amostraPequena": true,
+    "estimativa": false,
+    "observacao": "Fonte única (validador CPU-Z, valid.x86.fr como principal). V3 (valid.cpuid.com): 5953.",
+    "fontes": [
+     {
+      "url": "https://valid.x86.fr/bench/12",
+      "valor": 5953,
+      "papel": "principal",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9500F', posição 7, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'Best CPU performance - 64-bit - December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     },
+     {
+      "url": "https://valid.cpuid.com/bench/12",
+      "valor": 5953,
+      "papel": "conferencia",
+      "origem": "pagina_aberta",
+      "idNaFonte": "linha 'AMD Ryzen 5 9500F', posição 7, /bench/12",
+      "versaoTeste": "CPU-Z bench 17.01.64 (validador: 'x64 - 2017.1')",
+      "versaoConfirmada": true,
+      "condicoes": "Ranking 'x64 - 2017.1 · Best CPU performance, December 2026', página de 12 threads. Envios de usuários, configuração variada; o site não diz se é melhor envio, média ou mediana, não publica quantos envios usa e não filtra overclock. Base V3 (beta), separada do banco clássico. Posição contada na ordem da lista pela ferramenta de leitura (a página não imprime o número da posição); pode variar ±1.",
+      "dataPublicacao": null,
+      "dataDado": "2026-12",
+      "dataAcesso": "2026-12-18"
+     }
+    ],
+    "fonteUnica": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,49 @@
+{
+  "data": "2026-12-18",
+  "nota": "Ajustes da 1.1.0 sobre a pesquisa de docs/pesquisa-base/v1.1/, aprovados pelo dono do app na spec (seção v1.1.0). O gerador (scripts/gerar-base.mjs) lê este arquivo e falha se uma exclusão não achar a fonte ou o envio. fontesExcluidas: fontes de CPU-Z dos AM5 (am5-cpuz.json) que saem da mediana, pelo id do modelo, a métrica da pesquisa (cpuz_st, cpuz_mt) e a URL. enviosExcluidos: envios do FurMark 2 (igpus-v11.json) que saem da mediana, pelo id do vídeo integrado e o número do envio na GPU Magick.",
+  "fontesExcluidas": [
+    {
+      "modelo": "amd-ryzen-7-8700g",
+      "metrica": "cpuz_st",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6400; a AMD especifica DDR5-5200 (regra da 1.0.0, nos AMD também)."
+    },
+    {
+      "modelo": "amd-ryzen-7-8700g",
+      "metrica": "cpuz_mt",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6400; a AMD especifica DDR5-5200 (regra da 1.0.0, nos AMD também)."
+    },
+    {
+      "modelo": "amd-ryzen-5-8600g",
+      "metrica": "cpuz_st",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6400; a AMD especifica DDR5-5200 (regra da 1.0.0, nos AMD também)."
+    },
+    {
+      "modelo": "amd-ryzen-5-8600g",
+      "metrica": "cpuz_mt",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-8000g-series?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6400; a AMD especifica DDR5-5200 (regra da 1.0.0, nos AMD também)."
+    },
+    {
+      "modelo": "amd-ryzen-7-9800x3d",
+      "metrica": "cpuz_st",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6000 (EXPO); a AMD especifica DDR5-5600 (regra da 1.0.0, nos AMD também)."
+    },
+    {
+      "modelo": "amd-ryzen-7-9800x3d",
+      "metrica": "cpuz_mt",
+      "url": "https://lanoc.org/review/cpus/amd-ryzen-7-9800x3d?showall=1",
+      "motivo": "Memória acima da especificação: LanOC com DDR5-6000 (EXPO); a AMD especifica DDR5-5600 (regra da 1.0.0, nos AMD também)."
+    }
+  ],
+  "enviosExcluidos": [
+    {
+      "item": "radeon-760m-ryzen-5-8600g",
+      "envio": 3449083,
+      "motivo": "Derrubado pelo verificador (verificacao-igpus-discos.json): a página não mostra o clock do vídeo integrado e o valor (1656) fica acima dos envios em overclock que o coletor já tinha tirado."
+    }
+  ]
+}

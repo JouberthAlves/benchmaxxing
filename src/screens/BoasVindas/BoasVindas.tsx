@@ -19,7 +19,7 @@ import { EscolhaJogos, type EscolhaJogosAlca } from '../../components/jogos/Esco
 import { CERTIFICACOES, specsExemplo } from '../../data/exemplo';
 import type { PecaDaBase } from '../../domain/base';
 import { limparIniciais } from '../../domain/iniciais';
-import { chipsetDaPlaca, processadorIntel, TEXTO_PLACA_INTEL } from '../../domain/nota';
+import { marcaDoProcessador } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
@@ -29,6 +29,7 @@ import {
   lerWatts,
   nomeFonte,
   nomeRam,
+  textoDaPlaca,
 } from '../../domain/pecas';
 import type { Armazenamento, JogoAcompanhado, Peca, Perfil, SpecsPerfil } from '../../domain/tipos';
 import { usePlataforma } from '../../platform/plataforma';
@@ -320,11 +321,9 @@ function Passo1({
 /* Passo 2 · Seu PC                                                    */
 /* ------------------------------------------------------------------ */
 
-/** "Chipset B550", ou o aviso de que a placa vale pelo chipset (v1.0.0: com Intel, que ela ainda não tem nota). */
-function textoChipset(placa: Peca, intel: boolean): string {
-  if (intel) return TEXTO_PLACA_INTEL;
-  const chipset = chipsetDaPlaca(placa);
-  return chipset ? `Chipset ${chipset}` : 'Chipset não encontrado: dá pra escolher depois, no Meu PC.';
+/** "Chipset B550", ou o aviso de que a placa vale pelo chipset (v1.1.0: AMD e Intel, pela marca do processador). */
+function textoChipset(placa: Peca, cpu: Peca | null): string {
+  return textoDaPlaca(placa, marcaDoProcessador(cpu), 'Chipset não encontrado: dá pra escolher depois, no Meu PC.').texto;
 }
 
 /** A peça atual de uma linha da busca (CPU, GPU ou um disco), pra a busca marcar a "Atual". */
@@ -380,7 +379,7 @@ function Passo2({
       edicao: 'placa',
       rotulo: 'Placa-mãe',
       nome: r.placa?.nome ?? null,
-      detalhe: r.placa ? textoChipset(r.placa, processadorIntel(r.cpu)) : '',
+      detalhe: r.placa ? textoChipset(r.placa, r.cpu) : '',
       opcional: true,
     },
     {
@@ -527,7 +526,7 @@ function Passo2({
                   <EditarPlaca
                     id={idBusca}
                     atual={r.placa}
-                    intel={processadorIntel(r.cpu)}
+                    marca={marcaDoProcessador(r.cpu)}
                     aoEscolher={(placa) => {
                       mudarPecas((v) => ({ ...v, placa }));
                       fecharEFocar(l.chave, anuncioDaPeca(l.rotulo, placa.nome));

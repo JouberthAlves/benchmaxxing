@@ -60,7 +60,7 @@ describe('gerador da base (scripts/gerar-base.mjs) sobre a mini pesquisa', () =>
       const ids = lista.map((p) => p.id);
       expect(ids).toEqual([...ids].sort());
     }
-    expect(base.versao).toBe('2026-12-13');
+    expect(base.versao).toBe('2026-12-18');
   });
 
   it('selos: firme (3+ fontes), fonte única (1 fonte ou fonteUnica), estimativa (marcada, provisória ou 2 fontes)', () => {
@@ -245,7 +245,7 @@ describe('base.json versionado', () => {
     expect(BASE.ancoras.furmark.valor).toBe(30172.5);
     expect(BASE.ancoras.disco.id).toBe('samsung-9100-pro-1tb');
     expect(BASE.ancoras.disco.leituraSeq).toBe(14661.23);
-    expect(BASE.versao).toBe('2026-12-13');
+    expect(BASE.versao).toBe('2026-12-18');
   });
 
   // v1.0.0: o alvo era 300 kB; com os 337 Intel e as iGPUs deles passou para 400 kB (agente).

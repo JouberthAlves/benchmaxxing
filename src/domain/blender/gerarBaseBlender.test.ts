@@ -654,12 +654,13 @@ describe('montarBaseBlender', () => {
     expect(baseBlender.snapshot).toEqual({ arquivo: 'x.zip', sha256: 'abc' });
   });
 
-  it('a base de peças versionada: toda iGPU AMD e as 4 RX 500 viram sem suporte; as Intel (v1.0.0) ficam fora do mapa', () => {
+  it('a base de peças versionada: toda iGPU AMD Vega e as 4 RX 500 viram sem suporte; as Intel (v1.0.0) e as AMD RDNA (v1.1.0) ficam fora do mapa', () => {
     const { baseBlender } = montar(ANCORAS, baseVersionada);
     const ids = Object.keys(baseBlender.semSuporteGpu);
-    const amd = baseVersionada.igpus.filter((i) => !i.id.startsWith('intel-'));
-    const intel = baseVersionada.igpus.filter((i) => i.id.startsWith('intel-'));
+    const amd = baseVersionada.igpus.filter((i) => !i.id.startsWith('intel-') && !i.rdna);
+    const intel = baseVersionada.igpus.filter((i) => i.id.startsWith('intel-') || i.rdna);
     expect(intel.length).toBeGreaterThan(0);
+    expect(baseVersionada.igpus.filter((i) => i.rdna)).toHaveLength(41);
     expect(ids).toHaveLength(amd.length + 4);
     for (const i of amd) expect(baseBlender.semSuporteGpu[i.id]).toBe(TEXTO_IGPU_SEM_SUPORTE);
     for (const i of intel) expect(baseBlender.semSuporteGpu[i.id]).toBeUndefined();

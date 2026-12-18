@@ -1,12 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CampoNumero, CampoSelect, CampoTexto } from '../../components/Campo';
-import { CHIPSETS, chipsetDaPlaca, TEXTO_PLACA_INTEL } from '../../domain/nota';
+import {
+  chipsetDaPlaca,
+  chipsetParaOSelect,
+  gruposDoSelectDeChipset,
+  linhaDoChipset,
+  type MarcaChipset,
+} from '../../domain/nota';
 import { lerRam, placaDigitada, textosDaRam, type ErrosRam, type TextosRam } from '../../domain/pecas';
 import type { Peca, SpecsPerfil, TipoDdr } from '../../domain/tipos';
 
-/** Opções do Select de chipset (a lista da nota da placa-mãe, na ordem da tabela). */
-const OPCOES_CHIPSET = CHIPSETS.map((c) => ({ valor: c.chipset, rotulo: c.chipset }));
+/**
+ * Opções do Select de chipset (a lista da nota da placa-mãe, na ordem da tabela). v1.1.0: só os da marca
+ * do processador; sem marca conhecida, as duas, agrupadas (AMD primeiro).
+ */
+function opcoesChipset(marca: MarcaChipset | null | undefined): { valor: string; rotulo: string; grupo?: string }[] {
+  const grupos = gruposDoSelectDeChipset(marca);
+  return grupos.flatMap((g) =>
+    g.chipsets.map((c) => ({ valor: c.chipset, rotulo: c.chipset, ...(grupos.length > 1 ? { grupo: g.marca } : {}) })),
+  );
+}
 
 /** O Select de chipset (Meu PC, quando o nome da placa não diz, e o "Trocar peça" da placa). */
 export function CampoChipset({
@@ -14,11 +28,14 @@ export function CampoChipset({
   aoMudar,
   dica,
   className,
+  marca,
 }: {
   valor: string;
   aoMudar: (chipset: string) => void;
   dica?: string;
   className?: string;
+  /** v1.1.0: a marca do processador (o Select mostra só os chipsets dela; sem marca, os AMD e os Intel). */
+  marca?: MarcaChipset | null;
 }) {
   return (
     <CampoSelect
@@ -26,7 +43,7 @@ export function CampoChipset({
       rotulo="Chipset"
       valor={valor}
       aoMudar={aoMudar}
-      opcoes={OPCOES_CHIPSET}
+      opcoes={opcoesChipset(marca)}
       placeholder="Escolha o chipset"
       dica={dica}
     />
@@ -106,23 +123,27 @@ export function EditarRam({
 
 /**
  * A placa-mãe digitada (v0.9.0: ela vale pelo chipset). O modelo é opcional; o chipset vem
- * escolhido do nome quando ele diz ("B550M-A PRO" → B550). v1.0.0: com processador Intel, só o
- * modelo (a lista de chipsets é só AMD; a nota da placa ainda não cobre os Intel).
+ * escolhido do nome quando ele diz ("B550M-A PRO" → B550). v1.1.0: também nos PCs Intel ("PRIME
+ * B760M-A" → B760), com o Select só com os chipsets da marca do processador. Sem marca conhecida, o
+ * Select tem as duas marcas, o chipset salvo fica e não há dica de "outra marca".
  */
 export function EditarPlaca({
   id,
   atual,
   aoEscolher,
-  intel = false,
+  marca = null,
 }: {
   id: string;
   atual: Peca | null;
   aoEscolher: (placa: Peca) => void;
-  intel?: boolean;
+  /** v1.1.0: a marca do processador (sem marca, o Select mostra os AMD e os Intel). */
+  marca?: MarcaChipset | null;
 }) {
+  const daMarca = (c: string | null): string | null => chipsetParaOSelect(c, marca);
   const [nome, setNome] = useState(atual?.nome ?? '');
-  const [chipset, setChipset] = useState<string>(() => chipsetDaPlaca(atual) ?? '');
+  const [chipset, setChipset] = useState<string>(() => daMarca(chipsetDaPlaca(atual, marca)) ?? '');
   const doNome = nome.trim() ? chipsetDaPlaca({ tipo: 'placa', nome, detalhes: {} }) : null;
+  const outraMarca = marca && doNome && !daMarca(doNome) ? linhaDoChipset(doNome)?.marca : undefined;
 
   return (
     <div className="busca" id={id}>
@@ -132,27 +153,32 @@ export function EditarPlaca({
           valor={nome}
           aoMudar={(v) => {
             setNome(v);
-            const achado = v.trim() ? chipsetDaPlaca({ tipo: 'placa', nome: v, detalhes: {} }) : null;
+            const achado = v.trim() ? daMarca(chipsetDaPlaca({ tipo: 'placa', nome: v, detalhes: {} })) : null;
             if (achado) setChipset(achado);
           }}
-          placeholder={intel ? 'Ex.: PRIME B460M-A' : 'Ex.: B550M-A PRO'}
-          dica={intel ? TEXTO_PLACA_INTEL : 'Opcional.'}
+          placeholder={marca === 'Intel' ? 'Ex.: PRIME B760M-A' : 'Ex.: B550M-A PRO'}
+          dica="Opcional."
         />
-        {intel ? null : (
-          <CampoChipset
-            valor={chipset}
-            aoMudar={setChipset}
-            dica={doNome ? `O nome diz ${doNome}.` : 'Está na caixa ou no site da placa.'}
-          />
-        )}
+        <CampoChipset
+          valor={chipset}
+          aoMudar={setChipset}
+          marca={marca}
+          dica={
+            outraMarca
+              ? `O nome diz ${doNome}, que é de placa ${outraMarca}: não combina com o processador.`
+              : doNome
+                ? `O nome diz ${doNome}.`
+                : 'Está na caixa ou no site da placa.'
+          }
+        />
       </div>
       <div className="botoes">
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={intel ? !nome.trim() : !chipset && !nome.trim()}
-          onClick={() => aoEscolher(intel ? { tipo: 'placa', nome: nome.trim(), detalhes: {} } : placaDigitada(nome, chipset || null))}
+          disabled={!chipset && !nome.trim()}
+          onClick={() => aoEscolher(placaDigitada(nome, chipset || null))}
         >
           Usar esta placa
         </Button>

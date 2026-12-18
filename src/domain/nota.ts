@@ -74,8 +74,15 @@ export const AVISO_MUITO_ABAIXO = 'Bem abaixo da média deste modelo: confira te
 export const AVISO_TJMAX = 'Limite do processador não confirmado (usei 95 °C)';
 export const TEXTO_TEMPERATURA_REFERENCIA = 'Temperatura de referência: o ranking não sabe o cooler de cada build.';
 export const TEXTO_SEM_CHIPSET = 'Escolha o chipset da placa no Meu PC';
-/** v1.0.0: a tabela de chipsets só tem AMD; num PC Intel a placa-mãe fica sem nota (os fatores Intel são decisão pendente). */
-export const TEXTO_PLACA_INTEL = 'A nota da placa-mãe ainda não cobre chipsets Intel.';
+/** v1.1.0: o chipset da placa é da outra marca (AMD num PC Intel, Intel num PC AMD). */
+export const TEXTO_CHIPSET_OUTRA_MARCA =
+  'O chipset da placa não é da marca do processador (AMD vai com AMD, Intel com Intel): escolha o chipset certo no Meu PC.';
+/** v1.1.0: chipset Intel de estação de trabalho ou corporativo (W880, W680, Q370, C246…): fica sem nota. */
+export const TEXTO_CHIPSET_SEM_NOTA =
+  'Chipset de estação de trabalho ou corporativo (W, Q ou C): a nota da placa-mãe não cobre esses chipsets.';
+/** v1.1.0: chipset Intel conhecido fora da tabela (X299, X99, LGA1150 e anteriores: Z97, H81, B85…): sem nota. */
+export const TEXTO_CHIPSET_FORA_DA_TABELA =
+  'Esse chipset não tem nota: a nota da placa-mãe cobre os chipsets Intel da LGA1151 em diante, sem o X299 e o X99.';
 export const TEXTO_SEM_FONTE = 'Informe a fonte no Meu PC';
 export const AVISO_PECAS_ANTIGAS = 'Peças do perfil atual (esta rodada é de antes da 0.9.0)';
 /** v0.9.1: o `title` da linha "entre iguais" da GPU. */
@@ -664,7 +671,10 @@ export function notaRam(ram: SpecsPerfil['ram']): NotaPeca {
 /* 2.5 Placa-mãe                                                       */
 /* ------------------------------------------------------------------ */
 
-export type Chipset =
+/** v1.1.0: a marca do chipset (e do processador que vai na placa). */
+export type MarcaChipset = 'AMD' | 'Intel';
+
+export type ChipsetAmd =
   | 'A320'
   | 'B350'
   | 'A520'
@@ -684,57 +694,434 @@ export type Chipset =
   | 'TRX50'
   | 'WRX90';
 
-/** Fator de cada chipset e a frase que explica (PCIe e M.2). Na ordem da tabela do spec (o Select do Meu PC usa). */
-export const CHIPSETS: readonly { chipset: Chipset; fator: number; frase: string }[] = [
-  { chipset: 'A320', fator: 0.45, frase: 'A320: PCIe 3.0 na placa de vídeo e no M.2, sem overclock do processador.' },
-  { chipset: 'B350', fator: 0.55, frase: 'B350: PCIe 3.0 na placa de vídeo e no M.2, com overclock.' },
-  { chipset: 'A520', fator: 0.55, frase: 'A520: PCIe 3.0 na placa de vídeo e no M.2, sem overclock do processador.' },
-  { chipset: 'X370', fator: 0.65, frase: 'X370: PCIe 3.0, mais linhas e portas que a B350, com overclock.' },
-  { chipset: 'B450', fator: 0.65, frase: 'B450: PCIe 3.0 na placa de vídeo e no M.2, com overclock.' },
-  { chipset: 'X470', fator: 0.72, frase: 'X470: PCIe 3.0, mais linhas e portas que a B450, com overclock.' },
-  { chipset: 'B550', fator: 0.82, frase: 'B550: PCIe 4.0 na placa de vídeo e no M.2 principal; o resto em PCIe 3.0.' },
-  { chipset: 'X570', fator: 0.88, frase: 'X570: PCIe 4.0 na placa de vídeo, nos M.2 e no chipset.' },
-  { chipset: 'A620', fator: 0.7, frase: 'A620: AM5 de entrada, PCIe 4.0, sem overclock do processador.' },
-  { chipset: 'B650', fator: 0.9, frase: 'B650: AM5, PCIe 4.0 na placa de vídeo; M.2 em PCIe 4.0 ou 5.0, conforme a placa.' },
-  { chipset: 'B650E', fator: 0.94, frase: 'B650E: AM5, PCIe 5.0 na placa de vídeo e no M.2.' },
-  { chipset: 'X670', fator: 0.94, frase: 'X670: AM5, dois chipsets, M.2 em PCIe 5.0; placa de vídeo em PCIe 4.0 ou 5.0, conforme a placa.' },
-  { chipset: 'X670E', fator: 0.97, frase: 'X670E: AM5, dois chipsets, PCIe 5.0 na placa de vídeo e no M.2.' },
-  { chipset: 'B850', fator: 0.95, frase: 'B850: AM5, M.2 em PCIe 5.0; placa de vídeo em PCIe 4.0 ou 5.0, conforme a placa.' },
-  { chipset: 'X870', fator: 0.97, frase: 'X870: AM5, PCIe 5.0 na placa de vídeo e no M.2, com USB4.' },
-  { chipset: 'X870E', fator: 1, frase: 'X870E: AM5, dois chipsets, PCIe 5.0 na placa de vídeo e no M.2, com USB4.' },
-  { chipset: 'TRX50', fator: 1, frase: 'TRX50: Threadripper, PCIe 5.0 com muitas linhas para placas e M.2.' },
-  { chipset: 'WRX90', fator: 1, frase: 'WRX90: Threadripper PRO, PCIe 5.0 e 8 canais de memória.' },
+/** v1.1.0: os chipsets Intel com nota (LGA1851, LGA1700, LGA1200 e LGA1151). */
+export type ChipsetIntel =
+  | 'Z890'
+  | 'B860'
+  | 'H810'
+  | 'Z790'
+  | 'Z690'
+  | 'H770'
+  | 'H670'
+  | 'B760'
+  | 'B660'
+  | 'H610'
+  | 'Z590'
+  | 'H570'
+  | 'B560'
+  | 'Z490'
+  | 'H470'
+  | 'B460'
+  | 'H510'
+  | 'H410'
+  | 'Z390'
+  | 'Z370'
+  | 'Z270'
+  | 'Z170'
+  | 'H370'
+  | 'H270'
+  | 'B365'
+  | 'B360'
+  | 'H170'
+  | 'B250'
+  | 'B150'
+  | 'H310'
+  | 'H110';
+
+export type Chipset = ChipsetAmd | ChipsetIntel;
+
+export interface LinhaChipset {
+  chipset: Chipset;
+  marca: MarcaChipset;
+  fator: number;
+  frase: string;
+}
+
+/**
+ * Fator de cada chipset e a frase que explica (PCIe e M.2). Na ordem da tabela do spec: os AMD, depois os
+ * Intel do mais novo ao mais antigo (o Select do Meu PC e a tabela da aba Nota usam esta ordem). v1.1.0:
+ * as frases Intel só dizem o que está na ficha da Intel (docs/pesquisa-base/v1.1/chipsets-intel.json).
+ */
+export const CHIPSETS: readonly LinhaChipset[] = [
+  { chipset: 'A320', marca: 'AMD', fator: 0.45, frase: 'A320: PCIe 3.0 na placa de vídeo e no M.2, sem overclock do processador.' },
+  { chipset: 'B350', marca: 'AMD', fator: 0.55, frase: 'B350: PCIe 3.0 na placa de vídeo e no M.2, com overclock.' },
+  { chipset: 'A520', marca: 'AMD', fator: 0.55, frase: 'A520: PCIe 3.0 na placa de vídeo e no M.2, sem overclock do processador.' },
+  { chipset: 'X370', marca: 'AMD', fator: 0.65, frase: 'X370: PCIe 3.0, mais linhas e portas que a B350, com overclock.' },
+  { chipset: 'B450', marca: 'AMD', fator: 0.65, frase: 'B450: PCIe 3.0 na placa de vídeo e no M.2, com overclock.' },
+  { chipset: 'X470', marca: 'AMD', fator: 0.72, frase: 'X470: PCIe 3.0, mais linhas e portas que a B450, com overclock.' },
+  { chipset: 'B550', marca: 'AMD', fator: 0.82, frase: 'B550: PCIe 4.0 na placa de vídeo e no M.2 principal; o resto em PCIe 3.0.' },
+  { chipset: 'X570', marca: 'AMD', fator: 0.88, frase: 'X570: PCIe 4.0 na placa de vídeo, nos M.2 e no chipset.' },
+  { chipset: 'A620', marca: 'AMD', fator: 0.7, frase: 'A620: AM5 de entrada, PCIe 4.0, sem overclock do processador.' },
+  { chipset: 'B650', marca: 'AMD', fator: 0.9, frase: 'B650: AM5, PCIe 4.0 na placa de vídeo; M.2 em PCIe 4.0 ou 5.0, conforme a placa.' },
+  { chipset: 'B650E', marca: 'AMD', fator: 0.94, frase: 'B650E: AM5, PCIe 5.0 na placa de vídeo e no M.2.' },
+  {
+    chipset: 'X670',
+    marca: 'AMD',
+    fator: 0.94,
+    frase: 'X670: AM5, dois chipsets, M.2 em PCIe 5.0; placa de vídeo em PCIe 4.0 ou 5.0, conforme a placa.',
+  },
+  { chipset: 'X670E', marca: 'AMD', fator: 0.97, frase: 'X670E: AM5, dois chipsets, PCIe 5.0 na placa de vídeo e no M.2.' },
+  {
+    chipset: 'B850',
+    marca: 'AMD',
+    fator: 0.95,
+    frase: 'B850: AM5, M.2 em PCIe 5.0; placa de vídeo em PCIe 4.0 ou 5.0, conforme a placa.',
+  },
+  { chipset: 'X870', marca: 'AMD', fator: 0.97, frase: 'X870: AM5, PCIe 5.0 na placa de vídeo e no M.2, com USB4.' },
+  {
+    chipset: 'X870E',
+    marca: 'AMD',
+    fator: 1,
+    frase: 'X870E: AM5, dois chipsets, PCIe 5.0 na placa de vídeo e no M.2, com USB4.',
+  },
+  { chipset: 'TRX50', marca: 'AMD', fator: 1, frase: 'TRX50: Threadripper, PCIe 5.0 com muitas linhas para placas e M.2.' },
+  { chipset: 'WRX90', marca: 'AMD', fator: 1, frase: 'WRX90: Threadripper PRO, PCIe 5.0 e 8 canais de memória.' },
+  // v1.1.0: Intel. LGA1851 (Core Ultra 200S).
+  {
+    chipset: 'Z890',
+    marca: 'Intel',
+    fator: 0.97,
+    frase:
+      'Z890: LGA1851, PCIe 5.0 na placa de vídeo e no M.2 ligado ao processador (mais um M.2 em PCIe 4.0), com overclock do processador; chipset com 24 linhas PCIe 4.0.',
+  },
+  {
+    chipset: 'B860',
+    marca: 'Intel',
+    fator: 0.92,
+    frase:
+      'B860: LGA1851, PCIe 5.0 na placa de vídeo e no M.2 ligado ao processador, sem overclock do processador; chipset com 14 linhas PCIe 4.0.',
+  },
+  {
+    chipset: 'H810',
+    marca: 'Intel',
+    fator: 0.74,
+    frase:
+      'H810: LGA1851 de entrada, PCIe 5.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 8 linhas PCIe 4.0.',
+  },
+  // LGA1700 (12ª a 14ª geração).
+  {
+    chipset: 'Z790',
+    marca: 'Intel',
+    fator: 0.92,
+    frase:
+      'Z790: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, com overclock do processador; chipset com 28 linhas (até 20 em PCIe 4.0, o resto em 3.0).',
+  },
+  {
+    chipset: 'Z690',
+    marca: 'Intel',
+    fator: 0.9,
+    frase:
+      'Z690: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, com overclock do processador; chipset com 28 linhas (até 12 em PCIe 4.0, o resto em 3.0).',
+  },
+  {
+    chipset: 'H770',
+    marca: 'Intel',
+    fator: 0.86,
+    frase:
+      'H770: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, sem overclock do processador; chipset com 24 linhas (até 16 em PCIe 4.0, o resto em 3.0).',
+  },
+  {
+    chipset: 'H670',
+    marca: 'Intel',
+    fator: 0.85,
+    frase:
+      'H670: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, sem overclock do processador; chipset com 24 linhas em PCIe 4.0 e 3.0.',
+  },
+  {
+    chipset: 'B760',
+    marca: 'Intel',
+    fator: 0.84,
+    frase:
+      'B760: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, sem overclock do processador; chipset com 14 linhas (até 10 em PCIe 4.0, o resto em 3.0).',
+  },
+  {
+    chipset: 'B660',
+    marca: 'Intel',
+    fator: 0.82,
+    frase:
+      'B660: LGA1700, PCIe 5.0 na placa de vídeo, M.2 ligado ao processador em PCIe 4.0, sem overclock do processador; chipset com 14 linhas (até 6 em PCIe 4.0, o resto em 3.0).',
+  },
+  {
+    chipset: 'H610',
+    marca: 'Intel',
+    fator: 0.66,
+    frase:
+      'H610: LGA1700 de entrada, PCIe 5.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 8 linhas PCIe 3.0.',
+  },
+  // LGA1200 (10ª e 11ª geração). Nos 500, o PCIe 4.0 depende do processador de 11ª geração.
+  {
+    chipset: 'Z590',
+    marca: 'Intel',
+    fator: 0.85,
+    frase:
+      'Z590: LGA1200, com processador de 11ª geração, PCIe 4.0 na placa de vídeo e no M.2 ligado ao processador; com processador de 10ª geração, a placa fica em PCIe 3.0 e sem esse M.2. Com overclock do processador; chipset com 24 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H570',
+    marca: 'Intel',
+    fator: 0.8,
+    frase:
+      'H570: LGA1200, com processador de 11ª geração, PCIe 4.0 na placa de vídeo e no M.2 ligado ao processador; com processador de 10ª geração, a placa fica em PCIe 3.0 e sem esse M.2. Sem overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B560',
+    marca: 'Intel',
+    fator: 0.78,
+    frase:
+      'B560: LGA1200, com processador de 11ª geração, PCIe 4.0 na placa de vídeo e no M.2 ligado ao processador; com processador de 10ª geração, a placa fica em PCIe 3.0 e sem esse M.2. Sem overclock do processador; chipset com 12 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'Z490',
+    marca: 'Intel',
+    fator: 0.66,
+    frase:
+      'Z490: LGA1200, PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, com overclock do processador; chipset com 24 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H470',
+    marca: 'Intel',
+    fator: 0.55,
+    frase:
+      'H470: LGA1200, PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B460',
+    marca: 'Intel',
+    fator: 0.52,
+    frase:
+      'B460: LGA1200, PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 16 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H510',
+    marca: 'Intel',
+    fator: 0.5,
+    frase:
+      'H510: LGA1200 de entrada, placa de vídeo nas 16 linhas do processador (com processador de 10ª geração, a placa fica em PCIe 3.0; com 11ª, a Intel não diz a versão), sem M.2 ligado ao processador, sem overclock do processador; chipset com 6 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H410',
+    marca: 'Intel',
+    fator: 0.45,
+    frase:
+      'H410: LGA1200 de entrada, PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 6 linhas PCIe 2.0.',
+  },
+  // LGA1151 (6ª a 9ª geração): PCIe 3.0, M.2 só pelo chipset.
+  {
+    chipset: 'Z390',
+    marca: 'Intel',
+    fator: 0.64,
+    frase:
+      'Z390: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, com overclock do processador; chipset com 24 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'Z370',
+    marca: 'Intel',
+    fator: 0.62,
+    frase:
+      'Z370: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, com overclock do processador; chipset com 24 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'Z270',
+    marca: 'Intel',
+    fator: 0.6,
+    frase:
+      'Z270: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, com overclock do processador; chipset com 24 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'Z170',
+    marca: 'Intel',
+    fator: 0.58,
+    frase:
+      'Z170: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, com overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H370',
+    marca: 'Intel',
+    fator: 0.54,
+    frase:
+      'H370: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H270',
+    marca: 'Intel',
+    fator: 0.52,
+    frase:
+      'H270: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B365',
+    marca: 'Intel',
+    fator: 0.5,
+    frase:
+      'B365: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 20 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B360',
+    marca: 'Intel',
+    fator: 0.5,
+    frase:
+      'B360: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 12 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H170',
+    marca: 'Intel',
+    fator: 0.5,
+    frase:
+      'H170: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 16 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B250',
+    marca: 'Intel',
+    fator: 0.48,
+    frase:
+      'B250: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 12 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'B150',
+    marca: 'Intel',
+    fator: 0.46,
+    frase:
+      'B150: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 8 linhas PCIe 3.0.',
+  },
+  {
+    chipset: 'H310',
+    marca: 'Intel',
+    fator: 0.42,
+    frase:
+      'H310: LGA1151 (8ª e 9ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 6 linhas PCIe 2.0.',
+  },
+  {
+    chipset: 'H110',
+    marca: 'Intel',
+    fator: 0.4,
+    frase:
+      'H110: LGA1151 (6ª e 7ª geração), PCIe 3.0 na placa de vídeo, sem M.2 ligado ao processador, sem overclock do processador; chipset com 6 linhas PCIe 2.0.',
+  },
 ];
 
-const REGEX_CHIPSET = /\b(A320|B350|X370|B450|X470|A520|B550|X570|A620|B650E?|X670E?|B850|X870E?|TRX50|WRX90)\b/i;
+/** Os chipsets de uma marca, na ordem da tabela (o Select do Meu PC mostra só os da marca do processador). */
+export function chipsetsDaMarca(marca: MarcaChipset): readonly LinhaChipset[] {
+  return CHIPSETS.filter((c) => c.marca === marca);
+}
 
-/** O chipset escrito no texto ("AMD B550, PCIe 4.0" → B550; "B550M" não casa aqui), ou null. */
+/**
+ * v1.1.0: os grupos do Select de chipset (Meu PC e boas-vindas): só os da marca do processador; sem marca
+ * conhecida, as duas, AMD primeiro.
+ */
+export function gruposDoSelectDeChipset(
+  marca: MarcaChipset | null | undefined,
+): { marca: MarcaChipset; chipsets: readonly LinhaChipset[] }[] {
+  const marcas: readonly MarcaChipset[] = marca ? [marca] : ['AMD', 'Intel'];
+  return marcas.map((m) => ({ marca: m, chipsets: chipsetsDaMarca(m) }));
+}
+
+/**
+ * v1.1.0: o chipset que o Select da placa aceita: um da tabela e da marca do processador; sem marca
+ * conhecida, qualquer um da tabela (o salvo nunca é descartado). Fora disso, null.
+ */
+export function chipsetParaOSelect(chipset: string | null | undefined, marca: MarcaChipset | null | undefined): Chipset | null {
+  const linha = linhaDoChipset(chipset);
+  return linha && (!marca || linha.marca === marca) ? linha.chipset : null;
+}
+
+/** A linha da tabela do chipset, ou undefined. */
+export function linhaDoChipset(chipset: Chipset | string | null | undefined): LinhaChipset | undefined {
+  return chipset ? CHIPSETS.find((c) => c.chipset === chipset) : undefined;
+}
+
+const NOMES_AMD = 'A320|B350|X370|B450|X470|A520|B550|X570|A620|B650E?|X670E?|B850|X870E?|TRX50|WRX90';
+const NOMES_INTEL =
+  'Z890|B860|H810|Z790|Z690|H770|H670|B760|B660|H610|Z590|H570|B560|Z490|H470|B460|H510|H410|Z390|Z370|Z270|Z170|H370|H270|B365|B360|H170|B250|B150|H310|H110';
+
+const REGEX_CHIPSET = new RegExp(`\\b(${NOMES_AMD}|${NOMES_INTEL})\\b`, 'i');
+
+/** O chipset escrito no texto ("AMD B550, PCIe 4.0" → B550; "Intel Z790" → Z790; "B550M" não casa aqui), ou null. */
 export function chipsetDoTexto(texto: string): Chipset | null {
   const m = REGEX_CHIPSET.exec(texto);
   return m?.[1] ? (m[1].toUpperCase() as Chipset) : null;
 }
 
-/** O chipset seguido do formato da placa: "B550M-A PRO", "X570S", "B450I", "WRX90E-SAGE". */
-const REGEX_CHIPSET_COM_FORMATO =
-  /\b(A320|B350|X370|B450|X470|A520|B550|X570|A620|B650E?|X670E?|B850|X870E?|TRX50|WRX90)[MISE](?=[-\s]|$)/i;
+/**
+ * As letras de formato coladas no chipset: "M" (micro-ATX), "I" (ITX), "CM", "MX2"/"MX4", "MT" e "TM"
+ * (Biostar e ASRock: "B760MX2-E D4", "B760MT-E", "H610TM-ITX") e "D4…" das placas de servidor da ASRock
+ * Rack ("W680D4U-1L", "X570D4U-2L2T").
+ */
+const FORMATO_AMD = 'MX\\d?|MT|TM|D4[A-Z0-9]*|[MISE]';
+const FORMATO_INTEL = 'CM|MX\\d?|MT|TM|D4[A-Z0-9]*|[MIEPXADN]';
+
+/**
+ * O chipset seguido do formato da placa: "B550M-A PRO", "X570S", "B450I", "WRX90E-SAGE". v1.1.0, Intel:
+ * "B760M-A", "Z890I", "B860M AORUS", "Z370P D3", "Z170X-Gaming", "Z170A", "H370N", "H310CM-DS2",
+ * "B760MX2-E D4", "B760MT-E", "H610TM-ITX".
+ */
+const REGEX_CHIPSET_COM_FORMATO = new RegExp(
+  `\\b(?:(${NOMES_AMD})(?:${FORMATO_AMD})|(${NOMES_INTEL})(?:${FORMATO_INTEL}))(?=[-\\s/]|$)`,
+  'i',
+);
+
+/** O chipset do nome da placa (exato, "B550", ou com o formato colado, "B550M-A"), ou null. */
+function chipsetDoNome(nome: string): Chipset | null {
+  const exato = chipsetDoTexto(nome);
+  if (exato) return exato;
+  const m = REGEX_CHIPSET_COM_FORMATO.exec(nome);
+  const achado = m?.[1] ?? m?.[2];
+  return achado ? (achado.toUpperCase() as Chipset) : null;
+}
 
 /**
  * Chipset da placa: o escolhido no Meu PC (`detalhes.chipset`) ou o tirado do nome lido. Placas
  * "B550M" (micro-ATX), "B450I" (ITX), "X570S" também valem: a letra colada é o formato da placa.
+ * v1.1.0: com a marca do processador, um chipset salvo da outra marca perde para o do nome quando o
+ * nome traz um chipset da marca do processador ("PRIME B460M-A" com B550 salvo, num PC Intel → B460).
  */
-export function chipsetDaPlaca(placa: Peca | null): Chipset | null {
+export function chipsetDaPlaca(placa: Peca | null, marca: MarcaChipset | null = null): Chipset | null {
   if (!placa) return null;
   const doDetalhe = placa.detalhes.chipset ? chipsetDoTexto(placa.detalhes.chipset) : null;
-  if (doDetalhe) return doDetalhe;
-  const exato = chipsetDoTexto(placa.nome);
-  if (exato) return exato;
-  const m = REGEX_CHIPSET_COM_FORMATO.exec(placa.nome);
-  return m?.[1] ? (m[1].toUpperCase() as Chipset) : null;
+  const doNome = chipsetDoNome(placa.nome);
+  if (doDetalhe) {
+    const outraMarca = marca !== null && linhaDoChipset(doDetalhe)?.marca !== marca;
+    if (outraMarca && doNome && linhaDoChipset(doNome)?.marca === marca) return doNome;
+    return doDetalhe;
+  }
+  return doNome;
+}
+
+/** v1.1.0: chipset Intel de estação de trabalho ou corporativo ("W680", "PRO WS W680-ACE", "Q370M", "C246 WSI"). */
+const REGEX_CHIPSET_SEM_NOTA = new RegExp(
+  `\\b([QW][1-9]\\d0|C(?:20[246]|21[6]|22[246]|23[26]|24[26]|25[26]|26[26]|422|60[2468]|612|621A?|62[2478]|741))(?:${FORMATO_INTEL})?(?=[-\\s/,.]|$)`,
+  'i',
+);
+
+/**
+ * v1.1.0: chipsets Intel conhecidos fora da tabela: X299, X99, X79, X58 (estação de alto desempenho) e os
+ * da LGA1150 e anteriores (Z97, H97, Z87, H87, H81, B85, Q87, Q85, Z77, H77, B75, Z68, P67, H61…).
+ */
+const REGEX_CHIPSET_FORA_DA_TABELA = new RegExp(
+  `\\b(X299|X99|X79|X58|Z97|H97|Z87|H87|H81|B85|Q87|Q85|Z77|Z75|H77|B75|Q77|Q75|Z68|P67|H67|H61|B65|Q67|Q65|H55|H57|P55|Q57)(?:${FORMATO_INTEL})?(?=[-\\s/,.]|$)`,
+  'i',
+);
+
+/**
+ * v1.1.0: o chipset Intel sem nota da placa: os W, Q e C de estação de trabalho e corporativos (W880, W680,
+ * W580, W480, Q370, C246, C232…) e os conhecidos fora da tabela (X299, X99, Z97, H81, B85…); null quando
+ * a placa tem um chipset da tabela ou não diz.
+ */
+export function chipsetSemNotaDaPlaca(placa: Peca | null): string | null {
+  if (!placa || chipsetDaPlaca(placa)) return null;
+  for (const texto of [placa.detalhes.chipset ?? '', placa.nome]) {
+    const m = REGEX_CHIPSET_SEM_NOTA.exec(texto) ?? REGEX_CHIPSET_FORA_DA_TABELA.exec(texto);
+    if (m?.[1]) return m[1].toUpperCase();
+  }
+  return null;
+}
+
+/** v1.1.0: o texto do chipset sem nota: estação de trabalho e corporativo (W, Q, C) ou fora da tabela. */
+export function textoDoChipsetSemNota(chipset: string): string {
+  return /^[WQC]\d/i.test(chipset) ? TEXTO_CHIPSET_SEM_NOTA : TEXTO_CHIPSET_FORA_DA_TABELA;
 }
 
 /**
- * v1.0.0: o processador é Intel (na base, id "intel-…"; fora dela, "Intel" no nome lido). A tabela de
- * chipsets só tem AMD: num PC Intel a placa-mãe fica sem nota e o Select de chipset não aparece.
+ * v1.0.0: o processador é Intel (na base, id "intel-…"; fora dela, "Intel" no nome lido).
  */
 export function processadorIntel(cpu: Pick<Peca, 'nome' | 'baseId'> | null, base: BaseDePecas = BASE): boolean {
   if (!cpu) return false;
@@ -743,14 +1130,38 @@ export function processadorIntel(cpu: Pick<Peca, 'nome' | 'baseId'> | null, base
 }
 
 /**
- * nota = 10.000 × fator do chipset. Chipset desconhecido: sem-dado. v1.0.0: PC Intel, sem-dado com o
- * texto da pendência (um chipset AMD escolhido antes não vale numa placa Intel).
+ * v1.1.0: a marca do processador, para a placa-mãe: Intel (id "intel-…" na base, ou "Intel" no nome lido);
+ * AMD (outro processador da base, ou AMD/Ryzen/Athlon no nome); null quando não dá pra saber.
  */
-export function notaPlaca(placa: Peca | null, opcoes: { intel?: boolean } = {}): NotaPeca {
-  if (opcoes.intel) return semDado('placa', TEXTO_PLACA_INTEL, placa?.nome);
-  const chipset = chipsetDaPlaca(placa);
-  const linha = chipset ? CHIPSETS.find((c) => c.chipset === chipset) : undefined;
-  if (!linha) return semDado('placa', TEXTO_SEM_CHIPSET, placa?.nome);
+export function marcaDoProcessador(cpu: Pick<Peca, 'nome' | 'baseId'> | null, base: BaseDePecas = BASE): MarcaChipset | null {
+  if (!cpu) return null;
+  const naBase = cpuPorId(cpu.baseId, base) ?? acharCpu(cpu.nome, base);
+  if (naBase) return naBase.id.startsWith('intel-') ? 'Intel' : 'AMD';
+  if (/\bintel\b/i.test(cpu.nome)) return 'Intel';
+  if (/\b(amd|ryzen|athlon|threadripper)\b/i.test(cpu.nome)) return 'AMD';
+  return null;
+}
+
+/**
+ * nota = 10.000 × fator do chipset. Chipset desconhecido: sem-dado. v1.1.0: com a marca do processador,
+ * um chipset da outra marca fica sem-dado (um chipset AMD escolhido antes não vale numa placa Intel, e o
+ * contrário); chipset W/Q da Intel também (sem nota).
+ */
+export function notaPlaca(placa: Peca | null, opcoes: { processador?: MarcaChipset | null } = {}): NotaPeca {
+  const linha = linhaDoChipset(chipsetDaPlaca(placa, opcoes.processador ?? null));
+  if (!linha) {
+    const semNota = chipsetSemNotaDaPlaca(placa);
+    if (semNota) {
+      return { ...semDado('placa', textoDoChipsetSemNota(semNota), placa?.nome), detalhes: [{ rotulo: 'Chipset', valor: semNota }] };
+    }
+    return semDado('placa', TEXTO_SEM_CHIPSET, placa?.nome);
+  }
+  if (opcoes.processador && linha.marca !== opcoes.processador) {
+    return {
+      ...semDado('placa', TEXTO_CHIPSET_OUTRA_MARCA, placa?.nome),
+      detalhes: [{ rotulo: 'Chipset', valor: `${linha.chipset} (${linha.marca})` }],
+    };
+  }
   return {
     tipo: 'placa',
     nota: notaDePeca(10000 * linha.fator),
@@ -763,6 +1174,14 @@ export function notaPlaca(placa: Peca | null, opcoes: { intel?: boolean } = {}):
     ],
     ...(placa ? { modelo: placa.nome } : {}),
   };
+}
+
+/** v1.1.0: o que falta na placa-mãe (para "Nota incompleta: faltou …"). */
+export function faltaDaPlaca(n: NotaPeca): string {
+  if (n.explicacao === TEXTO_CHIPSET_SEM_NOTA) return 'a nota da placa-mãe (chipset de estação de trabalho ou corporativo)';
+  if (n.explicacao === TEXTO_CHIPSET_FORA_DA_TABELA) return 'a nota da placa-mãe (esse chipset não tem nota)';
+  if (n.explicacao === TEXTO_CHIPSET_OUTRA_MARCA) return 'o chipset certo da placa';
+  return 'o chipset da placa';
 }
 
 /* ------------------------------------------------------------------ */
@@ -945,7 +1364,7 @@ function oQueFaltou(n: NotaPeca): string {
     case 'fonte':
       return n.selo === 'sem-dado' ? 'a fonte no Meu PC' : 'o consumo do HWiNFO';
     case 'placa':
-      return n.explicacao === TEXTO_PLACA_INTEL ? 'a nota da placa-mãe (chipsets Intel ainda sem nota)' : 'o chipset da placa';
+      return faltaDaPlaca(n);
     case 'ram':
       return 'a memória';
   }
@@ -1061,7 +1480,7 @@ export function notasDoPc(
       semPlacaDeVideo: naBase.semPlacaDeVideo,
       build,
     }),
-    placa: notaPlaca(s.placa, { intel: processadorIntel(s.cpu, base) }),
+    placa: notaPlaca(s.placa, { processador: marcaDoProcessador(s.cpu, base) }),
     temperatura: build ? notaTemperaturaReferencia() : notaTemperatura({ pico: medidas.tempMaxCpu, cpu: naBase.cpu }),
   };
   return ORDEM_NOTA.map((t) => porTipo[t]);
