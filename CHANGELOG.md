@@ -14,6 +14,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.2.0] - 2026-12-19
+
 Detecção de PCs AM5 e Intel: com a base da 1.1.0, os nomes que o Windows dá aos Ryzen AM5, aos Core Ultra 200S e às placas AM5 e LGA1851 já casam com a base; esta versão acerta o tipo da memória.
 
 ### Mudado
