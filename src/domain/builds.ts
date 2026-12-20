@@ -73,6 +73,19 @@ if (!Array.isArray(lidas) || !lidas.every(ehDefBuild)) throw new Error('src/data
 /** As builds do builds.json, na ordem da lista (a nota sobe com a lista). */
 export const DEFS_BUILDS: readonly DefBuild[] = lidas;
 
+/**
+ * v1.3.0: as 6 builds AM5 e LGA1851 com DDR5 que entraram no placar da Clássica. O placar Blender continua com
+ * a escada dele (16 builds): a base Blender ainda não tem esses processadores.
+ */
+export const IDS_BUILDS_V130: ReadonlySet<string> = new Set([
+  'am5-integrado',
+  'am5-rx-9060-xt',
+  'intel-rtx-5060',
+  'am5-rx-9070-xt',
+  'intel-rtx-5070',
+  'intel-rtx-4090',
+]);
+
 /** Faixa pela nota: < 4.000 entrada · < 6.000 médio · < 7.500 alto · < 9.000 entusiasta · resto topo; Threadripper = acima. */
 export function faixaDaNota(nota: number, threadripper = false): FaixaBuild {
   if (threadripper) return 'acima';
@@ -121,7 +134,7 @@ export function calcularBuild(d: DefBuild, base: BaseDePecas = BASE): BuildDaBas
   };
 }
 
-/** As 15 builds de PC comum e a Threadripper, com a nota calculada, na ordem do builds.json. */
+/** As builds de PC comum (21 desde a 1.3.0) e a Threadripper, com a nota calculada, na ordem do builds.json. */
 export const BUILDS: readonly BuildDaBase[] = DEFS_BUILDS.map((d) => calcularBuild(d));
 
 /** "Notas calculadas da base de peças (versão 2026-12-08)" (detalhe de cada build). */

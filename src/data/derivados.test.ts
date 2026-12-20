@@ -110,7 +110,7 @@ describe('PC de exemplo', () => {
 describe('placar', () => {
   it('as 16 builds e o seu PC (17 linhas), da maior para a menor nota; a Threadripper no topo', () => {
     const linhas = linhasPlacar(BUILDS, 6000);
-    expect(linhas).toHaveLength(17);
+    expect(linhas).toHaveLength(23);
     for (let i = 1; i < linhas.length; i++) expect(linhas[i - 1]?.nota).toBeGreaterThanOrEqual(linhas[i]?.nota ?? 0);
     expect(linhas[0]?.acimaDoTopo).toBe(true);
     expect(linhas[0]?.build?.threadripper).toBe(true);
@@ -122,7 +122,7 @@ describe('placar', () => {
 
   it('sem nota do seu PC (nenhuma rodada): só as builds, sem posição', () => {
     const linhas = linhasPlacar(BUILDS, null);
-    expect(linhas).toHaveLength(16);
+    expect(linhas).toHaveLength(22);
     expect(posicaoSeuPc(linhas)).toBeNull();
   });
 
@@ -531,8 +531,9 @@ describe('v0.12.0: o Ranking de uma bateria', () => {
         expect(r.foraDoPlacar, d.id).toBeNull();
       }
     }
-    // As 4 da Clássica que o placar Blender deixa fora: as 2 de vídeo integrado, a RX 580 e o Ryzen 3 1200.
-    expect(fora).toBe(4);
+    // As 4 da Clássica que o placar Blender deixa fora (as 2 de vídeo integrado, a RX 580 e o Ryzen 3 1200) e as 6
+    // AM5 e Intel da 1.3.0 (a base Blender não tem esses processadores).
+    expect(fora).toBe(10);
   });
 
   it('com rodadas das duas baterias: cada placar só vê as dele (pela data); na Blender, a última Blender', () => {
@@ -561,7 +562,7 @@ describe('v0.12.0: o Ranking de uma bateria', () => {
     const r = rankingDaBateria('classica', [b], notasDe([b]), specsExemplo);
     expect(r.rodadas).toEqual([]);
     expect(r.seuPc).toBeNull();
-    expect(r.linhas).toHaveLength(16);
+    expect(r.linhas).toHaveLength(22);
     expect(r.posicao).toBeNull();
     expect(r.variacao).toBeNull();
   });

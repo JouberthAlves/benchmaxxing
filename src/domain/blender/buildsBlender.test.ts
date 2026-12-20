@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BASE, cpuPorId, discoPorId, gpuPorId, type BaseDePecas } from '../base';
-import { DEFS_BUILDS, faixaDaNota, specsDaBuild, type DefBuild } from '../builds';
+import { DEFS_BUILDS, faixaDaNota, IDS_BUILDS_V130, specsDaBuild, type DefBuild } from '../builds';
 import { calcularNotaGeral, NOTA_MAXIMA, ORDEM_NOTA, TEXTO_TEMPERATURA_REFERENCIA } from '../nota';
 import {
   calcularBuildBlender,
@@ -89,7 +89,9 @@ describe('DEFS_BUILDS_BLENDER (builds-blender.json)', () => {
   });
 
   it('a escada da Clássica com as 4 trocas da decisão 3 (o resto igual, na mesma ordem)', () => {
-    expect(DEFS_BUILDS).toHaveLength(16);
+    // As AM5 e Intel da 1.3.0 não entram no placar Blender (a base Blender não tem esses processadores).
+    const classicas = DEFS_BUILDS.filter((d) => !IDS_BUILDS_V130.has(d.id));
+    expect(classicas).toHaveLength(16);
     const trocas = new Map<number, Partial<DefBuild>>([
       // Básico (RX 6400) no lugar do vídeo integrado (o mesmo 3200G).
       [0, { id: 'basico-rx-6400', nome: 'Básico (RX 6400)', cpu: 'amd-ryzen-3-3200g', gpu: 'amd-radeon-rx-6400' }],
@@ -105,7 +107,7 @@ describe('DEFS_BUILDS_BLENDER (builds-blender.json)', () => {
     expect(DEFS_BUILDS[2]).toMatchObject({ id: 'entrada-integrado', cpu: 'amd-ryzen-5-5600g' });
     expect(DEFS_BUILDS[4]).toMatchObject({ id: 'entrada', gpu: 'amd-radeon-rx-580' });
     DEFS_BUILDS_BLENDER.forEach((d, i) => {
-      const classica = DEFS_BUILDS[i];
+      const classica = classicas[i];
       const troca = trocas.get(i);
       if (troca) {
         expect(d, `troca ${i}`).toMatchObject(troca);
@@ -276,7 +278,7 @@ describe('rankingBlender', () => {
     ]);
   });
 
-  it('com referência pra todas as peças, nenhuma build Blender fica fora (a Clássica perderia 3)', () => {
+  it('com referência pra todas as peças, nenhuma build Blender fica fora (a Clássica perderia 4)', () => {
     const completa: BaseBlender = { ...BB, cpus: { ...BB.cpus }, gpus: { ...BB.gpus } };
     for (const d of [...DEFS_BUILDS_BLENDER, ...DEFS_BUILDS]) {
       completa.cpus[d.cpu] ??= { valor: 300, amostra: 10, selo: 'fonte-unica', sistema: 'windows', nomeOpenData: d.cpu };
@@ -287,12 +289,13 @@ describe('rankingBlender', () => {
     const r = rankingBlender(completa);
     expect(r.fora).toEqual([]);
     expect(r.builds.map((b) => b.id)).toEqual(DEFS_BUILDS_BLENDER.map((d) => d.id));
-    // A proteção continua valendo pra outra lista: os 2 de vídeo integrado e a RX 580 ficam fora.
+    // A proteção continua valendo pra outra lista: os 3 de vídeo integrado (o AM5 é da 1.3.0) e a RX 580 ficam fora.
     const classica = rankingBlender(completa, BASE, DEFS_BUILDS);
     expect(classica.fora).toEqual([
       { id: 'basico-integrado', nome: def('basico-integrado').nome, motivo: 'Vídeo integrado: sem suporte no Blender 4.5.' },
       { id: 'entrada-integrado', nome: def('entrada-integrado').nome, motivo: 'Vídeo integrado: sem suporte no Blender 4.5.' },
       { id: 'entrada', nome: def('entrada').nome, motivo: TEXTO_POLARIS_SEM_SUPORTE },
+      { id: 'am5-integrado', nome: def('am5-integrado').nome, motivo: 'Vídeo integrado: sem suporte no Blender 4.5.' },
     ]);
   });
 

@@ -14,6 +14,14 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+Builds AM5 e Intel no Ranking: o placar da bateria Clássica passa de 15 para 21 builds de PC comum (mais a Threadripper).
+
+### Adicionado
+- **6 builds com DDR5 no Ranking:** AM5 com vídeo integrado (Ryzen 5 8600G, Radeon 760M), AM5 com RX 9060 XT (Ryzen 5 7600), AM5 com RX 9070 XT (Ryzen 7 7800X3D), Intel com RTX 5060 (Core Ultra 5 245K), Intel com RTX 5070 (Core Ultra 7 265K) e Intel com RTX 4090 (Core Ultra 9 285K). Cada uma entra na posição da nota dela, entre as de hoje; as notas das builds que já existiam não mudam. Com mais builds, a posição do seu PC no placar muda (o PC de exemplo passa de 6º de 17 para 10º de 23).
+
+### Mudado
+- O placar Blender continua com as 16 builds dele: a base Blender ainda não tem os processadores AM5 nem os Core Ultra 200S.
+
 ## [1.2.0] - 2026-12-19
 
 Detecção de PCs AM5 e Intel: com a base da 1.1.0, os nomes que o Windows dá aos Ryzen AM5, aos Core Ultra 200S e às placas AM5 e LGA1851 já casam com a base; esta versão acerta o tipo da memória.

@@ -573,9 +573,11 @@ describe('v1.1.0: chipsets Intel', () => {
     expect(textoDaPlaca(null, 'AMD', 'falta')).toEqual({ texto: 'falta', escolher: true });
   });
 
-  it('as builds continuam válidas (chipsets AMD da tabela, placa com nota)', () => {
+  it('as builds continuam válidas (chipset da tabela, da marca do processador; v1.3.0 trouxe as Intel)', () => {
     expect(BUILDS).toHaveLength(DEFS_BUILDS.length);
-    for (const b of DEFS_BUILDS) expect(linhaDoChipset(b.placa.chipset)?.marca, b.id).toBe('AMD');
+    for (const b of DEFS_BUILDS) {
+      expect(linhaDoChipset(b.placa.chipset)?.marca, b.id).toBe(b.cpu.startsWith('intel-') ? 'Intel' : 'AMD');
+    }
   });
 });
 

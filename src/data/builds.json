@@ -50,6 +50,16 @@
     "fonte": { "watts": 550, "selo": "80 Plus Bronze" }
   },
   {
+    "id": "am5-integrado",
+    "nome": "AM5 com vídeo integrado",
+    "cpu": "amd-ryzen-5-8600g",
+    "igpu": "radeon-760m-ryzen-5-8600g",
+    "disco": "kingston-nv2-500gb",
+    "ram": { "gb": 16, "mts": 5600, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "A620", "chipset": "A620" },
+    "fonte": { "watts": 450, "selo": "80 Plus Bronze" }
+  },
+  {
     "id": "entrada-mais",
     "nome": "Entrada mais",
     "cpu": "amd-ryzen-5-3600",
@@ -110,6 +120,26 @@
     "fonte": { "watts": 750, "selo": "80 Plus Gold" }
   },
   {
+    "id": "am5-rx-9060-xt",
+    "nome": "AM5 com RX 9060 XT",
+    "cpu": "amd-ryzen-5-7600",
+    "gpu": "amd-radeon-rx-9060-xt-16gb",
+    "disco": "kingston-nv3-1tb",
+    "ram": { "gb": 32, "mts": 6000, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "B650", "chipset": "B650" },
+    "fonte": { "watts": 650, "selo": "80 Plus Bronze" }
+  },
+  {
+    "id": "intel-rtx-5060",
+    "nome": "Intel com RTX 5060",
+    "cpu": "intel-core-ultra-5-245k",
+    "gpu": "geforce-rtx-5060",
+    "disco": "kingston-nv3-1tb",
+    "ram": { "gb": 32, "mts": 6400, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "B860", "chipset": "B860" },
+    "fonte": { "watts": 650, "selo": "80 Plus Bronze" }
+  },
+  {
     "id": "alto",
     "nome": "Alto",
     "cpu": "amd-ryzen-9-5900x",
@@ -118,6 +148,16 @@
     "ram": { "gb": 32, "mts": 3600, "pentes": 2, "ddr": "DDR4" },
     "placa": { "nome": "X570", "chipset": "X570" },
     "fonte": { "watts": 750, "selo": "80 Plus Gold" }
+  },
+  {
+    "id": "am5-rx-9070-xt",
+    "nome": "AM5 com RX 9070 XT",
+    "cpu": "amd-ryzen-7-7800x3d",
+    "gpu": "amd-radeon-rx-9070-xt",
+    "disco": "wd-sn850x-1tb",
+    "ram": { "gb": 32, "mts": 6000, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "B650", "chipset": "B650" },
+    "fonte": { "watts": 850, "selo": "80 Plus Gold" }
   },
   {
     "id": "alto-mais",
@@ -130,6 +170,16 @@
     "fonte": { "watts": 850, "selo": "80 Plus Gold" }
   },
   {
+    "id": "intel-rtx-5070",
+    "nome": "Intel com RTX 5070",
+    "cpu": "intel-core-ultra-7-265k",
+    "gpu": "geforce-rtx-5070",
+    "disco": "wd-sn850x-1tb",
+    "ram": { "gb": 32, "mts": 6400, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "Z890", "chipset": "Z890" },
+    "fonte": { "watts": 850, "selo": "80 Plus Gold" }
+  },
+  {
     "id": "entusiasta",
     "nome": "Entusiasta",
     "cpu": "topo-amd-ryzen-9-9950x3d",
@@ -137,6 +187,16 @@
     "disco": "crucial-t705-1tb",
     "ram": { "gb": 64, "mts": 6000, "pentes": 2, "ddr": "DDR5" },
     "placa": { "nome": "X870E", "chipset": "X870E" },
+    "fonte": { "watts": 1000, "selo": "80 Plus Gold" }
+  },
+  {
+    "id": "intel-rtx-4090",
+    "nome": "Intel com RTX 4090",
+    "cpu": "intel-core-ultra-9-285k",
+    "gpu": "geforce-rtx-4090",
+    "disco": "crucial-t705-1tb",
+    "ram": { "gb": 64, "mts": 6400, "pentes": 2, "ddr": "DDR5" },
+    "placa": { "nome": "Z890", "chipset": "Z890" },
     "fonte": { "watts": 1000, "selo": "80 Plus Gold" }
   },
   {

@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * Placar: as builds da base (15 de PC comum e a Threadripper, v0.9.0) e o seu PC, quando ele tem
+ * Placar: as builds da base (as de PC comum e a Threadripper, v0.9.0) e o seu PC, quando ele tem
  * nota. A sua linha entra uma vez: desliza da última posição até a dela,
  * empurrando as de baixo (translateY; o estado final é o normal da linha).
  */
@@ -31,7 +31,7 @@ export function Placar({
   idSeuPc,
   iniciais,
   fonte = textoFonteDasBuilds(),
-  legenda = 'Placar: 15 builds montadas com a base de peças e o seu PC.',
+  legenda = 'Placar: builds montadas com a base de peças e o seu PC.',
   seloSeuPc,
 }: Props) {
   const reduzido = usePrefereMenosMovimento();

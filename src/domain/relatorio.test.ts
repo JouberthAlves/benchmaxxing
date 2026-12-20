@@ -409,7 +409,7 @@ describe('relatório da bateria Blender (v0.12.0)', () => {
     const md = relatorioEmMarkdown(relatorioDe('r2'));
     expect(md).toContain(`Bateria: Clássica (${DESCRICAO_DA_BATERIA.classica})`);
     expect(DESCRICAO_DA_BATERIA.classica).toBe('CPU-Z, FurMark 2, CrystalDiskMark e log do HWiNFO');
-    expect(md).toMatch(/\(posição \d+ de 17 no placar\)/);
+    expect(md).toMatch(/\(posição \d+ de 23 no placar\)/);
     expect(md).not.toContain('bateria Clássica ·');
     expect(md).not.toContain('não se comparam');
     expect(textoDoPlacar('classica')).toBe('no placar');

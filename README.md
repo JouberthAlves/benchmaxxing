@@ -23,7 +23,7 @@ Compara suas rodadas de benchmark antes × depois, dá nota de 0 a 10.000 e põe
 
 ---
 
-Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. Dá nota por peça e geral (0 a 10.000) a partir de uma base de peças pesquisada, compara cada peça com a média do mesmo modelo e põe o seu PC num placar de 15 builds. E mostra quanto a sua placa de vídeo deve render em 6 jogos, com a fonte de cada número.
+Trocou a pasta térmica, pôs um SSD novo, mexeu na BIOS ou atualizou o driver? O Benchmaxxing guarda cada rodada de benchmark com as condições em que ela foi feita e mostra o que mudou em %. Dá nota por peça e geral (0 a 10.000) a partir de uma base de peças pesquisada, compara cada peça com a média do mesmo modelo e põe o seu PC num placar de 21 builds. E mostra quanto a sua placa de vídeo deve render em 6 jogos, com a fonte de cada número.
 
 > **Versão 1.2.0.** O app de desktop (Windows) detecta as peças do PC, importa resultados de benchmarks executados externamente (o FurMark ele roda sozinho, se estiver instalado) e salva o perfil e as rodadas no SQLite local, com os arquivos originais em pastas por rodada. No navegador, também é possível importar resultados e salvar rodadas no armazenamento local, sem guardar os arquivos originais. A nota já sai da base de peças pesquisada (desde a 0.9.0). Desde a 0.10.0 dá para exportar os resultados em PDF e em `.md` (aba Nota) e escolher entre 7 temas (aba Configurações). Desde a 0.11.0 a aba FPS estimado mostra, para 6 jogos, o número publicado em reviews ou uma estimativa com faixa, sempre com a fonte (o Minecraft aparece na tabela, sem estimativa). Desde a 0.12.0 dá para escolher, em Configurações, a bateria Blender, opcional: o app de desktop baixa e roda o Blender Benchmark sozinho, e cada tema com arte tem um desenho diferente em cada aba. Desde a 1.0.0 a base de peças tem também os processadores Intel de desktop (da 6ª geração ao Core Ultra) e o formato dos dados está congelado. Desde a 1.1.0 a base tem os Ryzen AM5 de desktop, mais Core Ultra 200S com CPU-Z e os SSDs PCIe 5.0, e a placa-mãe dos PCs Intel tem nota; desde a 1.2.0 o tipo da memória segue o processador (DDR5 nos AM5 e nos Core Ultra 200S). Desde a 0.14.0 a Nota mostra os avisos da rodada (temperaturas, condições e peças fora do esperado), e no desktop dá para pedir dicas com IA, opcionais, com a sua chave da API da Anthropic, da OpenAI ou do Google (desde a 0.15.0). A chave **Dados de exemplo** começa ligada no navegador e desligada no desktop; os dados demonstrativos aparecem com o selo EXEMPLO.
 
@@ -52,7 +52,7 @@ As imagens abaixo ilustram também recursos em modo de demonstração. A compara
     <td width="50%" valign="top">
       <b>E mais</b><br>
       <ul>
-        <li><b>Ranking</b> com 15 builds montadas com a base de peças, do Ryzen 3 3200G com vídeo integrado ao 9950X3D2 com RTX 5090, e uma Threadripper acima do topo ("+10.000").</li>
+        <li><b>Ranking</b> com 21 builds montadas com a base de peças, do Ryzen 3 3200G com vídeo integrado ao 9950X3D2 com RTX 5090, incluindo AM5 e Core Ultra 200S com DDR5, e uma Threadripper acima do topo ("+10.000").</li>
         <li><b>Acima ou abaixo da média</b>: cada peça testada comparada com a média pública do mesmo modelo.</li>
         <li><b>Histórico</b> de todas as rodadas, cada uma com as condições e a nota.</li>
         <li><b>Meu PC</b> com as peças e a troca por uma similar quando a sua não está na base.</li>
@@ -69,7 +69,7 @@ Plataformas novas: **AM5** do lado da AMD (Ryzen 7000, 8000 e 9000) e **LGA1851*
 
 | Versão | O que entra | Situação |
 |---|---|---|
-| 1.3.0 | **Builds AM5 e Intel no Ranking.** Builds montadas com Ryzen AM5 e com Core Ultra LGA1851, com DDR5, ao lado das de hoje (13 AM4 com DDR4, 2 AM5 no topo e a Threadripper). | Planejada |
+| 1.3.0 | **Builds AM5 e Intel no Ranking.** Builds montadas com Ryzen AM5 e com Core Ultra LGA1851, com DDR5, ao lado das de hoje (13 AM4 com DDR4, 2 AM5 no topo e a Threadripper). | Feita, aguardando release |
 | 1.4.0 | **MCP local, só de leitura:** resumo do PC, rodadas, comparar e peças compatíveis da base, com o botão "Ligar ao Claude". Quem tem Claude não precisa de chave de API. | Aprovada, ordem a confirmar |
 | 1.5.0 | **MCP que conduz a bateria:** roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados. | Aprovada, ordem a confirmar |
 | 2.0.0 | **Migração para Tauri + Rust.** O processo principal (hoje em Node, na pasta `electron/`) passa para Rust, e a interface React continua a mesma. O app fica bem menor (usa o WebView2 do Windows em vez de levar um Chromium junto). Quem já tem a 1.x precisa ter o banco e as rodadas migrados sem perder nada. | Aprovada, sem data |
@@ -127,7 +127,7 @@ Importadores (antes de cada um, pegar arquivos reais de amostra em pt-BR e en-US
 Base de dados e nota:
 
 - [x] Base de peças: 523 processadores (186 Ryzen e 337 Intel), 83 placas de vídeo, 322 vídeos integrados (64 AMD e 258 Intel) e 90 discos, com selo (firme, fonte única, estimativa)
-- [x] As 15 builds com nota calculada da base, mais uma Threadripper acima do topo
+- [x] As 21 builds com nota calculada da base (6 AM5 e Intel desde a 1.3.0), mais uma Threadripper acima do topo
 - [x] Pesos e regras da nota definidos (ver "Como a nota funciona")
 - [x] "Procurar uma peça com desempenho parecido" quando a sua não está na base
 - [x] "Entre iguais": melhor que X% das placas de vídeo do mesmo modelo

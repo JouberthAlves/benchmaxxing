@@ -2418,3 +2418,33 @@ AM5 ou LGA1851 de verdade foi lido. Decisões marcadas "(agente)" são do orques
   usar o tipo dela.
 - O Meu PC mostra a velocidade em "MHz" ("2×16 GB DDR5 6000 MHz") e o campo diz MT/s.
 - Conferir num PC AM5 ou LGA1851 de verdade: o JSON do `SCRIPT_PECAS` vira fixture, como o do PC de casa.
+
+# v1.3.0: builds AM5 e Intel no Ranking (spec, 2026-12-19)
+Base: o Roteiro do `README.md` (linha 1.3.0), em cima da 1.2.0 (`3614550`). Decisões marcadas "(agente)" são do
+orquestrador, a confirmar pelo usuário.
+
+## As builds novas (`src/data/builds.json`, `IDS_BUILDS_V130` em `src/domain/builds.ts`)
+| id | Processador | Vídeo | Placa | RAM | Disco | Fonte | Nota |
+|---|---|---|---|---|---|---|---|
+| `am5-integrado` | Ryzen 5 8600G | Radeon 760M (integrado) | A620 | 2×8 GB DDR5-5600 | Kingston NV2 500 GB | 450 W Bronze | 5.309 |
+| `am5-rx-9060-xt` | Ryzen 5 7600 | RX 9060 XT 16 GB | B650 | 2×16 GB DDR5-6000 | Kingston NV3 1 TB | 650 W Bronze | 7.085 |
+| `intel-rtx-5060` | Core Ultra 5 245K | RTX 5060 | B860 | 2×16 GB DDR5-6400 | Kingston NV3 1 TB | 650 W Bronze | 7.267 |
+| `am5-rx-9070-xt` | Ryzen 7 7800X3D | RX 9070 XT | B650 | 2×16 GB DDR5-6000 | WD Black SN850X 1 TB | 850 W Gold | 7.852 |
+| `intel-rtx-5070` | Core Ultra 7 265K | RTX 5070 | Z890 | 2×16 GB DDR5-6400 | WD Black SN850X 1 TB | 850 W Gold | 8.144 |
+| `intel-rtx-4090` | Core Ultra 9 285K | RTX 4090 | Z890 | 2×32 GB DDR5-6400 | Crucial T705 1 TB | 1000 W Gold | 8.965 |
+
+- **Escolha das peças (agente):** pares AM5 e Intel nos degraus médio e alto com placas de vídeo atuais, mais uma
+  AM5 de vídeo integrado (o 8600G tem a 760M com FurMark). Só peças com número na base: processador com CPU-Z single
+  e multi, placa de vídeo com FurMark e TBP (sem o TBP a nota da fonte ficaria sem dado; RTX 5060 Ti, 5070 Ti e 5080
+  ficaram de fora por isso). DDR5-6000 nos AM5 (EXPO) e DDR5-6400 nos LGA1851 (especificação da Intel), como as AM4
+  usam DDR4-3200/3600.
+- **Nomes pela plataforma e pela placa de vídeo (agente):** "Médio AM5" ficaria com a faixa "alto" na tela (DDR5 e
+  placa nova dão mais nota em RAM e placa-mãe), então o nome diz a plataforma e a placa de vídeo. As builds antigas
+  mantêm o nome.
+- A lista continua em ordem crescente de nota, sem empate (teste). Nenhuma nota de build antiga muda.
+- O Core Ultra 9 285K passa da âncora de CPU (nota 10.276, como qualquer PC com ele já passava): a "Intel com RTX
+  4090" fica acima da "Entusiasta" e abaixo da "Topo".
+- **Placar Blender (agente):** continua com a escada própria de 16 builds; a base Blender (snapshot do Open Data 4.5.0)
+  não tem os AM5 nem os LGA1851. Entrar com eles pede refazer o `blender.json` a partir do `.jsonl` do snapshot.
+- Testes: contagens novas (22 builds, 23 linhas com o seu PC), regra do chipset "da marca do processador" no
+  `v110.test.ts`, teste próprio das 6 builds em `builds.test.ts` e a escada Blender comparada sem as 6.

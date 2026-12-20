@@ -1,12 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { BASE, cpuPorId, discoPorId, gpuPorId, igpuPorId } from './base';
-import { BUILDS, DEFS_BUILDS, faixaDaNota, specsDaBuild, textoFonteDasBuilds } from './builds';
+import { BUILDS, DEFS_BUILDS, faixaDaNota, IDS_BUILDS_V130, specsDaBuild, textoFonteDasBuilds } from './builds';
 import { NOTA_MAXIMA, ORDEM_NOTA } from './nota';
 
 describe('builds do ranking (builds.json)', () => {
-  it('15 builds de PC comum e a Threadripper', () => {
-    expect(DEFS_BUILDS).toHaveLength(16);
+  it('21 builds de PC comum e a Threadripper (6 AM5 e Intel desde a 1.3.0)', () => {
+    expect(DEFS_BUILDS).toHaveLength(22);
     expect(BUILDS.filter((b) => b.threadripper).map((b) => b.id)).toEqual(['threadripper']);
+  });
+
+  it('v1.3.0: as 6 builds AM5 e Intel: soquete AM5 ou LGA1851, DDR5 em 2 pentes, chipset da plataforma', () => {
+    const novas = DEFS_BUILDS.filter((d) => IDS_BUILDS_V130.has(d.id));
+    expect(novas.map((d) => d.id)).toEqual([...IDS_BUILDS_V130]);
+    const chipsetsAm5 = ['A620', 'B650', 'B650E', 'X670', 'X670E', 'B850', 'X870', 'X870E'];
+    const chipsetsLga1851 = ['Z890', 'B860', 'H810'];
+    for (const d of novas) {
+      const soquete = cpuPorId(d.cpu)?.soquete;
+      expect(['AM5', 'LGA1851'], d.id).toContain(soquete);
+      expect(d.ram.ddr, d.id).toBe('DDR5');
+      expect(d.ram.pentes, d.id).toBe(2);
+      expect(soquete === 'AM5' ? chipsetsAm5 : chipsetsLga1851, d.id).toContain(d.placa.chipset);
+    }
+    // As outras continuam as 13 AM4 com DDR4, as 2 AM5 do topo e a Threadripper.
+    expect(DEFS_BUILDS.filter((d) => !IDS_BUILDS_V130.has(d.id))).toHaveLength(16);
   });
 
   it('todo id existe na base', () => {

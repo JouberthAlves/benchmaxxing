@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import dados from '../../data/base/blender.json';
 import { BASE, cpuPorId, gpuPorId } from '../base';
-import { DEFS_BUILDS } from '../builds';
+import { DEFS_BUILDS, IDS_BUILDS_V130 } from '../builds';
 import { validarBaseBlender } from './baseBlender';
 import { DEFS_BUILDS_BLENDER, rankingBlender } from './buildsBlender';
 import { TEXTO_IGPU_SEM_SUPORTE, TEXTO_POLARIS_SEM_SUPORTE, VERSAO_BLENDER, type BaseBlender } from './tipos';
@@ -77,8 +77,8 @@ describe('base Blender versionada', () => {
     const r = rankingBlender(base());
     expect(r.fora).toEqual([]);
     expect(r.builds.map((b) => b.id)).toEqual(DEFS_BUILDS_BLENDER.map((d) => d.id));
-    // Mesma escada da Clássica: mesmo número de builds.
-    expect(r.builds).toHaveLength(DEFS_BUILDS.length);
+    // Mesma escada da Clássica sem as AM5 e Intel da 1.3.0: mesmo número de builds.
+    expect(r.builds).toHaveLength(DEFS_BUILDS.filter((d) => !IDS_BUILDS_V130.has(d.id)).length);
     const tr = r.builds.find((b) => b.threadripper);
     expect(tr?.faixa).toBe('acima');
     expect(tr?.acimaDoTopo).toBe(true);
