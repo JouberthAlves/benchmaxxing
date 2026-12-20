@@ -14,6 +14,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.5.0] - 2026-12-20
+
 MCP que conduz a bateria (1.5.0): com a sua permissão, o Claude pede o FurMark 2 pelo app, que pergunta a cada teste e para sozinho por temperatura. CPU-Z e CrystalDiskMark seguem guiados.
 
 ### Adicionado
