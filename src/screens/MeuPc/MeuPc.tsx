@@ -12,6 +12,7 @@ import { marcaDoProcessador, TITULO_ENTRE_IGUAIS } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
+  ddrDaPlataforma,
   detalhePeca,
   detalheRam,
   ERRO_WATTS,
@@ -98,7 +99,7 @@ function itensDe(
       edicao: 'ram',
       rotulo: 'RAM',
       nome: nomeRam(s.ram),
-      detalhe: detalheRam(s.ram),
+      detalhe: detalheRam(s.ram, ddrDaPlataforma(s.cpu)),
       fora: false,
     },
     ...s.armazenamento.map((a, i) => ({
@@ -305,6 +306,7 @@ export function MeuPc() {
                     <EditarRam
                       id={idBusca}
                       atual={specs.ram}
+                      ddrDaPlataforma={ddrDaPlataforma(specs.cpu)}
                       aoEscolher={(ram) => {
                         mudarSpecs((s) => ({ ...s, ram }));
                         fecharEFocar(item.chave, anuncioDaPeca(item.rotulo, nomeRam(ram)));

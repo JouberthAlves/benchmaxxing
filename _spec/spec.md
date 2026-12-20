@@ -2380,3 +2380,41 @@ Feito na nuvem (Linux), sem computer use. Números finais da base (`VERSAO_BASE`
 - Versão 1.1.0 no `package.json`, no `package-lock.json`, no `CHANGELOG.md` e no Roteiro do `README.md`.
 - Testes novos em `src/domain/v110.test.ts`; contagens atualizadas em `intel.test.ts`, `base.test.ts` e nos testes
   da base Blender.
+
+# v1.2.0: detecção de PCs AM5 e Intel (spec, 2026-12-19)
+Base: o Roteiro do `README.md` (linha 1.2.0), em cima da 1.1.0 (PR #4). Feita no PC de casa, que é AM4: nenhum PC
+AM5 ou LGA1851 de verdade foi lido. Decisões marcadas "(agente)" são do orquestrador, a confirmar pelo usuário.
+
+## O que já funcionava com a base da 1.1.0 (conferido em 2026-12-19)
+- Os nomes do Windows (`Win32_Processor.Name`) dos Ryzen 7000, 8000 e 9000 e dos Core Ultra 200S casam com a base
+  pelo `acharCpu`, inclusive "w/ Radeon 780M Graphics" e os F e KF.
+- Vídeo integrado ("AMD Radeon(TM) Graphics", "Intel(R) Graphics") pelo processador (`acharIgpu`).
+- Chipset pelo nome da placa: B650, X670E, X870E, A620, B850, Z890, B860, H810, Z790, B760, B660, H610.
+- DDR5 e a velocidade pelo `SMBIOSMemoryType` 34 e pelo `ConfiguredClockSpeed`.
+- As notas das 16 builds e a do PC de casa (6.600) são iguais na 1.0.0 e na 1.1.0 (mesmo código de sonda nas duas).
+
+## O que muda
+- **Tipo de memória pelo soquete (agente):** `ddrDoSoquete` em `src/domain/pecas.ts`: AM5, LGA1851 e sTR5 = DDR5;
+  AM4, LGA1200, LGA2066 e LGA2011-v3 = DDR4; LGA1700, LGA1151 e os BGA = null (vale o que foi lido ou digitado).
+  `ddrDaPlataforma(cpu)` acha o processador pelo `baseId` ou pelo nome. Vale em três lugares:
+  - `specsComBase` (leitura do Windows; o `electron/pecas.ts` grava DDR4 quando o `SMBIOSMemoryType` não é 26 nem 34):
+    troca só o tipo, porque a velocidade lida é a medida;
+  - `EditarRam` (Meu PC e boas-vindas): campos vazios começam no tipo do processador, e o tipo que não combina ganha
+    a dica "Este processador só usa DDR5." (`dicaDoDdr`). Não bloqueia o "Usar esta memória";
+  - a linha da RAM (`detalheRam(ram, ddrDaPlataforma(cpu))`): "Dual channel · Este processador só usa DDR5: confira a
+    memória." quando o tipo salvo não combina.
+- **Trocar o processador não mexe na memória (revisão, 2026-12-19):** a 1ª versão trocava o tipo e mantinha a
+  velocidade da memória antiga (DDR4-3200 virava DDR5-3200 e disparava o aviso `ram-lenta`). Agora a linha da RAM
+  avisa, como a placa-mãe da 1.1.0, e a pessoa confere. O carregamento do perfil também não corrige sozinho: um
+  perfil gravado antes da 1.2.0 com o tipo errado mostra o mesmo aviso na linha.
+- Por quê: o tipo aparece no Meu PC, no relatório e no contexto da IA (as sugestões de memória usam `ram.ddr`). A nota
+  da RAM não usa o tipo, então nenhuma nota muda.
+- Formatos: nada muda no perfil, na rodada nem no `resumo.json` (só o valor de `ram.ddr`, que já aceitava os dois).
+- Testes em `src/domain/deteccao.test.ts`: nomes do Windows → base, iGPU, chipset, regra do tipo, troca de
+  processador, linha da RAM e campos da memória; um teste falha quando a base ganhar um soquete que a regra não conhece.
+
+## Fica de fora (a decidir)
+- Disco NVMe atrás do Intel RST/VMD (`BusType` 8, RAID) continua fora da leitura; dá pra casar pelo nome com a base e
+  usar o tipo dela.
+- O Meu PC mostra a velocidade em "MHz" ("2×16 GB DDR5 6000 MHz") e o campo diz MT/s.
+- Conferir num PC AM5 ou LGA1851 de verdade: o JSON do `SCRIPT_PECAS` vira fixture, como o do PC de casa.

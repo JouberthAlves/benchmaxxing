@@ -5,6 +5,7 @@ import {
   acharGpu,
   acharIgpu,
   BASE,
+  cpuPorId,
   ehNomeDeIgpu,
   metricaPrincipal,
   SUFIXOS_DE_LINHA,
@@ -20,6 +21,37 @@ import { chipsetDaPlaca, chipsetSemNotaDaPlaca, linhaDoChipset, textoDoChipsetSe
 import type { Armazenamento, Peca, Specs, SpecsPerfil, TipoDdr } from './tipos';
 
 export { SUFIXOS_DE_LINHA };
+
+/**
+ * v1.2.0: o tipo de memória que o soquete aceita, quando ele só aceita um: AM5, LGA1851 e sTR5 só usam
+ * DDR5; AM4, LGA1200, LGA2066 e LGA2011-v3, só DDR4. LGA1700 (DDR4 ou DDR5, pela placa), LGA1151 (DDR4
+ * ou DDR3L) e os BGA: null, vale o que o Windows ou a pessoa disser.
+ */
+export function ddrDoSoquete(soquete: string): TipoDdr | null {
+  if (soquete === 'AM5' || soquete === 'LGA1851' || soquete === 'sTR5') return 'DDR5';
+  if (soquete === 'AM4' || soquete === 'LGA1200' || soquete === 'LGA2066' || soquete === 'LGA2011-v3') return 'DDR4';
+  return null;
+}
+
+/** v1.2.0: o tipo de memória que o processador aceita (pelo soquete na base), ou null quando aceita os dois ou não está na base. */
+export function ddrDaPlataforma(cpu: Pick<Peca, 'nome' | 'baseId'> | null, base: BaseDePecas = BASE): TipoDdr | null {
+  if (!cpu) return null;
+  const naBase = cpuPorId(cpu.baseId, base) ?? acharCpu(cpu.nome, base);
+  return naBase ? ddrDoSoquete(naBase.soquete) : null;
+}
+
+/**
+ * v1.2.0: a RAM lida do Windows com o tipo que o soquete exige; a mesma RAM quando ele aceita os dois ou
+ * ela já combina. Só na leitura: lá a velocidade é a medida, e só o tipo pode ter vindo errado.
+ */
+function ramDaPlataforma(ram: SpecsPerfil['ram'], ddr: TipoDdr | null): SpecsPerfil['ram'] {
+  return ddr && ram.ddr !== ddr ? { ...ram, ddr } : ram;
+}
+
+/** v1.2.0: a dica do campo Tipo da memória quando o escolhido não combina com o processador. */
+export function dicaDoDdr(escolhido: TipoDdr, daPlataforma: TipoDdr | null): string | undefined {
+  return daPlataforma && escolhido !== daPlataforma ? `Este processador só usa ${daPlataforma}.` : undefined;
+}
 
 /**
  * v0.9.0: peça da base real (CPU, placa de vídeo ou iGPU) no formato do perfil, com o `baseId`.
@@ -64,6 +96,8 @@ export function comPecaDaBase<T extends PecasTrocaveis>(s: T, chave: string, p: 
     const i = Number(chave.replace('disco-', ''));
     return { ...s, armazenamento: s.armazenamento.map((d, j) => (j === i ? discoDeBase(p) : d)) };
   }
+  // v1.2.0: trocar o processador não mexe na memória (a velocidade é da memória antiga); se o tipo não
+  // combinar com o soquete novo, a linha da RAM avisa (`detalheRam` com o tipo da plataforma).
   if (chave === 'cpu' && 'soquete' in p) return { ...s, cpu: pecaDeBase(p) };
   if (chave === 'gpu' && !('soquete' in p)) return { ...s, gpu: pecaDeBase(p) };
   return s;
@@ -184,8 +218,13 @@ export function nomeRam(r: SpecsPerfil['ram']): string {
   return `${r.modulos}×${fmt(porModulo)} GB ${r.ddr} ${r.mhz} MHz`;
 }
 
-export function detalheRam(r: SpecsPerfil['ram']): string {
-  return r.modulos >= 2 ? 'Dual channel' : 'Single channel';
+/**
+ * "Dual channel" ou "Single channel". v1.2.0: com o tipo que o processador aceita (`daPlataforma`) e a
+ * memória do outro tipo (processador trocado, ou perfil gravado antes da 1.2.0), o aviso vai junto.
+ */
+export function detalheRam(r: SpecsPerfil['ram'], daPlataforma: TipoDdr | null = null): string {
+  const canais = r.modulos >= 2 ? 'Dual channel' : 'Single channel';
+  return daPlataforma && r.ddr !== daPlataforma ? `${canais} · Este processador só usa ${daPlataforma}: confira a memória.` : canais;
 }
 
 /** Chaves de `detalhes` que não são texto de tela (v0.9.0: o device PCI da placa de vídeo). */
@@ -230,11 +269,15 @@ export function specsComBase(s: SpecsPerfil, base: BaseDePecas = BASE): SpecsPer
     const chipset = chipsetDaPlaca(placa);
     if (chipset) placa = { ...placa, detalhes: { ...placa.detalhes, chipset } };
   }
+  // v1.2.0: o Windows pode não saber o tipo da memória (SMBIOSMemoryType 0 vira DDR4 na leitura); num
+  // soquete que só aceita um tipo, vale o do soquete.
+  const ram = ramDaPlataforma(s.ram, cpuAchado ? ddrDoSoquete(cpuAchado.soquete) : null);
   return {
     ...s,
     cpu,
     gpu,
     placa,
+    ram,
     armazenamento: s.armazenamento.map((d) => {
       const achado = acharDisco(d.nome, d.gb, base);
       // O tipo e o tamanho continuam os lidos do disco.
@@ -354,9 +397,12 @@ export function lerRam(t: TextosRam): { ram: SpecsPerfil['ram'] } | { erros: Err
   return { erros };
 }
 
-/** Os campos preenchidos com a memória atual (ou vazios). */
-export function textosDaRam(r: SpecsPerfil['ram'] | null): TextosRam {
+/**
+ * Os campos preenchidos com a memória atual (ou vazios). v1.2.0: vazios, o tipo começa no que o
+ * processador aceita (`ddrPadrao`, DDR5 num AM5 ou LGA1851); sem ele, DDR4.
+ */
+export function textosDaRam(r: SpecsPerfil['ram'] | null, ddrPadrao: TipoDdr | null = null): TextosRam {
   return r
     ? { gb: String(r.gb), mts: String(r.mhz), pentes: String(r.modulos), ddr: r.ddr }
-    : { gb: '', mts: '', pentes: '2', ddr: 'DDR4' };
+    : { gb: '', mts: '', pentes: '2', ddr: ddrPadrao ?? 'DDR4' };
 }

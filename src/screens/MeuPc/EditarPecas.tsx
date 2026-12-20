@@ -8,7 +8,7 @@ import {
   linhaDoChipset,
   type MarcaChipset,
 } from '../../domain/nota';
-import { lerRam, placaDigitada, textosDaRam, type ErrosRam, type TextosRam } from '../../domain/pecas';
+import { dicaDoDdr, lerRam, placaDigitada, textosDaRam, type ErrosRam, type TextosRam } from '../../domain/pecas';
 import type { Peca, SpecsPerfil, TipoDdr } from '../../domain/tipos';
 
 /**
@@ -57,18 +57,22 @@ const OPCOES_DDR: readonly { valor: TipoDdr; rotulo: string }[] = [
 
 /**
  * A memória digitada (v0.9.0: a RAM não vem da base; DDR4 e DDR5 têm nota). Total, velocidade,
- * pentes e tipo; nada é gravado com erro.
+ * pentes e tipo; nada é gravado com erro. v1.2.0: com o processador num soquete de um tipo só (AM5 e
+ * LGA1851 = DDR5), o tipo começa nele e o outro ganha a dica "Este processador só usa DDR5.".
  */
 export function EditarRam({
   id,
   atual,
   aoEscolher,
+  ddrDaPlataforma = null,
 }: {
   id: string;
   atual: SpecsPerfil['ram'] | null;
   aoEscolher: (ram: SpecsPerfil['ram']) => void;
+  /** v1.2.0: o tipo que o processador aceita (`ddrDaPlataforma` do domínio), ou null quando aceita os dois. */
+  ddrDaPlataforma?: TipoDdr | null;
 }) {
-  const [textos, setTextos] = useState<TextosRam>(() => textosDaRam(atual));
+  const [textos, setTextos] = useState<TextosRam>(() => textosDaRam(atual, ddrDaPlataforma));
   const [erros, setErros] = useState<ErrosRam>({});
   const [envios, setEnvios] = useState(0);
 
@@ -110,6 +114,7 @@ export function EditarRam({
           valor={textos.ddr}
           aoMudar={(v) => mudar('ddr', v === 'DDR5' ? 'DDR5' : 'DDR4')}
           opcoes={OPCOES_DDR}
+          dica={dicaDoDdr(textos.ddr, ddrDaPlataforma)}
         />
       </div>
       <div className="botoes">

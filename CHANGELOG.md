@@ -14,6 +14,14 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+Detecção de PCs AM5 e Intel: com a base da 1.1.0, os nomes que o Windows dá aos Ryzen AM5, aos Core Ultra 200S e às placas AM5 e LGA1851 já casam com a base; esta versão acerta o tipo da memória.
+
+### Mudado
+- **Tipo de memória pelo processador:** num AM5, num Core Ultra 200S (LGA1851) ou num Threadripper sTR5 a memória é DDR5; num AM4 ou LGA1200, DDR4. Na leitura das peças pelo Windows, quando ele não informa o tipo, a leitura não cai mais em DDR4 num PC AM5. No Meu PC e na boas-vindas, o campo Tipo da memória começa no tipo do processador e avisa "Este processador só usa DDR5." quando o escolhido não combina; a linha da RAM também avisa quando o processador foi trocado ou o perfil foi gravado com o tipo errado (a memória não muda sozinha, porque a velocidade é a da memória antiga). LGA1700 aceita os dois e continua com o que o Windows ou você disser. Nenhuma nota muda: a nota da RAM não usa o tipo.
+
+### Adicionado
+- Testes com os nomes que o Windows dá aos Ryzen 7000, 8000 e 9000, aos Core Ultra 200S, aos vídeos integrados deles e às placas AM5 e LGA1851.
+
 ## [1.1.0] - 2026-12-18
 
 A base de peças ganha a AM5 inteira, os números que faltavam nos Core Ultra 200S e os SSDs PCIe 5.0, e a placa-mãe dos PCs Intel passa a ter nota.

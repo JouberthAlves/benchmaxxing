@@ -23,6 +23,7 @@ import { marcaDoProcessador } from '../../domain/nota';
 import {
   chaveDisco,
   comPecaDaBase,
+  ddrDaPlataforma,
   detalhePeca,
   detalheRam,
   ERRO_WATTS,
@@ -387,7 +388,7 @@ function Passo2({
       edicao: 'ram',
       rotulo: 'RAM',
       nome: r.ram ? nomeRam(r.ram) : null,
-      detalhe: r.ram ? detalheRam(r.ram) : '',
+      detalhe: r.ram ? detalheRam(r.ram, ddrDaPlataforma(r.cpu)) : '',
     },
     ...r.armazenamento.map((d, i) => ({
       chave: chaveDisco(i),
@@ -517,6 +518,7 @@ function Passo2({
                   <EditarRam
                     id={idBusca}
                     atual={r.ram}
+                    ddrDaPlataforma={ddrDaPlataforma(r.cpu)}
                     aoEscolher={(ram) => {
                       mudarPecas((v) => ({ ...v, ram }));
                       fecharEFocar(l.chave, anuncioDaPeca(l.rotulo, nomeRam(ram)));

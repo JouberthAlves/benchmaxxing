@@ -158,7 +158,8 @@ export function specsDoWindows(json: unknown): { specs: SpecsPerfil; avisos: str
   const codigo = numero(modulos[0]?.SMBIOSMemoryType);
   let ddr = codigo === null ? undefined : SMBIOS_DDR[codigo];
   if (!ddr) {
-    avisos.push(`pecas: tipo de memória desconhecido (SMBIOSMemoryType ${codigo ?? 'vazio'}); fica DDR4`);
+    // v1.2.0: num soquete de um tipo só (AM5, LGA1851 = DDR5), o `specsComBase` troca pelo do soquete.
+    avisos.push(`pecas: tipo de memória desconhecido (SMBIOSMemoryType ${codigo ?? 'vazio'}); fica DDR4, ou o do soquete do processador`);
     ddr = 'DDR4';
   }
 
