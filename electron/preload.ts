@@ -2,9 +2,9 @@
  * Preload do app de desktop (v0.6.0; rodadas e peças na v0.7.0; arquivos achados, pastas e sites na
  * v0.8.0; o FurMark 2 rodando pelo app e as condições lidas do Windows na v0.9.1; exportar na v0.10.0;
  * o link das fontes do FPS estimado na v0.11.0; a bateria Blender na v0.12.0; as dicas com IA na
- * v0.14.0; o MCP local na v1.4.0). Expõe só
- * `window.benchmaxxing`; cada método é um `ipcRenderer.invoke`, menos o `aoProgressoBlender`, que ouve
- * um evento e repassa só o dado. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
+ * v0.14.0; o MCP local na v1.4.0; o resultado do FurMark pedido pelo Claude na v1.5.0). Expõe só
+ * `window.benchmaxxing`; cada método é um `ipcRenderer.invoke`, menos o `aoProgressoBlender` e o
+ * `aoFurmarkDoClaude`, que ouvem um evento e repassam só o dado. O `ipcRenderer` em si nunca vai pra página. Com `sandbox`,
  * o `File` não tem `.path`: o caminho de cada arquivo solto sai daqui, pelo `webUtils`.
  */
 import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron';
@@ -100,6 +100,16 @@ const ponte: PonteBenchmaxxing = {
   // v1.4.0: o MCP local. Só o pedido vai: o caminho do servidor e da extensão sai do processo principal.
   infoMcp: () => ipcRenderer.invoke(CANAIS.mcpInfo),
   abrirExtensaoClaude: () => ipcRenderer.invoke(CANAIS.mcpAbrirExtensao),
+  // v1.5.0: o FurMark pedido pelo Claude terminou com pontuação. Como o progresso do Blender: a página
+  // recebe só o dado (o `_scores.csv` no formato de um arquivo achado), nunca o evento do IPC.
+  aoFurmarkDoClaude: (ouvinte) => {
+    if (typeof ouvinte !== 'function') throw new Error('Ouvinte inválido.');
+    const repassar = (_evento: IpcRendererEvent, arquivo: unknown) => ouvinte(arquivo);
+    ipcRenderer.on(CANAIS.mcpFurmarkConcluido, repassar);
+    return () => {
+      ipcRenderer.removeListener(CANAIS.mcpFurmarkConcluido, repassar);
+    };
+  },
 };
 
 contextBridge.exposeInMainWorld('benchmaxxing', ponte);

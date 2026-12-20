@@ -150,6 +150,8 @@ export function limparPerfil(perfil: Perfil): Perfil {
       : { avisosDispensados: limparAvisosDispensados(perfil.avisosDispensados) }),
     // v0.15.0: a IA escolhida pras dicas (sem o campo: a Anthropic).
     ...(perfil.provedorIa === undefined ? {} : { provedorIa: perfil.provedorIa }),
+    // v1.5.0: a chave "O Claude pode pedir testes" (sem o campo: desligada).
+    ...(perfil.claudePodePedirTestes === undefined ? {} : { claudePodePedirTestes: perfil.claudePodePedirTestes }),
     jogos: perfil.jogos.map(({ id, nome, resolucao, preset, trecho }) => ({ id, nome, resolucao, preset, trecho })),
     // v0.9.0: as peças levam o `baseId` (limparSpecsPerfil copia).
     specs: limparSpecsPerfil(perfil.specs),

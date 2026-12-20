@@ -344,6 +344,12 @@ export interface Plataforma {
   infoMcp?(): Promise<InfoMcp>;
   /** Abre a extensão .mcpb (o Claude Desktop abre a janela de instalação). */
   abrirExtensaoClaude?(): Promise<FimAbrirExtensao>;
+  /**
+   * v1.5.0: o FurMark pedido pelo Claude terminou com pontuação (o `_scores.csv`, conferido). A Nova rodada
+   * aberta no FurMark usa como o resultado do "Rodar pelo app". Devolve a função que para de ouvir. Só no
+   * desktop.
+   */
+  aoFurmarkDoClaude?(ouvinte: (arquivo: ArquivoAchado) => void): () => void;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

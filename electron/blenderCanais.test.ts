@@ -838,6 +838,17 @@ describe('criarCanaisBlender: uma execução por vez (v0.12.0)', () => {
     expect((await fim).cancelado).toBe(true);
   });
 
+  it('v1.5.0: ocupado() só com a bateria rodando (o FurMark pedido pelo Claude não começa junto)', async () => {
+    const { canais, proc } = canaisDeTeste({}, (args) => (args[0] === 'benchmark' ? null : launcherFalso(args)));
+    expect(canais.ocupado()).toBe(false);
+    const fim = canais.rodar(SO_CPU, nada);
+    await vi.waitFor(() => expect(proc.chamadas.some((c) => c.args[0] === 'benchmark')).toBe(true));
+    expect(canais.ocupado()).toBe(true);
+    canais.cancelar();
+    await fim;
+    expect(canais.ocupado()).toBe(false);
+  });
+
   it('o status cede o lugar: quem chega pra rodar cancela o --version e espera ele fechar', async () => {
     const { canais, proc, matar } = canaisDeTeste({}, (args) => (args[0] === '--version' ? null : launcherFalso(args)));
     const status = canais.status();

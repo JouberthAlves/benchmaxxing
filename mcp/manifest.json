@@ -3,8 +3,8 @@
   "name": "benchmaxxing",
   "display_name": "Benchmaxxing",
   "version": "0.0.0",
-  "description": "Deixa o Claude ler o resumo do seu PC no Benchmaxxing: peças, nota, rodadas, comparações e peças compatíveis. Só leitura, sem chave de API.",
-  "long_description": "O Benchmaxxing compara rodadas de benchmark do PC (antes × depois), dá nota de 0 a 10.000 e põe o seu PC num placar. Esta extensão é só de leitura: lê o resumo que o app grava na pasta dele (%APPDATA%\\Benchmaxxing\\mcp\\resumo.json), não usa a internet e não muda nada no PC nem no app. Abra o Benchmaxxing uma vez antes, para o resumo existir.",
+  "description": "Deixa o Claude ler o resumo do seu PC no Benchmaxxing (peças, nota, rodadas, comparações e peças compatíveis) e, se você deixar, pedir o FurMark 2 com a sua confirmação no app. Sem chave de API.",
+  "long_description": "O Benchmaxxing compara rodadas de benchmark do PC (antes × depois), dá nota de 0 a 10.000 e põe o seu PC num placar. A extensão lê o resumo que o app grava na pasta dele (%APPDATA%\\Benchmaxxing\\mcp\\resumo.json) e não usa a internet. Desde a 1.5.0, com o app aberto e a chave \"O Claude pode pedir testes\" ligada nas Configurações, o Claude também pode pedir o FurMark 2: o app pergunta a cada teste (nada roda sem o seu clique em Rodar), roda com os argumentos fixos dele e para sozinho se a placa de vídeo esquentar demais ou o log do HWiNFO parar. CPU-Z e CrystalDiskMark você roda, com o passo a passo do app. Abra o Benchmaxxing uma vez antes, para o resumo existir.",
   "author": {
     "name": "JouberthAlves"
   },
@@ -38,6 +38,22 @@
     {
       "name": "pecas_compativeis",
       "description": "Os candidatos de upgrade da base para este PC (processador, placa de vídeo, disco e RAM), com o motivo."
+    },
+    {
+      "name": "estado_da_bateria",
+      "description": "Pergunta ao app aberto: se o Claude pode pedir testes, se o FurMark 2 está instalado, se o log do HWiNFO está sendo gravado (com a temperatura), o pedido em andamento e a lista fixa de testes."
+    },
+    {
+      "name": "pedir_teste",
+      "description": "Pede ao app aberto pra rodar o FurMark 2 (o único da lista que o app roda): o app confere a chave, o FurMark e o log do HWiNFO e pergunta à pessoa antes de rodar."
+    },
+    {
+      "name": "cancelar_teste",
+      "description": "Cancela o teste pedido pelo Claude: fecha a janela de confirmação ou o FurMark que está rodando."
+    },
+    {
+      "name": "guia_do_teste",
+      "description": "O passo a passo fixo do app pra pessoa rodar o CPU-Z, o CrystalDiskMark ou o log do HWiNFO, com as opções e a versão que precisam ser iguais entre rodadas."
     }
   ],
   "keywords": ["benchmark", "hardware", "pc", "nota", "ranking"],

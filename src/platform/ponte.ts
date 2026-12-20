@@ -221,6 +221,11 @@ export interface PonteBenchmaxxing {
   infoMcp(): Promise<unknown>;
   /** Abre a extensão .mcpb com o programa do Windows (`{ ok: true }` ou `{ ok: false, erro }`). */
   abrirExtensaoClaude(): Promise<unknown>;
+  /**
+   * v1.5.0: ouve o evento `benchmaxxing:mcp:furmarkConcluido` (o FurMark pedido pelo Claude terminou com
+   * pontuação; cru, o `_scores.csv` no formato de um arquivo achado). Devolve a função que para de ouvir.
+   */
+  aoFurmarkDoClaude(ouvinte: (arquivo: unknown) => void): () => void;
 }
 
 declare global {

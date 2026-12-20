@@ -299,3 +299,26 @@ describe('perfilNosLimites (v0.13.0: o perfil:salvar recusa o que os campos não
     expect(nos((p) => (p.jogos = [{ ...jogo, preset: 'x'.repeat(61) }]))).toBe(false);
   });
 });
+
+describe('v1.5.0: a chave "O Claude pode pedir testes" (campo opcional)', () => {
+  it('perfil sem o campo (o da 1.0) continua lendo, e a chave fica desligada', () => {
+    const lido = migrarPerfil(perfilValido());
+    expect(lido).not.toBeNull();
+    expect(lido?.claudePodePedirTestes).toBeUndefined();
+  });
+
+  it('booleano passa; outro valor sai sozinho sem jogar o perfil fora', () => {
+    expect(migrarPerfil({ ...perfilValido(), claudePodePedirTestes: true })?.claudePodePedirTestes).toBe(true);
+    expect(migrarPerfil({ ...perfilValido(), claudePodePedirTestes: false })?.claudePodePedirTestes).toBe(false);
+    const torto = migrarPerfil({ ...perfilValido(), claudePodePedirTestes: 'sim' });
+    expect(torto).toMatchObject({ iniciais: 'JBA' });
+    expect(torto && 'claudePodePedirTestes' in torto).toBe(false);
+    expect(ehPerfil({ ...perfilValido(), claudePodePedirTestes: 1 })).toBe(false);
+  });
+
+  it('a boas-vindas não mexe na chave', () => {
+    const atual = { ...(migrarPerfil(perfilValido()) as Perfil), claudePodePedirTestes: true };
+    const novo = migrarPerfil(perfilValido()) as Perfil;
+    expect(perfilDaBoasVindas(atual, novo).claudePodePedirTestes).toBe(true);
+  });
+});

@@ -1208,6 +1208,8 @@ export interface CanaisBlender {
   rodar(plano: PlanoBlender, aoProgresso: (p: ProgressoBlender) => void): Promise<FimBlender>;
   /** Cancela o que estiver rodando (mata a árvore do launcher). */
   cancelar(): void;
+  /** v1.5.0: a bateria do Blender está rodando agora (o FurMark pedido pelo Claude não começa junto)? */
+  ocupado(): boolean;
   /** O app está fechando: mata a árvore de cada processo aberto, esperando, e cancela o resto. */
   encerrar(): void;
 }
@@ -1553,7 +1555,11 @@ export function criarCanaisBlender(o: OpcoesCanaisBlender): CanaisBlender {
     atual?.controle.abort();
   }
 
-  return { status, baixar, dispositivos, rodar, cancelar, encerrar };
+  function ocupado(): boolean {
+    return atual?.tarefa === 'rodar';
+  }
+
+  return { status, baixar, dispositivos, rodar, cancelar, ocupado, encerrar };
 }
 
 /** A resposta do `blender:rodar` que nem chegou a rodar (ocupado, sem launcher, placa fora da lista). */

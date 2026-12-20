@@ -48,4 +48,7 @@ export const CANAIS = {
   // sai do processo principal, nunca da página)
   mcpInfo: 'benchmaxxing:mcp:info',
   mcpAbrirExtensao: 'benchmaxxing:mcp:abrirExtensao',
+  // v1.5.0: evento do processo principal pra janela (não é `invoke`): o FurMark pedido pelo Claude
+  // terminou com pontuação (o `_scores.csv`, no formato de um arquivo achado)
+  mcpFurmarkConcluido: 'benchmaxxing:mcp:furmarkConcluido',
 } as const;

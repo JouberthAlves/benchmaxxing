@@ -18,6 +18,10 @@
  * seu SDK oficial (iaAnthropic.ts, iaOpenai.ts, iaGoogle.ts); um pedido por vez entre todos.
  * v1.4.0: o MCP local (mcp.ts): o resumo pro servidor MCP gravado ao abrir e a cada perfil ou rodada
  * salva, e os canais do cartão "Claude (MCP)" (o servidor e a extensão existem? abrir a extensão).
+ * v1.5.0: o MCP que conduz a bateria: o named pipe da ponte (ponteMcp.ts, com o `ponte.json` apagado ao
+ * fechar) e o condutor (bateriaMcp.ts): só o FurMark 2, com a chave do perfil, a janela de confirmação
+ * nativa e a parada por temperatura pelo log do HWiNFO (hwinfoLog.ts). O FurMark pedido pelo Claude e o
+ * do botão "Rodar pelo app" dividem a mesma vez (um por vez).
  */
 import {
   app,
@@ -36,6 +40,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { DatabaseSync } from 'node:sqlite';
+import { PASTA_MCP } from '../src/domain/mcp/resumo';
 import { migrarPerfil, perfilNosLimites } from '../src/domain/perfil';
 import { conferirRodada, rodadaNosLimites } from '../src/domain/rodada';
 import { ERRO_FURMARK } from '../src/platform/ponte';
@@ -57,7 +62,8 @@ import {
   resolverPastaLog,
   type LocaisProcura,
 } from './arquivos';
-import { acharFurmark, matarArvoreAgora, rodarFurmark } from './benchs';
+import { acharFurmark, matarArvoreAgora, rodarFurmark, type ResultadoFurmark, type ScoresDoFurmark } from './benchs';
+import { confirmarNaJanela, criarBateriaMcp, type BateriaMcp } from './bateriaMcp';
 import { criarCanaisBlender, registrarCanaisBlender, type CanaisBlender } from './blender';
 import {
   abrirBanco,
@@ -98,9 +104,11 @@ import {
   semBuscaNemAncora,
   type AcaoZoom,
 } from './guardas';
+import { verLogHwinfo } from './hwinfoLog';
 import { criarLog } from './log';
 import { caminhosMcp, ehArquivo, gravarResumoMcp, infoMcp, textoResumoMcp } from './mcp';
 import { lerPecasDoPc } from './pecas';
+import { abrirPonte, type PonteAberta } from './ponteMcp';
 import {
   atualizarRodada,
   conferirArquivos,
@@ -154,6 +162,9 @@ let exportando = false;
 let canaisBlender: CanaisBlender | null = null;
 /** v0.14.0: os canais da IA (um pedido por vez); nascem no `registrarIpcIa`, com o userData já definido. */
 let canaisIa: CanaisIa | null = null;
+/** v1.5.0: o condutor da bateria pelo Claude e o pipe da ponte (null até abrir, ou se não abriu). */
+let bateriaMcp: BateriaMcp | null = null;
+let ponteMcp: PonteAberta | null = null;
 
 /** Pasta das rodadas: uma subpasta por rodada, com os originais e o resumo.json. */
 function pastaDasRodadas(): string {
@@ -871,6 +882,92 @@ function registrarIpcMcp(): void {
   });
 }
 
+/**
+ * v1.5.0: a pasta do log do HWiNFO que o condutor vigia: a salva no perfil (a escolhida na Preparar), senão
+ * a padrão; null quando a salva sumiu (não cai em silêncio na padrão, como na procura).
+ */
+function pastaDoLogDoPerfil(): string | null {
+  const salva = perfilAtual()?.preparacao?.pastaLogHwinfo;
+  if (salva === undefined) return pastaLogPadrao();
+  return formaDeCaminho(salva) && ehPastaDeVerdade(salva) ? path.resolve(salva) : null;
+}
+
+/**
+ * v1.5.0: o FurMark pedido pelo Claude, com a mesma vez do botão "Rodar pelo app" (`furmarkRodando`: o
+ * botão recusa enquanto este roda). Quem fecha este: o `cancelar_teste` do Claude, a parada por
+ * temperatura ou pelo log parado (o `sinal`), ou o app fechando (mata a árvore pelo `pidFurmark`); a tela
+ * não tem um Cancelar pra ele. null = já tem um rodando. Já cancelado: nem abre o FurMark. `exe` vem da
+ * lista fixa (`acharFurmark`).
+ */
+function rodarFurmarkPeloClaude(exe: string, sinal: AbortSignal): Promise<ResultadoFurmark> | null {
+  if (furmarkRodando) return null;
+  if (sinal.aborted) return Promise.resolve({ ok: false, motivo: 'cancelado' });
+  const controle = new AbortController();
+  furmarkRodando = controle;
+  const repassar = () => controle.abort();
+  if (sinal.aborted) controle.abort();
+  else sinal.addEventListener('abort', repassar, { once: true });
+  return rodarFurmark(exe, {
+    sinal: controle.signal,
+    aoAbrir: (filho) => {
+      pidFurmark = filho.pid ?? null;
+    },
+  }).finally(() => {
+    sinal.removeEventListener('abort', repassar);
+    if (furmarkRodando === controle) {
+      furmarkRodando = null;
+      pidFurmark = null;
+    }
+  });
+}
+
+/**
+ * v1.5.0: o FurMark pedido pelo Claude terminou com pontuação: o `_scores.csv` vira um arquivo achado
+ * (como o do botão) e a tela fica sabendo (a Nova rodada aberta no FurMark usa como o resultado do
+ * botão; senão ele fica achável pela procura de arquivos de hoje). Nada é salvo como rodada.
+ */
+function avisarFurmarkDoClaude(arquivo: ScoresDoFurmark): void {
+  achadosPermitidos.add(chaveDoCaminho(arquivo.caminho));
+  pastasDaProcura.add(path.dirname(arquivo.caminho));
+  if (janela && !janela.isDestroyed()) janela.webContents.send(CANAIS.mcpFurmarkConcluido, arquivo);
+}
+
+/** v1.5.0: abre a ponte do MCP (o pipe e o `ponte.json`). Não abriu: só o log; o app segue sem ela. */
+async function abrirPonteMcp(): Promise<void> {
+  const bateria = criarBateriaMcp({
+    chaveLigada: () => perfilAtual()?.claudePodePedirTestes === true,
+    acharFurmark: () => acharFurmark(),
+    furmarkOcupado: () => furmarkRodando !== null,
+    // A bateria do Blender também carrega a GPU: o FurMark do Claude não começa junto.
+    outroTesteRodando: () => canaisBlender?.ocupado() === true,
+    verLog: (agoraMs) => verLogHwinfo(pastaDoLogDoPerfil(), agoraMs),
+    confirmar: (sinal) => {
+      // A janela do app vem pra frente: a caixa de confirmação é dela.
+      if (janela && !janela.isDestroyed()) {
+        if (janela.isMinimized()) janela.restore();
+        janela.focus();
+      }
+      const dona = janela && !janela.isDestroyed() ? janela : null;
+      return confirmarNaJanela({ showMessageBox: (j: BrowserWindow, o) => dialog.showMessageBox(j, o) }, dona, sinal);
+    },
+    rodar: rodarFurmarkPeloClaude,
+    aoConcluir: avisarFurmarkDoClaude,
+    registrar,
+  });
+  bateriaMcp = bateria;
+  try {
+    ponteMcp = await abrirPonte({
+      pasta: path.join(app.getPath('userData'), PASTA_MCP),
+      versaoApp: app.getVersion(),
+      tratar: (pedido) => bateria.tratar(pedido),
+      registrar,
+    });
+    registrar('mcp: ponte aberta');
+  } catch (erro) {
+    registrar(`mcp: a ponte não abriu (${descreverErroFs(erro)})`);
+  }
+}
+
 function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
@@ -903,6 +1000,8 @@ function registrarIpc(): void {
       throw new Error('Perfil inválido.');
     }
     perfilEmMemoria = perfil;
+    // v1.5.0: desligar "O Claude pode pedir testes" também cancela o teste que o Claude pediu (janela ou FurMark).
+    if (perfil.claudePodePedirTestes !== true) void bateriaMcp?.chaveDesligada();
     if (!banco) {
       gravarResumoDoMcp();
       return;
@@ -944,6 +1043,12 @@ function criarJanela(): void {
   janela.once('ready-to-show', () => janela?.show());
   janela.on('closed', () => {
     janela = null;
+  });
+  // v1.5.0: o Windows saindo da sessão ou desligando com o app aberto não dispara o `will-quit`: o
+  // `ponte.json` sai aqui (senão fica um arquivo velho apontando pra um pipe que outra conta pode criar).
+  janela.on('session-end', () => {
+    bateriaMcp?.encerrar();
+    ponteMcp?.fechar();
   });
 
   const conteudo = janela.webContents;
@@ -1039,6 +1144,10 @@ function iniciar(): void {
     canaisBlender?.encerrar();
     // v0.14.0: o pedido pra IA em andamento é cancelado.
     canaisIa?.encerrar();
+    // v1.5.0: a janela de confirmação do Claude fecha, o pipe fecha e o `ponte.json` sai (o servidor MCP
+    // passa a dizer "Abra o Benchmaxxing").
+    bateriaMcp?.encerrar();
+    ponteMcp?.fechar();
     fecharOBanco();
   });
 
@@ -1053,6 +1162,8 @@ function iniciar(): void {
     gravarResumoDoMcp();
     registrarIpc();
     criarJanela();
+    // v1.5.0: a ponte do Claude abre depois da janela (a confirmação de um pedido é uma caixa dela).
+    void abrirPonteMcp();
   });
 }
 

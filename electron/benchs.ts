@@ -151,6 +151,8 @@ export interface OpcoesExecucao {
 export function executar(exe: string, args: readonly string[], o: OpcoesExecucao): Promise<FimExecucao> {
   const criar = o.spawn ?? spawnNode;
   const matar = o.matar ?? ((f: ChildProcess) => matarArvore(f));
+  // v1.5.0: já cancelado antes de começar: nem abre o processo.
+  if (o.sinal?.aborted) return Promise.resolve({ codigo: null, motivo: 'cancelado' });
   return new Promise((resolver) => {
     let motivo: FimExecucao['motivo'] | null = null;
     let filho: ChildProcess;

@@ -339,6 +339,21 @@ describe('banco', () => {
     expect(lido && 'provedorIa' in lido).toBe(false);
   });
 
+  it('v1.5.0: a chave "O Claude pode pedir testes" grava e volta igual; sem ela, sem o campo (desligada)', () => {
+    const db = bancoEmMemoria();
+    migrar(db);
+    expect(limparPerfil({ ...perfilValido(), claudePodePedirTestes: true }).claudePodePedirTestes).toBe(true);
+    expect(limparPerfil({ ...perfilValido(), claudePodePedirTestes: false }).claudePodePedirTestes).toBe(false);
+    expect('claudePodePedirTestes' in limparPerfil(perfilValido())).toBe(false);
+    salvarPerfil(db, { ...perfilValido(), claudePodePedirTestes: true });
+    expect(lerPerfil(db)).toEqual({ ...perfilValido(), claudePodePedirTestes: true });
+    // Um valor que não é booleano (editado à mão) sai; o perfil fica e a chave volta a desligada.
+    db.prepare('UPDATE perfil SET dados = ? WHERE id = 1').run(JSON.stringify({ ...perfilValido(), claudePodePedirTestes: 'sim' }));
+    const lido = lerPerfil(db);
+    expect(lido).toMatchObject({ iniciais: perfilValido().iniciais });
+    expect(lido && 'claudePodePedirTestes' in lido).toBe(false);
+  });
+
   it('v0.12.0: bateria desconhecida gravada (app mais novo) volta à Clássica sem perder o perfil', () => {
     const db = bancoEmMemoria();
     migrar(db);

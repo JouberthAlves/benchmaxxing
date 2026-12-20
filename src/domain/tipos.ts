@@ -412,4 +412,10 @@ export interface Perfil {
    * Campo opcional: a versão continua 1.
    */
   provedorIa?: ProvedorIa;
+  /**
+   * v1.5.0: a chave "O Claude pode pedir testes" do cartão "Claude (MCP)" das Configurações (sem o campo:
+   * desligada). Ligada, o Claude pode pedir o FurMark 2 pelo MCP, sempre com a confirmação no app. Campo
+   * opcional: a versão continua 1.
+   */
+  claudePodePedirTestes?: boolean;
 }

@@ -31,10 +31,13 @@ interface Props {
  * Se o componente sai da tela no meio do teste (troca de passo, o item ficou feito por outro caminho
  * ou, v0.12.1, a rodada recomeçou), o FurMark é cancelado: sem isso, ele seguiria rodando sem
  * "Cancelar" na tela e com o resultado jogado fora.
+ * v1.5.0: o FurMark pedido pelo Claude (MCP) que terminou com pontuação entra aqui como o resultado
+ * deste botão, enquanto o item do FurMark está na tela; fora dela, o `_scores.csv` fica achável pela
+ * procura de arquivos de hoje. Nada é salvo como rodada sem a pessoa salvar.
  */
 export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
   const plataforma = usePlataforma();
-  const { furmarkStatus, rodarFurmark, cancelarFurmark, lerArquivoAchado } = plataforma;
+  const { furmarkStatus, rodarFurmark, cancelarFurmark, lerArquivoAchado, aoFurmarkDoClaude } = plataforma;
   const disponivel = plataforma.tipo === 'desktop' && Boolean(furmarkStatus && rodarFurmark && lerArquivoAchado);
   const [instalado, setInstalado] = useState(false);
   const [fase, setFase] = useState<Fase>('parado');
@@ -70,6 +73,26 @@ export function RodarFurmark({ aoArquivo, aoMudarRodando }: Props) {
     avisarRodando.current?.(true);
     return () => avisarRodando.current?.(false);
   }, [ocupado]);
+
+  // v1.5.0: o resultado do FurMark pedido pelo Claude segue o mesmo caminho do "Rodar pelo app".
+  const entregar = useRef(aoArquivo);
+  useEffect(() => {
+    entregar.current = aoArquivo;
+  }, [aoArquivo]);
+  useEffect(() => {
+    if (!disponivel || !aoFurmarkDoClaude || !lerArquivoAchado) return;
+    return aoFurmarkDoClaude((achado) => {
+      setErro('');
+      lerArquivoAchado(achado).then(
+        (arquivo) => {
+          if (montado.current) entregar.current(arquivo);
+        },
+        () => {
+          if (montado.current) setErro(ERRO_FURMARK);
+        },
+      );
+    });
+  }, [disponivel, aoFurmarkDoClaude, lerArquivoAchado]);
 
   useEffect(() => {
     if (!disponivel || !furmarkStatus) return;

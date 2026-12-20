@@ -67,6 +67,11 @@ export interface DetalhesHwinfo {
   colunas: Record<CampoHwinfo, string | null>;
   /** Discos com temperatura no log (nome do grupo, sem número de série). */
   discos: string[];
+  /**
+   * v1.5.0: só com `ordemDoArquivo`: a data e a hora da última linha lida, como estão no log ("Date Time"),
+   * pra saber se a leitura ao vivo é de uma linha nova.
+   */
+  ultimaDataHora?: string;
 }
 
 /** Máximo de pontos guardados na série reduzida. */
@@ -555,6 +560,20 @@ export interface OpcoesHwinfo {
    * do Blender; senão a Clássica.
    */
   bateria?: TipoBateria;
+  /**
+   * v1.5.0: a temperatura da GPU e o hotspot de cada linha saem da MAIOR entre todas as colunas com o
+   * apelido (não da primeira). Pro log que ainda está sendo gravado (a parada por temperatura): sem a
+   * linha de grupos do rodapé, não dá pra saber qual coluna é a da placa dedicada, e a integrada pode vir
+   * antes no cabeçalho; a maior é a da placa em carga.
+   */
+  temperaturaGpuMaxima?: boolean;
+  /**
+   * v1.5.0: as linhas valem na ordem do arquivo, mesmo com o relógio voltando (sem a opção, a linha com a
+   * hora antes da anterior fica de fora). Pra leitura ao vivo do fim do log: depois de o relógio do PC
+   * voltar (horário de verão, acerto do Windows), a última linha do arquivo é a mais nova, e não a última
+   * que veio antes do acerto. Junto, o `ultimaDataHora` nos detalhes.
+   */
+  ordemDoArquivo?: boolean;
 }
 
 /** v0.12.0: a bateria da leitura: a das opções; sem ela, a dos trechos conferidos (com Blender, a Blender). */
@@ -624,11 +643,16 @@ export function lerHwinfo(bytes: Uint8Array, nome: string, opcoes: OpcoesHwinfo 
   };
   const maiorDe = (lista: readonly (number | null)[]): number | null =>
     maiorDaLista(lista.filter((n): n is number => n !== null));
+  // v1.5.0: com `temperaturaGpuMaxima`, todas as colunas da temperatura da GPU e do hotspot (vale a maior).
+  const todasTempGpu = opcoes.temperaturaGpuMaxima ? porApelido({ nomes: cabecalho, grupos }, apelidosDe('tempGpu')) : null;
+  const todosHotspot = opcoes.temperaturaGpuMaxima ? porApelido({ nomes: cabecalho, grupos }, apelidosDe('hotspot')) : null;
+  const maiorDasColunas = (campos: string[], idx: readonly number[]) => maiorDe(idx.map((i) => numeroDe(campos[i], decimal)));
 
   // Cada linha vira um ponto na hora, só com as colunas usadas (sem guardar as linhas inteiras).
   const serie: PontoLido[] = [];
   let inicio: Instante | null = null;
   let ultimoT = -Infinity;
+  let ultimaDataHora: string | undefined;
   let cortadas = 0;
   for (let l = 1; l < linhas.length; l++) {
     const campos = dividirCsv(linhas[l] as string, separador);
@@ -641,17 +665,18 @@ export function lerHwinfo(bytes: Uint8Array, nome: string, opcoes: OpcoesHwinfo 
     if (!instante) continue;
     inicio ??= instante;
     const t = (instante.ms - inicio.ms) / 1000;
-    // Relógio voltando (horário mudou no meio do log): a linha fica de fora.
-    if (t < ultimoT) continue;
+    // Relógio voltando (horário mudou no meio do log): a linha fica de fora (menos na ordem do arquivo).
+    if (t < ultimoT && !opcoes.ordemDoArquivo) continue;
     ultimoT = t;
+    if (opcoes.ordemDoArquivo) ultimaDataHora = `${campos[0] ?? ''} ${campos[1] ?? ''}`;
     const tempDiscos = colunas.tempDisco.map((i) => numeroDe(campos[i], decimal));
     serie.push({
       t,
       cpuUso: valor(campos, colunas.cpuUso),
       gpuUso: valor(campos, colunas.gpuUso),
       tempCpu: valor(campos, colunas.tempCpu),
-      tempGpu: valor(campos, colunas.tempGpu),
-      hotspot: valor(campos, colunas.hotspot),
+      tempGpu: todasTempGpu ? maiorDasColunas(campos, todasTempGpu) : valor(campos, colunas.tempGpu),
+      hotspot: todosHotspot ? maiorDasColunas(campos, todosHotspot) : valor(campos, colunas.hotspot),
       pptCpu: valor(campos, colunas.pptCpu),
       potGpu: maiorDe(colunas.potGpu.map((i) => numeroDe(campos[i], decimal))),
       tempDiscoMax: maiorDe(tempDiscos),
@@ -772,6 +797,7 @@ export function lerHwinfo(bytes: Uint8Array, nome: string, opcoes: OpcoesHwinfo 
         tempDisco: nomeColuna(colunas.tempDisco),
       },
       discos,
+      ...(ultimaDataHora !== undefined ? { ultimaDataHora } : {}),
     },
   };
 }

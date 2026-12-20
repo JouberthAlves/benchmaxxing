@@ -719,6 +719,13 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
         return { ok: false, erro: ERRO_ABRIR_EXTENSAO };
       }
     },
+    aoFurmarkDoClaude(ouvinte) {
+      // v1.5.0: só um arquivo achado com a forma certa chega na tela (o `lerArquivoAchado` confere de novo).
+      return ponte.aoFurmarkDoClaude((bruto) => {
+        const arquivo = arquivoAchado(bruto);
+        if (arquivo) ouvinte(arquivo);
+      });
+    },
     async lerPerfil() {
       try {
         // O renderer não confia no que vem: perfil que não passa na conferência vira null (boas-vindas).

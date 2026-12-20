@@ -407,3 +407,27 @@
 .mcp-config-aviso {
   margin-top: 12px;
 }
+
+/* ---------------------------------------------------------------- */
+/* v1.5.0: a chave "O Claude pode pedir testes" (Switch do shadcn),  */
+/* no mesmo estilo da chave "Dados de exemplo". Só tokens.           */
+/* ---------------------------------------------------------------- */
+
+.mcp-config-chave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  /* Alvo de toque de 44 px (WCAG 2.5.5), como a chave dos dados de exemplo. */
+  min-height: 44px;
+}
+
+.mcp-config-chave-rotulo {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}

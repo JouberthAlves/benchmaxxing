@@ -63,7 +63,12 @@ As imagens abaixo ilustram também recursos em modo de demonstração. A compara
 
 ### Ligar ao Claude
 
-No app de desktop (a partir da 1.4.0), o cartão **Claude (MCP)** das Configurações liga o Benchmaxxing ao Claude por um servidor MCP local, só de leitura: dá para perguntar ao Claude sobre o resumo do PC, as rodadas, a comparação entre duas delas e as peças compatíveis da base, sem chave de API. O botão **Ligar ao Claude** abre a extensão `.mcpb` no Claude Desktop, que mostra a janela de instalação; para o Claude Code (precisa do Node.js), o cartão mostra o comando `claude mcp add` pronto para copiar. O servidor lê o resumo que o app grava em `%APPDATA%\Benchmaxxing\mcp\resumo.json` (ao abrir e a cada perfil ou rodada salva), não usa a internet, não muda nada e nunca manda as iniciais, nomes de arquivo nem caminhos de pasta.
+No app de desktop (a partir da 1.4.0), o cartão **Claude (MCP)** das Configurações liga o Benchmaxxing ao Claude por um servidor MCP local: dá para perguntar ao Claude sobre o resumo do PC, as rodadas, a comparação entre duas delas e as peças compatíveis da base, sem chave de API. O botão **Ligar ao Claude** abre a extensão `.mcpb` no Claude Desktop, que mostra a janela de instalação; para o Claude Code (precisa do Node.js), o cartão mostra o comando `claude mcp add` pronto para copiar. O servidor lê o resumo que o app grava em `%APPDATA%\Benchmaxxing\mcp\resumo.json` (ao abrir e a cada perfil ou rodada salva), não usa a internet e nunca manda as iniciais, nomes de arquivo nem caminhos de pasta.
+
+O que dá para pedir ao Claude:
+
+- **Ler os dados** (desde a 1.4.0, com o app aberto ou não): `resumo_do_pc`, `listar_rodadas`, `comparar_rodadas`, `detalhes_da_rodada` e `pecas_compativeis`.
+- **Conduzir a bateria** (desde a 1.5.0, com o app aberto; quem já tinha a extensão da 1.4.0 clica em **Ligar ao Claude** de novo pra instalar a versão nova, porque o Claude Desktop guarda uma cópia da extensão): `estado_da_bateria` (a chave, o FurMark 2, o log do HWiNFO com a temperatura e o pedido em andamento), `pedir_teste` (só o FurMark 2), `cancelar_teste` e `guia_do_teste` (este também com o app fechado: o passo a passo do CPU-Z, do CrystalDiskMark e do log do HWiNFO, com os textos dos tutoriais do app). O Claude só pede testes com a chave **O Claude pode pedir testes** ligada no cartão (desligada por padrão), e o app pergunta a cada pedido ("Rodar agora?", com Recusar como padrão): sem o clique em Rodar, nada roda. O app roda o FurMark com os argumentos fixos dele, só com o log do HWiNFO sendo gravado, e fecha o FurMark sozinho se a placa de vídeo chegar a 90 °C, o hotspot a 105 °C ou o log parar por 15 s. O resultado volta pro Claude e, com a Nova rodada aberta no FurMark, entra como o do botão; nada é salvo como rodada sem você salvar. CPU-Z e CrystalDiskMark você roda: o Claude só passa o passo a passo. O servidor fala com o app aberto por um named pipe local (sem porta de rede), com um token que o app sorteia a cada abertura (`%APPDATA%\Benchmaxxing\mcp\ponte.json`, apagado ao fechar).
 
 ## Roteiro
 
@@ -71,7 +76,7 @@ O que já está pensado para as próximas versões, na ordem. Esta seção é at
 
 | Versão | O que entra | Situação |
 |---|---|---|
-| 1.5.0 | **MCP que conduz a bateria:** roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados. | Aprovada, ordem a confirmar |
+| 1.5.0 | **MCP que conduz a bateria:** roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados. | Feita, aguardando release |
 | 2.0.0 | **Migração para Tauri + Rust.** O processo principal (hoje em Node, na pasta `electron/`) passa para Rust, e a interface React continua a mesma. O app fica bem menor (usa o WebView2 do Windows em vez de levar um Chromium junto). Quem já tem a 1.x precisa ter o banco e as rodadas migrados sem perder nada. | Aprovada, sem data |
 
 Também depois da 1.0.0, ainda sem versão: CapFrameX e PresentMon nos jogos acompanhados, e o letreiro do logo desenhado letra por letra.
@@ -225,7 +230,7 @@ src/data/exemplo.ts       os dados de exemplo
 src/domain/               tipos, cálculo da nota e do FPS
 src/platform/             a ponte com o sistema (navegador ou desktop)
 electron/                 processo principal, preload e banco SQLite do app de desktop
-mcp/                      servidor MCP só de leitura (Node puro) e o manifest da extensão do Claude
+mcp/                      servidor MCP (Node puro: leitura e a ponte com o app aberto) e o manifest da extensão do Claude
 forge.config.mts          empacotamento (Electron Forge 8, .zip pro Windows)
 docs/                     pesquisa de interfaces, paletas e logos
 _spec/spec.md             o spec que guia o código

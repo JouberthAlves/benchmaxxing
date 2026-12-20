@@ -4,6 +4,9 @@
  * no userData (nunca o SQLite), confere com as mesmas funções do app e responde com as ferramentas de
  * `src/domain/mcp`. Nada de rede, nada de escrita. O stdout é do protocolo: o log vai pro stderr, sem
  * caminhos.
+ * v1.5.0: o MCP que conduz a bateria (`bateria.ts`): `estado_da_bateria`, `pedir_teste`, `cancelar_teste`
+ * e `guia_do_teste`. O servidor continua sem rodar programa nem gravar arquivo: as ações vão pelo named
+ * pipe local do app aberto (`ponte.ts`), que pergunta à pessoa a cada teste e roda só o FurMark 2.
  */
 import os from 'node:os';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -22,9 +25,11 @@ import {
   TIPOS_PECA_MCP,
 } from '../src/domain/mcp/ferramentas';
 import type { ResumoMcp } from '../src/domain/mcp/resumo';
+import { TESTES_GUIADOS, TESTES_PEDIVEIS } from '../src/domain/mcp/bateria';
+import { cancelarTeste, estadoDaBateria, guiaDoTesteNaPasta, pedirTeste, type FimFerramentaBateria } from './bateria';
 import { lerResumoDaPasta, pastaDosDados } from './dados';
 
-/** Todas as ferramentas só leem o resumo do PC: nada muda, nada sai pra internet. */
+/** As ferramentas da 1.4.0 só leem o resumo do PC: nada muda, nada sai pra internet. */
 const SO_LEITURA = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 
 const ERRO_INESPERADO = 'O Benchmaxxing não conseguiu montar a resposta. Abra o app de novo e tente outra vez.';
@@ -131,10 +136,78 @@ servidor.registerTool(
   ({ tipo }) => responder('pecas_compativeis', (r) => pecasCompativeis(r, tipo)),
 );
 
+/* v1.5.0: o MCP que conduz a bateria. */
+
+/** Pede ao app aberto: muda algo no PC (abre a janela de confirmação), sem apagar nada e sem internet. */
+const ACAO_NO_APP = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } as const;
+/** Pergunta ao app aberto (ou só monta o texto): nada muda. */
+const SO_LEITURA_NO_APP = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
+
+/** Roda a ferramenta da bateria; o erro inesperado volta como a frase de sempre (sem caminho no log). */
+async function responderBateria(nome: string, ferramenta: () => Promise<FimFerramentaBateria> | FimFerramentaBateria): Promise<CallToolResult> {
+  try {
+    const fim = await ferramenta();
+    return texto(fim.texto, fim.erro);
+  } catch (erro) {
+    process.stderr.write(`benchmaxxing-mcp: ${nome} falhou (${erro instanceof Error ? erro.name : 'erro'})\n`);
+    return texto(ERRO_INESPERADO, true);
+  }
+}
+
+servidor.registerTool(
+  'estado_da_bateria',
+  {
+    title: 'Estado da bateria',
+    description:
+      'Pergunta ao Benchmaxxing aberto no PC: se a pessoa deixou o Claude pedir testes, se o FurMark 2 está instalado, se o log do HWiNFO está sendo gravado (com a última temperatura da GPU e o hotspot), o pedido em andamento (aguardando confirmação, recusado, rodando com a temperatura atual, concluído com os pontos, parado por temperatura, cancelado ou erro) e a lista fixa de testes: quais o app roda e quais a pessoa roda com o passo a passo.',
+    annotations: { title: 'Estado da bateria', ...SO_LEITURA_NO_APP },
+  },
+  () => responderBateria('estado_da_bateria', () => estadoDaBateria(pasta)),
+);
+
+servidor.registerTool(
+  'pedir_teste',
+  {
+    title: 'Pedir teste',
+    description:
+      'Pede ao Benchmaxxing aberto pra rodar um teste da lista fixa: só o FurMark 2 ("furmark", 60 s em tela cheia, com os argumentos fixos do app). O app confere a chave "O Claude pode pedir testes", o FurMark instalado, o log do HWiNFO sendo gravado e que não há outro teste rodando, e abre uma janela pra pessoa clicar em Rodar ou Recusar. Responde na hora com o id do pedido; acompanhe com estado_da_bateria. Durante o teste o app para o FurMark sozinho se a GPU chegar a 90 °C (hotspot 105 °C) ou se o log parar.',
+    inputSchema: {
+      teste: z.enum(TESTES_PEDIVEIS).describe('O teste: "furmark" (FurMark 2), o único que o app roda pelo Claude.'),
+    },
+    annotations: { title: 'Pedir teste', ...ACAO_NO_APP },
+  },
+  ({ teste }) => responderBateria('pedir_teste', () => pedirTeste(pasta, teste)),
+);
+
+servidor.registerTool(
+  'cancelar_teste',
+  {
+    title: 'Cancelar teste',
+    description:
+      'Cancela o teste pedido pelo Claude: fecha a janela de confirmação, ou fecha o FurMark 2 que está rodando (como o botão Cancelar do app).',
+    annotations: { title: 'Cancelar teste', ...ACAO_NO_APP },
+  },
+  () => responderBateria('cancelar_teste', () => cancelarTeste(pasta)),
+);
+
+servidor.registerTool(
+  'guia_do_teste',
+  {
+    title: 'Guia do teste',
+    description:
+      'O passo a passo fixo do Benchmaxxing pra pessoa rodar um teste guiado (o app não abre estes programas): CPU-Z, CrystalDiskMark ou o log do HWiNFO, com as opções e a versão que precisam ser iguais entre rodadas.',
+    inputSchema: {
+      teste: z.enum(TESTES_GUIADOS).describe('O teste: "cpuz", "crystaldiskmark" ou "hwinfo".'),
+    },
+    annotations: { title: 'Guia do teste', ...SO_LEITURA },
+  },
+  ({ teste }) => responderBateria('guia_do_teste', () => guiaDoTesteNaPasta(pasta, teste)),
+);
+
 async function iniciar(): Promise<void> {
   const transporte = new StdioServerTransport();
   await servidor.connect(transporte);
-  process.stderr.write(`benchmaxxing-mcp ${__VERSAO__}: pronto (só leitura)\n`);
+  process.stderr.write(`benchmaxxing-mcp ${__VERSAO__}: pronto\n`);
 }
 
 iniciar().catch((erro: unknown) => {

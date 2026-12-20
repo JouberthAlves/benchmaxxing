@@ -109,6 +109,7 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     iaCancelar: async () => undefined,
     infoMcp: async () => ({ extensao: false, servidor: false, comando: null, comandoPowerShell: null }),
     abrirExtensaoClaude: async () => ({ ok: false, erro: 'x' }),
+    aoFurmarkDoClaude: () => () => undefined,
     ...mudar,
   };
 }

@@ -1,15 +1,25 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { mensagemDeErro } from '../../components/avisos/logicaAvisos';
 import { Painel } from '../../components/Painel';
+import { INTERVALO_VIGIA_MS, LIMITE_HOTSPOT_C, LIMITE_TEMP_GPU_C } from '../../domain/mcp/bateria';
+import { usePerfil } from '../../perfil';
 import { usePlataforma, type InfoMcp } from '../../platform/plataforma';
 
 type Mensagem = { erro: boolean; texto: string } | null;
 
 const TEXTO_SO_DESKTOP_MCP = 'Disponível no app de desktop.';
 const TEXTO_SEM_SERVIDOR = 'O servidor do Benchmaxxing para o Claude Code não está na pasta do app. Baixe o Benchmaxxing de novo.';
+/** v1.5.0: o que a chave "O Claude pode pedir testes" deixa (os limites saem das constantes do domínio). */
+const TEXTO_TESTES_PELO_CLAUDE = `Ligada, o Claude pode pedir pra rodar o FurMark 2, e só ele: a cada pedido o app abre uma janela, e nada roda sem o seu clique em Rodar. Durante o teste, o app lê o log do HWiNFO a cada ${INTERVALO_VIGIA_MS / 1000} s e fecha o FurMark sozinho se a placa de vídeo chegar a ${LIMITE_TEMP_GPU_C} °C (ou o hotspot a ${LIMITE_HOTSPOT_C} °C), ou se o log parar. Sem o log do HWiNFO gravando, o teste não começa. CPU-Z e CrystalDiskMark continuam com você: o Claude só passa o passo a passo.`;
+const TEXTO_REINSTALAR =
+  'Já tinha a extensão da 1.4.0? Clique em Ligar ao Claude de novo pra instalar a versão nova (o Claude Desktop guarda uma cópia da extensão, e a da 1.4.0 não tem as ferramentas de pedir testes).';
+const TEXTO_CHAVE_LIGADA = 'Chave ligada: o Claude pode pedir o FurMark 2, sempre com a sua confirmação aqui no app.';
+const TEXTO_CHAVE_DESLIGADA = 'Chave desligada: o Claude não pede testes, só lê os dados. Desligar também cancela o teste que ele tiver pedido.';
+
 const TEXTO_CAMINHO_TROCADO =
   'O caminho do app tem $, crase ou %, que o terminal pode trocar dentro das aspas duplas. No PowerShell (o terminal padrão do Windows), use este comando, com aspas simples:';
 
@@ -18,6 +28,8 @@ const TEXTO_CAMINHO_TROCADO =
  * lê o resumo do PC, as rodadas, a comparação e as peças compatíveis pelo MCP local: sem chave de API e
  * só leitura. No desktop: "Ligar ao Claude" (abre a extensão .mcpb; o Claude Desktop mostra a janela de
  * instalação) e, pro Claude Code, o comando num campo de leitura com "Copiar". No navegador, só o aviso.
+ * v1.5.0: a chave "O Claude pode pedir testes" (Switch do shadcn, desligada por padrão, guardada no perfil):
+ * ligada, o Claude pode pedir o FurMark 2, com a confirmação no app a cada vez e a parada por temperatura.
  */
 export function ClaudeMcpConfig() {
   const plataforma = usePlataforma();
@@ -26,10 +38,17 @@ export function ClaudeMcpConfig() {
     <Painel titulo="Claude (MCP)">
       <p className="mudo ia-config-texto">
         Com o Claude (Desktop ou Code), dá pra perguntar sobre o seu PC: ele lê o resumo do PC, as rodadas, a comparação
-        entre elas e as peças compatíveis da base. Não precisa de chave de API, e é só leitura: o Claude não muda nada no
-        app nem no PC.
+        entre elas e as peças compatíveis da base. Não precisa de chave de API. Por padrão é só leitura; com a chave de
+        testes ligada, o Claude também pode pedir o FurMark 2, sempre com a sua confirmação no app.
       </p>
-      {temMcp ? <LigarClaude /> : <p className="ia-config-nota">{TEXTO_SO_DESKTOP_MCP}</p>}
+      {temMcp ? (
+        <>
+          <LigarClaude />
+          <TestesPeloClaude />
+        </>
+      ) : (
+        <p className="ia-config-nota">{TEXTO_SO_DESKTOP_MCP}</p>
+      )}
     </Painel>
   );
 }
@@ -137,6 +156,45 @@ function LigarClaude() {
         )}
       </section>
     </>
+  );
+}
+
+/**
+ * v1.5.0: a chave "O Claude pode pedir testes", no perfil (`claudePodePedirTestes`; sem o campo, desligada).
+ * O foco fica na própria chave ao mudar, e o resultado é anunciado pela linha de status (sempre no DOM,
+ * muda só o texto), como nas dicas com IA.
+ */
+function TestesPeloClaude() {
+  const { perfil, atualizarPerfil } = usePerfil();
+  const id = useId();
+  const ligada = perfil.claudePodePedirTestes === true;
+  const [aviso, setAviso] = useState('');
+
+  function mudar(valor: boolean) {
+    atualizarPerfil((p) => ({ ...p, claudePodePedirTestes: valor }));
+    setAviso(valor ? TEXTO_CHAVE_LIGADA : TEXTO_CHAVE_DESLIGADA);
+  }
+
+  return (
+    <section className="mcp-config-parte" aria-labelledby={`${id}-titulo`}>
+      <h3 className="ia-config-provedor-titulo" id={`${id}-titulo`}>
+        Testes pelo Claude
+      </h3>
+      <p className="mcp-config-texto" id={`${id}-texto`}>
+        {TEXTO_TESTES_PELO_CLAUDE}
+      </p>
+      <p className="mcp-config-texto">{TEXTO_REINSTALAR}</p>
+      <div className="mcp-config-chave">
+        <Switch id={`${id}-chave`} checked={ligada} onCheckedChange={mudar} aria-describedby={`${id}-texto`} />
+        <Label htmlFor={`${id}-chave`} className="mcp-config-chave-rotulo">
+          O Claude pode pedir testes
+        </Label>
+      </div>
+      {/* Sempre no DOM (muda só o texto), pra o leitor de tela anunciar a troca. */}
+      <p role="status" className={aviso ? 'ia-config-mensagem' : 'sr-only'}>
+        {aviso}
+      </p>
+    </section>
   );
 }
 

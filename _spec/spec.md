@@ -2524,3 +2524,111 @@ Texto livre passa por `textoSeguro` (sem caminhos de pasta). Sem iniciais, sem n
   quebrado, versão desconhecida, perfil inválido) e do `gravarResumoMcp` (atômico, pasta criada).
 - Fim a fim (orquestrador): `npm run mcp`, `mcpb validate`, e um cliente do SDK por stdio contra o `index.cjs` com
   uma pasta de dados de teste: `tools/list` com as 5 e uma chamada de cada.
+
+# v1.5.0: MCP que conduz a bateria (spec, 2026-12-19)
+Base: o Roteiro do `README.md` (linha 1.5.0), em cima da 1.4.0. Pedido do usuário: publicar as versões do Roteiro até
+a 2.0 sem parar. Decisões marcadas "(agente)" são do orquestrador, a confirmar pelo usuário.
+
+Roteiro: "roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a
+cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados."
+
+## Regras que não mudam
+- O Claude nunca roda programa: quem roda é o app aberto, com o caminho e os argumentos fixos que ele já usa
+  (`electron/benchs.ts`, FurMark 2: OpenGL 1920×1080, 60 s). Lista fixa: só o FurMark roda pelo Claude.
+- HWiNFO sempre: sem o log do HWiNFO sendo gravado, o teste pelo Claude não começa (é ele que dá a temperatura pra
+  parada). Temperatura, uso e potência vêm só do log do HWiNFO.
+- CPU-Z e CrystalDiskMark: o Claude só recebe o passo a passo (os mesmos textos dos tutoriais do app) e pede pra pessoa
+  rodar; ele não abre nada.
+- Confirmação a cada teste, em três camadas: (1) a permissão do próprio Claude ("Permitir uma vez"); (2) a chave
+  "O Claude pode pedir testes" nas Configurações, desligada por padrão (agente); (3) uma janela do app a cada pedido:
+  "O Claude pediu pra rodar o FurMark 2 (60 s em tela cheia). Rodar agora?" [Rodar] [Recusar] (Recusar é o padrão e o
+  Esc). Sem o clique em Rodar, nada roda.
+
+## Canal entre o servidor MCP e o app aberto (agente)
+- O app aberto cria um named pipe do Windows (`net.createServer().listen('\\\\.\\pipe\\benchmaxxing-mcp-<aleatório>')`)
+  e grava `userData/mcp/ponte.json` `{ versao: 1, pipe, token, pid, app }` (token aleatório de 32 bytes em hex). Apaga
+  o arquivo ao fechar. Sem porta de rede.
+- O servidor MCP (o mesmo `.mcpb` da 1.4.0) lê `ponte.json` a cada chamada de ação, conecta no pipe e manda uma linha
+  JSON com a ação, autenticada pelo token (ver a segunda revisão abaixo); o app confere a autenticação (comparação em tempo constante), o tamanho da linha (teto 16 KB) e
+  só aceita as ações da lista. Uma resposta por pedido, também uma linha JSON. App fechado (sem `ponte.json`, ou o pipe
+  não responde): a ferramenta diz "Abra o Benchmaxxing no PC pra o Claude pedir testes.".
+- (agente, da revisão) Cada pedido leva também um `nonce` aleatório; o app assina a resposta de um pedido com o token
+  certo (`prova` = HMAC-SHA256 do token sobre o nonce e a linha da resposta) e o servidor MCP só confia numa resposta
+  com a prova certa (sem ela, conta como o app fechado). O erro só passa se for uma das frases fixas do app, e as
+  respostas do `pedir`/`cancelar` e o motivo do pedido são remontados pelas formas conferidas (id, estado, números):
+  o Claude nunca recebe texto livre vindo do pipe. O `ponte.json` conta como velho (app fechado) se o processo do
+  `pid` não existe mais; o app também o apaga no `session-end` da janela (sair da sessão ou desligar o Windows com o
+  app aberto não dispara o `will-quit`).
+- (agente, da segunda revisão) O token nunca vai pelo pipe: quem ficasse com o nome do pipe de um `ponte.json` velho
+  leria o token e assinaria o que quisesse. O pedido é `{ nonce, acao, teste?, auth }`, com `auth` = HMAC-SHA256 do
+  token sobre o nonce, a ação e o teste (rótulo `benchmaxxing-pedido`); a `prova` da resposta usa outro rótulo
+  (`benchmaxxing-resposta`), pra autenticação de um pedido não servir de prova. Sem conta pela data do `ponte.json`
+  contra a hora em que o Windows ligou (o relógio acertado pra frente fazia o app aberto parecer fechado): um arquivo
+  velho que passa não engana, porque o pipe dele não existe ou quem tem o nome não tem o token. O `cancelar` fica fora
+  do teto de 8 (parar nunca espera a vez), um pedido sendo atendido há 8 s responde "não conseguiu atender" e devolve
+  a vez, e os `estado` seguidos usam a mesma leitura do log enquanto ela não volta (uma pasta de rede travada não
+  acumula leituras).
+- (agente, da revisão) Limite conhecido: o pipe fica com o descritor de segurança padrão do libuv (o Node não deixa
+  trocar a DACL nem ligar o `PIPE_REJECT_REMOTE_CLIENTS` sem um módulo nativo), que dá leitura a Todos: outra conta do
+  PC consegue abrir uma conexão só de leitura, que não manda pedido nenhum (não escreve). Pra ela não tomar a vez do
+  servidor MCP, a conexão que não manda o primeiro byte em 1,5 s é fechada e só os pedidos autenticados contam no
+  teto de 8 ao mesmo tempo (passou disso: "O Benchmaxxing está atendendo outros pedidos agora.").
+- As ferramentas de leitura da 1.4.0 continuam lendo `resumo.json`, com o app aberto ou não.
+
+## Ferramentas novas
+Pedir e acompanhar ficam separados, pra não depender do tempo limite de uma chamada do Claude (o FurMark leva uns 2
+minutos com a abertura).
+- `estado_da_bateria` (só leitura): o app está aberto? a chave está ligada? o FurMark 2 está instalado? o log do
+  HWiNFO está sendo gravado (arquivo de hoje na pasta do log, atualizado há menos de 15 s) e a última temperatura da GPU
+  e o hotspot lidos; o pedido em andamento (aguardando confirmação, recusado, rodando com a temperatura atual,
+  concluído com os pontos, parado por temperatura, cancelado, erro) com o horário; a lista fixa de testes e quais o app
+  roda e quais são guiados.
+- `pedir_teste` (`teste`: "furmark"; `readOnlyHint` false, `destructiveHint` false, `openWorldHint` false): confere a
+  chave, o FurMark instalado, o log do HWiNFO vivo e que não há outro teste rodando (outro FurMark, do botão ou do
+  Claude, ou a bateria do Blender rodando pelo app); (agente, da revisão) também recusa se a GPU já estiver a menos de
+  5 °C dos limites da parada (85 °C, ou 100 °C no hotspot). Confere tudo de novo depois do clique em Rodar. Abre a
+  janela de confirmação no app e devolve na hora `{ pedido: id, estado: 'aguardando-confirmacao' }` (ou o motivo da
+  recusa).
+- `cancelar_teste` (`destructiveHint` false): cancela o teste em andamento (mata a árvore do FurMark, como o botão
+  Cancelar do app). A tela do app não tem um Cancelar pro FurMark pedido pelo Claude: ele fecha pelo `cancelar_teste`,
+  pela parada por temperatura ou pelo log parado, ou com o app fechando.
+- `guia_do_teste` (só leitura; `teste`: "cpuz", "crystaldiskmark", "hwinfo"): o passo a passo fixo do app pra pessoa
+  fazer, com as versões e as opções que precisam ser iguais entre rodadas.
+
+## Parada por temperatura (agente)
+- Durante o FurMark pedido pelo Claude, o app lê o log do HWiNFO a cada 2 s (só o cabeçalho e o fim do arquivo) com os
+  leitores que já existem (`src/domain/importar/hwinfo.ts`, campos `tempGpu` e `hotspot`). (agente, da revisão) Com o
+  log ainda gravando não há a linha de grupos do rodapé (que diz qual coluna é a da placa dedicada): vale a maior
+  temperatura entre as colunas da GPU (e do hotspot), nunca a primeira (que pode ser a da integrada). Uma leitura do
+  disco presa (pasta do log numa unidade de rede) não segura a regra dos 15 s sem leitura.
+- (agente, da segunda revisão) A leitura ao vivo é a da última linha inteira na ordem do arquivo (com o relógio do PC
+  voltando no meio, horário de verão ou acerto do Windows, a última linha continua sendo a mais nova), e só conta como
+  nova quando a data e a hora dessa linha mudam (o arquivo crescendo com a mesma última linha lida não é leitura).
+  Temperatura de 0 °C ou menos (sensor sem leitura) conta como sem temperatura. Um CSV com a data de modificação mais
+  de 2 s no futuro (o relógio estava adiantado e voltou) não conta como o log sendo gravado nem esconde o log de
+  verdade.
+- Para o FurMark (mata a árvore) se a temperatura da GPU chegar a 90 °C ou o hotspot a 105 °C, ou se o log parar de
+  ser atualizado por 15 s (sem temperatura não tem como vigiar). O estado fica "parado por temperatura" (ou "parado:
+  o log do HWiNFO parou") com o valor lido.
+- Limites como constantes nomeadas em `src/domain/`, testadas; ficam marcados "(agente)".
+
+## Resultado
+- Concluído: a pontuação lida do `_scores.csv` (como o botão do app) volta no `estado_da_bateria` e o app avisa a
+  tela: se a Nova rodada estiver aberta no passo do FurMark, o resultado entra como o do botão "Rodar o FurMark"; senão
+  fica achável pela procura de arquivos de hoje. Nada é salvo como rodada sem a pessoa salvar.
+
+## App
+- Desligar a chave cancela o pedido em andamento (janela aberta ou FurMark rodando), como o `cancelar_teste`
+  (`chaveDesligada`, chamado ao salvar o perfil; decisão do orquestrador depois da 2ª revisão).
+- Configurações, no cartão "Claude (MCP)": a chave "O Claude pode pedir testes" (Switch do shadcn), desligada por
+  padrão, guardada no perfil (campo novo opcional, sem mudar o formato congelado: perfil da 1.0 continua lendo). Texto:
+  o que o Claude pode pedir (só o FurMark, com confirmação no app a cada vez, e para sozinho por temperatura).
+- Janela de confirmação nativa (`dialog.showMessageBox` com a janela do app como dona), botão padrão "Recusar".
+- Log sem dados pessoais (sem caminho), como o resto do app.
+
+## Testes e conferência
+- Unitários: protocolo (token errado, ação fora da lista, linha grande, JSON quebrado), estado, regras de parada por
+  temperatura e log parado, leitura do fim do CSV do HWiNFO, guias, chave desligada, app fechado no servidor.
+- Fim a fim (orquestrador): servidor MCP com um app falso no pipe (o mesmo módulo do app, com o FurMark e a janela
+  trocados por falsos): pedir, aguardar confirmação, rodar, parar por temperatura com um log sintético subindo.
+- Não roda o FurMark de verdade sem a pessoa: a conferência com o FurMark real fica pro usuário.
