@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "base": "node scripts/gerar-base.mjs",
     "base:blender": "node scripts/gerar-base-blender.mjs",
-    "fps": "node scripts/gerar-fps.mjs"
+    "fps": "node scripts/gerar-fps.mjs",
+    "mcp": "vite build --config vite.mcp.config.mts && node scripts/empacotar-mcpb.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -33,6 +34,7 @@
     "@fontsource/share-tech-mono": "^5.3.1",
     "@fontsource/shippori-mincho-b1": "^5.3.1",
     "@google/genai": "^3.9.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -41,9 +43,11 @@
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
     "@electron-forge/cli": "8.0.1",
     "@electron-forge/maker-zip": "8.0.1",
     "@electron-forge/plugin-fuses": "8.0.1",

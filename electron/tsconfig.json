@@ -16,5 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["**/*.ts", "../forge.config.mts", "../vite.main.config.mts", "../vite.preload.config.mts"]
+  "include": ["**/*.ts", "../forge.config.mts", "../vite.main.config.mts", "../vite.preload.config.mts", "../vite.mcp.config.mts"]
 }

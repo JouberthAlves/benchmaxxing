@@ -42,7 +42,8 @@ export default defineConfig({
   test: {
     // As funções testadas são puras (sem DOM). Os testes ficam ao lado do arquivo, em *.test.ts.
     environment: 'node',
-    include: ['src/**/*.test.ts', 'electron/**/*.test.ts'],
+    // v1.4.0: e o servidor MCP (mcp/).
+    include: ['src/**/*.test.ts', 'electron/**/*.test.ts', 'mcp/**/*.test.ts'],
   },
   define: {
     __VERSAO__: JSON.stringify(pacote.version),

@@ -61,13 +61,17 @@ As imagens abaixo ilustram também recursos em modo de demonstração. A compara
   </tr>
 </table>
 
+### Ligar ao Claude
+
+No app de desktop (a partir da 1.4.0), o cartão **Claude (MCP)** das Configurações liga o Benchmaxxing ao Claude por um servidor MCP local, só de leitura: dá para perguntar ao Claude sobre o resumo do PC, as rodadas, a comparação entre duas delas e as peças compatíveis da base, sem chave de API. O botão **Ligar ao Claude** abre a extensão `.mcpb` no Claude Desktop, que mostra a janela de instalação; para o Claude Code (precisa do Node.js), o cartão mostra o comando `claude mcp add` pronto para copiar. O servidor lê o resumo que o app grava em `%APPDATA%\Benchmaxxing\mcp\resumo.json` (ao abrir e a cada perfil ou rodada salva), não usa a internet, não muda nada e nunca manda as iniciais, nomes de arquivo nem caminhos de pasta.
+
 ## Roteiro
 
 O que já está pensado para as próximas versões, na ordem. Esta seção é atualizada a cada ideia aprovada e a cada versão lançada: se for codar algo, comece por aqui.
 
 | Versão | O que entra | Situação |
 |---|---|---|
-| 1.4.0 | **MCP local, só de leitura:** resumo do PC, rodadas, comparar e peças compatíveis da base, com o botão "Ligar ao Claude". Quem tem Claude não precisa de chave de API. | Aprovada, ordem a confirmar |
+| 1.4.0 | **MCP local, só de leitura:** resumo do PC, rodadas, comparar e peças compatíveis da base, com o botão "Ligar ao Claude". Quem tem Claude não precisa de chave de API. | Feita, aguardando release |
 | 1.5.0 | **MCP que conduz a bateria:** roda pelo app só o que ele já sabe rodar (FurMark e log do HWiNFO), com lista fixa de testes, confirmação a cada teste e parada por temperatura. CPU-Z e CrystalDiskMark seguem guiados. | Aprovada, ordem a confirmar |
 | 2.0.0 | **Migração para Tauri + Rust.** O processo principal (hoje em Node, na pasta `electron/`) passa para Rust, e a interface React continua a mesma. O app fica bem menor (usa o WebView2 do Windows em vez de levar um Chromium junto). Quem já tem a 1.x precisa ter o banco e as rodadas migrados sem perder nada. | Aprovada, sem data |
 
@@ -199,8 +203,9 @@ npm install
 npm run dev          # http://localhost:5173 (versão de navegador)
 npm start            # app de desktop em desenvolvimento (Electron)
 npm run make         # app de desktop em .zip, em out/make/zip/win32/x64/
+npm run mcp          # servidor MCP (out-mcp/server/index.cjs) e a extensão do Claude (out-mcp/benchmaxxing.mcpb)
 npm run build        # checa os tipos e gera dist/
-npm run typecheck    # o app (src/) e o processo do Electron (electron/)
+npm run typecheck    # o app (src/ e o servidor MCP em mcp/) e o processo do Electron (electron/)
 npm run lint
 npm test             # roda os testes uma vez (npm run test:watch deixa rodando)
 ```
@@ -221,6 +226,7 @@ src/data/exemplo.ts       os dados de exemplo
 src/domain/               tipos, cálculo da nota e do FPS
 src/platform/             a ponte com o sistema (navegador ou desktop)
 electron/                 processo principal, preload e banco SQLite do app de desktop
+mcp/                      servidor MCP só de leitura (Node puro) e o manifest da extensão do Claude
 forge.config.mts          empacotamento (Electron Forge 8, .zip pro Windows)
 docs/                     pesquisa de interfaces, paletas e logos
 _spec/spec.md             o spec que guia o código

@@ -30,6 +30,9 @@ import {
   ERRO_REMOVER_CHAVE_IA,
   ERRO_RODAR_BLENDER,
   ERRO_SALVAR_CHAVE_IA,
+  conferirFimAbrirExtensao,
+  conferirInfoMcp,
+  ERRO_ABRIR_EXTENSAO,
 } from './electron';
 import type { FimBlender, ProgressoBaixarBlender, ProgressoBlender } from './plataforma';
 import { ERRO_FURMARK, type PonteBenchmaxxing } from './ponte';
@@ -104,6 +107,8 @@ function ponteFalsa(mudar: Partial<PonteBenchmaxxing> = {}): PonteBenchmaxxing {
     iaTestarChave: async () => ({ ok: false, erro: 'x' }),
     iaPedirDicas: async () => ({ ok: false, erro: 'x' }),
     iaCancelar: async () => undefined,
+    infoMcp: async () => ({ extensao: false, servidor: false, comando: null, comandoPowerShell: null }),
+    abrirExtensaoClaude: async () => ({ ok: false, erro: 'x' }),
     ...mudar,
   };
 }
@@ -1123,5 +1128,50 @@ describe('criarPlataformaElectron: dicas com IA (v0.14.0)', () => {
     // Sem o candidato na lista, o mesmo upgrade não passa.
     const semCandidatos = { ...ctx, candidatos: [] };
     expect(await plataforma.iaPedirDicas?.('openai', semCandidatos)).toEqual({ ok: false, erro: ERRO_FORMATO_IA });
+  });
+});
+
+describe('v1.4.0: o MCP local pela ponte', () => {
+  const COMANDO = 'claude mcp add --transport stdio benchmaxxing -- node "C:\\App\\resources\\server\\index.cjs"';
+
+  it('conferirInfoMcp: só o comando com a forma do processo principal passa; o resto vira "não está"', () => {
+    const nada = { comandoPowerShell: null };
+    expect(conferirInfoMcp({ extensao: true, servidor: true, comando: COMANDO })).toEqual({ extensao: true, servidor: true, comando: COMANDO, ...nada });
+    expect(conferirInfoMcp(null)).toEqual({ extensao: false, servidor: false, comando: null, ...nada });
+    expect(conferirInfoMcp({ extensao: 'sim', servidor: true, comando: 'rm -rf /' })).toEqual({ extensao: false, servidor: false, comando: null, ...nada });
+    expect(conferirInfoMcp({ extensao: true, servidor: false, comando: COMANDO })).toEqual({ extensao: true, servidor: false, comando: null, ...nada });
+    expect(conferirInfoMcp({ servidor: true, comando: `${COMANDO}\nclaude mcp remove x` }).comando).toBeNull();
+    const dev = `${COMANDO} --dados "C:\\Users\\x\\AppData\\Roaming\\Benchmaxxing-dev"`;
+    expect(conferirInfoMcp({ servidor: true, comando: dev }).comando).toBe(dev);
+  });
+
+  it('conferirInfoMcp: a forma do PowerShell (aspas simples) só com a cara certa e junto do comando', () => {
+    const comDolar = 'claude mcp add --transport stdio benchmaxxing -- node "C:\\Users\\Ana$Lima\\index.cjs"';
+    const ps = "claude mcp add --transport stdio benchmaxxing -- node 'C:\\Users\\Ana$Lima\\O''Brien\\index.cjs' --dados 'C:\\d$'";
+    expect(conferirInfoMcp({ servidor: true, comando: comDolar, comandoPowerShell: ps }).comandoPowerShell).toBe(ps);
+    // Aspa simples sozinha (sem dobrar), outro comando, ou sem o comando de aspas duplas: fora.
+    expect(conferirInfoMcp({ servidor: true, comando: comDolar, comandoPowerShell: ps.replace("O''Brien", "O'Brien") }).comandoPowerShell).toBeNull();
+    expect(conferirInfoMcp({ servidor: true, comando: comDolar, comandoPowerShell: `${ps}; rm x` }).comandoPowerShell).toBeNull();
+    expect(conferirInfoMcp({ servidor: true, comando: 'x', comandoPowerShell: ps }).comandoPowerShell).toBeNull();
+  });
+
+  it('conferirFimAbrirExtensao: ok, a frase do processo principal ou a padrão', () => {
+    expect(conferirFimAbrirExtensao({ ok: true })).toEqual({ ok: true });
+    expect(conferirFimAbrirExtensao({ ok: false, erro: 'Sem o Claude.' })).toEqual({ ok: false, erro: 'Sem o Claude.' });
+    expect(conferirFimAbrirExtensao(undefined)).toEqual({ ok: false, erro: ERRO_ABRIR_EXTENSAO });
+  });
+
+  it('a plataforma confere o que vem da ponte e não derruba a tela quando a ponte falha', async () => {
+    const plataforma = criarPlataformaElectron(
+      ponteFalsa({
+        infoMcp: async () => ({ extensao: true, servidor: true, comando: COMANDO }),
+        abrirExtensaoClaude: async () => {
+          throw new Error('ipc caiu');
+        },
+      }),
+    );
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(await plataforma.infoMcp?.()).toEqual({ extensao: true, servidor: true, comando: COMANDO, comandoPowerShell: null });
+    expect(await plataforma.abrirExtensaoClaude?.()).toEqual({ ok: false, erro: ERRO_ABRIR_EXTENSAO });
   });
 });

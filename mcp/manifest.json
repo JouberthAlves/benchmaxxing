@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.2",
+  "name": "benchmaxxing",
+  "display_name": "Benchmaxxing",
+  "version": "0.0.0",
+  "description": "Deixa o Claude ler o resumo do seu PC no Benchmaxxing: peças, nota, rodadas, comparações e peças compatíveis. Só leitura, sem chave de API.",
+  "long_description": "O Benchmaxxing compara rodadas de benchmark do PC (antes × depois), dá nota de 0 a 10.000 e põe o seu PC num placar. Esta extensão é só de leitura: lê o resumo que o app grava na pasta dele (%APPDATA%\\Benchmaxxing\\mcp\\resumo.json), não usa a internet e não muda nada no PC nem no app. Abra o Benchmaxxing uma vez antes, para o resumo existir.",
+  "author": {
+    "name": "JouberthAlves"
+  },
+  "homepage": "https://jouberthalves.github.io/benchmaxxing-download/",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.cjs"]
+    }
+  },
+  "tools": [
+    {
+      "name": "resumo_do_pc",
+      "description": "As peças do PC, a nota atual (como no Ranking), a nota de cada item com peso e selo, a posição no placar, quantas rodadas e a data da última."
+    },
+    {
+      "name": "listar_rodadas",
+      "description": "As rodadas salvas, da mais nova pra mais velha: id, data, nome, bateria, se está completa, a nota geral e o que mudou."
+    },
+    {
+      "name": "comparar_rodadas",
+      "description": "Compara duas rodadas (ou a primeira e a última da mesma bateria): cada teste com a variação em %, a nota de cada item e a geral."
+    },
+    {
+      "name": "detalhes_da_rodada",
+      "description": "Os números, as condições, os avisos, as ressalvas e as diferenças pra anterior de uma rodada (padrão: a mais nova)."
+    },
+    {
+      "name": "pecas_compativeis",
+      "description": "Os candidatos de upgrade da base para este PC (processador, placa de vídeo, disco e RAM), com o motivo."
+    }
+  ],
+  "keywords": ["benchmark", "hardware", "pc", "nota", "ranking"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

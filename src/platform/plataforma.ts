@@ -185,6 +185,25 @@ export type FimDicasIa =
   | { ok: true; resposta: RespostaIa; modelo: string; provedor: ProvedorIa }
   | { ok: false; erro: string; cancelado?: true };
 
+/* ------------------------------------------------------------------ */
+/* v1.4.0: o MCP local, pro Claude (só no desktop)                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * v1.4.0: o que o cartão "Claude (MCP)" precisa: se a extensão .mcpb e o servidor estão na pasta do app e o
+ * comando do Claude Code (null sem o servidor). `comandoPowerShell`: só quando o caminho tem `$`, crase ou
+ * `%` (o terminal troca dentro das aspas duplas), a forma com aspas simples pro PowerShell.
+ */
+export interface InfoMcp {
+  extensao: boolean;
+  servidor: boolean;
+  comando: string | null;
+  comandoPowerShell: string | null;
+}
+
+/** v1.4.0: o fim do "Ligar ao Claude": abriu a extensão, ou a frase do erro. */
+export type FimAbrirExtensao = { ok: true } | { ok: false; erro: string };
+
 /** O que a plataforma devolve ao receber um arquivo de resultado. */
 export interface ArquivoLido {
   nome: string;
@@ -317,6 +336,14 @@ export interface Plataforma {
   iaPedirDicas?(provedor: ProvedorIa, contexto: ContextoIa): Promise<FimDicasIa>;
   /** Cancela o pedido em andamento, de qualquer provedor (ao sair da tela). */
   iaCancelar?(): Promise<void>;
+  /*
+   * v1.4.0: o MCP local, pro Claude. Só no desktop: no navegador ficam de fora e o cartão das
+   * Configurações diz que é no app de desktop.
+   */
+  /** A extensão .mcpb e o servidor estão na pasta do app? E o comando do Claude Code. */
+  infoMcp?(): Promise<InfoMcp>;
+  /** Abre a extensão .mcpb (o Claude Desktop abre a janela de instalação). */
+  abrirExtensaoClaude?(): Promise<FimAbrirExtensao>;
 }
 
 export const PlataformaContexto = createContext<Plataforma | null>(null);

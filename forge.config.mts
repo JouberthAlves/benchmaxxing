@@ -1,5 +1,6 @@
 // Electron Forge 8 (v0.6.0), adaptado do modelo `create-electron-app --template=vite --typescript`:
 // entrega só em .zip pro Windows, e o renderer é o vite.config.ts do app (o mesmo do `npm run dev`).
+import { spawnSync } from 'node:child_process';
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import { MakerZIP } from '@electron-forge/maker-zip';
 import { VitePlugin } from '@electron-forge/plugin-vite';
@@ -18,8 +19,19 @@ const config: ForgeConfig = {
       ProductName: 'Benchmaxxing',
       FileDescription: 'Benchmaxxing',
     },
+    // v1.4.0: a extensão do Claude Desktop e o servidor MCP vão soltos em resources/ (fora do asar): o
+    // botão "Ligar ao Claude" abre o .mcpb e o comando do Claude Code aponta pro server/index.cjs.
+    extraResource: ['out-mcp/benchmaxxing.mcpb', 'out-mcp/server'],
   },
   rebuildConfig: {},
+  hooks: {
+    // v1.4.0: gera o servidor MCP e a extensão .mcpb (`npm run mcp`) antes de empacotar, pro
+    // extraResource achar os dois. Falhou: o empacotamento para (o app sairia sem o "Ligar ao Claude").
+    prePackage: async () => {
+      const r = spawnSync('npm run mcp', { shell: true, stdio: 'inherit' });
+      if (r.status !== 0) throw new Error(`npm run mcp falhou (código ${r.status ?? 'nenhum'})`);
+    },
+  },
   makers: [new MakerZIP({}, ['win32'])],
   plugins: [
     new VitePlugin({

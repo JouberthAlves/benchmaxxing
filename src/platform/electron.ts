@@ -21,8 +21,10 @@ import type {
   FalhaBlender,
   FimBaixarBlender,
   FimBlender,
+  FimAbrirExtensao,
   FimDicasIa,
   FimTesteChaveIa,
+  InfoMcp,
   Plataforma,
   ProgressoBaixarBlender,
   ProgressoBlender,
@@ -380,6 +382,33 @@ export function conferirFimDicasIa(
   return { ok: false, erro: frase(v.erro, ERRO_IA) };
 }
 
+/** v1.4.0: o comando do Claude Code tem esta cara (o caminho entre aspas vem do processo principal). */
+const COMANDO_CLAUDE_CODE = /^claude mcp add --transport stdio benchmaxxing -- node "[^"\r\n]{1,1024}"( --dados "[^"\r\n]{1,1024}")?$/;
+/** v1.4.0: a forma do PowerShell, com aspas simples (o `'` do caminho vai dobrado). */
+const COMANDO_CLAUDE_CODE_POWERSHELL =
+  /^claude mcp add --transport stdio benchmaxxing -- node '(?:[^'\r\n]|''){1,1024}'( --dados '(?:[^'\r\n]|''){1,1024}')?$/;
+
+export const ERRO_ABRIR_EXTENSAO = 'Não deu pra abrir a extensão do Claude. Tente de novo.';
+
+/** v1.4.0: o `infoMcp` que veio da ponte, conferido (o que não tem a forma certa vira "não está"). */
+export function conferirInfoMcp(v: unknown): InfoMcp {
+  if (!ehObjeto(v)) return { extensao: false, servidor: false, comando: null, comandoPowerShell: null };
+  const servidor = v.servidor === true;
+  const comando = servidor && typeof v.comando === 'string' && COMANDO_CLAUDE_CODE.test(v.comando) ? v.comando : null;
+  const comandoPowerShell =
+    comando !== null && typeof v.comandoPowerShell === 'string' && COMANDO_CLAUDE_CODE_POWERSHELL.test(v.comandoPowerShell)
+      ? v.comandoPowerShell
+      : null;
+  return { extensao: v.extensao === true, servidor: comando !== null, comando, comandoPowerShell };
+}
+
+/** v1.4.0: o fim do "Ligar ao Claude" que veio da ponte, conferido. */
+export function conferirFimAbrirExtensao(v: unknown): FimAbrirExtensao {
+  if (!ehObjeto(v)) return { ok: false, erro: ERRO_ABRIR_EXTENSAO };
+  if (v.ok === true) return { ok: true };
+  return { ok: false, erro: frase(v.erro, ERRO_ABRIR_EXTENSAO) };
+}
+
 /**
  * Plataforma do desktop. v0.6.0: o perfil vai e volta do SQLite pela ponte do preload, nunca pelo
  * localStorage. v0.7.0: rodadas salvas de verdade (banco + pasta com os originais) e as peças lidas
@@ -393,6 +422,7 @@ export function conferirFimDicasIa(
  * resposta e cada aviso de progresso conferidos; o progresso é ouvido só durante a chamada.
  * v0.14.0: as dicas com IA (status, salvar, remover e testar a chave, pedir e cancelar), com cada resposta
  * conferida; a chave só vai no salvar e nunca vem de volta.
+ * v1.4.0: o MCP local (a extensão e o servidor existem? abrir a extensão), com as respostas conferidas.
  */
 export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
   // Reserva em memória: se a ponte falhar, o app segue com o último perfil que conhece.
@@ -671,6 +701,22 @@ export function criarPlataformaElectron(ponte: PonteBenchmaxxing): Plataforma {
       } catch (erro) {
         // O processo principal já registrou; quem chama não tem o que fazer com o erro.
         console.warn('Não deu pra cancelar o pedido da IA.', erro);
+      }
+    },
+    async infoMcp() {
+      try {
+        return conferirInfoMcp(await ponte.infoMcp());
+      } catch (erro) {
+        console.warn('Não deu pra ver se a extensão do Claude está no app.', erro);
+        return conferirInfoMcp(null);
+      }
+    },
+    async abrirExtensaoClaude() {
+      try {
+        return conferirFimAbrirExtensao(await ponte.abrirExtensaoClaude());
+      } catch (erro) {
+        console.warn('Não deu pra abrir a extensão do Claude.', erro);
+        return { ok: false, erro: ERRO_ABRIR_EXTENSAO };
       }
     },
     async lerPerfil() {

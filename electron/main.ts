@@ -16,6 +16,8 @@
  * oficial, um por vez, cancelado ao fechar.
  * v0.15.0: três provedores das dicas (Anthropic, OpenAI e Google Gemini), cada um com a sua chave e o
  * seu SDK oficial (iaAnthropic.ts, iaOpenai.ts, iaGoogle.ts); um pedido por vez entre todos.
+ * v1.4.0: o MCP local (mcp.ts): o resumo pro servidor MCP gravado ao abrir e a cada perfil ou rodada
+ * salva, e os canais do cartão "Claude (MCP)" (o servidor e a extensão existem? abrir a extensão).
  */
 import {
   app,
@@ -97,6 +99,7 @@ import {
   type AcaoZoom,
 } from './guardas';
 import { criarLog } from './log';
+import { caminhosMcp, ehArquivo, gravarResumoMcp, infoMcp, textoResumoMcp } from './mcp';
 import { lerPecasDoPc } from './pecas';
 import {
   atualizarRodada,
@@ -265,6 +268,43 @@ function conferirId(id: unknown): string {
 }
 
 
+/** v1.4.0: as gravações do resumo do MCP, uma depois da outra (a mais nova nunca fica por baixo). */
+let filaDoMcp: Promise<void> = Promise.resolve();
+let repetirMcp: ReturnType<typeof setTimeout> | null = null;
+/** (agente) Depois de uma gravação que falhou, quanto esperar pra gravar de novo sozinho. */
+const REPETIR_MCP_MS = 30_000;
+
+/**
+ * v1.4.0: grava o resumo do MCP (`userData/mcp/resumo.json`) com o perfil e as rodadas de agora (lidos
+ * já, gravados na fila). Arquivo preso por outro programa: o `gravarResumoMcp` tenta de novo e, se não
+ * der, apaga o resumo velho (o Claude diz que não tem resumo em vez de mostrar uma rodada excluída).
+ * Falha só vai pro log (com o código do erro, sem caminho) e grava de novo daqui a pouco, uma vez; o app
+ * segue.
+ */
+function gravarResumoDoMcp(deNovo = false): void {
+  let texto: string;
+  try {
+    texto = textoResumoMcp(banco, app.getVersion(), perfilAtual());
+  } catch (erro) {
+    registrar(`mcp: o resumo não gravou (${descreverErroFs(erro)})`);
+    return;
+  }
+  const userData = app.getPath('userData');
+  filaDoMcp = filaDoMcp.then(async () => {
+    try {
+      await gravarResumoMcp(userData, texto);
+    } catch (erro) {
+      registrar(`mcp: o resumo não gravou (${descreverErroFs(erro)})`);
+      if (deNovo || repetirMcp) return;
+      repetirMcp = setTimeout(() => {
+        repetirMcp = null;
+        gravarResumoDoMcp(true);
+      }, REPETIR_MCP_MS);
+      repetirMcp.unref();
+    }
+  });
+}
+
 function registrarIpcRodadas(): void {
   ipcMain.handle(CANAIS.listarRodadas, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê as rodadas também.
@@ -302,6 +342,7 @@ function registrarIpcRodadas(): void {
     try {
       salvarRodada(db, pastaDasRodadas(), rodada, arquivos, app.getVersion());
       registrar(`rodada salva (${arquivos.length} ${arquivos.length === 1 ? 'arquivo' : 'arquivos'})`);
+      gravarResumoDoMcp();
     } catch (erro) {
       // Só a etapa e o código do erro (EBUSY, EACCES…): a mensagem do fs traz o nome do arquivo e os caminhos.
       registrar(`ipc: rodadas:salvar falhou (${descreverErroFs(erro)})`);
@@ -324,6 +365,7 @@ function registrarIpcRodadas(): void {
     try {
       atualizarRodada(db, pastaDasRodadas(), rodada, app.getVersion());
       registrar('rodada atualizada');
+      gravarResumoDoMcp();
     } catch (erro) {
       registrar(`ipc: rodadas:atualizar falhou (${descreverErroFs(erro)})`);
       // eslint-disable-next-line preserve-caught-error
@@ -338,6 +380,7 @@ function registrarIpcRodadas(): void {
     try {
       excluirRodada(db, pastaDasRodadas(), id);
       registrar('rodada excluída');
+      gravarResumoDoMcp();
     } catch (erro) {
       registrar(`ipc: rodadas:excluir falhou (${descreverErroFs(erro)})`);
       // eslint-disable-next-line preserve-caught-error
@@ -788,6 +831,46 @@ function registrarIpcExportar(): void {
   });
 }
 
+/** v1.4.0: a pasta do servidor MCP e da extensão: `resources/` no app empacotado; `out-mcp/` no dev (`npm run mcp`). */
+function pastaDoMcp(): string {
+  return app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), 'out-mcp');
+}
+
+/**
+ * v1.4.0: o cartão "Claude (MCP)" das Configurações. O `mcp:info` diz se o servidor e a extensão existem e
+ * monta o comando do Claude Code; o `mcp:abrirExtensao` abre o .mcpb com o programa do Windows (o Claude
+ * Desktop abre a janela de instalação). Nenhum caminho vem da página.
+ */
+function registrarIpcMcp(): void {
+  ipcMain.handle(CANAIS.mcpInfo, (evento) => {
+    conferirRemetente(evento, 'mcp:info');
+    // No dev os dados ficam no Benchmaxxing-dev: o comando leva a pasta (no zip, o servidor acha sozinho).
+    const info = infoMcp(caminhosMcp(pastaDoMcp()), app.isPackaged ? undefined : app.getPath('userData'));
+    if (!info.servidor && !app.isPackaged) registrar('mcp: o servidor não está em out-mcp/ (rode npm run mcp)');
+    return info;
+  });
+
+  ipcMain.handle(CANAIS.mcpAbrirExtensao, async (evento) => {
+    conferirRemetente(evento, 'mcp:abrirExtensao');
+    const { extensao } = caminhosMcp(pastaDoMcp());
+    if (!ehArquivo(extensao)) {
+      registrar('mcp: a extensão .mcpb não está na pasta do app');
+      // No dev, o out-mcp/ só sai do `npm run mcp` (o `npm start` não gera).
+      const erro = app.isPackaged
+        ? 'A extensão do Claude não está na pasta do app. Baixe o Benchmaxxing de novo.'
+        : 'A extensão do Claude não está em out-mcp/. Rode npm run mcp para gerar a extensão.';
+      return { ok: false, erro };
+    }
+    const falha = await shell.openPath(extensao);
+    if (falha) {
+      registrar('ipc: mcp:abrirExtensao falhou');
+      return { ok: false, erro: 'Não deu pra abrir a extensão. Confira se o Claude Desktop está instalado.' };
+    }
+    registrar('mcp: extensão aberta');
+    return { ok: true };
+  });
+}
+
 function registrarIpc(): void {
   registrarIpcRodadas();
   registrarIpcTutoriais();
@@ -795,6 +878,7 @@ function registrarIpc(): void {
   registrarIpcBlender();
   registrarIpcExportar();
   registrarIpcIa();
+  registrarIpcMcp();
   ipcMain.handle(CANAIS.lerPerfil, (evento) => {
     // v0.10.0: o relatório em PDF (janela oculta) lê o perfil também (peças e iniciais).
     conferirRemetente(evento, 'perfil:ler');
@@ -819,7 +903,10 @@ function registrarIpc(): void {
       throw new Error('Perfil inválido.');
     }
     perfilEmMemoria = perfil;
-    if (!banco) return;
+    if (!banco) {
+      gravarResumoDoMcp();
+      return;
+    }
     try {
       salvarPerfil(banco, perfil);
     } catch (erro) {
@@ -828,6 +915,7 @@ function registrarIpc(): void {
       // eslint-disable-next-line preserve-caught-error
       throw new Error('Não deu pra salvar o perfil.');
     }
+    gravarResumoDoMcp();
   });
 }
 
@@ -961,6 +1049,8 @@ function iniciar(): void {
     Menu.setApplicationMenu(null);
     // O banco abre antes da janela; se falhar, a janela abre do mesmo jeito.
     abrirOBanco();
+    // v1.4.0: o resumo do MCP sai ao abrir (o Claude vê os dados mesmo sem mexer em nada no app).
+    gravarResumoDoMcp();
     registrarIpc();
     criarJanela();
   });

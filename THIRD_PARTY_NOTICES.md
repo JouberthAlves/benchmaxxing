@@ -111,6 +111,60 @@ Cerejeira e as vinhas da Natureza (`carro-*`, `cerejeira-*` e `vinha-*`, uma por
 a garota jogando deitada na tela cheia do Blender, animada a partir de um vídeo gerado no Magnific
 (`mascote-manga-blender*`).
 
+## Servidor MCP e extensão do Claude (v1.4.0)
+
+O servidor MCP (`out-mcp/server/index.cjs`, que vai em `resources/server/` do app e dentro da extensão
+`benchmaxxing.mcpb`) é um arquivo só, gerado pelo `vite.mcp.config.mts`, com estas bibliotecas dentro. Elas não
+trazem comentário `/*! @license */`: o `scripts/empacotar-mcpb.mjs` gera o `THIRD_PARTY_NOTICES.txt` ao lado do
+`index.cjs` (em `resources/server/` do app e em `server/` dentro do `.mcpb`), com o nome, a versão, o aviso de
+copyright e o texto da licença de cada uma.
+
+- **Pacote:** `@modelcontextprotocol/sdk` 1.32.3 (o SDK oficial do Model Context Protocol: `McpServer` e o transporte
+  por stdio)
+- **Autor:** Anthropic, PBC. "Copyright (c) 2024 Anthropic, PBC"
+- **Licença:** MIT (`node_modules/@modelcontextprotocol/sdk/LICENSE`)
+- **Links:** https://modelcontextprotocol.io · https://github.com/modelcontextprotocol/typescript-sdk
+
+- **Pacote:** `zod` 4.6.7 (os esquemas dos argumentos das ferramentas)
+- **Autor:** Colin McDonnell. "Copyright (c) 2025 Colin McDonnell"
+- **Licença:** MIT (`node_modules/zod/LICENSE`)
+- **Links:** https://zod.dev · https://github.com/colinhacks/zod
+
+O SDK traz junto, no mesmo arquivo:
+
+- **ajv** 8.20.0 e **json-schema-traverse** 1.0.0, em duas cópias iguais (em
+  `node_modules/@modelcontextprotocol/sdk/node_modules/` e em `node_modules/ajv-formats/node_modules/`),
+  **ajv-formats** 3.0.1 e **fast-deep-equal** 3.1.3: Evgeny Poberezkin, licença MIT (o `LICENSE` de cada pacote).
+  https://ajv.js.org
+- **zod-to-json-schema** 3.25.2: Stefan Terdell, "Copyright (c) 2020, Stefan Terdell", licença ISC
+  (`node_modules/zod-to-json-schema/LICENSE`). https://github.com/StefanTerdell/zod-to-json-schema
+- **fast-uri** 3.1.9: licença BSD-3-Clause (`node_modules/fast-uri/LICENSE`). https://github.com/fastify/fast-uri
+  O texto, como a licença pede em distribuição binária:
+
+  > Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>
+  > Copyright (c) 2021-present The Fastify team <https://github.com/fastify/fastify#team><br>
+  > All rights reserved.
+  >
+  > Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+  > following conditions are met:
+  > * Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+  >   disclaimer.
+  > * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+  >   following disclaimer in the documentation and/or other materials provided with the distribution.
+  > * The names of any contributors may not be used to endorse or promote products derived from this software without
+  >   specific prior written permission.
+  >
+  > THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+  > INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  > DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS AND CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  > SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  > SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+  > WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  > OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+A extensão `.mcpb` é montada pelo `@anthropic-ai/mcpb` 2.1.2 (Anthropic, licença MIT,
+`node_modules/@anthropic-ai/mcpb/LICENSE`), que só roda na hora de empacotar e não vai no app.
+
 ## Outros que também vão no bundle
 
 - **class-variance-authority** 0.7.1: Joe Bell (https://joebell.co.uk), licença Apache-2.0

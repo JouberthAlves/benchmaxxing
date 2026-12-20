@@ -2448,3 +2448,79 @@ orquestrador, a confirmar pelo usuário.
   não tem os AM5 nem os LGA1851. Entrar com eles pede refazer o `blender.json` a partir do `.jsonl` do snapshot.
 - Testes: contagens novas (22 builds, 23 linhas com o seu PC), regra do chipset "da marca do processador" no
   `v110.test.ts`, teste próprio das 6 builds em `builds.test.ts` e a escada Blender comparada sem as 6.
+
+# v1.4.0: MCP local, só de leitura, e o botão "Ligar ao Claude" (spec, 2026-12-19)
+Base: o Roteiro do `README.md` (linha 1.4.0), em cima da 1.3.0 (`1752922`). Pedido do usuário: publicar as versões
+do Roteiro até a 2.0 sem parar. Decisões marcadas "(agente)" são do orquestrador, a confirmar pelo usuário.
+
+## O que a documentação diz (pesquisa de 2026-12-19, fontes oficiais)
+- Claude Desktop só fala com servidor MCP **local** por stdio. Conector por URL é acessado pela nuvem da Anthropic, então
+  um servidor em `localhost` não serve. Fonte: claude.com/docs/connectors/custom/add-unlisted.
+- **Desktop Extension (`.mcpb`)**: zip com `manifest.json` e o servidor; o Claude para Windows traz o próprio Node.js
+  (github.com/modelcontextprotocol/mcpb). Instala com dois cliques no arquivo, arrastando pra janela ou em
+  Configurações > Extensões; abre uma janela de revisão. Empacota com `@anthropic-ai/mcpb` (`mcpb pack`). A versão do
+  Node do Claude não é documentada.
+- Cada ferramenta pede "Permitir uma vez / Sempre permitir" no Claude Desktop.
+- O exe do app como servidor exigiria ligar o fuse `RunAsNode` (o Electron recomenda deixar desligado): descartado.
+- Claude Code: `claude mcp add --transport stdio <nome> -- <comando> [args]` (code.claude.com/docs/en/mcp).
+
+## Arquitetura (agente)
+1. **Resumo em JSON gravado pelo app** (`userData/mcp/resumo.json`, nome novo, não mexe nos formatos congelados):
+   `{ versao: 1, app: "<versão do app>", geradoEm: "<ISO>", perfil: Perfil | null, rodadas: Rodada[] }`. O processo
+   principal grava ao abrir o app e depois de salvar o perfil e de salvar, atualizar ou excluir rodada (escrita
+   atômica: arquivo temporário + `rename`). Falha ao gravar vai pro log e não derruba nada. O servidor não abre o
+   SQLite (a versão do Node do Claude é desconhecida e o banco está em WAL).
+2. **Servidor MCP** (`mcp/servidor.ts`, Node puro, sem Electron): lê o resumo a cada chamada (sempre o mais novo),
+   valida com `migrarPerfil` e `ehRodada`, e responde com as funções de `src/domain`. Pasta dos dados: `--dados
+   <pasta>`, senão a variável `BENCHMAXXING_DADOS`, senão `%APPDATA%\Benchmaxxing` (`os.homedir()/AppData/Roaming` se
+   `APPDATA` faltar). SDK `@modelcontextprotocol/sdk` 1.x (`McpServer`, `StdioServerTransport`, `zod`), versões
+   exatas no `package.json`. Nada de rede, nada de escrita. Sem resumo: a ferramenta responde com erro legível
+   ("Abra o Benchmaxxing uma vez no PC para o Claude ver os dados.").
+3. **Empacotamento**: `vite.mcp.config.mts` gera `out-mcp/server/index.cjs` (um arquivo só, Node 18+, com o SDK, o
+   zod, o domínio e a base dentro); `scripts/empacotar-mcpb.mjs` copia `mcp/manifest.json` (versão do
+   `package.json`) e o ícone e roda `mcpb pack` → `out-mcp/benchmaxxing.mcpb`. `npm run mcp` faz os dois. O Forge roda
+   isso num hook antes de empacotar e leva `out-mcp/benchmaxxing.mcpb` e `out-mcp/server` pra `resources/`
+   (`extraResource`). O CI (`npm run package`) passa por esse hook.
+4. **Manifest**: `manifest_version` "0.2" (a padrão do `mcpb init`, sem marca de experimental nem de "em desenvolvimento"; valida com estes campos e serve pra Claude Desktop mais antigo; revisão de 2026-12-19), `name`
+   "benchmaxxing", `display_name` "Benchmaxxing", autor JouberthAlves, `server.type` "node", `entry_point`
+   "server/index.cjs", `mcp_config` `{ command: "node", args: ["${__dirname}/server/index.cjs"] }`,
+   `compatibility.platforms` ["win32"], a lista `tools` e o ícone do app.
+
+## Ferramentas (todas só de leitura: `readOnlyHint` true, `destructiveHint` false, `openWorldHint` false)
+Funções puras em `src/domain/mcp/` (testadas), o servidor só embrulha. Saída: texto JSON com rótulos em português.
+Texto livre passa por `textoSeguro` (sem caminhos de pasta). Sem iniciais, sem nomes de arquivo.
+- `resumo_do_pc`: peças (nomes), a nota atual (a última rodada completa da bateria escolhida no perfil, como o
+  Ranking), a nota de cada peça com peso e selo, a posição no placar (`rankingDaBateria`), quantas rodadas, a data da
+  última e `geradoEm`.
+- `listar_rodadas` (`limite` opcional, 1 a 50, padrão 20): da mais nova pra mais velha: id, data, nome, bateria,
+  completa ou não, nota geral, o "o que você mudou".
+- `comparar_rodadas` (`id_a` e `id_b` opcionais; sem eles, a primeira e a última da mesma bateria): para cada teste,
+  o valor das duas e a variação em %, a nota de cada peça nas duas e a geral; rodadas de baterias diferentes saem com
+  o aviso "Clássica e Blender não se comparam" (mesmo texto do app) e só o que dá pra comparar.
+- `detalhes_da_rodada` (`id` opcional, padrão a última): o `contextoIaDaRodada` (números, condições, avisos,
+  ressalvas, diferenças pra anterior). Entra a mais por ser o mesmo contexto das dicas com IA (agente).
+- `pecas_compativeis` (`tipo` opcional: cpu, gpu, ram, disco): os candidatos de upgrade da base
+  (`candidatosDeUpgrade`), com nome, tipo e o motivo.
+
+## App
+- `electron/mcp.ts` (sem `import` de 'electron', testável): `gravarResumoMcp(userData, db, versaoApp)` e
+  `caminhosMcp(resourcesPath | pasta de dev)`. IPC novos: `mcp:info` (o servidor e a extensão existem? o caminho do
+  `index.cjs` pro comando do Claude Code) e `mcp:abrirExtensao` (`shell.openPath` no `.mcpb`; o Claude abre a janela
+  de instalação). Remetente conferido como nos outros canais; nada de caminho vindo da página.
+- `Plataforma`/ponte/preload: `infoMcp()` e `abrirExtensaoClaude()`; no navegador não existem.
+- Configurações, cartão novo "Claude (MCP)", abaixo das dicas com IA, no mesmo estilo:
+  - texto: o Claude lê o resumo do PC, as rodadas, a comparação e as peças compatíveis, sem chave de API e só
+    leitura;
+  - botão "Ligar ao Claude" (abre o `.mcpb`), com o resultado anunciado; se faltar o arquivo, a mensagem diz isso;
+  - "No Claude Code" (precisa de Node instalado): o comando `claude mcp add --transport stdio benchmaxxing -- node
+    "<caminho do index.cjs>"` num campo de leitura com botão Copiar;
+  - no navegador: "Disponível no app de desktop.".
+- `THIRD_PARTY_NOTICES.md` com o SDK do MCP e o zod. README: seção curta "Ligar ao Claude". CHANGELOG em
+  "Não lançado".
+
+## Testes e conferência
+- Unitários das 5 ferramentas com as fixtures de `src/domain/fixtures/formatos-1.0` e os dados de exemplo (sem
+  rodada, uma rodada, Clássica + Blender, id que não existe, limite fora da faixa), do leitor do resumo (JSON
+  quebrado, versão desconhecida, perfil inválido) e do `gravarResumoMcp` (atômico, pasta criada).
+- Fim a fim (orquestrador): `npm run mcp`, `mcpb validate`, e um cliente do SDK por stdio contra o `index.cjs` com
+  uma pasta de dados de teste: `tools/list` com as 5 e uma chamada de cada.

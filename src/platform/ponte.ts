@@ -213,6 +213,14 @@ export interface PonteBenchmaxxing {
   iaPedirDicas(provedor: ProvedorIa, contexto: ContextoIa): Promise<unknown>;
   /** Cancela o pedido em andamento (ao sair da tela). */
   iaCancelar(): Promise<void>;
+  /*
+   * v1.4.0: o MCP local, pro Claude (tudo cru: o renderer confere). Nenhum caminho vai daqui: o processo
+   * principal acha o servidor e a extensão na pasta do app.
+   */
+  /** `{ extensao, servidor, comando }`: se a extensão .mcpb e o servidor existem e o comando do Claude Code. */
+  infoMcp(): Promise<unknown>;
+  /** Abre a extensão .mcpb com o programa do Windows (`{ ok: true }` ou `{ ok: false, erro }`). */
+  abrirExtensaoClaude(): Promise<unknown>;
 }
 
 declare global {

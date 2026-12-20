@@ -14,6 +14,16 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+MCP local, só de leitura (1.4.0): quem tem o Claude pergunta sobre o próprio PC sem chave de API.
+
+### Adicionado
+- **Servidor MCP local, só de leitura:** o Claude Desktop e o Claude Code leem os dados do Benchmaxxing por 5 ferramentas: `resumo_do_pc` (peças, a nota atual como no Ranking, a nota de cada item com peso e selo, a posição no placar, quantas rodadas e a data da última), `listar_rodadas` (da mais nova pra mais velha, até 50), `comparar_rodadas` (duas rodadas, ou a primeira e a última da mesma bateria, com a variação de cada teste e das notas; Clássica e Blender saem com o aviso do Comparar e só o que dá pra comparar), `detalhes_da_rodada` (o mesmo contexto das dicas com IA: números, condições, avisos, ressalvas e as diferenças pra anterior) e `pecas_compativeis` (os candidatos de upgrade da base, com o motivo). Todas marcadas como só leitura: o servidor não grava nada, não usa a internet e nunca manda as iniciais, nomes de arquivo nem caminhos de pasta. Sem o resumo, a resposta diz "Abra o Benchmaxxing uma vez no PC para o Claude ver os dados.".
+- **Cartão "Claude (MCP)" nas Configurações**, abaixo das dicas com IA: o botão **Ligar ao Claude** abre a extensão `.mcpb` (o Claude Desktop mostra a janela de instalação, e cada ferramenta pede a permissão dela no Claude) e, pro Claude Code (precisa do Node.js instalado), o comando `claude mcp add` num campo de leitura com o botão Copiar (caminho com `$`, crase ou `%`, que o terminal troca dentro das aspas duplas: também a forma do PowerShell, com aspas simples). No navegador, o cartão diz "Disponível no app de desktop.".
+- **Resumo pro Claude:** o app de desktop grava `%APPDATA%\Benchmaxxing\mcp\resumo.json` ao abrir e a cada perfil ou rodada salva, atualizada ou excluída (escrita atômica; com o arquivo preso por outro programa, tenta de novo algumas vezes e, se não der, apaga o resumo velho pra o Claude não ver uma rodada já excluída, e grava de novo daqui a pouco; a falha vai pro log). O resumo leva o perfil e as rodadas sem a pasta do log, os nomes de arquivo e a série do HWiNFO. O servidor lê esse arquivo a cada chamada e nunca abre o banco. Os formatos congelados da 1.0 não mudam.
+
+### Mudado
+- O empacotamento (`npm run package` e `npm run make`) gera antes o servidor MCP e a extensão (`npm run mcp`), e o zip leva os dois em `resources/` (`benchmaxxing.mcpb` e `server/index.cjs`), cada um com o `THIRD_PARTY_NOTICES.txt` das bibliotecas do servidor (o texto da licença de cada uma).
+
 ## [1.3.0] - 2026-12-19
 
 Builds AM5 e Intel no Ranking: o placar da bateria Clássica passa de 15 para 21 builds de PC comum (mais a Threadripper).

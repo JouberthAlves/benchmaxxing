@@ -44,4 +44,8 @@ export const CANAIS = {
   iaCancelar: 'benchmaxxing:ia:cancelar',
   // v0.14.0: grava de novo uma rodada já salva (ressalvas e dicas com IA); nunca cria pasta nem linha
   atualizarRodada: 'benchmaxxing:rodadas:atualizar',
+  // v1.4.0: o MCP local (Claude): o servidor e a extensão existem? E abrir a extensão .mcpb (o caminho
+  // sai do processo principal, nunca da página)
+  mcpInfo: 'benchmaxxing:mcp:info',
+  mcpAbrirExtensao: 'benchmaxxing:mcp:abrirExtensao',
 } as const;

@@ -354,3 +354,56 @@
     margin-top: 6px;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* v1.4.0: "Claude (MCP)": o botão do Claude Desktop e o comando do  */
+/* Claude Code num campo de leitura. Só tokens: os 7 temas valem.    */
+/* ---------------------------------------------------------------- */
+
+.mcp-config-parte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.mcp-config-texto {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mcp-config-campo {
+  max-width: 44rem;
+}
+
+.mcp-config-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  align-items: center;
+  min-width: 0;
+}
+
+/* O comando é texto que se seleciona (o campo é só de leitura). */
+.mcp-config-comando {
+  flex: 1 1 18rem;
+  min-width: 0;
+  /* Comando de terminal: fonte monoespaçada do Windows, pra "--" não parecer um travessão (na Barlow os dois
+     hífens se juntam). */
+  font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  /* v1.4.0: o comando quebra linha em qualquer ponto do caminho e aparece inteiro. */
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* O aviso do caminho com $, crase ou % antes da forma do PowerShell. */
+.mcp-config-aviso {
+  margin-top: 12px;
+}
