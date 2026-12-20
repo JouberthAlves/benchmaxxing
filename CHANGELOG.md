@@ -14,6 +14,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.3.0] - 2026-12-19
+
 Builds AM5 e Intel no Ranking: o placar da bateria Clássica passa de 15 para 21 builds de PC comum (mais a Threadripper).
 
 ### Adicionado
