@@ -14,6 +14,8 @@ Cada versão tem uma tag no git (`v0.3.0`), e o número fica no `package.json` e
 
 ## [Não lançado]
 
+## [1.4.0] - 2026-12-19
+
 MCP local, só de leitura (1.4.0): quem tem o Claude pergunta sobre o próprio PC sem chave de API.
 
 ### Adicionado
